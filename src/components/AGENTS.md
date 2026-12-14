@@ -7,3 +7,4 @@
 - Term explanations live in `src/lib/glossary.ts` and are shown with `InfoTip` (also via the `info` prop on `Tile` and `Panel`). Why: one wording per term, and every pop-up is a real button with a label.
 - Radar blips are buttons that open the `ContactDialog` summary; navigation to the dossier happens from inside it. Why: the owner wants click-to-open pop-ups, and touch users have no hover.
 - `Spark` renders nothing below two readings. Why: the owner found the empty dashed line looked broken.
+- Terms, Privacy, Cookies and Disclaimer share `LegalPage` in `src/components/legal.tsx`; bump `LEGAL_UPDATED` when their text changes. Why: one layout and one date for all four.

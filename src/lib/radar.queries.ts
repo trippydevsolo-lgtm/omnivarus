@@ -1,4 +1,4 @@
-import { getBuilders, getGraph } from "./builders.functions";
+import { getBuilders, getFollowerTrends, getGraph } from "./builders.functions";
 import { queryOptions } from "@tanstack/react-query";
 
 import { getAuthor, getAuthors, getCalls, getOverview, getRepo, getReposByNames, getSector, listRepos } from "./radar.functions";
@@ -80,5 +80,11 @@ export const buildersQuery = queryOptions({
 export const graphQuery = queryOptions({
   queryKey: ["radar", "graph"],
   queryFn: () => getGraph(),
+  staleTime: 5 * 60_000,
+});
+
+export const followersQuery = queryOptions({
+  queryKey: ["radar", "followers"],
+  queryFn: () => getFollowerTrends(),
   staleTime: 5 * 60_000,
 });

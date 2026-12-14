@@ -123,6 +123,49 @@ const SECTIONS: { id: string; title: string; body: string[]; formula?: string }[
       "FirstBlip is independent and not affiliated with or endorsed by GitHub.",
     ],
   },
+  {
+    id: "called-it",
+    title: "Called it: the track record",
+    body: [
+      "When a repo reaches an Early Signal score of 70 with confidence 60 or more, and has 7 days of readings, FirstBlip logs a dated call. Seven and thirty days later it records what happened.",
+      "A call is a hit when stars grew at least 10% in 7 days or 25% in 30 days. Calls are never edited or removed, so misses stay visible next to hits.",
+    ],
+  },
+  {
+    id: "compare",
+    title: "Compare",
+    body: [
+      "Compare takes up to four repos and shows them side by side: stars, growth, forks, commits, license, post-quantum reading, setup readiness, languages, community signals and Early Signal.",
+      "Verdicts are written by fixed rules from those numbers, not by an AI model. Speed verdicts and the chart stay warming up until there is a day of readings.",
+    ],
+  },
+  {
+    id: "builders",
+    title: "Builders, moves and the graph",
+    body: [
+      "A builder profile shows their tracked repos, tracked stars, sectors, launches in the last 90 days, the other tracked repos they commit to, who they build with, and the hit rate of calls made on their repos.",
+      "A builder is rising when their newest repo gains stars at least 2× faster than the middle of their older tracked repos, at 3 or more stars a day, with at least two older repos to compare.",
+      "A builder move is flagged when someone with 1,000+ followers starts a repo under 30 days old, or makes their first commits to an existing repo within the last 14 days. Moves count toward that repo's Early Signal, in the notable-builders part.",
+      "The builder graph links builders to the repos they committed to in the last 90 days. FirstBlip reads commits for a few repos every hour, so the graph fills in over days.",
+      "Followers trending ranks builders by GitHub followers gained between their first and latest reading in the last 30 days. A builder needs readings on two different days to appear.",
+    ],
+  },
+  {
+    id: "qday",
+    title: "Q-Day readiness",
+    body: [
+      "The Q-Day leaderboard runs the post-quantum scanner over a hand-picked list of widely used crypto, auth and infrastructure libraries, one library every ten minutes, and reads each again weekly.",
+      "Language and category averages appear once three libraries in the group have a score. Libraries where no public-key cryptography was found get no score and are left out of averages.",
+      "Every score is a first-pass reading, not a security audit: the scanner matches algorithm names in public code and dependency lists and cannot judge how they are used.",
+    ],
+  },
+  {
+    id: "legal",
+    title: "Not advice, not an audit",
+    body: [
+      "Signals are not investment, hiring or technical advice, and scans are not security audits. FirstBlip is not affiliated with GitHub. The Terms, Privacy policy, Cookie policy and Disclaimer are linked in the footer of every page.",
+    ],
+  },
 ];
 
 function Docs() {

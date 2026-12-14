@@ -70,3 +70,18 @@ describe("graph layout", () => {
     expect(dist("a", "b")).toBeLessThan(dist("c", "d"));
   });
 });
+
+describe("followers trending", () => {
+  it("ranks by followers gained and needs readings on two different days", async () => {
+    const { followerTrend } = await import("@/lib/builders");
+    const t = followerTrend([
+      { login: "big", followers: 50_000, before: 50_000, days: 0 },
+      { login: "fast", followers: 2_400, before: 2_000, days: 3 },
+      { login: "slow", followers: 9_050, before: 9_000, days: 5 },
+      { login: "lost", followers: 900, before: 1_000, days: 5 },
+    ]);
+    expect(t.trending.map((r) => [r.login, r.gain])).toEqual([["fast", 400], ["slow", 50]]);
+    expect(t.top[0]!.login).toBe("big");
+    expect(t.span).toBe(5);
+  });
+});

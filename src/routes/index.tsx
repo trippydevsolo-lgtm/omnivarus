@@ -516,6 +516,56 @@ function Index() {
         </Link>
       </section>
 
+      {/* Everything on FirstBlip */}
+      <section className={`${WRAP} py-20`}>
+        <SectionLabel>Everything on the radar</SectionLabel>
+        <h2 className="mt-3 max-w-3xl font-display text-3xl font-bold sm:text-4xl">More than a ranked list.</h2>
+        <p className="mt-4 max-w-2xl text-muted-foreground">Early Signal scores every tracked repo from 0 to 100. Around it sit the tools to check a call, weigh a repo, know its builders and test its cryptography.</p>
+        <div className="mt-8 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 lg:grid-cols-5">
+          <Link to="/calls" className="group border-b border-r border-border bg-background p-5 transition-colors hover:bg-surface">
+            <p className="font-display text-base font-bold group-hover:text-signal">Called it</p>
+            <p className="mt-2 text-sm text-muted-foreground">Every call FirstBlip makes is logged with a date, then checked 7 and 30 days later. Hits and misses both stay public.</p>
+          </Link>
+          <Link to="/compare" className="group border-b border-r border-border bg-background p-5 transition-colors hover:bg-surface">
+            <p className="font-display text-base font-bold group-hover:text-signal">Compare</p>
+            <p className="mt-2 text-sm text-muted-foreground">Put up to four repos side by side: verdicts in plain words, one overlaid chart, and a shareable image.</p>
+          </Link>
+          <Link to="/authors" className="group border-b border-r border-border bg-background p-5 transition-colors hover:bg-surface">
+            <p className="font-display text-base font-bold group-hover:text-signal">Builders</p>
+            <p className="mt-2 text-sm text-muted-foreground">Profiles with call hit rate, rising builders whose newest repo outruns their history, and notable builder moves.</p>
+          </Link>
+          <Link to="/graph" className="group border-b border-r border-border bg-background p-5 transition-colors hover:bg-surface">
+            <p className="font-display text-base font-bold group-hover:text-signal">Builder graph</p>
+            <p className="mt-2 text-sm text-muted-foreground">An interactive map of who commits where. Click a builder or a repo to open it.</p>
+          </Link>
+          <Link to="/followers" className="group border-b border-r border-border bg-background p-5 transition-colors hover:bg-surface">
+            <p className="font-display text-base font-bold group-hover:text-signal">Followers trending</p>
+            <p className="mt-2 text-sm text-muted-foreground">Builders ranked by the GitHub followers they gained, from FirstBlip's own daily readings.</p>
+          </Link>
+          <Link to="/community" className="group border-b border-r border-border bg-background p-5 transition-colors hover:bg-surface">
+            <p className="font-display text-base font-bold group-hover:text-signal">Community</p>
+            <p className="mt-2 text-sm text-muted-foreground">A discussion on every repo dossier, a room for each sector, and five community signals to vote on.</p>
+          </Link>
+          <Link to="/scanner" className="group border-b border-r border-border bg-background p-5 transition-colors hover:bg-surface">
+            <p className="font-display text-base font-bold group-hover:text-signal">Post-quantum scanner</p>
+            <p className="mt-2 text-sm text-muted-foreground">Check a repo for RSA and elliptic-curve use, ML-KEM and ML-DSA support, and known vulnerabilities.</p>
+          </Link>
+          <Link to="/qday" className="group border-b border-r border-border bg-background p-5 transition-colors hover:bg-surface">
+            <p className="font-display text-base font-bold group-hover:text-signal">Q-Day clock</p>
+            <p className="mt-2 text-sm text-muted-foreground">Harvest now, decrypt later, in plain words, with the dates that are actually known.</p>
+          </Link>
+          <Link to="/qday/leaderboard" className="group border-b border-r border-border bg-background p-5 transition-colors hover:bg-surface">
+            <p className="font-display text-base font-bold group-hover:text-signal">Q-Day leaderboard</p>
+            <p className="mt-2 text-sm text-muted-foreground">Widely used crypto, auth and infrastructure libraries ranked by a first-pass readiness reading.</p>
+          </Link>
+          <Link to="/watchlist" className="group border-b border-r border-border bg-background p-5 transition-colors hover:bg-surface">
+            <p className="font-display text-base font-bold group-hover:text-signal">Watchlist and follows</p>
+            <p className="mt-2 text-sm text-muted-foreground">Track repos and follow builders without an account. Sign in and they follow you to every device.</p>
+          </Link>
+        </div>
+        <p className="mt-4 text-xs text-muted-foreground">Signals are not advice and scans are not security audits. <Link to="/disclaimer" className="text-signal underline underline-offset-4">Read the disclaimer</Link>.</p>
+      </section>
+
       {/* Pipeline */}
       <section className="border-y border-border bg-surface">
         <div className={`${WRAP} py-20`}>

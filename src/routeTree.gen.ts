@@ -15,12 +15,20 @@ import { Route as AuthorsRouteImport } from './routes/authors'
 import { Route as CallsRouteImport } from './routes/calls'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as CompareRouteImport } from './routes/compare'
+import { Route as CookiesRouteImport } from './routes/cookies'
+import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as DocsRouteImport } from './routes/docs'
+import { Route as FollowersRouteImport } from './routes/followers'
 import { Route as GraphRouteImport } from './routes/graph'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as ScannerRouteImport } from './routes/scanner'
 import { Route as ScreenerRouteImport } from './routes/screener'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WatchlistRouteImport } from './routes/watchlist'
 import { Route as AuthorLoginRouteImport } from './routes/author.$login'
+import { Route as QdayIndexRouteImport } from './routes/qday.index'
+import { Route as QdayLeaderboardRouteImport } from './routes/qday.leaderboard'
 import { Route as SectorNameRouteImport } from './routes/sector.$name'
 import { Route as RepoOwnerNameRouteImport } from './routes/repo.$owner.$name'
 import { Route as ApiPublicJobsTickRouteImport } from './routes/api.public.jobs.tick'
@@ -56,14 +64,39 @@ const CompareRoute = CompareRouteImport.update({
   path: '/compare',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CookiesRoute = CookiesRouteImport.update({
+  id: '/cookies',
+  path: '/cookies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DisclaimerRoute = DisclaimerRouteImport.update({
+  id: '/disclaimer',
+  path: '/disclaimer',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DocsRoute = DocsRouteImport.update({
   id: '/docs',
   path: '/docs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FollowersRoute = FollowersRouteImport.update({
+  id: '/followers',
+  path: '/followers',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GraphRoute = GraphRouteImport.update({
   id: '/graph',
   path: '/graph',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ScannerRoute = ScannerRouteImport.update({
@@ -76,6 +109,11 @@ const ScreenerRoute = ScreenerRouteImport.update({
   path: '/screener',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WatchlistRoute = WatchlistRouteImport.update({
   id: '/watchlist',
   path: '/watchlist',
@@ -84,6 +122,16 @@ const WatchlistRoute = WatchlistRouteImport.update({
 const AuthorLoginRoute = AuthorLoginRouteImport.update({
   id: '/author/$login',
   path: '/author/$login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QdayIndexRoute = QdayIndexRouteImport.update({
+  id: '/qday/',
+  path: '/qday/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QdayLeaderboardRoute = QdayLeaderboardRouteImport.update({
+  id: '/qday/leaderboard',
+  path: '/qday/leaderboard',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SectorNameRoute = SectorNameRouteImport.update({
@@ -114,13 +162,21 @@ export interface FileRoutesByFullPath {
   '/calls': typeof CallsRoute
   '/community': typeof CommunityRoute
   '/compare': typeof CompareRoute
+  '/cookies': typeof CookiesRoute
+  '/disclaimer': typeof DisclaimerRoute
   '/docs': typeof DocsRoute
+  '/followers': typeof FollowersRoute
   '/graph': typeof GraphRoute
+  '/privacy': typeof PrivacyRoute
+  '/profile': typeof ProfileRoute
   '/scanner': typeof ScannerRoute
   '/screener': typeof ScreenerRoute
+  '/terms': typeof TermsRoute
   '/watchlist': typeof WatchlistRoute
   '/author/$login': typeof AuthorLoginRoute
+  '/qday/leaderboard': typeof QdayLeaderboardRoute
   '/sector/$name': typeof SectorNameRoute
+  '/qday/': typeof QdayIndexRoute
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
   '/api/public/jobs/tick': typeof ApiPublicJobsTickRoute
   '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
@@ -132,13 +188,21 @@ export interface FileRoutesByTo {
   '/calls': typeof CallsRoute
   '/community': typeof CommunityRoute
   '/compare': typeof CompareRoute
+  '/cookies': typeof CookiesRoute
+  '/disclaimer': typeof DisclaimerRoute
   '/docs': typeof DocsRoute
+  '/followers': typeof FollowersRoute
   '/graph': typeof GraphRoute
+  '/privacy': typeof PrivacyRoute
+  '/profile': typeof ProfileRoute
   '/scanner': typeof ScannerRoute
   '/screener': typeof ScreenerRoute
+  '/terms': typeof TermsRoute
   '/watchlist': typeof WatchlistRoute
   '/author/$login': typeof AuthorLoginRoute
+  '/qday/leaderboard': typeof QdayLeaderboardRoute
   '/sector/$name': typeof SectorNameRoute
+  '/qday': typeof QdayIndexRoute
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
   '/api/public/jobs/tick': typeof ApiPublicJobsTickRoute
   '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
@@ -151,13 +215,21 @@ export interface FileRoutesById {
   '/calls': typeof CallsRoute
   '/community': typeof CommunityRoute
   '/compare': typeof CompareRoute
+  '/cookies': typeof CookiesRoute
+  '/disclaimer': typeof DisclaimerRoute
   '/docs': typeof DocsRoute
+  '/followers': typeof FollowersRoute
   '/graph': typeof GraphRoute
+  '/privacy': typeof PrivacyRoute
+  '/profile': typeof ProfileRoute
   '/scanner': typeof ScannerRoute
   '/screener': typeof ScreenerRoute
+  '/terms': typeof TermsRoute
   '/watchlist': typeof WatchlistRoute
   '/author/$login': typeof AuthorLoginRoute
+  '/qday/leaderboard': typeof QdayLeaderboardRoute
   '/sector/$name': typeof SectorNameRoute
+  '/qday/': typeof QdayIndexRoute
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
   '/api/public/jobs/tick': typeof ApiPublicJobsTickRoute
   '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
@@ -171,13 +243,21 @@ export interface FileRouteTypes {
     | '/calls'
     | '/community'
     | '/compare'
+    | '/cookies'
+    | '/disclaimer'
     | '/docs'
+    | '/followers'
     | '/graph'
+    | '/privacy'
+    | '/profile'
     | '/scanner'
     | '/screener'
+    | '/terms'
     | '/watchlist'
     | '/author/$login'
+    | '/qday/leaderboard'
     | '/sector/$name'
+    | '/qday/'
     | '/repo/$owner/$name'
     | '/api/public/jobs/tick'
     | '/api/public/badge/$owner/$name'
@@ -189,13 +269,21 @@ export interface FileRouteTypes {
     | '/calls'
     | '/community'
     | '/compare'
+    | '/cookies'
+    | '/disclaimer'
     | '/docs'
+    | '/followers'
     | '/graph'
+    | '/privacy'
+    | '/profile'
     | '/scanner'
     | '/screener'
+    | '/terms'
     | '/watchlist'
     | '/author/$login'
+    | '/qday/leaderboard'
     | '/sector/$name'
+    | '/qday'
     | '/repo/$owner/$name'
     | '/api/public/jobs/tick'
     | '/api/public/badge/$owner/$name'
@@ -207,13 +295,21 @@ export interface FileRouteTypes {
     | '/calls'
     | '/community'
     | '/compare'
+    | '/cookies'
+    | '/disclaimer'
     | '/docs'
+    | '/followers'
     | '/graph'
+    | '/privacy'
+    | '/profile'
     | '/scanner'
     | '/screener'
+    | '/terms'
     | '/watchlist'
     | '/author/$login'
+    | '/qday/leaderboard'
     | '/sector/$name'
+    | '/qday/'
     | '/repo/$owner/$name'
     | '/api/public/jobs/tick'
     | '/api/public/badge/$owner/$name'
@@ -226,13 +322,21 @@ export interface RootRouteChildren {
   CallsRoute: typeof CallsRoute
   CommunityRoute: typeof CommunityRoute
   CompareRoute: typeof CompareRoute
+  CookiesRoute: typeof CookiesRoute
+  DisclaimerRoute: typeof DisclaimerRoute
   DocsRoute: typeof DocsRoute
+  FollowersRoute: typeof FollowersRoute
   GraphRoute: typeof GraphRoute
+  PrivacyRoute: typeof PrivacyRoute
+  ProfileRoute: typeof ProfileRoute
   ScannerRoute: typeof ScannerRoute
   ScreenerRoute: typeof ScreenerRoute
+  TermsRoute: typeof TermsRoute
   WatchlistRoute: typeof WatchlistRoute
   AuthorLoginRoute: typeof AuthorLoginRoute
+  QdayLeaderboardRoute: typeof QdayLeaderboardRoute
   SectorNameRoute: typeof SectorNameRoute
+  QdayIndexRoute: typeof QdayIndexRoute
   RepoOwnerNameRoute: typeof RepoOwnerNameRoute
   ApiPublicJobsTickRoute: typeof ApiPublicJobsTickRoute
   ApiPublicBadgeOwnerNameRoute: typeof ApiPublicBadgeOwnerNameRoute
@@ -282,6 +386,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CompareRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cookies': {
+      id: '/cookies'
+      path: '/cookies'
+      fullPath: '/cookies'
+      preLoaderRoute: typeof CookiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/disclaimer': {
+      id: '/disclaimer'
+      path: '/disclaimer'
+      fullPath: '/disclaimer'
+      preLoaderRoute: typeof DisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/docs': {
       id: '/docs'
       path: '/docs'
@@ -289,11 +407,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/followers': {
+      id: '/followers'
+      path: '/followers'
+      fullPath: '/followers'
+      preLoaderRoute: typeof FollowersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/graph': {
       id: '/graph'
       path: '/graph'
       fullPath: '/graph'
       preLoaderRoute: typeof GraphRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/scanner': {
@@ -310,6 +449,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ScreenerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/watchlist': {
       id: '/watchlist'
       path: '/watchlist'
@@ -322,6 +468,20 @@ declare module '@tanstack/react-router' {
       path: '/author/$login'
       fullPath: '/author/$login'
       preLoaderRoute: typeof AuthorLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/qday/': {
+      id: '/qday/'
+      path: '/qday'
+      fullPath: '/qday/'
+      preLoaderRoute: typeof QdayIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/qday/leaderboard': {
+      id: '/qday/leaderboard'
+      path: '/qday/leaderboard'
+      fullPath: '/qday/leaderboard'
+      preLoaderRoute: typeof QdayLeaderboardRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sector/$name': {
@@ -362,13 +522,21 @@ const rootRouteChildren: RootRouteChildren = {
   CallsRoute: CallsRoute,
   CommunityRoute: CommunityRoute,
   CompareRoute: CompareRoute,
+  CookiesRoute: CookiesRoute,
+  DisclaimerRoute: DisclaimerRoute,
   DocsRoute: DocsRoute,
+  FollowersRoute: FollowersRoute,
   GraphRoute: GraphRoute,
+  PrivacyRoute: PrivacyRoute,
+  ProfileRoute: ProfileRoute,
   ScannerRoute: ScannerRoute,
   ScreenerRoute: ScreenerRoute,
+  TermsRoute: TermsRoute,
   WatchlistRoute: WatchlistRoute,
   AuthorLoginRoute: AuthorLoginRoute,
+  QdayLeaderboardRoute: QdayLeaderboardRoute,
   SectorNameRoute: SectorNameRoute,
+  QdayIndexRoute: QdayIndexRoute,
   RepoOwnerNameRoute: RepoOwnerNameRoute,
   ApiPublicJobsTickRoute: ApiPublicJobsTickRoute,
   ApiPublicBadgeOwnerNameRoute: ApiPublicBadgeOwnerNameRoute,

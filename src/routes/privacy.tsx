@@ -1,0 +1,47 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+
+import { LegalPage, legalHead } from "@/components/legal";
+
+export const Route = createFileRoute("/privacy")({
+  head: () => legalHead("Privacy policy", "What FirstBlip collects, what it stores on your device and who else receives data."),
+  component: Privacy,
+});
+
+const A = "text-signal underline underline-offset-4";
+
+function Privacy() {
+  return (
+    <LegalPage
+      title="Privacy policy"
+      intro="FirstBlip can be browsed without an account. This page says what is collected when you visit, and what is stored when you sign in."
+      sections={[
+        { heading: "If you only browse", body: [
+          "No account is needed. Your watchlist and the builders you follow are saved in your own browser's storage, on your device, and are not sent to us until you sign in.",
+        ] },
+        { heading: "If you sign in", body: [
+          "You can sign in with Google or with Lovable. We receive your email address, display name and profile picture from the service you choose, and store them with your account. Your sign-in is kept in your browser's storage so you stay signed in.",
+          "With an account we also store your watchlist, the builders you follow, your votes and your discussion posts. Posts are public and shown with your display name and picture. Your email address is never shown.",
+          "Repositories you scan, and their scan results, are stored and shown publicly. They are not linked to your name.",
+        ] },
+        { heading: "Visit statistics", body: [
+          "We use Lovable's built-in analytics. It uses no cookies, stores nothing on your device, doesn't keep IP addresses and doesn't identify visitors.",
+          <>Lovable collects this data for us. <a href="https://lovable.dev/privacy" target="_blank" rel="noreferrer" className={A}>Lovable's privacy policy</a> explains how it handles it.</>,
+          "It records the pages visited, where visitors came from, their country, browser, operating system and device type, how long they stay, how fast pages load, errors, and which buttons and links are clicked. Detailed data is kept for 90 days and daily summaries for a year.",
+          "We record clicks and other actions for every visitor, unless your browser sends a Global Privacy Control signal. We count basic visit statistics for every visitor: pages visited, time on page, page speed and errors. This uses no cookies and doesn't identify you.",
+        ] },
+        { heading: "Others who receive data", body: [
+          "Hosting and database: the site, accounts and stored data run on Lovable's hosting and backend.",
+          "Google: if you sign in with Google, Google handles that sign-in. The site's fonts are loaded from Google Fonts, so your browser contacts Google, which sees your IP address and browser details.",
+          "GitHub: profile pictures of repositories and builders are loaded from GitHub, so your browser contacts GitHub, which sees your IP address and browser details. Links to GitHub, Gitpod and other sites take you to services with their own policies.",
+          "Repository data, Hacker News mentions and vulnerability lookups are fetched by our servers, not by your browser.",
+          "We do not sell your data and we show no advertising.",
+        ] },
+        { heading: "Your choices", body: [
+          "You can delete your own posts, remove your votes, and clear your watchlist and followed builders at any time. Signing out removes the sign-in from your browser. You can ask for your account and its data to be deleted by writing to the address under Contact below.",
+          <>Cookies and browser storage are listed in the <Link to="/cookies" className={A}>Cookie policy</Link>.</>,
+        ] },
+        { heading: "Changes", body: ["This policy changes when the site does, for example when new sign-in methods are added. The date at the top shows the latest version."] },
+      ]}
+    />
+  );
+}

@@ -1,6 +1,6 @@
 // Server-only: reads for builder profiles, rising builders, builder moves and the builder graph.
 // `repo_builders` is not readable from the browser, so these go through the admin client and return plain rows.
-import { hitRate, risingRatio } from "./builders";
+import { hitRate, risingRatio, type FollowerReading } from "./builders";
 import { loadAuthor } from "./radar.server";
 
 const admin = async () => (await import("@/integrations/supabase/client.server")).supabaseAdmin;
@@ -72,4 +72,11 @@ export async function loadGraph(): Promise<BuilderGraph> {
   const { data, error } = await (await admin()).rpc("builder_graph", { max_builders: 30 });
   if (error) console.error("Builder graph failed", error.message);
   return (data as unknown as BuilderGraph | null) ?? { builders: [], repos: [], links: [] };
+}
+
+/** Follower counts now and at each builder's first reading in the last 30 days. */
+export async function loadFollowerTrends(): Promise<FollowerReading[]> {
+  const { data, error } = await (await admin()).rpc("follower_trends", { max_rows: 200 });
+  if (error) console.error("Follower trends failed", error.message);
+  return (data as unknown as FollowerReading[] | null) ?? [];
 }

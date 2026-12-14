@@ -3,6 +3,7 @@
 import type { Json } from "@/integrations/supabase/types";
 import { CALL_MIN_CONFIDENCE, CALL_THRESHOLD, NOTABLE_FOLLOWERS, computeEarly, type Ext } from "./early";
 import { builderMove } from "./builders";
+import { runQday } from "./qday.server";
 import { LIST_COLS, daysAgo, gh, publicDb, runSweep, toRow, withSparks, type GhRepo } from "./radar.server";
 import { guessSector } from "./sectors";
 
@@ -268,6 +269,7 @@ export async function runSignals() {
 /** One named piece of work for the scheduler, which only waits a few seconds per call. */
 export async function runJob(job: string, part: number) {
   if (job === "readings") return { readings: await refreshReadings(part) };
+  if (job === "qday") return { qday: await runQday() };
   const sweep = await runSweep();
   const discovered = await discover();
   const enriched = await enrich();

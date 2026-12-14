@@ -104,3 +104,18 @@ export function layoutGraph(ids: string[], links: [string, string][], w = 1000, 
   }
   return new Map(ids.map((id, i) => [id, { x: Math.round(pos[i]!.x), y: Math.round(pos[i]!.y) }]));
 }
+
+export type FollowerReading = { login: string; followers: number; before: number; days: number };
+
+/**
+ * Followers trending: a builder counts only with readings on two different days and a gain above zero.
+ * Ranked by followers gained; `top` is everyone by size; `span` is the longest stretch of days compared.
+ */
+export function followerTrend(rows: FollowerReading[]) {
+  const trending = rows
+    .filter((r) => r.days >= 1 && r.followers > r.before)
+    .map((r) => ({ ...r, gain: r.followers - r.before }))
+    .sort((a, b) => b.gain - a.gain || b.followers - a.followers);
+  const top = [...rows].sort((a, b) => b.followers - a.followers || a.login.localeCompare(b.login));
+  return { trending, top, span: rows.reduce((m, r) => Math.max(m, r.days), 0) };
+}

@@ -3,6 +3,7 @@ import { z } from "zod";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { readScan, runScan } from "./pq.server";
+import { loadBoard } from "./qday.server";
 import { publicDb } from "./radar.server";
 
 const input = z.object({ owner: z.string().max(100), name: z.string().max(100) });
@@ -26,3 +27,6 @@ export const getRecentScans = createServerFn({ method: "GET" }).handler(async ()
     .limit(24);
   return data ?? [];
 });
+
+/** The Q-Day leaderboard: every listed library with its latest reading, ranked. Public. */
+export const getBoard = createServerFn({ method: "GET" }).handler(async () => loadBoard());

@@ -97,6 +97,10 @@ function ScannerPage() {
         {target ? <Link to="/scanner">Scanner</Link> : <span>Scanner</span>}
         {target ? <span>{target.owner}/{target.name}</span> : null}
       </Breadcrumbs>
+      <p className="label-mono mt-4 flex flex-wrap gap-x-5 gap-y-2">
+        <Link to="/qday" className="text-signal underline underline-offset-4">Q-Day clock: what this is about</Link>
+        <Link to="/qday/leaderboard" className="text-signal underline underline-offset-4">Readiness leaderboard</Link>
+      </p>
       <SectionLabel>Post-quantum scanner · free</SectionLabel>
       <h1 className="mt-2 max-w-4xl font-display text-4xl font-black uppercase leading-none sm:text-6xl">
         Will this repo survive <span className="text-hot">Q-day?</span>

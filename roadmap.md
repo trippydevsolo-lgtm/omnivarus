@@ -19,7 +19,7 @@
 - [x] Dossier: sticky section menu, breadcrumbs, 7D/30D/90D chart switch, anomaly radar, flat badge, Gitpod link
 - [x] Sparklines on repo rows, glow on hot repos, brighter nav, darker hero overlay
 - [x] Screenshot every page at phone, tablet, desktop and fix overflow
-- [ ] Owner to try once signed in: posting, voting, starting a scan (cannot be signed in from the build side)
+- [x] Owner tried signed in: posting, deleting and following work
 
 ## Polish round 2 (14 Dec)
 - [x] True black background and the old site's neon green
@@ -49,4 +49,14 @@
 - [x] Security: discussions table no longer readable by everyone; public room feed without account ids
 - [x] Builder graph: profiles (hit rate, tracked stars, sectors, recent launches), rising builders, builder moves feeding Early Signal, interactive graph, follow builders (device + account)
 - [ ] Builder graph data fills as the hourly job reads commits (16 repos an hour) — needs the update published
-- [ ] Q-Day readiness (not started): leaderboard of scans across the most-used crypto/auth/infra libraries per language, scanned gradually within GitHub limits; sector and language readiness scores; "Q-Day clock" explainer (harvest-now-decrypt-later, ML-KEM, ML-DSA); every score labelled a first-pass reading, not a security audit
+- [x] Q-Day readiness: leaderboard of hand-picked crypto/auth/infra libraries scanned one every 10 minutes (weekly re-read), language and category averages, Q-Day clock explainer; every score labelled a first-pass reading
+- [ ] Owner to confirm the hand-picked library list; averages are by language and category, not by the 23 radar sectors
+
+## Round 6 (14 Dec)
+- Owner tested: posting, deleting and following work. Signed-out follows stay device-saved and move to the account on sign-in.
+- [x] Followers trending page (builders by follower growth)
+- [x] Landing and docs cover everything added (Early Signal, Called it, Compare, Builders, community, scanner, Q-Day)
+- [x] Legal pages: Terms, Privacy, Cookies, Disclaimer (signals are not advice, scans are not audits, not affiliated with GitHub), linked in the footer
+- [x] User profile page, ready for GitHub sign-in owner verification later (not now)
+- [ ] Legal pages: operator name and governing law not stated; wording not reviewed by a lawyer (contact email added)
+- [ ] Followers trending shows growth only after builders are read on a second day

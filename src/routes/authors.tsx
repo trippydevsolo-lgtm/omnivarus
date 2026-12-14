@@ -46,6 +46,9 @@ function Authors() {
         <Link to="/graph" className="label-mono mt-6 inline-flex min-h-11 items-center border border-signal px-4 text-signal hover:bg-signal hover:text-primary-foreground">
           Open the builder graph
         </Link>
+        <Link to="/followers" className="label-mono ml-3 mt-6 inline-flex min-h-11 items-center border border-border px-4 hover:border-signal hover:text-signal">
+          Followers trending
+        </Link>
       </PageHeader>
 
       <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-2">

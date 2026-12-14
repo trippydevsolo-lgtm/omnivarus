@@ -85,6 +85,13 @@
       "when": 1797250839290,
       "tag": "0011_builder_graph_and_follows",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1797251927255,
+      "tag": "0012_builder_follower_readings",
+      "breakpoints": true
     }
   ]
 }

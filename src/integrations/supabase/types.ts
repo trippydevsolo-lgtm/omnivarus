@@ -14,6 +14,25 @@ export type Database = {
   }
   public: {
     Tables: {
+      builder_followers: {
+        Row: {
+          day: string
+          followers: number
+          login: string
+        }
+        ComputedFields: never
+        Insert: {
+          day?: string
+          followers: number
+          login: string
+        }
+        Update: {
+          day?: string
+          followers?: number
+          login?: string
+        }
+        Relationships: []
+      }
       calls: {
         Row: {
           called_at: string
@@ -500,6 +519,7 @@ export type Database = {
         Args: { calls: number; ok: boolean }
         Returns: undefined
       }
+      follower_trends: { Args: { max_rows?: number }; Returns: Json }
       ingest_counts: { Args: { payload: Json }; Returns: number }
       ingest_repos: { Args: { payload: Json }; Returns: number }
       radar_overview: { Args: Record<PropertyKey, never>; Returns: Json }

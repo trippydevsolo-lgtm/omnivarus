@@ -1,3 +1,4 @@
+import { UserRound } from "lucide-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useHydrated } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
@@ -103,6 +104,10 @@ function AccountControl() {
     );
   }
   return (
+    <>
+    <Link to="/profile" aria-label="Your profile" title={user.email ?? "Your profile"} className="inline-flex min-h-9 min-w-9 shrink-0 items-center justify-center border border-border text-muted-foreground transition-colors hover:border-signal hover:text-signal">
+      <UserRound className="size-4" aria-hidden="true" />
+    </Link>
     <button
       type="button"
       title={user.email ?? "Signed in"}
@@ -119,6 +124,7 @@ function AccountControl() {
       <span className="hidden sm:inline">Sign out</span>
       <span className="sr-only sm:hidden">Sign out</span>
     </button>
+    </>
   );
 }
 
@@ -273,7 +279,8 @@ export function SiteFooter() {
           </p>
           <p className="mt-3 max-w-md text-sm text-muted-foreground">
             Open-source signal, measured. Repository data comes from the public GitHub API. FirstBlip is an
-            independent project and is not affiliated with or endorsed by GitHub.
+            independent project and is not affiliated with or endorsed by GitHub. Signals are not advice and scans
+            are not security audits.
           </p>
         </div>
         <div>
@@ -283,7 +290,10 @@ export function SiteFooter() {
             <li><Link to="/calls" className="hover:text-foreground">Called it: track record</Link></li>
             <li><Link to="/authors" className="hover:text-foreground">Builders</Link></li>
             <li><Link to="/graph" className="hover:text-foreground">Builder graph</Link></li>
+            <li><Link to="/followers" className="hover:text-foreground">Followers trending</Link></li>
             <li><Link to="/scanner" className="hover:text-foreground">Post-quantum scanner</Link></li>
+            <li><Link to="/qday" className="hover:text-foreground">Q-Day clock</Link></li>
+            <li><Link to="/qday/leaderboard" className="hover:text-foreground">Q-Day leaderboard</Link></li>
             <li><Link to="/community" className="hover:text-foreground">Community</Link></li>
             <li><Link to="/compare" className="hover:text-foreground">Compare</Link></li>
             <li><Link to="/watchlist" className="hover:text-foreground">Watchlist</Link></li>
@@ -294,6 +304,14 @@ export function SiteFooter() {
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
             <li><Link to="/docs" className="hover:text-foreground">Methodology</Link></li>
             <li><Link to="/docs" hash="limitations" className="hover:text-foreground">Limitations</Link></li>
+            <li><Link to="/profile" className="hover:text-foreground">Your profile</Link></li>
+          </ul>
+          <p className="label-mono mt-6 text-signal">Legal</p>
+          <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+            <li><Link to="/terms" className="hover:text-foreground">Terms of use</Link></li>
+            <li><Link to="/privacy" className="hover:text-foreground">Privacy policy</Link></li>
+            <li><Link to="/cookies" className="hover:text-foreground">Cookie policy</Link></li>
+            <li><Link to="/disclaimer" className="hover:text-foreground">Disclaimer</Link></li>
           </ul>
         </div>
       </div>

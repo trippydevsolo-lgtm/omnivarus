@@ -12,7 +12,7 @@ export const Route = createFileRoute("/api/public/jobs/tick")({
         if (authFailure) return authFailure;
         const body = (await request.json().catch(() => ({}))) as { job?: string; part?: number };
         const part = Number.isInteger(body.part) && (body.part ?? 0) >= 0 && (body.part ?? 0) < READING_PARTS ? (body.part ?? 0) : 0;
-        const result = await runJob(body.job === "readings" ? "readings" : "signals", part);
+        const result = await runJob(body.job === "readings" || body.job === "qday" ? body.job : "signals", part);
         return Response.json({ ok: true, result });
       },
     },
