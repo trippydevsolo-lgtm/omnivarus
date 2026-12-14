@@ -43,3 +43,4 @@
 - [x] Hourly readings split into 8 quick scheduled slices; sweep is fallback only
 - [x] Compare: up to four repos, suggestions, reorder/remove, share link and image, verdicts, overlaid chart, dossier rows
 - [ ] Star-history backfill: blocked. GitHub's dated stargazer list answers 404 through the linked GitHub connection (REST and GraphQL), 401 without an account. Waiting on readings (first scores 21 Dec) unless the owner supplies a GitHub token that can read stargazers. Fork dates are readable but not backfilled (would not unlock the score alone).
+- [ ] Scheduled jobs not seen firing on their own (12:02 and 12:05 slices did not run, no server log lines); recheck after publishing

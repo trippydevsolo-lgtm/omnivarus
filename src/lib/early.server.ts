@@ -215,7 +215,7 @@ export async function runSignals() {
   // The steps that write whole batches of repos run one after another, never side by side.
   const discovered = await discover();
   let readings = 0;
-  for (let part = 0; part < READING_PARTS; part += 1) readings += await refreshReadings(part, 100 * 60); // fallback only: the hourly schedule normally gets there first
+  for (let part = 0; part < READING_PARTS; part += 1) readings += await refreshReadings(part, 65 * 60); // fallback only: the hourly schedule normally gets there first
   const enriched = await enrich();
   const scored = await recompute();
   return { discovered, readings, enriched, scored };
