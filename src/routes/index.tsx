@@ -53,8 +53,8 @@ const PIPELINE = [
 ] as const;
 
 const SIGNALS = [
-  ["BREAKOUT", "Momentum 25 or more", "Stars are arriving far faster than this repo's normal rate. The rare ones."],
-  ["CLIMBING", "Momentum 5 to 25", "Clearly accelerating. Worth a look before it gets loud."],
+  ["BREAKOUT", "Measured momentum 25 or more", "Recorded stars are arriving far faster than normal. Never given from an estimate."],
+  ["CLIMBING", "Momentum 5 or more", "Clearly accelerating. Worth a look before it gets loud."],
   ["STEADY", "Momentum under 5", "Healthy and predictable. Most of open source lives here."],
   ["COOLING", "Measured 24h drop", "Stars went down over a measured day. Never shown from an estimate."],
 ] as const;

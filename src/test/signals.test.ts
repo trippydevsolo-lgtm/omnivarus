@@ -20,14 +20,24 @@ describe("velocity labels", () => {
 });
 
 describe("signal labels", () => {
+  const est = { v1h: 0, v1h_measured: false, v24h: 0, v24h_measured: false, v7d: 0, v7d_measured: false };
   it("calls a repo cooling only when a measured 24h window fell", () => {
-    expect(classifySignal({ momentum: 40, v24h: -1, v24h_measured: true })).toBe("COOLING");
-    expect(classifySignal({ momentum: 40, v24h: -1, v24h_measured: false })).toBe("BREAKOUT");
+    expect(classifySignal({ ...est, momentum: 40, v24h: -1, v24h_measured: true })).toBe("COOLING");
+    expect(classifySignal({ ...est, momentum: 40, v24h: -1 })).toBe("CLIMBING");
   });
-  it("labels by momentum otherwise", () => {
-    expect(classifySignal({ momentum: 25, v24h: 2, v24h_measured: true })).toBe("BREAKOUT");
-    expect(classifySignal({ momentum: 5, v24h: 0, v24h_measured: false })).toBe("CLIMBING");
-    expect(classifySignal({ momentum: 4.9, v24h: 0, v24h_measured: false })).toBe("STEADY");
+  it("calls a repo a breakout only when measured windows alone reach 25", () => {
+    // 1.5 x 20 = 30 from a measured 24h window
+    expect(classifySignal({ ...est, momentum: 30, v24h: 20, v24h_measured: true })).toBe("BREAKOUT");
+    // 3 x 9 = 27 from a measured 1h window
+    expect(classifySignal({ ...est, momentum: 27, v1h: 9, v1h_measured: true })).toBe("BREAKOUT");
+    // the same numbers as estimates never make a breakout
+    expect(classifySignal({ ...est, momentum: 73.2, v1h: 0.6, v24h: 14.3, v7d: 100 })).toBe("CLIMBING");
+    // measured part is 3 x 2 = 6; the rest of the score is an estimated 7d window
+    expect(classifySignal({ ...est, momentum: 56, v1h: 2, v1h_measured: true, v7d: 100 })).toBe("CLIMBING");
+  });
+  it("labels climbing and steady by momentum", () => {
+    expect(classifySignal({ ...est, momentum: 5 })).toBe("CLIMBING");
+    expect(classifySignal({ ...est, momentum: 4.9 })).toBe("STEADY");
   });
 });
 

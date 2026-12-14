@@ -37,14 +37,34 @@ export function momentumScore(v1h: number, v24h: number, v7d: number): number {
 
 export type SignalLabel = "BREAKOUT" | "CLIMBING" | "STEADY" | "COOLING";
 
-/** Labels a repository's movement. Cooling needs a measured 24h window that went down. */
-export function classifySignal(r: {
-  momentum: number;
+/** Momentum counted from measured windows only; windows that are still estimates contribute nothing. */
+export function measuredMomentum(r: {
+  v1h: number;
+  v1h_measured: boolean;
   v24h: number;
   v24h_measured: boolean;
+  v7d: number;
+  v7d_measured: boolean;
+}): number {
+  return momentumScore(r.v1h_measured ? r.v1h : 0, r.v24h_measured ? r.v24h : 0, r.v7d_measured ? r.v7d : 0);
+}
+
+/**
+ * Labels a repository's movement. Cooling needs a measured 24h window that went down.
+ * Breakout needs measured growth: the measured windows alone must reach 25. A high score that
+ * rests on estimates is Climbing at most. (sector_breakdown in the database counts the same way.)
+ */
+export function classifySignal(r: {
+  momentum: number;
+  v1h: number;
+  v1h_measured: boolean;
+  v24h: number;
+  v24h_measured: boolean;
+  v7d: number;
+  v7d_measured: boolean;
 }): SignalLabel {
   if (r.v24h_measured && r.v24h < 0) return "COOLING";
-  if (r.momentum >= 25) return "BREAKOUT";
+  if (measuredMomentum(r) >= 25) return "BREAKOUT";
   if (r.momentum >= 5) return "CLIMBING";
   return "STEADY";
 }

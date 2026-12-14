@@ -53,7 +53,7 @@ const SECTIONS: { id: string; title: string; body: string[]; formula?: string }[
     id: "labels",
     title: "Signal labels",
     body: [
-      "BREAKOUT: momentum of 25 or more. CLIMBING: 5 or more. STEADY: below 5. COOLING: a measured 24-hour window in which stars went down. Cooling is never assigned from an estimate.",
+      "BREAKOUT: the measured velocity windows alone add up to 25 or more; windows that are still ≈ estimates count for nothing here, so a high score resting on estimates is Climbing at most. CLIMBING: momentum of 5 or more. STEADY: below 5. COOLING: a measured 24-hour window in which stars went down. Cooling is never assigned from an estimate.",
     ],
   },
   {

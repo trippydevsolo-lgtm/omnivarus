@@ -50,3 +50,4 @@ use the editor.
 - Breakpoints: phone under `md` (bottom tab bar, cards instead of tables, SwipeRow), tablet `md`–`xl` (nav row under the header, filters in a Sheet below `lg`), desktop `xl`+. Anything sticky or scroll-margined under the header uses `--header-h`. Why: the header height differs per breakpoint.
 - List rows carry `spark` (recent star counts) added by `withSparks` on the server; components take `RepoLike`, where it is optional. Why: one extra query per list, not one per row.
 - Colour: lime `signal` everywhere, `hot` only for breakouts and the Q-day accent, `warn` only for review flags; sector hues stay in the 95–220 band from `sectorHue`. Why: the owner wants a restrained palette.
+- Signal labels come only from `classifySignal` in `src/lib/signals.ts`; Breakout uses `measuredMomentum` (measured windows only), and `sector_breakdown` in SQL mirrors it. Why: the owner wants Breakout to mean recorded growth, and counts must match the badges.
