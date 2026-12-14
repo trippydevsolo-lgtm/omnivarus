@@ -1,0 +1,78 @@
+// Pure rules shared by pages and tests: license tiers, signal labels and number formatting.
+
+export type LicenseTier =
+  | "Permissive"
+  | "Weak copyleft"
+  | "Strong copyleft"
+  | "Source-available"
+  | "Unspecified";
+
+export const LICENSE_TIERS: readonly LicenseTier[] = [
+  "Permissive",
+  "Weak copyleft",
+  "Strong copyleft",
+  "Source-available",
+  "Unspecified",
+];
+
+const PERMISSIVE = /^(MIT|MIT-0|Apache-2\.0|BSD-.*|ISC|Unlicense|0BSD|CC0-1\.0|Zlib|BSL-1\.0|WTFPL)$/i;
+const WEAK = /^(LGPL-.*|MPL-.*|EPL-.*|CDDL-.*)$/i;
+const STRONG = /^(GPL-.*|AGPL-.*|OSL-.*|EUPL-.*)$/i;
+const SOURCE_AVAILABLE = /^(BUSL-.*|SSPL-.*|Elastic-.*|PolyForm-.*)$/i;
+
+/** First-pass grouping of a declared SPDX identifier. Not legal advice. */
+export function licenseTier(spdx: string | null | undefined): LicenseTier {
+  if (!spdx) return "Unspecified";
+  if (PERMISSIVE.test(spdx)) return "Permissive";
+  if (WEAK.test(spdx)) return "Weak copyleft";
+  if (STRONG.test(spdx)) return "Strong copyleft";
+  if (SOURCE_AVAILABLE.test(spdx)) return "Source-available";
+  return "Unspecified";
+}
+
+/** momentum = 3·v_1h + 1.5·v_24h + 0.5·v_7d (the database computes the stored value the same way). */
+export function momentumScore(v1h: number, v24h: number, v7d: number): number {
+  return 3 * v1h + 1.5 * v24h + 0.5 * v7d;
+}
+
+export type SignalLabel = "BREAKOUT" | "CLIMBING" | "STEADY" | "COOLING";
+
+/** Labels a repository's movement. Cooling needs a measured 24h window that went down. */
+export function classifySignal(r: {
+  momentum: number;
+  v24h: number;
+  v24h_measured: boolean;
+}): SignalLabel {
+  if (r.v24h_measured && r.v24h < 0) return "COOLING";
+  if (r.momentum >= 25) return "BREAKOUT";
+  if (r.momentum >= 5) return "CLIMBING";
+  return "STEADY";
+}
+
+/** Velocity as text. Estimates (no stored snapshot old enough yet) carry a ≈ prefix. */
+export function formatVelocity(value: number, measured: boolean): string {
+  const abs = Math.abs(value);
+  const digits = abs >= 100 ? 0 : abs >= 10 ? 1 : 2;
+  const sign = value > 0 ? "+" : value < 0 ? "−" : "";
+  return `${measured ? "" : "≈"}${sign}${abs.toFixed(digits)}%`;
+}
+
+export function formatCompact(n: number): string {
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(n >= 10_000_000 ? 0 : 1)}M`;
+  if (n >= 1_000) return `${(n / 1_000).toFixed(n >= 100_000 ? 0 : 1)}K`;
+  return String(Math.round(n));
+}
+
+/** Forks relative to stars, as a percentage. An audience-shape clue, not proof of use. */
+export function builderRatio(stars: number, forks: number): number {
+  return stars > 0 ? (forks / stars) * 100 : 0;
+}
+
+export function timeAgo(iso: string | null, now: number): string {
+  if (!iso) return "never";
+  const s = Math.max(0, Math.round((now - new Date(iso).getTime()) / 1000));
+  if (s < 60) return `${s}s ago`;
+  if (s < 3600) return `${Math.floor(s / 60)}m ago`;
+  if (s < 86400) return `${Math.floor(s / 3600)}h ago`;
+  return `${Math.floor(s / 86400)}d ago`;
+}

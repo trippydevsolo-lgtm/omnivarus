@@ -1,0 +1,43 @@
+import { queryOptions } from "@tanstack/react-query";
+
+import { getOverview, getRepo, getReposByNames, listRepos } from "./radar.functions";
+
+export const overviewQuery = queryOptions({
+  queryKey: ["radar", "overview"],
+  queryFn: () => getOverview(),
+  staleTime: 30_000,
+});
+
+export type ListParams = {
+  q: string;
+  sector: string;
+  lang: string;
+  sort: string;
+  asc: boolean;
+  page: number;
+  size?: number;
+};
+
+export const listQuery = (p: ListParams) =>
+  queryOptions({
+    queryKey: ["radar", "list", p],
+    queryFn: () => listRepos({ data: p }),
+    staleTime: 30_000,
+  });
+
+export const repoQuery = (owner: string, name: string) =>
+  queryOptions({
+    queryKey: ["radar", "repo", owner.toLowerCase(), name.toLowerCase()],
+    queryFn: () => getRepo({ data: { owner, name } }),
+    staleTime: 60_000,
+  });
+
+export const namesQuery = (names: string[]) =>
+  queryOptions({
+    queryKey: ["radar", "names", names],
+    queryFn: () => getReposByNames({ data: { names } }),
+    staleTime: 30_000,
+  });
+
+export type RepoRow = Awaited<ReturnType<typeof listRepos>>["rows"][number];
+export type RepoFull = NonNullable<Awaited<ReturnType<typeof getRepo>>>;
