@@ -39,3 +39,8 @@ use the editor.
 - Dark-only theme; colours come from tokens in `src/styles.css` (`signal`, `hot`, `ice`, `warn`, `surface`); sector colours via the `hue-bg` / `hue-text` utilities and `--hue`.
 - Auth: one `onAuthStateChange` listener in `__root.tsx` feeds `src/lib/session.ts`; components read `useSessionUser()`. All pages stay public; sign-in (`/auth`, Google + Lovable) only adds watchlist sync. Why: browsing must never require an account.
 - Watchlist goes through `useWatchlist()` only (device storage signed out, `watchlist_items` signed in, device list uploaded on sign-in).
+- Sectors live in `src/lib/sectors.ts`; a sector may have several GitHub queries and the sweep walks `SWEEP_TARGETS`. Why: adding a sector is one line and sweep rounds size themselves.
+- Repo details (`repos.details`) are versioned (`v`); `loadRepo` refetches when the version is old or the data is over a day old. Why: changing the shape must not break stored rows.
+- Dossier heuristics live in `src/lib/dossier.ts`, post-quantum rules (library list, score, grades, guide) in `src/lib/pq.ts`; both are pure and tested. Why: rules the owner cares about stay testable and out of components.
+- Post-quantum scans run only through `runScan` in `src/lib/pq.server.ts`, behind sign-in and the `claim_scan` gap, search one algorithm name per request (GitHub code search mishandles OR), and are stored in `pq_scans`. Why: GitHub code search allows 10 requests a minute for the whole app.
+- Community (messages, votes) is read and written from the browser client under RLS; the database stamps the author and enforces vote caps. Rooms are `repo:<owner/name lowercase>` and `sector:<name>`. Why: no server function can be tricked into posting as someone else.

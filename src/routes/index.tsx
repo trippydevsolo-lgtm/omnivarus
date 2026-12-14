@@ -21,12 +21,12 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "A live radar for open source. FirstBlip sweeps 20 developer sectors on GitHub, measures star velocity and ranks the repos gaining momentum right now.",
+          "A live radar for open source. FirstBlip sweeps 23 developer sectors on GitHub, measures star velocity and ranks the repos gaining momentum right now.",
       },
       { property: "og:title", content: "FirstBlip — see open-source breakouts before they trend" },
       {
         property: "og:description",
-        content: "A live radar for open source: 20 sectors, measured momentum, zero noise.",
+        content: "A live radar for open source: 23 sectors, measured momentum, zero noise.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -40,7 +40,7 @@ export const Route = createFileRoute("/")({
 });
 
 const PIPELINE = [
-  ["Discover", "Find candidates", "Sweep 20 sectors for fresh launches and established giants."],
+  ["Discover", "Find candidates", "Sweep 23 sectors for fresh launches and established giants."],
   ["Ingest", "Fetch live data", "Pull stars, forks, topics and licenses straight from GitHub."],
   ["Snapshot", "Record metrics", "Store timestamped counts so growth is measured, not guessed."],
   ["Analyse", "Compute signals", "Velocity over 1h, 24h and 7d windows, blended into momentum."],
@@ -52,7 +52,7 @@ const FAQ = [
   ["Is velocity always measured?", "No. A ≈ prefix marks an estimate from the repo's lifetime star rate. It is replaced by a measured value once FirstBlip holds a snapshot old enough for that window."],
   ["Does a high builder ratio prove production use?", "No. Forks relative to stars is an audience-shape clue only. Forks show copying activity, not verified usage."],
   ["Are license tiers legal advice?", "No. They are a first-pass grouping of the license each repository declares. Always read the actual license text and the terms of its dependencies."],
-  ["Is every GitHub repository tracked?", "No. FirstBlip keeps a discovery catalogue across 20 sectors. Any other public repository can be pulled in on demand from search or Compare."],
+  ["Is every GitHub repository tracked?", "No. FirstBlip keeps a discovery catalogue across 23 sectors. Any other public repository can be pulled in on demand from search or Compare."],
 ] as const;
 
 function Index() {
@@ -101,7 +101,7 @@ function Index() {
             The next breakout repo. <span className="text-muted-foreground">Before the rest of the world sees it.</span>
           </p>
           <p className="mt-5 max-w-xl text-base text-muted-foreground">
-            FirstBlip sweeps 20 developer sectors, records its own star snapshots and ranks what is actually
+            FirstBlip sweeps 23 developer sectors, records its own star snapshots and ranks what is actually
             accelerating — so you catch the signal while it is still a blip.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
@@ -218,7 +218,7 @@ function Index() {
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <SectionLabel>20-sector ecosystem</SectionLabel>
+            <SectionLabel>23-sector ecosystem</SectionLabel>
             <h2 className="mt-2 font-display text-3xl font-bold uppercase sm:text-5xl">Pick your band</h2>
           </div>
           <p className="label-mono text-muted-foreground">{overview.repos.toLocaleString("en-US")} repos tracked</p>

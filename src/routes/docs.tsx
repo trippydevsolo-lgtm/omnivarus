@@ -21,7 +21,7 @@ const SECTIONS: { id: string; title: string; body: string[]; formula?: string }[
     id: "data-source",
     title: "Data source",
     body: [
-      "All repository data comes from the official GitHub API. Each sweep searches a batch of the 20 sectors, alternating between fresh launches (created within the last year, over 250 stars) and established projects (over 3,000 stars, pushed within 30 days).",
+      "All repository data comes from the official GitHub API. Each sweep searches a batch of the 23 sectors, alternating between fresh launches (created within the last year, over 250 stars) and established projects (over 2,000 stars, pushed within 30 days).",
       "This is a broad discovery catalogue, not every repository on GitHub. Any other public repository is fetched on demand when you open or compare it. Stored data stays available if GitHub is slow or unreachable.",
     ],
   },
@@ -69,6 +69,30 @@ const SECTIONS: { id: string; title: string; body: string[]; formula?: string }[
     title: "License tiers",
     body: [
       "Each repository's declared SPDX identifier is grouped into Permissive, Weak copyleft, Strong copyleft, Source-available or Unspecified. This is a first pass, not legal advice.",
+    ],
+  },
+  {
+    id: "dossier",
+    title: "Repo dossier readings",
+    body: [
+      "Commits and maintainer concentration come from up to 100 of the latest default-branch commits in the last 90 days, so busy projects are a partial sample and bots are included. Star integrity counts three corroborating signals: a measured 24-hour star gain, at least one commit in 7 days, and a fork-to-star ratio of 2% or more. A low count is not evidence of manipulation.",
+      "The heartbeat rule flags measured star growth of 10% over 7 days or 5% over 24 hours when nothing has been pushed for 90 days. Setup time, quick-launch commands and root checks are read from the files at the top of the repository; they are estimates, not tested installs, and subfolders are not scanned. Details refresh at most once a day.",
+    ],
+  },
+  {
+    id: "post-quantum",
+    title: "Post-quantum scanner",
+    formula: "score = 100 − 20·vulnerable families − 5·classical libraries (max 20) + 25·ML-KEM + 25·ML-DSA + 10·PQC libraries (max 20)",
+    body: [
+      "A scan searches GitHub's code index for three quantum-vulnerable families (RSA, ECDSA / ECDH, Curve25519) and two post-quantum ones (ML-KEM / Kyber, ML-DSA / Dilithium), one algorithm name at a time, then matches the repository's dependency list against a list of known crypto libraries. The score is clamped to 0–100: 80 and above reads PQC-ready, 55 and above In transition, below that Not ready. With no public-key cryptography found there is no score.",
+      "Other risks come from the repository's published security advisories, the OSV database for pinned dependency versions (up to 500), the presence of a security policy and the date of the last push. Matching is by name: tests, comments and documentation count as hits, vendored code and indirect use can be missed, and GitHub only indexes the default branch. It is a triage aid, not an audit. Reports are kept for 24 hours and scans are spaced out to stay within GitHub's search allowance.",
+    ],
+  },
+  {
+    id: "community",
+    title: "Community",
+    body: [
+      "Every repository has a discussion and every sector has a room. Anyone can read; posting needs a sign-in, and you can delete your own posts. Community signals (Boost, Used in prod, Side project, Great docs, Setup friction) are self-reported by signed-in visitors — one per repository and kind per day, ten a day — and are shown as 7-day totals. They are opinions, never mixed into momentum.",
     ],
   },
   {

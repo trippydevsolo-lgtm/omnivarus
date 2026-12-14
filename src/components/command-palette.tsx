@@ -14,6 +14,8 @@ const PAGES = [
   { label: "Radar home", to: "/" },
   { label: "Screener", to: "/screener" },
   { label: "Trending authors", to: "/authors" },
+  { label: "Post-quantum scanner", to: "/scanner" },
+  { label: "Community", to: "/community" },
   { label: "Compare", to: "/compare" },
   { label: "Watchlist", to: "/watchlist" },
   { label: "Methodology", to: "/docs" },

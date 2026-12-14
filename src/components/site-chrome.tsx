@@ -17,6 +17,8 @@ const NAV = [
   { to: "/", label: "Radar" },
   { to: "/screener", label: "Screener" },
   { to: "/authors", label: "Authors" },
+  { to: "/scanner", label: "Scanner" },
+  { to: "/community", label: "Community" },
   { to: "/compare", label: "Compare" },
   { to: "/watchlist", label: "Watchlist" },
   { to: "/docs", label: "Method" },
@@ -128,7 +130,7 @@ export function SiteHeader() {
             FIRST<span className="text-signal">BLIP</span>
           </span>
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
           {NAV.map((n) => (
             <Link
               key={n.to}
@@ -154,7 +156,7 @@ export function SiteHeader() {
         </button>
         <AccountControl />
       </div>
-      <nav aria-label="Main mobile" className="flex overflow-x-auto border-t border-border px-2 md:hidden">
+      <nav aria-label="Main mobile" className="flex overflow-x-auto border-t border-border px-2 xl:hidden">
         {NAV.map((n) => (
           <Link
             key={n.to}
@@ -195,6 +197,8 @@ export function SiteFooter() {
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
             <li><Link to="/screener" className="hover:text-foreground">Screener</Link></li>
             <li><Link to="/authors" className="hover:text-foreground">Trending authors</Link></li>
+            <li><Link to="/scanner" className="hover:text-foreground">Post-quantum scanner</Link></li>
+            <li><Link to="/community" className="hover:text-foreground">Community</Link></li>
             <li><Link to="/compare" className="hover:text-foreground">Compare</Link></li>
             <li><Link to="/watchlist" className="hover:text-foreground">Watchlist</Link></li>
           </ul>

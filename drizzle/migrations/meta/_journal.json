@@ -36,6 +36,20 @@
       "when": 1797243259146,
       "tag": "0004_authors_and_sector_breakdowns",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797243835413,
+      "tag": "0005_community_and_pq_scans",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797244049561,
+      "tag": "0006_community_signals",
+      "breakpoints": true
     }
   ]
 }

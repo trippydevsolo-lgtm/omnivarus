@@ -2,6 +2,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
+import { Discussion, sectorRoom } from "@/components/community";
 import { hueStyle, RepoLine, SectionLabel } from "@/components/repo-bits";
 import { sectorQuery } from "@/lib/radar.queries";
 import { SECTOR_NAMES } from "@/lib/sectors";
@@ -141,6 +142,9 @@ function SectorPage() {
             </ul>
           </section>
         </div>
+      </div>
+      <div className="mt-16 max-w-3xl">
+        <Discussion room={sectorRoom(name)} title={`${name} room`} intro={`Talk about what is moving in ${name}: launches, breakouts, things to watch.`} />
       </div>
     </div>
   );

@@ -14,6 +14,70 @@ export type Database = {
   }
   public: {
     Tables: {
+      messages: {
+        Row: {
+          author_avatar: string | null
+          author_name: string
+          body: string
+          created_at: string
+          id: string
+          room: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_avatar?: string | null
+          author_name?: string
+          body: string
+          created_at?: string
+          id?: string
+          room: string
+          user_id?: string
+        }
+        Update: {
+          author_avatar?: string | null
+          author_name?: string
+          body?: string
+          created_at?: string
+          id?: string
+          room?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      pq_scans: {
+        Row: {
+          full_name: string
+          repo_id: number
+          result: NonNullable<Json>
+          scanned_at: string
+          score: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          full_name: string
+          repo_id: number
+          result: NonNullable<Json>
+          scanned_at?: string
+          score?: number | null
+        }
+        Update: {
+          full_name?: string
+          repo_id?: number
+          result?: NonNullable<Json>
+          scanned_at?: string
+          score?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pq_scans_repo_id_fkey"
+            columns: ["repo_id"]
+            isOneToOne: true
+            referencedRelation: "repos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       radar_state: {
         Row: {
           attempted_at: string
@@ -74,6 +138,34 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      repo_votes: {
+        Row: {
+          created_at: string
+          day: string
+          full_name: string
+          id: string
+          kind: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          day?: string
+          full_name: string
+          id?: string
+          kind: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          day?: string
+          full_name?: string
+          id?: string
+          kind?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       repos: {
         Row: {
@@ -172,6 +264,22 @@ export type Database = {
         }
         Relationships: []
       }
+      scan_state: {
+        Row: {
+          id: number
+          last_scan_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id: number
+          last_scan_at?: string
+        }
+        Update: {
+          id?: number
+          last_scan_at?: string
+        }
+        Relationships: []
+      }
       watchlist_items: {
         Row: {
           created_at: string
@@ -197,12 +305,20 @@ export type Database = {
     }
     Functions: {
       claim_refresh: { Args: { min_age_seconds: number }; Returns: number }
+      claim_scan: { Args: { min_gap_seconds: number }; Returns: boolean }
       finish_refresh: {
         Args: { calls: number; ok: boolean }
         Returns: undefined
       }
       ingest_repos: { Args: { payload: Json }; Returns: number }
       radar_overview: { Args: Record<PropertyKey, never>; Returns: Json }
+      repo_vote_counts: {
+        Args: { repo: string }
+        Returns: {
+          kind: string
+          votes: number
+        }[]
+      }
       sector_breakdown: { Args: { sector_name: string }; Returns: Json }
       trending_authors: { Args: { max_rows?: number }; Returns: Json }
     }

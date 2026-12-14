@@ -1,0 +1,211 @@
+import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useServerFn } from "@tanstack/react-start";
+import { ShieldCheck } from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
+import { z } from "zod";
+
+import { PqReport } from "@/components/pq-report";
+import { SectionLabel } from "@/components/repo-bits";
+import { startScan } from "@/lib/pq.functions";
+import { pqGrade } from "@/lib/pq";
+import { recentScansQuery, scanQuery } from "@/lib/pq.queries";
+import { useSessionUser } from "@/lib/session";
+
+const REPO_RE = /^([A-Za-z0-9_.-]{1,100})\/([A-Za-z0-9_.-]{1,100})$/;
+const parseRepo = (value: string | undefined) => {
+  const m = REPO_RE.exec((value ?? "").trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\/+$/, ""));
+  return m && m[1] && m[2] ? { owner: m[1], name: m[2] } : null;
+};
+
+export const Route = createFileRoute("/scanner")({
+  validateSearch: z.object({ repo: z.string().optional() }),
+  loaderDeps: ({ search }) => ({ repo: search.repo }),
+  loader: async ({ context, deps }) => {
+    const target = parseRepo(deps.repo);
+    const [recent, scan] = await Promise.all([
+      context.queryClient.ensureQueryData(recentScansQuery),
+      target ? context.queryClient.ensureQueryData(scanQuery(target.owner, target.name)) : null,
+    ]);
+    return { recent, scan };
+  },
+  head: () => ({
+    meta: [
+      { title: "Post-quantum scanner — is this repo ready for quantum-safe crypto? · FirstBlip" },
+      { name: "description", content: "Scan any public GitHub repository for RSA and elliptic-curve cryptography, check ML-KEM and ML-DSA support, and get a migration guide. Free." },
+      { property: "og:title", content: "Post-quantum scanner — FirstBlip" },
+      { property: "og:description", content: "Find quantum-vulnerable cryptography in a repository and what to replace it with." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
+  component: ScannerPage,
+  errorComponent: () => (
+    <p className="label-mono mx-auto max-w-7xl px-6 py-24 text-warn">The scanner could not load. Try again shortly.</p>
+  ),
+  notFoundComponent: () => <p className="label-mono mx-auto max-w-7xl px-6 py-24 text-warn">Not found.</p>,
+});
+
+const CHECKS = [
+  ["Vulnerable algorithms", "RSA, ECDSA / ECDH and Curve25519 in the repository's code and in its dependency list."],
+  ["PQC readiness score", "Whether the code already supports ML-KEM (FIPS 203) or ML-DSA (FIPS 204)."],
+  ["Migration guide", "A suggested replacement for every finding, in the order worth doing them."],
+  ["Other risks", "Published advisories, dependencies with known vulnerabilities, missing security policy, stale code."],
+] as const;
+
+function ScannerPage() {
+  const { repo } = Route.useSearch();
+  const loaded = Route.useLoaderData();
+  const navigate = Route.useNavigate();
+  const user = useSessionUser();
+  const qc = useQueryClient();
+  const target = parseRepo(repo);
+  const [input, setInput] = useState(repo ?? "");
+  const [formError, setFormError] = useState<string | null>(null);
+
+  const { data: recent } = useSuspenseQuery({ ...recentScansQuery, initialData: loaded.recent });
+  const { data: scan } = useQuery({
+    ...scanQuery(target?.owner ?? "", target?.name ?? ""),
+    enabled: target !== null,
+    initialData: loaded.scan,
+  });
+
+  const run = useServerFn(startScan);
+  const start = useMutation({
+    mutationFn: (t: { owner: string; name: string }) => run({ data: t }),
+    onSuccess: (outcome, t) => {
+      if (!("result" in outcome)) {
+        toast(
+          outcome.status === "busy"
+            ? "Another scan is running. Try again in about a minute."
+            : "GitHub didn't return that repository. Check the spelling; private repos can't be scanned.",
+        );
+      } else {
+        void qc.invalidateQueries({ queryKey: scanQuery(t.owner, t.name).queryKey });
+        void qc.invalidateQueries({ queryKey: recentScansQuery.queryKey });
+      }
+    },
+    onError: () => toast("The scan didn't finish. Please try again."),
+  });
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+      <SectionLabel>Post-quantum scanner · free</SectionLabel>
+      <h1 className="mt-2 max-w-4xl font-display text-4xl font-black uppercase sm:text-6xl">
+        Will this repo survive <span className="text-hot">Q-day?</span>
+      </h1>
+      <p className="mt-4 max-w-2xl text-muted-foreground">
+        Quantum computers will break RSA and elliptic-curve cryptography. Point the scanner at any public repository to see
+        where those algorithms appear, whether it already speaks ML-KEM or ML-DSA, and what to swap in.
+      </p>
+
+      <form
+        className="mt-8 grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_auto]"
+        onSubmit={(e) => {
+          e.preventDefault();
+          const next = parseRepo(input);
+          if (!next) {
+            setFormError("Enter a repository as owner/name, for example open-quantum-safe/liboqs.");
+            return;
+          }
+          setFormError(null);
+          void navigate({ search: { repo: `${next.owner}/${next.name}` } });
+        }}
+      >
+        <label htmlFor="scan-repo" className="sr-only">Repository (owner/name)</label>
+        <input
+          id="scan-repo"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          placeholder="owner/name"
+          autoComplete="off"
+          spellCheck={false}
+          aria-describedby={formError ? "scan-error" : undefined}
+          className="h-12 min-w-0 border border-border bg-surface px-4 font-mono outline-hidden focus-visible:border-signal"
+        />
+        <button type="submit" className="label-mono h-12 bg-signal px-6 font-bold text-primary-foreground">Open report</button>
+      </form>
+      {formError ? <p id="scan-error" role="alert" className="label-mono mt-2 text-warn">{formError}</p> : null}
+
+      {target ? (
+        <div className="mt-12">
+          {scan ? (
+            <>
+              <PqReport fullName={scan.fullName} score={scan.score} result={scan.result} scannedAt={scan.scannedAt} />
+              <div className="mt-8 flex flex-wrap gap-2">
+                <Link to="/repo/$owner/$name" params={target} className="label-mono border border-border px-4 py-2 hover:border-signal hover:text-signal">
+                  Open repo dossier
+                </Link>
+                {user ? (
+                  <button
+                    type="button"
+                    disabled={start.isPending}
+                    onClick={() => start.mutate(target)}
+                    className="label-mono border border-border px-4 py-2 text-muted-foreground hover:text-foreground disabled:opacity-50"
+                  >
+                    {start.isPending ? "Scanning…" : "Scan again"}
+                  </button>
+                ) : null}
+              </div>
+            </>
+          ) : (
+            <div className="border border-border bg-surface p-6 sm:p-10">
+              <ShieldCheck className="size-10 text-signal" aria-hidden="true" />
+              <h2 className="mt-4 break-words font-display text-2xl font-bold">{target.owner}/{target.name}</h2>
+              <p className="mt-2 max-w-xl text-muted-foreground">No report on file yet. A scan takes about ten seconds.</p>
+              {user ? (
+                <button
+                  type="button"
+                  disabled={start.isPending}
+                  onClick={() => start.mutate(target)}
+                  className="label-mono mt-6 bg-signal px-6 py-3 font-bold text-primary-foreground disabled:opacity-60"
+                >
+                  {start.isPending ? "Scanning…" : "Run scan"}
+                </button>
+              ) : (
+                <p className="mt-6 text-sm text-muted-foreground">
+                  Reports are free to read. <Link to="/auth" className="text-signal underline underline-offset-4">Sign in</Link> to run a new scan
+                  — scans share a limited GitHub search allowance.
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+      ) : (
+        <ul className="mt-12 grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+          {CHECKS.map(([title, text], i) => (
+            <li key={title} className="bg-background p-6">
+              <p className="label-mono text-signal">{String(i + 1).padStart(2, "0")}</p>
+              <h2 className="mt-2 font-display text-lg font-bold">{title}</h2>
+              <p className="mt-2 text-sm text-muted-foreground">{text}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <section className="mt-16">
+        <SectionLabel>Latest reports</SectionLabel>
+        {recent.length === 0 ? (
+          <p className="label-mono mt-4 text-muted-foreground">No reports yet. Yours could be the first.</p>
+        ) : (
+          <ul className="mt-4 grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+            {recent.map((r) => (
+              <li key={r.full_name} className="bg-background">
+                <Link to="/scanner" search={{ repo: r.full_name }} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 p-4 hover:bg-accent">
+                  <span className="min-w-0">
+                    <span className="block truncate font-mono text-sm">{r.full_name}</span>
+                    <span className="label-mono text-muted-foreground">{pqGrade(r.score)}</span>
+                  </span>
+                  <span className={`font-display text-2xl font-bold tabular-nums ${r.score === null ? "text-muted-foreground" : r.score >= 80 ? "text-signal" : r.score >= 55 ? "text-warn" : "text-hot"}`}>
+                    {r.score ?? "—"}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </div>
+  );
+}

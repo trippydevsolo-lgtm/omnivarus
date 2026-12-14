@@ -2,7 +2,7 @@
 import { createClient } from "@supabase/supabase-js";
 
 import type { Database, Json } from "@/integrations/supabase/types";
-import { SECTORS } from "./sectors";
+import { SWEEP_TARGETS } from "./sectors";
 
 export const LIST_COLS =
   "id, full_name, owner, name, avatar_url, description, language, topics, license, sector, stars, forks, open_issues, repo_created_at, pushed_at, fetched_at, v1h, v24h, v7d, v1h_measured, v24h_measured, v7d_measured, gain_24h, momentum, stars_per_day" as const;
@@ -44,7 +44,7 @@ type GhRepo = {
 };
 
 // Uses the owner's GitHub connection when linked; otherwise GitHub's lower public limits apply.
-async function gh<T>(path: string): Promise<T | null> {
+export async function gh<T>(path: string): Promise<T | null> {
   const lovableKey = process.env["LOVABLE_API_KEY"];
   const connectionKey = process.env["GITHUB_API_KEY"];
   const viaGateway = Boolean(lovableKey && connectionKey);
@@ -70,7 +70,7 @@ async function gh<T>(path: string): Promise<T | null> {
   }
 }
 
-function toRow(r: GhRepo, sector: string | null) {
+export function toRow(r: GhRepo, sector: string | null) {
   return {
     id: r.id,
     full_name: r.full_name,
@@ -93,7 +93,7 @@ function toRow(r: GhRepo, sector: string | null) {
 }
 
 const BATCH = 4; // sectors per sweep: stays under GitHub's public search limit
-const STEPS_PER_ROUND = Math.ceil(SECTORS.length / BATCH);
+const STEPS_PER_ROUND = Math.ceil(SWEEP_TARGETS.length / BATCH);
 /** Sweeps needed before every sector has both its fresh and its established repos. */
 export const SEED_STEPS = STEPS_PER_ROUND * 2;
 
@@ -119,17 +119,17 @@ export async function runSweep(): Promise<{ ran: boolean; stored: number }> {
   try {
     const start = (step % STEPS_PER_ROUND) * BATCH;
     const established = Math.floor(step / STEPS_PER_ROUND) % 2 === 1;
-    const batch = SECTORS.slice(start, start + BATCH);
+    const batch = SWEEP_TARGETS.slice(start, start + BATCH);
     const results = await Promise.all(
       batch.map(async (s) => {
         const q = established
-          ? `${s.query} stars:>3000 pushed:>${daysAgo(30)}`
+          ? `${s.query} stars:>2000 pushed:>${daysAgo(30)}`
           : `${s.query} stars:>250 created:>${daysAgo(365)}`;
         calls += 1;
         const data = await gh<{ items: GhRepo[] }>(
           `/search/repositories?q=${encodeURIComponent(q)}&sort=stars&order=desc&per_page=${established ? 40 : 60}`,
         );
-        return (data?.items ?? []).map((r) => toRow(r, s.name));
+        return (data?.items ?? []).map((r) => toRow(r, s.sector));
       }),
     );
     const rows = results.flat();
@@ -152,11 +152,77 @@ const NAME_RE = /^[A-Za-z0-9_.-]{1,100}$/;
 const escapeLike = (s: string) => s.replace(/[\\%_]/g, (c) => `\\${c}`);
 
 export type RepoDetails = {
-  contributors: { login: string; avatar_url: string; contributions: number }[];
+  v: 2;
   languages: { name: string; bytes: number }[];
+  /** Up to 100 latest default-branch commits from the last 90 days. */
+  commits: {
+    sampled: number;
+    in7d: number;
+    /** True when the 100-commit sample ends inside the 7-day window, so in7d is a minimum. */
+    capped7d: boolean;
+    authors: { login: string; avatar_url: string | null; count: number }[];
+  };
+  root: { path: string; type: "file" | "dir" }[];
+  workflows: number;
+  dependabot: boolean;
+  securityPolicy: boolean;
+  owner: { type: string; since: string | null } | null;
 };
 
-/** A repository with its snapshots. Unknown repositories are fetched from GitHub on demand. */
+type GhCommit = {
+  commit: { author: { name: string; date: string } | null };
+  author: { login: string; avatar_url: string } | null;
+};
+type GhEntry = { name: string; type: string };
+
+async function fetchDetails(fullName: string, owner: string): Promise<RepoDetails | null> {
+  const since = new Date(Date.now() - 90 * 86_400_000).toISOString();
+  const [languages, commits, tree, dotGithub, workflows, user] = await Promise.all([
+    gh<Record<string, number>>(`/repos/${fullName}/languages`),
+    gh<GhCommit[]>(`/repos/${fullName}/commits?since=${since}&per_page=100`),
+    gh<{ tree: { path: string; type: string }[] }>(`/repos/${fullName}/git/trees/HEAD`),
+    gh<GhEntry[]>(`/repos/${fullName}/contents/.github`),
+    gh<GhEntry[]>(`/repos/${fullName}/contents/.github/workflows`),
+    gh<{ type: string; created_at: string }>(`/users/${owner}`),
+  ]);
+  if (!languages || !tree) return null;
+  const weekAgo = Date.now() - 7 * 86_400_000;
+  const list = commits ?? [];
+  const byAuthor = new Map<string, { login: string; avatar_url: string | null; count: number }>();
+  let in7d = 0;
+  for (const c of list) {
+    const login = c.author?.login ?? c.commit.author?.name ?? "unknown";
+    const entry = byAuthor.get(login) ?? { login, avatar_url: c.author?.avatar_url ?? null, count: 0 };
+    entry.count += 1;
+    byAuthor.set(login, entry);
+    if (c.commit.author && new Date(c.commit.author.date).getTime() >= weekAgo) in7d += 1;
+  }
+  const root = tree.tree.slice(0, 80).map((e) => ({
+    path: e.path,
+    type: e.type === "tree" ? ("dir" as const) : ("file" as const),
+  }));
+  const gitHubDir = (dotGithub ?? []).map((e) => e.name.toLowerCase());
+  return {
+    v: 2,
+    languages: Object.entries(languages)
+      .map(([n, bytes]) => ({ name: n, bytes }))
+      .slice(0, 8),
+    commits: {
+      sampled: list.length,
+      in7d,
+      capped7d: list.length === 100 && in7d === 100,
+      authors: [...byAuthor.values()].sort((x, y) => y.count - x.count).slice(0, 8),
+    },
+    root,
+    workflows: (workflows ?? []).filter((e) => /\.ya?ml$/i.test(e.name)).length,
+    dependabot: gitHubDir.some((n) => n === "dependabot.yml" || n === "dependabot.yaml" || n === "renovate.json"),
+    securityPolicy:
+      gitHubDir.includes("security.md") || root.some((e) => e.path.toLowerCase() === "security.md"),
+    owner: user ? { type: user.type, since: user.created_at } : null,
+  };
+}
+
+/** A repository with its snapshots and context. Unknown repositories are fetched from GitHub on demand. */
 export async function loadRepo(owner: string, name: string) {
   if (!NAME_RE.test(owner) || !NAME_RE.test(name)) return null;
   const db = publicDb();
@@ -177,28 +243,15 @@ export async function loadRepo(owner: string, name: string) {
     if (!repo) return null;
   }
 
-  let details = repo.details as RepoDetails | null;
+  const cached = repo.details as { v?: number } | null;
+  let details = cached?.v === 2 ? (cached as RepoDetails) : null;
   const age = repo.details_fetched_at
     ? Date.now() - new Date(repo.details_fetched_at).getTime()
     : Infinity;
-  if (age > 86_400_000) {
-    const [contributors, languages] = await Promise.all([
-      gh<{ login: string; avatar_url: string; contributions: number }[]>(
-        `/repos/${repo.full_name}/contributors?per_page=8`,
-      ),
-      gh<Record<string, number>>(`/repos/${repo.full_name}/languages`),
-    ]);
-    if (contributors && languages) {
-      details = {
-        contributors: contributors.map((c) => ({
-          login: c.login,
-          avatar_url: c.avatar_url,
-          contributions: c.contributions,
-        })),
-        languages: Object.entries(languages)
-          .map(([n, bytes]) => ({ name: n, bytes }))
-          .slice(0, 8),
-      };
+  if (!details || age > 86_400_000) {
+    const next = await fetchDetails(repo.full_name, repo.owner);
+    if (next) {
+      details = next;
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       await supabaseAdmin
         .from("repos")
@@ -207,13 +260,39 @@ export async function loadRepo(owner: string, name: string) {
     }
   }
 
-  const { data: snapshots } = await db
-    .from("repo_snapshots")
-    .select("taken_at, stars, forks")
-    .eq("repo_id", repo.id)
-    .order("taken_at", { ascending: true })
-    .limit(600);
+  const [snapshots, siblings, alternatives, scan] = await Promise.all([
+    db
+      .from("repo_snapshots")
+      .select("taken_at, stars, forks")
+      .eq("repo_id", repo.id)
+      .order("taken_at", { ascending: true })
+      .limit(600),
+    db.from("repos").select("stars").eq("owner", repo.owner).neq("id", repo.id).limit(200),
+    // A repo pulled in on demand has no sector, so it has no sector rivals.
+    db
+      .from("repos")
+      .select(LIST_COLS)
+      .eq("sector", repo.sector ?? "")
+      .neq("id", repo.id)
+      .order("stars_per_day", { ascending: false })
+      .limit(5),
+    db.from("pq_scans").select("score, scanned_at").eq("repo_id", repo.id).maybeSingle(),
+  ]);
 
+  const points = snapshots.data ?? [];
+  const dayAgo = Date.now() - 86_400_000;
+  const base = [...points].reverse().find((p) => new Date(p.taken_at).getTime() <= dayAgo);
   const { details: _d, details_fetched_at: _f, ...rest } = repo;
-  return { ...rest, details, snapshots: snapshots ?? [] };
+  return {
+    ...rest,
+    details,
+    snapshots: points,
+    forkGain24h: base ? repo.forks - base.forks : null,
+    ownerRepos: {
+      count: siblings.data?.length ?? 0,
+      stars: (siblings.data ?? []).reduce((sum, r) => sum + r.stars, 0),
+    },
+    alternatives: alternatives.data ?? [],
+    scan: scan.data ?? null,
+  };
 }

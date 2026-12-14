@@ -12,8 +12,10 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthorsRouteImport } from './routes/authors'
+import { Route as CommunityRouteImport } from './routes/community'
 import { Route as CompareRouteImport } from './routes/compare'
 import { Route as DocsRouteImport } from './routes/docs'
+import { Route as ScannerRouteImport } from './routes/scanner'
 import { Route as ScreenerRouteImport } from './routes/screener'
 import { Route as WatchlistRouteImport } from './routes/watchlist'
 import { Route as SectorNameRouteImport } from './routes/sector.$name'
@@ -35,6 +37,11 @@ const AuthorsRoute = AuthorsRouteImport.update({
   path: '/authors',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CommunityRoute = CommunityRouteImport.update({
+  id: '/community',
+  path: '/community',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CompareRoute = CompareRouteImport.update({
   id: '/compare',
   path: '/compare',
@@ -43,6 +50,11 @@ const CompareRoute = CompareRouteImport.update({
 const DocsRoute = DocsRouteImport.update({
   id: '/docs',
   path: '/docs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScannerRoute = ScannerRouteImport.update({
+  id: '/scanner',
+  path: '/scanner',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ScreenerRoute = ScreenerRouteImport.update({
@@ -75,8 +87,10 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/authors': typeof AuthorsRoute
+  '/community': typeof CommunityRoute
   '/compare': typeof CompareRoute
   '/docs': typeof DocsRoute
+  '/scanner': typeof ScannerRoute
   '/screener': typeof ScreenerRoute
   '/watchlist': typeof WatchlistRoute
   '/sector/$name': typeof SectorNameRoute
@@ -87,8 +101,10 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/authors': typeof AuthorsRoute
+  '/community': typeof CommunityRoute
   '/compare': typeof CompareRoute
   '/docs': typeof DocsRoute
+  '/scanner': typeof ScannerRoute
   '/screener': typeof ScreenerRoute
   '/watchlist': typeof WatchlistRoute
   '/sector/$name': typeof SectorNameRoute
@@ -100,8 +116,10 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/authors': typeof AuthorsRoute
+  '/community': typeof CommunityRoute
   '/compare': typeof CompareRoute
   '/docs': typeof DocsRoute
+  '/scanner': typeof ScannerRoute
   '/screener': typeof ScreenerRoute
   '/watchlist': typeof WatchlistRoute
   '/sector/$name': typeof SectorNameRoute
@@ -114,8 +132,10 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/authors'
+    | '/community'
     | '/compare'
     | '/docs'
+    | '/scanner'
     | '/screener'
     | '/watchlist'
     | '/sector/$name'
@@ -126,8 +146,10 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/authors'
+    | '/community'
     | '/compare'
     | '/docs'
+    | '/scanner'
     | '/screener'
     | '/watchlist'
     | '/sector/$name'
@@ -138,8 +160,10 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/authors'
+    | '/community'
     | '/compare'
     | '/docs'
+    | '/scanner'
     | '/screener'
     | '/watchlist'
     | '/sector/$name'
@@ -151,8 +175,10 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRoute
   AuthorsRoute: typeof AuthorsRoute
+  CommunityRoute: typeof CommunityRoute
   CompareRoute: typeof CompareRoute
   DocsRoute: typeof DocsRoute
+  ScannerRoute: typeof ScannerRoute
   ScreenerRoute: typeof ScreenerRoute
   WatchlistRoute: typeof WatchlistRoute
   SectorNameRoute: typeof SectorNameRoute
@@ -183,6 +209,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthorsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/community': {
+      id: '/community'
+      path: '/community'
+      fullPath: '/community'
+      preLoaderRoute: typeof CommunityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/compare': {
       id: '/compare'
       path: '/compare'
@@ -195,6 +228,13 @@ declare module '@tanstack/react-router' {
       path: '/docs'
       fullPath: '/docs'
       preLoaderRoute: typeof DocsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scanner': {
+      id: '/scanner'
+      path: '/scanner'
+      fullPath: '/scanner'
+      preLoaderRoute: typeof ScannerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/screener': {
@@ -239,8 +279,10 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRoute,
   AuthorsRoute: AuthorsRoute,
+  CommunityRoute: CommunityRoute,
   CompareRoute: CompareRoute,
   DocsRoute: DocsRoute,
+  ScannerRoute: ScannerRoute,
   ScreenerRoute: ScreenerRoute,
   WatchlistRoute: WatchlistRoute,
   SectorNameRoute: SectorNameRoute,

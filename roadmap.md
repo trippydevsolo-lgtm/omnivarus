@@ -6,7 +6,8 @@
 - [x] Hero shows a real example breakout repo; no loading/error first impression
 - [x] Trending authors page
 - [x] Deeper sector breakdown pages
-- [ ] More infrastructure and security sectors — owner to confirm which
-- [ ] Community: chat / discussion per repo and sector — needs the owner's choice of format
-- [ ] Post-quantum encryption readiness scanner (free now, premium later) — needs scoping with the owner
 - Tip jar: skipped at the owner's request (wallets lost)
+- [x] Security sectors added (Supply Chain, AppSec & Scanners, Identity & Crypto; Cloud/DevOps widened)
+- [x] Discussions on each repo page and a room for each sector, plus community signals
+- [x] Post-quantum scanner
+- [x] Repo dossier rebuilt from the original's data points (owner pasted the old dossier)
