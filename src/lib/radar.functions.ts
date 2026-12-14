@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
-import { LIST_COLS, SEED_STEPS, loadRepo, publicDb, runSweep } from "./radar.server";
+import { LIST_COLS, SEED_STEPS, loadAuthor, loadRepo, publicDb, runSweep, withSparks } from "./radar.server";
 
 export type Overview = {
   repos: number;
@@ -36,8 +36,8 @@ export const getOverview = createServerFn({ method: "GET" }).handler(async () =>
   if (overview.error) throw new Error("Catalogue unavailable");
   return {
     overview: { ...(overview.data as unknown as Omit<Overview, "seedSteps">), seedSteps: SEED_STEPS },
-    top: top.data ?? [],
-    fresh: fresh.data ?? [],
+    top: await withSparks(top.data ?? []),
+    fresh: await withSparks(fresh.data ?? []),
   };
 });
 
@@ -76,7 +76,7 @@ export const listRepos = createServerFn({ method: "GET" })
       console.error(error);
       return { rows: [], total: 0, page, size };
     }
-    return { rows: rows ?? [], total: count ?? 0, page, size };
+    return { rows: await withSparks(rows ?? []), total: count ?? 0, page, size };
   });
 
 const repoInput = z.object({ owner: z.string().max(100), name: z.string().max(100) });
@@ -94,7 +94,7 @@ export const getReposByNames = createServerFn({ method: "GET" })
       .select(LIST_COLS)
       .in("full_name", data.names)
       .order("momentum", { ascending: false });
-    return rows ?? [];
+    return withSparks(rows ?? []);
   });
 
 /** Runs one sweep when the stored data is stale. Safe to call often: a lease lets one caller through. */
@@ -144,5 +144,9 @@ export const getSector = createServerFn({ method: "GET" })
         .limit(10),
     ]);
     if (breakdown.error) throw new Error("Sector unavailable");
-    return { breakdown: breakdown.data as unknown as SectorBreakdown, top: top.data ?? [] };
+    return { breakdown: breakdown.data as unknown as SectorBreakdown, top: await withSparks(top.data ?? []) };
   });
+
+export const getAuthor = createServerFn({ method: "GET" })
+  .inputValidator((d) => z.object({ login: z.string().max(100) }).parse(d))
+  .handler(async ({ data }) => loadAuthor(data.login));

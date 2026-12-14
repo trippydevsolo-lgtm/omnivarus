@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
 
+import { Breadcrumbs, PageHeader, StateBox } from "@/components/kit";
 import { RepoLine, SectionLabel, WatchButton } from "@/components/repo-bits";
 import { useWatchlist } from "@/hooks/use-watchlist";
 import { namesQuery } from "@/lib/radar.queries";
@@ -27,11 +28,12 @@ function Watchlist() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
-      <SectionLabel>Tracked contacts</SectionLabel>
-      <h1 className="mt-2 font-display text-4xl font-black uppercase sm:text-6xl">Watchlist</h1>
-      <p className="mt-4 text-muted-foreground">
-        {synced ? "Synced to your account. Ranked by momentum." : "Saved on this device. Ranked by momentum."}
-      </p>
+      <PageHeader
+        crumbs={<Breadcrumbs><Link to="/">Radar</Link><span>Watchlist</span></Breadcrumbs>}
+        label="Tracked contacts"
+        title="Watchlist"
+        intro={synced ? "Synced to your account. Ranked by momentum." : "Saved on this device. Ranked by momentum."}
+      />
       {hydrated && !synced ? (
         <p className="mt-2 text-sm text-muted-foreground">
           <Link to="/auth" className="text-signal hover:underline">Sign in</Link> to keep it on every device.
@@ -39,7 +41,7 @@ function Watchlist() {
       ) : null}
 
       {!hydrated || loading ? (
-        <p className="label-mono mt-10 text-muted-foreground">Loading watchlist…</p>
+        <StateBox kind="loading" className="mt-10">Loading watchlist…</StateBox>
       ) : sorted.length === 0 ? (
         <div className="mt-10 border border-dashed border-border p-10 text-center">
           <p className="font-display text-xl font-bold">Nothing on watch yet</p>
@@ -47,11 +49,11 @@ function Watchlist() {
           <Link to="/screener" className="label-mono mt-6 inline-block bg-signal px-5 py-3 font-bold text-primary-foreground">Open the screener</Link>
         </div>
       ) : isPending ? (
-        <p className="label-mono mt-10 text-muted-foreground">Scanning {sorted.length} contacts…</p>
+        <StateBox kind="loading" className="mt-10">Scanning {sorted.length} contacts…</StateBox>
       ) : (
         <div className="mt-10 border border-border">
           {(data ?? []).map((repo, i) => (
-            <div key={repo.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center border-b border-border last:border-b-0">
+            <div key={repo.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center border-b border-border last:border-b-0 [&>div:first-child]:border-b-0">
               <RepoLine repo={repo} rank={i + 1} />
               <div className="px-3"><WatchButton fullName={repo.full_name} /></div>
             </div>

@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import { toast } from "sonner";
 
 import { useWatchlist } from "@/hooks/use-watchlist";
-import type { RepoRow } from "@/lib/radar.queries";
+import type { RepoLike } from "@/lib/radar.queries";
 import { sectorHue } from "@/lib/sectors";
 import { classifySignal, formatCompact, formatVelocity } from "@/lib/signals";
 import { cn } from "@/lib/utils";
@@ -33,7 +33,7 @@ const SIGNAL_STYLES = {
   COOLING: "border-ice text-ice",
 } as const;
 
-export function SignalBadge({ repo, className }: { repo: RepoRow; className?: string }) {
+export function SignalBadge({ repo, className }: { repo: RepoLike; className?: string }) {
   const label = classifySignal(repo);
   return (
     <span className={cn("label-mono inline-block border px-1.5 py-0.5", SIGNAL_STYLES[label], className)}>
@@ -89,22 +89,39 @@ export function WatchButton({ fullName, withLabel }: { fullName: string; withLab
   );
 }
 
-/** One ranked repository line: used for top lists on the home page and the watchlist. */
-export function RepoLine({ repo, rank }: { repo: RepoRow; rank?: number }) {
+/** Tiny trend line from a row's recent star counts. A flat dashed line means readings are still building. */
+export function Spark({ points, hot, className }: { points: number[] | undefined; hot?: boolean; className?: string }) {
+  const pts = points ?? [];
+  const min = Math.min(...pts);
+  const max = Math.max(...pts);
+  const w = 64;
+  const h = 20;
+  if (pts.length < 2 || max === min) {
+    return (
+      <svg viewBox={`0 0 ${w} ${h}`} className={cn("h-5 w-16 shrink-0", className)} role="img" aria-label="Trend warming up">
+        <line x1="0" y1={h / 2} x2={w} y2={h / 2} className="stroke-border" strokeWidth="1.5" strokeDasharray="3 3" />
+      </svg>
+    );
+  }
+  const coords = pts.map((v, i) => `${((i / (pts.length - 1)) * w).toFixed(1)},${(h - 2 - ((v - min) / (max - min)) * (h - 4)).toFixed(1)}`);
   return (
-    <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 border-b border-border px-4 py-3 last:border-b-0">
+    <svg viewBox={`0 0 ${w} ${h}`} className={cn("h-5 w-16 shrink-0", className)} role="img" aria-label={`Recent stars: ${min.toLocaleString("en-US")} to ${max.toLocaleString("en-US")}`}>
+      <polyline points={coords.join(" ")} fill="none" className={hot ? "stroke-hot" : "stroke-signal"} strokeWidth="1.5" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** One ranked repository line: used for top lists everywhere. Breakouts glow. */
+export function RepoLine({ repo, rank }: { repo: RepoLike; rank?: number }) {
+  const hot = classifySignal(repo) === "BREAKOUT";
+  return (
+    <div className={cn("grid grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-3 border-b border-border bg-background px-4 py-3 last:border-b-0", hot && "hot-row")}>
       {rank !== undefined ? (
-        <span className="font-display text-lg text-muted-foreground tabular-nums">
-          {String(rank).padStart(2, "0")}
-        </span>
+        <span className="num w-7 text-lg text-muted-foreground">{String(rank).padStart(2, "0")}</span>
       ) : (
         <span />
       )}
-      <Link
-        to="/repo/$owner/$name"
-        params={{ owner: repo.owner, name: repo.name }}
-        className="group min-w-0"
-      >
+      <Link to="/repo/$owner/$name" params={{ owner: repo.owner, name: repo.name }} className="group min-w-0">
         <span className="flex min-w-0 items-center gap-2">
           {repo.avatar_url ? (
             <img src={`${repo.avatar_url}&s=48`} alt="" width={20} height={20} loading="lazy" className="size-5 shrink-0" />
@@ -119,10 +136,51 @@ export function RepoLine({ repo, rank }: { repo: RepoRow; rank?: number }) {
           <span className="label-mono text-muted-foreground">★ {formatCompact(repo.stars)}</span>
         </span>
       </Link>
+      <Spark points={repo.spark} hot={hot} className="hidden min-[26rem]:block" />
       <span className="flex flex-col items-end gap-1">
-        <span className="font-display text-base tabular-nums text-foreground">{repo.momentum.toFixed(1)}</span>
+        <span className="num text-base">{repo.momentum.toFixed(1)}</span>
         <SignalBadge repo={repo} />
       </span>
     </div>
+  );
+}
+
+/** A repository as a card: what phones show instead of a table row. */
+export function RepoCard({ repo, rank }: { repo: RepoLike; rank?: number }) {
+  const hot = classifySignal(repo) === "BREAKOUT";
+  return (
+    <article className={cn("border border-border bg-background p-4", hot && "hot-row")}>
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
+        <Link to="/repo/$owner/$name" params={{ owner: repo.owner, name: repo.name }} className="group min-w-0">
+          <span className="flex min-w-0 items-center gap-2">
+            {rank !== undefined ? <span className="num text-sm text-muted-foreground">{String(rank).padStart(2, "0")}</span> : null}
+            {repo.avatar_url ? <img src={`${repo.avatar_url}&s=48`} alt="" width={20} height={20} loading="lazy" className="size-5 shrink-0" /> : null}
+            <span className="truncate font-mono text-sm group-hover:text-signal">
+              <span className="text-muted-foreground">{repo.owner}/</span>{repo.name}
+            </span>
+          </span>
+          <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <SectorChip sector={repo.sector} />
+            <SignalBadge repo={repo} />
+          </span>
+        </Link>
+        <WatchButton fullName={repo.full_name} />
+      </div>
+      <dl className="mt-3 grid grid-cols-[repeat(3,minmax(0,1fr))_auto] items-end gap-3 border-t border-border pt-3">
+        <div>
+          <dt className="label-mono text-muted-foreground">Stars</dt>
+          <dd className="font-mono text-sm tabular-nums">{formatCompact(repo.stars)}</dd>
+        </div>
+        <div>
+          <dt className="label-mono text-muted-foreground">24h</dt>
+          <dd className="text-sm"><Velocity value={repo.v24h} measured={repo.v24h_measured} /></dd>
+        </div>
+        <div>
+          <dt className="label-mono text-muted-foreground">Momentum</dt>
+          <dd className="num text-sm">{repo.momentum.toFixed(1)}</dd>
+        </div>
+        <Spark points={repo.spark} hot={hot} />
+      </dl>
+    </article>
   );
 }

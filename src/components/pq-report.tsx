@@ -1,3 +1,4 @@
+import { StateBox, T } from "@/components/kit";
 import { SectionLabel } from "@/components/repo-bits";
 import { migrationGuide, pqGrade, type ScanResult } from "@/lib/pq";
 
@@ -27,7 +28,7 @@ export function PqReport({ fullName, score, result, scannedAt }: { fullName: str
       <div className="grid grid-cols-1 gap-px border border-border bg-border md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <div className="bg-surface p-6">
           <p className="label-mono text-muted-foreground">PQC readiness · {fullName}</p>
-          <p className={`mt-2 font-display text-6xl font-black tabular-nums sm:text-7xl ${gradeColour(score)}`}>{score ?? "—"}</p>
+          <p className={`num mt-2 text-6xl sm:text-7xl ${gradeColour(score)}`}>{score ?? "—"}</p>
           <p className={`label-mono mt-2 ${gradeColour(score)}`}>{pqGrade(score)}</p>
           <p className="mt-3 text-xs text-muted-foreground">Scanned {scannedAt.slice(0, 16).replace("T", " ")} UTC. Results are kept for 24 hours.</p>
         </div>
@@ -65,43 +66,57 @@ export function PqReport({ fullName, score, result, scannedAt }: { fullName: str
           ))}
         </ul>
         {result.families.every((f) => f.hits === 0) && result.pqc.every((f) => f.hits === 0) ? (
-          <p className="label-mono mt-4 text-muted-foreground">No algorithm names matched in indexed code.</p>
+          <StateBox className="mt-4">No algorithm names matched in indexed code.</StateBox>
         ) : null}
       </section>
 
       <section>
         <SectionLabel>Crypto libraries in dependencies</SectionLabel>
         {!result.deps.available ? (
-          <p className="label-mono mt-4 text-warn">GitHub has no dependency list for this repository, so libraries could not be checked.</p>
+          <StateBox kind="error" className="mt-4">GitHub has no dependency list for this repository, so libraries could not be checked.</StateBox>
         ) : result.deps.crypto.length === 0 ? (
-          <p className="label-mono mt-4 text-muted-foreground">None of the {result.deps.total.toLocaleString("en-US")} listed dependencies is a known crypto library.</p>
+          <StateBox className="mt-4">None of the {result.deps.total.toLocaleString("en-US")} listed dependencies is a known crypto library.</StateBox>
         ) : (
-          <div className="relative mt-4 overflow-x-auto border border-border">
-            <table className="w-full min-w-[36rem] text-left text-sm">
-              <thead className="label-mono text-muted-foreground">
-                <tr><th className="p-3">Library</th><th className="p-3">Version</th><th className="p-3">Reading</th><th className="p-3">Status</th></tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {[...classical, ...pqcDeps].map((d) => (
-                  <tr key={`${d.ecosystem}:${d.name}`} className="bg-background">
-                    <td className="p-3 font-mono">{d.name} <span className="text-muted-foreground">· {d.ecosystem}</span></td>
-                    <td className="p-3 font-mono text-muted-foreground">{d.version ?? "—"}</td>
-                    <td className="p-3 text-muted-foreground">{d.note}</td>
-                    <td className={`label-mono p-3 ${d.kind === "pqc" ? "text-signal" : d.kind === "mixed" ? "text-warn" : "text-hot"}`}>
-                      {d.kind === "pqc" ? "Post-quantum" : d.kind === "mixed" ? "Upgradeable" : "Quantum-vulnerable"}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <>
+            {/* Phone: cards */}
+            <ul className="mt-4 grid grid-cols-1 gap-3 md:hidden">
+              {[...classical, ...pqcDeps].map((d) => (
+                <li key={`${d.ecosystem}:${d.name}`} className="border border-border bg-background p-4">
+                  <p className="break-all font-mono text-sm">{d.name} <span className="text-muted-foreground">· {d.ecosystem} {d.version ?? ""}</span></p>
+                  <p className={`label-mono mt-1 ${d.kind === "pqc" ? "text-signal" : d.kind === "mixed" ? "text-warn" : "text-hot"}`}>
+                    {d.kind === "pqc" ? "Post-quantum" : d.kind === "mixed" ? "Upgradeable" : "Quantum-vulnerable"}
+                  </p>
+                  <p className="mt-2 text-sm text-muted-foreground">{d.note}</p>
+                </li>
+              ))}
+            </ul>
+            <div className={`${T.wrap} mt-4 hidden md:block`}>
+              <table className={T.table}>
+                <thead className={T.head}>
+                  <tr className={T.headRow}><th scope="col" className={T.th}>Library</th><th scope="col" className={T.th}>Version</th><th scope="col" className={T.th}>Reading</th><th scope="col" className={T.th}>Status</th></tr>
+                </thead>
+                <tbody>
+                  {[...classical, ...pqcDeps].map((d) => (
+                    <tr key={`${d.ecosystem}:${d.name}`} className={T.row}>
+                      <td className={`${T.td} font-mono`}>{d.name} <span className="text-muted-foreground">· {d.ecosystem}</span></td>
+                      <td className={`${T.td} font-mono text-muted-foreground`}>{d.version ?? "—"}</td>
+                      <td className={`${T.td} text-muted-foreground`}>{d.note}</td>
+                      <td className={`${T.td} label-mono ${d.kind === "pqc" ? "text-signal" : d.kind === "mixed" ? "text-warn" : "text-hot"}`}>
+                        {d.kind === "pqc" ? "Post-quantum" : d.kind === "mixed" ? "Upgradeable" : "Quantum-vulnerable"}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </section>
 
       <section>
         <SectionLabel>Migration guide</SectionLabel>
         {guide.length === 0 ? (
-          <p className="label-mono mt-4 text-muted-foreground">Nothing to migrate from what this scan could see.</p>
+          <StateBox className="mt-4">Nothing to migrate from what this scan could see.</StateBox>
         ) : (
           <ol className="mt-4 divide-y divide-border border border-border">
             {guide.map((g, i) => (

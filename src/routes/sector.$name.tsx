@@ -3,6 +3,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
 import { Discussion, sectorRoom } from "@/components/community";
+import { Bars, Breadcrumbs, PageHeader, StateBox, Tile, TileGrid } from "@/components/kit";
 import { hueStyle, RepoLine, SectionLabel } from "@/components/repo-bits";
 import { sectorQuery } from "@/lib/radar.queries";
 import { SECTOR_NAMES } from "@/lib/sectors";
@@ -25,7 +26,7 @@ export const Route = createFileRoute("/sector/$name")({
   }),
   component: SectorPage,
   errorComponent: () => (
-    <p className="label-mono mx-auto max-w-7xl px-6 py-24 text-warn">This sector could not load. Try again shortly.</p>
+    <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6"><StateBox kind="error">This sector could not load. Try again shortly.</StateBox></div>
   ),
   notFoundComponent: () => (
     <div className="mx-auto max-w-3xl px-6 py-24">
@@ -35,22 +36,6 @@ export const Route = createFileRoute("/sector/$name")({
     </div>
   ),
 });
-
-function Bars({ rows }: { rows: { label: string; count: number }[] }) {
-  const max = Math.max(1, ...rows.map((r) => r.count));
-  if (rows.length === 0) return <p className="label-mono mt-4 text-muted-foreground">No data yet.</p>;
-  return (
-    <ul className="mt-4 space-y-2">
-      {rows.map((r) => (
-        <li key={r.label} className="grid grid-cols-[8rem_minmax(0,1fr)_3rem] items-center gap-3">
-          <span className="truncate font-mono text-sm">{r.label}</span>
-          <span className="h-3 bg-muted"><span className="hue-bg block h-full" style={{ width: `${(r.count / max) * 100}%` }} /></span>
-          <span className="text-right font-mono text-sm tabular-nums text-muted-foreground">{r.count}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 function SectorPage() {
   const { name } = Route.useParams();
@@ -69,8 +54,11 @@ function SectorPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6" style={hueStyle(name)}>
-      <SectionLabel>Sector breakdown · {idx + 1} of {SECTOR_NAMES.length}</SectionLabel>
-      <h1 className="hue-text mt-2 break-words font-display text-4xl font-black uppercase sm:text-7xl">{name}</h1>
+      <PageHeader
+        crumbs={<Breadcrumbs><Link to="/">Radar</Link><span>Sectors</span><span>{name}</span></Breadcrumbs>}
+        label={`Sector breakdown · ${idx + 1} of ${SECTOR_NAMES.length}`}
+        title={<span className="hue-text">{name}</span>}
+      />
       <div className="mt-6 flex flex-wrap gap-2">
         <Link to="/screener" search={{ sector: name }} className="label-mono inline-flex items-center gap-2 bg-signal px-4 py-2 font-bold text-primary-foreground">
           Open in screener <ArrowUpRight className="size-3.5" />
@@ -79,27 +67,20 @@ function SectorPage() {
         <Link to="/sector/$name" params={{ name: next }} className="label-mono border border-border px-4 py-2 text-muted-foreground hover:text-foreground">{next} →</Link>
       </div>
 
-      <dl className="mt-10 grid grid-cols-2 gap-px border border-border bg-border md:grid-cols-5">
-        {[
-          [b.repos.toLocaleString("en-US"), "Repos tracked"],
-          [formatCompact(b.stars), "Total stars"],
-          [formatCompact(b.forks), "Total forks"],
-          [b.avg_momentum.toFixed(1), "Avg momentum"],
-          [String(b.fresh), "Launched < 30 days"],
-        ].map(([v, l]) => (
-          <div key={l} className="bg-background p-4">
-            <dd className="font-display text-2xl font-bold tabular-nums sm:text-3xl">{v}</dd>
-            <dt className="label-mono mt-1 text-muted-foreground">{l}</dt>
-          </div>
-        ))}
-      </dl>
+      <TileGrid className="mt-10 grid-cols-2 md:grid-cols-5">
+        <Tile label="Repos tracked" value={b.repos.toLocaleString("en-US")} />
+        <Tile label="Total stars" value={formatCompact(b.stars)} />
+        <Tile label="Total forks" value={formatCompact(b.forks)} />
+        <Tile label="Avg momentum" value={b.avg_momentum.toFixed(1)} pending={b.repos > 0 && b.avg_momentum < 0.05} />
+        <Tile label="Launched < 30 days" value={b.fresh} />
+      </TileGrid>
 
-      <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <section>
           <SectionLabel>Loudest signals in {name}</SectionLabel>
           <div className="mt-4 border border-border">
             {top.length === 0 ? (
-              <p className="label-mono p-6 text-muted-foreground">No contacts in this band yet.</p>
+              <StateBox className="border-0">No contacts in this band yet.</StateBox>
             ) : (
               top.map((r, i) => <RepoLine key={r.id} repo={r} rank={i + 1} />)
             )}
@@ -122,11 +103,11 @@ function SectorPage() {
           </section>
           <section>
             <SectionLabel>Languages</SectionLabel>
-            <Bars rows={b.languages.map((l) => ({ label: l.language, count: l.count }))} />
+            <div className="mt-4"><Bars hue rows={b.languages.map((l) => ({ label: l.language, count: l.count }))} /></div>
           </section>
           <section>
             <SectionLabel>License tiers</SectionLabel>
-            <Bars rows={tiers} />
+            <div className="mt-4"><Bars hue rows={tiers} /></div>
             <p className="mt-3 text-xs text-muted-foreground">First-pass grouping of declared licenses, not legal advice.</p>
           </section>
           <section>

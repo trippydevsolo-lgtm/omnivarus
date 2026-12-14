@@ -32,8 +32,8 @@ export const SWEEP_TARGETS: readonly { sector: string; query: string }[] = SECTO
   s.queries.map((query) => ({ sector: s.name, query })),
 );
 
-/** Hue (0-360) used to colour a sector's blips and chips. */
+/** Hue used to colour a sector. Kept inside the yellow-green to cyan band so the palette stays restrained. */
 export function sectorHue(sector: string): number {
   const i = SECTOR_NAMES.indexOf(sector);
-  return i < 0 ? 128 : Math.round((i * 360) / SECTORS.length + 128) % 360;
+  return i < 0 ? 128 : 95 + Math.round((i * 125) / (SECTORS.length - 1));
 }

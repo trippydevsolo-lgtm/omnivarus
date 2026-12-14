@@ -312,6 +312,13 @@ export type Database = {
       }
       ingest_repos: { Args: { payload: Json }; Returns: number }
       radar_overview: { Args: Record<PropertyKey, never>; Returns: Json }
+      repo_sparks: {
+        Args: { ids: number[] }
+        Returns: {
+          points: number[]
+          repo_id: number
+        }[]
+      }
       repo_vote_counts: {
         Args: { repo: string }
         Returns: {

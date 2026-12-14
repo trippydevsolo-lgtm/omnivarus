@@ -121,8 +121,16 @@
   --sidebar-accent-foreground: oklch(0.96 0.02 125);
   --sidebar-border: oklch(0.3 0.03 132);
   --sidebar-ring: oklch(0.91 0.22 128);
+  /* Height of the sticky site header, for anything that sticks or scrolls beneath it. */
+  --header-h: 5.625rem;
   --glow-signal: 0 0 32px color-mix(in oklab, var(--signal) 45%, transparent);
   --glow-hot: 0 0 32px color-mix(in oklab, var(--hot) 45%, transparent);
+}
+
+@media (min-width: 48rem) and (max-width: 79.99rem) {
+  :root {
+    --header-h: 8rem;
+  }
 }
 
 @layer base {
@@ -163,6 +171,28 @@
 
 @utility glow-hot {
   box-shadow: var(--glow-hot);
+}
+
+/* A breakout row: hot edge and a soft glow bleeding in from the left. */
+@utility hot-row {
+  box-shadow:
+    inset 3px 0 0 var(--hot),
+    inset 56px 0 48px -40px color-mix(in oklab, var(--hot) 32%, transparent);
+}
+
+/* Big numbers: one style everywhere. */
+@utility num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 @utility text-outline {

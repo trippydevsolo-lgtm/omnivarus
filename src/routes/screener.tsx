@@ -1,12 +1,15 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, stripSearchParams } from "@tanstack/react-router";
-import { ArrowDown, ArrowUp, Search } from "lucide-react";
+import { ArrowDown, ArrowUp, Search, SlidersHorizontal, X } from "lucide-react";
+import { useState } from "react";
 import { z } from "zod";
 
-import { SectionLabel, SectorChip, SignalBadge, Velocity, WatchButton } from "@/components/repo-bits";
+import { PageHeader, StateBox, T } from "@/components/kit";
+import { RepoCard, SectorChip, SignalBadge, Spark, Velocity, WatchButton } from "@/components/repo-bits";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { listQuery, overviewQuery } from "@/lib/radar.queries";
 import { SECTOR_NAMES } from "@/lib/sectors";
-import { formatCompact } from "@/lib/signals";
+import { classifySignal, formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
 const defaults = { q: "", sector: "", lang: "", sort: "momentum", asc: false, page: 1 };
@@ -53,19 +56,30 @@ export const Route = createFileRoute("/screener")({
   }),
   component: Screener,
   errorComponent: () => (
-    <p className="label-mono mx-auto max-w-7xl px-6 py-24 text-warn">The screener could not load. Try again shortly.</p>
+    <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6"><StateBox kind="error">The screener could not load. Try again shortly.</StateBox></div>
   ),
   notFoundComponent: () => null,
 });
 
 const COLUMNS = [
   { key: "stars", label: "Stars", className: "" },
-  { key: "forks", label: "Forks", className: "hidden lg:table-cell" },
-  { key: "v1h", label: "1H", className: "hidden md:table-cell" },
+  { key: "forks", label: "Forks", className: "hidden xl:table-cell" },
+  { key: "v1h", label: "1H", className: "hidden lg:table-cell" },
   { key: "v24h", label: "24H", className: "" },
-  { key: "v7d", label: "7D", className: "hidden md:table-cell" },
+  { key: "v7d", label: "7D", className: "hidden lg:table-cell" },
   { key: "momentum", label: "Momentum", className: "" },
 ] as const;
+
+const SORT_LABELS: Record<string, string> = {
+  momentum: "Momentum",
+  stars: "Stars",
+  v24h: "24h velocity",
+  v7d: "7d velocity",
+  v1h: "1h velocity",
+  forks: "Forks",
+  stars_per_day: "Stars per day",
+  repo_created_at: "Newest",
+};
 
 function Screener() {
   const search = Route.useSearch();
@@ -73,20 +87,57 @@ function Screener() {
   const loaded = Route.useLoaderData();
   const { data } = useSuspenseQuery({ ...listQuery(search), initialData: loaded.list });
   const { data: overviewData } = useSuspenseQuery({ ...overviewQuery, initialData: loaded.overview });
+  const [drawer, setDrawer] = useState(false);
   const pages = Math.max(1, Math.ceil(data.total / data.size));
   const leader = !search.q && !search.sector && !search.lang && search.sort === "momentum" && !search.asc && data.page === 1
     ? data.rows[0]
     : undefined;
+  const languages = overviewData.overview.languages;
+  const activeFilters = (search.sector ? 1 : 0) + (search.lang ? 1 : 0);
+
+  const languageSelect = (id: string) => (
+    <label htmlFor={id} className="block">
+      <span className="label-mono mb-2 block text-muted-foreground lg:sr-only">Language</span>
+      <select
+        id={id}
+        value={search.lang}
+        onChange={(e) => void navigate({ search: (prev) => ({ ...prev, lang: e.target.value, page: 1 }) })}
+        className="label-mono h-11 w-full border border-border bg-background px-3 text-foreground"
+      >
+        <option value="">All languages</option>
+        {languages.map((l) => (
+          <option key={l.language} value={l.language}>{l.language}</option>
+        ))}
+        {search.lang && !languages.some((l) => l.language === search.lang) ? <option value={search.lang}>{search.lang}</option> : null}
+      </select>
+    </label>
+  );
+
+  const sectorLinks = (onPick?: () => void) =>
+    ["", ...SECTOR_NAMES].map((s) => (
+      <Link
+        key={s || "all"}
+        from="/screener"
+        to="/screener"
+        search={(prev) => ({ ...prev, sector: s, page: 1 })}
+        onClick={onPick}
+        className={cn(
+          "label-mono border px-2.5 py-1.5 transition-colors",
+          search.sector === s ? "border-signal bg-signal text-primary-foreground" : "border-border text-foreground/80 hover:border-signal hover:text-signal",
+        )}
+      >
+        {s || "All sectors"}
+      </Link>
+    ));
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-      <SectionLabel>Open-source market overview</SectionLabel>
-      <h1 className="mt-2 font-display text-4xl font-black uppercase sm:text-6xl">Screener</h1>
+      <PageHeader label="Every repo on the radar" title="Screener" intro="Search, filter and rank the whole catalogue by momentum, velocity, stars or age." />
 
       {leader ? (
-        <div className="mt-8 grid grid-cols-1 gap-6 border border-hot bg-surface p-6 md:grid-cols-[minmax(0,1fr)_auto]">
+        <div className={cn("mt-8 grid grid-cols-1 gap-6 border bg-surface p-6 md:grid-cols-[minmax(0,1fr)_auto]", classifySignal(leader) === "BREAKOUT" ? "border-hot hot-row" : "border-signal")}>
           <div className="min-w-0">
-            <p className="label-mono text-hot">Current signal leader</p>
+            <p className="label-mono text-signal">Current signal leader</p>
             <Link
               to="/repo/$owner/$name"
               params={{ owner: leader.owner, name: leader.name }}
@@ -98,20 +149,20 @@ function Screener() {
           </div>
           <div className="md:text-right">
             <p className="label-mono text-muted-foreground">Momentum</p>
-            <p className="font-display text-5xl font-black tabular-nums text-hot">{leader.momentum.toFixed(1)}</p>
+            <p className="num text-5xl">{leader.momentum.toFixed(1)}</p>
           </div>
         </div>
       ) : null}
 
       <form
-        className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_auto_auto]"
+        className="mt-8 grid grid-cols-[minmax(0,1fr)_auto] gap-3 lg:grid-cols-[minmax(0,1fr)_14rem_auto]"
         onSubmit={(e) => {
           e.preventDefault();
           const q = String(new FormData(e.currentTarget).get("q") ?? "").trim();
           void navigate({ search: (prev) => ({ ...prev, q, page: 1 }) });
         }}
       >
-        <label className="flex items-center gap-2 border border-border bg-background px-3 focus-within:border-signal">
+        <label className="flex min-w-0 items-center gap-2 border border-border bg-background px-3 focus-within:border-signal">
           <Search className="size-4 shrink-0 text-muted-foreground" />
           <span className="sr-only">Search repositories</span>
           <input
@@ -122,111 +173,138 @@ function Screener() {
             className="h-11 min-w-0 flex-1 bg-transparent font-mono text-sm outline-hidden placeholder:text-muted-foreground"
           />
         </label>
-        <label>
-          <span className="sr-only">Language</span>
-          <select
-            value={search.lang}
-            onChange={(e) => void navigate({ search: (prev) => ({ ...prev, lang: e.target.value, page: 1 }) })}
-            className="label-mono h-11 w-full border border-border bg-background px-3 text-foreground"
-          >
-            <option value="">All languages</option>
-            {overviewData.overview.languages.map((l) => (
-              <option key={l.language} value={l.language}>{l.language}</option>
-            ))}
-            {search.lang && !overviewData.overview.languages.some((l) => l.language === search.lang) ? (
-              <option value={search.lang}>{search.lang}</option>
-            ) : null}
-          </select>
-        </label>
+        <div className="hidden lg:block">{languageSelect("lang-inline")}</div>
         <button type="submit" className="label-mono h-11 bg-signal px-5 font-bold text-primary-foreground">Scan</button>
       </form>
 
-      <div className="mt-4 flex flex-wrap gap-1" role="group" aria-label="Sector">
-        {["", ...SECTOR_NAMES].map((s) => (
-          <Link
-            key={s || "all"}
-            from="/screener"
-            to="/screener"
-            search={(prev) => ({ ...prev, sector: s, page: 1 })}
-            className={cn(
-              "label-mono border px-2.5 py-1.5 transition-colors",
-              search.sector === s ? "border-signal bg-signal text-primary-foreground" : "border-border text-muted-foreground hover:text-foreground",
-            )}
+      {/* Desktop: sector chips inline */}
+      <div className="mt-4 hidden flex-wrap gap-1 lg:flex" role="group" aria-label="Sector">
+        {sectorLinks()}
+      </div>
+
+      {/* Phone and tablet: filters in a side drawer, sort as a menu */}
+      <div className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 lg:hidden">
+        <Sheet open={drawer} onOpenChange={setDrawer}>
+          <SheetTrigger className="label-mono inline-flex h-11 items-center gap-2 border border-border px-4 text-foreground hover:border-signal hover:text-signal">
+            <SlidersHorizontal className="size-4" aria-hidden="true" />
+            Filters{activeFilters > 0 ? ` · ${activeFilters}` : ""}
+          </SheetTrigger>
+          <SheetContent side="left" className="w-[min(22rem,88vw)] overflow-y-auto border-border bg-background">
+            <SheetHeader>
+              <SheetTitle className="font-display uppercase">Filters</SheetTitle>
+              <SheetDescription className="sr-only">Filter the screener by language and sector</SheetDescription>
+            </SheetHeader>
+            <div className="mt-6">{languageSelect("lang-drawer")}</div>
+            <p className="label-mono mb-2 mt-6 text-muted-foreground">Sector</p>
+            <div className="flex flex-wrap gap-1" role="group" aria-label="Sector">
+              {sectorLinks(() => setDrawer(false))}
+            </div>
+          </SheetContent>
+        </Sheet>
+        <label className="min-w-0 md:hidden">
+          <span className="sr-only">Sort by</span>
+          <select
+            value={search.sort}
+            onChange={(e) => void navigate({ search: (prev) => ({ ...prev, sort: e.target.value, asc: false, page: 1 }) })}
+            className="label-mono h-11 w-full border border-border bg-background px-3 text-foreground"
           >
-            {s || "All sectors"}
-          </Link>
-        ))}
+            {Object.entries(SORT_LABELS).map(([key, label]) => <option key={key} value={key}>Sort: {label}</option>)}
+          </select>
+        </label>
+        <div className="hidden min-w-0 flex-wrap gap-1 md:flex">
+          {search.sector ? (
+            <Link from="/screener" to="/screener" search={(prev) => ({ ...prev, sector: "", page: 1 })} className="label-mono inline-flex items-center gap-1.5 border border-signal px-2.5 py-1.5 text-signal">
+              {search.sector} <X className="size-3" aria-label="Remove sector filter" />
+            </Link>
+          ) : null}
+          {search.lang ? (
+            <Link from="/screener" to="/screener" search={(prev) => ({ ...prev, lang: "", page: 1 })} className="label-mono inline-flex items-center gap-1.5 border border-signal px-2.5 py-1.5 text-signal">
+              {search.lang} <X className="size-3" aria-label="Remove language filter" />
+            </Link>
+          ) : null}
+        </div>
       </div>
 
       <p className="label-mono mt-6 text-muted-foreground" aria-live="polite">
         {data.total.toLocaleString("en-US")} matches · page {data.page} of {pages}
+        {activeFilters > 0 ? <span className="md:hidden"> · {[search.sector, search.lang].filter(Boolean).join(" · ")}</span> : null}
       </p>
 
-      <div className="relative mt-3 overflow-x-auto border border-border">
-        <table className="w-full min-w-[560px] text-sm">
-          <thead className="bg-surface">
-            <tr className="border-b border-border">
-              <th scope="col" className="label-mono w-10 px-3 py-3 text-left text-muted-foreground">#</th>
-              <th scope="col" className="label-mono px-3 py-3 text-left text-muted-foreground">Repository</th>
-              {COLUMNS.map((c) => {
-                const active = search.sort === c.key;
-                return (
-                  <th key={c.key} scope="col" aria-sort={active ? (search.asc ? "ascending" : "descending") : "none"} className={cn("px-3 py-3 text-right", c.className)}>
-                    <Link
-                      from="/screener"
-                      to="/screener"
-                      search={(prev) => ({ ...prev, sort: c.key, asc: active ? !prev.asc : false, page: 1 })}
-                      className={cn("label-mono inline-flex items-center gap-1", active ? "text-signal" : "text-muted-foreground hover:text-foreground")}
-                    >
-                      {c.label}
-                      {active ? search.asc ? <ArrowUp className="size-3" /> : <ArrowDown className="size-3" /> : null}
-                    </Link>
-                  </th>
-                );
-              })}
-              <th scope="col" className="label-mono hidden px-3 py-3 text-left text-muted-foreground sm:table-cell">Signal</th>
-              <th scope="col" className="px-3 py-3"><span className="sr-only">Watch</span></th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.rows.map((r, i) => (
-              <tr key={r.id} className="border-b border-border last:border-b-0 hover:bg-accent/50">
-                <td className="px-3 py-3 font-mono text-muted-foreground tabular-nums">{(data.page - 1) * data.size + i + 1}</td>
-                <td className="max-w-[18rem] px-3 py-3">
-                  <Link to="/repo/$owner/$name" params={{ owner: r.owner, name: r.name }} className="group block min-w-0">
-                    <span className="flex min-w-0 items-center gap-2">
-                      {r.avatar_url ? <img src={`${r.avatar_url}&s=48`} alt="" width={20} height={20} loading="lazy" className="size-5 shrink-0" /> : null}
-                      <span className="truncate font-mono group-hover:text-signal">
-                        <span className="text-muted-foreground">{r.owner}/</span>{r.name}
-                      </span>
-                    </span>
-                    <span className="mt-1 flex items-center gap-3">
-                      <SectorChip sector={r.sector} />
-                      {r.language ? <span className="label-mono hidden text-muted-foreground sm:inline">{r.language}</span> : null}
-                    </span>
-                  </Link>
-                </td>
-                <td className="px-3 py-3 text-right font-mono tabular-nums">{formatCompact(r.stars)}</td>
-                <td className="hidden px-3 py-3 text-right font-mono tabular-nums text-muted-foreground lg:table-cell">{formatCompact(r.forks)}</td>
-                <td className="hidden px-3 py-3 text-right md:table-cell"><Velocity value={r.v1h} measured={r.v1h_measured} /></td>
-                <td className="px-3 py-3 text-right"><Velocity value={r.v24h} measured={r.v24h_measured} /></td>
-                <td className="hidden px-3 py-3 text-right md:table-cell"><Velocity value={r.v7d} measured={r.v7d_measured} /></td>
-                <td className="px-3 py-3 text-right font-display font-bold tabular-nums">{r.momentum.toFixed(1)}</td>
-                <td className="hidden px-3 py-3 sm:table-cell"><SignalBadge repo={r} /></td>
-                <td className="px-3 py-3 text-right"><WatchButton fullName={r.full_name} /></td>
-              </tr>
-            ))}
-            {data.rows.length === 0 ? (
-              <tr>
-                <td colSpan={10} className="label-mono px-3 py-12 text-center text-muted-foreground">
-                  No contacts match these filters.
-                </td>
-              </tr>
-            ) : null}
-          </tbody>
-        </table>
-      </div>
-      <p className="mt-3 text-xs text-muted-foreground">≈ marks an estimate from the lifetime star rate, shown until a stored snapshot is old enough to measure that window.</p>
+      {data.rows.length === 0 ? (
+        <StateBox className="mt-3">No contacts match these filters.</StateBox>
+      ) : (
+        <>
+          {/* Phone: cards */}
+          <div className="mt-3 grid grid-cols-1 gap-3 md:hidden">
+            {data.rows.map((r, i) => <RepoCard key={r.id} repo={r} rank={(data.page - 1) * data.size + i + 1} />)}
+          </div>
+
+          {/* Tablet and up: table */}
+          <div className={cn(T.wrap, "mt-3 hidden md:block")}>
+            <table className={T.table}>
+              <thead className={T.head}>
+                <tr className={T.headRow}>
+                  <th scope="col" className={cn(T.th, "w-10")}>#</th>
+                  <th scope="col" className={T.th}>Repository</th>
+                  <th scope="col" className={T.th}>Trend</th>
+                  {COLUMNS.map((c) => {
+                    const active = search.sort === c.key;
+                    return (
+                      <th key={c.key} scope="col" aria-sort={active ? (search.asc ? "ascending" : "descending") : "none"} className={cn("px-3 py-3 text-right", c.className)}>
+                        <Link
+                          from="/screener"
+                          to="/screener"
+                          search={(prev) => ({ ...prev, sort: c.key, asc: active ? !prev.asc : false, page: 1 })}
+                          className={cn("label-mono inline-flex items-center gap-1", active ? "text-signal" : "text-muted-foreground hover:text-foreground")}
+                        >
+                          {c.label}
+                          {active ? search.asc ? <ArrowUp className="size-3" /> : <ArrowDown className="size-3" /> : null}
+                        </Link>
+                      </th>
+                    );
+                  })}
+                  <th scope="col" className={cn(T.th, "hidden lg:table-cell")}>Signal</th>
+                  <th scope="col" className="px-3 py-3"><span className="sr-only">Watch</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.rows.map((r, i) => {
+                  const hot = classifySignal(r) === "BREAKOUT";
+                  return (
+                    <tr key={r.id} className={cn(T.row, hot && "hot-row")}>
+                      <td className={cn(T.td, "font-mono tabular-nums text-muted-foreground")}>{(data.page - 1) * data.size + i + 1}</td>
+                      <td className={cn(T.td, "max-w-[13rem] lg:max-w-[16rem]")}>
+                        <Link to="/repo/$owner/$name" params={{ owner: r.owner, name: r.name }} className="group block min-w-0">
+                          <span className="flex min-w-0 items-center gap-2">
+                            {r.avatar_url ? <img src={`${r.avatar_url}&s=48`} alt="" width={20} height={20} loading="lazy" className="size-5 shrink-0" /> : null}
+                            <span className="truncate font-mono group-hover:text-signal">
+                              <span className="text-muted-foreground">{r.owner}/</span>{r.name}
+                            </span>
+                          </span>
+                          <span className="mt-1 flex items-center gap-3">
+                            <SectorChip sector={r.sector} />
+                            {r.language ? <span className="label-mono text-muted-foreground">{r.language}</span> : null}
+                          </span>
+                        </Link>
+                      </td>
+                      <td className={T.td}><Spark points={r.spark} hot={hot} /></td>
+                      <td className={T.tdNum}>{formatCompact(r.stars)}</td>
+                      <td className={cn(T.tdNum, "hidden text-muted-foreground xl:table-cell")}>{formatCompact(r.forks)}</td>
+                      <td className={cn(T.tdNum, "hidden lg:table-cell")}><Velocity value={r.v1h} measured={r.v1h_measured} /></td>
+                      <td className={T.tdNum}><Velocity value={r.v24h} measured={r.v24h_measured} /></td>
+                      <td className={cn(T.tdNum, "hidden lg:table-cell")}><Velocity value={r.v7d} measured={r.v7d_measured} /></td>
+                      <td className={cn(T.td, "num text-right")}>{r.momentum.toFixed(1)}</td>
+                      <td className={cn(T.td, "hidden lg:table-cell")}><SignalBadge repo={r} /></td>
+                      <td className={cn(T.td, "text-right")}><WatchButton fullName={r.full_name} /></td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+      <p className="mt-3 text-xs text-muted-foreground">≈ marks an estimate from the lifetime star rate, shown until a stored snapshot is old enough to measure that window. A dashed trend line is still warming up.</p>
 
       <nav aria-label="Pagination" className="mt-6 flex items-center justify-between">
         <Link

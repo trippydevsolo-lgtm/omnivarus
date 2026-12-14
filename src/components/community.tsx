@@ -4,6 +4,7 @@ import { Trash2 } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
+import { StateBox } from "@/components/kit";
 import { SectionLabel } from "@/components/repo-bits";
 import { supabase } from "@/integrations/supabase/client";
 import { useSessionUser } from "@/lib/session";
@@ -62,7 +63,7 @@ export function Discussion({ room, title, intro }: { room: string; title: string
 
   const text = body.trim();
   return (
-    <section id="discussion" className="scroll-mt-44">
+    <section id="discussion" className="scroll-mt-[calc(var(--header-h)+4rem)]">
       <SectionLabel>{title}</SectionLabel>
       <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{intro}</p>
 
@@ -104,11 +105,11 @@ export function Discussion({ room, title, intro }: { room: string; title: string
 
       <div className="mt-4 border border-border">
         {isPending ? (
-          <p className="label-mono p-6 text-muted-foreground">Tuning in…</p>
+          <StateBox kind="loading" className="border-0">Tuning in…</StateBox>
         ) : isError ? (
-          <p className="label-mono p-6 text-warn">The discussion couldn't load. Try again shortly.</p>
+          <StateBox kind="error" className="border-0">The discussion couldn't load. Try again shortly.</StateBox>
         ) : messages.length === 0 ? (
-          <p className="label-mono p-6 text-muted-foreground">Quiet channel. Be the first blip.</p>
+          <StateBox className="border-0">Quiet channel. Be the first blip.</StateBox>
         ) : (
           <ul className="divide-y divide-border">
             {messages.map((m) => (
@@ -195,12 +196,12 @@ export function CommunitySignals({ fullName }: { fullName: string }) {
   return (
     <section>
       <SectionLabel>Community signals · last 7 days</SectionLabel>
-      <ul className="mt-4 grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-5">
+      <ul className="mt-4 grid grid-cols-2 border-l border-t border-border sm:grid-cols-5">
         {KINDS.map(([kind, label]) => {
           const votes = counts?.find((c) => c.kind === kind)?.votes ?? 0;
           const on = mine?.includes(kind) ?? false;
           return (
-            <li key={kind} className="bg-background">
+            <li key={kind} className="border-b border-r border-border bg-background">
               <button
                 type="button"
                 disabled={!user || toggle.isPending}
@@ -208,7 +209,7 @@ export function CommunitySignals({ fullName }: { fullName: string }) {
                 onClick={() => toggle.mutate(kind)}
                 className={`block w-full p-4 text-left hover:bg-accent disabled:hover:bg-background ${on ? "text-signal" : ""}`}
               >
-                <span className="block font-display text-2xl font-bold tabular-nums">{votes}</span>
+                <span className="num block text-2xl">{votes}</span>
                 <span className="label-mono text-muted-foreground">{label}</span>
               </button>
             </li>

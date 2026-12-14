@@ -1,6 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { SectionLabel } from "@/components/repo-bits";
+import { Breadcrumbs, PageHeader } from "@/components/kit";
 
 export const Route = createFileRoute("/docs")({
   head: () => ({
@@ -77,6 +77,7 @@ const SECTIONS: { id: string; title: string; body: string[]; formula?: string }[
     body: [
       "Commits and maintainer concentration come from up to 100 of the latest default-branch commits in the last 90 days, so busy projects are a partial sample and bots are included. Star integrity counts three corroborating signals: a measured 24-hour star gain, at least one commit in 7 days, and a fork-to-star ratio of 2% or more. A low count is not evidence of manipulation.",
       "The heartbeat rule flags measured star growth of 10% over 7 days or 5% over 24 hours when nothing has been pushed for 90 days. Setup time, quick-launch commands and root checks are read from the files at the top of the repository; they are estimates, not tested installs, and subfolders are not scanned. Details refresh at most once a day.",
+      "The anomaly radar raises review indicators, never verdicts: under 0.5% forks at 5,000+ stars; a measured 24-hour climb of 25% or more at 1,000+ stars; the heartbeat rule; 200+ stars in a day with no commits in a week; forks outgrowing stars by 50 or more in a day; and 5,000+ stars within 14 days of creation. Growth rules only use measured windows.",
     ],
   },
   {
@@ -109,20 +110,23 @@ function Docs() {
   return (
     <div className="mx-auto grid grid-cols-1 max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[14rem_minmax(0,1fr)]">
       <nav aria-label="Sections" className="hidden lg:block">
-        <ul className="sticky top-40 space-y-2">
+        <ul className="sticky top-[calc(var(--header-h)+2rem)] space-y-2">
           {SECTIONS.map((s) => (
             <li key={s.id}>
-              <a href={`#${s.id}`} className="label-mono text-muted-foreground hover:text-signal">{s.title}</a>
+              <a href={`#${s.id}`} className="label-mono text-foreground/80 hover:text-signal">{s.title}</a>
             </li>
           ))}
         </ul>
       </nav>
       <article className="max-w-3xl">
-        <SectionLabel>Docs</SectionLabel>
-        <h1 className="mt-2 font-display text-4xl font-black uppercase sm:text-6xl">Method</h1>
-        <p className="mt-4 text-lg text-muted-foreground">How FirstBlip turns raw GitHub activity into signals — and where those signals stop being reliable.</p>
+        <PageHeader
+          crumbs={<Breadcrumbs><Link to="/">Radar</Link><span>Method</span></Breadcrumbs>}
+          label="Docs"
+          title="Method"
+          intro="How FirstBlip turns raw GitHub activity into signals — and where those signals stop being reliable."
+        />
         {SECTIONS.map((s) => (
-          <section key={s.id} id={s.id} className="mt-12 scroll-mt-44 border-t border-border pt-8">
+          <section key={s.id} id={s.id} className="mt-12 scroll-mt-[calc(var(--header-h)+2rem)] border-t border-border pt-8">
             <h2 className="font-display text-2xl font-bold">{s.title}</h2>
             {s.body.map((p) => (
               <p key={p.slice(0, 24)} className="mt-4 leading-relaxed text-muted-foreground">{p}</p>

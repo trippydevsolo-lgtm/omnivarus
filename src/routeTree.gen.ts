@@ -18,6 +18,7 @@ import { Route as DocsRouteImport } from './routes/docs'
 import { Route as ScannerRouteImport } from './routes/scanner'
 import { Route as ScreenerRouteImport } from './routes/screener'
 import { Route as WatchlistRouteImport } from './routes/watchlist'
+import { Route as AuthorLoginRouteImport } from './routes/author.$login'
 import { Route as SectorNameRouteImport } from './routes/sector.$name'
 import { Route as RepoOwnerNameRouteImport } from './routes/repo.$owner.$name'
 import { Route as ApiPublicBadgeOwnerNameRouteImport } from './routes/api.public.badge.$owner.$name'
@@ -67,6 +68,11 @@ const WatchlistRoute = WatchlistRouteImport.update({
   path: '/watchlist',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthorLoginRoute = AuthorLoginRouteImport.update({
+  id: '/author/$login',
+  path: '/author/$login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SectorNameRoute = SectorNameRouteImport.update({
   id: '/sector/$name',
   path: '/sector/$name',
@@ -93,6 +99,7 @@ export interface FileRoutesByFullPath {
   '/scanner': typeof ScannerRoute
   '/screener': typeof ScreenerRoute
   '/watchlist': typeof WatchlistRoute
+  '/author/$login': typeof AuthorLoginRoute
   '/sector/$name': typeof SectorNameRoute
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
   '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
@@ -107,6 +114,7 @@ export interface FileRoutesByTo {
   '/scanner': typeof ScannerRoute
   '/screener': typeof ScreenerRoute
   '/watchlist': typeof WatchlistRoute
+  '/author/$login': typeof AuthorLoginRoute
   '/sector/$name': typeof SectorNameRoute
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
   '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
@@ -122,6 +130,7 @@ export interface FileRoutesById {
   '/scanner': typeof ScannerRoute
   '/screener': typeof ScreenerRoute
   '/watchlist': typeof WatchlistRoute
+  '/author/$login': typeof AuthorLoginRoute
   '/sector/$name': typeof SectorNameRoute
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
   '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
@@ -138,6 +147,7 @@ export interface FileRouteTypes {
     | '/scanner'
     | '/screener'
     | '/watchlist'
+    | '/author/$login'
     | '/sector/$name'
     | '/repo/$owner/$name'
     | '/api/public/badge/$owner/$name'
@@ -152,6 +162,7 @@ export interface FileRouteTypes {
     | '/scanner'
     | '/screener'
     | '/watchlist'
+    | '/author/$login'
     | '/sector/$name'
     | '/repo/$owner/$name'
     | '/api/public/badge/$owner/$name'
@@ -166,6 +177,7 @@ export interface FileRouteTypes {
     | '/scanner'
     | '/screener'
     | '/watchlist'
+    | '/author/$login'
     | '/sector/$name'
     | '/repo/$owner/$name'
     | '/api/public/badge/$owner/$name'
@@ -181,6 +193,7 @@ export interface RootRouteChildren {
   ScannerRoute: typeof ScannerRoute
   ScreenerRoute: typeof ScreenerRoute
   WatchlistRoute: typeof WatchlistRoute
+  AuthorLoginRoute: typeof AuthorLoginRoute
   SectorNameRoute: typeof SectorNameRoute
   RepoOwnerNameRoute: typeof RepoOwnerNameRoute
   ApiPublicBadgeOwnerNameRoute: typeof ApiPublicBadgeOwnerNameRoute
@@ -251,6 +264,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WatchlistRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/author/$login': {
+      id: '/author/$login'
+      path: '/author/$login'
+      fullPath: '/author/$login'
+      preLoaderRoute: typeof AuthorLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sector/$name': {
       id: '/sector/$name'
       path: '/sector/$name'
@@ -285,6 +305,7 @@ const rootRouteChildren: RootRouteChildren = {
   ScannerRoute: ScannerRoute,
   ScreenerRoute: ScreenerRoute,
   WatchlistRoute: WatchlistRoute,
+  AuthorLoginRoute: AuthorLoginRoute,
   SectorNameRoute: SectorNameRoute,
   RepoOwnerNameRoute: RepoOwnerNameRoute,
   ApiPublicBadgeOwnerNameRoute: ApiPublicBadgeOwnerNameRoute,

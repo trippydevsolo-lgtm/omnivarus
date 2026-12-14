@@ -99,3 +99,45 @@ export function trendingStreak(snapshots: { taken_at: string; stars: number }[])
   for (let i = cells.length - 1; i >= 0 && (cells[i]?.gain ?? 0) > 0; i -= 1) streak += 1;
   return { streak, activeDays: cells.filter((c) => c.gain > 0).length, observedDays: days.length, cells: cells.slice(-35) };
 }
+
+export type Anomaly = { id: string; title: string; detail: string };
+
+/**
+ * Review indicators, not evidence of manipulation. Growth rules use measured windows only;
+ * estimates never trigger one.
+ */
+export function anomalies(r: {
+  stars: number;
+  forks: number;
+  ageDays: number;
+  v24h: number;
+  v24hMeasured: boolean;
+  v7d: number;
+  v7dMeasured: boolean;
+  gain24h: number | null;
+  forkGain24h: number | null;
+  commits7d: number | null;
+  daysSincePush: number | null;
+}): Anomaly[] {
+  const out: Anomaly[] = [];
+  const ratio = r.stars > 0 ? (r.forks / r.stars) * 100 : 0;
+  if (r.stars >= 5000 && ratio < 0.5) {
+    out.push({ id: "thin-forks", title: "Very few forks for this many stars", detail: `Forks are ${ratio.toFixed(2)}% of stars; under 0.5% at 5,000+ stars is unusual.` });
+  }
+  if (r.v24hMeasured && r.v24h >= 25 && r.stars >= 1000) {
+    out.push({ id: "steep-24h", title: "Unusually steep 24-hour climb", detail: `Measured +${r.v24h.toFixed(1)}% in a day on a repo with 1,000+ stars.` });
+  }
+  if (stagnantSpike(r)) {
+    out.push({ id: "silent-spike", title: "Stars rising while the code is silent", detail: `Measured star growth with no push for ${r.daysSincePush} days.` });
+  }
+  if (r.gain24h !== null && r.gain24h >= 200 && r.commits7d === 0) {
+    out.push({ id: "no-heartbeat", title: "Star gain without a commit heartbeat", detail: `+${r.gain24h} stars in 24h and no default-branch commits in 7 days.` });
+  }
+  if (r.gain24h !== null && r.forkGain24h !== null && r.forkGain24h >= 50 && r.forkGain24h > r.gain24h) {
+    out.push({ id: "forks-lead", title: "Forks growing faster than stars", detail: `+${r.forkGain24h} forks against +${r.gain24h} stars in 24h.` });
+  }
+  if (r.ageDays <= 14 && r.stars >= 5000) {
+    out.push({ id: "fast-start", title: "Very fast start", detail: `${r.stars.toLocaleString("en-US")} stars within ${r.ageDays} days of creation.` });
+  }
+  return out;
+}

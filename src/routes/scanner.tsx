@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { z } from "zod";
 
 import { PqReport } from "@/components/pq-report";
+import { Breadcrumbs, StateBox } from "@/components/kit";
 import { SectionLabel } from "@/components/repo-bits";
 import { startScan } from "@/lib/pq.functions";
 import { pqGrade } from "@/lib/pq";
@@ -42,7 +43,7 @@ export const Route = createFileRoute("/scanner")({
   }),
   component: ScannerPage,
   errorComponent: () => (
-    <p className="label-mono mx-auto max-w-7xl px-6 py-24 text-warn">The scanner could not load. Try again shortly.</p>
+    <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6"><StateBox kind="error">The scanner could not load. Try again shortly.</StateBox></div>
   ),
   notFoundComponent: () => <p className="label-mono mx-auto max-w-7xl px-6 py-24 text-warn">Not found.</p>,
 });
@@ -91,8 +92,13 @@ function ScannerPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+      <Breadcrumbs>
+        <Link to="/">Radar</Link>
+        {target ? <Link to="/scanner">Scanner</Link> : <span>Scanner</span>}
+        {target ? <span>{target.owner}/{target.name}</span> : null}
+      </Breadcrumbs>
       <SectionLabel>Post-quantum scanner · free</SectionLabel>
-      <h1 className="mt-2 max-w-4xl font-display text-4xl font-black uppercase sm:text-6xl">
+      <h1 className="mt-2 max-w-4xl font-display text-4xl font-black uppercase leading-none sm:text-6xl">
         Will this repo survive <span className="text-hot">Q-day?</span>
       </h1>
       <p className="mt-4 max-w-2xl text-muted-foreground">
@@ -173,9 +179,9 @@ function ScannerPage() {
           )}
         </div>
       ) : (
-        <ul className="mt-12 grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 lg:grid-cols-4">
           {CHECKS.map(([title, text], i) => (
-            <li key={title} className="bg-background p-6">
+            <li key={title} className="border-b border-r border-border bg-background p-6">
               <p className="label-mono text-signal">{String(i + 1).padStart(2, "0")}</p>
               <h2 className="mt-2 font-display text-lg font-bold">{title}</h2>
               <p className="mt-2 text-sm text-muted-foreground">{text}</p>
@@ -187,17 +193,17 @@ function ScannerPage() {
       <section className="mt-16">
         <SectionLabel>Latest reports</SectionLabel>
         {recent.length === 0 ? (
-          <p className="label-mono mt-4 text-muted-foreground">No reports yet. Yours could be the first.</p>
+          <StateBox className="mt-4">No reports yet. Yours could be the first.</StateBox>
         ) : (
-          <ul className="mt-4 grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-4 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 lg:grid-cols-3">
             {recent.map((r) => (
-              <li key={r.full_name} className="bg-background">
+              <li key={r.full_name} className="border-b border-r border-border bg-background">
                 <Link to="/scanner" search={{ repo: r.full_name }} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 p-4 hover:bg-accent">
                   <span className="min-w-0">
                     <span className="block truncate font-mono text-sm">{r.full_name}</span>
                     <span className="label-mono text-muted-foreground">{pqGrade(r.score)}</span>
                   </span>
-                  <span className={`font-display text-2xl font-bold tabular-nums ${r.score === null ? "text-muted-foreground" : r.score >= 80 ? "text-signal" : r.score >= 55 ? "text-warn" : "text-hot"}`}>
+                  <span className={`num text-2xl ${r.score === null ? "text-muted-foreground" : r.score >= 80 ? "text-signal" : r.score >= 55 ? "text-warn" : "text-hot"}`}>
                     {r.score ?? "—"}
                   </span>
                 </Link>

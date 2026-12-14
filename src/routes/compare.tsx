@@ -2,7 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
 
-import { SectionLabel, SignalBadge } from "@/components/repo-bits";
+import { Breadcrumbs, PageHeader, StateBox, T } from "@/components/kit";
+import { SignalBadge } from "@/components/repo-bits";
 import { repoQuery, type RepoFull } from "@/lib/radar.queries";
 import { builderRatio, formatCompact, formatVelocity, licenseTier } from "@/lib/signals";
 import { cn } from "@/lib/utils";
@@ -47,7 +48,7 @@ export const Route = createFileRoute("/compare")({
   }),
   component: Compare,
   errorComponent: () => (
-    <p className="label-mono mx-auto max-w-7xl px-6 py-24 text-warn">The comparison could not load. Try again shortly.</p>
+    <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6"><StateBox kind="error">The comparison could not load. Try again shortly.</StateBox></div>
   ),
   notFoundComponent: () => null,
 });
@@ -106,8 +107,12 @@ function Compare() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-      <SectionLabel>Head-to-head terminal</SectionLabel>
-      <h1 className="mt-2 font-display text-4xl font-black uppercase sm:text-6xl">Compare</h1>
+      <PageHeader
+        crumbs={<Breadcrumbs><Link to="/">Radar</Link><span>Compare</span></Breadcrumbs>}
+        label="Head-to-head"
+        title="Compare"
+        intro="Put any two public repositories side by side. The stronger measured value wins each row."
+      />
 
       <form
         className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]"
@@ -134,7 +139,7 @@ function Compare() {
 
       <div className="mt-4 flex flex-wrap gap-1">
         {PRESETS.map(([label, pA, pB]) => (
-          <Link key={label} to="/compare" search={{ a: pA, b: pB }} className="label-mono border border-border px-2.5 py-1.5 text-muted-foreground hover:border-hot hover:text-hot">
+          <Link key={label} to="/compare" search={{ a: pA, b: pB }} className="label-mono border border-border px-2.5 py-1.5 text-foreground/80 hover:border-signal hover:text-signal">
             {label}
           </Link>
         ))}
@@ -146,13 +151,13 @@ function Compare() {
       </div>
 
       {a && b ? (
-        <div className="relative mt-6 overflow-x-auto border border-border">
-          <table className="w-full min-w-[420px] text-sm">
-            <thead className="bg-surface">
-              <tr className="border-b border-border">
-                <th scope="col" className="label-mono px-4 py-3 text-left text-muted-foreground">Metric</th>
-                <th scope="col" className="label-mono px-4 py-3 text-right text-signal">A</th>
-                <th scope="col" className="label-mono px-4 py-3 text-right text-hot">B</th>
+        <div className={cn(T.wrap, "mt-6")}>
+          <table className={T.table}>
+            <thead className={T.head}>
+              <tr className={T.headRow}>
+                <th scope="col" className="label-mono px-3 py-3 text-left text-muted-foreground">Metric</th>
+                <th scope="col" className="label-mono px-3 py-3 text-right text-signal">A</th>
+                <th scope="col" className="label-mono px-3 py-3 text-right text-hot">B</th>
               </tr>
             </thead>
             <tbody>
@@ -161,32 +166,30 @@ function Compare() {
                 const vb = m.value(b);
                 return (
                   <tr key={m.label} className="border-b border-border">
-                    <th scope="row" className="px-4 py-3 text-left font-normal">
+                    <th scope="row" className="px-3 py-3 text-left font-normal">
                       {m.label}
                       {m.note ? <span className="label-mono ml-2 text-muted-foreground">{m.note}</span> : null}
                     </th>
-                    <td className={cn("px-4 py-3 text-right font-mono tabular-nums", va > vb ? "bg-signal/10 font-bold text-signal" : "text-muted-foreground")}>{m.text(a)}</td>
-                    <td className={cn("px-4 py-3 text-right font-mono tabular-nums", vb > va ? "bg-hot/10 font-bold text-hot" : "text-muted-foreground")}>{m.text(b)}</td>
+                    <td className={cn("px-3 py-3 text-right font-mono tabular-nums", va > vb ? "bg-signal/10 font-bold text-signal" : "text-muted-foreground")}>{m.text(a)}</td>
+                    <td className={cn("px-3 py-3 text-right font-mono tabular-nums", vb > va ? "bg-hot/10 font-bold text-hot" : "text-muted-foreground")}>{m.text(b)}</td>
                   </tr>
                 );
               })}
               <tr className="border-b border-border">
-                <th scope="row" className="px-4 py-3 text-left font-normal">Language</th>
-                <td className="px-4 py-3 text-right font-mono">{a.language ?? "—"}</td>
-                <td className="px-4 py-3 text-right font-mono">{b.language ?? "—"}</td>
+                <th scope="row" className="px-3 py-3 text-left font-normal">Language</th>
+                <td className="px-3 py-3 text-right font-mono">{a.language ?? "—"}</td>
+                <td className="px-3 py-3 text-right font-mono">{b.language ?? "—"}</td>
               </tr>
               <tr>
-                <th scope="row" className="px-4 py-3 text-left font-normal">License tier</th>
-                <td className="px-4 py-3 text-right font-mono">{licenseTier(a.license)} · {a.license ?? "none"}</td>
-                <td className="px-4 py-3 text-right font-mono">{licenseTier(b.license)} · {b.license ?? "none"}</td>
+                <th scope="row" className="px-3 py-3 text-left font-normal">License tier</th>
+                <td className="px-3 py-3 text-right font-mono">{licenseTier(a.license)} · {a.license ?? "none"}</td>
+                <td className="px-3 py-3 text-right font-mono">{licenseTier(b.license)} · {b.license ?? "none"}</td>
               </tr>
             </tbody>
           </table>
         </div>
       ) : (
-        <p className="label-mono mt-8 text-muted-foreground">
-          Pick two repositories — presets above, or type owner/name for any public repository.
-        </p>
+        <StateBox className="mt-8">Pick two repositories — presets above, or type owner/name for any public repository.</StateBox>
       )}
       <p className="mt-3 text-xs text-muted-foreground">≈ values are estimates; a velocity win only counts when both sides are measured.</p>
     </div>

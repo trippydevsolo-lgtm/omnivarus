@@ -11,3 +11,12 @@
 - [x] Discussions on each repo page and a room for each sector, plus community signals
 - [x] Post-quantum scanner
 - [x] Repo dossier rebuilt from the original's data points (owner pasted the old dossier)
+
+## Polish pass (14 Dec)
+- [x] Shared tiles, badges, tables, empty/loading states
+- [x] Landing: promise + search + featured blip in hero, long visual page, restrained colour, warming-up states
+- [x] Phone bottom tab bar, cards instead of tables, swipeable dossier sections; tablet two columns + filter drawer
+- [x] Dossier: sticky section menu, breadcrumbs, 7D/30D/90D chart switch, anomaly radar, flat badge, Gitpod link
+- [x] Sparklines on repo rows, glow on hot repos, brighter nav, darker hero overlay
+- [x] Screenshot every page at phone, tablet, desktop and fix overflow
+- [ ] Owner to try once signed in: posting, voting, starting a scan (cannot be signed in from the build side)

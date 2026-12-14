@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Pause, Play } from "lucide-react";
 import { useMemo, useState, type CSSProperties } from "react";
 
-import type { RepoRow } from "@/lib/radar.queries";
+import type { RepoLike as RepoRow } from "@/lib/radar.queries";
 import { SECTOR_NAMES, sectorHue } from "@/lib/sectors";
 import { cn } from "@/lib/utils";
 
@@ -12,7 +12,7 @@ const GROUPS: { label: string; sectors: string[] | null }[] = [
   { label: "Languages", sectors: ["Rust", "Go", "Python", "TypeScript", "Systems"] },
   { label: "Web", sectors: ["Frontend", "Frameworks", "Mobile", "DevTools", "Creative Coding", "GameDev"] },
   { label: "Infra", sectors: ["Cloud & Infra", "DevOps", "Databases", "Self-hosted"] },
-  { label: "Security", sectors: ["Cybersecurity", "Web3"] },
+  { label: "Security", sectors: ["Cybersecurity", "Web3", "Supply Chain", "AppSec & Scanners", "Identity & Crypto"] },
 ];
 
 const SPEEDS = [

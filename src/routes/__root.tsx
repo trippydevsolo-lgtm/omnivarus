@@ -13,7 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CommandPalette } from "@/components/command-palette";
-import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { MobileTabBar, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { Toaster } from "@/components/ui/sonner";
 import { uploadLocalWatchlist } from "@/hooks/use-watchlist";
 import { supabase } from "@/integrations/supabase/client";
@@ -167,6 +167,7 @@ function RootComponent() {
         <Outlet />
       </main>
       <SiteFooter />
+      <MobileTabBar />
       <CommandPalette />
       <Toaster theme="dark" position="bottom-right" />
     </QueryClientProvider>

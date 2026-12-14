@@ -1,11 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useHydrated } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { LogOut, Search } from "lucide-react";
+import { Bookmark, LogOut, Menu, Radar, Search, ShieldCheck, SlidersHorizontal } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { openPalette } from "@/components/command-palette";
 import { BrandMark } from "@/components/repo-bits";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { supabase } from "@/integrations/supabase/client";
 import { sweepRadar } from "@/lib/radar.functions";
 import { overviewQuery } from "@/lib/radar.queries";
@@ -68,19 +69,19 @@ function StatusStrip() {
   }, []);
 
   if (!hydrated || !overview || now === 0) {
-    return <p className="label-mono text-muted-foreground">Open-source signal, measured</p>;
+    return <p className="label-mono whitespace-nowrap text-muted-foreground">Open-source signal, measured</p>;
   }
   const seeding = overview.state.step < overview.seedSteps;
   const ageMs = overview.state.refreshed_at ? now - new Date(overview.state.refreshed_at).getTime() : 0;
   const old = ageMs > 3_600_000;
   return (
-    <p className="label-mono flex flex-wrap items-center gap-x-4 gap-y-1 text-muted-foreground" aria-live="polite">
+    <p className="label-mono flex items-center gap-x-4 overflow-hidden whitespace-nowrap text-muted-foreground" aria-live="polite">
       <span className={cn("inline-flex items-center gap-2", old ? "text-warn" : "text-signal")}>
         <span className={cn("size-1.5 rounded-full", old ? "bg-warn" : "bg-signal")} />
         {sweeping ? "Refreshing" : old ? "Stored data" : "Live"}
       </span>
       <span>{overview.repos.toLocaleString("en-US")} repos</span>
-      <span>★ {formatCompact(overview.stars)} monitored</span>
+      <span className="hidden sm:inline">★ {formatCompact(overview.stars)} monitored</span>
       <span>
         {seeding && !overview.state.refreshed_at
           ? "First sweep running"
@@ -137,8 +138,8 @@ export function SiteHeader() {
               to={n.to}
               activeOptions={{ exact: n.to === "/" }}
               activeProps={{ className: "bg-signal text-primary-foreground" }}
-              inactiveProps={{ className: "text-muted-foreground hover:text-foreground" }}
-              className="label-mono px-3 py-2 transition-colors"
+              inactiveProps={{ className: "text-foreground/85 hover:text-signal" }}
+              className="px-3 py-2 font-mono text-xs font-medium uppercase tracking-widest transition-colors"
             >
               {n.label}
             </Link>
@@ -156,15 +157,15 @@ export function SiteHeader() {
         </button>
         <AccountControl />
       </div>
-      <nav aria-label="Main mobile" className="flex overflow-x-auto border-t border-border px-2 xl:hidden">
+      <nav aria-label="Main" className="no-scrollbar hidden overflow-x-auto border-t border-border px-3 md:flex xl:hidden">
         {NAV.map((n) => (
           <Link
             key={n.to}
             to={n.to}
             activeOptions={{ exact: n.to === "/" }}
             activeProps={{ className: "text-signal" }}
-            inactiveProps={{ className: "text-muted-foreground" }}
-            className="label-mono shrink-0 px-3 py-2.5"
+            inactiveProps={{ className: "text-foreground/85 hover:text-signal" }}
+            className="shrink-0 px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-widest"
           >
             {n.label}
           </Link>
@@ -179,9 +180,66 @@ export function SiteHeader() {
   );
 }
 
+const TABS = [
+  { to: "/", label: "Radar", icon: Radar },
+  { to: "/screener", label: "Screener", icon: SlidersHorizontal },
+  { to: "/scanner", label: "Scanner", icon: ShieldCheck },
+  { to: "/watchlist", label: "Watchlist", icon: Bookmark },
+] as const;
+
+/** Phone navigation: four main tabs and a sheet with everything else. */
+export function MobileTabBar() {
+  const [open, setOpen] = useState(false);
+  const tab = "flex min-w-0 flex-col items-center gap-1 px-1 py-2 font-mono text-[0.625rem] uppercase tracking-wider";
+  return (
+    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
+      {TABS.map((t) => (
+        <Link
+          key={t.to}
+          to={t.to}
+          activeOptions={{ exact: t.to === "/" }}
+          activeProps={{ className: "text-signal" }}
+          inactiveProps={{ className: "text-foreground/80" }}
+          className={tab}
+        >
+          <t.icon className="size-5" aria-hidden="true" />
+          <span className="truncate">{t.label}</span>
+        </Link>
+      ))}
+      <Sheet open={open} onOpenChange={setOpen}>
+        <SheetTrigger className={cn(tab, "text-foreground/80")}>
+          <Menu className="size-5" aria-hidden="true" />
+          <span>More</span>
+        </SheetTrigger>
+        <SheetContent side="bottom" className="border-border bg-background">
+          <SheetHeader>
+            <SheetTitle className="font-display uppercase">All pages</SheetTitle>
+            <SheetDescription className="sr-only">Every section of FirstBlip</SheetDescription>
+          </SheetHeader>
+          <ul className="grid grid-cols-2 gap-px border border-border bg-border">
+            {NAV.map((n) => (
+              <li key={n.to} className="bg-background">
+                <Link
+                  to={n.to}
+                  onClick={() => setOpen(false)}
+                  activeOptions={{ exact: n.to === "/" }}
+                  activeProps={{ className: "text-signal" }}
+                  className="block p-4 font-mono text-sm uppercase tracking-widest"
+                >
+                  {n.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </SheetContent>
+      </Sheet>
+    </nav>
+  );
+}
+
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-border bg-surface">
+    <footer className="mt-24 border-t border-border bg-surface pb-16 md:pb-0">
       <div className="mx-auto grid grid-cols-1 max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
         <div>
           <p className="font-display text-2xl font-bold">

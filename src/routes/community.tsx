@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
+import { Breadcrumbs, PageHeader, StateBox } from "@/components/kit";
 import { hueStyle, SectionLabel } from "@/components/repo-bits";
 import { supabase } from "@/integrations/supabase/client";
 import { SECTOR_NAMES } from "@/lib/sectors";
@@ -46,22 +47,23 @@ function CommunityPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-      <SectionLabel>Community</SectionLabel>
-      <h1 className="mt-2 font-display text-4xl font-black uppercase sm:text-6xl">Open channel</h1>
-      <p className="mt-4 max-w-2xl text-muted-foreground">
-        Every repository has its own discussion and every sector has a room. Reading is open; sign in to post.
-      </p>
+      <PageHeader
+        crumbs={<Breadcrumbs><Link to="/">Radar</Link><span>Community</span></Breadcrumbs>}
+        label="Community"
+        title="Open channel"
+        intro="Every repository has its own discussion and every sector has a room. Reading is open; sign in to post."
+      />
 
-      <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+      <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <section>
           <SectionLabel>Latest posts</SectionLabel>
           <div className="mt-4 border border-border">
             {isPending ? (
-              <p className="label-mono p-6 text-muted-foreground">Tuning in…</p>
+              <StateBox kind="loading" className="border-0">Tuning in…</StateBox>
             ) : isError ? (
-              <p className="label-mono p-6 text-warn">Posts couldn't load. Try again shortly.</p>
+              <StateBox kind="error" className="border-0">Posts couldn't load. Try again shortly.</StateBox>
             ) : latest.length === 0 ? (
-              <p className="label-mono p-6 text-muted-foreground">No posts yet. Pick a sector room and start one.</p>
+              <StateBox className="border-0">No posts yet. Pick a sector room and start one.</StateBox>
             ) : (
               <ul className="divide-y divide-border">
                 {latest.map((m) => (
@@ -79,9 +81,9 @@ function CommunityPage() {
 
         <section>
           <SectionLabel>Sector rooms</SectionLabel>
-          <ul className="mt-4 grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2">
+          <ul className="mt-4 grid grid-cols-2 border-l border-t border-border md:grid-cols-1 lg:grid-cols-2">
             {SECTOR_NAMES.map((name) => (
-              <li key={name} className="bg-background" style={hueStyle(name)}>
+              <li key={name} className="border-b border-r border-border bg-background" style={hueStyle(name)}>
                 <Link to="/sector/$name" params={{ name }} hash="discussion" className="hue-text label-mono block p-4 hover:bg-accent">
                   {name}
                 </Link>

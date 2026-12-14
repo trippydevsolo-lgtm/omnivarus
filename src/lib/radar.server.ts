@@ -7,6 +7,14 @@ import { SWEEP_TARGETS } from "./sectors";
 export const LIST_COLS =
   "id, full_name, owner, name, avatar_url, description, language, topics, license, sector, stars, forks, open_issues, repo_created_at, pushed_at, fetched_at, v1h, v24h, v7d, v1h_measured, v24h_measured, v7d_measured, gain_24h, momentum, stars_per_day" as const;
 
+/** Adds each row's recent star counts (oldest first) for its trend line. */
+export async function withSparks<T extends { id: number }>(rows: T[]): Promise<(T & { spark: number[] })[]> {
+  if (rows.length === 0) return [];
+  const { data } = await publicDb().rpc("repo_sparks", { ids: rows.map((r) => r.id) });
+  const byId = new Map((data ?? []).map((d) => [d.repo_id, d.points]));
+  return rows.map((r) => ({ ...r, spark: byId.get(r.id) ?? [] }));
+}
+
 export function publicDb() {
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
   return createClient<Database>(process.env["SUPABASE_URL"]!, key, {
@@ -292,7 +300,21 @@ export async function loadRepo(owner: string, name: string) {
       count: siblings.data?.length ?? 0,
       stars: (siblings.data ?? []).reduce((sum, r) => sum + r.stars, 0),
     },
-    alternatives: alternatives.data ?? [],
+    alternatives: await withSparks(alternatives.data ?? []),
     scan: scan.data ?? null,
   };
+}
+
+/** Every tracked repository of one owner, loudest first. */
+export async function loadAuthor(login: string) {
+  if (!NAME_RE.test(login)) return null;
+  const { data } = await publicDb()
+    .from("repos")
+    .select(LIST_COLS)
+    .ilike("owner", escapeLike(login))
+    .order("momentum", { ascending: false })
+    .order("stars", { ascending: false })
+    .limit(60);
+  if (!data || data.length === 0) return null;
+  return { owner: data[0]!.owner, avatar_url: data[0]!.avatar_url, repos: await withSparks(data) };
 }

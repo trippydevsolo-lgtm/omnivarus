@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { audienceShape, integrityChecks, setupReadiness, stagnantSpike, trendingStreak } from "@/lib/dossier";
+import { anomalies, audienceShape, integrityChecks, setupReadiness, stagnantSpike, trendingStreak } from "@/lib/dossier";
 import { classifyDependency, migrationGuide, pqGrade, pqScore, type CodeSignal, type CryptoDep } from "@/lib/pq";
 
 const sig = (id: string, hits: number): CodeSignal => ({ id, label: id, hits, files: [] });
@@ -87,5 +87,16 @@ describe("dossier readings", () => {
     expect(s.streak).toBe(2);
     expect(s.activeDays).toBe(2);
     expect(s.observedDays).toBe(4);
+  });
+  it("raises review indicators only from measured readings", () => {
+    const quiet = { stars: 8000, forks: 900, ageDays: 400, v24h: 2, v24hMeasured: true, v7d: 4, v7dMeasured: true, gain24h: 150, forkGain24h: 10, commits7d: 30, daysSincePush: 1 };
+    expect(anomalies(quiet)).toEqual([]);
+    expect(anomalies({ ...quiet, forks: 30 }).map((a) => a.id)).toEqual(["thin-forks"]);
+    expect(anomalies({ ...quiet, v24h: 33.3 }).map((a) => a.id)).toEqual(["steep-24h"]);
+    expect(anomalies({ ...quiet, v24h: 33.3, v24hMeasured: false })).toEqual([]);
+    expect(anomalies({ ...quiet, v24h: 6, daysSincePush: 120 }).map((a) => a.id)).toEqual(["silent-spike"]);
+    expect(anomalies({ ...quiet, gain24h: 250, commits7d: 0 }).map((a) => a.id)).toEqual(["no-heartbeat"]);
+    expect(anomalies({ ...quiet, forkGain24h: 300 }).map((a) => a.id)).toEqual(["forks-lead"]);
+    expect(anomalies({ ...quiet, ageDays: 9 }).map((a) => a.id)).toEqual(["fast-start"]);
   });
 });
