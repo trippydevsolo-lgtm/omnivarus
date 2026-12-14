@@ -25,12 +25,8 @@ export function Discussion({ room, title, intro }: { room: string; title: string
   const { data: messages, isPending, isError } = useQuery({
     queryKey: key,
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("messages")
-        .select("id, user_id, author_name, author_avatar, body, created_at")
-        .eq("room", room)
-        .order("created_at", { ascending: false })
-        .limit(50);
+      // The table itself is private; this feed returns only the public parts of each post.
+      const { data, error } = await supabase.rpc("room_messages", { room_name: room, max_rows: 50 });
       if (error) throw error;
       return data;
     },
@@ -127,7 +123,7 @@ export function Discussion({ room, title, intro }: { room: string; title: string
                   </p>
                   <p className="mt-1 whitespace-pre-wrap break-words text-sm">{m.body}</p>
                 </div>
-                {user?.id === m.user_id ? (
+                {user && m.mine ? (
                   <button
                     type="button"
                     aria-label="Delete your post"

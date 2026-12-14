@@ -1,0 +1,28 @@
+import { UserCheck, UserPlus } from "lucide-react";
+import { toast } from "sonner";
+
+import { useFollows } from "@/hooks/use-follows";
+import { cn } from "@/lib/utils";
+
+/** Follow a builder: kept on the device when signed out, in the account when signed in. */
+export function FollowButton({ login, withLabel }: { login: string; withLabel?: boolean }) {
+  const { isFollowing, toggle } = useFollows();
+  const following = isFollowing(login);
+  const Icon = following ? UserCheck : UserPlus;
+  return (
+    <button
+      type="button"
+      aria-pressed={following}
+      aria-label={following ? `Unfollow ${login}` : `Follow ${login}`}
+      onClick={() => toast(toggle(login) ? `Following ${login}` : `Unfollowed ${login}`)}
+      className={cn(
+        "inline-flex shrink-0 items-center justify-center gap-2 border px-2 py-1.5 transition-colors hover:border-signal hover:text-signal",
+        withLabel ? "min-h-11 px-3" : "min-h-9 min-w-9",
+        following ? "border-signal text-signal" : "border-border text-muted-foreground",
+      )}
+    >
+      <Icon className="size-4" aria-hidden="true" />
+      {withLabel ? <span className="label-mono">{following ? "Following" : "Follow"}</span> : null}
+    </button>
+  );
+}

@@ -34,11 +34,7 @@ function CommunityPage() {
   const { data: latest, isPending, isError } = useQuery({
     queryKey: ["community", "latest"],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("messages")
-        .select("id, room, author_name, body, created_at")
-        .order("created_at", { ascending: false })
-        .limit(30);
+      const { data, error } = await supabase.rpc("room_messages", { max_rows: 30 });
       if (error) throw error;
       return data;
     },

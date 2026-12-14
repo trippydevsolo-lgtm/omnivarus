@@ -1,8 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
 
+import { FollowButton } from "@/components/follow-button";
 import { Breadcrumbs, PageHeader, StateBox } from "@/components/kit";
 import { RepoLine, SectionLabel, WatchButton } from "@/components/repo-bits";
+import { useFollows } from "@/hooks/use-follows";
 import { useWatchlist } from "@/hooks/use-watchlist";
 import { namesQuery } from "@/lib/radar.queries";
 
@@ -23,6 +25,7 @@ export const Route = createFileRoute("/watchlist")({
 function Watchlist() {
   const hydrated = useHydrated();
   const { list, synced, loading } = useWatchlist();
+  const follows = useFollows();
   const sorted = [...list].sort();
   const { data, isPending } = useQuery({ ...namesQuery(sorted), enabled: hydrated && sorted.length > 0 });
 
@@ -60,6 +63,29 @@ function Watchlist() {
           ))}
         </div>
       )}
+
+      <div className="mt-14">
+        <SectionLabel>Builders you follow</SectionLabel>
+        {!hydrated || follows.loading ? (
+          <StateBox kind="loading" className="mt-4">Loading builders…</StateBox>
+        ) : follows.list.length === 0 ? (
+          <StateBox className="mt-4">
+            Nobody followed yet. Tap Follow on any <Link to="/authors" className="text-signal underline underline-offset-4">builder</Link> to keep them here.
+          </StateBox>
+        ) : (
+          <ul className="mt-4 border border-border">
+            {follows.list.map((login) => (
+              <li key={login} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border p-3 last:border-b-0">
+                <Link to="/author/$login" params={{ login }} className="flex min-w-0 items-center gap-3 hover:text-signal">
+                  <img src={`https://github.com/${login}.png?size=64`} alt="" width={28} height={28} loading="lazy" className="size-7 shrink-0 border border-border" />
+                  <span className="truncate font-mono text-sm">{login}</span>
+                </Link>
+                <FollowButton login={login} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
     </div>
   );
 }

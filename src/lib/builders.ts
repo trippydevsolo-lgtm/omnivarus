@@ -1,0 +1,106 @@
+// Builder rules: who counts as rising, what counts as a builder move, a builder's call record,
+// and the layout of the builder graph. Pure; the server feeds it stored rows.
+import { HIT_30D, HIT_7D, NOTABLE_FOLLOWERS, callOutcome } from "./early";
+
+/** A builder is rising when their newest repo gains stars this many times faster than their older repos' median. */
+export const RISING_RATIO = 2;
+/** ...and it gains at least this many stars a day, so tiny numbers don't qualify. */
+export const RISING_MIN_RATE = 3;
+/** ...and they have at least this many older tracked repos to compare against. */
+export const RISING_MIN_OLDER = 2;
+/** A notable builder "started" a repo when it is at most this many days old. */
+export const STARTED_WITHIN_DAYS = 30;
+/** A notable builder "joined" a repo when their first commit is at most this many days old. */
+export const JOINED_WITHIN_DAYS = 14;
+
+const DAY = 86_400_000;
+
+/** How many times faster the newest repo is than the builder's history, or null when they don't qualify as rising. */
+export function risingRatio(rate: number, median: number, older: number): number | null {
+  if (older < RISING_MIN_OLDER || rate < RISING_MIN_RATE) return null;
+  const ratio = rate / Math.max(median, 0.1);
+  return ratio >= RISING_RATIO ? ratio : null;
+}
+
+export type MoveInput = {
+  followers: number | null;
+  isOwner: boolean;
+  commits: number;
+  firstCommitAt: number | null;
+  /** True when the commit sample goes back further than the joining window, so "first commit" means something. */
+  reachesBack: boolean;
+  repoCreatedAt: number;
+  now: number;
+};
+
+/** A notable builder starting a new repo, or making their first commits to an existing one. */
+export function builderMove(i: MoveInput): "started" | "joined" | null {
+  if (i.followers === null || i.followers < NOTABLE_FOLLOWERS) return null;
+  const repoAgeDays = (i.now - i.repoCreatedAt) / DAY;
+  if (repoAgeDays <= STARTED_WITHIN_DAYS) return i.isOwner || i.commits > 0 ? "started" : null;
+  if (i.isOwner || i.firstCommitAt === null || !i.reachesBack) return null;
+  return (i.now - i.firstCommitAt) / DAY <= JOINED_WITHIN_DAYS ? "joined" : null;
+}
+
+/** A builder's track record over the calls made on their repos. A call is a hit when either window hit. */
+export function hitRate(calls: { s: number; s7: number | null; s30: number | null }[]): { calls: number; resolved: number; hits: number; rate: number | null } {
+  let resolved = 0;
+  let hits = 0;
+  for (const c of calls) {
+    const week = callOutcome(c.s, c.s7, HIT_7D);
+    const month = callOutcome(c.s, c.s30, HIT_30D);
+    if (week === "pending" && month === "pending") continue;
+    resolved += 1;
+    if (week === "hit" || month === "hit") hits += 1;
+  }
+  return { calls: calls.length, resolved, hits, rate: resolved === 0 ? null : hits / resolved };
+}
+
+/** Deterministic force layout: linked nodes pull together, all nodes push apart. Same input, same picture. */
+export function layoutGraph(ids: string[], links: [string, string][], w = 1000, h = 640, steps = 240): Map<string, { x: number; y: number }> {
+  const n = ids.length;
+  const pos = ids.map((_, i) => {
+    const r = Math.sqrt((i + 0.5) / Math.max(n, 1)) * Math.min(w, h) * 0.45;
+    const a = i * 2.39996;
+    return { x: w / 2 + r * Math.cos(a), y: h / 2 + r * Math.sin(a) };
+  });
+  const index = new Map(ids.map((id, i) => [id, i]));
+  const edges: [number, number][] = [];
+  for (const [a, b] of links) {
+    const i = index.get(a);
+    const j = index.get(b);
+    if (i !== undefined && j !== undefined && i !== j) edges.push([i, j]);
+  }
+  const k = Math.sqrt((w * h) / Math.max(n, 1)) * 0.75;
+  for (let s = 0; s < steps; s += 1) {
+    const limit = (1 - s / steps) * k * 0.5 + 0.5;
+    const d = pos.map(() => ({ x: 0, y: 0 }));
+    for (let i = 0; i < n; i += 1) {
+      for (let j = i + 1; j < n; j += 1) {
+        const dx = pos[i]!.x - pos[j]!.x;
+        const dy = pos[i]!.y - pos[j]!.y;
+        const dist = Math.max(Math.hypot(dx, dy), 0.01);
+        const f = (0.3 * k * k) / dist / dist;
+        d[i]!.x += dx * f; d[i]!.y += dy * f;
+        d[j]!.x -= dx * f; d[j]!.y -= dy * f;
+      }
+    }
+    for (const [i, j] of edges) {
+      const dx = pos[i]!.x - pos[j]!.x;
+      const dy = pos[i]!.y - pos[j]!.y;
+      const f = Math.hypot(dx, dy) / k;
+      d[i]!.x -= dx * f; d[i]!.y -= dy * f;
+      d[j]!.x += dx * f; d[j]!.y += dy * f;
+    }
+    for (let i = 0; i < n; i += 1) {
+      const p = pos[i]!;
+      const fx = d[i]!.x + (w / 2 - p.x) * 0.12;
+      const fy = d[i]!.y + (h / 2 - p.y) * 0.2;
+      const len = Math.max(Math.hypot(fx, fy), 0.01);
+      const move = Math.min(len, limit);
+      p.x = Math.min(w - 80, Math.max(60, p.x + (fx / len) * move));
+      p.y = Math.min(h - 28, Math.max(36, p.y + (fy / len) * move));
+    }
+  }
+  return new Map(ids.map((id, i) => [id, { x: Math.round(pos[i]!.x), y: Math.round(pos[i]!.y) }]));
+}

@@ -2,7 +2,8 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 import { loadCalls, runSignals } from "./early.server";
-import { LIST_COLS, SEED_STEPS, loadAuthor, loadRepo, publicDb, runSweep, withSparks } from "./radar.server";
+import { loadBuilder } from "./builders.server";
+import { LIST_COLS, SEED_STEPS, loadRepo, publicDb, runSweep, withSparks } from "./radar.server";
 
 export type Overview = {
   repos: number;
@@ -158,4 +159,4 @@ export const getSector = createServerFn({ method: "GET" })
 
 export const getAuthor = createServerFn({ method: "GET" })
   .inputValidator((d) => z.object({ login: z.string().max(100) }).parse(d))
-  .handler(async ({ data }) => loadAuthor(data.login));
+  .handler(async ({ data }) => loadBuilder(data.login));

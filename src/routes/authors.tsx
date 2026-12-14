@@ -1,16 +1,21 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { Breadcrumbs, PageHeader, StateBox, T } from "@/components/kit";
+import { FollowButton } from "@/components/follow-button";
+import { Breadcrumbs, PageHeader, Panel, StateBox, T } from "@/components/kit";
 import { SectorChip } from "@/components/repo-bits";
-import { authorsQuery } from "@/lib/radar.queries";
+import { RISING_RATIO } from "@/lib/builders";
+import { authorsQuery, buildersQuery } from "@/lib/radar.queries";
 import { formatCompact } from "@/lib/signals";
 
 export const Route = createFileRoute("/authors")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(authorsQuery),
+  loader: async ({ context }) => {
+    const [authors, builders] = await Promise.all([context.queryClient.ensureQueryData(authorsQuery), context.queryClient.ensureQueryData(buildersQuery)]);
+    return { authors, builders };
+  },
   head: () => ({
     meta: [
-      { title: "Trending authors — FirstBlip" },
+      { title: "Builders — FirstBlip" },
       { name: "description", content: "The people and organisations whose open-source repositories carry the most momentum right now." },
       { property: "og:title", content: "Trending authors — FirstBlip" },
       { property: "og:description", content: "Builders ranked by the combined momentum of their repositories." },
@@ -26,16 +31,72 @@ export const Route = createFileRoute("/authors")({
 });
 
 function Authors() {
-  const { data } = useSuspenseQuery({ ...authorsQuery, initialData: Route.useLoaderData() });
+  const loaded = Route.useLoaderData();
+  const { data } = useSuspenseQuery({ ...authorsQuery, initialData: loaded.authors });
+  const { data: builders } = useSuspenseQuery({ ...buildersQuery, initialData: loaded.builders });
   const podium = data.slice(0, 3);
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
       <PageHeader
-        crumbs={<Breadcrumbs><Link to="/">Radar</Link><span>Authors</span></Breadcrumbs>}
+        crumbs={<Breadcrumbs><Link to="/">Radar</Link><span>Builders</span></Breadcrumbs>}
         label="The builders behind the code"
-        title="Trending authors"
+        title="Builders"
         intro="People and organisations ranked by the combined momentum of their tracked repositories. One runaway repo can put an author on top; several steady ones can too."
-      />
+      >
+        <Link to="/graph" className="label-mono mt-6 inline-flex min-h-11 items-center border border-signal px-4 text-signal hover:bg-signal hover:text-primary-foreground">
+          Open the builder graph
+        </Link>
+      </PageHeader>
+
+      <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-2">
+        <Panel title="Rising builders" note={`A builder is rising when their newest repo gains stars at least ${RISING_RATIO}× faster than the middle of their older tracked repos.`}>
+          {builders.rising.length === 0 ? (
+            <StateBox>No builder's newest repo is outrunning their own history right now.</StateBox>
+          ) : (
+            <ul className="border border-border">
+              {builders.rising.map((r) => (
+                <li key={r.owner} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border p-3 last:border-b-0">
+                  <div className="min-w-0">
+                    <Link to="/author/$login" params={{ login: r.owner }} className="flex min-w-0 items-center gap-2 hover:text-signal">
+                      {r.avatar_url ? <img src={`${r.avatar_url}&s=48`} alt="" width={20} height={20} loading="lazy" className="size-5 shrink-0" /> : null}
+                      <span className="truncate font-mono text-sm">{r.owner}</span>
+                    </Link>
+                    <Link to="/repo/$owner/$name" params={{ owner: r.owner, name: r.name }} className="mt-1 block truncate text-xs text-muted-foreground hover:text-signal">
+                      Newest: {r.name} · {r.rate.toFixed(1)} stars/day vs {r.median.toFixed(1)} usual
+                    </Link>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="num text-lg text-signal">×{r.ratio.toFixed(1)}</span>
+                    <FollowButton login={r.owner} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Panel>
+        <Panel title="Builder moves" note="A builder with 1,000+ followers starting a repo under 30 days old, or making their first commits to an existing one. Moves count toward that repo's Early Signal.">
+          {builders.moves.length === 0 ? (
+            <StateBox kind="warming">Warming up. Moves show here as FirstBlip reads each repo's recent commits, a few repos every hour.</StateBox>
+          ) : (
+            <ul className="border border-border">
+              {builders.moves.map((m) => (
+                <li key={`${m.login}/${m.repo.full_name}`} className="border-b border-border p-3 last:border-b-0">
+                  <p className="min-w-0 break-words text-sm">
+                    <Link to="/author/$login" params={{ login: m.login }} className="font-mono text-signal hover:underline">{m.login}</Link>{" "}
+                    {m.move} {" "}
+                    <Link to="/repo/$owner/$name" params={{ owner: m.repo.owner, name: m.repo.name }} className="font-mono underline underline-offset-4 hover:text-signal">{m.repo.full_name}</Link>
+                  </p>
+                  <p className="label-mono mt-1 text-muted-foreground">
+                    {m.followers !== null ? `${formatCompact(m.followers)} followers · ` : ""}seen {m.moved_at.slice(0, 10)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Panel>
+      </div>
+
+      <h2 className="label-mono mt-12 text-signal">// Ranked by combined momentum</h2>
 
       {data.length === 0 ? (
         <StateBox className="mt-10">No authors catalogued yet.</StateBox>

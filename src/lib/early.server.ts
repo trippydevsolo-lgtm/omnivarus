@@ -2,6 +2,7 @@
 // outside evidence (Hacker News, contributors, notable stargazers) and the score update.
 import type { Json } from "@/integrations/supabase/types";
 import { CALL_MIN_CONFIDENCE, CALL_THRESHOLD, NOTABLE_FOLLOWERS, computeEarly, type Ext } from "./early";
+import { builderMove } from "./builders";
 import { LIST_COLS, daysAgo, gh, publicDb, runSweep, toRow, withSparks, type GhRepo } from "./radar.server";
 import { guessSector } from "./sectors";
 
@@ -82,6 +83,7 @@ export async function discover(): Promise<number> {
 
 type GhEvent = { type: string; actor: { login: string } | null };
 type GhCommitLite = { commit: { author: { name: string; date: string } | null }; author: { login: string } | null };
+type BuilderRow = { login: string; commits: number; first_commit_at: string | null; followers: number | null; is_owner: boolean; move: "started" | "joined" | null };
 type HnHit = { objectID: string; title: string | null; url: string | null; points: number | null; num_comments: number | null; created_at: string };
 
 async function hackerNews(fullName: string): Promise<NonNullable<Ext["hn"]> | null> {
@@ -110,39 +112,29 @@ async function hackerNews(fullName: string): Promise<NonNullable<Ext["hn"]> | nu
   }
 }
 
-async function evidenceFor(fullName: string): Promise<Ext> {
+async function evidenceFor(repo: { full_name: string; owner: string; repo_created_at: string }): Promise<{ ext: Ext; builders: BuilderRow[] }> {
+  const fullName = repo.full_name;
   const since = new Date(Date.now() - 90 * 86_400_000).toISOString();
   const [events, commits, hn] = await Promise.all([
     gh<GhEvent[]>(`/repos/${fullName}/events?per_page=100`),
     gh<GhCommitLite[]>(`/repos/${fullName}/commits?since=${since}&per_page=100`),
     hackerNews(fullName),
   ]);
+  const valid = (login: string) => /^[A-Za-z0-9-]+$/.test(login);
+  const now = Date.now();
 
-  // Recent stargazers come from the repo's public activity feed; follower counts in one extra request.
-  let notable: Ext["notable"] = null;
-  if (events) {
-    const logins = [...new Set(events.filter((e) => e.type === "WatchEvent" && e.actor && /^[A-Za-z0-9-]+$/.test(e.actor.login)).map((e) => e.actor!.login))].slice(0, 40);
-    if (logins.length === 0) {
-      notable = { count: 0, sampled: 0, names: [] };
-    } else {
-      const query = `{ ${logins.map((l, i) => `u${i}: user(login: ${JSON.stringify(l)}) { followers { totalCount } }`).join(" ")} }`;
-      const res = await gh<{ data: Record<string, { followers: { totalCount: number } } | null> | null }>("/graphql", { query });
-      if (res?.data) {
-        const big = logins
-          .map((login, i) => ({ login, followers: res.data?.[`u${i}`]?.followers.totalCount ?? 0 }))
-          .filter((u) => u.followers >= NOTABLE_FOLLOWERS)
-          .sort((a, b) => b.followers - a.followers);
-        notable = { count: big.length, sampled: logins.length, names: big.slice(0, 3).map((u) => u.login) };
-      }
-    }
-  }
+  // Recent stargazers come from the repo's public activity feed.
+  const stargazers = events
+    ? [...new Set(events.filter((e) => e.type === "WatchEvent" && e.actor && valid(e.actor.login)).map((e) => e.actor!.login))].slice(0, 40)
+    : null;
 
   // New contributors: authors whose first commit in the sample is under two weeks old.
   // Only counted when the sample reaches back further than that, so "first" means something.
   let newContributors: number | null = null;
   let commits7d: number | null = null;
+  let reachesBack = false;
+  const team = new Map<string, { commits: number; first: number }>();
   if (commits) {
-    const now = Date.now();
     const first = new Map<string, number>();
     let oldest = now;
     commits7d = 0;
@@ -153,21 +145,69 @@ async function evidenceFor(fullName: string): Promise<Ext> {
       first.set(who, Math.min(first.get(who) ?? Infinity, at));
       oldest = Math.min(oldest, at);
       if (at >= now - 7 * 86_400_000) commits7d += 1;
+      if (c.author && valid(c.author.login)) {
+        const seen = team.get(c.author.login);
+        team.set(c.author.login, { commits: (seen?.commits ?? 0) + 1, first: Math.min(seen?.first ?? Infinity, at) });
+      }
     }
     const cutoff = now - 14 * 86_400_000;
+    reachesBack = oldest < cutoff;
     if (commits.length < 100 || oldest < cutoff) {
       newContributors = oldest < cutoff ? [...first.values()].filter((at) => at >= cutoff).length : 0;
     }
   }
-  return { hn, notable, new_contributors: newContributors, commits_7d: commits7d };
+
+  // The builders worth storing: the busiest committers plus the owner. One request gets every follower count.
+  const busiest = [...team.entries()].sort((x, y) => y[1].commits - x[1].commits).slice(0, 12).map(([login]) => login);
+  const people = valid(repo.owner) && !busiest.some((l) => l.toLowerCase() === repo.owner.toLowerCase()) ? [...busiest, repo.owner] : busiest;
+  const lookups = [...new Set([...(stargazers ?? []), ...people])];
+  const followers = new Map<string, number>();
+  let looked = false;
+  if (lookups.length > 0) {
+    const query = `{ ${lookups.map((l, i) => `u${i}: user(login: ${JSON.stringify(l)}) { followers { totalCount } }`).join(" ")} }`;
+    const res = await gh<{ data: Record<string, { followers: { totalCount: number } } | null> | null }>("/graphql", { query });
+    if (res?.data) {
+      looked = true;
+      lookups.forEach((login, i) => {
+        const user = res.data?.[`u${i}`];
+        if (user) followers.set(login, user.followers.totalCount);
+      });
+    }
+  }
+
+  let notable: Ext["notable"] = null;
+  if (stargazers && stargazers.length === 0) notable = { count: 0, sampled: 0, names: [] };
+  else if (stargazers && looked) {
+    const big = stargazers
+      .map((login) => ({ login, followers: followers.get(login) ?? 0 }))
+      .filter((u) => u.followers >= NOTABLE_FOLLOWERS)
+      .sort((x, y) => y.followers - x.followers);
+    notable = { count: big.length, sampled: stargazers.length, names: big.slice(0, 3).map((u) => u.login) };
+  }
+
+  const builders: BuilderRow[] = people.map((login) => {
+    const seen = team.get(login);
+    const isOwner = login.toLowerCase() === repo.owner.toLowerCase();
+    const count = followers.get(login) ?? null;
+    return {
+      login,
+      commits: seen?.commits ?? 0,
+      first_commit_at: seen ? new Date(seen.first).toISOString() : null,
+      followers: count,
+      is_owner: isOwner,
+      move: builderMove({ followers: count, isOwner, commits: seen?.commits ?? 0, firstCommitAt: seen?.first ?? null, reachesBack, repoCreatedAt: new Date(repo.repo_created_at).getTime(), now }),
+    };
+  });
+  const moves = commits && looked ? builders.filter((b) => b.move !== null).length : null;
+  return { ext: { hn, notable, new_contributors: newContributors, commits_7d: commits7d, moves }, builders };
 }
 
 /** Gathers outside evidence for the most promising repos that have none yet, or whose evidence is 3 days old. */
-export async function enrich(limit = 10): Promise<number> {
+export async function enrich(limit = 16): Promise<number> {
   if (!(await claim("enrich", 50 * 60))) return 0;
   const db = await admin();
   const stale = new Date(Date.now() - 3 * 86_400_000).toISOString();
-  const due = () => db.from("repos").select("id, full_name").eq("archived", false).or(`ext_at.is.null,ext_at.lt.${stale}`);
+  const due = () => db.from("repos").select("id, full_name, owner, repo_created_at").eq("archived", false).or(`ext_at.is.null,ext_at.lt.${stale}`);
   // Half by score once scores are out of warm-up (a call needs evidence), the rest by raw momentum.
   const [byScore, byMomentum] = await Promise.all([
     due().gte("early_days", 7).order("early_score", { ascending: false, nullsFirst: false }).limit(Math.ceil(limit / 2)),
@@ -176,8 +216,12 @@ export async function enrich(limit = 10): Promise<number> {
   const data = [...new Map([...(byScore.data ?? []), ...(byMomentum.data ?? [])].map((r) => [r.id, r])).values()].slice(0, limit);
   await Promise.all(
     data.map(async (r) => {
-      const ext = await evidenceFor(r.full_name);
+      const { ext, builders } = await evidenceFor(r);
       await db.from("repos").update({ ext: ext as unknown as Json, ext_at: new Date().toISOString() }).eq("id", r.id);
+      if (builders.length > 0) {
+        const { error } = await db.rpc("store_builders", { repo: r.id, payload: builders as unknown as Json });
+        if (error) console.error("Storing builders failed", error.message);
+      }
     }),
   );
   return data.length;

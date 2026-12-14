@@ -17,7 +17,7 @@ export const PARTS = [
   { key: "forks", label: "Fork jumps", weight: 15 },
   { key: "contributors", label: "New contributors", weight: 15 },
   { key: "heartbeat", label: "Commit heartbeat", weight: 15 },
-  { key: "notable", label: "Notable stargazers", weight: 15 },
+  { key: "notable", label: "Notable builders", weight: 15 },
   { key: "hn", label: "Hacker News", weight: 10 },
 ] as const;
 export type PartKey = (typeof PARTS)[number]["key"];
@@ -30,6 +30,8 @@ export type Ext = {
   new_contributors?: number | null;
   commits_7d?: number | null;
   notable?: { count: number; sampled: number; names: string[] } | null;
+  /** Notable builders who recently started or joined the repo (see builders.ts). */
+  moves?: number | null;
 };
 
 export type EarlyInput = {
@@ -59,6 +61,7 @@ export type Facts = {
   daysSincePush: number | null;
   notable: number | null;
   notableNames: string[];
+  moves?: number | null;
   hnPoints: number | null;
   hnTitle: string | null;
   hnId: string | null;
@@ -108,8 +111,10 @@ export function earlyParts(i: EarlyInput): { parts: Parts; facts: Facts } {
   if (commits7d !== null) heartbeat = clamp(commits7d / 20);
   else if (daysSincePush !== null) heartbeat = daysSincePush <= 2 ? 0.6 : daysSincePush <= 7 ? 0.4 : daysSincePush <= 30 ? 0.15 : 0;
 
+  // Notable builders: well-followed people who starred the repo, plus those who started or joined it.
   const notableCount = i.ext?.notable ? i.ext.notable.count : null;
-  const notable = notableCount === null ? null : clamp(notableCount / 3);
+  const moves = i.ext?.moves ?? null;
+  const notable = notableCount === null && moves === null ? null : clamp(((notableCount ?? 0) + (moves ?? 0)) / 3);
 
   // Hacker News: points on stories linking to the repo; stories older than two weeks count for less.
   const h = i.ext?.hn;
@@ -124,7 +129,7 @@ export function earlyParts(i: EarlyInput): { parts: Parts; facts: Facts } {
     facts: {
       gain24, priorPerDay, growth7, forkGain, forkWindow, newContributors, commits7d,
       daysSincePush: daysSincePush === null ? null : Math.floor(daysSincePush),
-      notable: notableCount, notableNames: i.ext?.notable?.names ?? [],
+      notable: notableCount, notableNames: i.ext?.notable?.names ?? [], moves,
       hnPoints: h ? h.points : null, hnTitle: h?.top_title ?? null, hnId: h?.top_id ?? null,
     },
   };
@@ -224,6 +229,9 @@ export function whyRising(facts: Facts | null, parts: Parts | null): { title: st
   if (facts.notable !== null && facts.notable > 0) {
     const names = facts.notableNames.length > 0 ? ` (${facts.notableNames.join(", ")})` : "";
     add("notable", "Notable builders noticed", `${plural(facts.notable, "recent stargazer")} ${facts.notable === 1 ? "has" : "have"} over ${NOTABLE_FOLLOWERS.toLocaleString("en-US")} followers${names}.`);
+  }
+  if (facts.moves) {
+    add("notable", "A notable builder moved in", `${plural(facts.moves, "builder")} with over ${NOTABLE_FOLLOWERS.toLocaleString("en-US")} followers recently started or joined this repo.`);
   }
   if (facts.hnPoints !== null && facts.hnPoints > 0) {
     add("hn", "It reached Hacker News", `${facts.hnTitle ? `“${facts.hnTitle}” — ` : ""}${plural(facts.hnPoints, "point")} across stories linking to this repo.`);

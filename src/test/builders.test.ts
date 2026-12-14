@@ -1,0 +1,72 @@
+import { describe, expect, it } from "vitest";
+
+import { builderMove, hitRate, layoutGraph, risingRatio } from "@/lib/builders";
+import { earlyParts } from "@/lib/early";
+
+const DAY = 86_400_000;
+const now = Date.UTC(2026, 11, 14);
+
+describe("rising builders", () => {
+  it("needs the newest repo to gain at least twice as fast as the builder's history", () => {
+    expect(risingRatio(10, 4, 3)).toBe(2.5);
+    expect(risingRatio(7, 4, 3)).toBeNull();
+  });
+  it("needs two older repos and at least 3 stars a day", () => {
+    expect(risingRatio(10, 1, 1)).toBeNull();
+    expect(risingRatio(2, 0.2, 5)).toBeNull();
+  });
+});
+
+describe("builder moves", () => {
+  const base = { followers: 5000, isOwner: false, commits: 4, firstCommitAt: now - 3 * DAY, reachesBack: true, repoCreatedAt: now - 400 * DAY, now };
+  it("flags a notable builder's first commits to an existing repo as joined", () => {
+    expect(builderMove(base)).toBe("joined");
+  });
+  it("flags a notable builder on a repo under 30 days old as started", () => {
+    expect(builderMove({ ...base, isOwner: true, commits: 0, firstCommitAt: null, repoCreatedAt: now - 10 * DAY })).toBe("started");
+  });
+  it("ignores builders under 1,000 followers, long-time contributors and short commit samples", () => {
+    expect(builderMove({ ...base, followers: 999 })).toBeNull();
+    expect(builderMove({ ...base, firstCommitAt: now - 60 * DAY })).toBeNull();
+    expect(builderMove({ ...base, reachesBack: false })).toBeNull();
+    expect(builderMove({ ...base, followers: null })).toBeNull();
+  });
+  it("feeds the Early Signal's notable-builders part", () => {
+    const input = { stars: 100, forks: 10, s1: null, s7: null, f1: null, f7: null, days: 8, pushedAt: null, commits7d: null, now };
+    expect(earlyParts({ ...input, ext: { moves: 3 } }).parts.notable).toBe(1);
+    expect(earlyParts({ ...input, ext: { notable: { count: 1, sampled: 10, names: [] }, moves: 1 } }).parts.notable).toBeCloseTo(2 / 3);
+    expect(earlyParts({ ...input, ext: {} }).parts.notable).toBeNull();
+  });
+});
+
+describe("builder hit rate", () => {
+  it("counts a call as a hit when either window hit, and skips calls with no outcome yet", () => {
+    const r = hitRate([
+      { s: 1000, s7: 1100, s30: null },
+      { s: 1000, s7: 1010, s30: 1300 },
+      { s: 1000, s7: 1010, s30: 1100 },
+      { s: 1000, s7: null, s30: null },
+    ]);
+    expect(r).toEqual({ calls: 4, resolved: 3, hits: 2, rate: 2 / 3 });
+  });
+  it("has no rate before any call resolves", () => {
+    expect(hitRate([]).rate).toBeNull();
+  });
+});
+
+describe("graph layout", () => {
+  it("is repeatable, stays inside the frame and keeps linked nodes closer than unlinked ones", () => {
+    const ids = ["a", "b", "c", "d", "e", "f"];
+    const links: [string, string][] = [["a", "b"]];
+    const one = layoutGraph(ids, links);
+    expect([...layoutGraph(ids, links)]).toEqual([...one]);
+    for (const p of one.values()) {
+      expect(p.x).toBeGreaterThanOrEqual(40);
+      expect(p.x).toBeLessThanOrEqual(960);
+      expect(p.y).toBeGreaterThanOrEqual(28);
+      expect(p.y).toBeLessThanOrEqual(612);
+    }
+    const dist = (x: string, y: string) => Math.hypot(one.get(x)!.x - one.get(y)!.x, one.get(x)!.y - one.get(y)!.y);
+    expect(dist("a", "b")).toBeLessThan(dist("c", "d"));
+  });
+});

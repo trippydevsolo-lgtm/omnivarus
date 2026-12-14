@@ -71,6 +71,20 @@
       "when": 1797248095709,
       "tag": "0009_early_signal_and_calls",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797250746726,
+      "tag": "0010_messages_private_table_public_room_feed",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797250839290,
+      "tag": "0011_builder_graph_and_follows",
+      "breakpoints": true
     }
   ]
 }

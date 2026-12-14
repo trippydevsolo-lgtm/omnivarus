@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CommandPalette } from "@/components/command-palette";
 import { BackToTop, MobileTabBar, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { Toaster } from "@/components/ui/sonner";
+import { uploadLocalFollows } from "@/hooks/use-follows";
 import { uploadLocalWatchlist } from "@/hooks/use-watchlist";
 import { supabase } from "@/integrations/supabase/client";
 import { setSessionUser } from "@/lib/session";
@@ -145,7 +146,7 @@ function RootComponent() {
       const userId = session?.user.id;
       // Deferred: Supabase calls inside this callback would deadlock on the auth lock.
       setTimeout(() => {
-        void (userId ? uploadLocalWatchlist(userId) : Promise.resolve()).then(() =>
+        void (userId ? Promise.all([uploadLocalWatchlist(userId), uploadLocalFollows(userId)]) : Promise.resolve()).then(() =>
           queryClient.invalidateQueries(),
         );
       }, 0);

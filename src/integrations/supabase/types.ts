@@ -90,6 +90,25 @@ export type Database = {
           },
         ]
       }
+      followed_builders: {
+        Row: {
+          created_at: string
+          login: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          login: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          login?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       job_state: {
         Row: {
           last_run_at: string
@@ -200,6 +219,51 @@ export type Database = {
           step?: number
         }
         Relationships: []
+      }
+      repo_builders: {
+        Row: {
+          commits: number
+          first_commit_at: string | null
+          followers: number | null
+          is_owner: boolean
+          login: string
+          move: string | null
+          moved_at: string | null
+          repo_id: number
+          seen_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          commits?: number
+          first_commit_at?: string | null
+          followers?: number | null
+          is_owner?: boolean
+          login: string
+          move?: string | null
+          moved_at?: string | null
+          repo_id: number
+          seen_at?: string
+        }
+        Update: {
+          commits?: number
+          first_commit_at?: string | null
+          followers?: number | null
+          is_owner?: boolean
+          login?: string
+          move?: string | null
+          moved_at?: string | null
+          repo_id?: number
+          seen_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "repo_builders_repo_id_fkey"
+            columns: ["repo_id"]
+            isOneToOne: false
+            referencedRelation: "repos"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       repo_snapshots: {
         Row: {
@@ -423,6 +487,8 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      builder_graph: { Args: { max_builders?: number }; Returns: Json }
+      builder_profile: { Args: { who: string }; Returns: Json }
       claim_job: {
         Args: { job: string; min_gap_seconds: number }
         Returns: boolean
@@ -451,7 +517,24 @@ export type Database = {
           votes: number
         }[]
       }
+      rising_builders: { Args: { max_rows?: number }; Returns: Json }
+      room_messages: {
+        Args: { max_rows?: number; room_name?: string }
+        Returns: {
+          author_avatar: string
+          author_name: string
+          body: string
+          created_at: string
+          id: string
+          mine: boolean
+          room: string
+        }[]
+      }
       sector_breakdown: { Args: { sector_name: string }; Returns: Json }
+      store_builders: {
+        Args: { payload: Json; repo: number }
+        Returns: undefined
+      }
       store_early: {
         Args: { min_conf: number; payload: Json; threshold: number }
         Returns: Json

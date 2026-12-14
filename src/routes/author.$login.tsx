@@ -2,8 +2,9 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
-import { Breadcrumbs, PageHeader, StateBox, Tile, TileGrid } from "@/components/kit";
-import { RepoLine, SectionLabel } from "@/components/repo-bits";
+import { FollowButton } from "@/components/follow-button";
+import { Breadcrumbs, PageHeader, Panel, StateBox, Tile, TileGrid } from "@/components/kit";
+import { RepoLine, SectionLabel, SectorChip } from "@/components/repo-bits";
 import { authorQuery } from "@/lib/radar.queries";
 import { formatCompact } from "@/lib/signals";
 
@@ -52,11 +53,15 @@ function AuthorPage() {
   if (!author) return null;
   const stars = author.repos.reduce((sum, r) => sum + r.stars, 0);
   const momentum = author.repos.reduce((sum, r) => sum + r.momentum, 0);
+  const sectors = [...new Set(author.repos.map((r) => r.sector))];
+  const launchCutoff = Date.now() - 90 * 86_400_000;
+  const launches = author.repos.filter((r) => new Date(r.repo_created_at).getTime() >= launchCutoff).sort((a, b) => b.repo_created_at.localeCompare(a.repo_created_at));
+  const record = author.record;
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
       <PageHeader
-        crumbs={<Breadcrumbs><Link to="/">Radar</Link><Link to="/authors">Authors</Link><span>{author.owner}</span></Breadcrumbs>}
-        label="Author"
+        crumbs={<Breadcrumbs><Link to="/">Radar</Link><Link to="/authors">Builders</Link><span>{author.owner}</span></Breadcrumbs>}
+        label="Builder"
         title={
           <span className="flex min-w-0 items-center gap-4 normal-case">
             {author.avatar_url ? <img src={`${author.avatar_url}&s=128`} alt="" width={56} height={56} className="size-14 shrink-0 border border-border" /> : null}
@@ -64,28 +69,86 @@ function AuthorPage() {
           </span>
         }
       >
-        <a
-          href={`https://github.com/${author.owner}`}
-          target="_blank"
-          rel="noreferrer"
-          className="label-mono mt-6 inline-flex items-center gap-2 border border-border px-3 py-2 hover:border-signal hover:text-signal"
-        >
-          GitHub profile <ArrowUpRight className="size-3.5" />
-        </a>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <FollowButton login={author.owner} withLabel />
+          <a
+            href={`https://github.com/${author.owner}`}
+            target="_blank"
+            rel="noreferrer"
+            className="label-mono inline-flex min-h-11 items-center gap-2 border border-border px-3 hover:border-signal hover:text-signal"
+          >
+            GitHub profile <ArrowUpRight className="size-3.5" />
+          </a>
+        </div>
+        {sectors.length > 0 ? <div className="mt-4 flex flex-wrap gap-2">{sectors.map((s) => <SectorChip key={s} sector={s} />)}</div> : null}
       </PageHeader>
 
-      <TileGrid className="mt-8 grid-cols-3">
+      <TileGrid className="mt-8 grid-cols-2 md:grid-cols-4">
         <Tile label="Tracked repos" value={author.repos.length} />
         <Tile label="Tracked stars" value={formatCompact(stars)} />
         <Tile label="Combined momentum" info="momentum" value={momentum.toFixed(1)} tone="signal" />
+        <Tile
+          label="Call hit rate"
+          pending={record.rate === null}
+          value={record.rate === null ? null : `${Math.round(record.rate * 100)}%`}
+          hint={record.rate === null ? (record.calls === 0 ? "No calls on their repos yet" : "Calls made, outcomes not due yet") : `${record.hits} of ${record.resolved} calls hit`}
+        />
       </TileGrid>
+      {author.followers !== null ? <p className="label-mono mt-3 text-muted-foreground">{formatCompact(author.followers)} followers on GitHub</p> : null}
+
+      {launches.length > 0 ? (
+        <div className="mt-12">
+          <SectionLabel>Recent launches</SectionLabel>
+          <div className="mt-4 border border-border">
+            {launches.map((r, i) => <RepoLine key={r.id} repo={r} rank={i + 1} />)}
+          </div>
+          <p className="mt-3 text-xs text-muted-foreground">Repositories created in the last 90 days.</p>
+        </div>
+      ) : null}
 
       <div className="mt-12">
         <SectionLabel>Repositories on the radar</SectionLabel>
-        <div className="mt-4 border border-border">
-          {author.repos.map((r, i) => <RepoLine key={r.id} repo={r} rank={i + 1} />)}
-        </div>
-        <p className="mt-3 text-xs text-muted-foreground">Only repositories FirstBlip tracks are listed, not the author's full GitHub profile.</p>
+        {author.repos.length === 0 ? (
+          <StateBox className="mt-4">None of this builder's own repositories is tracked. They show up here through their commits to tracked repos.</StateBox>
+        ) : (
+          <div className="mt-4 border border-border">
+            {author.repos.map((r, i) => <RepoLine key={r.id} repo={r} rank={i + 1} />)}
+          </div>
+        )}
+        <p className="mt-3 text-xs text-muted-foreground">Only repositories FirstBlip tracks are listed, not the builder's full GitHub profile.</p>
+      </div>
+
+      <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-2">
+        <Panel title="Also commits to" note="Tracked repos they don't own, from the last 90 days of commits FirstBlip has read.">
+          {author.contributes.length === 0 ? (
+            <StateBox>No commits to other tracked repos seen yet.</StateBox>
+          ) : (
+            <ul className="border border-border">
+              {author.contributes.map((c) => (
+                <li key={c.full_name} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border p-3 last:border-b-0">
+                  <Link to="/repo/$owner/$name" params={{ owner: c.owner, name: c.name }} className="truncate font-mono text-sm hover:text-signal">{c.full_name}</Link>
+                  <span className="label-mono text-muted-foreground">{c.commits} {c.commits === 1 ? "commit" : "commits"}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Panel>
+        <Panel title="Builds with" note="People seen committing to the same tracked repos.">
+          {author.collaborators.length === 0 ? (
+            <StateBox>No shared repos seen yet.</StateBox>
+          ) : (
+            <ul className="flex flex-wrap gap-2">
+              {author.collaborators.map((c) => (
+                <li key={c.login}>
+                  <Link to="/author/$login" params={{ login: c.login }} className="label-mono inline-flex min-h-9 items-center gap-2 border border-border px-3 hover:border-signal hover:text-signal">
+                    {c.login}{c.shared > 1 ? <span className="text-muted-foreground">×{c.shared}</span> : null}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+          <Link to="/graph" className="label-mono mt-4 inline-block text-signal underline underline-offset-4">See the builder graph</Link>
+        </Panel>
       </div>
     </div>
   );

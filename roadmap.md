@@ -44,3 +44,9 @@
 - [x] Compare: up to four repos, suggestions, reorder/remove, share link and image, verdicts, overlaid chart, dossier rows
 - [ ] Star-history backfill: blocked. GitHub's dated stargazer list answers 404 through the linked GitHub connection (REST and GraphQL), 401 without an account. Waiting on readings (first scores 21 Dec) unless the owner supplies a GitHub token that can read stargazers. Fork dates are readable but not backfilled (would not unlock the score alone).
 - [ ] Scheduled jobs not seen firing on their own (12:02 and 12:05 slices did not run, no server log lines); recheck after publishing
+
+## Phase 2 (14 Dec)
+- [x] Security: discussions table no longer readable by everyone; public room feed without account ids
+- [x] Builder graph: profiles (hit rate, tracked stars, sectors, recent launches), rising builders, builder moves feeding Early Signal, interactive graph, follow builders (device + account)
+- [ ] Builder graph data fills as the hourly job reads commits (16 repos an hour) — needs the update published
+- [ ] Q-Day readiness (not started): leaderboard of scans across the most-used crypto/auth/infra libraries per language, scanned gradually within GitHub limits; sector and language readiness scores; "Q-Day clock" explainer (harvest-now-decrypt-later, ML-KEM, ML-DSA); every score labelled a first-pass reading, not a security audit
