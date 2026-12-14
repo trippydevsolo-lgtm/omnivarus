@@ -13,6 +13,7 @@ export const openPalette = () => window.dispatchEvent(new Event(OPEN_EVENT));
 const PAGES = [
   { label: "Radar home", to: "/" },
   { label: "Screener", to: "/screener" },
+  { label: "Trending authors", to: "/authors" },
   { label: "Compare", to: "/compare" },
   { label: "Watchlist", to: "/watchlist" },
   { label: "Methodology", to: "/docs" },

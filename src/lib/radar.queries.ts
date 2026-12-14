@@ -1,6 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 
-import { getOverview, getRepo, getReposByNames, listRepos } from "./radar.functions";
+import { getAuthors, getOverview, getRepo, getReposByNames, getSector, listRepos } from "./radar.functions";
 
 export const overviewQuery = queryOptions({
   queryKey: ["radar", "overview"],
@@ -41,3 +41,16 @@ export const namesQuery = (names: string[]) =>
 
 export type RepoRow = Awaited<ReturnType<typeof listRepos>>["rows"][number];
 export type RepoFull = NonNullable<Awaited<ReturnType<typeof getRepo>>>;
+
+export const authorsQuery = queryOptions({
+  queryKey: ["radar", "authors"],
+  queryFn: () => getAuthors(),
+  staleTime: 60_000,
+});
+
+export const sectorQuery = (name: string) =>
+  queryOptions({
+    queryKey: ["radar", "sector", name],
+    queryFn: () => getSector({ data: { name } }),
+    staleTime: 60_000,
+  });

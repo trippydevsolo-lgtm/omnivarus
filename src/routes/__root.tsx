@@ -15,6 +15,9 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CommandPalette } from "@/components/command-palette";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { Toaster } from "@/components/ui/sonner";
+import { uploadLocalWatchlist } from "@/hooks/use-watchlist";
+import { supabase } from "@/integrations/supabase/client";
+import { setSessionUser } from "@/lib/session";
 
 function NotFoundComponent() {
   return (
@@ -127,6 +130,28 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+
+  // The one auth listener: keeps the session store current and refreshes data on identity changes.
+  useEffect(() => {
+    const toUser = (u: { id: string; email?: string | undefined } | null | undefined) =>
+      u ? { id: u.id, email: u.email ?? null } : null;
+    void supabase.auth.getSession().then(({ data }) => setSessionUser(toUser(data.session?.user)));
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
+      setSessionUser(toUser(session?.user));
+      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+      void router.invalidate();
+      if (event === "SIGNED_OUT") return;
+      const userId = session?.user.id;
+      // Deferred: Supabase calls inside this callback would deadlock on the auth lock.
+      setTimeout(() => {
+        void (userId ? uploadLocalWatchlist(userId) : Promise.resolve()).then(() =>
+          queryClient.invalidateQueries(),
+        );
+      }, 0);
+    });
+    return () => sub.subscription.unsubscribe();
+  }, [router, queryClient]);
 
   return (
     <QueryClientProvider client={queryClient}>

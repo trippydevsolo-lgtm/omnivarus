@@ -111,15 +111,17 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
         ))}
         <div className="absolute inset-y-0 left-1/2 w-px bg-signal/20" />
         <div className="absolute inset-x-0 top-1/2 h-px bg-signal/20" />
-        <div
-          className="radar-sweep absolute inset-0 rounded-full"
-          style={
-            {
-              "--sweep": `${SPEEDS[speed]?.seconds ?? 8}s`,
-              animationPlayState: frozen ? "paused" : "running",
-            } as CSSProperties
-          }
-        />
+        <div className="absolute inset-0 overflow-hidden rounded-full">
+          <div
+            className="radar-sweep absolute inset-0 rounded-full"
+            style={
+              {
+                "--sweep": `${SPEEDS[speed]?.seconds ?? 8}s`,
+                animationPlayState: frozen ? "paused" : "running",
+              } as CSSProperties
+            }
+          />
+        </div>
         <div className="glow-signal absolute left-1/2 top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal" />
 
         {blips.map(({ repo, rank, left, top }) => (

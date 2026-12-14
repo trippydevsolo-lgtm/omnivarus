@@ -1,0 +1,63 @@
+import { useQuery } from "@tanstack/react-query";
+import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
+
+import { RepoLine, SectionLabel, WatchButton } from "@/components/repo-bits";
+import { useWatchlist } from "@/hooks/use-watchlist";
+import { namesQuery } from "@/lib/radar.queries";
+
+export const Route = createFileRoute("/watchlist")({
+  head: () => ({
+    meta: [
+      { title: "Watchlist — FirstBlip" },
+      { name: "description", content: "Track the open-source repositories you care about and watch their momentum change." },
+      { property: "og:title", content: "Watchlist — FirstBlip" },
+      { property: "og:description", content: "Your tracked repositories, ranked by momentum." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Watchlist,
+});
+
+function Watchlist() {
+  const hydrated = useHydrated();
+  const { list, synced, loading } = useWatchlist();
+  const sorted = [...list].sort();
+  const { data, isPending } = useQuery({ ...namesQuery(sorted), enabled: hydrated && sorted.length > 0 });
+
+  return (
+    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+      <SectionLabel>Tracked contacts</SectionLabel>
+      <h1 className="mt-2 font-display text-4xl font-black uppercase sm:text-6xl">Watchlist</h1>
+      <p className="mt-4 text-muted-foreground">
+        {synced ? "Synced to your account. Ranked by momentum." : "Saved on this device. Ranked by momentum."}
+      </p>
+      {hydrated && !synced ? (
+        <p className="mt-2 text-sm text-muted-foreground">
+          <Link to="/auth" className="text-signal hover:underline">Sign in</Link> to keep it on every device.
+        </p>
+      ) : null}
+
+      {!hydrated || loading ? (
+        <p className="label-mono mt-10 text-muted-foreground">Loading watchlist…</p>
+      ) : sorted.length === 0 ? (
+        <div className="mt-10 border border-dashed border-border p-10 text-center">
+          <p className="font-display text-xl font-bold">Nothing on watch yet</p>
+          <p className="mt-2 text-sm text-muted-foreground">Tap the bookmark on any repository to track it here.</p>
+          <Link to="/screener" className="label-mono mt-6 inline-block bg-signal px-5 py-3 font-bold text-primary-foreground">Open the screener</Link>
+        </div>
+      ) : isPending ? (
+        <p className="label-mono mt-10 text-muted-foreground">Scanning {sorted.length} contacts…</p>
+      ) : (
+        <div className="mt-10 border border-border">
+          {(data ?? []).map((repo, i) => (
+            <div key={repo.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center border-b border-border last:border-b-0">
+              <RepoLine repo={repo} rank={i + 1} />
+              <div className="px-3"><WatchButton fullName={repo.full_name} /></div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

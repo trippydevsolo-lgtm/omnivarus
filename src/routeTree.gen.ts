@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthorsRouteImport } from './routes/authors'
+import { Route as CompareRouteImport } from './routes/compare'
+import { Route as DocsRouteImport } from './routes/docs'
+import { Route as ScreenerRouteImport } from './routes/screener'
+import { Route as WatchlistRouteImport } from './routes/watchlist'
+import { Route as SectorNameRouteImport } from './routes/sector.$name'
+import { Route as RepoOwnerNameRouteImport } from './routes/repo.$owner.$name'
+import { Route as ApiPublicBadgeOwnerNameRouteImport } from './routes/api.public.badge.$owner.$name'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthorsRoute = AuthorsRouteImport.update({
+  id: '/authors',
+  path: '/authors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CompareRoute = CompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsRoute = DocsRouteImport.update({
+  id: '/docs',
+  path: '/docs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScreenerRoute = ScreenerRouteImport.update({
+  id: '/screener',
+  path: '/screener',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WatchlistRoute = WatchlistRouteImport.update({
+  id: '/watchlist',
+  path: '/watchlist',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SectorNameRoute = SectorNameRouteImport.update({
+  id: '/sector/$name',
+  path: '/sector/$name',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RepoOwnerNameRoute = RepoOwnerNameRouteImport.update({
+  id: '/repo/$owner/$name',
+  path: '/repo/$owner/$name',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicBadgeOwnerNameRoute = ApiPublicBadgeOwnerNameRouteImport.update({
+  id: '/api/public/badge/$owner/$name',
+  path: '/api/public/badge/$owner/$name',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/authors': typeof AuthorsRoute
+  '/compare': typeof CompareRoute
+  '/docs': typeof DocsRoute
+  '/screener': typeof ScreenerRoute
+  '/watchlist': typeof WatchlistRoute
+  '/sector/$name': typeof SectorNameRoute
+  '/repo/$owner/$name': typeof RepoOwnerNameRoute
+  '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/authors': typeof AuthorsRoute
+  '/compare': typeof CompareRoute
+  '/docs': typeof DocsRoute
+  '/screener': typeof ScreenerRoute
+  '/watchlist': typeof WatchlistRoute
+  '/sector/$name': typeof SectorNameRoute
+  '/repo/$owner/$name': typeof RepoOwnerNameRoute
+  '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/authors': typeof AuthorsRoute
+  '/compare': typeof CompareRoute
+  '/docs': typeof DocsRoute
+  '/screener': typeof ScreenerRoute
+  '/watchlist': typeof WatchlistRoute
+  '/sector/$name': typeof SectorNameRoute
+  '/repo/$owner/$name': typeof RepoOwnerNameRoute
+  '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/authors'
+    | '/compare'
+    | '/docs'
+    | '/screener'
+    | '/watchlist'
+    | '/sector/$name'
+    | '/repo/$owner/$name'
+    | '/api/public/badge/$owner/$name'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/authors'
+    | '/compare'
+    | '/docs'
+    | '/screener'
+    | '/watchlist'
+    | '/sector/$name'
+    | '/repo/$owner/$name'
+    | '/api/public/badge/$owner/$name'
+  id:
+    | '__root__'
+    | '/'
+    | '/auth'
+    | '/authors'
+    | '/compare'
+    | '/docs'
+    | '/screener'
+    | '/watchlist'
+    | '/sector/$name'
+    | '/repo/$owner/$name'
+    | '/api/public/badge/$owner/$name'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthRoute: typeof AuthRoute
+  AuthorsRoute: typeof AuthorsRoute
+  CompareRoute: typeof CompareRoute
+  DocsRoute: typeof DocsRoute
+  ScreenerRoute: typeof ScreenerRoute
+  WatchlistRoute: typeof WatchlistRoute
+  SectorNameRoute: typeof SectorNameRoute
+  RepoOwnerNameRoute: typeof RepoOwnerNameRoute
+  ApiPublicBadgeOwnerNameRoute: typeof ApiPublicBadgeOwnerNameRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/authors': {
+      id: '/authors'
+      path: '/authors'
+      fullPath: '/authors'
+      preLoaderRoute: typeof AuthorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/compare': {
+      id: '/compare'
+      path: '/compare'
+      fullPath: '/compare'
+      preLoaderRoute: typeof CompareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs': {
+      id: '/docs'
+      path: '/docs'
+      fullPath: '/docs'
+      preLoaderRoute: typeof DocsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/screener': {
+      id: '/screener'
+      path: '/screener'
+      fullPath: '/screener'
+      preLoaderRoute: typeof ScreenerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/watchlist': {
+      id: '/watchlist'
+      path: '/watchlist'
+      fullPath: '/watchlist'
+      preLoaderRoute: typeof WatchlistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sector/$name': {
+      id: '/sector/$name'
+      path: '/sector/$name'
+      fullPath: '/sector/$name'
+      preLoaderRoute: typeof SectorNameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/repo/$owner/$name': {
+      id: '/repo/$owner/$name'
+      path: '/repo/$owner/$name'
+      fullPath: '/repo/$owner/$name'
+      preLoaderRoute: typeof RepoOwnerNameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/badge/$owner/$name': {
+      id: '/api/public/badge/$owner/$name'
+      path: '/api/public/badge/$owner/$name'
+      fullPath: '/api/public/badge/$owner/$name'
+      preLoaderRoute: typeof ApiPublicBadgeOwnerNameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthRoute: AuthRoute,
+  AuthorsRoute: AuthorsRoute,
+  CompareRoute: CompareRoute,
+  DocsRoute: DocsRoute,
+  ScreenerRoute: ScreenerRoute,
+  WatchlistRoute: WatchlistRoute,
+  SectorNameRoute: SectorNameRoute,
+  RepoOwnerNameRoute: RepoOwnerNameRoute,
+  ApiPublicBadgeOwnerNameRoute: ApiPublicBadgeOwnerNameRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

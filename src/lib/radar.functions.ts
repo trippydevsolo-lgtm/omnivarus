@@ -20,7 +20,12 @@ export const getOverview = createServerFn({ method: "GET" }).handler(async () =>
   const monthAgo = new Date(Date.now() - 30 * 86_400_000).toISOString();
   const [overview, top, fresh] = await Promise.all([
     db.rpc("radar_overview"),
-    db.from("repos").select(LIST_COLS).order("momentum", { ascending: false }).limit(48),
+    db
+      .from("repos")
+      .select(LIST_COLS)
+      .order("momentum", { ascending: false })
+      .order("stars", { ascending: false })
+      .limit(48),
     db
       .from("repos")
       .select(LIST_COLS)
@@ -64,6 +69,7 @@ export const listRepos = createServerFn({ method: "GET" })
     if (data.lang) query = query.eq("language", data.lang);
     const { data: rows, count, error } = await query
       .order(sort, { ascending: data.asc })
+      .order("stars", { ascending: false })
       .order("id")
       .range((page - 1) * size, page * size - 1);
     if (error) {
@@ -93,3 +99,50 @@ export const getReposByNames = createServerFn({ method: "GET" })
 
 /** Runs one sweep when the stored data is stale. Safe to call often: a lease lets one caller through. */
 export const sweepRadar = createServerFn({ method: "POST" }).handler(async () => runSweep());
+
+export type Author = {
+  owner: string;
+  avatar_url: string | null;
+  repos: number;
+  stars: number;
+  momentum: number;
+  top_repo: string;
+  top_sector: string;
+};
+
+export const getAuthors = createServerFn({ method: "GET" }).handler(async () => {
+  const { data, error } = await publicDb().rpc("trending_authors", { max_rows: 60 });
+  if (error) throw new Error("Authors unavailable");
+  return data as unknown as Author[];
+});
+
+export type SectorBreakdown = {
+  repos: number;
+  stars: number;
+  forks: number;
+  avg_momentum: number;
+  fresh: number;
+  breakouts: number;
+  climbing: number;
+  languages: { language: string; count: number }[];
+  licenses: { license: string; count: number }[];
+  topics: { topic: string; count: number }[];
+};
+
+export const getSector = createServerFn({ method: "GET" })
+  .inputValidator((d) => z.object({ name: z.string().max(40) }).parse(d))
+  .handler(async ({ data }) => {
+    const db = publicDb();
+    const [breakdown, top] = await Promise.all([
+      db.rpc("sector_breakdown", { sector_name: data.name }),
+      db
+        .from("repos")
+        .select(LIST_COLS)
+        .eq("sector", data.name)
+        .order("momentum", { ascending: false })
+        .order("stars", { ascending: false })
+        .limit(10),
+    ]);
+    if (breakdown.error) throw new Error("Sector unavailable");
+    return { breakdown: breakdown.data as unknown as SectorBreakdown, top: top.data ?? [] };
+  });

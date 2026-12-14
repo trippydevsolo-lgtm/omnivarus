@@ -43,19 +43,24 @@ type GhRepo = {
   pushed_at: string | null;
 };
 
-// GITHUB_TOKEN is optional: without it GitHub's lower public limits apply.
+// Uses the owner's GitHub connection when linked; otherwise GitHub's lower public limits apply.
 async function gh<T>(path: string): Promise<T | null> {
-  const token = process.env["GITHUB_TOKEN"];
+  const lovableKey = process.env["LOVABLE_API_KEY"];
+  const connectionKey = process.env["GITHUB_API_KEY"];
+  const viaGateway = Boolean(lovableKey && connectionKey);
+  const base = viaGateway ? "https://connector-gateway.lovable.dev/github" : "https://api.github.com";
   try {
-    const res = await fetch(`https://api.github.com${path}`, {
+    const res = await fetch(`${base}${path}`, {
       headers: {
         Accept: "application/vnd.github+json",
         "User-Agent": "firstblip-radar",
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...(viaGateway
+          ? { Authorization: `Bearer ${lovableKey}`, "X-Connection-Api-Key": connectionKey! }
+          : {}),
       },
     });
     if (!res.ok) {
-      console.error(`GitHub ${res.status} for ${path}`);
+      console.error(`GitHub request failed [${res.status}] for ${path}: ${(await res.text()).slice(0, 300)}`);
       return null;
     }
     return (await res.json()) as T;
@@ -119,7 +124,7 @@ export async function runSweep(): Promise<{ ran: boolean; stored: number }> {
       batch.map(async (s) => {
         const q = established
           ? `${s.query} stars:>3000 pushed:>${daysAgo(30)}`
-          : `${s.query} stars:>100 created:>${daysAgo(365)}`;
+          : `${s.query} stars:>250 created:>${daysAgo(365)}`;
         calls += 1;
         const data = await gh<{ items: GhRepo[] }>(
           `/search/repositories?q=${encodeURIComponent(q)}&sort=stars&order=desc&per_page=${established ? 40 : 60}`,

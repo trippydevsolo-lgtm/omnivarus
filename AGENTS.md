@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- GitHub data: all GitHub calls go through `gh()` in `src/lib/radar.server.ts`, which uses the linked GitHub connection via the connector gateway. Why: one place for auth, limits and error logging.
+- Catalogue freshness: pages read only the database; `sweepRadar` (lease-guarded, called by the client when data is stale) is the only thing that pulls from GitHub in bulk. Why: page loads must never depend on GitHub being up.
+- Signals (velocity, momentum) are computed in SQL inside `ingest_repos`; `src/lib/signals.ts` holds the display rules and mirrors the momentum formula for tests. Why: the database owns snapshot maths.
+- Route files use flat dot names (`repo.$owner.$name.tsx`). Why: one convention per project.
+- Loaders return `ensureQueryData(...)` and components pass it as `initialData` to `useSuspenseQuery`. Why: the router has no query dehydration, so this avoids a refetch during hydration.
+- Dark-only theme; colours come from tokens in `src/styles.css` (`signal`, `hot`, `ice`, `warn`, `surface`); sector colours via the `hue-bg` / `hue-text` utilities and `--hue`.
+- Auth: one `onAuthStateChange` listener in `__root.tsx` feeds `src/lib/session.ts`; components read `useSessionUser()`. All pages stay public; sign-in (`/auth`, Google + Lovable) only adds watchlist sync. Why: browsing must never require an account.
+- Watchlist goes through `useWatchlist()` only (device storage signed out, `watchlist_items` signed in, device list uploaded on sign-in).

@@ -16,6 +16,7 @@ export type Database = {
     Tables: {
       radar_state: {
         Row: {
+          attempted_at: string
           github_calls: number
           id: number
           lease_until: string
@@ -25,6 +26,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          attempted_at?: string
           github_calls?: number
           id: number
           lease_until?: string
@@ -33,6 +35,7 @@ export type Database = {
           step?: number
         }
         Update: {
+          attempted_at?: string
           github_calls?: number
           id?: number
           lease_until?: string
@@ -169,6 +172,25 @@ export type Database = {
         }
         Relationships: []
       }
+      watchlist_items: {
+        Row: {
+          created_at: string
+          full_name: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          full_name: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          full_name?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -181,6 +203,8 @@ export type Database = {
       }
       ingest_repos: { Args: { payload: Json }; Returns: number }
       radar_overview: { Args: Record<PropertyKey, never>; Returns: Json }
+      sector_breakdown: { Args: { sector_name: string }; Returns: Json }
+      trending_authors: { Args: { max_rows?: number }; Returns: Json }
     }
     Enums: {
       [_ in never]: never

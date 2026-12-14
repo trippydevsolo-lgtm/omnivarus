@@ -8,6 +8,34 @@
       "when": 1797242310829,
       "tag": "0000_create_radar_catalogue",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797242954690,
+      "tag": "0001_create_watchlist_items",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797243070638,
+      "tag": "0002_refresh_backoff",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797243163767,
+      "tag": "0003_fix_ingest_measured_flags",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797243259146,
+      "tag": "0004_authors_and_sector_breakdowns",
+      "breakpoints": true
     }
   ]
 }
