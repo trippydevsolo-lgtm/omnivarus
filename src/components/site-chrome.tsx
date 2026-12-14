@@ -17,6 +17,7 @@ import { cn } from "@/lib/utils";
 const NAV = [
   { to: "/", label: "Radar" },
   { to: "/screener", label: "Screener" },
+  { to: "/calls", label: "Called it" },
   { to: "/authors", label: "Authors" },
   { to: "/scanner", label: "Scanner" },
   { to: "/community", label: "Community" },
@@ -139,7 +140,7 @@ export function SiteHeader() {
               activeOptions={{ exact: n.to === "/" }}
               activeProps={{ className: "bg-signal text-primary-foreground" }}
               inactiveProps={{ className: "text-foreground/85 hover:text-signal" }}
-              className="px-3 py-2 font-mono text-xs font-medium uppercase tracking-widest transition-colors"
+              className="whitespace-nowrap px-2.5 py-2 font-mono text-xs font-medium uppercase tracking-wider transition-colors"
             >
               {n.label}
             </Link>
@@ -148,10 +149,10 @@ export function SiteHeader() {
         <button
           type="button"
           onClick={openPalette}
-          className="label-mono ml-auto inline-flex items-center gap-2 border border-border px-3 py-2 text-muted-foreground transition-colors hover:border-signal hover:text-signal"
+          className="label-mono ml-auto inline-flex shrink-0 items-center gap-2 border border-border px-3 py-2 text-muted-foreground transition-colors hover:border-signal hover:text-signal"
         >
           <Search className="size-3.5" />
-          <span className="hidden sm:inline">Search repos</span>
+          <span className="hidden whitespace-nowrap sm:inline">Search<span className="xl:hidden 2xl:inline"> repos</span></span>
           <span className="sr-only sm:hidden">Search repos</span>
           <kbd className="hidden border border-border px-1 sm:inline">/</kbd>
         </button>
@@ -279,6 +280,7 @@ export function SiteFooter() {
           <p className="label-mono text-signal">Terminal</p>
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
             <li><Link to="/screener" className="hover:text-foreground">Screener</Link></li>
+            <li><Link to="/calls" className="hover:text-foreground">Called it: track record</Link></li>
             <li><Link to="/authors" className="hover:text-foreground">Trending authors</Link></li>
             <li><Link to="/scanner" className="hover:text-foreground">Post-quantum scanner</Link></li>
             <li><Link to="/community" className="hover:text-foreground">Community</Link></li>

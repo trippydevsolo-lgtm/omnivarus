@@ -7,9 +7,11 @@ import { toast } from "sonner";
 import { CommunitySignals, Discussion, repoRoom } from "@/components/community";
 import { Bars, Breadcrumbs, Panel, StateBox, SwipeRow, T, Tile, TileGrid } from "@/components/kit";
 import { RepoLine, SectorChip, SignalBadge, Velocity, WatchButton } from "@/components/repo-bits";
+import { EarlyPanel } from "@/components/early-panel";
 import { StarChart } from "@/components/star-chart";
 import { repoQuery } from "@/lib/radar.queries";
 import { anomalies, audienceShape, integrityChecks, landmarks, setupReadiness, stagnantSpike, trendingStreak } from "@/lib/dossier";
+import { whyRising, type Facts, type Parts } from "@/lib/early";
 import { pqGrade } from "@/lib/pq";
 import { builderRatio, classifySignal, formatCompact, formatVelocity, licenseTier } from "@/lib/signals";
 
@@ -173,6 +175,14 @@ function RepoPage() {
   if (ageDays <= 30) reasons.push(["Fresh launch", `Created ${ageDays}d ago and already at ${formatCompact(repo.stars)} stars.`]);
   if (!repo.v24h_measured) reasons.push(["Velocity still initialising", "≈ values are lifetime-rate estimates until a full snapshot window exists; they describe baseline popularity, not a fresh breakout."]);
 
+  const early = repo.early_parts as { p?: Parts; f?: Facts } | null;
+  const rising = whyRising(early?.f ?? null, early?.p ?? null);
+  // The readings explain the rise; the older notes only add what they don't already cover.
+  const why = rising.length > 0
+    ? [...rising.map((r) => [r.title, r.text] as [string, string]), ...reasons.filter(([t]) => t === "Fresh launch" || t === "Velocity still initialising")]
+    : reasons;
+  const about = d?.readme ?? repo.description;
+
   const fight = rival
     ? ([
         ["Total stars", formatCompact(repo.stars), formatCompact(rival.stars), repo.stars > rival.stars, rival.stars > repo.stars],
@@ -284,6 +294,34 @@ function RepoPage() {
 
         <div className="mt-12">
           <SwipeRow>
+            <EarlyPanel repo={repo} parts={early?.p ?? null} />
+
+            <Panel title="Why it's rising" note="Written from the stored readings and the project's README — a reading aid, not an endorsement or advice.">
+              {about ? (
+                <p className="border border-border bg-surface p-4 text-sm leading-relaxed">
+                  <span className="label-mono mb-1 block text-signal">What it is</span>
+                  {about}
+                </p>
+              ) : null}
+              {why.length === 0 ? (
+                <StateBox className="mt-3">Nothing unusual right now: this one is in the catalogue on its lifetime numbers.</StateBox>
+              ) : (
+                <ul className="mt-3 divide-y divide-border border border-border">
+                  {why.map(([title, text]) => (
+                    <li key={title} className="bg-background p-4">
+                      <p className="label-mono text-signal">{title}</p>
+                      <p className="mt-1 text-sm text-muted-foreground">{text}</p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {early?.f?.hnId ? (
+                <a href={`https://news.ycombinator.com/item?id=${early.f.hnId}`} target="_blank" rel="noreferrer" className="label-mono mt-3 inline-flex items-center gap-1.5 text-foreground underline underline-offset-4 hover:text-signal">
+                  Read the Hacker News thread <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </a>
+              ) : null}
+            </Panel>
+
             <Panel
               title="Star telemetry"
               note={`${repo.snapshots.length} stored snapshots across ${coverageDays.toFixed(1)} days${lastSnapshot ? `; latest ${stamp(lastSnapshot.taken_at)}` : ""}. Real timestamps only; the hatched stretch is before tracking began.`}
@@ -304,21 +342,6 @@ function RepoPage() {
                   {streak.cells.map((c) => (
                     <li key={c.day} title={`${c.day}: ${c.gain >= 0 ? "+" : ""}${c.gain}`} className={`size-4 border ${c.gain > 0 ? "border-signal bg-signal" : "border-border"}`}>
                       <span className="sr-only">{c.day}: {c.gain} stars</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </Panel>
-
-            <Panel title="Why it's on the radar" note="Worked out from public metadata and stored readings — a reading aid, not an endorsement.">
-              {reasons.length === 0 ? (
-                <StateBox>Nothing unusual right now: this one is in the catalogue on its lifetime numbers.</StateBox>
-              ) : (
-                <ul className="divide-y divide-border border border-border">
-                  {reasons.map(([title, text]) => (
-                    <li key={title} className="bg-background p-4">
-                      <p className="label-mono text-signal">{title}</p>
-                      <p className="mt-1 text-sm text-muted-foreground">{text}</p>
                     </li>
                   ))}
                 </ul>

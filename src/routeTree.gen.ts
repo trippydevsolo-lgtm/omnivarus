@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthorsRouteImport } from './routes/authors'
+import { Route as CallsRouteImport } from './routes/calls'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as CompareRouteImport } from './routes/compare'
 import { Route as DocsRouteImport } from './routes/docs'
@@ -21,6 +22,7 @@ import { Route as WatchlistRouteImport } from './routes/watchlist'
 import { Route as AuthorLoginRouteImport } from './routes/author.$login'
 import { Route as SectorNameRouteImport } from './routes/sector.$name'
 import { Route as RepoOwnerNameRouteImport } from './routes/repo.$owner.$name'
+import { Route as ApiPublicJobsTickRouteImport } from './routes/api.public.jobs.tick'
 import { Route as ApiPublicBadgeOwnerNameRouteImport } from './routes/api.public.badge.$owner.$name'
 
 const IndexRoute = IndexRouteImport.update({
@@ -36,6 +38,11 @@ const AuthRoute = AuthRouteImport.update({
 const AuthorsRoute = AuthorsRouteImport.update({
   id: '/authors',
   path: '/authors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CallsRoute = CallsRouteImport.update({
+  id: '/calls',
+  path: '/calls',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CommunityRoute = CommunityRouteImport.update({
@@ -83,6 +90,11 @@ const RepoOwnerNameRoute = RepoOwnerNameRouteImport.update({
   path: '/repo/$owner/$name',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicJobsTickRoute = ApiPublicJobsTickRouteImport.update({
+  id: '/api/public/jobs/tick',
+  path: '/api/public/jobs/tick',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicBadgeOwnerNameRoute = ApiPublicBadgeOwnerNameRouteImport.update({
   id: '/api/public/badge/$owner/$name',
   path: '/api/public/badge/$owner/$name',
@@ -93,6 +105,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/authors': typeof AuthorsRoute
+  '/calls': typeof CallsRoute
   '/community': typeof CommunityRoute
   '/compare': typeof CompareRoute
   '/docs': typeof DocsRoute
@@ -102,12 +115,14 @@ export interface FileRoutesByFullPath {
   '/author/$login': typeof AuthorLoginRoute
   '/sector/$name': typeof SectorNameRoute
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
+  '/api/public/jobs/tick': typeof ApiPublicJobsTickRoute
   '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/authors': typeof AuthorsRoute
+  '/calls': typeof CallsRoute
   '/community': typeof CommunityRoute
   '/compare': typeof CompareRoute
   '/docs': typeof DocsRoute
@@ -117,6 +132,7 @@ export interface FileRoutesByTo {
   '/author/$login': typeof AuthorLoginRoute
   '/sector/$name': typeof SectorNameRoute
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
+  '/api/public/jobs/tick': typeof ApiPublicJobsTickRoute
   '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
 }
 export interface FileRoutesById {
@@ -124,6 +140,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/authors': typeof AuthorsRoute
+  '/calls': typeof CallsRoute
   '/community': typeof CommunityRoute
   '/compare': typeof CompareRoute
   '/docs': typeof DocsRoute
@@ -133,6 +150,7 @@ export interface FileRoutesById {
   '/author/$login': typeof AuthorLoginRoute
   '/sector/$name': typeof SectorNameRoute
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
+  '/api/public/jobs/tick': typeof ApiPublicJobsTickRoute
   '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
 }
 export interface FileRouteTypes {
@@ -141,6 +159,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/authors'
+    | '/calls'
     | '/community'
     | '/compare'
     | '/docs'
@@ -150,12 +169,14 @@ export interface FileRouteTypes {
     | '/author/$login'
     | '/sector/$name'
     | '/repo/$owner/$name'
+    | '/api/public/jobs/tick'
     | '/api/public/badge/$owner/$name'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
     | '/authors'
+    | '/calls'
     | '/community'
     | '/compare'
     | '/docs'
@@ -165,12 +186,14 @@ export interface FileRouteTypes {
     | '/author/$login'
     | '/sector/$name'
     | '/repo/$owner/$name'
+    | '/api/public/jobs/tick'
     | '/api/public/badge/$owner/$name'
   id:
     | '__root__'
     | '/'
     | '/auth'
     | '/authors'
+    | '/calls'
     | '/community'
     | '/compare'
     | '/docs'
@@ -180,6 +203,7 @@ export interface FileRouteTypes {
     | '/author/$login'
     | '/sector/$name'
     | '/repo/$owner/$name'
+    | '/api/public/jobs/tick'
     | '/api/public/badge/$owner/$name'
   fileRoutesById: FileRoutesById
 }
@@ -187,6 +211,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRoute
   AuthorsRoute: typeof AuthorsRoute
+  CallsRoute: typeof CallsRoute
   CommunityRoute: typeof CommunityRoute
   CompareRoute: typeof CompareRoute
   DocsRoute: typeof DocsRoute
@@ -196,6 +221,7 @@ export interface RootRouteChildren {
   AuthorLoginRoute: typeof AuthorLoginRoute
   SectorNameRoute: typeof SectorNameRoute
   RepoOwnerNameRoute: typeof RepoOwnerNameRoute
+  ApiPublicJobsTickRoute: typeof ApiPublicJobsTickRoute
   ApiPublicBadgeOwnerNameRoute: typeof ApiPublicBadgeOwnerNameRoute
 }
 
@@ -220,6 +246,13 @@ declare module '@tanstack/react-router' {
       path: '/authors'
       fullPath: '/authors'
       preLoaderRoute: typeof AuthorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calls': {
+      id: '/calls'
+      path: '/calls'
+      fullPath: '/calls'
+      preLoaderRoute: typeof CallsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/community': {
@@ -285,6 +318,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RepoOwnerNameRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/jobs/tick': {
+      id: '/api/public/jobs/tick'
+      path: '/api/public/jobs/tick'
+      fullPath: '/api/public/jobs/tick'
+      preLoaderRoute: typeof ApiPublicJobsTickRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/badge/$owner/$name': {
       id: '/api/public/badge/$owner/$name'
       path: '/api/public/badge/$owner/$name'
@@ -299,6 +339,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRoute,
   AuthorsRoute: AuthorsRoute,
+  CallsRoute: CallsRoute,
   CommunityRoute: CommunityRoute,
   CompareRoute: CompareRoute,
   DocsRoute: DocsRoute,
@@ -308,6 +349,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthorLoginRoute: AuthorLoginRoute,
   SectorNameRoute: SectorNameRoute,
   RepoOwnerNameRoute: RepoOwnerNameRoute,
+  ApiPublicJobsTickRoute: ApiPublicJobsTickRoute,
   ApiPublicBadgeOwnerNameRoute: ApiPublicBadgeOwnerNameRoute,
 }
 export const routeTree = rootRouteImport

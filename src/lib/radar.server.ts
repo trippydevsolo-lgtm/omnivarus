@@ -2,10 +2,11 @@
 import { createClient } from "@supabase/supabase-js";
 
 import type { Database, Json } from "@/integrations/supabase/types";
+import { readmeExcerpt } from "./early";
 import { SWEEP_TARGETS } from "./sectors";
 
 export const LIST_COLS =
-  "id, full_name, owner, name, avatar_url, description, language, topics, license, sector, stars, forks, open_issues, repo_created_at, pushed_at, fetched_at, v1h, v24h, v7d, v1h_measured, v24h_measured, v7d_measured, gain_24h, momentum, stars_per_day" as const;
+  "id, full_name, owner, name, avatar_url, description, language, topics, license, sector, stars, forks, open_issues, repo_created_at, pushed_at, fetched_at, v1h, v24h, v7d, v1h_measured, v24h_measured, v7d_measured, gain_24h, momentum, stars_per_day, early_score, early_prev, early_days, early_conf" as const;
 
 /** Adds each row's recent star counts (oldest first) for its trend line. */
 export async function withSparks<T extends { id: number }>(rows: T[]): Promise<(T & { spark: number[] })[]> {
@@ -33,7 +34,7 @@ export function publicDb() {
   });
 }
 
-type GhRepo = {
+export type GhRepo = {
   id: number;
   full_name: string;
   name: string;
@@ -52,14 +53,16 @@ type GhRepo = {
 };
 
 // Uses the owner's GitHub connection when linked; otherwise GitHub's lower public limits apply.
-export async function gh<T>(path: string): Promise<T | null> {
+export async function gh<T>(path: string, post?: unknown): Promise<T | null> {
   const lovableKey = process.env["LOVABLE_API_KEY"];
   const connectionKey = process.env["GITHUB_API_KEY"];
   const viaGateway = Boolean(lovableKey && connectionKey);
   const base = viaGateway ? "https://connector-gateway.lovable.dev/github" : "https://api.github.com";
   try {
     const res = await fetch(`${base}${path}`, {
+      ...(post === undefined ? {} : { method: "POST", body: JSON.stringify(post) }),
       headers: {
+        ...(post === undefined ? {} : { "Content-Type": "application/json" }),
         Accept: "application/vnd.github+json",
         "User-Agent": "firstblip-radar",
         ...(viaGateway
@@ -105,7 +108,7 @@ const STEPS_PER_ROUND = Math.ceil(SWEEP_TARGETS.length / BATCH);
 /** Sweeps needed before every sector has both its fresh and its established repos. */
 export const SEED_STEPS = STEPS_PER_ROUND * 2;
 
-const daysAgo = (d: number) => new Date(Date.now() - d * 86_400_000).toISOString().slice(0, 10);
+export const daysAgo = (d: number) => new Date(Date.now() - d * 86_400_000).toISOString().slice(0, 10);
 
 /** One sweep: claims the lease, pulls a batch of sectors from GitHub and stores them. */
 export async function runSweep(): Promise<{ ran: boolean; stored: number }> {
@@ -160,7 +163,9 @@ const NAME_RE = /^[A-Za-z0-9_.-]{1,100}$/;
 const escapeLike = (s: string) => s.replace(/[\\%_]/g, (c) => `\\${c}`);
 
 export type RepoDetails = {
-  v: 2;
+  v: 3;
+  /** First real paragraph of the README, when it has one. */
+  readme: string | null;
   languages: { name: string; bytes: number }[];
   /** Up to 100 latest default-branch commits from the last 90 days. */
   commits: {
@@ -185,13 +190,14 @@ type GhEntry = { name: string; type: string };
 
 async function fetchDetails(fullName: string, owner: string): Promise<RepoDetails | null> {
   const since = new Date(Date.now() - 90 * 86_400_000).toISOString();
-  const [languages, commits, tree, dotGithub, workflows, user] = await Promise.all([
+  const [languages, commits, tree, dotGithub, workflows, user, readme] = await Promise.all([
     gh<Record<string, number>>(`/repos/${fullName}/languages`),
     gh<GhCommit[]>(`/repos/${fullName}/commits?since=${since}&per_page=100`),
     gh<{ tree: { path: string; type: string }[] }>(`/repos/${fullName}/git/trees/HEAD`),
     gh<GhEntry[]>(`/repos/${fullName}/contents/.github`),
     gh<GhEntry[]>(`/repos/${fullName}/contents/.github/workflows`),
     gh<{ type: string; created_at: string }>(`/users/${owner}`),
+    gh<{ content: string; encoding: string }>(`/repos/${fullName}/readme`),
   ]);
   if (!languages || !tree) return null;
   const weekAgo = Date.now() - 7 * 86_400_000;
@@ -210,8 +216,18 @@ async function fetchDetails(fullName: string, owner: string): Promise<RepoDetail
     type: e.type === "tree" ? ("dir" as const) : ("file" as const),
   }));
   const gitHubDir = (dotGithub ?? []).map((e) => e.name.toLowerCase());
+  let excerpt: string | null = null;
+  if (readme?.encoding === "base64") {
+    try {
+      const bytes = Uint8Array.from(atob(readme.content.replace(/\s/g, "")), (c) => c.charCodeAt(0));
+      excerpt = readmeExcerpt(new TextDecoder().decode(bytes.slice(0, 20_000)));
+    } catch {
+      excerpt = null;
+    }
+  }
   return {
-    v: 2,
+    v: 3,
+    readme: excerpt,
     languages: Object.entries(languages)
       .map(([n, bytes]) => ({ name: n, bytes }))
       .slice(0, 8),
@@ -237,7 +253,7 @@ export async function loadRepo(owner: string, name: string) {
   const find = () =>
     db
       .from("repos")
-      .select(`${LIST_COLS}, homepage, archived, details, details_fetched_at`)
+      .select(`${LIST_COLS}, homepage, archived, details, details_fetched_at, early_parts, ext, found_by`)
       .ilike("full_name", escapeLike(`${owner}/${name}`))
       .maybeSingle();
 
@@ -252,7 +268,7 @@ export async function loadRepo(owner: string, name: string) {
   }
 
   const cached = repo.details as { v?: number } | null;
-  let details = cached?.v === 2 ? (cached as RepoDetails) : null;
+  let details = cached?.v === 3 ? (cached as RepoDetails) : null;
   const age = repo.details_fetched_at
     ? Date.now() - new Date(repo.details_fetched_at).getTime()
     : Infinity;

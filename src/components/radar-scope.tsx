@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, GitCompareArrows, Pause, Play, Shi
 import { useMemo, useState, type CSSProperties } from "react";
 
 import { Tile, TileGrid } from "@/components/kit";
-import { SectorChip, SignalBadge, Spark, Velocity, WatchButton } from "@/components/repo-bits";
+import { EarlyChip, SectorChip, SignalBadge, Spark, Velocity, WatchButton } from "@/components/repo-bits";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import type { RepoLike as RepoRow } from "@/lib/radar.queries";
 import { SECTOR_NAMES, sectorHue } from "@/lib/sectors";
@@ -201,6 +201,7 @@ function ContactDialog({ repo, rank, total, onStep }: { repo: RepoRow; rank: num
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
           <SectorChip sector={repo.sector} />
           <SignalBadge repo={repo} />
+          <EarlyChip repo={repo} />
           {repo.language ? <span className="label-mono text-muted-foreground">{repo.language}</span> : null}
         </div>
       </div>
@@ -212,10 +213,12 @@ function ContactDialog({ repo, rank, total, onStep }: { repo: RepoRow; rank: num
         <Tile label="7d" value={<span className="font-mono text-lg font-normal"><Velocity value={repo.v7d} measured={repo.v7d_measured} /></span>} />
       </TileGrid>
 
-      <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-4">
-        <span className="label-mono text-muted-foreground">Recent stars</span>
-        <Spark points={repo.spark} hot={hot} className="h-8 w-40" />
-      </div>
+      {(repo.spark?.length ?? 0) >= 2 ? (
+        <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-4">
+          <span className="label-mono text-muted-foreground">Recent stars</span>
+          <Spark points={repo.spark} hot={hot} className="h-8 w-40" />
+        </div>
+      ) : null}
 
       <div className="grid gap-2 p-5">
         <Link

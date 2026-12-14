@@ -5,7 +5,7 @@ import { useState } from "react";
 import { z } from "zod";
 
 import { InfoTip, PageHeader, StateBox, T } from "@/components/kit";
-import { RepoCard, SectorChip, SignalBadge, Spark, Velocity, WatchButton } from "@/components/repo-bits";
+import { EarlyChip, RepoCard, SectorChip, SignalBadge, Spark, Velocity, WatchButton } from "@/components/repo-bits";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { listQuery, overviewQuery } from "@/lib/radar.queries";
 import { SECTOR_NAMES } from "@/lib/sectors";
@@ -285,6 +285,7 @@ function Screener() {
                           <span className="mt-1 flex items-center gap-3">
                             <SectorChip sector={r.sector} />
                             {r.language ? <span className="label-mono text-muted-foreground">{r.language}</span> : null}
+                            <EarlyChip repo={r} />
                           </span>
                         </Link>
                       </td>

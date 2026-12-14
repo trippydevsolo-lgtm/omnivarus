@@ -1,11 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { Bookmark, BookmarkCheck } from "lucide-react";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Bookmark, BookmarkCheck } from "lucide-react";
 import type { CSSProperties } from "react";
 import { toast } from "sonner";
 
 import { useWatchlist } from "@/hooks/use-watchlist";
 import type { RepoLike } from "@/lib/radar.queries";
 import { sectorHue } from "@/lib/sectors";
+import { earlyView } from "@/lib/early";
 import { classifySignal, formatCompact, formatVelocity } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
@@ -91,21 +92,37 @@ export function WatchButton({ fullName, withLabel }: { fullName: string; withLab
   );
 }
 
-/** Tiny trend line from a row's recent star counts. A flat dashed line means readings are still building. */
+const DIRECTION = {
+  rising: { icon: ArrowUpRight, text: "rising" },
+  falling: { icon: ArrowDownRight, text: "falling" },
+  steady: { icon: ArrowRight, text: "steady" },
+  new: { icon: null, text: "first reading" },
+} as const;
+
+/** Early Signal score with its direction. Renders nothing while the repo is still warming up. */
+export function EarlyChip({ repo, className }: { repo: RepoLike; className?: string }) {
+  const view = earlyView(repo);
+  if (view.state === "warming") return null;
+  const d = DIRECTION[view.direction];
+  return (
+    <span className={cn("label-mono inline-flex items-center gap-1", view.band === "Strong" ? "text-signal" : "text-foreground/80", className)}>
+      <span className="text-muted-foreground">Early</span> {view.score}
+      {d.icon ? <d.icon className="size-3" aria-hidden="true" /> : null}
+      <span className="sr-only">, {d.text}</span>
+    </span>
+  );
+}
+
+/** Tiny trend line from a row's recent star counts. Renders nothing until there are two readings. */
 export function Spark({ points, hot, className }: { points: number[] | undefined; hot?: boolean; className?: string }) {
   const pts = points ?? [];
   const min = Math.min(...pts);
   const max = Math.max(...pts);
   const w = 64;
   const h = 20;
-  if (pts.length < 2 || max === min) {
-    return (
-      <svg viewBox={`0 0 ${w} ${h}`} className={cn("h-5 w-16 shrink-0", className)} role="img" aria-label="Trend warming up">
-        <line x1="0" y1={h / 2} x2={w} y2={h / 2} className="stroke-border" strokeWidth="1.5" strokeDasharray="3 3" />
-      </svg>
-    );
-  }
-  const coords = pts.map((v, i) => `${((i / (pts.length - 1)) * w).toFixed(1)},${(h - 2 - ((v - min) / (max - min)) * (h - 4)).toFixed(1)}`);
+  if (pts.length < 2) return null;
+  const span = max - min;
+  const coords = pts.map((v, i) => `${((i / (pts.length - 1)) * w).toFixed(1)},${(span === 0 ? h / 2 : h - 2 - ((v - min) / span) * (h - 4)).toFixed(1)}`);
   return (
     <svg viewBox={`0 0 ${w} ${h}`} className={cn("h-5 w-16 shrink-0", className)} role="img" aria-label={`Recent stars: ${min.toLocaleString("en-US")} to ${max.toLocaleString("en-US")}`}>
       <polyline points={coords.join(" ")} fill="none" className={hot ? "stroke-hot" : "stroke-signal"} strokeWidth="1.5" strokeLinejoin="round" />
@@ -136,9 +153,10 @@ export function RepoLine({ repo, rank }: { repo: RepoLike; rank?: number }) {
         <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
           <SectorChip sector={repo.sector} />
           <span className="label-mono text-muted-foreground">★ {formatCompact(repo.stars)}</span>
+          <EarlyChip repo={repo} />
         </span>
       </Link>
-      <Spark points={repo.spark} hot={hot} className="hidden min-[26rem]:block" />
+      <span className="hidden min-[26rem]:block"><Spark points={repo.spark} hot={hot} /></span>
       <span className="flex flex-col items-end gap-1">
         <span className="num text-base">{repo.momentum.toFixed(1)}</span>
         <SignalBadge repo={repo} />
@@ -164,6 +182,7 @@ export function RepoCard({ repo, rank }: { repo: RepoLike; rank?: number }) {
           <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
             <SectorChip sector={repo.sector} />
             <SignalBadge repo={repo} />
+            <EarlyChip repo={repo} />
           </span>
         </Link>
         <WatchButton fullName={repo.full_name} />

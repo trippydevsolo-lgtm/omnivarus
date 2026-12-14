@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
+import { loadCalls, runSignals } from "./early.server";
 import { LIST_COLS, SEED_STEPS, loadAuthor, loadRepo, publicDb, runSweep, withSparks } from "./radar.server";
 
 export type Overview = {
@@ -98,7 +99,15 @@ export const getReposByNames = createServerFn({ method: "GET" })
   });
 
 /** Runs one sweep when the stored data is stale. Safe to call often: a lease lets one caller through. */
-export const sweepRadar = createServerFn({ method: "POST" }).handler(async () => runSweep());
+export const sweepRadar = createServerFn({ method: "POST" }).handler(async () => {
+  const sweep = await runSweep();
+  // Readings, discovery and scores ride along; each holds its own lease, so most calls skip them.
+  await runSignals().catch((error) => console.error("Signals run failed", error));
+  return sweep;
+});
+
+/** The "Called it" track record. */
+export const getCalls = createServerFn({ method: "GET" }).handler(async () => loadCalls());
 
 export type Author = {
   owner: string;

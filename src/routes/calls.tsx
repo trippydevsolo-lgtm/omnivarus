@@ -1,0 +1,199 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
+
+import { Breadcrumbs, PageHeader, Panel, StateBox, T, Tile, TileGrid } from "@/components/kit";
+import { RepoLine } from "@/components/repo-bits";
+import { CALL_MIN_CONFIDENCE, CALL_THRESHOLD, HIT_30D, HIT_7D, WARMUP_DAYS, callOutcome } from "@/lib/early";
+import { callsQuery } from "@/lib/radar.queries";
+import { formatCompact } from "@/lib/signals";
+import { cn } from "@/lib/utils";
+
+export const Route = createFileRoute("/calls")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(callsQuery),
+  head: () => ({
+    meta: [
+      { title: "Called it — FirstBlip's public track record" },
+      { name: "description", content: "Every time a repo's Early Signal crosses the line, FirstBlip logs a dated call and shows what happened 7 and 30 days later. Hits and misses both." },
+      { property: "og:title", content: "Called it — FirstBlip's public track record" },
+      { property: "og:description", content: "Dated calls on open-source repos, with the outcome 7 and 30 days later. Hits and misses both." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Calls,
+  errorComponent: () => (
+    <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6"><StateBox kind="error">The track record could not load. Try again shortly.</StateBox></div>
+  ),
+  notFoundComponent: () => null,
+});
+
+const DAY = 86_400_000;
+const day = (iso: string | number) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+const growth = (from: number, to: number) => {
+  const pct = from > 0 ? ((to - from) / from) * 100 : 0;
+  return `${pct >= 0 ? "+" : "−"}${Math.abs(pct).toFixed(1)}%`;
+};
+
+/** One outcome cell: the star count later with Hit or Miss, or the date the reading is due. */
+function Outcome({ at, later, needed, calledAt, afterDays }: { at: number; later: number | null; needed: number; calledAt: string; afterDays: number }) {
+  const result = callOutcome(at, later, needed);
+  if (result === "pending" || later === null) {
+    return <span className="label-mono text-muted-foreground">Due {day(new Date(calledAt).getTime() + afterDays * DAY)}</span>;
+  }
+  return (
+    <span className="inline-flex flex-wrap items-center justify-end gap-2">
+      <span className="font-mono tabular-nums">{formatCompact(later)} <span className="text-muted-foreground">({growth(at, later)})</span></span>
+      <span className={cn("label-mono border px-1.5 py-0.5", result === "hit" ? "border-signal text-signal" : "border-border text-muted-foreground")}>{result === "hit" ? "Hit" : "Miss"}</span>
+    </span>
+  );
+}
+
+function Calls() {
+  const { data } = useSuspenseQuery({ ...callsQuery, initialData: Route.useLoaderData() });
+  const { calls } = data;
+  const rate = (pick: (c: (typeof calls)[number]) => "hit" | "miss" | "pending") => {
+    const done = calls.map(pick).filter((r) => r !== "pending");
+    return done.length === 0 ? null : { pct: Math.round((done.filter((r) => r === "hit").length / done.length) * 100), n: done.length };
+  };
+  const rate7 = rate((c) => callOutcome(c.stars_at_call, c.stars_7d, HIT_7D));
+  const rate30 = rate((c) => callOutcome(c.stars_at_call, c.stars_30d, HIT_30D));
+  const firstPossible = data.since ? day(new Date(data.since).getTime() + WARMUP_DAYS * DAY) : null;
+  const repoLink = (fullName: string) => {
+    const [owner = "", name = ""] = fullName.split("/");
+    return { owner, name };
+  };
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+      <PageHeader
+        crumbs={<Breadcrumbs><Link to="/">Radar</Link><span>Called it</span></Breadcrumbs>}
+        label="Track record"
+        title="Called it"
+        intro="Every time a repo's Early Signal crosses the line, FirstBlip logs a dated call here and records what happened 7 and 30 days later. Hits and misses both stay on the page."
+      />
+
+      <TileGrid className="mt-10 grid-cols-2 md:grid-cols-4">
+        <Tile label="Calls made" value={calls.length} pending={calls.length === 0} hint={calls.length === 0 && firstPossible ? `First possible ${firstPossible}` : undefined} />
+        <Tile label="7-day hit rate" value={rate7 ? `${rate7.pct}%` : null} pending={!rate7} hint={rate7 ? `Of ${rate7.n} checked calls` : "Needs calls 7 days old"} tone="signal" />
+        <Tile label="30-day hit rate" value={rate30 ? `${rate30.pct}%` : null} pending={!rate30} hint={rate30 ? `Of ${rate30.n} checked calls` : "Needs calls 30 days old"} tone="signal" />
+        <Tile label="Repos with a score" value={data.scored.toLocaleString("en-US")} pending={data.scored === 0} info="early" hint={data.scored === 0 ? `Needs ${WARMUP_DAYS} days of readings` : "Past warm-up"} />
+      </TileGrid>
+
+      <section className="mt-12" aria-labelledby="calls-heading">
+        <h2 id="calls-heading" className="font-display text-2xl font-bold uppercase sm:text-3xl">The calls</h2>
+        {calls.length === 0 ? (
+          <StateBox kind="warming" className="mt-6">
+            No calls yet — and none can be made before a repo has {WARMUP_DAYS} days of readings.
+            {data.since ? ` Readings began ${day(data.since)}, so the first call can come from ${firstPossible}.` : ""}
+          </StateBox>
+        ) : (
+          <>
+            <ul className="mt-6 grid grid-cols-1 gap-3 md:hidden">
+              {calls.map((c) => (
+                <li key={c.id} className="border border-border bg-background p-4">
+                  <p className="label-mono text-muted-foreground">Called {day(c.called_at)} · score {c.score}</p>
+                  <Link to="/repo/$owner/$name" params={repoLink(c.full_name)} className="mt-1 block break-words font-mono text-sm hover:text-signal">{c.full_name}</Link>
+                  <dl className="mt-3 grid grid-cols-1 gap-2 border-t border-border pt-3 text-sm">
+                    <div className="flex items-center justify-between gap-3"><dt className="label-mono text-muted-foreground">At call</dt><dd className="font-mono tabular-nums">{formatCompact(c.stars_at_call)} stars</dd></div>
+                    <div className="flex items-center justify-between gap-3"><dt className="label-mono text-muted-foreground">7 days later</dt><dd><Outcome at={c.stars_at_call} later={c.stars_7d} needed={HIT_7D} calledAt={c.called_at} afterDays={7} /></dd></div>
+                    <div className="flex items-center justify-between gap-3"><dt className="label-mono text-muted-foreground">30 days later</dt><dd><Outcome at={c.stars_at_call} later={c.stars_30d} needed={HIT_30D} calledAt={c.called_at} afterDays={30} /></dd></div>
+                  </dl>
+                </li>
+              ))}
+            </ul>
+            <div className={cn(T.wrap, "mt-6 hidden md:block")}>
+              <table className={T.table}>
+                <thead className={T.head}>
+                  <tr className={T.headRow}>
+                    <th scope="col" className={T.th}>Called</th>
+                    <th scope="col" className={T.th}>Repository</th>
+                    <th scope="col" className={T.thNum}>Score</th>
+                    <th scope="col" className={T.thNum}>Stars at call</th>
+                    <th scope="col" className={T.thNum}>7 days later</th>
+                    <th scope="col" className={T.thNum}>30 days later</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {calls.map((c) => (
+                    <tr key={c.id} className={T.row}>
+                      <td className={cn(T.td, "label-mono whitespace-nowrap text-muted-foreground")}>{day(c.called_at)}</td>
+                      <td className={cn(T.td, "max-w-[18rem]")}>
+                        <Link to="/repo/$owner/$name" params={repoLink(c.full_name)} className="block truncate font-mono hover:text-signal">{c.full_name}</Link>
+                      </td>
+                      <td className={T.tdNum}>{c.score}</td>
+                      <td className={T.tdNum}>{formatCompact(c.stars_at_call)}</td>
+                      <td className={cn(T.td, "text-right")}><Outcome at={c.stars_at_call} later={c.stars_7d} needed={HIT_7D} calledAt={c.called_at} afterDays={7} /></td>
+                      <td className={cn(T.td, "text-right")}><Outcome at={c.stars_at_call} later={c.stars_30d} needed={HIT_30D} calledAt={c.called_at} afterDays={30} /></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+      </section>
+
+      <div className="mt-16 grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2">
+        <Panel title="How a call is made" note="The score is a signal, not advice. The rules are fixed in advance so a call can't be picked after the fact.">
+          <ol className="divide-y divide-border border border-border text-sm">
+            {[
+              ["The line", `Early Signal of ${CALL_THRESHOLD} or more, with confidence of ${CALL_MIN_CONFIDENCE}% or more.`],
+              ["Warm-up", `No call before a repo has ${WARMUP_DAYS} days of readings.`],
+              ["The receipt", "The date, score and star count are stored at that moment and never edited."],
+              ["The outcome", `A hit is at least +${HIT_7D * 100}% stars after 7 days, or +${HIT_30D * 100}% after 30. Anything less is a miss.`],
+              ["No repeats", "The same repo isn't called again within 30 days."],
+            ].map(([title, text]) => (
+              <li key={title} className="bg-background p-4">
+                <p className="label-mono text-signal">{title}</p>
+                <p className="mt-1 text-muted-foreground">{text}</p>
+              </li>
+            ))}
+          </ol>
+          <Link to="/docs" hash="early-signal" className="label-mono mt-4 inline-flex items-center gap-1.5 text-foreground underline underline-offset-4 hover:text-signal">
+            Read the full method <ArrowUpRight className="size-3.5" aria-hidden="true" />
+          </Link>
+        </Panel>
+
+        <Panel title="Closest to a call" info="early" note="Highest Early Signal among repos past warm-up.">
+          {data.close.length === 0 ? (
+            <StateBox kind="warming">Warming up — scores appear once repos have {WARMUP_DAYS} days of readings.</StateBox>
+          ) : (
+            <div className="border border-border">{data.close.map((r, i) => <RepoLine key={r.id} repo={r} rank={i + 1} />)}</div>
+          )}
+        </Panel>
+
+        <Panel title="Early evidence" note="Gathered from Hacker News and each repo's public activity while scores warm up. About ten repos are checked an hour.">
+          {data.evidence.length === 0 ? (
+            <StateBox kind="warming">Gathering — the first findings appear within a few hours.</StateBox>
+          ) : (
+            <ul className="divide-y divide-border border border-border">
+              {data.evidence.map(({ repo, ext }) => (
+                <li key={repo.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 bg-background p-4">
+                  <span className="min-w-0">
+                    <Link to="/repo/$owner/$name" params={{ owner: repo.owner, name: repo.name }} className="block truncate font-mono text-sm hover:text-signal">
+                      <span className="text-muted-foreground">{repo.owner}/</span>{repo.name}
+                    </Link>
+                    {ext?.hn?.top_title ? <span className="mt-1 block truncate text-sm text-muted-foreground">“{ext.hn.top_title}”</span> : null}
+                  </span>
+                  <span className="flex flex-col items-end gap-1 text-right">
+                    {ext?.hn && ext.hn.points > 0 ? <span className="label-mono text-signal">{ext.hn.points.toLocaleString("en-US")} HN points</span> : null}
+                    {ext?.notable && ext.notable.count > 0 ? <span className="label-mono text-foreground/85">{ext.notable.count} notable stargazer{ext.notable.count === 1 ? "" : "s"}</span> : null}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Panel>
+
+        <Panel title="Found by the discovery sweep" note="New repos already picking up stars, found once a day whatever their sector.">
+          {data.discovered.length === 0 ? (
+            <StateBox kind="warming">The first discovery sweep hasn't run yet.</StateBox>
+          ) : (
+            <div className="border border-border">{data.discovered.map((r) => <RepoLine key={r.id} repo={r} />)}</div>
+          )}
+        </Panel>
+      </div>
+    </div>
+  );
+}

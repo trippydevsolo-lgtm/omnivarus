@@ -28,3 +28,13 @@
 - [x] Accessibility audit on every page at desktop and phone; fixes applied (only overlapping radar dots remain small targets)
 - [x] "Is FirstBlip itself post-quantum safe?" answer on the Method page
 - [x] Back-to-top button, visible keyboard focus ring, reduced-motion support
+
+## Phase 1: predict breakouts (14 Dec)
+- [x] Look fixes: radar in the hero, quieter hero art, no empty trend lines
+- [x] Early Signal score with direction and confidence, warming up until 7 days of readings
+- [x] "Called it" track record page with 7- and 30-day outcomes
+- [x] Daily discovery sweep of new repos + Hacker News mentions; hourly readings for every tracked repo
+- [x] "Why it's rising" on each dossier (written by rules from the readings and README, not by an AI model)
+- [ ] Confirm the two hourly schedules ran on their own (first runs due at :05 and :25 past the hour)
+- [ ] First scores and calls cannot appear before 21 Dec 2026 (7 days of readings)
+- [ ] Owner to confirm the made-up thresholds: call at score 70 / confidence 60; hit = +10% in 7 days or +25% in 30; notable = 1,000 followers

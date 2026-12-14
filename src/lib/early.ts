@@ -1,0 +1,232 @@
+// The Early Signal: pure rules for the score, its confidence, the "Called it" outcomes and the
+// plain-English "why it's rising" text. The server feeds it stored readings; nothing here fetches.
+
+/** A call is logged when a repo reaches this score with enough confidence and 7 days of readings. */
+export const CALL_THRESHOLD = 70;
+export const CALL_MIN_CONFIDENCE = 60;
+/** Scores stay "warming up" until a repo has this many days of readings. */
+export const WARMUP_DAYS = 7;
+/** A call counts as a hit when stars grew at least this much after it. */
+export const HIT_7D = 0.1;
+export const HIT_30D = 0.25;
+/** A stargazer counts as a notable builder from this many followers. */
+export const NOTABLE_FOLLOWERS = 1000;
+
+export const PARTS = [
+  { key: "accel", label: "Star acceleration", weight: 30 },
+  { key: "forks", label: "Fork jumps", weight: 15 },
+  { key: "contributors", label: "New contributors", weight: 15 },
+  { key: "heartbeat", label: "Commit heartbeat", weight: 15 },
+  { key: "notable", label: "Notable stargazers", weight: 15 },
+  { key: "hn", label: "Hacker News", weight: 10 },
+] as const;
+export type PartKey = (typeof PARTS)[number]["key"];
+/** Each part is 0–1, or null when FirstBlip has no evidence for it yet. */
+export type Parts = Record<PartKey, number | null>;
+
+/** Evidence gathered outside the star snapshots. */
+export type Ext = {
+  hn?: { stories: number; points: number; comments: number; latest_at: string | null; top_id: string | null; top_title: string | null } | null;
+  new_contributors?: number | null;
+  commits_7d?: number | null;
+  notable?: { count: number; sampled: number; names: string[] } | null;
+};
+
+export type EarlyInput = {
+  stars: number;
+  forks: number;
+  /** Stars and forks 24 hours and 7 days ago, when a reading that old exists. */
+  s1: number | null;
+  s7: number | null;
+  f1: number | null;
+  f7: number | null;
+  days: number;
+  pushedAt: string | null;
+  commits7d: number | null;
+  ext: Ext | null;
+  now: number;
+};
+
+/** The numbers behind the parts, kept so the dossier can explain the score in words. */
+export type Facts = {
+  gain24: number | null;
+  priorPerDay: number | null;
+  growth7: number | null;
+  forkGain: number | null;
+  forkWindow: "7d" | "24h" | null;
+  newContributors: number | null;
+  commits7d: number | null;
+  daysSincePush: number | null;
+  notable: number | null;
+  notableNames: string[];
+  hnPoints: number | null;
+  hnTitle: string | null;
+  hnId: string | null;
+};
+
+export type EarlyResult = { score: number; conf: number; parts: Parts; facts: Facts };
+
+const clamp = (n: number) => Math.min(1, Math.max(0, n));
+
+export function earlyParts(i: EarlyInput): { parts: Parts; facts: Facts } {
+  const gain24 = i.s1 === null ? null : i.stars - i.s1;
+  const priorPerDay = i.s1 !== null && i.s7 !== null ? (i.s1 - i.s7) / 6 : null;
+  const growth7 = i.s7 !== null && i.s7 > 0 ? (i.stars - i.s7) / i.s7 : null;
+
+  // Star acceleration: today's gain against the usual day, plus how much the repo grew this week.
+  let accel: number | null = null;
+  if (gain24 !== null && i.s1 !== null) {
+    if (priorPerDay !== null && growth7 !== null) {
+      const ratio = gain24 >= 5 ? clamp((gain24 / Math.max(priorPerDay, 1) - 1) / 3) : 0;
+      accel = 0.6 * ratio + 0.4 * clamp(growth7 / 0.5);
+    } else {
+      accel = gain24 >= 5 ? clamp(gain24 / Math.max(i.s1, 1) / 0.1) : 0;
+    }
+  }
+
+  // Fork jumps: builders copying the code, relative to the forks it already had.
+  let forks: number | null = null;
+  let forkGain: number | null = null;
+  let forkWindow: Facts["forkWindow"] = null;
+  if (i.f7 !== null) {
+    forkGain = i.forks - i.f7;
+    forkWindow = "7d";
+    forks = forkGain >= 3 ? clamp(forkGain / Math.max(i.f7, 10) / 0.3) : 0;
+  } else if (i.f1 !== null) {
+    forkGain = i.forks - i.f1;
+    forkWindow = "24h";
+    forks = forkGain >= 2 ? clamp(forkGain / Math.max(i.f1, 10) / 0.1) : 0;
+  }
+
+  const newContributors = i.ext?.new_contributors ?? null;
+  const contributors = newContributors === null ? null : clamp(newContributors / 4);
+
+  // Commit heartbeat: commits this week when known, otherwise how recently anything was pushed.
+  const commits7d = i.commits7d ?? i.ext?.commits_7d ?? null;
+  const daysSincePush = i.pushedAt ? Math.max(0, (i.now - new Date(i.pushedAt).getTime()) / 86_400_000) : null;
+  let heartbeat: number | null = null;
+  if (commits7d !== null) heartbeat = clamp(commits7d / 20);
+  else if (daysSincePush !== null) heartbeat = daysSincePush <= 2 ? 0.6 : daysSincePush <= 7 ? 0.4 : daysSincePush <= 30 ? 0.15 : 0;
+
+  const notableCount = i.ext?.notable ? i.ext.notable.count : null;
+  const notable = notableCount === null ? null : clamp(notableCount / 3);
+
+  // Hacker News: points on stories linking to the repo; stories older than two weeks count for less.
+  const h = i.ext?.hn;
+  let hn: number | null = null;
+  if (h) {
+    const ageDays = h.latest_at ? (i.now - new Date(h.latest_at).getTime()) / 86_400_000 : Infinity;
+    hn = clamp(h.points / 150) * (ageDays <= 14 ? 1 : 0.3);
+  }
+
+  return {
+    parts: { accel, forks, contributors, heartbeat, notable, hn },
+    facts: {
+      gain24, priorPerDay, growth7, forkGain, forkWindow, newContributors, commits7d,
+      daysSincePush: daysSincePush === null ? null : Math.floor(daysSincePush),
+      notable: notableCount, notableNames: i.ext?.notable?.names ?? [],
+      hnPoints: h ? h.points : null, hnTitle: h?.top_title ?? null, hnId: h?.top_id ?? null,
+    },
+  };
+}
+
+/** Score 0–100 over the parts that have evidence, and the share of the formula that evidence covers. */
+export function earlyScore(parts: Parts): { score: number; coverage: number } {
+  let sum = 0;
+  let available = 0;
+  for (const p of PARTS) {
+    const v = parts[p.key];
+    if (v === null) continue;
+    sum += v * p.weight;
+    available += p.weight;
+  }
+  return { score: available === 0 ? 0 : Math.round((sum / available) * 100), coverage: available / 100 };
+}
+
+/** Confidence 0–100: half from how long the repo has been watched (full at 14 days), half from evidence coverage. */
+export function earlyConfidence(days: number, coverage: number): number {
+  return Math.round(100 * (0.5 * Math.min(days / 14, 1) + 0.5 * coverage));
+}
+
+export function computeEarly(i: EarlyInput): EarlyResult {
+  const { parts, facts } = earlyParts(i);
+  const { score, coverage } = earlyScore(parts);
+  return { score, conf: earlyConfidence(i.days, coverage), parts, facts };
+}
+
+export type EarlyView =
+  | { state: "warming"; day: number }
+  | { state: "ready"; score: number; confidence: number; direction: "rising" | "falling" | "steady" | "new"; band: "Strong" | "Building" | "Quiet" };
+
+/** What a page may show. The score stays hidden until the repo has 7 days of readings. */
+export function earlyView(r: { early_score: number | null; early_prev: number | null; early_days: number; early_conf: number | null }): EarlyView {
+  if (r.early_score === null || r.early_days < WARMUP_DAYS) return { state: "warming", day: Math.min(WARMUP_DAYS - 1, Math.floor(r.early_days)) };
+  const delta = r.early_prev === null ? null : r.early_score - r.early_prev;
+  return {
+    state: "ready",
+    score: r.early_score,
+    confidence: r.early_conf ?? 0,
+    direction: delta === null ? "new" : delta >= 5 ? "rising" : delta <= -5 ? "falling" : "steady",
+    band: r.early_score >= CALL_THRESHOLD ? "Strong" : r.early_score >= 40 ? "Building" : "Quiet",
+  };
+}
+
+/** How a call turned out: stars later against stars at the call. */
+export function callOutcome(starsAtCall: number, starsLater: number | null, needed: number): "hit" | "miss" | "pending" {
+  if (starsLater === null) return "pending";
+  return starsAtCall > 0 && (starsLater - starsAtCall) / starsAtCall >= needed ? "hit" : "miss";
+}
+
+/** First real paragraph of a README: no badges, headings, HTML or code. */
+export function readmeExcerpt(markdown: string): string | null {
+  const text = markdown
+    .replace(/```[\s\S]*?```/g, "\n")
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<[^>]+>/g, "")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[*_`]{1,3}/g, "");
+  for (const block of text.split(/\n\s*\n/)) {
+    const line = block.replace(/\s+/g, " ").trim();
+    if (line.startsWith("#") || line.startsWith("|") || line.startsWith(">") || /^[-=]{3,}$/.test(line)) continue;
+    if ((line.match(/\p{L}/gu) ?? []).length < 40) continue;
+    return line.length > 300 ? `${line.slice(0, 297).trimEnd()}…` : line;
+  }
+  return null;
+}
+
+const plural = (n: number, word: string) => `${n.toLocaleString("en-US")} ${word}${n === 1 ? "" : "s"}`;
+
+/** Plain-English reasons, strongest evidence first. Only says what the readings show. */
+export function whyRising(facts: Facts | null, parts: Parts | null): { title: string; text: string }[] {
+  if (!facts || !parts) return [];
+  const out: { title: string; text: string; weight: number }[] = [];
+  const add = (key: PartKey, title: string, text: string) => {
+    const v = parts[key];
+    if (v !== null && v > 0) out.push({ title, text, weight: v * (PARTS.find((p) => p.key === key)?.weight ?? 0) });
+  };
+  if (facts.gain24 !== null) {
+    const usual = facts.priorPerDay !== null ? `, against about ${Math.max(0, Math.round(facts.priorPerDay)).toLocaleString("en-US")} on a usual day this week` : "";
+    const week = facts.growth7 !== null ? ` It is ${Math.round(facts.growth7 * 100)}% bigger than a week ago.` : "";
+    add("accel", "Stars are speeding up", `${plural(Math.max(0, facts.gain24), "new star")} in the last 24 hours${usual}.${week}`);
+  }
+  if (facts.forkGain !== null) {
+    add("forks", "Builders are copying it", `${plural(facts.forkGain, "new fork")} in the last ${facts.forkWindow === "7d" ? "7 days" : "24 hours"} — people are taking the code to build with, not only bookmarking it.`);
+  }
+  if (facts.newContributors !== null) {
+    add("contributors", "New people are contributing", `${plural(facts.newContributors, "author")} made a first commit in the last two weeks.`);
+  }
+  if (facts.commits7d !== null) {
+    add("heartbeat", "The code is moving", `${plural(facts.commits7d, "commit")} landed on the main branch this week.`);
+  } else if (facts.daysSincePush !== null) {
+    add("heartbeat", "The code is moving", facts.daysSincePush === 0 ? "Code was pushed today." : `Code was last pushed ${plural(facts.daysSincePush, "day")} ago.`);
+  }
+  if (facts.notable !== null && facts.notable > 0) {
+    const names = facts.notableNames.length > 0 ? ` (${facts.notableNames.join(", ")})` : "";
+    add("notable", "Notable builders noticed", `${plural(facts.notable, "recent stargazer")} ${facts.notable === 1 ? "has" : "have"} over ${NOTABLE_FOLLOWERS.toLocaleString("en-US")} followers${names}.`);
+  }
+  if (facts.hnPoints !== null && facts.hnPoints > 0) {
+    add("hn", "It reached Hacker News", `${facts.hnTitle ? `“${facts.hnTitle}” — ` : ""}${plural(facts.hnPoints, "point")} across stories linking to this repo.`);
+  }
+  return out.sort((a, b) => b.weight - a.weight).map(({ title, text }) => ({ title, text }));
+}

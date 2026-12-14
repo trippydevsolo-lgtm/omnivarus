@@ -10,10 +10,20 @@ import { RadarScope } from "@/components/radar-scope";
 import { hueStyle, RepoCard, RepoLine, SectionLabel, SignalBadge, Spark, Velocity } from "@/components/repo-bits";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { overviewQuery } from "@/lib/radar.queries";
+import { CALL_THRESHOLD, PARTS, WARMUP_DAYS, type PartKey } from "@/lib/early";
 import { SECTOR_NAMES } from "@/lib/sectors";
 import { classifySignal, formatCompact, LICENSE_TIERS, licenseTier } from "@/lib/signals";
 
 const SECTOR_COUNT = SECTOR_NAMES.length;
+
+const EARLY_COPY: Record<PartKey, string> = {
+  accel: "Today's star gain against a usual day, and growth over the week.",
+  forks: "Builders copying the code, relative to the forks it already had.",
+  contributors: "Authors whose first commit landed in the last two weeks.",
+  heartbeat: "Commits this week: the code has to be moving too.",
+  notable: "Recent stargazers with 1,000 or more followers.",
+  hn: "Points on Hacker News stories that link to the repo.",
+};
 
 // The home route ships no og:image, so serve-time hosting can inject the
 // project's social preview (explicit og:image or latest screenshot).
@@ -151,16 +161,17 @@ function Index() {
           width={1672}
           height={941}
           fetchPriority="high"
-          className="absolute inset-0 size-full object-cover object-right opacity-55 hue-rotate-[40deg]"
+          className="absolute inset-0 size-full object-cover object-right opacity-15 grayscale"
         />
-        <div className="absolute inset-0 bg-linear-to-r from-background via-background/90 to-background/55" />
+        <div className="absolute inset-0 bg-linear-to-r from-background via-background/95 to-background/80" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-background to-transparent" />
-        <div className={`relative ${WRAP} pb-14 pt-12 md:pb-16 md:pt-16`}>
+        <div className={`relative ${WRAP} grid grid-cols-1 gap-x-12 pb-14 pt-12 md:pb-16 md:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:items-center xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]`}>
+          <div className="min-w-0">
           <p className="label-mono inline-flex items-center gap-2 text-signal">
             <span className="size-1.5 animate-pulse rounded-full bg-signal" />
             Live radar for open source
           </p>
-          <h1 className="mt-4 max-w-4xl font-display text-[clamp(2.25rem,6vw,4.5rem)] font-black uppercase leading-[0.95] tracking-tight">
+          <h1 className="mt-4 max-w-4xl font-display text-[clamp(2.25rem,6vw,4.5rem)] font-black lg:text-[clamp(2.5rem,4.4vw,3.75rem)] uppercase leading-[0.95] tracking-tight">
             See the next breakout repo <span className="text-signal">before everyone else.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-base text-foreground/85 sm:text-lg">
@@ -173,9 +184,22 @@ function Index() {
             <Link to="/screener" className="text-foreground/85 hover:text-signal">Full screener</Link>
             <Link to="/sector/$name" params={{ name: "AI & Agents" }} className="text-foreground/85 hover:text-signal">AI & Agents</Link>
             <Link to="/sector/$name" params={{ name: "Rust" }} className="text-foreground/85 hover:text-signal">Rust</Link>
+            <Link to="/calls" className="text-foreground/85 hover:text-signal">Track record</Link>
             <Link to="/scanner" className="text-foreground/85 hover:text-signal">Post-quantum scanner</Link>
           </p>
+          </div>
 
+          {/* The radar: beside the promise on desktop, after the featured blip on phones */}
+          <div className="order-3 mt-12 min-w-0 lg:order-2 lg:mt-0">
+            <h2 className="sr-only">Live radar</h2>
+            {top.length === 0 ? (
+              <StateBox kind="warming">First sweep in progress — contacts appear within a minute.</StateBox>
+            ) : (
+              <RadarScope repos={top} />
+            )}
+          </div>
+
+          <div className="order-2 min-w-0 lg:order-3 lg:col-span-2">
           {leader ? (
             <Link
               to="/repo/$owner/$name"
@@ -233,19 +257,37 @@ function Index() {
               hint={measuredShare < 0.5 ? "Needs a full day of snapshots" : "Of tracked repos"}
             />
           </TileGrid>
+          </div>
         </div>
       </section>
 
-      {/* Scope + top 5 */}
+      {/* Early Signal + top 5 */}
       <section className="bg-grid border-b border-border">
         <div className={`${WRAP} grid grid-cols-1 gap-10 py-20 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]`}>
           <div className="min-w-0">
-            <SectionLabel>Radar scope</SectionLabel>
-            <h2 className={H2}>Live contacts</h2>
-            <p className={LEAD}>Every dot is a repository. The closer to the centre, the louder the signal. Filter by band, speed up the sweep or freeze it.</p>
-            <div className="mt-6">
-              <RadarScope repos={top} />
-            </div>
+            <SectionLabel>Early Signal</SectionLabel>
+            <h2 className={H2}>Flagged before it trended</h2>
+            <p className={LEAD}>
+              Every tracked repo gets an Early Signal from 0 to 100, with a direction and a confidence. When one crosses {CALL_THRESHOLD},
+              FirstBlip logs a dated call in public — then shows what happened 7 and 30 days later, hits and misses alike.
+            </p>
+            <ol className="mt-8 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2">
+              {PARTS.map((p) => (
+                <li key={p.key} className="border-b border-r border-border bg-background p-4">
+                  <p className="flex items-baseline justify-between gap-3">
+                    <span className="font-display text-sm font-bold uppercase">{p.label}</span>
+                    <span className="num text-lg text-signal">{p.weight}</span>
+                  </p>
+                  <p className="mt-1 text-sm text-muted-foreground">{EARLY_COPY[p.key]}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-4 text-sm text-muted-foreground">
+              A signal, not advice. A score stays “warming up” until a repo has {WARMUP_DAYS} days of readings.
+            </p>
+            <Link to="/calls" className="label-mono mt-5 inline-flex items-center gap-2 bg-signal px-4 py-3 font-bold text-primary-foreground hover:bg-signal/90">
+              See the track record <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </Link>
           </div>
           <div className="min-w-0">
             <SectionLabel>Top 5 right now</SectionLabel>

@@ -37,3 +37,26 @@ export function sectorHue(sector: string): number {
   const i = SECTOR_NAMES.indexOf(sector);
   return i < 0 ? 152 : 95 + Math.round((i * 125) / (SECTORS.length - 1));
 }
+
+const TOPIC_ALIASES: Record<string, string> = {
+  ai: "AI & Agents", agents: "AI & Agents", "ai-agent": "AI & Agents", agent: "AI & Agents", mcp: "AI & Agents",
+  llms: "LLMs", "large-language-models": "LLMs", rag: "LLMs",
+  cli: "DevTools", security: "Cybersecurity", docker: "DevOps", nextjs: "Frontend", ios: "Mobile", gamedev: "GameDev",
+};
+
+/** Best-fit sector for a repo found outside the sector sweeps: topics first, then language. Null when nothing fits. */
+export function guessSector(topics: readonly string[], language: string | null): string | null {
+  for (const s of SECTORS) {
+    if (s.queries.some((q) => q.startsWith("topic:") && topics.includes(q.slice(6)))) return s.name;
+  }
+  for (const t of topics) {
+    const alias = TOPIC_ALIASES[t];
+    if (alias) return alias;
+  }
+  if (language) {
+    for (const s of SECTORS) {
+      if (s.queries.some((q) => q === `language:${language}`)) return s.name;
+    }
+  }
+  return null;
+}

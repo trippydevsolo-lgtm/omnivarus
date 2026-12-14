@@ -14,6 +14,98 @@ export type Database = {
   }
   public: {
     Tables: {
+      calls: {
+        Row: {
+          called_at: string
+          checked_30d_at: string | null
+          checked_7d_at: string | null
+          confidence: number
+          forks_at_call: number
+          full_name: string
+          id: number
+          reasons: Json | null
+          repo_id: number
+          score: number
+          stars_30d: number | null
+          stars_7d: number | null
+          stars_at_call: number
+        }
+        ComputedFields: never
+        Insert: {
+          called_at?: string
+          checked_30d_at?: string | null
+          checked_7d_at?: string | null
+          confidence: number
+          forks_at_call: number
+          full_name: string
+          id?: never
+          reasons?: Json | null
+          repo_id: number
+          score: number
+          stars_30d?: number | null
+          stars_7d?: number | null
+          stars_at_call: number
+        }
+        Update: {
+          called_at?: string
+          checked_30d_at?: string | null
+          checked_7d_at?: string | null
+          confidence?: number
+          forks_at_call?: number
+          full_name?: string
+          id?: never
+          reasons?: Json | null
+          repo_id?: number
+          score?: number
+          stars_30d?: number | null
+          stars_7d?: number | null
+          stars_at_call?: number
+        }
+        Relationships: []
+      }
+      early_history: {
+        Row: {
+          day: string
+          repo_id: number
+          score: number
+        }
+        ComputedFields: never
+        Insert: {
+          day: string
+          repo_id: number
+          score: number
+        }
+        Update: {
+          day?: string
+          repo_id?: number
+          score?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "early_history_repo_id_fkey"
+            columns: ["repo_id"]
+            isOneToOne: false
+            referencedRelation: "repos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      job_state: {
+        Row: {
+          last_run_at: string
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          last_run_at?: string
+          name: string
+        }
+        Update: {
+          last_run_at?: string
+          name?: string
+        }
+        Relationships: []
+      }
       messages: {
         Row: {
           author_avatar: string | null
@@ -174,8 +266,17 @@ export type Database = {
           description: string | null
           details: Json | null
           details_fetched_at: string | null
+          early_at: string | null
+          early_conf: number | null
+          early_days: number
+          early_parts: Json | null
+          early_prev: number | null
+          early_score: number | null
+          ext: Json | null
+          ext_at: string | null
           fetched_at: string
           forks: number
+          found_by: string
           full_name: string
           gain_24h: number | null
           homepage: string | null
@@ -206,8 +307,17 @@ export type Database = {
           description?: string | null
           details?: Json | null
           details_fetched_at?: string | null
+          early_at?: string | null
+          early_conf?: number | null
+          early_days?: number
+          early_parts?: Json | null
+          early_prev?: number | null
+          early_score?: number | null
+          ext?: Json | null
+          ext_at?: string | null
           fetched_at?: string
           forks?: number
+          found_by?: string
           full_name: string
           gain_24h?: number | null
           homepage?: string | null
@@ -237,8 +347,17 @@ export type Database = {
           description?: string | null
           details?: Json | null
           details_fetched_at?: string | null
+          early_at?: string | null
+          early_conf?: number | null
+          early_days?: number
+          early_parts?: Json | null
+          early_prev?: number | null
+          early_score?: number | null
+          ext?: Json | null
+          ext_at?: string | null
           fetched_at?: string
           forks?: number
+          found_by?: string
           full_name?: string
           gain_24h?: number | null
           homepage?: string | null
@@ -304,12 +423,18 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      claim_job: {
+        Args: { job: string; min_gap_seconds: number }
+        Returns: boolean
+      }
       claim_refresh: { Args: { min_age_seconds: number }; Returns: number }
       claim_scan: { Args: { min_gap_seconds: number }; Returns: boolean }
+      early_inputs: { Args: Record<PropertyKey, never>; Returns: Json }
       finish_refresh: {
         Args: { calls: number; ok: boolean }
         Returns: undefined
       }
+      ingest_counts: { Args: { payload: Json }; Returns: number }
       ingest_repos: { Args: { payload: Json }; Returns: number }
       radar_overview: { Args: Record<PropertyKey, never>; Returns: Json }
       repo_sparks: {
@@ -327,6 +452,10 @@ export type Database = {
         }[]
       }
       sector_breakdown: { Args: { sector_name: string }; Returns: Json }
+      store_early: {
+        Args: { min_conf: number; payload: Json; threshold: number }
+        Returns: Json
+      }
       trending_authors: { Args: { max_rows?: number }; Returns: Json }
     }
     Enums: {

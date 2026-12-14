@@ -25,9 +25,19 @@ export const GLOSSARY = {
     body: "Breakout: measured growth alone reaches a momentum of 25. Climbing: momentum of 5 or more. Steady: below that. Cooling: the measured 24-hour change is negative.",
     anchor: "labels",
   },
+  early: {
+    title: "Early Signal",
+    body: "A 0–100 score for how likely a repo is to break out next. It blends star acceleration, fork jumps, new contributors, commit heartbeat, notable stargazers and Hacker News mentions. It is a signal, not advice, and stays hidden until a repo has 7 days of readings.",
+    anchor: "early-signal",
+  },
+  confidence: {
+    title: "Confidence",
+    body: "How much the Early Signal rests on. Half comes from how long FirstBlip has watched the repo (full at 14 days), half from how many of the six signals have evidence.",
+    anchor: "early-signal",
+  },
   trend: {
     title: "Trend line",
-    body: "The repo's recent star counts, oldest on the left. A dashed flat line means there are not enough readings yet to draw a trend.",
+    body: "The repo's recent star counts, oldest on the left. It appears once there are at least two readings.",
     anchor: "snapshots",
   },
   builderRatio: {

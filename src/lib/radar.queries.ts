@@ -1,6 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 
-import { getAuthor, getAuthors, getOverview, getRepo, getReposByNames, getSector, listRepos } from "./radar.functions";
+import { getAuthor, getAuthors, getCalls, getOverview, getRepo, getReposByNames, getSector, listRepos } from "./radar.functions";
 
 export const overviewQuery = queryOptions({
   queryKey: ["radar", "overview"],
@@ -63,3 +63,9 @@ export const authorQuery = (login: string) =>
     queryFn: () => getAuthor({ data: { login } }),
     staleTime: 60_000,
   });
+
+export const callsQuery = queryOptions({
+  queryKey: ["radar", "calls"],
+  queryFn: () => getCalls(),
+  staleTime: 60_000,
+});
