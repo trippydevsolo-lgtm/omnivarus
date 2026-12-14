@@ -265,7 +265,7 @@ function RepoPage() {
               <div key={label} className="border-b border-r border-border bg-background p-4 sm:p-6">
                 <dt className="label-mono text-muted-foreground">{label}</dt>
                 <dd className="mt-2 text-lg sm:text-3xl"><Velocity value={v} measured={m} /></dd>
-                <p className="label-mono mt-2 text-muted-foreground">{m ? "Measured" : "≈ Estimate"}</p>
+                <dd className="label-mono mt-2 text-muted-foreground">{m ? "Measured" : "≈ Estimate"}</dd>
               </div>
             ))}
           </dl>
@@ -273,7 +273,7 @@ function RepoPage() {
 
         <TileGrid className="mt-6 grid-cols-2 md:grid-cols-4">
           <Tile label="Stars" value={formatCompact(repo.stars)} hint={`${formatCompact(repo.stars_per_day)} / day lifetime`} />
-          <Tile label="Forks" value={formatCompact(repo.forks)} hint={`Builder ratio ${ratio.toFixed(1)}%`} />
+          <Tile label="Forks" info="builderRatio" value={formatCompact(repo.forks)} hint={`Builder ratio ${ratio.toFixed(1)}%`} />
           <Tile label="24h star gain" pending={repo.gain_24h === null} value={repo.gain_24h === null ? null : `${repo.gain_24h >= 0 ? "+" : ""}${repo.gain_24h.toLocaleString("en-US")}`} hint={repo.gain_24h === null ? "Needs a 24h snapshot" : "Measured"} />
           <Tile label="24h fork gain" pending={repo.forkGain24h === null} value={repo.forkGain24h === null ? null : `${repo.forkGain24h >= 0 ? "+" : ""}${repo.forkGain24h.toLocaleString("en-US")}`} hint={repo.forkGain24h === null ? "Needs a 24h snapshot" : "Net change"} />
           <Tile label="Commits / 7d" value={commits7dText} hint="Default branch" />
@@ -291,7 +291,7 @@ function RepoPage() {
               <StarChart points={repo.snapshots} now={now} />
             </Panel>
 
-            <Panel title="Trending streak · last 35 days" note="Filled = stars gained that day. Outlined = observed, no gain. Days before tracking began aren't shown.">
+            <Panel title="Trending streak · last 35 days" info="streak" note="Filled = stars gained that day. Outlined = observed, no gain. Days before tracking began aren't shown.">
               <TileGrid className="grid-cols-3">
                 <Tile label="Current streak" value={`${streak.streak}d`} />
                 <Tile label="Active days" value={streak.activeDays} />
@@ -332,6 +332,7 @@ function RepoPage() {
         <SwipeRow>
           <Panel
             title="Star integrity"
+            info="integrity"
             note="Low corroboration only means the star gain lacks a commit heartbeat or fork follow-through. It is not evidence of manipulation, quality or security."
           >
             <div className="grid grid-cols-1 border-l border-t border-border sm:grid-cols-[10rem_minmax(0,1fr)]">
@@ -345,7 +346,7 @@ function RepoPage() {
             </div>
           </Panel>
 
-          <Panel title="Anomaly radar" note="Review indicators, not evidence of manipulation. Growth rules use measured windows only; ≈ estimates never trigger one.">
+          <Panel title="Anomaly radar" info="anomaly" note="Review indicators, not evidence of manipulation. Growth rules use measured windows only; ≈ estimates never trigger one.">
             {flags.length === 0 ? (
               <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 border border-border bg-background p-5">
                 <span className="relative flex size-12 items-center justify-center rounded-full border border-signal">
@@ -409,6 +410,7 @@ function RepoPage() {
 
           <Panel
             title="Maintainer concentration · 90 days"
+            info="concentration"
             note={d ? `${sampled} sampled commits (the latest 100 at most), bots included. Concentration isn't proof of ownership or fragility.` : undefined}
           >
             {authors.length === 0 ? (
@@ -473,7 +475,7 @@ function RepoPage() {
               )}
             </ul>
             {root.length > 0 ? (
-              <ul className="mt-4 grid max-h-48 grid-cols-2 gap-x-4 gap-y-1 overflow-y-auto border border-border bg-surface p-3 md:grid-cols-3">
+              <ul tabIndex={0} aria-label="Root files" className="mt-4 grid max-h-48 grid-cols-2 gap-x-4 gap-y-1 overflow-y-auto border border-border bg-surface p-3 md:grid-cols-3">
                 {root.map((e) => (
                   <li key={e.path} className={`truncate font-mono text-xs ${e.type === "dir" ? "text-foreground" : "text-muted-foreground"}`}>{e.path}{e.type === "dir" ? "/" : ""}</li>
                 ))}
@@ -486,7 +488,7 @@ function RepoPage() {
               <Tile label={setup.label} value={setup.time} hint="Estimated time to first run" />
               <Tile label="Detected" value={<span className="break-all font-mono text-base font-normal">{setup.detected}</span>} />
             </TileGrid>
-            <pre className="mt-3 overflow-x-auto border border-border bg-surface p-4 font-mono text-xs leading-6">
+            <pre tabIndex={0} aria-label="Quick launch commands" className="mt-3 overflow-x-auto border border-border bg-surface p-4 font-mono text-xs leading-6">
               <code>
                 <span className="text-muted-foreground">$ </span>git clone {gh}.git{"\n"}
                 {setup.build ? <><span className="text-muted-foreground">$ </span>cd {repo.name} && {setup.build}{"\n"}</> : null}
@@ -537,7 +539,7 @@ function RepoPage() {
         ) : (
           <SwipeRow>
             <Panel title="Fight card · vs top sector rival" note="Rival = the repo in the same sector with the most stars per day. ≈ estimates never win a row.">
-              <div className={T.wrap}>
+              <div className={T.wrap} tabIndex={0} role="region" aria-label="Fight card table">
                 <table className={T.table}>
                   <thead className={T.head}>
                     <tr className={T.headRow}>

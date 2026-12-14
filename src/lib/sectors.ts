@@ -35,5 +35,5 @@ export const SWEEP_TARGETS: readonly { sector: string; query: string }[] = SECTO
 /** Hue used to colour a sector. Kept inside the yellow-green to cyan band so the palette stays restrained. */
 export function sectorHue(sector: string): number {
   const i = SECTOR_NAMES.indexOf(sector);
-  return i < 0 ? 128 : 95 + Math.round((i * 125) / (SECTORS.length - 1));
+  return i < 0 ? 152 : 95 + Math.round((i * 125) / (SECTORS.length - 1));
 }

@@ -36,7 +36,7 @@ function Watchlist() {
       />
       {hydrated && !synced ? (
         <p className="mt-2 text-sm text-muted-foreground">
-          <Link to="/auth" className="text-signal hover:underline">Sign in</Link> to keep it on every device.
+          <Link to="/auth" className="text-signal underline underline-offset-4">Sign in</Link> to keep it on every device.
         </p>
       ) : null}
 

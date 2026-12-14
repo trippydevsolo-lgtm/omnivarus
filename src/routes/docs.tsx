@@ -90,6 +90,15 @@ const SECTIONS: { id: string; title: string; body: string[]; formula?: string }[
     ],
   },
   {
+    id: "our-own-encryption",
+    title: "Is FirstBlip itself post-quantum safe?",
+    body: [
+      "Partly — and that is the honest answer for almost every site today. The connection between your browser and FirstBlip was checked on 14 December 2026 and negotiates TLS 1.3 with the hybrid X25519 + ML-KEM-768 key exchange when your browser supports it (current Chrome, Edge, Firefox and Safari do). That protects what you send and read here against the “record now, decrypt later” risk.",
+      "What is not post-quantum yet: the certificate that proves the site is really FirstBlip is still signed with elliptic-curve keys, as public certificate authorities do not issue ML-DSA certificates yet. That matters only once a quantum computer exists, because a forged signature cannot be applied to the past.",
+      "FirstBlip stores no secrets worth harvesting: no payment data, no private repository contents. A watchlist and public discussion posts are the most personal things kept.",
+    ],
+  },
+  {
     id: "community",
     title: "Community",
     body: [

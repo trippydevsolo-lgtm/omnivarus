@@ -52,6 +52,7 @@ export function Velocity({ value, measured }: { value: number; measured: boolean
       )}
     >
       {formatVelocity(value, measured)}
+      {measured ? null : <span className="sr-only"> (estimate)</span>}
     </span>
   );
 }
@@ -79,11 +80,12 @@ export function WatchButton({ fullName, withLabel }: { fullName: string; withLab
         toast(added ? `Watching ${fullName}` : `Removed ${fullName}`);
       }}
       className={cn(
-        "inline-flex shrink-0 items-center gap-2 border px-2 py-1.5 transition-colors hover:border-signal hover:text-signal",
+        "inline-flex shrink-0 items-center justify-center gap-2 border px-2 py-1.5 transition-colors hover:border-signal hover:text-signal",
+        withLabel ? "min-h-11 px-3" : "min-h-9 min-w-9",
         watched ? "border-signal text-signal" : "border-border text-muted-foreground",
       )}
     >
-      <Icon className="size-4" />
+      <Icon className="size-4" aria-hidden="true" />
       {withLabel ? <span className="label-mono">{watched ? "Watching" : "Watch"}</span> : null}
     </button>
   );
@@ -166,7 +168,8 @@ export function RepoCard({ repo, rank }: { repo: RepoLike; rank?: number }) {
         </Link>
         <WatchButton fullName={repo.full_name} />
       </div>
-      <dl className="mt-3 grid grid-cols-[repeat(3,minmax(0,1fr))_auto] items-end gap-3 border-t border-border pt-3">
+      <div className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3 border-t border-border pt-3">
+      <dl className="grid grid-cols-3 gap-3">
         <div>
           <dt className="label-mono text-muted-foreground">Stars</dt>
           <dd className="font-mono text-sm tabular-nums">{formatCompact(repo.stars)}</dd>
@@ -179,8 +182,9 @@ export function RepoCard({ repo, rank }: { repo: RepoLike; rank?: number }) {
           <dt className="label-mono text-muted-foreground">Momentum</dt>
           <dd className="num text-sm">{repo.momentum.toFixed(1)}</dd>
         </div>
-        <Spark points={repo.spark} hot={hot} />
       </dl>
+        <Spark points={repo.spark} hot={hot} />
+      </div>
     </article>
   );
 }

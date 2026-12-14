@@ -1,0 +1,70 @@
+// One plain-language explanation per term, shown in info pop-ups across the app.
+export const GLOSSARY = {
+  momentum: {
+    title: "Momentum",
+    body: "One score for how fast a repo is gaining stars right now: 3 × the 1-hour change + 1.5 × the 24-hour change + 0.5 × the 7-day change. Recent movement counts most.",
+    anchor: "momentum",
+  },
+  velocity: {
+    title: "Velocity %",
+    body: "Star growth over a window (1 hour, 24 hours, 7 days), as a percentage of the star count at the start of that window.",
+    anchor: "velocity",
+  },
+  estimate: {
+    title: "≈ Estimates",
+    body: "A ≈ in front of a number means FirstBlip has not watched this repo long enough to measure that window, so it shows an estimate from the repo's lifetime star rate. It is replaced by the measured value automatically.",
+    anchor: "velocity",
+  },
+  measured: {
+    title: "Measured share",
+    body: "The share of tracked repos whose 24-hour growth comes from two real readings a day apart, not from an estimate. It climbs as snapshots build up.",
+    anchor: "snapshots",
+  },
+  signal: {
+    title: "Signal label",
+    body: "Breakout: measured growth alone reaches a momentum of 25. Climbing: momentum of 5 or more. Steady: below that. Cooling: the measured 24-hour change is negative.",
+    anchor: "labels",
+  },
+  trend: {
+    title: "Trend line",
+    body: "The repo's recent star counts, oldest on the left. A dashed flat line means there are not enough readings yet to draw a trend.",
+    anchor: "snapshots",
+  },
+  builderRatio: {
+    title: "Builder ratio",
+    body: "Forks divided by stars. A higher share suggests people are building with the code, not only bookmarking it. A clue, not proof.",
+    anchor: "builder-ratio",
+  },
+  streak: {
+    title: "Trending streak",
+    body: "How many days in a row the repo gained stars, counted only on days FirstBlip took a reading.",
+    anchor: "dossier",
+  },
+  integrity: {
+    title: "Star integrity",
+    body: "Three independent checks that should agree when growth is real: stars went up in 24 hours, code was committed this week, and forks are at least 2% of stars.",
+    anchor: "dossier",
+  },
+  anomaly: {
+    title: "Anomaly radar",
+    body: "Patterns worth a second look, such as fast star growth with no recent commits. They are prompts to review, not evidence of manipulation.",
+    anchor: "dossier",
+  },
+  concentration: {
+    title: "Maintainer concentration",
+    body: "How much of the recent commit history comes from the top one or two authors. A very high share means the project leans on few people.",
+    anchor: "dossier",
+  },
+  pqScore: {
+    title: "Post-quantum readiness",
+    body: "A 0–100 score. Points come off for RSA and elliptic-curve use that a future quantum computer could break, and go on for ML-KEM and ML-DSA support. It is name-based triage, not an audit.",
+    anchor: "post-quantum",
+  },
+  avgMomentum: {
+    title: "Average momentum",
+    body: "The mean momentum score of every tracked repo in this sector. It shows whether the whole sector is heating up, not just one repo.",
+    anchor: "momentum",
+  },
+} as const;
+
+export type GlossaryKey = keyof typeof GLOSSARY;

@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUp, Search, SlidersHorizontal, X } from "lucide-react";
 import { useState } from "react";
 import { z } from "zod";
 
-import { PageHeader, StateBox, T } from "@/components/kit";
+import { InfoTip, PageHeader, StateBox, T } from "@/components/kit";
 import { RepoCard, SectorChip, SignalBadge, Spark, Velocity, WatchButton } from "@/components/repo-bits";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { listQuery, overviewQuery } from "@/lib/radar.queries";
@@ -246,7 +246,7 @@ function Screener() {
                 <tr className={T.headRow}>
                   <th scope="col" className={cn(T.th, "w-10")}>#</th>
                   <th scope="col" className={T.th}>Repository</th>
-                  <th scope="col" className={T.th}>Trend</th>
+                  <th scope="col" className={T.th}><span className="inline-flex items-center gap-1">Trend <InfoTip term="trend" /></span></th>
                   {COLUMNS.map((c) => {
                     const active = search.sort === c.key;
                     return (
@@ -260,10 +260,11 @@ function Screener() {
                           {c.label}
                           {active ? search.asc ? <ArrowUp className="size-3" /> : <ArrowDown className="size-3" /> : null}
                         </Link>
+                        {c.key === "momentum" ? <InfoTip term="momentum" className="ml-1" /> : c.key === "v24h" ? <InfoTip term="estimate" className="ml-1" /> : null}
                       </th>
                     );
                   })}
-                  <th scope="col" className={cn(T.th, "hidden lg:table-cell")}>Signal</th>
+                  <th scope="col" className={cn(T.th, "hidden lg:table-cell")}><span className="inline-flex items-center gap-1">Signal <InfoTip term="signal" /></span></th>
                   <th scope="col" className="px-3 py-3"><span className="sr-only">Watch</span></th>
                 </tr>
               </thead>

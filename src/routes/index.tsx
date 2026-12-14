@@ -151,7 +151,7 @@ function Index() {
           width={1672}
           height={941}
           fetchPriority="high"
-          className="absolute inset-0 size-full object-cover object-right opacity-55"
+          className="absolute inset-0 size-full object-cover object-right opacity-55 hue-rotate-[40deg]"
         />
         <div className="absolute inset-0 bg-linear-to-r from-background via-background/90 to-background/55" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-background to-transparent" />
@@ -227,6 +227,7 @@ function Index() {
             <Tile label="Signal sectors" value={SECTOR_COUNT} />
             <Tile
               label="24h velocity measured"
+              info="measured"
               value={`${Math.round(measuredShare * 100)}%`}
               pending={measuredShare < 0.5}
               hint={measuredShare < 0.5 ? "Needs a full day of snapshots" : "Of tracked repos"}
@@ -318,7 +319,7 @@ function Index() {
                   <div key={label} className="border-r border-border p-4 last:border-r-0">
                     <dt className="label-mono text-muted-foreground">{label} velocity</dt>
                     <dd className="mt-1 text-lg"><Velocity value={v} measured={m} /></dd>
-                    <p className="label-mono mt-1 text-muted-foreground">{m ? "Measured" : "≈ Estimate"}</p>
+                    <dd className="label-mono mt-1 text-muted-foreground">{m ? "Measured" : "≈ Estimate"}</dd>
                   </div>
                 ))}
               </dl>
@@ -512,7 +513,7 @@ function Index() {
           <p className="mt-4 text-sm text-muted-foreground">
             A first-pass grouping, not legal advice. A missing declaration is not permission to reuse code, and
             dependencies can carry their own terms.{" "}
-            <Link to="/docs" hash="limitations" className="text-signal hover:underline">Read limitations</Link>
+            <Link to="/docs" hash="limitations" className="text-signal underline underline-offset-4">Read limitations</Link>
           </p>
         </div>
       </section>

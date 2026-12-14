@@ -80,47 +80,47 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-/* FirstBlip is dark-only: a black scope with acid-lime signal and hot-magenta breakouts. */
+/* FirstBlip is dark-only: a true black scope with neon-green signal and hot-magenta breakouts. */
 :root {
   color-scheme: dark;
   --radius: 0rem;
-  --background: oklch(0.12 0.012 135);
-  --foreground: oklch(0.96 0.02 125);
-  --surface: oklch(0.16 0.015 135);
-  --card: oklch(0.16 0.015 135);
-  --card-foreground: oklch(0.96 0.02 125);
-  --popover: oklch(0.15 0.015 135);
-  --popover-foreground: oklch(0.96 0.02 125);
-  --primary: oklch(0.91 0.22 128);
-  --primary-foreground: oklch(0.16 0.04 130);
-  --secondary: oklch(0.21 0.02 135);
-  --secondary-foreground: oklch(0.96 0.02 125);
-  --muted: oklch(0.2 0.018 135);
-  --muted-foreground: oklch(0.7 0.03 130);
-  --accent: oklch(0.24 0.04 132);
-  --accent-foreground: oklch(0.96 0.02 125);
+  --background: oklch(0 0 0);
+  --foreground: oklch(0.97 0.005 150);
+  --surface: oklch(0.115 0.003 150);
+  --card: oklch(0.115 0.003 150);
+  --card-foreground: oklch(0.97 0.005 150);
+  --popover: oklch(0.1 0.003 150);
+  --popover-foreground: oklch(0.97 0.005 150);
+  --primary: oklch(0.87 0.23 152);
+  --primary-foreground: oklch(0 0 0);
+  --secondary: oklch(0.17 0.004 150);
+  --secondary-foreground: oklch(0.97 0.005 150);
+  --muted: oklch(0.16 0.004 150);
+  --muted-foreground: oklch(0.72 0.01 150);
+  --accent: oklch(0.18 0.025 152);
+  --accent-foreground: oklch(0.97 0.005 150);
   --destructive: oklch(0.65 0.24 25);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.3 0.03 132);
-  --input: oklch(0.3 0.03 132);
-  --ring: oklch(0.91 0.22 128);
-  --signal: oklch(0.91 0.22 128);
+  --border: oklch(0.27 0.006 150);
+  --input: oklch(0.36 0.006 150);
+  --ring: oklch(0.87 0.23 152);
+  --signal: oklch(0.87 0.23 152);
   --hot: oklch(0.7 0.27 350);
   --ice: oklch(0.85 0.13 200);
   --warn: oklch(0.84 0.17 80);
-  --chart-1: oklch(0.91 0.22 128);
+  --chart-1: oklch(0.87 0.23 152);
   --chart-2: oklch(0.7 0.27 350);
   --chart-3: oklch(0.85 0.13 200);
   --chart-4: oklch(0.84 0.17 80);
   --chart-5: oklch(0.72 0.18 290);
-  --sidebar: oklch(0.15 0.015 135);
-  --sidebar-foreground: oklch(0.96 0.02 125);
-  --sidebar-primary: oklch(0.91 0.22 128);
-  --sidebar-primary-foreground: oklch(0.16 0.04 130);
-  --sidebar-accent: oklch(0.24 0.04 132);
-  --sidebar-accent-foreground: oklch(0.96 0.02 125);
-  --sidebar-border: oklch(0.3 0.03 132);
-  --sidebar-ring: oklch(0.91 0.22 128);
+  --sidebar: oklch(0.1 0.003 150);
+  --sidebar-foreground: oklch(0.97 0.005 150);
+  --sidebar-primary: oklch(0.87 0.23 152);
+  --sidebar-primary-foreground: oklch(0 0 0);
+  --sidebar-accent: oklch(0.18 0.025 152);
+  --sidebar-accent-foreground: oklch(0.97 0.005 150);
+  --sidebar-border: oklch(0.27 0.006 150);
+  --sidebar-ring: oklch(0.87 0.23 152);
   /* Height of the sticky site header, for anything that sticks or scrolls beneath it. */
   --header-h: 5.625rem;
   --glow-signal: 0 0 32px color-mix(in oklab, var(--signal) 45%, transparent);
@@ -142,6 +142,12 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+  }
+
+  /* One visible keyboard focus ring everywhere. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
 
   ::selection {
@@ -202,11 +208,11 @@
 
 /* Sector-coloured dot or text: set --hue inline. */
 @utility hue-bg {
-  background-color: oklch(0.82 0.19 var(--hue, 128));
+  background-color: oklch(0.82 0.19 var(--hue, 152));
 }
 
 @utility hue-text {
-  color: oklch(0.85 0.17 var(--hue, 128));
+  color: oklch(0.85 0.17 var(--hue, 152));
 }
 
 @utility radar-sweep {
@@ -232,10 +238,10 @@
 
 @keyframes blip-pulse {
   0% {
-    box-shadow: 0 0 0 0 oklch(0.82 0.19 var(--hue, 128) / 0.7);
+    box-shadow: 0 0 0 0 oklch(0.82 0.19 var(--hue, 152) / 0.7);
   }
   100% {
-    box-shadow: 0 0 0 14px oklch(0.82 0.19 var(--hue, 128) / 0);
+    box-shadow: 0 0 0 14px oklch(0.82 0.19 var(--hue, 152) / 0);
   }
 }
 
@@ -243,5 +249,14 @@
   .radar-sweep,
   .blip-pulse {
     animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

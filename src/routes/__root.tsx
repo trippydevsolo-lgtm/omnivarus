@@ -13,7 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CommandPalette } from "@/components/command-palette";
-import { MobileTabBar, SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { BackToTop, MobileTabBar, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { Toaster } from "@/components/ui/sonner";
 import { uploadLocalWatchlist } from "@/hooks/use-watchlist";
 import { supabase } from "@/integrations/supabase/client";
@@ -21,7 +21,7 @@ import { setSessionUser } from "@/lib/session";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-dvh items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
@@ -49,7 +49,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-dvh items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
           This page didn't load
@@ -163,10 +163,11 @@ function RootComponent() {
         Skip to main content
       </a>
       <SiteHeader />
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1} className="outline-hidden">
         <Outlet />
       </main>
       <SiteFooter />
+      <BackToTop />
       <MobileTabBar />
       <CommandPalette />
       <Toaster theme="dark" position="bottom-right" />

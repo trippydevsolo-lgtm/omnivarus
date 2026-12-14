@@ -1,4 +1,4 @@
-import { StateBox, T } from "@/components/kit";
+import { InfoTip, StateBox, T } from "@/components/kit";
 import { SectionLabel } from "@/components/repo-bits";
 import { migrationGuide, pqGrade, type ScanResult } from "@/lib/pq";
 
@@ -27,7 +27,7 @@ export function PqReport({ fullName, score, result, scannedAt }: { fullName: str
     <div className="space-y-12">
       <div className="grid grid-cols-1 gap-px border border-border bg-border md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <div className="bg-surface p-6">
-          <p className="label-mono text-muted-foreground">PQC readiness · {fullName}</p>
+          <p className="label-mono flex items-center gap-1 text-muted-foreground"><span className="min-w-0 break-words">PQC readiness · {fullName}</span><InfoTip term="pqScore" /></p>
           <p className={`num mt-2 text-6xl sm:text-7xl ${gradeColour(score)}`}>{score ?? "—"}</p>
           <p className={`label-mono mt-2 ${gradeColour(score)}`}>{pqGrade(score)}</p>
           <p className="mt-3 text-xs text-muted-foreground">Scanned {scannedAt.slice(0, 16).replace("T", " ")} UTC. Results are kept for 24 hours.</p>

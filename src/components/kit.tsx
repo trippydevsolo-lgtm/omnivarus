@@ -1,8 +1,37 @@
 // The shared building blocks every page uses: tiles, panels, tables, states, breadcrumbs.
-import { ChevronRight } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ChevronRight, CircleHelp } from "lucide-react";
 import { Children, type ReactNode } from "react";
 
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { GLOSSARY, type GlossaryKey } from "@/lib/glossary";
+
 import { cn } from "@/lib/utils";
+
+/** A small "?" button that opens a plain-language explanation of a term. */
+export function InfoTip({ term, className }: { term: GlossaryKey; className?: string }) {
+  const g = GLOSSARY[term];
+  return (
+    <Popover>
+      <PopoverTrigger
+        aria-label={`What is ${g.title}?`}
+        className={cn(
+          "relative inline-flex size-6 shrink-0 items-center justify-center rounded-full align-middle text-muted-foreground transition-colors after:absolute after:-inset-1.5 hover:text-signal data-[state=open]:text-signal",
+          className,
+        )}
+      >
+        <CircleHelp className="size-3.5" aria-hidden="true" />
+      </PopoverTrigger>
+      <PopoverContent align="start" collisionPadding={12} className="w-72 max-w-[calc(100vw-1.5rem)] rounded-none border-signal/50 bg-popover p-4 text-left font-sans text-sm normal-case tracking-normal">
+        <p className="label-mono text-signal">{g.title}</p>
+        <p className="mt-2 leading-relaxed text-popover-foreground">{g.body}</p>
+        <Link to="/docs" hash={g.anchor} className="label-mono mt-3 inline-block text-foreground underline underline-offset-4 hover:text-signal">
+          Read the method
+        </Link>
+      </PopoverContent>
+    </Popover>
+  );
+}
 
 /** Page title block: optional breadcrumbs, a small label, the h1 and an intro. */
 export function PageHeader({ label, title, intro, crumbs, children }: { label: string; title: ReactNode; intro?: ReactNode; crumbs?: ReactNode; children?: ReactNode }) {
@@ -44,17 +73,21 @@ export function TileGrid({ className, children }: { className?: string; children
 }
 
 /** One number with a label. `pending` shows the warming-up state instead of an empty value. */
-export function Tile({ label, value, hint, tone, pending, className }: {
+export function Tile({ label, value, hint, tone, pending, info, className }: {
   label: string;
   value?: ReactNode;
   hint?: string | undefined;
   tone?: "signal" | "hot" | "muted" | undefined;
   pending?: boolean | undefined;
+  info?: GlossaryKey | undefined;
   className?: string;
 }) {
   return (
     <div className={cn("min-w-0 bg-background p-4", className)}>
-      <dt className="label-mono text-muted-foreground">{label}</dt>
+      <dt className="label-mono flex items-center gap-1 text-muted-foreground">
+        <span className="min-w-0">{label}</span>
+        {info ? <InfoTip term={info} className="-my-1" /> : null}
+      </dt>
       {pending ? (
         <dd className="mt-2 inline-flex items-center gap-2 text-sm text-muted-foreground">
           <span className="size-1.5 animate-pulse rounded-full bg-signal" aria-hidden="true" />
@@ -65,16 +98,19 @@ export function Tile({ label, value, hint, tone, pending, className }: {
           {value}
         </dd>
       )}
-      {hint ? <p className="mt-1 text-xs text-muted-foreground">{hint}</p> : null}
+      {hint ? <dd className="mt-1 text-xs text-muted-foreground">{hint}</dd> : null}
     </div>
   );
 }
 
 /** A titled block with an optional footnote. */
-export function Panel({ title, note, id, children, className }: { title: string; note?: string | undefined; id?: string; children: ReactNode; className?: string }) {
+export function Panel({ title, note, id, info, children, className }: { title: string; note?: string | undefined; id?: string; info?: GlossaryKey | undefined; children: ReactNode; className?: string }) {
   return (
     <section id={id} className={cn("min-w-0", className)}>
-      <h3 className="label-mono text-signal">// {title}</h3>
+      <div className="flex items-center gap-1">
+        <h3 className="label-mono min-w-0 text-signal">// {title}</h3>
+        {info ? <InfoTip term={info} className="-my-1" /> : null}
+      </div>
       <div className="mt-4">{children}</div>
       {note ? <p className="mt-3 text-xs text-muted-foreground">{note}</p> : null}
     </section>

@@ -71,7 +71,7 @@ function SectorPage() {
         <Tile label="Repos tracked" value={b.repos.toLocaleString("en-US")} />
         <Tile label="Total stars" value={formatCompact(b.stars)} />
         <Tile label="Total forks" value={formatCompact(b.forks)} />
-        <Tile label="Avg momentum" value={b.avg_momentum.toFixed(1)} pending={b.repos > 0 && b.avg_momentum < 0.05} />
+        <Tile label="Avg momentum" info="avgMomentum" value={b.avg_momentum.toFixed(1)} pending={b.repos > 0 && b.avg_momentum < 0.05} />
         <Tile label="Launched < 30 days" value={b.fresh} />
       </TileGrid>
 

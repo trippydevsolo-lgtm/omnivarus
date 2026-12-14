@@ -20,3 +20,11 @@
 - [x] Sparklines on repo rows, glow on hot repos, brighter nav, darker hero overlay
 - [x] Screenshot every page at phone, tablet, desktop and fix overflow
 - [ ] Owner to try once signed in: posting, voting, starting a scan (cannot be signed in from the build side)
+
+## Polish round 2 (14 Dec)
+- [x] True black background and the old site's neon green
+- [x] Radar blips open a pop-up summary with Open full dossier, Compare, Scan, Watch and Previous/Next
+- [x] Info pop-ups for terms (momentum, estimates, signal labels, streak, integrity, anomaly radar, PQ score)
+- [x] Accessibility audit on every page at desktop and phone; fixes applied (only overlapping radar dots remain small targets)
+- [x] "Is FirstBlip itself post-quantum safe?" answer on the Method page
+- [x] Back-to-top button, visible keyboard focus ring, reduced-motion support

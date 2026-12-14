@@ -79,7 +79,7 @@ function AuthPage() {
       {error ? <p role="alert" className="mt-4 text-sm text-warn">{error}</p> : null}
       <p className="mt-8 text-sm text-muted-foreground">
         No account needed to browse — the{" "}
-        <Link to="/watchlist" className="text-signal hover:underline">watchlist</Link> also works on this device alone.
+        <Link to="/watchlist" className="text-signal underline underline-offset-4">watchlist</Link> also works on this device alone.
       </p>
     </div>
   );

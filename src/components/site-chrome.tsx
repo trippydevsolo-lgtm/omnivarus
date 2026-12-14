@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useHydrated } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { Bookmark, LogOut, Menu, Radar, Search, ShieldCheck, SlidersHorizontal } from "lucide-react";
+import { ArrowUp, Bookmark, LogOut, Menu, Radar, Search, ShieldCheck, SlidersHorizontal } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { openPalette } from "@/components/command-palette";
@@ -234,6 +234,31 @@ export function MobileTabBar() {
         </SheetContent>
       </Sheet>
     </nav>
+  );
+}
+
+/** Appears after a long scroll; sits above the phone tab bar. */
+export function BackToTop() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setShow(window.scrollY > 1400);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  if (!show) return null;
+  return (
+    <button
+      type="button"
+      aria-label="Back to top"
+      onClick={() => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        document.getElementById("main-content")?.focus({ preventScroll: true });
+      }}
+      className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] right-4 z-30 inline-flex size-11 items-center justify-center border border-signal/60 bg-background/90 text-signal backdrop-blur-sm transition-colors hover:bg-signal hover:text-primary-foreground md:bottom-6 md:right-6"
+    >
+      <ArrowUp className="size-5" aria-hidden="true" />
+    </button>
   );
 }
 

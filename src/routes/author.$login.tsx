@@ -77,7 +77,7 @@ function AuthorPage() {
       <TileGrid className="mt-8 grid-cols-3">
         <Tile label="Tracked repos" value={author.repos.length} />
         <Tile label="Tracked stars" value={formatCompact(stars)} />
-        <Tile label="Combined momentum" value={momentum.toFixed(1)} tone="signal" />
+        <Tile label="Combined momentum" info="momentum" value={momentum.toFixed(1)} tone="signal" />
       </TileGrid>
 
       <div className="mt-12">
