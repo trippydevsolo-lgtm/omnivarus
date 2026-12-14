@@ -21,14 +21,17 @@ async function pooled<T, R>(items: T[], size: number, fn: (item: T) => Promise<R
 
 type GqlRepo = { databaseId: number; stargazerCount: number; forkCount: number; pushedAt: string | null; isArchived: boolean };
 
-/** Fresh star and fork counts for every tracked repo, 100 per GitHub request. */
-export async function refreshReadings(): Promise<number> {
-  if (!(await claim("readings", 50 * 60))) return 0;
+/** The hourly readings are split into this many parts, one scheduled call each, so every call finishes in seconds. */
+export const READING_PARTS = 8;
+
+/** Fresh star and fork counts for one part of the tracked repos, 100 per GitHub request. */
+export async function refreshReadings(part: number, minGapSeconds = 50 * 60): Promise<number> {
+  if (!(await claim(`readings:${part}`, minGapSeconds))) return 0;
   const db = await admin();
   const repos: { id: number; owner: string; name: string }[] = [];
   for (let from = 0; ; from += 1000) {
     const { data } = await db.from("repos").select("id, owner, name").eq("archived", false).order("id").range(from, from + 999);
-    repos.push(...(data ?? []));
+    repos.push(...(data ?? []).filter((r) => r.id % READING_PARTS === part));
     if (!data || data.length < 1000) break;
   }
   const chunks: (typeof repos)[] = [];
@@ -211,14 +214,16 @@ export async function recompute(): Promise<{ updated: number; calls: number } | 
 export async function runSignals() {
   // The steps that write whole batches of repos run one after another, never side by side.
   const discovered = await discover();
-  const [readings, enriched] = await Promise.all([refreshReadings(), enrich()]);
+  let readings = 0;
+  for (let part = 0; part < READING_PARTS; part += 1) readings += await refreshReadings(part, 100 * 60); // fallback only: the hourly schedule normally gets there first
+  const enriched = await enrich();
   const scored = await recompute();
   return { discovered, readings, enriched, scored };
 }
 
 /** One named piece of work for the scheduler, which only waits a few seconds per call. */
-export async function runJob(job: string) {
-  if (job === "readings") return { readings: await refreshReadings() };
+export async function runJob(job: string, part: number) {
+  if (job === "readings") return { readings: await refreshReadings(part) };
   const sweep = await runSweep();
   const discovered = await discover();
   const enriched = await enrich();

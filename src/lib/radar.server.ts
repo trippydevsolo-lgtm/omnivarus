@@ -70,6 +70,12 @@ export async function gh<T>(path: string, post?: unknown): Promise<T | null> {
           : {}),
       },
     });
+    // A renamed or moved repo answers 301 with its permanent address; follow it once through the same route.
+    if (res.status === 301 && post === undefined) {
+      const moved = ((await res.json().catch(() => null)) as { url?: string } | null)?.url ?? "";
+      const next = /^https:\/\/api\.github\.com(\/repositories\/\d+[^?#]*)/.exec(moved)?.[1];
+      if (next && !path.startsWith("/repositories/")) return await gh<T>(next);
+    }
     if (!res.ok) {
       console.error(`GitHub request failed [${res.status}] for ${path}: ${(await res.text()).slice(0, 300)}`);
       return null;
@@ -250,11 +256,11 @@ async function fetchDetails(fullName: string, owner: string): Promise<RepoDetail
 export async function loadRepo(owner: string, name: string) {
   if (!NAME_RE.test(owner) || !NAME_RE.test(name)) return null;
   const db = publicDb();
-  const find = () =>
+  const find = (fullName = `${owner}/${name}`) =>
     db
       .from("repos")
       .select(`${LIST_COLS}, homepage, archived, details, details_fetched_at, early_parts, ext, found_by`)
-      .ilike("full_name", escapeLike(`${owner}/${name}`))
+      .ilike("full_name", escapeLike(fullName))
       .maybeSingle();
 
   let { data: repo } = await find();
@@ -263,7 +269,8 @@ export async function loadRepo(owner: string, name: string) {
     if (!fresh) return null;
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     await supabaseAdmin.rpc("ingest_repos", { payload: [toRow(fresh, null)] as unknown as Json });
-    ({ data: repo } = await find());
+    // GitHub answers with the current name, which differs when the repo was renamed.
+    ({ data: repo } = await find(fresh.full_name));
     if (!repo) return null;
   }
 

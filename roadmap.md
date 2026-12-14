@@ -38,3 +38,8 @@
 - [ ] Confirm the two hourly schedules ran on their own (first runs due at :05 and :25 past the hour)
 - [ ] First scores and calls cannot appear before 21 Dec 2026 (7 days of readings)
 - [ ] Owner to confirm the made-up thresholds: call at score 70 / confidence 60; hit = +10% in 7 days or +25% in 30; notable = 1,000 followers
+
+## Round 4 (14 Dec)
+- [x] Hourly readings split into 8 quick scheduled slices; sweep is fallback only
+- [x] Compare: up to four repos, suggestions, reorder/remove, share link and image, verdicts, overlaid chart, dossier rows
+- [ ] Star-history backfill: blocked. GitHub's dated stargazer list answers 404 through the linked GitHub connection (REST and GraphQL), 401 without an account. Waiting on readings (first scores 21 Dec) unless the owner supplies a GitHub token that can read stargazers. Fork dates are readable but not backfilled (would not unlock the score alone).
