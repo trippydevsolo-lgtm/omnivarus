@@ -12,3 +12,4 @@
 - Discussions are read through the `room_messages` RPC, never by selecting from `messages`. Why: the table holds account ids; the RPC returns only public fields plus `mine`.
 - Followed builders go through `useFollows()` only, the same device-then-account hybrid as the watchlist.
 - The Q-Day leaderboard list, scan-queue order, ranking and group averages live in `src/lib/qday.ts`, pure and tested; the `qday` job on `/api/public/jobs/tick` scans one listed library per call through `runScan`. Why: one scan uses nearly a minute of GitHub's code-search allowance, shared with visitors' scans.
+- Followers trending reads `follow_totals` (signed-in follows in `followed_builders`, totals only) through `followTrend`; GitHub follower counts never feed it and are labelled "GitHub followers" wherever shown. Why: the owner wants the board to reflect FirstBlip's own audience and never reveal who follows whom.

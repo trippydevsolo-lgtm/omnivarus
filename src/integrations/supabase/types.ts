@@ -519,6 +519,14 @@ export type Database = {
         Args: { calls: number; ok: boolean }
         Returns: undefined
       }
+      follow_totals: {
+        Args: { max_rows?: number }
+        Returns: {
+          follows: number
+          login: string
+          recent: number
+        }[]
+      }
       follower_trends: { Args: { max_rows?: number }; Returns: Json }
       ingest_counts: { Args: { payload: Json }; Returns: number }
       ingest_repos: { Args: { payload: Json }; Returns: number }

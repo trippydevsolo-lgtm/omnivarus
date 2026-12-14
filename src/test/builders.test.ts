@@ -72,16 +72,16 @@ describe("graph layout", () => {
 });
 
 describe("followers trending", () => {
-  it("ranks by followers gained and needs readings on two different days", async () => {
-    const { followerTrend } = await import("@/lib/builders");
-    const t = followerTrend([
-      { login: "big", followers: 50_000, before: 50_000, days: 0 },
-      { login: "fast", followers: 2_400, before: 2_000, days: 3 },
-      { login: "slow", followers: 9_050, before: 9_000, days: 5 },
-      { login: "lost", followers: 900, before: 1_000, days: 5 },
+  it("ranks by FirstBlip follows: newest follows first, then total, and skips builders nobody follows", async () => {
+    const { followTrend } = await import("@/lib/builders");
+    const t = followTrend([
+      { login: "old-favourite", follows: 40, recent: 0 },
+      { login: "rising", follows: 6, recent: 5 },
+      { login: "nobody", follows: 0, recent: 0 },
+      { login: "steady", follows: 12, recent: 5 },
     ]);
-    expect(t.trending.map((r) => [r.login, r.gain])).toEqual([["fast", 400], ["slow", 50]]);
-    expect(t.top[0]!.login).toBe("big");
-    expect(t.span).toBe(5);
+    expect(t.ranked.map((r) => r.login)).toEqual(["steady", "rising", "old-favourite"]);
+    expect(t.total).toBe(58);
+    expect(t.recent).toBe(10);
   });
 });

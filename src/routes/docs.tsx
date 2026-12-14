@@ -147,7 +147,7 @@ const SECTIONS: { id: string; title: string; body: string[]; formula?: string }[
       "A builder is rising when their newest repo gains stars at least 2× faster than the middle of their older tracked repos, at 3 or more stars a day, with at least two older repos to compare.",
       "A builder move is flagged when someone with 1,000+ followers starts a repo under 30 days old, or makes their first commits to an existing repo within the last 14 days. Moves count toward that repo's Early Signal, in the notable-builders part.",
       "The builder graph links builders to the repos they committed to in the last 90 days. FirstBlip reads commits for a few repos every hour, so the graph fills in over days.",
-      "Followers trending ranks builders by GitHub followers gained between their first and latest reading in the last 30 days. A builder needs readings on two different days to appear.",
+      "Followers trending is a tab on the Builders page. It ranks builders by follows made on FirstBlip while signed in: new follows in the last 7 days first, then total follows. Only totals are shown, never who follows whom. A builder's GitHub follower count is a separate number, shown on their page and labelled GitHub followers.",
     ],
   },
   {

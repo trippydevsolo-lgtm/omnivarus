@@ -290,7 +290,7 @@ export function SiteFooter() {
             <li><Link to="/calls" className="hover:text-foreground">Called it: track record</Link></li>
             <li><Link to="/authors" className="hover:text-foreground">Builders</Link></li>
             <li><Link to="/graph" className="hover:text-foreground">Builder graph</Link></li>
-            <li><Link to="/followers" className="hover:text-foreground">Followers trending</Link></li>
+            <li><Link to="/authors" search={{ tab: "followers" }} className="hover:text-foreground">Followers trending</Link></li>
             <li><Link to="/scanner" className="hover:text-foreground">Post-quantum scanner</Link></li>
             <li><Link to="/qday" className="hover:text-foreground">Q-Day clock</Link></li>
             <li><Link to="/qday/leaderboard" className="hover:text-foreground">Q-Day leaderboard</Link></li>

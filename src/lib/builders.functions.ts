@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 
-import { loadBuilders, loadFollowerTrends, loadGraph } from "./builders.server";
+import { loadBuilders, loadFollowTotals, loadGraph } from "./builders.server";
 
 /** Rising builders and recent builder moves. Public. */
 export const getBuilders = createServerFn({ method: "GET" }).handler(async () => loadBuilders());
@@ -8,5 +8,5 @@ export const getBuilders = createServerFn({ method: "GET" }).handler(async () =>
 /** Who commits where, for the builder graph. Public. */
 export const getGraph = createServerFn({ method: "GET" }).handler(async () => loadGraph());
 
-/** Builders with their follower readings, for the followers-trending page. Public. */
-export const getFollowerTrends = createServerFn({ method: "GET" }).handler(async () => loadFollowerTrends());
+/** Follows made on FirstBlip per builder (totals only), for the Followers trending tab. Public. */
+export const getFollowTotals = createServerFn({ method: "GET" }).handler(async () => loadFollowTotals());

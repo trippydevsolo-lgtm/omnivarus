@@ -1,6 +1,6 @@
 // Server-only: reads for builder profiles, rising builders, builder moves and the builder graph.
 // `repo_builders` is not readable from the browser, so these go through the admin client and return plain rows.
-import { hitRate, risingRatio, type FollowerReading } from "./builders";
+import { hitRate, risingRatio, type FollowTotal } from "./builders";
 import { loadAuthor } from "./radar.server";
 
 const admin = async () => (await import("@/integrations/supabase/client.server")).supabaseAdmin;
@@ -18,7 +18,12 @@ type Profile = {
 export async function loadBuilder(login: string) {
   if (!LOGIN_RE.test(login)) return null;
   const db = await admin();
-  const [author, profile] = await Promise.all([loadAuthor(login), db.rpc("builder_profile", { who: login })]);
+  const [author, profile, follows] = await Promise.all([
+    loadAuthor(login),
+    db.rpc("builder_profile", { who: login }),
+    // LOGIN_RE allows no wildcard characters, so ilike is a case-insensitive exact match.
+    db.from("followed_builders").select("login", { count: "exact", head: true }).ilike("login", login),
+  ]);
   if (profile.error) console.error("Builder profile failed", profile.error.message);
   const p = (profile.data as unknown as Profile | null) ?? { followers: null, contributes: [], collaborators: [], calls: [] };
   if (!author && p.contributes.length === 0) return null;
@@ -27,6 +32,7 @@ export async function loadBuilder(login: string) {
     avatar_url: author?.avatar_url ?? `https://github.com/${login}.png?v=4`,
     repos: author?.repos ?? [],
     followers: p.followers,
+    follows: follows.count ?? 0,
     contributes: p.contributes,
     collaborators: p.collaborators,
     record: hitRate(p.calls),
@@ -74,9 +80,9 @@ export async function loadGraph(): Promise<BuilderGraph> {
   return (data as unknown as BuilderGraph | null) ?? { builders: [], repos: [], links: [] };
 }
 
-/** Follower counts now and at each builder's first reading in the last 30 days. */
-export async function loadFollowerTrends(): Promise<FollowerReading[]> {
-  const { data, error } = await (await admin()).rpc("follower_trends", { max_rows: 200 });
-  if (error) console.error("Follower trends failed", error.message);
-  return (data as unknown as FollowerReading[] | null) ?? [];
+/** Follows made on FirstBlip per builder: totals only, never who follows whom. */
+export async function loadFollowTotals(): Promise<FollowTotal[]> {
+  const { data, error } = await (await admin()).rpc("follow_totals", { max_rows: 100 });
+  if (error) console.error("Follow totals failed", error.message);
+  return (data as unknown as FollowTotal[] | null) ?? [];
 }

@@ -504,7 +504,7 @@ function Index() {
       <section className={`${WRAP} grid grid-cols-1 gap-6 py-20 md:grid-cols-2`}>
         <Link to="/authors" className="group border border-border bg-background p-6 transition-colors hover:border-signal sm:p-10">
           <Users className="size-8 text-signal" aria-hidden="true" />
-          <h2 className="mt-6 font-display text-2xl font-bold uppercase sm:text-3xl">Trending authors</h2>
+          <h2 className="mt-6 font-display text-2xl font-bold uppercase sm:text-3xl">Builders</h2>
           <p className="mt-3 text-muted-foreground">The people and organisations whose repositories carry the most combined momentum. Follow the builders, not just the builds.</p>
           <span className="label-mono mt-6 inline-flex items-center gap-2 text-signal">See the board <ArrowUpRight className="size-3.5" /></span>
         </Link>
@@ -519,7 +519,7 @@ function Index() {
       {/* Everything on FirstBlip */}
       <section className={`${WRAP} py-20`}>
         <SectionLabel>Everything on the radar</SectionLabel>
-        <h2 className="mt-3 max-w-3xl font-display text-3xl font-bold sm:text-4xl">More than a ranked list.</h2>
+        <h2 className="mt-3 max-w-3xl font-display text-3xl font-bold uppercase sm:text-4xl">More than a ranked list.</h2>
         <p className="mt-4 max-w-2xl text-muted-foreground">Early Signal scores every tracked repo from 0 to 100. Around it sit the tools to check a call, weigh a repo, know its builders and test its cryptography.</p>
         <div className="mt-8 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 lg:grid-cols-5">
           <Link to="/calls" className="group border-b border-r border-border bg-background p-5 transition-colors hover:bg-surface">
@@ -538,9 +538,9 @@ function Index() {
             <p className="font-display text-base font-bold group-hover:text-signal">Builder graph</p>
             <p className="mt-2 text-sm text-muted-foreground">An interactive map of who commits where. Click a builder or a repo to open it.</p>
           </Link>
-          <Link to="/followers" className="group border-b border-r border-border bg-background p-5 transition-colors hover:bg-surface">
+          <Link to="/authors" search={{ tab: "followers" }} className="group border-b border-r border-border bg-background p-5 transition-colors hover:bg-surface">
             <p className="font-display text-base font-bold group-hover:text-signal">Followers trending</p>
-            <p className="mt-2 text-sm text-muted-foreground">Builders ranked by the GitHub followers they gained, from FirstBlip's own daily readings.</p>
+            <p className="mt-2 text-sm text-muted-foreground">Builders ranked by how many FirstBlip members follow them. Totals only.</p>
           </Link>
           <Link to="/community" className="group border-b border-r border-border bg-background p-5 transition-colors hover:bg-surface">
             <p className="font-display text-base font-bold group-hover:text-signal">Community</p>

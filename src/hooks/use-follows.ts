@@ -82,7 +82,10 @@ export function useFollows() {
       const request = stored
         ? supabase.from("followed_builders").delete().eq("user_id", user.id).eq("login", stored)
         : supabase.from("followed_builders").upsert({ user_id: user.id, login }, { ignoreDuplicates: true });
-      void request.then(() => queryClient.invalidateQueries({ queryKey: k }));
+      void request.then(() => {
+        void queryClient.invalidateQueries({ queryKey: k });
+        void queryClient.invalidateQueries({ queryKey: ["radar", "followers"] });
+      });
       return !stored;
     },
     [user, queryClient],

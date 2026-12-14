@@ -94,7 +94,18 @@ function AuthorPage() {
           hint={record.rate === null ? (record.calls === 0 ? "No calls on their repos yet" : "Calls made, outcomes not due yet") : `${record.hits} of ${record.resolved} calls hit`}
         />
       </TileGrid>
-      {author.followers !== null ? <p className="label-mono mt-3 text-muted-foreground">{formatCompact(author.followers)} followers on GitHub</p> : null}
+      <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="border border-border bg-surface p-4">
+          <dt className="label-mono text-signal">Follows on FirstBlip</dt>
+          <dd className="num mt-1 text-2xl">{author.follows}</dd>
+          <dd className="mt-1 text-xs text-muted-foreground">Signed-in FirstBlip members following this builder. Totals only.</dd>
+        </div>
+        <div className="border border-border bg-surface p-4">
+          <dt className="label-mono text-muted-foreground">GitHub followers</dt>
+          <dd className="num mt-1 text-2xl">{author.followers !== null ? formatCompact(author.followers) : "—"}</dd>
+          <dd className="mt-1 text-xs text-muted-foreground">{author.followers !== null ? "Read from GitHub. Not counted in Followers trending." : "Not read from GitHub yet."}</dd>
+        </div>
+      </dl>
 
       {launches.length > 0 ? (
         <div className="mt-12">

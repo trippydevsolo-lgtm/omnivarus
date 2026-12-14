@@ -92,6 +92,13 @@
       "when": 1797251927255,
       "tag": "0012_builder_follower_readings",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1797253287151,
+      "tag": "0013_firstblip_follow_totals",
+      "breakpoints": true
     }
   ]
 }

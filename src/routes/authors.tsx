@@ -1,23 +1,31 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
+import { z } from "zod";
+
 import { FollowButton } from "@/components/follow-button";
+import { FollowersBoard } from "@/components/followers-board";
 import { Breadcrumbs, PageHeader, Panel, StateBox, T } from "@/components/kit";
 import { SectorChip } from "@/components/repo-bits";
 import { RISING_RATIO } from "@/lib/builders";
-import { authorsQuery, buildersQuery } from "@/lib/radar.queries";
+import { authorsQuery, buildersQuery, followersQuery } from "@/lib/radar.queries";
 import { formatCompact } from "@/lib/signals";
 
 export const Route = createFileRoute("/authors")({
+  validateSearch: z.object({ tab: z.string().optional() }),
   loader: async ({ context }) => {
-    const [authors, builders] = await Promise.all([context.queryClient.ensureQueryData(authorsQuery), context.queryClient.ensureQueryData(buildersQuery)]);
-    return { authors, builders };
+    const [authors, builders, follows] = await Promise.all([
+      context.queryClient.ensureQueryData(authorsQuery),
+      context.queryClient.ensureQueryData(buildersQuery),
+      context.queryClient.ensureQueryData(followersQuery),
+    ]);
+    return { authors, builders, follows };
   },
   head: () => ({
     meta: [
       { title: "Builders — FirstBlip" },
       { name: "description", content: "The people and organisations whose open-source repositories carry the most momentum right now." },
-      { property: "og:title", content: "Trending authors — FirstBlip" },
+      { property: "og:title", content: "Builders — FirstBlip" },
       { property: "og:description", content: "Builders ranked by the combined momentum of their repositories." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -34,7 +42,11 @@ function Authors() {
   const loaded = Route.useLoaderData();
   const { data } = useSuspenseQuery({ ...authorsQuery, initialData: loaded.authors });
   const { data: builders } = useSuspenseQuery({ ...buildersQuery, initialData: loaded.builders });
+  const { data: follows } = useSuspenseQuery({ ...followersQuery, initialData: loaded.follows });
+  const tab = Route.useSearch().tab === "followers" ? "followers" : "momentum";
   const podium = data.slice(0, 3);
+  const tabClass = (on: boolean) =>
+    `label-mono -mb-px inline-flex min-h-11 items-center border-b-2 px-4 ${on ? "border-signal text-signal" : "border-transparent text-foreground/80 hover:text-signal"}`;
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
       <PageHeader
@@ -46,10 +58,21 @@ function Authors() {
         <Link to="/graph" className="label-mono mt-6 inline-flex min-h-11 items-center border border-signal px-4 text-signal hover:bg-signal hover:text-primary-foreground">
           Open the builder graph
         </Link>
-        <Link to="/followers" className="label-mono ml-3 mt-6 inline-flex min-h-11 items-center border border-border px-4 hover:border-signal hover:text-signal">
+      </PageHeader>
+
+      <nav aria-label="Builders views" className="mt-8 flex border-b border-border">
+        <Link to="/authors" search={{}} resetScroll={false} aria-current={tab === "momentum" ? "page" : undefined} className={tabClass(tab === "momentum")}>
+          Momentum
+        </Link>
+        <Link to="/authors" search={{ tab: "followers" }} resetScroll={false} aria-current={tab === "followers" ? "page" : undefined} className={tabClass(tab === "followers")}>
           Followers trending
         </Link>
-      </PageHeader>
+      </nav>
+
+      {tab === "followers" ? (
+        <div className="mt-10"><FollowersBoard rows={follows} /></div>
+      ) : (
+      <>
 
       <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-2">
         <Panel title="Rising builders" note={`A builder is rising when their newest repo gains stars at least ${RISING_RATIO}× faster than the middle of their older tracked repos.`}>
@@ -182,6 +205,8 @@ function Authors() {
             </table>
           </div>
         </>
+      )}
+      </>
       )}
     </div>
   );
