@@ -60,3 +60,6 @@
 - [x] User profile page, ready for GitHub sign-in owner verification later (not now)
 - [ ] Legal pages: operator name and governing law not stated; wording not reviewed by a lawyer (contact email added)
 - [ ] Followers trending shows growth only after builders are read on a second day
+
+## Round 8: landing review polish (15 Dec 2026)
+- Done: one live indicator, one-line slogan, stats above Loudest blip, quieter radar with List view and hotspot chooser, quiet trend line beside momentum, sectors trimmed to the busiest 8, phone trimming, "What is FirstBlip" section near the top.

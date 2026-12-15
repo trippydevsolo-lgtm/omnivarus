@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, ArrowUpRight, GitCompareArrows, Pause, Play, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, GitCompareArrows, List, Pause, Play, ShieldCheck } from "lucide-react";
 import { useMemo, useState, type CSSProperties } from "react";
 
 import { Tile, TileGrid } from "@/components/kit";
@@ -19,19 +19,18 @@ const GROUPS: { label: string; sectors: string[] | null }[] = [
   { label: "Security", sectors: ["Cybersecurity", "Web3", "Supply Chain", "AppSec & Scanners", "Identity & Crypto"] },
 ];
 
-const SPEEDS = [
-  { label: "Standard", seconds: 8 },
-  { label: "Turbo", seconds: 3 },
-];
+// Blips closer than this (in % of the scope) share one tap target, so a tap opens a chooser instead.
+const CROWD = 7;
 
 // Stable 0..1 value from a repository id, so a blip keeps its spot between sweeps.
 const jitter = (id: number) => ((id * 2654435761) % 1000) / 1000;
 
 export function RadarScope({ repos }: { repos: RepoRow[] }) {
   const [group, setGroup] = useState(0);
-  const [speed, setSpeed] = useState(0);
   const [frozen, setFrozen] = useState(false);
+  const [listOpen, setListOpen] = useState(false);
   const [openId, setOpenId] = useState<number | null>(null);
+  const [hotspot, setHotspot] = useState<number[] | null>(null);
 
   const blips = useMemo(() => {
     const allowed = GROUPS[group]?.sectors ?? null;
@@ -55,10 +54,19 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
     const next = blips[(openIndex + by + blips.length) % blips.length];
     if (next) setOpenId(next.repo.id);
   };
+  // A dot standing alone opens its summary; dots crowded together open a list to choose from.
+  const pick = (id: number) => {
+    const me = blips.find((b) => b.repo.id === id);
+    const near = me ? blips.filter((b) => Math.hypot(b.left - me.left, b.top - me.top) < CROWD) : [];
+    if (near.length > 1) setHotspot(near.map((b) => b.repo.id));
+    else setOpenId(id);
+  };
+  const crowd = hotspot ? blips.filter((b) => hotspot.includes(b.repo.id)) : [];
+  const toggle = "label-mono inline-flex min-h-9 items-center gap-1.5 border px-2.5 py-1.5";
 
   return (
     <div>
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap gap-1" role="group" aria-label="Radar sector filter">
           {GROUPS.map((g, i) => (
             <button
@@ -66,112 +74,136 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
               type="button"
               aria-pressed={group === i}
               onClick={() => setGroup(i)}
-              className={cn(
-                "label-mono border px-2.5 py-1.5 transition-colors",
-                group === i ? "border-signal bg-signal text-primary-foreground" : "border-border text-muted-foreground hover:text-foreground",
-              )}
+              className={cn(toggle, "transition-colors", group === i ? "border-signal text-signal" : "border-border text-muted-foreground hover:text-foreground")}
             >
               {g.label}
             </button>
           ))}
         </div>
-        <div className="flex gap-1" role="group" aria-label="Sweep speed">
-          {SPEEDS.map((s, i) => (
-            <button
-              key={s.label}
-              type="button"
-              aria-pressed={!frozen && speed === i}
-              onClick={() => {
-                setSpeed(i);
-                setFrozen(false);
-              }}
-              className={cn(
-                "label-mono border px-2.5 py-1.5",
-                !frozen && speed === i ? "border-foreground text-foreground" : "border-border text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {s.label}
-            </button>
-          ))}
+        <div className="flex gap-1">
+          <button
+            type="button"
+            aria-pressed={listOpen}
+            onClick={() => setListOpen((v) => !v)}
+            className={cn(toggle, listOpen ? "border-signal text-signal" : "border-border text-muted-foreground hover:text-foreground")}
+          >
+            <List className="size-3" aria-hidden="true" />
+            List
+          </button>
           <button
             type="button"
             aria-pressed={frozen}
             onClick={() => setFrozen((f) => !f)}
-            className={cn(
-              "label-mono inline-flex items-center gap-1.5 border px-2.5 py-1.5",
-              frozen ? "border-hot text-hot" : "border-border text-muted-foreground hover:text-foreground",
-            )}
+            className={cn(toggle, frozen ? "border-foreground text-foreground" : "border-border text-muted-foreground hover:text-foreground")}
           >
-            {frozen ? <Play className="size-3" /> : <Pause className="size-3" />}
+            {frozen ? <Play className="size-3" aria-hidden="true" /> : <Pause className="size-3" aria-hidden="true" />}
             {frozen ? "Resume" : "Freeze"}
           </button>
         </div>
       </div>
 
-      <div className="relative isolate mx-auto mt-6 aspect-square w-full max-w-[560px]">
-        <div className="absolute inset-0 rounded-full border border-signal/60 bg-background/70" />
-        {[78, 56, 34, 12].map((size, i) => (
-          <div
-            key={size}
-            className="absolute rounded-full border border-signal/25"
-            style={{ inset: `${(100 - size) / 2}%` }}
-          >
-            <span className="label-mono absolute left-1/2 top-1 -translate-x-1/2 text-signal/60">
-              {["Edge", "Low", "Mid", "High"][i]}
-            </span>
+      {listOpen ? (
+        <ol className="mt-4 max-h-[26rem] overflow-y-auto border border-border bg-background/80" aria-label="Repos on the radar">
+          {blips.map((b) => (
+            <li key={b.repo.id} className="border-b border-border last:border-b-0">
+              <ContactRow repo={b.repo} rank={b.rank} onPick={() => setOpenId(b.repo.id)} />
+            </li>
+          ))}
+          {blips.length === 0 ? <li className="label-mono p-4 text-muted-foreground">No contacts in this band yet</li> : null}
+        </ol>
+      ) : (
+        <div className="relative isolate mx-auto mt-5 aspect-square w-full max-w-[420px]">
+          <div className="absolute inset-0 rounded-full border border-signal/30 bg-background/40" />
+          {[78, 56, 34, 12].map((size) => (
+            <div key={size} className="absolute rounded-full border border-signal/15" style={{ inset: `${(100 - size) / 2}%` }} />
+          ))}
+          <div className="absolute inset-y-0 left-1/2 w-px bg-signal/10" />
+          <div className="absolute inset-x-0 top-1/2 h-px bg-signal/10" />
+          <div className="absolute inset-0 overflow-hidden rounded-full opacity-40">
+            <div className="radar-sweep absolute inset-0 rounded-full" style={{ animationPlayState: frozen ? "paused" : "running" }} />
           </div>
-        ))}
-        <div className="absolute inset-y-0 left-1/2 w-px bg-signal/20" />
-        <div className="absolute inset-x-0 top-1/2 h-px bg-signal/20" />
-        <div className="absolute inset-0 overflow-hidden rounded-full">
-          <div
-            className="radar-sweep absolute inset-0 rounded-full"
-            style={
-              {
-                "--sweep": `${SPEEDS[speed]?.seconds ?? 8}s`,
-                animationPlayState: frozen ? "paused" : "running",
-              } as CSSProperties
-            }
-          />
+          <div className="absolute left-1/2 top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal/70" />
+
+          {blips.map(({ repo, rank, left, top }) => (
+            <button
+              key={repo.id}
+              type="button"
+              aria-haspopup="dialog"
+              aria-label={`${repo.full_name}, rank ${rank}, momentum ${repo.momentum.toFixed(1)}. Open summary`}
+              onClick={() => pick(repo.id)}
+              className="group absolute flex size-7 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full hover:z-50! focus-visible:z-50!"
+              style={{ left: `${left}%`, top: `${top}%`, zIndex: 40 - rank, "--hue": sectorHue(repo.sector) } as CSSProperties}
+            >
+              <span
+                className={cn(
+                  "hue-bg block rounded-full transition-transform group-hover:scale-150 group-focus-visible:scale-150",
+                  rank <= 5 ? "blip-pulse size-3" : rank <= 15 ? "size-2" : "size-1.5 opacity-70",
+                )}
+              />
+              <span className="pointer-events-none absolute left-1/2 top-full hidden -translate-x-1/2 whitespace-nowrap border border-border bg-popover px-2 py-1 font-mono text-xs text-popover-foreground group-hover:block group-focus-visible:block">
+                #{rank} {repo.full_name} · {repo.momentum.toFixed(1)}
+              </span>
+            </button>
+          ))}
+
+          {blips.length === 0 ? (
+            <p className="label-mono absolute inset-x-0 top-[58%] text-center text-muted-foreground">No contacts in this band yet</p>
+          ) : null}
         </div>
-        <div className="glow-signal absolute left-1/2 top-1/2 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal" />
-
-        {blips.map(({ repo, rank, left, top }) => (
-          <button
-            key={repo.id}
-            type="button"
-            aria-haspopup="dialog"
-            aria-label={`${repo.full_name}, rank ${rank}, momentum ${repo.momentum.toFixed(1)}. Open summary`}
-            onClick={() => setOpenId(repo.id)}
-            className="group absolute flex size-7 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full hover:z-50! focus-visible:z-50!"
-            style={{ left: `${left}%`, top: `${top}%`, zIndex: 40 - rank, "--hue": sectorHue(repo.sector) } as CSSProperties}
-          >
-            <span
-              className={cn(
-                "hue-bg block rounded-full transition-transform group-hover:scale-150 group-focus-visible:scale-150",
-                rank <= 5 ? "blip-pulse size-3.5" : rank <= 15 ? "size-2.5" : "size-1.5",
-              )}
-            />
-            <span className="pointer-events-none absolute left-1/2 top-full hidden -translate-x-1/2 whitespace-nowrap border border-border bg-popover px-2 py-1 font-mono text-xs text-popover-foreground group-hover:block group-focus-visible:block">
-              #{rank} {repo.full_name} · {repo.momentum.toFixed(1)}
-            </span>
-          </button>
-        ))}
-
-        {blips.length === 0 ? (
-          <p className="label-mono absolute inset-x-0 top-[58%] text-center text-muted-foreground">
-            No contacts in this band yet
-          </p>
-        ) : null}
-      </div>
+      )}
       <p className="label-mono mt-4 text-center text-muted-foreground">
-        {blips.length} contacts · closer to the centre = higher momentum · colour = sector · click a blip for details
+        {blips.length} repos · centre = highest momentum · tap a dot, or use List
       </p>
+
+      <Dialog open={crowd.length > 0} onOpenChange={(o) => (o ? undefined : setHotspot(null))}>
+        {crowd.length > 0 ? (
+          <DialogContent className="max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-md gap-0 overflow-y-auto rounded-none border-signal/60 bg-popover p-0 sm:rounded-none">
+            <div className="p-5 pr-12">
+              <DialogTitle className="font-display text-lg font-bold">{crowd.length} repos in this hotspot</DialogTitle>
+              <DialogDescription className="mt-1 text-sm text-muted-foreground">These dots sit close together. Pick one to open its summary.</DialogDescription>
+            </div>
+            <ol className="border-t border-border">
+              {crowd.map((b) => (
+                <li key={b.repo.id} className="border-b border-border last:border-b-0">
+                  <ContactRow
+                    repo={b.repo}
+                    rank={b.rank}
+                    onPick={() => {
+                      setHotspot(null);
+                      setOpenId(b.repo.id);
+                    }}
+                  />
+                </li>
+              ))}
+            </ol>
+          </DialogContent>
+        ) : null}
+      </Dialog>
 
       <Dialog open={current !== undefined} onOpenChange={(o) => (o ? undefined : setOpenId(null))}>
         {current ? <ContactDialog repo={current.repo} rank={current.rank} total={blips.length} onStep={step} /> : null}
       </Dialog>
     </div>
+  );
+}
+
+/** A large, tap-friendly row for one radar contact; used by the list view and the hotspot chooser. */
+function ContactRow({ repo, rank, onPick }: { repo: RepoRow; rank: number; onPick: () => void }) {
+  return (
+    <button
+      type="button"
+      aria-haspopup="dialog"
+      onClick={onPick}
+      style={{ "--hue": sectorHue(repo.sector) } as CSSProperties}
+      className="grid min-h-12 w-full grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-2 text-left transition-colors hover:bg-accent"
+    >
+      <span className="num w-6 text-sm text-muted-foreground">{String(rank).padStart(2, "0")}</span>
+      <span className="hue-bg size-2 rounded-full" aria-hidden="true" />
+      <span className="min-w-0 truncate font-mono text-sm">
+        <span className="text-muted-foreground">{repo.owner}/</span>{repo.name}
+      </span>
+      <span className="num text-sm text-signal">{repo.momentum.toFixed(1)}</span>
+    </button>
   );
 }
 

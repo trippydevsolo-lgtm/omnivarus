@@ -1,7 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Check, MessagesSquare, Search, ShieldCheck, Swords, Users } from "lucide-react";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 import heroImage from "@/assets/hero-monolith.jpg";
 import { openPalette } from "@/components/command-palette";
@@ -134,6 +134,46 @@ function HeroSearch() {
   );
 }
 
+/** Section heading that uses the full width on desktop: title left, lead right. */
+function Head({ label, title, children }: { label: string; title: string; children: ReactNode }) {
+  return (
+    <div className="grid grid-cols-1 gap-x-12 lg:grid-cols-2 lg:items-end">
+      <div className="min-w-0">
+        <SectionLabel>{label}</SectionLabel>
+        <h2 className={H2}>{title}</h2>
+      </div>
+      <p className="mt-4 text-muted-foreground lg:mt-0">{children}</p>
+    </div>
+  );
+}
+
+const OFFERS = [
+  {
+    title: "Find what is rising",
+    text: "A ranked radar and a filterable screener show which projects are gaining stars fastest right now, by sector, language or license.",
+    to: "/screener",
+    cta: "Open the screener",
+  },
+  {
+    title: "Check before you trust",
+    text: "Every project has a dossier: star history, whether commits and forks back the stars up, who maintains it and its license. Compare up to four side by side.",
+    to: "/compare",
+    cta: "Compare repos",
+  },
+  {
+    title: "See calls with receipts",
+    text: "An Early Signal score from 0 to 100 flags likely breakouts. Each call is logged with a date and checked 7 and 30 days later, hits and misses alike.",
+    to: "/calls",
+    cta: "See the track record",
+  },
+  {
+    title: "Test the cryptography",
+    text: "A free scanner checks any public project for encryption that quantum computers will break, and suggests what to replace it with.",
+    to: "/scanner",
+    cta: "Open the scanner",
+  },
+] as const;
+
 function Index() {
   const { data } = useSuspenseQuery({ ...overviewQuery, initialData: Route.useLoaderData() });
   const { overview, top, fresh } = data;
@@ -150,10 +190,13 @@ function Index() {
       .filter((l) => licenseTier(l.license === "NONE" ? null : l.license) === tier)
       .reduce((sum, l) => sum + l.count, 0),
   }));
+  const [allSectors, setAllSectors] = useState(false);
+  const rankedSectors = [...SECTOR_NAMES].sort((a, b) => (sectorMap.get(b)?.count ?? 0) - (sectorMap.get(a)?.count ?? 0));
+  const shownSectors = allSectors ? rankedSectors : rankedSectors.slice(0, 8);
 
   return (
     <>
-      {/* Hero: the promise, one search box, the featured blip */}
+      {/* Hero: the promise, one search box, the numbers, then the featured blip over a quiet radar */}
       <section className="relative overflow-hidden border-b border-border">
         <img
           src={heroImage}
@@ -165,52 +208,42 @@ function Index() {
         />
         <div className="absolute inset-0 bg-linear-to-r from-background via-background/95 to-background/80" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-background to-transparent" />
-        <div className={`relative ${WRAP} grid grid-cols-1 gap-x-12 pb-14 pt-12 md:pb-16 md:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:items-center xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]`}>
+        <div className={`relative ${WRAP} grid grid-cols-1 gap-x-12 gap-y-12 pb-14 pt-12 md:pb-16 md:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,30rem)]`}>
           <div className="min-w-0">
-          <p className="label-mono inline-flex items-center gap-2 text-signal">
-            <span className="size-1.5 animate-pulse rounded-full bg-signal" />
-            Live radar for open source
-          </p>
-          <h1 className="mt-4 max-w-4xl font-display text-[clamp(2.25rem,6vw,4.5rem)] font-black lg:text-[clamp(2.5rem,4.4vw,3.75rem)] uppercase leading-[0.95] tracking-tight">
-            See the next breakout repo <span className="text-signal">before everyone else.</span>
-          </h1>
-          <p className="mt-6 max-w-2xl text-base text-foreground/85 sm:text-lg">
-            FirstBlip sweeps {SECTOR_COUNT} developer sectors on GitHub, records its own star snapshots and ranks what is
-            actually accelerating — so you catch the signal while it is still a blip.
-          </p>
-          <HeroSearch />
-          <p className="label-mono mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-muted-foreground">
-            <span>Or jump in:</span>
-            <Link to="/screener" className="text-foreground/85 hover:text-signal">Full screener</Link>
-            <Link to="/sector/$name" params={{ name: "AI & Agents" }} className="text-foreground/85 hover:text-signal">AI & Agents</Link>
-            <Link to="/sector/$name" params={{ name: "Rust" }} className="text-foreground/85 hover:text-signal">Rust</Link>
-            <Link to="/calls" className="text-foreground/85 hover:text-signal">Track record</Link>
-            <Link to="/scanner" className="text-foreground/85 hover:text-signal">Post-quantum scanner</Link>
-          </p>
-          </div>
-
-          {/* The radar: beside the promise on desktop, after the featured blip on phones */}
-          <div className="order-3 mt-12 min-w-0 lg:order-2 lg:mt-0">
-            <h2 className="sr-only">Live radar</h2>
-            {top.length === 0 ? (
-              <StateBox kind="warming">First sweep in progress — contacts appear within a minute.</StateBox>
-            ) : (
-              <RadarScope repos={top} />
-            )}
-          </div>
-
-          <div className="order-2 min-w-0 lg:order-3 lg:col-span-2">
-          {leader ? (
-            <Link
-              to="/repo/$owner/$name"
-              params={{ owner: leader.owner, name: leader.name }}
-              className={`group mt-10 grid grid-cols-1 gap-6 border bg-background/90 p-5 backdrop-blur-md transition-shadow sm:p-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center ${leaderHot ? "border-hot glow-hot" : "border-signal hover:glow-signal"}`}
-            >
-              <span className="min-w-0">
-                <span className={`label-mono flex items-center gap-2 ${leaderHot ? "text-hot" : "text-signal"}`}>
-                  <span className={`size-1.5 rounded-full ${leaderHot ? "bg-hot" : "bg-signal"}`} />
-                  Loudest blip right now
-                </span>
+            <p className="label-mono text-signal">Open-source radar · free · no account needed</p>
+            <h1 className="mt-4 max-w-4xl font-display text-[clamp(2.25rem,6vw,4.5rem)] font-black uppercase leading-[0.95] tracking-tight lg:text-[clamp(2.5rem,4.4vw,3.75rem)]">
+              See the next breakout repo <span className="text-signal">before everyone else.</span>
+            </h1>
+            <p className="mt-5 text-base text-foreground/85 sm:text-lg">Rising GitHub projects, measured every hour.</p>
+            <HeroSearch />
+            <p className="label-mono mt-3 hidden flex-wrap items-center gap-x-4 gap-y-2 text-muted-foreground sm:flex">
+              <span>Or jump in:</span>
+              <Link to="/screener" className="text-foreground/85 hover:text-signal">Full screener</Link>
+              <Link to="/sector/$name" params={{ name: "AI & Agents" }} className="text-foreground/85 hover:text-signal">AI & Agents</Link>
+              <Link to="/sector/$name" params={{ name: "Rust" }} className="text-foreground/85 hover:text-signal">Rust</Link>
+              <Link to="/calls" className="text-foreground/85 hover:text-signal">Track record</Link>
+              <Link to="/scanner" className="text-foreground/85 hover:text-signal">Post-quantum scanner</Link>
+            </p>
+            <TileGrid className="mt-8 grid-cols-2 bg-background/80 backdrop-blur-sm md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 [&>*]:bg-transparent">
+              <Tile label="Repos on the radar" value={overview.repos.toLocaleString("en-US")} pending={empty} />
+              <Tile label="Stars monitored" value={formatCompact(overview.stars)} pending={empty} />
+              <Tile label="Signal sectors" value={SECTOR_COUNT} />
+              <Tile
+                label="24h velocity measured"
+                info="measured"
+                value={`${Math.round(measuredShare * 100)}%`}
+                pending={measuredShare < 0.5}
+                hint={measuredShare < 0.5 ? "Needs a full day of snapshots" : "Of tracked repos"}
+              />
+            </TileGrid>
+            {leader ? (
+              <Link
+                to="/repo/$owner/$name"
+                params={{ owner: leader.owner, name: leader.name }}
+                className={`group mt-6 grid min-w-0 grid-cols-1 gap-x-8 border bg-background/90 p-5 backdrop-blur-md transition-shadow sm:p-6 md:max-lg:grid-cols-[minmax(0,1fr)_auto] md:max-lg:items-center xl:grid-cols-[minmax(0,1fr)_auto] xl:items-center ${leaderHot ? "border-hot glow-hot" : "border-signal hover:glow-signal"}`}
+              >
+                <span className="min-w-0">
+                <span className={`label-mono block ${leaderHot ? "text-hot" : "text-signal"}`}>Loudest blip right now</span>
                 <span className="mt-3 flex min-w-0 items-center gap-3">
                   {leader.avatar_url ? (
                     <img src={`${leader.avatar_url}&s=96`} alt="" width={44} height={44} className="size-11 shrink-0 border border-border" />
@@ -220,45 +253,76 @@ function Index() {
                     <span className="block truncate font-display text-xl font-bold group-hover:text-signal sm:text-2xl">{leader.name}</span>
                   </span>
                 </span>
-                <span className="mt-3 line-clamp-2 block max-w-2xl text-sm text-muted-foreground">{leader.description ?? "No description provided."}</span>
-              </span>
-              <span className="grid grid-cols-[repeat(3,minmax(0,1fr))] items-end gap-x-6 gap-y-3 sm:grid-cols-[repeat(3,auto)_auto]">
-                <span>
-                  <span className="label-mono block text-muted-foreground">Momentum</span>
-                  <span className={`num block text-2xl sm:text-3xl ${leaderHot ? "text-hot" : "text-signal"}`}>{leader.momentum.toFixed(1)}</span>
+                <span className="mt-3 line-clamp-2 block text-sm text-muted-foreground">{leader.description ?? "No description provided."}</span>
                 </span>
-                <span>
-                  <span className="label-mono block text-muted-foreground">24h</span>
-                  <span className="block text-xl sm:text-2xl"><Velocity value={leader.v24h} measured={leader.v24h_measured} /></span>
+                <span className="min-w-0">
+                <span className="mt-5 grid grid-cols-[repeat(3,auto)] items-end justify-between gap-x-6 border-t border-border pt-4 md:max-lg:mt-0 md:max-lg:border-t-0 md:max-lg:pt-0 xl:mt-0 xl:border-t-0 xl:pt-0">
+                  <span className="min-w-0">
+                    <span className="label-mono block text-muted-foreground">Momentum</span>
+                    <span className="flex items-center gap-2">
+                      <span className={`num text-2xl sm:text-3xl ${leaderHot ? "text-hot" : "text-signal"}`}>{leader.momentum.toFixed(1)}</span>
+                      <Spark points={leader.spark} hot={leaderHot} className="h-4 w-12 opacity-60" />
+                    </span>
+                  </span>
+                  <span className="min-w-0">
+                    <span className="label-mono block text-muted-foreground">24h</span>
+                    <span className="block text-xl sm:text-2xl"><Velocity value={leader.v24h} measured={leader.v24h_measured} /></span>
+                  </span>
+                  <span className="min-w-0">
+                    <span className="label-mono block text-muted-foreground">Stars</span>
+                    <span className="num block text-2xl sm:text-3xl">{formatCompact(leader.stars)}</span>
+                  </span>
                 </span>
-                <span>
-                  <span className="label-mono block text-muted-foreground">Stars</span>
-                  <span className="num block text-2xl sm:text-3xl">{formatCompact(leader.stars)}</span>
+                <span className="label-mono mt-4 flex items-center gap-2 text-signal md:max-lg:justify-end xl:justify-end">Open dossier <ArrowUpRight className="size-3.5" aria-hidden="true" /></span>
                 </span>
-                <span className="col-span-3 flex items-center justify-between gap-4 sm:col-span-1 sm:flex-col sm:items-end">
-                  <Spark points={leader.spark} hot={leaderHot} className="h-8 w-28" />
-                  <span className="label-mono inline-flex items-center gap-2 text-signal">Open dossier <ArrowUpRight className="size-3.5" /></span>
-                </span>
-              </span>
-            </Link>
-          ) : (
-            <StateBox kind="warming" className="mt-10 max-w-2xl">First sweep in progress — the loudest blip appears here within a minute.</StateBox>
-          )}
+              </Link>
+            ) : (
+              <StateBox kind="warming" className="mt-6">First sweep in progress — the loudest blip appears here within a minute.</StateBox>
+            )}
+          </div>
 
-          <TileGrid className="mt-6 grid-cols-2 bg-background/80 backdrop-blur-sm md:grid-cols-4 [&>*]:bg-transparent">
-            <Tile label="Repos on the radar" value={overview.repos.toLocaleString("en-US")} pending={empty} />
-            <Tile label="Stars monitored" value={formatCompact(overview.stars)} pending={empty} />
-            <Tile label="Signal sectors" value={SECTOR_COUNT} />
-            <Tile
-              label="24h velocity measured"
-              info="measured"
-              value={`${Math.round(measuredShare * 100)}%`}
-              pending={measuredShare < 0.5}
-              hint={measuredShare < 0.5 ? "Needs a full day of snapshots" : "Of tracked repos"}
-            />
-          </TileGrid>
+          <div className="min-w-0 lg:self-center">
+            <div className="min-w-0">
+              <h2 className="sr-only">Radar</h2>
+              {top.length === 0 ? (
+                <StateBox kind="warming">First sweep in progress — contacts appear within a minute.</StateBox>
+              ) : (
+                <RadarScope repos={top} />
+              )}
+            </div>
           </div>
         </div>
+      </section>
+
+      {/* What FirstBlip is, in plain words */}
+      <section className={`${WRAP} py-20`}>
+        <Head label="What is FirstBlip" title="A radar for open-source code">
+          FirstBlip is a free website that watches {overview.repos > 0 ? overview.repos.toLocaleString("en-US") : "thousands of"} public
+          code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and
+          commits, so it can show which projects are really speeding up, before they reach the trending lists. It is made
+          for developers, investors and writers who want to know what is rising while it is still small.
+        </Head>
+        <ol className="mt-10 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 lg:grid-cols-4">
+          {OFFERS.map((o, i) => (
+            <li key={o.title} className="flex flex-col border-b border-r border-border bg-background p-5 sm:p-6">
+              <p className="num text-sm text-signal">{String(i + 1).padStart(2, "0")}</p>
+              <h3 className="mt-3 font-display text-lg font-bold">{o.title}</h3>
+              <p className="mt-2 flex-1 text-sm text-muted-foreground">{o.text}</p>
+              <Link to={o.to} className="label-mono mt-5 inline-flex min-h-11 items-center gap-2 text-signal hover:text-foreground">
+                {o.cta} <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-6 text-sm text-muted-foreground">
+          Also here:{" "}
+          <Link to="/authors" className="text-signal underline underline-offset-4">builder profiles</Link>, the{" "}
+          <Link to="/graph" className="text-signal underline underline-offset-4">builder graph</Link>,{" "}
+          <Link to="/community" className="text-signal underline underline-offset-4">community rooms</Link>, a{" "}
+          <Link to="/watchlist" className="text-signal underline underline-offset-4">watchlist</Link> and the{" "}
+          <Link to="/qday" className="text-signal underline underline-offset-4">Q-Day clock</Link>. Signals are not advice and scans are
+          not security audits. <Link to="/disclaimer" className="text-signal underline underline-offset-4">Read the disclaimer</Link>.
+        </p>
       </section>
 
       {/* Early Signal + top 5 */}
@@ -278,7 +342,7 @@ function Index() {
                     <span className="font-display text-sm font-bold uppercase">{p.label}</span>
                     <span className="num text-lg text-signal">{p.weight}</span>
                   </p>
-                  <p className="mt-1 text-sm text-muted-foreground">{EARLY_COPY[p.key]}</p>
+                  <p className="mt-1 hidden text-sm text-muted-foreground sm:block">{EARLY_COPY[p.key]}</p>
                 </li>
               ))}
             </ol>
@@ -308,16 +372,16 @@ function Index() {
 
       {/* Signal labels */}
       <section className={`${WRAP} py-20`}>
-        <SectionLabel>Four labels, plain rules</SectionLabel>
-        <h2 className={H2}>What the radar is saying</h2>
-        <p className={LEAD}>Every repository carries one label. The counts are from the {top.length} loudest repos at this moment.</p>
-        <ol className="mt-10 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 lg:grid-cols-4">
+        <Head label="Four labels, plain rules" title="What the radar is saying">
+          Every repository carries one label. The counts are from the {top.length} loudest repos at this moment.
+        </Head>
+        <ol className="mt-10 grid grid-cols-2 border-l border-t border-border lg:grid-cols-4">
           {SIGNALS.map(([label, rule, text]) => (
-            <li key={label} className={`border-b border-r border-border bg-background p-6 ${label === "BREAKOUT" ? "hot-row" : ""}`}>
-              <p className={`num text-5xl ${label === "BREAKOUT" ? "text-hot" : label === "CLIMBING" ? "text-signal" : "text-foreground"}`}>{signalCount(label)}</p>
-              <h3 className="mt-4 font-display text-lg font-bold">{label}</h3>
+            <li key={label} className={`border-b border-r border-border bg-background p-4 sm:p-6 ${label === "BREAKOUT" ? "hot-row" : ""}`}>
+              <p className={`num text-4xl sm:text-5xl ${label === "BREAKOUT" ? "text-hot" : label === "CLIMBING" ? "text-signal" : "text-foreground"}`}>{signalCount(label)}</p>
+              <h3 className="mt-4 font-display text-base font-bold sm:text-lg">{label}</h3>
               <p className="label-mono mt-1 text-muted-foreground">{rule}</p>
-              <p className="mt-3 text-sm text-muted-foreground">{text}</p>
+              <p className="mt-3 hidden text-sm text-muted-foreground sm:block">{text}</p>
             </li>
           ))}
         </ol>
@@ -389,7 +453,9 @@ function Index() {
           <StateBox className="mt-8">No launches catalogued yet.</StateBox>
         ) : (
           <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {fresh.map((repo) => <RepoCard key={repo.id} repo={repo} />)}
+            {fresh.slice(0, 6).map((repo, i) => (
+              <div key={repo.id} className={`min-w-0 ${i >= 3 ? "max-sm:hidden" : ""}`}><RepoCard repo={repo} /></div>
+            ))}
           </div>
         )}
       </section>
@@ -404,9 +470,9 @@ function Index() {
             </div>
             <p className="label-mono text-muted-foreground">{overview.repos.toLocaleString("en-US")} repos tracked</p>
           </div>
-          <p className={LEAD}>Each sector has its own page: the loudest repos, languages, licenses, topics and a room to talk.</p>
-          <div className="mt-8 grid grid-cols-2 border-l border-t border-border md:grid-cols-4 lg:grid-cols-5">
-            {SECTOR_NAMES.map((name) => {
+          <p className={LEAD}>The busiest sectors right now. Each has its own page: the loudest repos, languages, licenses, topics and a room to talk.</p>
+          <div id="sector-grid" className="mt-8 grid grid-cols-2 border-l border-t border-border md:grid-cols-4">
+            {shownSectors.map((name, i) => {
               const s = sectorMap.get(name);
               return (
                 <Link
@@ -414,7 +480,7 @@ function Index() {
                   to="/sector/$name"
                   params={{ name }}
                   style={hueStyle(name)}
-                  className="group relative border-b border-r border-border bg-background p-4 transition-colors hover:bg-accent"
+                  className={`group relative border-b border-r border-border bg-background p-4 transition-colors hover:bg-accent sm:p-5 ${!allSectors && i >= 6 ? "max-md:hidden" : ""}`}
                 >
                   <span className="hue-bg absolute inset-y-0 left-0 w-1" style={{ opacity: 0.25 + ((s?.count ?? 0) / maxSector) * 0.75 }} />
                   <span className="hue-text block truncate font-display text-sm font-bold uppercase">{name}</span>
@@ -426,6 +492,15 @@ function Index() {
               );
             })}
           </div>
+          <button
+            type="button"
+            aria-expanded={allSectors}
+            aria-controls="sector-grid"
+            onClick={() => setAllSectors((v) => !v)}
+            className="label-mono mt-6 inline-flex min-h-11 items-center gap-2 border border-signal px-4 text-signal hover:bg-signal hover:text-primary-foreground"
+          >
+            {allSectors ? "Show fewer sectors" : `Show all ${SECTOR_COUNT} sectors`}
+          </button>
         </div>
       </section>
 
@@ -516,68 +591,18 @@ function Index() {
         </Link>
       </section>
 
-      {/* Everything on FirstBlip */}
-      <section className={`${WRAP} py-20`}>
-        <SectionLabel>Everything on the radar</SectionLabel>
-        <h2 className="mt-3 max-w-3xl font-display text-3xl font-bold uppercase sm:text-4xl">More than a ranked list.</h2>
-        <p className="mt-4 max-w-2xl text-muted-foreground">Early Signal scores every tracked repo from 0 to 100. Around it sit the tools to check a call, weigh a repo, know its builders and test its cryptography.</p>
-        <div className="mt-8 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 lg:grid-cols-5">
-          <Link to="/calls" className="group border-b border-r border-border bg-background p-5 transition-colors hover:bg-surface">
-            <p className="font-display text-base font-bold group-hover:text-signal">Called it</p>
-            <p className="mt-2 text-sm text-muted-foreground">Every call FirstBlip makes is logged with a date, then checked 7 and 30 days later. Hits and misses both stay public.</p>
-          </Link>
-          <Link to="/compare" className="group border-b border-r border-border bg-background p-5 transition-colors hover:bg-surface">
-            <p className="font-display text-base font-bold group-hover:text-signal">Compare</p>
-            <p className="mt-2 text-sm text-muted-foreground">Put up to four repos side by side: verdicts in plain words, one overlaid chart, and a shareable image.</p>
-          </Link>
-          <Link to="/authors" className="group border-b border-r border-border bg-background p-5 transition-colors hover:bg-surface">
-            <p className="font-display text-base font-bold group-hover:text-signal">Builders</p>
-            <p className="mt-2 text-sm text-muted-foreground">Profiles with call hit rate, rising builders whose newest repo outruns their history, and notable builder moves.</p>
-          </Link>
-          <Link to="/graph" className="group border-b border-r border-border bg-background p-5 transition-colors hover:bg-surface">
-            <p className="font-display text-base font-bold group-hover:text-signal">Builder graph</p>
-            <p className="mt-2 text-sm text-muted-foreground">An interactive map of who commits where. Click a builder or a repo to open it.</p>
-          </Link>
-          <Link to="/authors" search={{ tab: "followers" }} className="group border-b border-r border-border bg-background p-5 transition-colors hover:bg-surface">
-            <p className="font-display text-base font-bold group-hover:text-signal">Followers trending</p>
-            <p className="mt-2 text-sm text-muted-foreground">Builders ranked by how many FirstBlip members follow them. Totals only.</p>
-          </Link>
-          <Link to="/community" className="group border-b border-r border-border bg-background p-5 transition-colors hover:bg-surface">
-            <p className="font-display text-base font-bold group-hover:text-signal">Community</p>
-            <p className="mt-2 text-sm text-muted-foreground">A discussion on every repo dossier, a room for each sector, and five community signals to vote on.</p>
-          </Link>
-          <Link to="/scanner" className="group border-b border-r border-border bg-background p-5 transition-colors hover:bg-surface">
-            <p className="font-display text-base font-bold group-hover:text-signal">Post-quantum scanner</p>
-            <p className="mt-2 text-sm text-muted-foreground">Check a repo for RSA and elliptic-curve use, ML-KEM and ML-DSA support, and known vulnerabilities.</p>
-          </Link>
-          <Link to="/qday" className="group border-b border-r border-border bg-background p-5 transition-colors hover:bg-surface">
-            <p className="font-display text-base font-bold group-hover:text-signal">Q-Day clock</p>
-            <p className="mt-2 text-sm text-muted-foreground">Harvest now, decrypt later, in plain words, with the dates that are actually known.</p>
-          </Link>
-          <Link to="/qday/leaderboard" className="group border-b border-r border-border bg-background p-5 transition-colors hover:bg-surface">
-            <p className="font-display text-base font-bold group-hover:text-signal">Q-Day leaderboard</p>
-            <p className="mt-2 text-sm text-muted-foreground">Widely used crypto, auth and infrastructure libraries ranked by a first-pass readiness reading.</p>
-          </Link>
-          <Link to="/watchlist" className="group border-b border-r border-border bg-background p-5 transition-colors hover:bg-surface">
-            <p className="font-display text-base font-bold group-hover:text-signal">Watchlist and follows</p>
-            <p className="mt-2 text-sm text-muted-foreground">Track repos and follow builders without an account. Sign in and they follow you to every device.</p>
-          </Link>
-        </div>
-        <p className="mt-4 text-xs text-muted-foreground">Signals are not advice and scans are not security audits. <Link to="/disclaimer" className="text-signal underline underline-offset-4">Read the disclaimer</Link>.</p>
-      </section>
-
       {/* Pipeline */}
       <section className="border-y border-border bg-surface">
         <div className={`${WRAP} py-20`}>
           <SectionLabel>Six-step telemetry flow</SectionLabel>
           <h2 className={H2}>How a blip gets here</h2>
-          <ol className="mt-10 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 lg:grid-cols-3">
+          <ol className="mt-10 grid grid-cols-2 border-l border-t border-border lg:grid-cols-3">
             {PIPELINE.map(([step, title, body], i) => (
-              <li key={step} className="border-b border-r border-border bg-background p-6">
-                <p className="font-display text-5xl font-black text-outline">{String(i + 1).padStart(2, "0")}</p>
+              <li key={step} className="border-b border-r border-border bg-background p-4 sm:p-6">
+                <p className="font-display text-3xl font-black text-outline sm:text-5xl">{String(i + 1).padStart(2, "0")}</p>
                 <p className="label-mono mt-4 text-signal">{step}</p>
-                <h3 className="mt-1 font-display text-lg font-bold">{title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{body}</p>
+                <h3 className="mt-1 font-display text-base font-bold sm:text-lg">{title}</h3>
+                <p className="mt-2 hidden text-sm text-muted-foreground sm:block">{body}</p>
               </li>
             ))}
           </ol>

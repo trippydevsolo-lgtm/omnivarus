@@ -8,3 +8,5 @@
 - Radar blips are buttons that open the `ContactDialog` summary; navigation to the dossier happens from inside it. Why: the owner wants click-to-open pop-ups, and touch users have no hover.
 - `Spark` renders nothing below two readings. Why: the owner found the empty dashed line looked broken.
 - Terms, Privacy, Cookies and Disclaimer share `LegalPage` in `src/components/legal.tsx`; bump `LEGAL_UPDATED` when their text changes. Why: one layout and one date for all four.
+- Radar blips closer than `CROWD` open a hotspot chooser of tap-friendly rows, and the radar has a List view of the same contacts. Why: reviewers could not tap crowded dots.
+- The landing hero has one live indicator (the top bar status strip) and the radar stays a quiet secondary element beside the stats and the Loudest blip card. Why: live review feedback (15 Dec 2026).
