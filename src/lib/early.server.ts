@@ -6,6 +6,8 @@ import { builderMove } from "./builders";
 import { runQday } from "./qday.server";
 import { LIST_COLS, daysAgo, gh, publicDb, runSweep, toRow, withSparks, type GhRepo } from "./radar.server";
 import { guessSector } from "./sectors";
+import { guardFlags, isListFlag, type GuardFlag } from "./guard";
+import { saveFlags } from "./radar.server";
 
 const admin = async () => (await import("@/integrations/supabase/client.server")).supabaseAdmin;
 
@@ -233,6 +235,27 @@ type InputRow = {
   s1: number | null; s7: number | null; f1: number | null; f7: number | null; c7: number | null; ext: Ext | null;
 };
 
+/** Hourly wording pass of the malware guard over every repo's description and topics. Deeper flags are kept. */
+export async function guardSweep(): Promise<number | null> {
+  if (!(await claim("guard", 50 * 60))) return null;
+  const db = await admin();
+  let changed = 0;
+  for (let from = 0; ; from += 1000) {
+    const { data } = await db.from("repos").select("id, description, topics, flag_reasons").order("id").range(from, from + 999);
+    if (!data || data.length === 0) break;
+    for (const r of data) {
+      const stored = Array.isArray(r.flag_reasons) ? (r.flag_reasons as unknown as GuardFlag[]) : [];
+      const next = [...guardFlags({ description: r.description, topics: r.topics }), ...stored.filter((f) => !isListFlag(f.id))];
+      if (stored.map((f) => f.id).sort().join() !== next.map((f) => f.id).sort().join()) {
+        await saveFlags(r.id, stored, next);
+        changed += 1;
+      }
+    }
+    if (data.length < 1000) break;
+  }
+  return changed;
+}
+
 /** Recomputes every repo's Early Signal, logs new calls and fills in 7- and 30-day outcomes. */
 export async function recompute(): Promise<{ updated: number; calls: number } | null> {
   if (!(await claim("early", 50 * 60))) return null;
@@ -243,7 +266,10 @@ export async function recompute(): Promise<{ updated: number; calls: number } | 
     return null;
   }
   const now = Date.now();
-  const payload = (data as unknown as InputRow[]).map((r) => {
+  // Flagged repos get no score and can never be logged as a call.
+  const { data: flaggedRows } = await db.from("repos").select("id").eq("flagged", true).limit(5000);
+  const flagged = new Set((flaggedRows ?? []).map((r) => r.id));
+  const payload = (data as unknown as InputRow[]).filter((r) => !flagged.has(r.id)).map((r) => {
     const e = computeEarly({ stars: r.stars, forks: r.forks, s1: r.s1, s7: r.s7, f1: r.f1, f7: r.f7, days: r.days, pushedAt: r.pushed_at, commits7d: r.c7, ext: r.ext, now });
     return { id: r.id, score: e.score, conf: e.conf, days: r.days, parts: { p: e.parts, f: e.facts } };
   });
@@ -262,8 +288,9 @@ export async function runSignals() {
   let readings = 0;
   for (let part = 0; part < READING_PARTS; part += 1) readings += await refreshReadings(part, 65 * 60); // fallback only: the hourly schedule normally gets there first
   const enriched = await enrich();
+  const guarded = await guardSweep();
   const scored = await recompute();
-  return { discovered, readings, enriched, scored };
+  return { discovered, readings, enriched, guarded, scored };
 }
 
 /** One named piece of work for the scheduler, which only waits a few seconds per call. */
@@ -273,7 +300,8 @@ export async function runJob(job: string, part: number) {
   const sweep = await runSweep();
   const discovered = await discover();
   const enriched = await enrich();
-  return { sweep, discovered, enriched, scored: await recompute() };
+  const guarded = await guardSweep();
+  return { sweep, discovered, enriched, guarded, scored: await recompute() };
 }
 
 const CALL_COLS = "id, repo_id, full_name, called_at, score, confidence, stars_at_call, stars_7d, stars_30d" as const;
@@ -284,9 +312,9 @@ export async function loadCalls() {
   const [calls, first, close, evidence, discovered, scored] = await Promise.all([
     db.from("calls").select(CALL_COLS).order("called_at", { ascending: false }).limit(200),
     db.from("repo_snapshots").select("taken_at").order("taken_at", { ascending: true }).limit(1),
-    db.from("repos").select(LIST_COLS).gte("early_days", 7).order("early_score", { ascending: false, nullsFirst: false }).limit(8),
-    db.from("repos").select(`${LIST_COLS}, ext`).not("ext", "is", null).order("ext_at", { ascending: false }).limit(60),
-    db.from("repos").select(LIST_COLS).eq("found_by", "discovery").order("repo_created_at", { ascending: false }).limit(8),
+    db.from("repos").select(LIST_COLS).eq("flagged", false).gte("early_days", 7).order("early_score", { ascending: false, nullsFirst: false }).limit(8),
+    db.from("repos").select(`${LIST_COLS}, ext`).eq("flagged", false).not("ext", "is", null).order("ext_at", { ascending: false }).limit(60),
+    db.from("repos").select(LIST_COLS).eq("flagged", false).eq("found_by", "discovery").order("repo_created_at", { ascending: false }).limit(8),
     db.from("repos").select("id", { count: "exact", head: true }).gte("early_days", 7).not("early_score", "is", null),
   ]);
   const withEvidence = (evidence.data ?? [])

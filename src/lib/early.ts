@@ -238,3 +238,22 @@ export function whyRising(facts: Facts | null, parts: Parts | null): { title: st
   }
   return out.sort((a, b) => b.weight - a.weight).map(({ title, text }) => ({ title, text }));
 }
+
+export type HitRecord = { calls: number; checked7: number; hits7: number; checked30: number; hits30: number };
+
+/** The running track record: only calls old enough to have been checked count toward a rate. */
+export function hitRecord(calls: { stars_at_call: number; stars_7d: number | null; stars_30d: number | null }[]): HitRecord {
+  const tally = (pick: (c: (typeof calls)[number]) => number | null, needed: number) => {
+    const done = calls.map((c) => callOutcome(c.stars_at_call, pick(c), needed)).filter((r) => r !== "pending");
+    return [done.length, done.filter((r) => r === "hit").length] as const;
+  };
+  const [checked7, hits7] = tally((c) => c.stars_7d, HIT_7D);
+  const [checked30, hits30] = tally((c) => c.stars_30d, HIT_30D);
+  return { calls: calls.length, checked7, hits7, checked30, hits30 };
+}
+
+/** The first day a call can be logged: the warm-up after the first stored reading. */
+export function firstCallDay(firstReading: string | null): string | null {
+  if (!firstReading) return null;
+  return new Date(new Date(firstReading).getTime() + WARMUP_DAYS * 86_400_000).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+}

@@ -35,6 +35,8 @@ const SIGNAL_STYLES = {
 } as const;
 
 export function SignalBadge({ repo, className }: { repo: RepoLike; className?: string }) {
+  // A flagged repo never carries a growth label.
+  if (repo.flagged) return <span className={cn("label-mono inline-block border border-warn px-1.5 py-0.5 text-warn", className)}>FLAGGED</span>;
   const label = classifySignal(repo);
   return (
     <span className={cn("label-mono inline-block border px-1.5 py-0.5", SIGNAL_STYLES[label], className)}>

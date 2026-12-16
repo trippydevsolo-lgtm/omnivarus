@@ -116,10 +116,19 @@ const SECTIONS: { id: string; title: string; body: string[]; formula?: string }[
     ],
   },
   {
+    id: "disclosure",
+    title: "Security disclosure rule and malware guard",
+    body: [
+      "Disclosure rule: public pages show only a grade or a category for security findings, for example \"Q-Day readiness 45\" or \"2 known-vulnerable dependencies\". They never show file paths, exploit details, advisory text, affected package names or secrets, and FirstBlip does not store them. Full findings will later be visible only to verified repo owners. Secrets are never shown to anyone. Malware flags stay public, because they protect the people about to download something.",
+      "The malware guard checks content and activity, never the country, language or name of a repo or its owner. Wording checks read the description, topics and README for offers of cracked software and key generators, game cheats, paid features for free, stealer or remote-access malware, and password-protected archive downloads; text that is clearly about detecting or analysing malware is left alone. File checks look at the top level of near-empty repos (8 entries or fewer) for program files and installers (.exe, .scr, .msi), launcher scripts with no source (.bat, .cmd, .ps1, .vbs), archives, and pre-minified or obfuscated-looking scripts; FirstBlip cannot verify signatures. The activity check fires on 50 or more stars in a day on an owner account under 30 days old with 3 or fewer commits. The list check fires when a scan finds a dependency in the OSV malicious-packages list.",
+      "A flagged repo is left out of the home page, the radar, sector tops, Called it and Early Signal, and the screener hides it unless you untick \"Hide flagged repos\". Its dossier shows a warning naming each check that fired. Wording is checked hourly for every repo; files, README and activity are checked when a dossier is opened. Anyone signed in can report a repo; reports are reviewed by hand and do not flag a repo on their own. This is a warning system, not a guarantee: a flag is not proof of malware, checks can be wrong in both directions, and a repo with no flag is not proven safe.",
+    ],
+  },
+  {
     id: "limitations",
     title: "Limitations",
     body: [
-      "Stars can be bought or botted; FirstBlip does not yet filter suspicious spikes. A repository is refreshed when its sector comes around, so short windows can lag by up to an hour. Sector assignment follows the search that first found the repository. A missing license declaration is not permission to reuse code, and dependencies may carry separate terms.",
+      "Stars can be bought or botted; the malware guard catches only the narrow spike pattern described above. A repository is refreshed when its sector comes around, so short windows can lag by up to an hour. Sector assignment follows the search that first found the repository. A missing license declaration is not permission to reuse code, and dependencies may carry separate terms.",
       "FirstBlip is independent and not affiliated with or endorsed by GitHub.",
     ],
   },

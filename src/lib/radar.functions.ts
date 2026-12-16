@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
+import { hitRecord } from "./early";
 import { loadCalls, runSignals } from "./early.server";
 import { loadBuilder } from "./builders.server";
 import { LIST_COLS, SEED_STEPS, loadRepo, publicDb, runSweep, withSparks } from "./radar.server";
@@ -20,26 +21,32 @@ export type Overview = {
 export const getOverview = createServerFn({ method: "GET" }).handler(async () => {
   const db = publicDb();
   const monthAgo = new Date(Date.now() - 30 * 86_400_000).toISOString();
-  const [overview, top, fresh] = await Promise.all([
+  const [overview, top, fresh, calls, first] = await Promise.all([
     db.rpc("radar_overview"),
     db
       .from("repos")
       .select(LIST_COLS)
+      .eq("flagged", false)
       .order("momentum", { ascending: false })
       .order("stars", { ascending: false })
       .limit(48),
     db
       .from("repos")
       .select(LIST_COLS)
+      .eq("flagged", false)
       .gt("repo_created_at", monthAgo)
       .order("stars", { ascending: false })
       .limit(6),
+    db.from("calls").select("stars_at_call, stars_7d, stars_30d").order("called_at", { ascending: false }).limit(1000),
+    db.from("repo_snapshots").select("taken_at").order("taken_at", { ascending: true }).limit(1),
   ]);
   if (overview.error) throw new Error("Catalogue unavailable");
   return {
     overview: { ...(overview.data as unknown as Omit<Overview, "seedSteps">), seedSteps: SEED_STEPS },
     top: await withSparks(top.data ?? []),
     fresh: await withSparks(fresh.data ?? []),
+    record: hitRecord(calls.data ?? []),
+    since: first.data?.[0]?.taken_at ?? null,
   };
 });
 
@@ -53,6 +60,8 @@ const listInput = z.object({
   asc: z.boolean().default(false),
   page: z.number().int().default(1),
   size: z.number().int().default(25),
+  /** Flagged repos are left out unless the visitor asks for them. */
+  flagged: z.boolean().default(false),
 });
 
 export const listRepos = createServerFn({ method: "GET" })
@@ -69,6 +78,7 @@ export const listRepos = createServerFn({ method: "GET" })
     }
     if (data.sector) query = query.eq("sector", data.sector);
     if (data.lang) query = query.eq("language", data.lang);
+    if (!data.flagged) query = query.eq("flagged", false);
     const { data: rows, count, error } = await query
       .order(sort, { ascending: data.asc })
       .order("stars", { ascending: false })
@@ -149,6 +159,7 @@ export const getSector = createServerFn({ method: "GET" })
         .from("repos")
         .select(LIST_COLS)
         .eq("sector", data.name)
+        .eq("flagged", false)
         .order("momentum", { ascending: false })
         .order("stars", { ascending: false })
         .limit(10),

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { anomalies, audienceShape, integrityChecks, setupReadiness, stagnantSpike, trendingStreak } from "@/lib/dossier";
 import { classifyDependency, migrationGuide, pqGrade, pqScore, type CodeSignal, type CryptoDep } from "@/lib/pq";
 
-const sig = (id: string, hits: number): CodeSignal => ({ id, label: id, hits, files: [] });
+const sig = (id: string, hits: number): CodeSignal => ({ id, label: id, hits });
 const dep = (name: string, kind: CryptoDep["kind"]): CryptoDep => ({ name, ecosystem: "npm", version: "1.0.0", kind, note: "", replacement: "swap" });
 const noDeps = { total: 0, available: true, crypto: [] };
 

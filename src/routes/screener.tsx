@@ -12,7 +12,7 @@ import { SECTOR_NAMES } from "@/lib/sectors";
 import { classifySignal, formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
-const defaults = { q: "", sector: "", lang: "", sort: "momentum", asc: false, page: 1 };
+const defaults = { q: "", sector: "", lang: "", sort: "momentum", asc: false, page: 1, flagged: false };
 
 const searchSchema = z.object({
   q: z.string().default("").catch(""),
@@ -21,6 +21,8 @@ const searchSchema = z.object({
   sort: z.string().default("momentum").catch("momentum"),
   asc: z.boolean().default(false).catch(false),
   page: z.number().int().default(1).catch(1),
+  /** True shows repos the malware guard flagged; they are hidden by default. */
+  flagged: z.boolean().default(false).catch(false),
 });
 
 export const Route = createFileRoute("/screener")({
@@ -33,6 +35,7 @@ export const Route = createFileRoute("/screener")({
     sort: search.sort,
     asc: search.asc,
     page: search.page,
+    flagged: search.flagged,
   }),
   loader: async ({ context, deps }) => {
     const [list, overview] = await Promise.all([
@@ -225,7 +228,18 @@ function Screener() {
         </div>
       </div>
 
-      <p className="label-mono mt-6 text-muted-foreground" aria-live="polite">
+      <div className="mt-4">
+        <label className="label-mono inline-flex min-h-11 cursor-pointer items-center gap-2 text-foreground/85">
+          <input
+            type="checkbox"
+            checked={!search.flagged}
+            onChange={(e) => void navigate({ search: (prev) => ({ ...prev, flagged: !e.target.checked, page: 1 }) })}
+            className="size-4 accent-(--color-signal)"
+          />
+          Hide flagged repos
+        </label>
+      </div>
+      <p className="label-mono mt-2 text-muted-foreground" aria-live="polite">
         {data.total.toLocaleString("en-US")} matches · page {data.page} of {pages}
         {activeFilters > 0 ? <span className="md:hidden"> · {[search.sector, search.lang].filter(Boolean).join(" · ")}</span> : null}
       </p>

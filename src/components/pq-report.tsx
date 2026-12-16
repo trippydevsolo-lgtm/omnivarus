@@ -19,7 +19,6 @@ export function PqReport({ fullName, score, result, scannedAt }: { fullName: str
   const guide = migrationGuide(result);
   const classical = result.deps.crypto.filter((d) => d.kind !== "pqc");
   const pqcDeps = result.deps.crypto.filter((d) => d.kind === "pqc");
-  const file = (path: string) => `https://github.com/${fullName}/blob/HEAD/${path.split("/").map(encodeURIComponent).join("/")}`;
   const advisories = result.advisories;
   const affected = result.vulnerablePackages;
 
@@ -47,28 +46,6 @@ export function PqReport({ fullName, score, result, scannedAt }: { fullName: str
           {result.codeSearched ? null : <Row label="Code search" value="Partly unavailable" tone="warn" />}
         </dl>
       </div>
-
-      <section>
-        <SectionLabel>Where it shows up in code</SectionLabel>
-        <ul className="mt-4 grid grid-cols-1 gap-px border border-border bg-border md:grid-cols-2">
-          {[...result.families, ...result.pqc].filter((f) => f.hits > 0).map((f) => (
-            <li key={f.id} className="min-w-0 bg-background p-4">
-              <p className={`label-mono ${result.pqc.includes(f) ? "text-signal" : "text-hot"}`}>{f.label}</p>
-              <ul className="mt-2 space-y-1">
-                {f.files.map((p) => (
-                  <li key={p} className="truncate font-mono text-xs">
-                    <a href={file(p)} target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-foreground">{p}</a>
-                  </li>
-                ))}
-              </ul>
-              {f.hits > f.files.length ? <p className="mt-2 text-xs text-muted-foreground">+ {f.hits - f.files.length} more files</p> : null}
-            </li>
-          ))}
-        </ul>
-        {result.families.every((f) => f.hits === 0) && result.pqc.every((f) => f.hits === 0) ? (
-          <StateBox className="mt-4">No algorithm names matched in indexed code.</StateBox>
-        ) : null}
-      </section>
 
       <section>
         <SectionLabel>Crypto libraries in dependencies</SectionLabel>
@@ -144,8 +121,8 @@ export function PqReport({ fullName, score, result, scannedAt }: { fullName: str
           />
           <Row
             label="Dependencies with known vulnerabilities"
-            value={affected === null ? "Not checked" : `${affected.affected.length}${affected.affected.length === 25 ? "+" : ""} of ${affected.checked} checked`}
-            tone={affected === null ? "muted" : affected.affected.length === 0 ? "ok" : "bad"}
+            value={affected === null ? "Not checked" : `${affected.affected} of ${affected.checked} checked`}
+            tone={affected === null ? "muted" : affected.affected === 0 ? "ok" : "bad"}
           />
           <Row label="Security policy" value={result.securityPolicy ? "Present" : "Not found"} tone={result.securityPolicy ? "ok" : "warn"} />
           <Row
@@ -154,31 +131,10 @@ export function PqReport({ fullName, score, result, scannedAt }: { fullName: str
             tone={result.archived || (result.lastPushDays ?? 0) > 365 ? "bad" : (result.lastPushDays ?? 0) > 90 ? "warn" : "ok"}
           />
         </dl>
-        {advisories && advisories.length > 0 ? (
-          <ul className="mt-4 divide-y divide-border border border-border">
-            {advisories.slice(0, 8).map((a) => (
-              <li key={a.id} className="grid grid-cols-1 gap-1 bg-background p-3 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-4">
-                <a href={`https://github.com/advisories/${a.id}`} target="_blank" rel="noreferrer" className="font-mono text-xs text-ice hover:underline">{a.id}</a>
-                <span className="min-w-0 text-sm">{a.summary}</span>
-                <span className="label-mono text-warn">{a.severity}</span>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-        {affected && affected.affected.length > 0 ? (
-          <ul className="mt-4 divide-y divide-border border border-border">
-            {affected.affected.map((p) => (
-              <li key={`${p.name}@${p.version}`} className="grid grid-cols-1 gap-1 bg-background p-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:gap-4">
-                <span className="min-w-0 break-all font-mono text-xs">{p.name}@{p.version}</span>
-                <span className="flex min-w-0 flex-wrap gap-x-3 gap-y-1">
-                  {p.ids.map((id) => (
-                    <a key={id} href={`https://osv.dev/vulnerability/${id}`} target="_blank" rel="noreferrer" className="font-mono text-xs text-hot hover:underline">{id}</a>
-                  ))}
-                </span>
-              </li>
-            ))}
-          </ul>
-        ) : null}
+        <p className="mt-3 text-xs text-muted-foreground">
+          Public pages show grades and counts only: no file paths, advisory details or affected package names, and never secrets.
+          Full findings will open to verified repo owners later.
+        </p>
       </section>
 
       <p className="border-l-2 border-warn pl-4 text-sm text-muted-foreground">

@@ -99,6 +99,20 @@
       "when": 1797253287151,
       "tag": "0013_firstblip_follow_totals",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1797380004352,
+      "tag": "0014_malware_guard_and_reports",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1797380194499,
+      "tag": "0015_repo_reports_policy_speed",
+      "breakpoints": true
     }
   ]
 }

@@ -3,10 +3,11 @@ import { createClient } from "@supabase/supabase-js";
 
 import type { Database, Json } from "@/integrations/supabase/types";
 import { readmeExcerpt } from "./early";
+import { guardFlags, textHits, type GuardFlag } from "./guard";
 import { SWEEP_TARGETS } from "./sectors";
 
 export const LIST_COLS =
-  "id, full_name, owner, name, avatar_url, description, language, topics, license, sector, stars, forks, open_issues, repo_created_at, pushed_at, fetched_at, v1h, v24h, v7d, v1h_measured, v24h_measured, v7d_measured, gain_24h, momentum, stars_per_day, early_score, early_prev, early_days, early_conf" as const;
+  "id, full_name, owner, name, avatar_url, description, language, topics, license, sector, stars, forks, open_issues, repo_created_at, pushed_at, fetched_at, v1h, v24h, v7d, v1h_measured, v24h_measured, v7d_measured, gain_24h, momentum, stars_per_day, early_score, early_prev, early_days, early_conf, flagged" as const;
 
 /** Adds each row's recent star counts (oldest first) for its trend line. */
 export async function withSparks<T extends { id: number }>(rows: T[]): Promise<(T & { spark: number[] })[]> {
@@ -186,6 +187,8 @@ export type RepoDetails = {
   dependabot: boolean;
   securityPolicy: boolean;
   owner: { type: string; since: string | null } | null;
+  /** Malware-guard wording patterns found in the full README (ids only). */
+  readmeHits?: string[];
 };
 
 type GhCommit = {
@@ -223,10 +226,13 @@ async function fetchDetails(fullName: string, owner: string): Promise<RepoDetail
   }));
   const gitHubDir = (dotGithub ?? []).map((e) => e.name.toLowerCase());
   let excerpt: string | null = null;
+  let readmeHits: string[] = [];
   if (readme?.encoding === "base64") {
     try {
       const bytes = Uint8Array.from(atob(readme.content.replace(/\s/g, "")), (c) => c.charCodeAt(0));
-      excerpt = readmeExcerpt(new TextDecoder().decode(bytes.slice(0, 20_000)));
+      const text = new TextDecoder().decode(bytes.slice(0, 20_000));
+      excerpt = readmeExcerpt(text);
+      readmeHits = textHits(text);
     } catch {
       excerpt = null;
     }
@@ -249,7 +255,39 @@ async function fetchDetails(fullName: string, owner: string): Promise<RepoDetail
     securityPolicy:
       gitHubDir.includes("security.md") || root.some((e) => e.path.toLowerCase() === "security.md"),
     owner: user ? { type: user.type, since: user.created_at } : null,
+    readmeHits,
   };
+}
+
+/** The malware-guard checks for one repo, from what is on file about it. */
+export function flagsFor(
+  repo: { description: string | null; topics: string[]; gain_24h: number | null },
+  details: RepoDetails | null,
+  maliciousDeps: number | null,
+): GuardFlag[] {
+  const since = details?.owner?.since;
+  return guardFlags({
+    description: repo.description,
+    topics: repo.topics,
+    readmeHits: details?.readmeHits,
+    root: details?.root,
+    gain24h: repo.gain_24h,
+    ownerAgeDays: since ? Math.floor((Date.now() - new Date(since).getTime()) / 86_400_000) : null,
+    commits90d: details ? details.commits.sampled : null,
+    maliciousDeps,
+  });
+}
+
+/** Stores a repo's flags when they changed. A flagged repo also loses its Early Signal score. */
+export async function saveFlags(id: number, stored: unknown, next: GuardFlag[]) {
+  const before = (Array.isArray(stored) ? (stored as GuardFlag[]) : []).map((f) => f.id).sort().join();
+  if (before === next.map((f) => f.id).sort().join()) return;
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { error } = await supabaseAdmin
+    .from("repos")
+    .update({ flagged: next.length > 0, flag_reasons: next as unknown as NonNullable<Json>, ...(next.length > 0 ? { early_score: null } : {}) })
+    .eq("id", id);
+  if (error) console.error("Saving flags failed", error.message);
 }
 
 /** A repository with its snapshots and context. Unknown repositories are fetched from GitHub on demand. */
@@ -259,7 +297,7 @@ export async function loadRepo(owner: string, name: string) {
   const find = (fullName = `${owner}/${name}`) =>
     db
       .from("repos")
-      .select(`${LIST_COLS}, homepage, archived, details, details_fetched_at, early_parts, ext, found_by`)
+      .select(`${LIST_COLS}, homepage, archived, details, details_fetched_at, early_parts, ext, found_by, flag_reasons`)
       .ilike("full_name", escapeLike(fullName))
       .maybeSingle();
 
@@ -304,18 +342,24 @@ export async function loadRepo(owner: string, name: string) {
       .from("repos")
       .select(LIST_COLS)
       .eq("sector", repo.sector ?? "")
+      .eq("flagged", false)
       .neq("id", repo.id)
       .order("stars_per_day", { ascending: false })
       .limit(5),
-    db.from("pq_scans").select("score, scanned_at").eq("repo_id", repo.id).maybeSingle(),
+    db.from("pq_scans").select("score, scanned_at, result").eq("repo_id", repo.id).maybeSingle(),
   ]);
 
   const points = snapshots.data ?? [];
   const dayAgo = Date.now() - 86_400_000;
   const base = [...points].reverse().find((p) => new Date(p.taken_at).getTime() <= dayAgo);
+  const scanResult = scan.data?.result as { vulnerablePackages?: { affected?: number; malicious?: number } | null; advisories?: unknown[] | null } | null | undefined;
+  const flags = flagsFor(repo, details, scanResult?.vulnerablePackages?.malicious ?? null);
+  await saveFlags(repo.id, repo.flag_reasons, flags);
   const { details: _d, details_fetched_at: _f, ...rest } = repo;
   return {
     ...rest,
+    flagged: flags.length > 0,
+    flag_reasons: flags,
     details,
     snapshots: points,
     forkGain24h: base ? repo.forks - base.forks : null,
@@ -324,7 +368,15 @@ export async function loadRepo(owner: string, name: string) {
       stars: (siblings.data ?? []).reduce((sum, r) => sum + r.stars, 0),
     },
     alternatives: await withSparks(alternatives.data ?? []),
-    scan: scan.data ?? null,
+    // Disclosure rule: the dossier gets the grade and counts, nothing more.
+    scan: scan.data
+      ? {
+          score: scan.data.score,
+          scanned_at: scan.data.scanned_at,
+          affected: typeof scanResult?.vulnerablePackages?.affected === "number" ? scanResult.vulnerablePackages.affected : null,
+          advisories: Array.isArray(scanResult?.advisories) ? scanResult.advisories.length : null,
+        }
+      : null,
   };
 }
 

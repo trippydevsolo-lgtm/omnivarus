@@ -63,3 +63,12 @@
 
 ## Round 8: landing review polish (15 Dec 2026)
 - Done: one live indicator, one-line slogan, stats above Loudest blip, quieter radar with List view and hotspot chooser, quiet trend line beside momentum, sectors trimmed to the busiest 8, phone trimming, "What is FirstBlip" section near the top.
+
+## Round 9: guard and disclosure (16 Dec 2026)
+- [x] Phone dossier no longer scrolls sideways (swipe rows now contain their hidden labels)
+- [x] Called it hit rate strip on the home page ("First call possible 21 Dec" until calls exist)
+- [x] Disclosure rule written into the Method page and followed in code: scans store and show counts and grades only
+- [x] Malware guard: wording, file, activity and OSV malicious-package checks; flagged repos hidden from home, radar, sector tops, Called it, Early Signal; dossier banner; Report button; "Hide flagged repos" in the screener
+- [ ] Credits ran out before the final check: the last typecheck entry and the three-size browser run after the screener checkbox was moved were not re-read; the warning banner has not been seen on a real flagged repo (none of the 1,975 tracked repos trips a wording check)
+- [ ] Not excluded yet: flagged repos in builder pages, sector counts and compare suggestions; reports have no review screen (they sit in the backend)
+- [ ] Owner to confirm the made-up guard numbers: 50 stars a day, account under 30 days, 3 or fewer commits, near-empty = 8 top-level entries or fewer

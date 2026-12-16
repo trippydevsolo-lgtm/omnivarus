@@ -5,6 +5,7 @@ import { useState, type ReactNode } from "react";
 
 import heroImage from "@/assets/hero-monolith.jpg";
 import { openPalette } from "@/components/command-palette";
+import { firstCallDay } from "@/lib/early";
 import { Bars, StateBox, Tile, TileGrid } from "@/components/kit";
 import { RadarScope } from "@/components/radar-scope";
 import { hueStyle, RepoCard, RepoLine, SectionLabel, SignalBadge, Spark, Velocity } from "@/components/repo-bits";
@@ -176,7 +177,9 @@ const OFFERS = [
 
 function Index() {
   const { data } = useSuspenseQuery({ ...overviewQuery, initialData: Route.useLoaderData() });
-  const { overview, top, fresh } = data;
+  const { overview, top, fresh, record } = data;
+  const firstCall = firstCallDay(data.since);
+  const pct = (hits: number, checked: number) => `${Math.round((hits / checked) * 100)}%`;
   const empty = overview.repos === 0;
   const leader = top[0];
   const leaderHot = leader ? classifySignal(leader) === "BREAKOUT" : false;
@@ -236,6 +239,19 @@ function Index() {
                 hint={measuredShare < 0.5 ? "Needs a full day of snapshots" : "Of tracked repos"}
               />
             </TileGrid>
+            <Link to="/calls" aria-label="Called it track record" className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-1 border border-border bg-background/80 px-4 py-3 hover:border-signal">
+              <span className="label-mono text-signal">Called it hit rate</span>
+              {record.calls === 0 ? (
+                <span className="text-sm text-foreground/85">{firstCall ? `First call possible ${firstCall}` : "First call possible after 7 days of readings"}</span>
+              ) : (
+                <>
+                  <span className="text-sm"><span className="num text-base text-foreground">{record.checked7 > 0 ? pct(record.hits7, record.checked7) : "Warming up"}</span> <span className="text-muted-foreground">7-day · {record.checked7} checked</span></span>
+                  <span className="text-sm"><span className="num text-base text-foreground">{record.checked30 > 0 ? pct(record.hits30, record.checked30) : "Warming up"}</span> <span className="text-muted-foreground">30-day · {record.checked30} checked</span></span>
+                  <span className="text-sm text-muted-foreground">{record.calls} {record.calls === 1 ? "call" : "calls"} logged</span>
+                </>
+              )}
+              <span className="label-mono ml-auto text-muted-foreground">Track record →</span>
+            </Link>
             {leader ? (
               <Link
                 to="/repo/$owner/$name"

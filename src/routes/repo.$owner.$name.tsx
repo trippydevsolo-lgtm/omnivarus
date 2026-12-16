@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { CommunitySignals, Discussion, repoRoom } from "@/components/community";
+import { GuardBanner, ReportRepo } from "@/components/guard-banner";
+import { publicFindings } from "@/lib/guard";
 import { Bars, Breadcrumbs, Panel, StateBox, SwipeRow, T, Tile, TileGrid } from "@/components/kit";
 import { RepoLine, SectorChip, SignalBadge, Velocity, WatchButton } from "@/components/repo-bits";
 import { EarlyPanel } from "@/components/early-panel";
@@ -203,6 +205,8 @@ function RepoPage() {
         <span>{repo.name}</span>
       </Breadcrumbs>
 
+      <GuardBanner flags={repo.flag_reasons} />
+
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
         <div className="min-w-0">
           <div className="flex min-w-0 items-center gap-4">
@@ -235,6 +239,7 @@ function RepoPage() {
           <a href={gh} target="_blank" rel="noreferrer" className="label-mono inline-flex items-center gap-2 bg-signal px-3 py-1.5 font-bold text-primary-foreground">
             GitHub <ArrowUpRight className="size-4" />
           </a>
+          <ReportRepo repoId={repo.id} fullName={repo.full_name} />
         </div>
       </div>
 
@@ -471,6 +476,7 @@ function RepoPage() {
               <span className="min-w-0">
                 <span className="label-mono block text-muted-foreground">Post-quantum readiness</span>
                 <span className="font-display font-bold">{repo.scan ? `${repo.scan.score ?? "—"} · ${pqGrade(repo.scan.score)}` : "Not scanned yet — run a scan"}</span>
+                {repo.scan && publicFindings(repo.scan.affected, repo.scan.advisories) ? <span className="label-mono mt-1 block text-muted-foreground">{publicFindings(repo.scan.affected, repo.scan.advisories)}</span> : null}
               </span>
               <ArrowUpRight className="size-4 text-muted-foreground" aria-hidden="true" />
             </Link>

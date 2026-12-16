@@ -75,7 +75,8 @@ export function classifyDependency(purl: string): CryptoDep | null {
   return null;
 }
 
-export type CodeSignal = { id: string; label: string; hits: number; files: string[] };
+// Disclosure rule: stored and shown results hold counts only, never file paths, advisory text or package names.
+export type CodeSignal = { id: string; label: string; hits: number };
 
 // Each term is searched on its own: GitHub's code search does not combine OR terms reliably.
 /** Code-search terms for quantum-vulnerable algorithm families. */
@@ -96,8 +97,9 @@ export type ScanResult = {
   pqc: CodeSignal[];
   codeSearched: boolean;
   deps: { total: number; available: boolean; crypto: CryptoDep[] };
-  vulnerablePackages: { checked: number; affected: { name: string; version: string; ids: string[] }[] } | null;
-  advisories: { id: string; severity: string; summary: string }[] | null;
+  /** `malicious` counts dependencies in the OSV malicious-packages list ("MAL-" entries). */
+  vulnerablePackages: { checked: number; affected: number; malicious?: number } | null;
+  advisories: { severity: string }[] | null;
   securityPolicy: boolean;
   lastPushDays: number | null;
   archived: boolean;

@@ -284,6 +284,42 @@ export type Database = {
           },
         ]
       }
+      repo_reports: {
+        Row: {
+          created_at: string
+          full_name: string
+          id: string
+          reason: string
+          repo_id: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          full_name: string
+          id?: string
+          reason: string
+          repo_id: number
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          full_name?: string
+          id?: string
+          reason?: string
+          repo_id?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "repo_reports_repo_id_fkey"
+            columns: ["repo_id"]
+            isOneToOne: false
+            referencedRelation: "repos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       repo_snapshots: {
         Row: {
           forks: number
@@ -358,6 +394,8 @@ export type Database = {
           ext: Json | null
           ext_at: string | null
           fetched_at: string
+          flag_reasons: NonNullable<Json>
+          flagged: boolean
           forks: number
           found_by: string
           full_name: string
@@ -399,6 +437,8 @@ export type Database = {
           ext?: Json | null
           ext_at?: string | null
           fetched_at?: string
+          flag_reasons?: NonNullable<Json>
+          flagged?: boolean
           forks?: number
           found_by?: string
           full_name: string
@@ -439,6 +479,8 @@ export type Database = {
           ext?: Json | null
           ext_at?: string | null
           fetched_at?: string
+          flag_reasons?: NonNullable<Json>
+          flagged?: boolean
           forks?: number
           found_by?: string
           full_name?: string
