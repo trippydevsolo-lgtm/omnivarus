@@ -22,6 +22,7 @@ import { Route as FollowersRouteImport } from './routes/followers'
 import { Route as GraphRouteImport } from './routes/graph'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as ScannerRouteImport } from './routes/scanner'
 import { Route as ScreenerRouteImport } from './routes/screener'
 import { Route as TermsRouteImport } from './routes/terms'
@@ -99,6 +100,11 @@ const ProfileRoute = ProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RoadmapRoute = RoadmapRouteImport.update({
+  id: '/roadmap',
+  path: '/roadmap',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ScannerRoute = ScannerRouteImport.update({
   id: '/scanner',
   path: '/scanner',
@@ -169,6 +175,7 @@ export interface FileRoutesByFullPath {
   '/graph': typeof GraphRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
+  '/roadmap': typeof RoadmapRoute
   '/scanner': typeof ScannerRoute
   '/screener': typeof ScreenerRoute
   '/terms': typeof TermsRoute
@@ -195,6 +202,7 @@ export interface FileRoutesByTo {
   '/graph': typeof GraphRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
+  '/roadmap': typeof RoadmapRoute
   '/scanner': typeof ScannerRoute
   '/screener': typeof ScreenerRoute
   '/terms': typeof TermsRoute
@@ -222,6 +230,7 @@ export interface FileRoutesById {
   '/graph': typeof GraphRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
+  '/roadmap': typeof RoadmapRoute
   '/scanner': typeof ScannerRoute
   '/screener': typeof ScreenerRoute
   '/terms': typeof TermsRoute
@@ -250,6 +259,7 @@ export interface FileRouteTypes {
     | '/graph'
     | '/privacy'
     | '/profile'
+    | '/roadmap'
     | '/scanner'
     | '/screener'
     | '/terms'
@@ -276,6 +286,7 @@ export interface FileRouteTypes {
     | '/graph'
     | '/privacy'
     | '/profile'
+    | '/roadmap'
     | '/scanner'
     | '/screener'
     | '/terms'
@@ -302,6 +313,7 @@ export interface FileRouteTypes {
     | '/graph'
     | '/privacy'
     | '/profile'
+    | '/roadmap'
     | '/scanner'
     | '/screener'
     | '/terms'
@@ -329,6 +341,7 @@ export interface RootRouteChildren {
   GraphRoute: typeof GraphRoute
   PrivacyRoute: typeof PrivacyRoute
   ProfileRoute: typeof ProfileRoute
+  RoadmapRoute: typeof RoadmapRoute
   ScannerRoute: typeof ScannerRoute
   ScreenerRoute: typeof ScreenerRoute
   TermsRoute: typeof TermsRoute
@@ -435,6 +448,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/roadmap': {
+      id: '/roadmap'
+      path: '/roadmap'
+      fullPath: '/roadmap'
+      preLoaderRoute: typeof RoadmapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/scanner': {
       id: '/scanner'
       path: '/scanner'
@@ -529,6 +549,7 @@ const rootRouteChildren: RootRouteChildren = {
   GraphRoute: GraphRoute,
   PrivacyRoute: PrivacyRoute,
   ProfileRoute: ProfileRoute,
+  RoadmapRoute: RoadmapRoute,
   ScannerRoute: ScannerRoute,
   ScreenerRoute: ScreenerRoute,
   TermsRoute: TermsRoute,

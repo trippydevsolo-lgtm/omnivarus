@@ -72,3 +72,8 @@
 - [ ] Credits ran out before the final check: the last typecheck entry and the three-size browser run after the screener checkbox was moved were not re-read; the warning banner has not been seen on a real flagged repo (none of the 1,975 tracked repos trips a wording check)
 - [ ] Not excluded yet: flagged repos in builder pages, sector counts and compare suggestions; reports have no review screen (they sit in the backend)
 - [ ] Owner to confirm the made-up guard numbers: 50 stars a day, account under 30 days, 3 or fewer commits, near-empty = 8 top-level entries or fewer
+
+## Round 10: roadmap page (17 Dec 2026)
+- [x] Public Roadmap page (main phases with statuses, future ideas, community requests), linked in nav, footer and search
+- [x] Community requests: automatic rule-based check, upvotes, admin review and decision log (admin-only by access rules)
+- [x] Landing label counts cover every tracked repo and refresh each minute

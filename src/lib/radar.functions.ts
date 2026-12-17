@@ -18,11 +18,20 @@ export type Overview = {
   seedSteps: number;
 };
 
+export type SignalCounts = { total: number; breakout: number; climbing: number; steady: number; cooling: number };
+
+/** Label counts across every tracked repo, counted in the database with the badge rules. */
+export const getSignalCounts = createServerFn({ method: "GET" }).handler(async (): Promise<SignalCounts | null> => {
+  const { data, error } = await publicDb().rpc("signal_counts");
+  return error ? null : (data as unknown as SignalCounts);
+});
+
 export const getOverview = createServerFn({ method: "GET" }).handler(async () => {
   const db = publicDb();
   const monthAgo = new Date(Date.now() - 30 * 86_400_000).toISOString();
-  const [overview, top, fresh, calls, first] = await Promise.all([
+  const [overview, signals, top, fresh, calls, first] = await Promise.all([
     db.rpc("radar_overview"),
+    db.rpc("signal_counts"),
     db
       .from("repos")
       .select(LIST_COLS)
@@ -45,6 +54,7 @@ export const getOverview = createServerFn({ method: "GET" }).handler(async () =>
     overview: { ...(overview.data as unknown as Omit<Overview, "seedSteps">), seedSteps: SEED_STEPS },
     top: await withSparks(top.data ?? []),
     fresh: await withSparks(fresh.data ?? []),
+    signals: signals.error ? null : (signals.data as unknown as SignalCounts),
     record: hitRecord(calls.data ?? []),
     since: first.data?.[0]?.taken_at ?? null,
   };

@@ -1,4 +1,4 @@
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Check, MessagesSquare, Search, ShieldCheck, Swords, Users } from "lucide-react";
 import { useState, type ReactNode } from "react";
@@ -10,7 +10,7 @@ import { Bars, StateBox, Tile, TileGrid } from "@/components/kit";
 import { RadarScope } from "@/components/radar-scope";
 import { hueStyle, RepoCard, RepoLine, SectionLabel, SignalBadge, Spark, Velocity } from "@/components/repo-bits";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { overviewQuery } from "@/lib/radar.queries";
+import { overviewQuery, signalCountsQuery } from "@/lib/radar.queries";
 import { CALL_THRESHOLD, PARTS, WARMUP_DAYS, type PartKey } from "@/lib/early";
 import { SECTOR_NAMES } from "@/lib/sectors";
 import { classifySignal, formatCompact, LICENSE_TIERS, licenseTier } from "@/lib/signals";
@@ -186,7 +186,12 @@ function Index() {
   const measuredShare = overview.repos > 0 ? overview.measured / overview.repos : 0;
   const sectorMap = new Map(overview.sectors.map((s) => [s.sector, s]));
   const maxSector = Math.max(1, ...overview.sectors.map((s) => s.count));
-  const signalCount = (label: string) => top.filter((r) => classifySignal(r) === label).length;
+  // Counted in the database across every tracked repo, refreshed every minute.
+  const { data: counts } = useQuery({ ...signalCountsQuery, initialData: data.signals });
+  const signalCount = (label: string) => {
+    const n = counts ? counts[label.toLowerCase() as "breakout" | "climbing" | "steady" | "cooling"] : undefined;
+    return n === undefined ? "—" : n.toLocaleString("en-US");
+  };
   const tiers = LICENSE_TIERS.map((tier) => ({
     tier,
     count: overview.licenses
@@ -389,7 +394,7 @@ function Index() {
       {/* Signal labels */}
       <section className={`${WRAP} py-20`}>
         <Head label="Four labels, plain rules" title="What the radar is saying">
-          Every repository carries one label. The counts are from the {top.length} loudest repos at this moment.
+          Every repository carries one label. {counts ? <>The counts cover all {counts.total.toLocaleString("en-US")} tracked repos and update as new readings come in.</> : "The counts cover every tracked repo and update as new readings come in."}
         </Head>
         <ol className="mt-10 grid grid-cols-2 border-l border-t border-border lg:grid-cols-4">
           {SIGNALS.map(([label, rule, text]) => (

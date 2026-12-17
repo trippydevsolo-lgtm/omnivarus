@@ -24,6 +24,7 @@ const NAV = [
   { to: "/community", label: "Community" },
   { to: "/compare", label: "Compare" },
   { to: "/watchlist", label: "Watchlist" },
+  { to: "/roadmap", label: "Roadmap" },
   { to: "/docs", label: "Method" },
 ] as const;
 
@@ -303,6 +304,8 @@ export function SiteFooter() {
           <p className="label-mono text-signal">Signal</p>
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
             <li><Link to="/docs" className="hover:text-foreground">Methodology</Link></li>
+            <li><Link to="/roadmap" className="hover:text-foreground">Roadmap</Link></li>
+            <li><Link to="/roadmap" hash="community" className="hover:text-foreground">Suggest a feature</Link></li>
             <li><Link to="/docs" hash="limitations" className="hover:text-foreground">Limitations</Link></li>
             <li><Link to="/profile" className="hover:text-foreground">Your profile</Link></li>
           </ul>

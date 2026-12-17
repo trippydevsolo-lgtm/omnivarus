@@ -109,6 +109,43 @@ export type Database = {
           },
         ]
       }
+      feature_requests: {
+        Row: {
+          auto: boolean
+          body: string
+          created_at: string
+          decided_at: string | null
+          id: string
+          reason: string | null
+          status: string
+          title: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          auto?: boolean
+          body?: string
+          created_at?: string
+          decided_at?: string | null
+          id?: string
+          reason?: string | null
+          status?: string
+          title: string
+          user_id: string
+        }
+        Update: {
+          auto?: boolean
+          body?: string
+          created_at?: string
+          decided_at?: string | null
+          id?: string
+          reason?: string | null
+          status?: string
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       followed_builders: {
         Row: {
           created_at: string
@@ -508,6 +545,56 @@ export type Database = {
         }
         Relationships: []
       }
+      request_log: {
+        Row: {
+          created_at: string
+          decision: string
+          id: number
+          reason: string
+          request_id: string | null
+          title: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          decision: string
+          id?: never
+          reason?: string
+          request_id?: string | null
+          title: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          decision?: string
+          id?: never
+          reason?: string
+          request_id?: string | null
+          title?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      roadmap_votes: {
+        Row: {
+          created_at: string
+          target: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          target: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          target?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       scan_state: {
         Row: {
           id: number
@@ -521,6 +608,25 @@ export type Database = {
         Update: {
           id?: number
           last_scan_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
         }
         Relationships: []
       }
@@ -570,6 +676,13 @@ export type Database = {
         }[]
       }
       follower_trends: { Args: { max_rows?: number }; Returns: Json }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
       ingest_counts: { Args: { payload: Json }; Returns: number }
       ingest_repos: { Args: { payload: Json }; Returns: number }
       radar_overview: { Args: Record<PropertyKey, never>; Returns: Json }
@@ -588,6 +701,25 @@ export type Database = {
         }[]
       }
       rising_builders: { Args: { max_rows?: number }; Returns: Json }
+      roadmap_requests: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          body: string
+          created_at: string
+          id: string
+          mine: boolean
+          status: string
+          title: string
+        }[]
+      }
+      roadmap_vote_totals: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          target: string
+          voted: boolean
+          votes: number
+        }[]
+      }
       room_messages: {
         Args: { max_rows?: number; room_name?: string }
         Returns: {
@@ -601,6 +733,7 @@ export type Database = {
         }[]
       }
       sector_breakdown: { Args: { sector_name: string }; Returns: Json }
+      signal_counts: { Args: Record<PropertyKey, never>; Returns: Json }
       store_builders: {
         Args: { payload: Json; repo: number }
         Returns: undefined
@@ -612,7 +745,7 @@ export type Database = {
       trending_authors: { Args: { max_rows?: number }; Returns: Json }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "moderator" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -739,6 +872,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "moderator", "user"],
+    },
   },
 } as const

@@ -53,7 +53,7 @@ const SECTIONS: { id: string; title: string; body: string[]; formula?: string }[
     id: "labels",
     title: "Signal labels",
     body: [
-      "BREAKOUT: the measured velocity windows alone add up to 25 or more; windows that are still ≈ estimates count for nothing here, so a high score resting on estimates is Climbing at most. CLIMBING: momentum of 5 or more. STEADY: below 5. COOLING: a measured 24-hour window in which stars went down. Cooling is never assigned from an estimate.",
+      "BREAKOUT: the measured velocity windows alone add up to 25 or more; windows that are still ≈ estimates count for nothing here, so a high score resting on estimates is Climbing at most. CLIMBING: momentum of 5 or more. STEADY: below 5. COOLING: a measured 24-hour window in which stars went down. Cooling is never assigned from an estimate. The four counts on the home page are taken across every tracked repo with these same rules and refresh every minute.",
     ],
   },
   {
@@ -122,6 +122,25 @@ const SECTIONS: { id: string; title: string; body: string[]; formula?: string }[
       "Disclosure rule: public pages show only a grade or a category for security findings, for example \"Q-Day readiness 45\" or \"2 known-vulnerable dependencies\". They never show file paths, exploit details, advisory text, affected package names or secrets, and FirstBlip does not store them. Full findings will later be visible only to verified repo owners. Secrets are never shown to anyone. Malware flags stay public, because they protect the people about to download something.",
       "The malware guard checks content and activity, never the country, language or name of a repo or its owner. Wording checks read the description, topics and README for offers of cracked software and key generators, game cheats, paid features for free, stealer or remote-access malware, and password-protected archive downloads; text that is clearly about detecting or analysing malware is left alone. File checks look at the top level of near-empty repos (8 entries or fewer) for program files and installers (.exe, .scr, .msi), launcher scripts with no source (.bat, .cmd, .ps1, .vbs), archives, and pre-minified or obfuscated-looking scripts; FirstBlip cannot verify signatures. The activity check fires on 50 or more stars in a day on an owner account under 30 days old with 3 or fewer commits. The list check fires when a scan finds a dependency in the OSV malicious-packages list.",
       "A flagged repo is left out of the home page, the radar, sector tops, Called it and Early Signal, and the screener hides it unless you untick \"Hide flagged repos\". Its dossier shows a warning naming each check that fired. Wording is checked hourly for every repo; files, README and activity are checked when a dossier is opened. Anyone signed in can report a repo; reports are reviewed by hand and do not flag a repo on their own. This is a warning system, not a guarantee: a flag is not proof of malware, checks can be wrong in both directions, and a repo with no flag is not proven safe.",
+    ],
+  },
+  {
+    id: "roadmap",
+    title: "Roadmap and community requests",
+    body: [
+      "The Roadmap page has three parts. The main roadmap lists what FirstBlip is building by phase, each item marked Shipped, In progress or Planned. The future roadmap lists ideas that would need funding and a team; they are ideas, not promises, and none has a date. Community requested lists features suggested by signed-in visitors. Anyone signed in can upvote a roadmap item or a request; pages show vote totals only, never who voted or who suggested something.",
+      "Every suggestion is checked automatically before it is saved. The check is plain rule-based matching on keywords and shared words; no AI reads it. If it matches something already on a roadmap, you are shown that item and can upvote it instead. If it matches an existing request, your suggestion becomes an upvote on that one. It is blocked, with the reason shown, if it is empty, too short, only links, has more than two links, repeats something you already sent that day, is your fourth suggestion in a day, or breaks a house rule: no paid rankings or paid call placement, no removing or hiding malware flags, no exposing security details or secrets, nothing that targets a country or a group of people.",
+      "A suggestion that passes is shown publicly at once only if your account is at least 7 days old and has had no rejected posts. Otherwise it waits for an admin, and until then only you can see it. Admins can approve, reject, remove or mark any request Planned or Shipped, and every automatic decision and admin change is logged with its reason for admins. What the check does not do: it cannot understand meaning, so it can miss a duplicate worded very differently or wrongly match one that only shares words, which is why admins can always overrule it. A request being listed, upvoted or marked Planned is not a promise that it will be built.",
+    ],
+  },
+  {
+    id: "faq",
+    title: "Quick answers",
+    body: [
+      "Why did my suggestion say \"Already planned\"? Its words matched an item on the main or future roadmap. Upvote that item instead; if the match is wrong, reword the title to say what is different.",
+      "Why can't I see my suggestion on the Roadmap page? New accounts (under 7 days) and accounts with a rejected post go to the admin queue first. You can see it under \"Your suggestions\" while it waits.",
+      "Why was my suggestion blocked? The reason is shown when it happens. The house rules and the spam limits are listed in the Roadmap section above.",
+      "Do the label counts on the home page cover every repo? Yes. Breakout, Climbing, Steady and Cooling are counted across every tracked repo with the same rules as the badges, and refresh every minute. Breakout stays at 0 until measured growth reaches the Breakout level.",
     ],
   },
   {

@@ -1,12 +1,20 @@
 import { getBuilders, getFollowTotals, getGraph } from "./builders.functions";
 import { queryOptions } from "@tanstack/react-query";
 
-import { getAuthor, getAuthors, getCalls, getOverview, getRepo, getReposByNames, getSector, listRepos } from "./radar.functions";
+import { getAuthor, getAuthors, getCalls, getOverview, getRepo, getReposByNames, getSector, listRepos, getSignalCounts } from "./radar.functions";
 
 export const overviewQuery = queryOptions({
   queryKey: ["radar", "overview"],
   queryFn: () => getOverview(),
   staleTime: 30_000,
+});
+
+/** Refetched every minute so the landing label counts follow new readings. */
+export const signalCountsQuery = queryOptions({
+  queryKey: ["radar", "signal-counts"],
+  queryFn: () => getSignalCounts(),
+  staleTime: 30_000,
+  refetchInterval: 60_000,
 });
 
 export type ListParams = {

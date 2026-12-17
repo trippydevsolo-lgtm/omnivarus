@@ -22,6 +22,7 @@ const PAGES = [
   { label: "Q-Day clock", to: "/qday" },
   { label: "Q-Day leaderboard", to: "/qday/leaderboard" },
   { label: "Community", to: "/community" },
+  { label: "Roadmap and feature requests", to: "/roadmap" },
   { label: "Compare", to: "/compare" },
   { label: "Watchlist", to: "/watchlist" },
   { label: "Methodology", to: "/docs" },
