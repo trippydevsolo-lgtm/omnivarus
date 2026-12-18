@@ -103,6 +103,11 @@ export const METHOD_CHANGES: ChangeEntry[] = [
   },
   {
     date: "2026-12-18",
+    title: "Adult-content filter catches AI companion spam",
+    body: 'The filter now also matches "uncensored for 18+" or "uncensored for adults", futa, deepnude, undress AI and sex toys, plus topics like hentai2read and ai-futa-generator. This caught four repos from one promo network. "AI girlfriend" alone is not filtered, and repos only about uncensored text models stay listed.',
+  },
+  {
+    date: "2026-12-18",
     title: "Adult-content filter catches more wording",
     body: 'The filter now also matches "for adults" in French and Spanish (pour adultes, para adultos), promo wording like "hot AI photos" and the topic uncensored-ai-image-video-generator. Repos only about uncensored text models stay listed.',
   },

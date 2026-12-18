@@ -45,6 +45,21 @@ describe("adult-content filter", () => {
     );
   });
 
+  it("catches AI companion promo spam", () => {
+    expect(
+      isAdult(
+        repo(
+          "jasersandi/AI-Girlfriend-Photo-Video-Generator",
+          "AI girlfriend photo & video generator. Realistic or anime, uncensored for 18+.",
+          ["ai-waifu", "hentai2read"],
+        ),
+      ),
+    ).toBe(true);
+    expect(isAdult(repo("x/y", "Anime character generator", ["ai-futa-generator"]))).toBe(true);
+    expect(isAdult(repo("x/z", "AI girlfriend chat app", ["ai-girlfriend"]))).toBe(false);
+    expect(isAdult(repo("x/w", "Runs on Node 18+, uncensored text model"))).toBe(false);
+  });
+
   it("keeps blockers, filters and detectors listed", () => {
     expect(
       isAdult(
