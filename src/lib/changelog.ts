@@ -3,6 +3,7 @@
 export type ChangeEntry = { date: string; title: string; body: string };
 
 export const PRODUCT_CHANGES: ChangeEntry[] = [
+  { date: "2026-12-18", title: "Watchlist export and import", body: "Download your watchlist and followed builders as a file, and import it on another device or browser. Import only adds, and the file never leaves your device." },
   { date: "2026-12-18", title: "Sitemap, RSS feeds and installable app", body: "A sitemap for search engines, RSS feeds for the changelog and for calls, and FirstBlip can now be installed as an app on phones and desktops. The app keeps no data offline; numbers always load live." },
   { date: "2026-12-18", title: "Changelog and takedown page", body: "This page, plus a takedown and corrections page for repo owners and anyone named in FirstBlip content." },
   { date: "2026-12-18", title: "Mobile polish", body: "Bigger touch targets for footer links, breadcrumbs and checkboxes, a shorter home search hint, and full repo names in Loudest signals on phones." },

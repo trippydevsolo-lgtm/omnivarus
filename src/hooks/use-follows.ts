@@ -3,6 +3,7 @@ import { useCallback, useSyncExternalStore } from "react";
 
 import { supabase } from "@/integrations/supabase/client";
 import { useSessionUser } from "@/lib/session";
+import { newOnly } from "@/lib/watchlist-io";
 
 // Followed builders, same hybrid as the watchlist: on the device when signed out, in the account when signed in.
 const KEY = "firstblip:follows";
@@ -91,5 +92,30 @@ export function useFollows() {
     [user, queryClient],
   );
 
-  return { list, toggle, isFollowing: (login: string) => list.some((l) => same(l, login)), synced: user !== null, loading: user !== null && remote.isPending };
+  /** Import: follows builders not followed yet, never unfollows. On a device, keeps at most 60. */
+  const addMany = useCallback(
+    async (logins: string[]) => {
+      if (!user) {
+        const current = readLocal();
+        const fresh = newOnly(current, logins);
+        const take = fresh.slice(0, Math.max(0, 60 - current.length));
+        if (take.length > 0) writeLocal([...current, ...take]);
+        return { added: take.length, skipped: fresh.length - take.length };
+      }
+      const k = ["follows", user.id] as const;
+      const fresh = newOnly(queryClient.getQueryData<string[]>(k) ?? EMPTY, logins);
+      if (fresh.length > 0) {
+        const { error } = await supabase
+          .from("followed_builders")
+          .upsert(fresh.map((login) => ({ user_id: user.id, login })), { ignoreDuplicates: true });
+        if (error) throw error;
+        await queryClient.invalidateQueries({ queryKey: k });
+        void queryClient.invalidateQueries({ queryKey: ["radar", "followers"] });
+      }
+      return { added: fresh.length, skipped: 0 };
+    },
+    [user, queryClient],
+  );
+
+  return { list, toggle, addMany, isFollowing: (login: string) => list.some((l) => same(l, login)), synced: user !== null, loading: user !== null && remote.isPending };
 }

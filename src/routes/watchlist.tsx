@@ -5,6 +5,7 @@ import { FollowButton } from "@/components/follow-button";
 import { Breadcrumbs, PageHeader, StateBox } from "@/components/kit";
 import { RepoLine, SectionLabel, WatchButton } from "@/components/repo-bits";
 import { useFollows } from "@/hooks/use-follows";
+import { WatchlistTransfer } from "@/components/watchlist-transfer";
 import { useWatchlist } from "@/hooks/use-watchlist";
 import { namesQuery } from "@/lib/radar.queries";
 
@@ -43,6 +44,8 @@ function Watchlist() {
         </p>
       ) : null}
 
+      {hydrated && !loading && !follows.loading ? <WatchlistTransfer className="mt-6" /> : null}
+
       {!hydrated || loading ? (
         <StateBox kind="loading" className="mt-10">Loading watchlist…</StateBox>
       ) : sorted.length === 0 ? (
@@ -59,6 +62,15 @@ function Watchlist() {
             <div key={repo.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center border-b border-border last:border-b-0 [&>div:first-child]:border-b-0">
               <RepoLine repo={repo} rank={i + 1} />
               <div className="px-3"><WatchButton fullName={repo.full_name} /></div>
+            </div>
+          ))}
+          {sorted.filter((n) => !(data ?? []).some((r) => r.full_name.toLowerCase() === n.toLowerCase())).map((n) => (
+            <div key={n} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border p-3 last:border-b-0">
+              <div className="min-w-0">
+                <a href={`https://github.com/${n}`} target="_blank" rel="noreferrer" className="block truncate font-mono text-sm hover:text-signal">{n}</a>
+                <p className="label-mono mt-1 text-muted-foreground">Saved, not tracked by FirstBlip yet, so no momentum reading</p>
+              </div>
+              <div className="px-3"><WatchButton fullName={n} /></div>
             </div>
           ))}
         </div>

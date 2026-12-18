@@ -38,7 +38,7 @@ function Privacy() {
           "We do not sell your data and we show no advertising.",
         ] },
         { heading: "Your choices", body: [
-          "You can delete your own posts, remove your votes, and clear your watchlist and followed builders at any time. Signing out removes the sign-in from your browser. You can ask for your account and its data to be deleted by writing to the address under Contact below.",
+          "You can delete your own posts, remove your votes, and clear your watchlist and followed builders at any time. You can export your watchlist and followed builders to a file from the Watchlist page; the file is made in your browser and not sent to us. Signing out removes the sign-in from your browser. You can ask for your account and its data to be deleted by writing to the address under Contact below.",
           <>Cookies and browser storage are listed in the <Link to="/cookies" className={A}>Cookie policy</Link>.</>,
         ] },
         { heading: "Changes", body: ["This policy changes when the site does, for example when new sign-in methods are added. The date at the top shows the latest version."] },

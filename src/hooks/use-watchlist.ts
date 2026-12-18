@@ -3,6 +3,7 @@ import { useCallback, useSyncExternalStore } from "react";
 
 import { supabase } from "@/integrations/supabase/client";
 import { useSessionUser } from "@/lib/session";
+import { newOnly } from "@/lib/watchlist-io";
 
 // Hybrid watchlist: kept on the device when signed out, in the visitor's account when signed in.
 const KEY = "firstblip:watchlist";
@@ -87,5 +88,29 @@ export function useWatchlist() {
     [user, queryClient],
   );
 
-  return { list, toggle, synced: user !== null, loading: user !== null && remote.isPending };
+  /** Import: adds names not saved yet, never removes. On a device, keeps at most 60. */
+  const addMany = useCallback(
+    async (names: string[]) => {
+      if (!user) {
+        const current = readLocalWatchlist();
+        const fresh = newOnly(current, names);
+        const take = fresh.slice(0, Math.max(0, 60 - current.length));
+        if (take.length > 0) writeLocal([...current, ...take]);
+        return { added: take.length, skipped: fresh.length - take.length };
+      }
+      const key = watchlistKey(user.id);
+      const fresh = newOnly(queryClient.getQueryData<string[]>(key) ?? EMPTY, names);
+      if (fresh.length > 0) {
+        const { error } = await supabase
+          .from("watchlist_items")
+          .upsert(fresh.map((full_name) => ({ user_id: user.id, full_name })), { ignoreDuplicates: true });
+        if (error) throw error;
+        await queryClient.invalidateQueries({ queryKey: key });
+      }
+      return { added: fresh.length, skipped: 0 };
+    },
+    [user, queryClient],
+  );
+
+  return { list, toggle, addMany, synced: user !== null, loading: user !== null && remote.isPending };
 }

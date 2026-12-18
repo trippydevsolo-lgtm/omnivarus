@@ -182,6 +182,7 @@ const SECTIONS: { id: string; title: string; body: string[]; formula?: string; f
       ["Is a Q-Day readiness score a security audit?", "No. It is a first-pass reading: the scanner matches algorithm names in public code and dependency lists. It cannot tell how an algorithm is used, and tests, comments and documentation count as matches."],
       ["Does the post-quantum scanner show where the problems are?", "No. Public pages show a grade and counts only, never file paths, package names or advisory text. Full findings are planned for verified repo owners."],
       ["Why does a builder have two follower numbers?", "\"Follows on FirstBlip\" counts signed-in FirstBlip members who follow the builder here. \"GitHub followers\" is read from GitHub. Followers trending uses only the first; follows saved on a device while signed out are not counted."],
+      ["How do I move my watchlist to another device?", "Open Watchlist, press Export, then Import that file on the other device. Or sign in on both: a signed-in watchlist follows your account. Import only adds and never removes anything."],
       ["Can FirstBlip show my private repository?", "No. Only repositories GitHub marks public are stored or shown, and a tracked repo that turns private is removed at the next hourly check."],
       ["Why did my suggestion say \"Already planned\"?", "Its words matched an item on the main or future roadmap. Upvote that item instead; if the match is wrong, reword the title to say what is different."],
       ["Why can't I see my suggestion on the Roadmap page?", "New accounts (under 7 days) and accounts with a rejected post go to the admin queue first. You can see it under \"Your suggestions\" while it waits."],
@@ -239,6 +240,15 @@ const SECTIONS: { id: string; title: string; body: string[]; formula?: string; f
     body: [
       "Every change to a rule, threshold, filter or data source is listed with its date under Method changes on the Changelog page (/changelog#method), so you can tell which rules were in force when a number or a call was made.",
       "To ask for a correction, a recheck of a malware flag or a removal, use the Takedown and corrections page (/takedown). Flags are never removed for payment or on request alone.",
+    ],
+  },
+  {
+    id: "watchlist-export",
+    title: "Watchlist export and import",
+    body: [
+      "Export saves your watchlist and the builders you follow to a JSON file named firstblip-watchlist-YYYY-MM-DD.json. It holds only repository names (owner/name), builder logins and the export date: no email, no account id, no votes or posts. The file is made in your browser and never uploaded to FirstBlip.",
+      "Import reads a FirstBlip export, a JSON list of names, or a plain text or CSV file with one repository per line; github.com links and FirstBlip dossier links work too. Import only adds: nothing already saved is removed, duplicates are skipped, and lines that are not a repository name are skipped and counted. A file can be up to 200 KB with up to 500 entries.",
+      "Signed out, the list is saved on this device, which keeps up to 60 repos and 60 builders; anything over that is left out and counted. Signed in, imported items go to your account and show on every device.",
     ],
   },
   {
