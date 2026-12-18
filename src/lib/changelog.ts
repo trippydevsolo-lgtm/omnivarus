@@ -5,6 +5,11 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-18",
+    title: "Dossier at a glance",
+    body: "Every dossier now opens with six quick facts: stars and 24h gain, Early Signal (or how many warm-up days are left), last push and commits, safety warnings, license and Q-Day readiness. Each one jumps to the section that explains it.",
+  },
+  {
+    date: "2026-12-18",
     title: "Watchlist changes, compare tray and recently viewed",
     body: "Your watchlist now shows what moved since you last checked. Add repos to a compare tray from any page and compare up to 4 at once, and find your last 10 dossiers on the home page and in search. All three stay in your browser only.",
   },

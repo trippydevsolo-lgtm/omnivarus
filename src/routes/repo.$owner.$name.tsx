@@ -23,7 +23,7 @@ import {
   stagnantSpike,
   trendingStreak,
 } from "@/lib/dossier";
-import { whyRising, type Facts, type Parts } from "@/lib/early";
+import { earlyView, whyRising, type Facts, type Parts } from "@/lib/early";
 import { pqGrade } from "@/lib/pq";
 import {
   builderRatio,
@@ -171,6 +171,44 @@ function Group({
   );
 }
 
+/** One fact in the at-a-glance strip; jumps to the section that explains it. */
+function Glance({
+  href,
+  label,
+  value,
+  hint,
+  tone,
+}: {
+  href: string;
+  label: string;
+  value: React.ReactNode;
+  hint: string;
+  tone?: "signal" | "warn" | "muted" | undefined;
+}) {
+  const color =
+    tone === "warn"
+      ? "text-warn"
+      : tone === "signal"
+        ? "text-signal"
+        : tone === "muted"
+          ? "text-muted-foreground"
+          : "";
+  return (
+    <li className="min-w-0">
+      <a
+        href={href}
+        className="group block h-full bg-background p-4 transition-colors hover:bg-surface focus-visible:bg-surface"
+      >
+        <span className="label-mono block text-muted-foreground group-hover:text-signal">
+          {label}
+        </span>
+        <span className={`num mt-1 block truncate text-xl sm:text-2xl ${color}`}>{value}</span>
+        <span className="mt-1 block truncate text-xs text-muted-foreground">{hint}</span>
+      </a>
+    </li>
+  );
+}
+
 function RepoPage() {
   const initial = Route.useLoaderData();
   const { owner, name } = Route.useParams();
@@ -189,6 +227,7 @@ function RepoPage() {
   const d = repo.details;
   const root = d?.root ?? [];
   const tier = licenseTier(repo.license);
+  const glanceEarly = earlyView(repo);
   const ratio = builderRatio(repo.stars, repo.forks);
   const langs = d?.languages ?? [];
   const langTotal = langs.reduce((s, l) => s + l.bytes, 0);
@@ -413,6 +452,89 @@ function RepoPage() {
       >
         {verdict}
       </p>
+
+      {/* At a glance: the six things people check first, each a link to its section */}
+      <section aria-labelledby="glance-h" className="mt-8">
+        <h2 id="glance-h" className="sr-only">
+          At a glance
+        </h2>
+        <ul className="grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-3 xl:grid-cols-6">
+          <Glance
+            href="#signal"
+            label="Stars"
+            value={formatCompact(repo.stars)}
+            hint={
+              repo.gain_24h === null
+                ? "24h gain warming up"
+                : `${repo.gain_24h >= 0 ? "+" : ""}${repo.gain_24h.toLocaleString("en-US")} in 24h (measured)`
+            }
+          />
+          <Glance
+            href="#signal"
+            label="Early Signal"
+            {...(glanceEarly.state === "ready"
+              ? {
+                  value: glanceEarly.score.toFixed(0),
+                  hint: `${glanceEarly.band} · confidence ${glanceEarly.confidence.toFixed(0)}`,
+                  tone: glanceEarly.band === "Strong" ? ("signal" as const) : undefined,
+                }
+              : {
+                  value: "Warming",
+                  hint: `Day ${glanceEarly.day + 1} of 7 of readings`,
+                  tone: "muted" as const,
+                })}
+          />
+          <Glance
+            href="#signal"
+            label="Activity"
+            value={
+              daysSincePush === null ? "—" : daysSincePush === 0 ? "Today" : `${daysSincePush}d ago`
+            }
+            hint={`Last push · ${commits7dText} commits in 7d`}
+          />
+          <Glance
+            href="#trust"
+            label="Safety"
+            value={
+              repo.flagged ? "Flagged" : repo.flag_reasons.length > 0 ? "Review" : "No warnings"
+            }
+            hint={
+              repo.flagged
+                ? "Hidden from lists, see warning"
+                : repo.flag_reasons.length > 0
+                  ? "Needs review, see warning"
+                  : "Wording and activity checks only"
+            }
+            tone={repo.flagged || repo.flag_reasons.length > 0 ? "warn" : undefined}
+          />
+          <Glance
+            href="#people"
+            label="License"
+            value={tier}
+            hint={licenseLabel(repo.license)}
+            tone={tier === "Unspecified" ? "muted" : undefined}
+          />
+          <Glance
+            href="#people"
+            label="Q-Day readiness"
+            value={
+              !repo.scan
+                ? "Not scanned"
+                : repo.scan.score === null
+                  ? "No PKC found"
+                  : pqGrade(repo.scan.score)
+            }
+            hint={
+              !repo.scan
+                ? "Run a scan below"
+                : repo.scan.score === null
+                  ? "No public-key crypto detected"
+                  : `Score ${repo.scan.score}`
+            }
+            tone={repo.scan ? undefined : "muted"}
+          />
+        </ul>
+      </section>
 
       {/* Sticky section menu */}
       <nav
