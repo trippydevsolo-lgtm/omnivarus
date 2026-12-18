@@ -156,7 +156,7 @@ export function RepoLine({ repo, rank }: { repo: RepoLike; rank?: number }) {
             <img src={`${repo.avatar_url}&s=48`} alt="" width={20} height={20} loading="lazy" className="size-5 shrink-0" />
           ) : null}
           <span className="truncate font-mono text-sm group-hover:text-signal">
-            <span className="text-muted-foreground">{repo.owner}/</span>
+            <span className="text-muted-foreground max-sm:sr-only">{repo.owner}/</span>
             {repo.name}
           </span>
         </span>
@@ -190,7 +190,7 @@ export function RepoCard({ repo, rank, description, hideEstimates }: { repo: Rep
             {rank !== undefined ? <span className="num text-sm text-muted-foreground">{String(rank).padStart(2, "0")}</span> : null}
             {repo.avatar_url ? <img src={`${repo.avatar_url}&s=48`} alt="" width={20} height={20} loading="lazy" className="size-5 shrink-0" /> : null}
             <span className="truncate font-mono text-sm group-hover:text-signal">
-              <span className="text-muted-foreground">{repo.owner}/</span>{repo.name}
+              <span className="text-muted-foreground max-sm:sr-only">{repo.owner}/</span>{repo.name}
             </span>
           </span>
           <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">

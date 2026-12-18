@@ -122,7 +122,7 @@ function HeroSearch() {
         <input
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          placeholder="Search a repo, topic or owner/name"
+          placeholder="Repo, topic or owner"
           autoComplete="off"
           spellCheck={false}
           className="h-14 min-w-0 flex-1 bg-transparent font-mono text-sm outline-hidden placeholder:text-muted-foreground sm:text-base"

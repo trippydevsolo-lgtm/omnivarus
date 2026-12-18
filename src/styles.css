@@ -356,3 +356,11 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Mobile polish: tap targets of at least 44px on touch screens for footer links, breadcrumbs and checkboxes. */
+@media (pointer: coarse) {
+  footer li { margin-block: 0 !important; }
+  footer li > a,
+  nav[aria-label="Breadcrumb"] a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  input[type="checkbox"] { width: 1.25rem; height: 1.25rem; }
+}
