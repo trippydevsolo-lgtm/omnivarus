@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronDown, CircleHelp } from "lucide-react";
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 
 import {
   Sheet,
@@ -120,11 +120,19 @@ export function HelpHelper() {
   const results = useMemo(() => (query ? searchHelp(query) : []), [query]);
   const suggested = useMemo(() => pageSuggestions(pathname), [pathname]);
   const close = () => setOpen(false);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetContent
         side={phone ? "bottom" : "right"}
+        onOpenAutoFocus={(e) => {
+          // Desktop: start in the question box so typing works at once.
+          // Phone: keep the keyboard closed until the box is tapped.
+          if (phone) return;
+          e.preventDefault();
+          inputRef.current?.focus();
+        }}
         className={`flex flex-col gap-0 border-signal p-0 ${phone ? "max-h-[85dvh]" : "w-full sm:max-w-md"}`}
       >
         <SheetHeader className="border-b border-border p-5 text-left">
@@ -136,6 +144,7 @@ export function HelpHelper() {
           <label className="mt-3 block">
             <span className="sr-only">Your question</span>
             <input
+              ref={inputRef}
               type="search"
               value={text}
               onChange={(e) => setText(e.target.value)}
