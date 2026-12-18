@@ -1,5 +1,9 @@
 # FirstBlip
 
+[![FirstBlip momentum](https://repo-radar-discovery.lovable.app/api/public/badge/trippydevsolo-lgtm/repo-radar-discovery)](https://repo-radar-discovery.lovable.app/repo/trippydevsolo-lgtm/repo-radar-discovery)
+[![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-3df58a?labelColor=000000)](LICENSE)
+[![Live app](https://img.shields.io/badge/live-repo--radar--discovery.lovable.app-3df58a?labelColor=000000)](https://repo-radar-discovery.lovable.app)
+
 **Open-source signal, measured.** FirstBlip watches public GitHub repositories, takes its own star and fork readings every hour, and shows which projects are really picking up speed, with its limits stated next to every number.
 
 **Live app:** https://repo-radar-discovery.lovable.app
@@ -67,6 +71,11 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions are accepted under the pro
 
 ## License
 
-[GNU Affero General Public License v3.0 only](LICENSE) (AGPL-3.0-only). Copyright © 2026 Trippy / trippydevsolo-lgtm.
+FirstBlip
+Copyright (C) 2026 Trippy / trippydevsolo-lgtm
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License, version 3 only, as published by the Free Software Foundation (AGPL-3.0-only). The full license text is in [LICENSE](LICENSE).
+
+If you run a modified version of FirstBlip as a network service, the AGPL requires you to offer its source code to your users.
 
 Built with [Lovable](https://lovable.dev).
