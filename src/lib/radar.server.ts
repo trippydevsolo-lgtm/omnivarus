@@ -214,6 +214,8 @@ const escapeLike = (s: string) => s.replace(/[\\%_]/g, (c) => `\\${c}`);
 
 export type RepoDetails = {
   v: 4;
+  /** When the declared license was last rechecked against GitHub (ISO time). */
+  licenseCheckedAt?: string;
   /** First real paragraph of the README, when it has one. */
   readme: string | null;
   languages: { name: string; bytes: number }[];
@@ -417,6 +419,27 @@ export async function loadRepo(owner: string, name: string) {
           details_fetched_at: new Date().toISOString(),
         })
         .eq("id", repo.id);
+    }
+  }
+
+  // Hourly readings only refresh counts, so a license added or fixed after a repo was first stored
+  // would stay stale. Recheck it with each daily details refresh, and hourly while it reads as
+  // missing or unrecognised (NOASSERTION), at most once an hour per repo.
+  if (details) {
+    const checked = details.licenseCheckedAt ? Date.parse(details.licenseCheckedAt) : 0;
+    const unsure = repo.license === null || repo.license === "NOASSERTION";
+    if (Date.now() - checked > (unsure ? 3_600_000 : 86_400_000)) {
+      const meta = await gh<GhRepo>(`/repos/${repo.full_name}`);
+      if (meta && isPublicRepo(meta) && meta.id === repo.id) {
+        const license = meta.license?.spdx_id ?? null;
+        details = { ...details, licenseCheckedAt: new Date().toISOString() };
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+        await supabaseAdmin
+          .from("repos")
+          .update({ license, details: details as unknown as Json })
+          .eq("id", repo.id);
+        repo = { ...repo, license };
+      }
     }
   }
 

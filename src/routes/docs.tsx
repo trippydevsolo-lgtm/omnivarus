@@ -95,6 +95,8 @@ const SECTIONS: {
     title: "License tiers",
     body: [
       "Each repository's declared SPDX identifier is grouped into Permissive, Weak copyleft, Strong copyleft, Source-available or Unspecified. This is a first pass, not legal advice.",
+      "Unspecified covers two cases: no license file at all, or a file GitHub could not match to a standard license (GitHub reports this as NOASSERTION, often because extra text was added to a standard license). Read the file itself before reusing the code.",
+      "Hourly readings refresh stars and forks only. The license is rechecked against GitHub when a dossier is opened: once a day, or at most once an hour while it reads as missing or unrecognised.",
     ],
   },
   {

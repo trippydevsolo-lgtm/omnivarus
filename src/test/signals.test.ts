@@ -4,6 +4,7 @@ import {
   classifySignal,
   formatVelocity,
   hasGrowthEvidence,
+  licenseLabel,
   licenseTier,
   momentumScore,
   withoutStarlessEstimates,
@@ -84,5 +85,13 @@ describe("license tiers", () => {
   it("treats missing or unknown declarations as unspecified, never as permission", () => {
     expect(licenseTier(null)).toBe("Unspecified");
     expect(licenseTier("NOASSERTION")).toBe("Unspecified");
+  });
+});
+
+describe("licenseLabel", () => {
+  it("explains missing and unrecognised licenses in plain words", () => {
+    expect(licenseLabel(null)).toBe("No license file found");
+    expect(licenseLabel("NOASSERTION")).toBe("License file not recognised by GitHub");
+    expect(licenseLabel("AGPL-3.0")).toBe("Declared license: AGPL-3.0");
   });
 });

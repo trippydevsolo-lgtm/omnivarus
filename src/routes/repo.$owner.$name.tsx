@@ -30,6 +30,7 @@ import {
   classifySignal,
   formatCompact,
   formatVelocity,
+  licenseLabel,
   licenseTier,
 } from "@/lib/signals";
 
@@ -785,9 +786,14 @@ function RepoPage() {
           >
             <div className="border border-border bg-background p-4">
               <p className="num text-2xl">{tier}</p>
-              <p className="label-mono mt-1 text-muted-foreground">
-                Declared license: {repo.license ?? "none"}
-              </p>
+              <p className="label-mono mt-1 text-muted-foreground">{licenseLabel(repo.license)}</p>
+              {repo.license === "NOASSERTION" && (
+                <p className="mt-2 text-sm text-muted-foreground">
+                  GitHub found a license file but couldn't match it to a standard license, often
+                  because extra text was added. Read the file before reusing the code. FirstBlip
+                  rechecks it at most once an hour when this page is opened.
+                </p>
+              )}
             </div>
             <ul className="divide-y divide-border border border-t-0 border-border">
               <Flag

@@ -88,6 +88,11 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 export const METHOD_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-18",
+    title: "Licenses are rechecked, and NOASSERTION is explained",
+    body: "A license added or fixed after a repo was first stored used to stay stale, because hourly readings refresh only stars and forks. Opening a dossier now rechecks the license against GitHub once a day, or at most once an hour while it reads as missing or unrecognised. The dossier also says in plain words when GitHub found a license file it could not match to a standard license.",
+  },
+  {
+    date: "2026-12-18",
     title: "Adult-content filter catches more wording",
     body: 'The filter now also matches "for adults" in French and Spanish (pour adultes, para adultos), promo wording like "hot AI photos" and the topic uncensored-ai-image-video-generator. Repos only about uncensored text models stay listed.',
   },

@@ -27,6 +27,13 @@ export function licenseTier(spdx: string | null | undefined): LicenseTier {
   return "Unspecified";
 }
 
+/** Plain words for a declared license. NOASSERTION is GitHub's answer when a license file exists but matches no standard license. */
+export function licenseLabel(spdx: string | null | undefined): string {
+  if (!spdx) return "No license file found";
+  if (spdx === "NOASSERTION") return "License file not recognised by GitHub";
+  return `Declared license: ${spdx}`;
+}
+
 /** momentum = 3·v_1h + 1.5·v_24h + 0.5·v_7d (the database computes the stored value the same way). */
 export function momentumScore(v1h: number, v24h: number, v7d: number): number {
   return 3 * v1h + 1.5 * v24h + 0.5 * v7d;

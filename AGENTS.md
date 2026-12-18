@@ -58,3 +58,5 @@ Buttons, small links and status labels use the shared classes in `src/styles.css
 
 - Device-only features (18 Dec 2026): Recently viewed (`src/hooks/use-recent.ts`, key `firstblip:recent`, 10 max), the compare tray (`src/hooks/use-compare-tray.ts`, key `firstblip:compare-tray`, 4 max, `CompareTray` mounted in `__root.tsx`, hidden on /compare) and watchlist "since your last visit" (`src/lib/watchlist-diff.ts`, key `firstblip:watchlist-seen`). They never touch the database. Any new browser-storage key must also be listed on the Cookies page. Why: the owner promises these stay on the device.
 - Info pop-ups: every new term goes in `GLOSSARY` (`src/lib/glossary.ts`) with a Docs anchor and is shown with `InfoTip` or the `info` prop on `Tile`/`Panel`. Data tables carry an sr-only `<caption>`.
+
+- Licenses: hourly readings (`ingest_counts`) refresh counts only, so `loadRepo` rechecks `repos.license` against `/repos/{full_name}` on dossier open: daily, or hourly while it is null or `NOASSERTION` (`details.licenseCheckedAt`). Show `licenseLabel()` wording, never the raw `NOASSERTION`. Why: the owner's repo kept showing NOASSERTION after its LICENSE was fixed.
