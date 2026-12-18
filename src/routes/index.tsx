@@ -1,5 +1,8 @@
 import { RouteError } from "@/components/route-states";
 import { RecentStrip } from "@/components/recent-strip";
+import { ChapterHead, ChapterRail, CountUp, GraphSketch } from "@/components/landing-fx";
+import { useLandingFx } from "@/hooks/use-landing-fx";
+import { chapter, stagger } from "@/lib/landing-fx";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
@@ -78,7 +81,9 @@ export const Route = createFileRoute("/")({
 });
 
 const WRAP = "mx-auto max-w-[100rem] px-4 sm:px-6";
-const H2 = "mt-2 font-display text-3xl font-bold uppercase leading-none sm:text-5xl";
+const H2 = "mt-2 font-display text-4xl font-black uppercase leading-[0.95] sm:text-6xl";
+const H2_SPLIT = "mt-2 font-display text-3xl font-black uppercase leading-[0.95] sm:text-4xl";
+const PAD = "py-24 sm:py-28";
 const LEAD = "mt-4 max-w-2xl text-muted-foreground";
 
 const PIPELINE = [
@@ -275,9 +280,11 @@ function Index() {
     (a, b) => (sectorMap.get(b)?.count ?? 0) - (sectorMap.get(a)?.count ?? 0),
   );
   const shownSectors = allSectors ? rankedSectors : rankedSectors.slice(0, 8);
+  useLandingFx();
 
   return (
     <>
+      <ChapterRail />
       {/* Hero: the promise, one search box, the numbers, then the featured blip over a quiet radar */}
       <section className="relative overflow-hidden border-b border-border">
         <img
@@ -475,7 +482,8 @@ function Index() {
       <RecentStrip className={`${WRAP} pt-8`} />
 
       {/* What FirstBlip is, in plain words */}
-      <section className={`reveal ${WRAP} py-20`}>
+      <section {...chapter("what")} className={`scroll-mt-20 ${WRAP} ${PAD}`}>
+        <ChapterHead id="what" />
         <Head label="What is FirstBlip" title="A radar for open-source code">
           FirstBlip is a free website that watches{" "}
           {overview.repos > 0 ? overview.repos.toLocaleString("en-US") : "thousands of"} public code
@@ -488,7 +496,7 @@ function Index() {
           {OFFERS.map((o, i) => (
             <li
               key={o.title}
-              className="flex flex-col border-b border-r border-border bg-background p-5 sm:p-6"
+              className="fx-spot flex flex-col border-b border-r border-border bg-background p-5 sm:p-6"
             >
               <p className="num text-sm text-signal">{String(i + 1).padStart(2, "0")}</p>
               <h3 className="mt-3 font-display text-lg font-bold">{o.title}</h3>
@@ -532,10 +540,15 @@ function Index() {
       </section>
 
       {/* Early Signal + top 5 */}
-      <section className="reveal bg-grid border-b border-border">
+      <section
+        {...chapter("early", "early")}
+        className="relative scroll-mt-20 overflow-hidden border-y border-border bg-surface"
+      >
+        <div className="fx-bg fx-rings" aria-hidden="true" />
         <div
-          className={`${WRAP} grid grid-cols-1 gap-10 py-20 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]`}
+          className={`relative ${WRAP} grid grid-cols-1 gap-10 ${PAD} lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]`}
         >
+          <ChapterHead id="early" />
           <div className="min-w-0">
             <SectionLabel>Early Signal</SectionLabel>
             <h2 className={H2}>Flagged before it trended</h2>
@@ -545,12 +558,23 @@ function Index() {
               then shows what happened 7 and 30 days later, hits and misses alike.
             </p>
             <ol className="mt-8 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2">
-              {PARTS.map((p) => (
-                <li key={p.key} className="border-b border-r border-border bg-background p-4">
+              {PARTS.map((p, i) => (
+                <li
+                  key={p.key}
+                  className="fx-spot border-b border-r border-border bg-background p-4"
+                >
                   <p className="flex items-baseline justify-between gap-3">
                     <span className="font-display text-sm font-bold uppercase">{p.label}</span>
-                    <span className="num text-lg text-signal">{p.weight}</span>
+                    <span className="num text-lg text-signal">
+                      <CountUp value={p.weight} />
+                    </span>
                   </p>
+                  <span className="mt-3 block h-1 bg-muted" aria-hidden="true">
+                    <span
+                      className="fx-bar block h-full bg-signal"
+                      style={{ ...stagger(i), width: `${p.weight}%` }}
+                    />
+                  </span>
                   <p className="mt-1 hidden text-sm text-muted-foreground sm:block">
                     {EARLY_COPY[p.key]}
                   </p>
@@ -590,7 +614,8 @@ function Index() {
       </section>
 
       {/* Signal labels */}
-      <section className={`reveal ${WRAP} py-20`}>
+      <section {...chapter("labels")} className={`scroll-mt-20 ${WRAP} ${PAD}`}>
+        <ChapterHead id="labels" />
         <Head label="Four labels, plain rules" title="What the radar is saying">
           Every repository carries one label.{" "}
           {counts ? (
@@ -607,7 +632,7 @@ function Index() {
           {SIGNALS.map(([label, rule, text]) => (
             <li
               key={label}
-              className={`border-b border-r border-border bg-background p-4 sm:p-6 ${label === "BREAKOUT" ? "hot-row" : ""}`}
+              className={`fx-spot border-b border-r border-border bg-background p-4 sm:p-6 ${label === "BREAKOUT" ? "hot-row" : ""}`}
             >
               <p
                 className={`num text-4xl sm:text-5xl ${label === "BREAKOUT" ? "text-hot" : label === "CLIMBING" ? "text-signal" : "text-foreground"}`}
@@ -624,8 +649,12 @@ function Index() {
 
       {/* Anatomy of a row */}
       {leader ? (
-        <section className="border-y border-border bg-surface">
-          <div className={`${WRAP} grid grid-cols-1 gap-10 py-20 lg:grid-cols-2 lg:items-center`}>
+        <section
+          {...chapter("read", "ping")}
+          className="scroll-mt-20 border-y border-border bg-surface"
+        >
+          <div className={`${WRAP} grid grid-cols-1 gap-10 ${PAD} lg:grid-cols-2 lg:items-center`}>
+            <ChapterHead id="read" />
             <div className="min-w-0">
               <SectionLabel>How to read a blip</SectionLabel>
               <h2 className={H2}>One row, five facts</h2>
@@ -641,7 +670,10 @@ function Index() {
                   ["≈ honesty mark", "Anything estimated rather than measured wears a ≈."],
                 ].map(([title, text], i) => (
                   <li key={title} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3">
-                    <span className="num flex size-9 items-center justify-center border border-signal text-sm text-signal">
+                    <span
+                      className="fx-dot num flex size-9 items-center justify-center border border-signal text-sm text-signal"
+                      style={stagger(i)}
+                    >
                       {i + 1}
                     </span>
                     <span>
@@ -685,7 +717,11 @@ function Index() {
       ) : null}
 
       {/* Fresh launches */}
-      <section className={`reveal ${WRAP} py-20`}>
+      <section
+        {...chapter("fresh", "feed")}
+        className={`scroll-mt-20 overflow-x-clip ${WRAP} ${PAD}`}
+      >
+        <ChapterHead id="fresh" />
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <SectionLabel>Fresh launches · under 30 days old</SectionLabel>
@@ -702,9 +738,13 @@ function Index() {
         {fresh.length === 0 ? (
           <StateBox className="mt-8">No launches catalogued yet.</StateBox>
         ) : (
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="fx-feed mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {fresh.slice(0, 6).map((repo, i) => (
-              <div key={repo.id} className={`min-w-0 ${i >= 3 ? "max-sm:hidden" : ""}`}>
+              <div
+                key={repo.id}
+                style={stagger(i)}
+                className={`fx-spot min-w-0 ${i >= 3 ? "max-sm:hidden" : ""}`}
+              >
                 <RepoCard repo={repo} />
               </div>
             ))}
@@ -713,8 +753,9 @@ function Index() {
       </section>
 
       {/* Sectors */}
-      <section className="reveal border-y border-border bg-surface">
-        <div className={`${WRAP} py-20`}>
+      <section {...chapter("sectors")} className="scroll-mt-20 border-y border-border bg-surface">
+        <div className={`${WRAP} ${PAD}`}>
+          <ChapterHead id="sectors" />
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <SectionLabel>{SECTOR_COUNT}-sector ecosystem</SectionLabel>
@@ -740,7 +781,7 @@ function Index() {
                   to="/sector/$name"
                   params={{ name }}
                   style={hueStyle(name)}
-                  className={`group relative border-b border-r border-border bg-background p-4 transition-colors hover:bg-accent sm:p-5 ${!allSectors && i >= 6 ? "max-md:hidden" : ""}`}
+                  className={`fx-spot group relative border-b border-r border-border bg-background p-4 transition-colors hover:bg-accent sm:p-5 ${!allSectors && i >= 6 ? "max-md:hidden" : ""}`}
                 >
                   <span
                     className="hue-bg absolute inset-y-0 left-0 w-1"
@@ -771,8 +812,10 @@ function Index() {
 
       {/* Dossier */}
       <section
-        className={`reveal ${WRAP} grid grid-cols-1 gap-10 py-20 lg:grid-cols-2 lg:items-center`}
+        {...chapter("dossier", "unfold")}
+        className={`scroll-mt-20 ${WRAP} grid grid-cols-1 gap-10 ${PAD} lg:grid-cols-2 lg:items-center`}
       >
+        <ChapterHead id="dossier" />
         <div className="min-w-0">
           <SectionLabel>Every repo gets a dossier</SectionLabel>
           <h2 className={H2}>Past the star count</h2>
@@ -798,7 +841,10 @@ function Index() {
             </Link>
           ) : null}
         </div>
-        <div className="min-w-0 border border-border bg-surface p-5 sm:p-8" aria-hidden="true">
+        <div
+          className="fx-unfold min-w-0 border border-border bg-surface p-5 sm:p-8"
+          aria-hidden="true"
+        >
           <p className="label-mono text-muted-foreground">Do the stars hold up?</p>
           <p className="num mt-2 text-6xl">
             3<span className="text-2xl text-muted-foreground"> / 3</span>
@@ -827,9 +873,14 @@ function Index() {
       </section>
 
       {/* Scanner */}
-      <section className="reveal relative overflow-hidden border-y border-border bg-surface">
-        <div className="bg-grid absolute inset-0 opacity-60" />
-        <div className={`relative ${WRAP} py-20`}>
+      <section
+        {...chapter("qday", "scan")}
+        className="relative scroll-mt-20 overflow-hidden border-y border-border bg-surface"
+      >
+        <div className="fx-bg fx-lattice" aria-hidden="true" />
+        <span className="fx-scanline" aria-hidden="true" />
+        <div className={`fx-scan-body relative ${WRAP} ${PAD}`}>
+          <ChapterHead id="qday" />
           <SectionLabel>Post-quantum scanner · free</SectionLabel>
           <h2 className="mt-2 max-w-4xl font-display text-4xl font-black uppercase leading-none sm:text-7xl">
             Will your stack survive <span className="text-hot">Q-day?</span>
@@ -840,7 +891,7 @@ function Index() {
           </p>
           <ol className="mt-10 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 lg:grid-cols-4">
             {SCAN_CHECKS.map(([title, text], i) => (
-              <li key={title} className="border-b border-r border-border bg-background p-6">
+              <li key={title} className="fx-spot border-b border-r border-border bg-background p-6">
                 <p className="font-display text-4xl font-black text-outline">
                   {String(i + 1).padStart(2, "0")}
                 </p>
@@ -859,47 +910,62 @@ function Index() {
       </section>
 
       {/* Authors + community */}
-      <section className={`reveal ${WRAP} grid grid-cols-1 gap-6 py-20 md:grid-cols-2`}>
-        <Link
-          to="/authors"
-          className="group border border-border bg-background p-6 transition-colors hover:border-signal sm:p-10"
-        >
-          <Users className="size-8 text-signal" aria-hidden="true" />
-          <h2 className="mt-6 font-display text-2xl font-bold uppercase sm:text-3xl">Builders</h2>
-          <p className="mt-3 text-muted-foreground">
-            The people and organisations whose repositories carry the most combined momentum. Follow
-            the builders, not just the builds.
-          </p>
-          <span className="label-mono mt-6 inline-flex items-center gap-2 text-signal">
-            See the board <ArrowUpRight className="size-3.5" />
-          </span>
-        </Link>
-        <Link
-          to="/community"
-          className="group border border-border bg-background p-6 transition-colors hover:border-signal sm:p-10"
-        >
-          <MessagesSquare className="size-8 text-signal" aria-hidden="true" />
-          <h2 className="mt-6 font-display text-2xl font-bold uppercase sm:text-3xl">
-            Open channel
-          </h2>
-          <p className="mt-3 text-muted-foreground">
-            A discussion on every repository and a room for every sector. Compare notes on what is
-            breaking out and why.
-          </p>
-          <span className="label-mono mt-6 inline-flex items-center gap-2 text-signal">
-            Join the conversation <ArrowUpRight className="size-3.5" />
-          </span>
-        </Link>
+      <section {...chapter("builders", "graph")} className="relative scroll-mt-20 overflow-hidden">
+        <div className="fx-bg fx-nodes" aria-hidden="true" />
+        <div className={`relative ${WRAP} grid grid-cols-1 gap-6 ${PAD} md:grid-cols-2`}>
+          <ChapterHead id="builders" />
+          <Link
+            to="/authors"
+            className="fx-spot group relative overflow-hidden border border-border bg-background p-6 transition-colors hover:border-signal sm:p-10"
+          >
+            <GraphSketch className="absolute right-4 top-4 w-40 sm:right-8 sm:top-8 sm:w-56" />
+            <Users className="relative size-8 text-signal" aria-hidden="true" />
+            <h2 className="relative mt-6 font-display text-3xl font-black uppercase sm:text-4xl">
+              Builders
+            </h2>
+            <p className="mt-3 text-muted-foreground">
+              The people and organisations whose repositories carry the most combined momentum.
+              Follow the builders, not just the builds.
+            </p>
+            <span className="label-mono mt-6 inline-flex items-center gap-2 text-signal">
+              See the board <ArrowUpRight className="size-3.5" />
+            </span>
+          </Link>
+          <Link
+            to="/community"
+            className="fx-spot group border border-border bg-background p-6 transition-colors hover:border-signal sm:p-10"
+          >
+            <MessagesSquare className="size-8 text-signal" aria-hidden="true" />
+            <h2 className="mt-6 font-display text-3xl font-black uppercase sm:text-4xl">
+              Open channel
+            </h2>
+            <p className="mt-3 text-muted-foreground">
+              A discussion on every repository and a room for every sector. Compare notes on what is
+              breaking out and why.
+            </p>
+            <span className="label-mono mt-6 inline-flex items-center gap-2 text-signal">
+              Join the conversation <ArrowUpRight className="size-3.5" />
+            </span>
+          </Link>
+        </div>
       </section>
 
       {/* Pipeline */}
-      <section className="reveal border-y border-border bg-surface">
-        <div className={`${WRAP} py-20`}>
+      <section
+        {...chapter("flow", "steps")}
+        className="scroll-mt-20 border-y border-border bg-surface"
+      >
+        <div className={`${WRAP} ${PAD}`}>
+          <ChapterHead id="flow" />
           <SectionLabel>Six-step telemetry flow</SectionLabel>
           <h2 className={H2}>How a blip gets here</h2>
-          <ol className="mt-10 grid grid-cols-2 border-l border-t border-border lg:grid-cols-3">
+          <ol className="fx-steps mt-10 grid grid-cols-2 border-l border-t border-border lg:grid-cols-3">
             {PIPELINE.map(([step, title, body], i) => (
-              <li key={step} className="border-b border-r border-border bg-background p-4 sm:p-6">
+              <li
+                key={step}
+                style={stagger(i)}
+                className="fx-spot border-b border-r border-border bg-background p-4 sm:p-6"
+              >
                 <p className="font-display text-3xl font-black text-outline sm:text-5xl">
                   {String(i + 1).padStart(2, "0")}
                 </p>
@@ -913,12 +979,14 @@ function Index() {
       </section>
 
       {/* Language mix + license triage */}
-      <section className={`reveal ${WRAP} grid grid-cols-1 gap-12 py-20 md:grid-cols-2`}>
+      <section
+        {...chapter("mix")}
+        className={`scroll-mt-20 ${WRAP} grid grid-cols-1 gap-12 ${PAD} md:grid-cols-2`}
+      >
+        <ChapterHead id="mix" />
         <div className="min-w-0">
           <SectionLabel>Language mix</SectionLabel>
-          <h2 className="mt-2 font-display text-2xl font-bold uppercase sm:text-3xl">
-            What the catalogue is written in
-          </h2>
+          <h2 className={H2_SPLIT}>What the catalogue is written in</h2>
           <div className="mt-6">
             <Bars rows={overview.languages.map((l) => ({ label: l.language, count: l.count }))} />
           </div>
@@ -931,9 +999,7 @@ function Index() {
         </div>
         <div className="min-w-0">
           <SectionLabel>License triage</SectionLabel>
-          <h2 className="mt-2 font-display text-2xl font-bold uppercase sm:text-3xl">
-            Declared licenses, grouped
-          </h2>
+          <h2 className={H2_SPLIT}>Declared licenses, grouped</h2>
           <TileGrid className="mt-6 grid-cols-2 lg:grid-cols-3">
             {tiers.map((t) => (
               <Tile key={t.tier} label={t.tier} value={t.count.toLocaleString("en-US")} />
@@ -954,24 +1020,26 @@ function Index() {
       </section>
 
       {/* Fight card + search */}
-      <section className="reveal border-y border-border bg-surface">
-        <div className={`${WRAP} grid grid-cols-1 gap-12 py-20 md:grid-cols-2`}>
+      <section
+        {...chapter("fight", "fight")}
+        className="scroll-mt-20 overflow-x-clip border-y border-border bg-surface"
+      >
+        <div className={`${WRAP} grid grid-cols-1 gap-12 ${PAD} md:grid-cols-2`}>
+          <ChapterHead id="fight" />
           <div className="min-w-0">
             <SectionLabel>Fight card</SectionLabel>
-            <h2 className="mt-2 font-display text-2xl font-bold uppercase sm:text-3xl">
-              Head-to-head, one click away
-            </h2>
+            <h2 className={H2_SPLIT}>Head-to-head, one click away</h2>
             <Link
               to="/compare"
               search={{ a: "oven-sh/bun", b: "nodejs/node" }}
-              className="group mt-6 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 border border-border bg-background p-6 transition-colors hover:border-hot"
+              className="fx-spot group mt-6 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 border border-border bg-background p-6 transition-colors hover:border-hot"
             >
-              <span className="min-w-0">
+              <span className="fx-side-a min-w-0">
                 <span className="label-mono text-muted-foreground">Side A</span>
                 <span className="block truncate font-display text-lg font-bold">oven-sh/bun</span>
               </span>
-              <Swords className="size-8 text-hot" />
-              <span className="min-w-0 text-right">
+              <Swords className="fx-vs size-8 text-hot" />
+              <span className="fx-side-b min-w-0 text-right">
                 <span className="label-mono text-muted-foreground">Side B</span>
                 <span className="block truncate font-display text-lg font-bold">nodejs/node</span>
               </span>
@@ -982,13 +1050,11 @@ function Index() {
           </div>
           <div className="min-w-0">
             <SectionLabel>Command palette</SectionLabel>
-            <h2 className="mt-2 font-display text-2xl font-bold uppercase sm:text-3xl">
-              Jump to any repository
-            </h2>
+            <h2 className={H2_SPLIT}>Jump to any repository</h2>
             <button
               type="button"
               onClick={openPalette}
-              className="mt-6 flex w-full items-center gap-3 border border-border bg-background p-6 text-left transition-colors hover:border-signal"
+              className="fx-spot mt-6 flex w-full items-center gap-3 border border-border bg-background p-6 text-left transition-colors hover:border-signal"
             >
               <Search className="size-6 shrink-0 text-signal" />
               <span className="min-w-0 flex-1 truncate font-mono text-muted-foreground">
@@ -1005,52 +1071,52 @@ function Index() {
       </section>
 
       {/* Formulas + FAQ */}
-      <section className={`reveal ${WRAP} grid grid-cols-1 gap-12 py-20 md:grid-cols-2`}>
-        <div className="min-w-0">
-          <SectionLabel>Transparent methodology</SectionLabel>
-          <h2 className="mt-2 font-display text-2xl font-bold uppercase sm:text-3xl">
-            Formulas, in the open
-          </h2>
-          <div className="mt-6 divide-y divide-border border border-border">
-            {[
-              ["Momentum", "3·v_1h + 1.5·v_24h + 0.5·v_7d"],
-              ["Velocity", "(stars_now − stars_then) / stars_then × 100"],
-              ["Builder ratio", "forks / stars × 100"],
-              ["PQC readiness", "100 − 20·vulnerable + 25·ML-KEM + 25·ML-DSA ± libraries"],
-            ].map(([name, formula]) => (
-              <div key={name} className="bg-background p-4">
-                <p className="label-mono text-signal">{name}</p>
-                <code className="mt-1 block break-words font-mono text-sm">{formula}</code>
-              </div>
-            ))}
+      <section {...chapter("method")} className="relative scroll-mt-20 overflow-hidden">
+        <div className="fx-bg fx-blueprint" aria-hidden="true" />
+        <div className={`relative ${WRAP} grid grid-cols-1 gap-12 ${PAD} md:grid-cols-2`}>
+          <ChapterHead id="method" />
+          <div className="min-w-0">
+            <SectionLabel>Transparent methodology</SectionLabel>
+            <h2 className={H2_SPLIT}>Formulas, in the open</h2>
+            <div className="mt-6 divide-y divide-border border border-border">
+              {[
+                ["Momentum", "3·v_1h + 1.5·v_24h + 0.5·v_7d"],
+                ["Velocity", "(stars_now − stars_then) / stars_then × 100"],
+                ["Builder ratio", "forks / stars × 100"],
+                ["PQC readiness", "100 − 20·vulnerable + 25·ML-KEM + 25·ML-DSA ± libraries"],
+              ].map(([name, formula]) => (
+                <div key={name} className="bg-background p-4">
+                  <p className="label-mono text-signal">{name}</p>
+                  <code className="mt-1 block break-words font-mono text-sm">{formula}</code>
+                </div>
+              ))}
+            </div>
+            <Link
+              to="/docs"
+              className="label-mono mt-4 inline-flex items-center gap-2 text-signal hover:text-foreground"
+            >
+              Full methodology <ArrowUpRight className="size-3.5" />
+            </Link>
           </div>
-          <Link
-            to="/docs"
-            className="label-mono mt-4 inline-flex items-center gap-2 text-signal hover:text-foreground"
-          >
-            Full methodology <ArrowUpRight className="size-3.5" />
-          </Link>
-        </div>
-        <div className="min-w-0">
-          <SectionLabel>Developer FAQ</SectionLabel>
-          <h2 className="mt-2 font-display text-2xl font-bold uppercase sm:text-3xl">
-            Honest answers
-          </h2>
-          <Accordion type="single" collapsible className="mt-4">
-            {FAQ.map(([q, a]) => (
-              <AccordionItem key={q} value={q}>
-                <AccordionTrigger className="text-left font-display text-sm font-medium">
-                  {q}
-                </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground">{a}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+          <div className="min-w-0">
+            <SectionLabel>Developer FAQ</SectionLabel>
+            <h2 className={H2_SPLIT}>Honest answers</h2>
+            <Accordion type="single" collapsible className="mt-4">
+              {FAQ.map(([q, a]) => (
+                <AccordionItem key={q} value={q}>
+                  <AccordionTrigger className="text-left font-display text-sm font-medium">
+                    {q}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-muted-foreground">{a}</AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className={`reveal ${WRAP}`}>
+      <section data-reveal="rise" className={WRAP}>
         <div className="border border-signal bg-signal p-8 text-primary-foreground sm:p-14">
           <h2 className="font-display text-4xl font-black uppercase leading-none sm:text-7xl">
             Catch it while it's a blip.

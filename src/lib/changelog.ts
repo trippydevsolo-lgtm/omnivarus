@@ -5,6 +5,11 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-18",
+    title: "A home page you can read in chapters",
+    body: "The home page is now split into 13 numbered chapters, each with a marker line, bigger headings and more room. On desktop a slim rail on the left edge shows where you are; hover or tab to a mark to see its name and jump to it. A few chapters get a very faint backdrop: pulse rings behind Early Signal, a lattice behind Q-Day, node lines behind Builders and a blueprint grid behind the methodology. Each chapter now arrives its own way: Early Signal weights count up and their bars fill, the reading guide dots pop in with a ping, fresh launches slide in like a feed, the dossier panel unfolds, a scan line sweeps across Q-Day, builder graph lines draw themselves, the telemetry steps light up in order and the two fight card sides slide in from opposite edges. With a mouse, a soft glow follows your cursor across cards. Each effect plays once. If your device asks for reduced motion, none of it moves and everything is simply there.",
+  },
+  {
+    date: "2026-12-18",
     title: "Jump to any Screener page",
     body: "The Screener now has numbered pages with First and Last, a pager above the results as well as below, and a Go to page box: type a number and press Go. The page number stays in the link, so you can share it. Changing page takes you back to the top of the results, and the new rows fade in briefly. On phones you get Prev, Next and the page box, sized for thumbs. Builders rows fade in the same way. With reduced motion on, nothing fades.",
   },

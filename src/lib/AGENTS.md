@@ -25,4 +25,4 @@
 - Motion explains a change (opened, moved, arrived). Loops only for live things (radar sweep, top-5 blips, live dots).
 - Every animation must stop under `prefers-reduced-motion: reduce`; JS smooth scrolling must check it too (see BackToTop).
 - Paged lists use `components/pager.tsx` (numbers, First/Last, Go to page; page stays in the URL). Put `list-fade` on the element whose children are the rows and key the wrapper by page + filters so new results fade in.
-- `.reveal` on a landing section fades it in with a scroll-driven animation; it is progressive enhancement and never hides content without support.
+- Landing chapters: spread `chapter(id, kind)` from `lib/landing-fx.ts` on a home `<section>` and put `<ChapterHead id>` first inside it; `useLandingFx` (hooks/use-landing-fx.ts) sets `data-shown` and styles.css holds one rule set per reveal kind. Content is only hidden when `data-shown="false"`, which is never set without IntersectionObserver or with reduced motion, so the page always works as plain HTML. Why: the owner wants each section to stand out with its own entrance, without hurting accessibility or Lighthouse.
