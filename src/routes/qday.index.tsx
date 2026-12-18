@@ -50,6 +50,7 @@ function QDayClock() {
       </TileGrid>
       <p className="mt-3 text-xs text-muted-foreground">The 2030 and 2035 dates come from a NIST draft and can still change. They are planning deadlines, not a forecast of Q-Day.</p>
 
+      <h2 className="sr-only">Why it matters</h2>
       <div className="mt-14 grid grid-cols-1 gap-12 md:grid-cols-2">
         <Panel title="Harvest now, decrypt later">
           <div className="space-y-4 text-sm leading-relaxed text-muted-foreground">

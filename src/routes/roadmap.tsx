@@ -196,6 +196,7 @@ function Roadmap() {
           <p className="mt-3 max-w-2xl text-muted-foreground">
             These are things FirstBlip may build with funding and a team. None has a date, and none is guaranteed to happen. Upvotes show which ones people want most.
           </p>
+          <h3 className="sr-only">Idea list</h3>
           <ul className="mt-8 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 lg:grid-cols-3">
             {IDEAS.map((item) => <ItemCard key={item.id} item={item} chip="idea" chipLabel="Idea" totals={totals} />)}
           </ul>
