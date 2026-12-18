@@ -20,7 +20,9 @@ const TERMS = [
 // A term followed by one of these is about blocking or detecting adult content, which stays listed.
 const NOT_AFTER =
   "(?![- ]?(filter|block|blocker|blocking|detect|detection|detector|classifier|classification|moderation))";
-const PHRASES = "for adults|adult[- ](content|videos?|ai|api|sites?)";
+// "for adults" also in French and Spanish, and "hot AI photos/videos" style promo wording.
+const PHRASES =
+  "(for|pour|para)[- ]adult(e|o)?s|adult[- ](content|videos?|ai|api|sites?)|hot[- ](ai[- ])?(photos?|pics|images?|videos?)";
 
 /** Postgres regex (\m and \M are word starts and ends). */
 export const ADULT_RE = `(\\m(${TERMS.join("|")})\\M${NOT_AFTER}|\\m(${PHRASES})\\M|成人)`;
@@ -43,6 +45,7 @@ export const ADULT_TAGS = [
   "adult-api",
   "onlyfans",
   "xxx",
+  "uncensored-ai-image-video-generator",
 ];
 
 /** PostgREST filters for a repos query; chain each onto the query. */

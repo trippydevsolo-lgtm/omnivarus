@@ -78,6 +78,11 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 export const METHOD_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-18",
+    title: "Adult-content filter catches more wording",
+    body: 'The filter now also matches "for adults" in French and Spanish (pour adultes, para adultos), promo wording like "hot AI photos" and the topic uncensored-ai-image-video-generator. Repos only about uncensored text models stay listed.',
+  },
+  {
+    date: "2026-12-18",
     title: "No estimates for repos with zero stars",
     body: "A repo with zero stars and no measured window used to get a large ≈ estimate from its lifetime rate (one week over a one-week floor reads as +100%). It now shows warming up, momentum 0 and Steady until it has a star or a real reading. The README badge says warming up too.",
   },

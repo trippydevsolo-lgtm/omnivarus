@@ -157,7 +157,7 @@ const SECTIONS: {
     title: "Adult-content filter",
     body: [
       'Lists hide repos about adult content by default: the home page, the screener, sector tops, Early Signal, Hacker News mentions, new discoveries, dossier alternatives and builder pages. Untick "Hide adult content" in the screener to see them. A dossier opened by its address still shows. Called it keeps every call, including any made for an adult repo, because calls are never edited or removed.',
-      "The filter is rule-based, like the malware guard, and never reads code. It matches adult words in a repo's name or description (such as porn, hentai, NSFW, nudity, OnlyFans or \"for adults\") and exact GitHub topics such as nsfw, hentai and adult-content. Words that only contain a term, like Sussex, don't match. Repos about blocking or detecting adult content, such as porn-filter hosts lists and NSFW detectors, stay listed.",
+      'The filter is rule-based, like the malware guard, and never reads code. It matches adult words in a repo\'s name or description (such as porn, hentai, NSFW, nudity, OnlyFans, "for adults" in English, French or Spanish, or promo wording like "hot AI photos") and exact GitHub topics such as nsfw, hentai, adult-content and uncensored-ai-image-video-generator. A repo that is only about uncensored text models stays listed. Words that only contain a term, like Sussex, don\'t match. Repos about blocking or detecting adult content, such as porn-filter hosts lists and NSFW detectors, stay listed.',
       "It is a filter, not a safety or content rating. It can miss adult repos that use other words, and it can hide a repo that only mentions one of the terms.",
     ],
   },

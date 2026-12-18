@@ -18,6 +18,33 @@ describe("adult-content filter", () => {
     expect(isAdult(repo("someone/client", "跨平台成人内容聚合客户端"))).toBe(true);
   });
 
+  it("catches French/Spanish names and hot-photo promo wording", () => {
+    expect(isAdult(repo("IA-pour-adultes/ai-best-video-tool", "Some tool"))).toBe(true);
+    expect(isAdult(repo("someone/ia-para-adultos", "Some tool"))).toBe(true);
+    expect(
+      isAdult(
+        repo("someone/tool", "Create hot AI photos and videos without all the annoying limits"),
+      ),
+    ).toBe(true);
+    expect(
+      isAdult(repo("someone/tool", "A generator", ["uncensored-ai-image-video-generator"])),
+    ).toBe(true);
+  });
+
+  it("keeps uncensored local LLM tools and hot-reload tools listed", () => {
+    expect(
+      isAdult(
+        repo("PurpleDoubleD/locally-uncensored", "The all-in-one local AI studio", ["local-llm"]),
+      ),
+    ).toBe(false);
+    expect(
+      isAdult(repo("51bodila/all-uncensored-ai", "Your own uncensored AI", ["uncensored"])),
+    ).toBe(false);
+    expect(isAdult(repo("someone/hot-reload", "Hot reload for images and videos in dev"))).toBe(
+      false,
+    );
+  });
+
   it("keeps blockers, filters and detectors listed", () => {
     expect(
       isAdult(
