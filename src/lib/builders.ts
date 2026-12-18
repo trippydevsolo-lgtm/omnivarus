@@ -136,3 +136,17 @@ export function followTrend(rows: FollowTotal[]) {
     recent: ranked.reduce((sum, r) => sum + r.recent, 0),
   };
 }
+
+/** A builder's combined momentum as a whole-number percent of the top builder's, 0 to 100. Null when there is nothing to compare against. */
+export function momentumShare(momentum: number, top: number): number | null {
+  if (!Number.isFinite(momentum) || !Number.isFinite(top) || top <= 0) return null;
+  return Math.max(0, Math.min(100, Math.round((momentum / top) * 100)));
+}
+
+/** The text a shared builder profile carries: who, how many tracked repos, and their loudest one. */
+export function builderShareText(login: string, repos: number, topRepo: string | null): string {
+  const count = `${repos} tracked ${repos === 1 ? "repo" : "repos"}`;
+  return topRepo
+    ? `${login} on FirstBlip: ${count}, loudest is ${topRepo}.`
+    : `${login} on FirstBlip: ${count}.`;
+}

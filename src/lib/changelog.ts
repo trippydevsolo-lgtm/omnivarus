@@ -5,6 +5,11 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-18",
+    title: "Builder cards",
+    body: "The Builders page has a Cards view next to the table: each builder shows their main sector, tracked repos, stars, combined momentum, their loudest repo, a Follow button and a bar comparing their momentum with the #1 builder. Phones always get cards. Builder pages now have Copy link and Share buttons.",
+  },
+  {
+    date: "2026-12-18",
     title: "Guided post-quantum scanner",
     body: "The scanner now walks you through four steps: pick a repo (or try an example), scan it with a live timer, read the report and share it with a link, Markdown line or your device's share sheet. Errors now stay on the page instead of flashing past.",
   },

@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { builderMove, hitRate, layoutGraph, risingRatio } from "@/lib/builders";
+import {
+  builderMove,
+  builderShareText,
+  hitRate,
+  layoutGraph,
+  momentumShare,
+  risingRatio,
+} from "@/lib/builders";
 import { earlyParts } from "@/lib/early";
 
 const DAY = 86_400_000;
@@ -114,5 +121,24 @@ describe("followers trending", () => {
     expect(t.ranked.map((r) => r.login)).toEqual(["steady", "rising", "old-favourite"]);
     expect(t.total).toBe(58);
     expect(t.recent).toBe(10);
+  });
+});
+
+describe("builder cards", () => {
+  it("compares momentum with the top builder as a clamped percent", () => {
+    expect(momentumShare(50, 200)).toBe(25);
+    expect(momentumShare(200, 200)).toBe(100);
+    expect(momentumShare(-5, 200)).toBe(0);
+    expect(momentumShare(300, 200)).toBe(100);
+  });
+  it("shows no bar when there is nothing to compare against", () => {
+    expect(momentumShare(10, 0)).toBeNull();
+    expect(momentumShare(Number.NaN, 10)).toBeNull();
+  });
+  it("writes share text with the right plural", () => {
+    expect(builderShareText("octo", 1, "octo/a")).toBe(
+      "octo on FirstBlip: 1 tracked repo, loudest is octo/a.",
+    );
+    expect(builderShareText("octo", 3, null)).toBe("octo on FirstBlip: 3 tracked repos.");
   });
 });

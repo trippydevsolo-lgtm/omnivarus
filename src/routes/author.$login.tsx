@@ -3,6 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
+import { ShareProfile } from "@/components/builder-card";
 import { FollowButton } from "@/components/follow-button";
 import {
   DocsLink,
@@ -119,6 +120,13 @@ function AuthorPage() {
           >
             GitHub profile <ArrowUpRight className="size-3.5" />
           </a>
+          <ShareProfile
+            login={author.owner}
+            repos={author.repos.length}
+            topRepo={
+              [...author.repos].sort((a, b) => b.momentum - a.momentum)[0]?.full_name ?? null
+            }
+          />
         </div>
         {sectors.length > 0 ? (
           <div className="mt-4 flex flex-wrap gap-2">
