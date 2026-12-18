@@ -202,7 +202,11 @@ function Glance({
         <span className="label-mono block text-muted-foreground group-hover:text-signal">
           {label}
         </span>
-        <span className={`num mt-1 block truncate text-xl sm:text-2xl ${color}`}>{value}</span>
+        <span
+          className={`num mt-1 block text-lg leading-tight [overflow-wrap:anywhere] sm:text-xl 2xl:text-2xl ${color}`}
+        >
+          {value}
+        </span>
         <span className="mt-1 block truncate text-xs text-muted-foreground">{hint}</span>
       </a>
     </li>
