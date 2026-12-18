@@ -475,7 +475,7 @@ function Index() {
       <RecentStrip className={`${WRAP} pt-8`} />
 
       {/* What FirstBlip is, in plain words */}
-      <section className={`${WRAP} py-20`}>
+      <section className={`reveal ${WRAP} py-20`}>
         <Head label="What is FirstBlip" title="A radar for open-source code">
           FirstBlip is a free website that watches{" "}
           {overview.repos > 0 ? overview.repos.toLocaleString("en-US") : "thousands of"} public code
@@ -532,7 +532,7 @@ function Index() {
       </section>
 
       {/* Early Signal + top 5 */}
-      <section className="bg-grid border-b border-border">
+      <section className="reveal bg-grid border-b border-border">
         <div
           className={`${WRAP} grid grid-cols-1 gap-10 py-20 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]`}
         >
@@ -590,7 +590,7 @@ function Index() {
       </section>
 
       {/* Signal labels */}
-      <section className={`${WRAP} py-20`}>
+      <section className={`reveal ${WRAP} py-20`}>
         <Head label="Four labels, plain rules" title="What the radar is saying">
           Every repository carries one label.{" "}
           {counts ? (
@@ -685,7 +685,7 @@ function Index() {
       ) : null}
 
       {/* Fresh launches */}
-      <section className={`${WRAP} py-20`}>
+      <section className={`reveal ${WRAP} py-20`}>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <SectionLabel>Fresh launches · under 30 days old</SectionLabel>
@@ -713,7 +713,7 @@ function Index() {
       </section>
 
       {/* Sectors */}
-      <section className="border-y border-border bg-surface">
+      <section className="reveal border-y border-border bg-surface">
         <div className={`${WRAP} py-20`}>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -770,7 +770,9 @@ function Index() {
       </section>
 
       {/* Dossier */}
-      <section className={`${WRAP} grid grid-cols-1 gap-10 py-20 lg:grid-cols-2 lg:items-center`}>
+      <section
+        className={`reveal ${WRAP} grid grid-cols-1 gap-10 py-20 lg:grid-cols-2 lg:items-center`}
+      >
         <div className="min-w-0">
           <SectionLabel>Every repo gets a dossier</SectionLabel>
           <h2 className={H2}>Past the star count</h2>
@@ -825,7 +827,7 @@ function Index() {
       </section>
 
       {/* Scanner */}
-      <section className="relative overflow-hidden border-y border-border bg-surface">
+      <section className="reveal relative overflow-hidden border-y border-border bg-surface">
         <div className="bg-grid absolute inset-0 opacity-60" />
         <div className={`relative ${WRAP} py-20`}>
           <SectionLabel>Post-quantum scanner · free</SectionLabel>
@@ -857,7 +859,7 @@ function Index() {
       </section>
 
       {/* Authors + community */}
-      <section className={`${WRAP} grid grid-cols-1 gap-6 py-20 md:grid-cols-2`}>
+      <section className={`reveal ${WRAP} grid grid-cols-1 gap-6 py-20 md:grid-cols-2`}>
         <Link
           to="/authors"
           className="group border border-border bg-background p-6 transition-colors hover:border-signal sm:p-10"
@@ -891,7 +893,7 @@ function Index() {
       </section>
 
       {/* Pipeline */}
-      <section className="border-y border-border bg-surface">
+      <section className="reveal border-y border-border bg-surface">
         <div className={`${WRAP} py-20`}>
           <SectionLabel>Six-step telemetry flow</SectionLabel>
           <h2 className={H2}>How a blip gets here</h2>
@@ -911,7 +913,7 @@ function Index() {
       </section>
 
       {/* Language mix + license triage */}
-      <section className={`${WRAP} grid grid-cols-1 gap-12 py-20 md:grid-cols-2`}>
+      <section className={`reveal ${WRAP} grid grid-cols-1 gap-12 py-20 md:grid-cols-2`}>
         <div className="min-w-0">
           <SectionLabel>Language mix</SectionLabel>
           <h2 className="mt-2 font-display text-2xl font-bold uppercase sm:text-3xl">
@@ -952,7 +954,7 @@ function Index() {
       </section>
 
       {/* Fight card + search */}
-      <section className="border-y border-border bg-surface">
+      <section className="reveal border-y border-border bg-surface">
         <div className={`${WRAP} grid grid-cols-1 gap-12 py-20 md:grid-cols-2`}>
           <div className="min-w-0">
             <SectionLabel>Fight card</SectionLabel>
@@ -1003,7 +1005,7 @@ function Index() {
       </section>
 
       {/* Formulas + FAQ */}
-      <section className={`${WRAP} grid grid-cols-1 gap-12 py-20 md:grid-cols-2`}>
+      <section className={`reveal ${WRAP} grid grid-cols-1 gap-12 py-20 md:grid-cols-2`}>
         <div className="min-w-0">
           <SectionLabel>Transparent methodology</SectionLabel>
           <h2 className="mt-2 font-display text-2xl font-bold uppercase sm:text-3xl">
@@ -1048,7 +1050,7 @@ function Index() {
       </section>
 
       {/* CTA */}
-      <section className={WRAP}>
+      <section className={`reveal ${WRAP}`}>
         <div className="border border-signal bg-signal p-8 text-primary-foreground sm:p-14">
           <h2 className="font-display text-4xl font-black uppercase leading-none sm:text-7xl">
             Catch it while it's a blip.

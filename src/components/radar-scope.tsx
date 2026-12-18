@@ -131,6 +131,7 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
             onClick={() => setFrozen((f) => !f)}
             className={cn(
               toggle,
+              "motion-reduce:hidden",
               frozen
                 ? "border-foreground text-foreground"
                 : "border-border text-muted-foreground hover:text-foreground",
@@ -161,7 +162,10 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
           ) : null}
         </ol>
       ) : (
-        <div className="relative isolate mx-auto mt-5 aspect-square w-full max-w-[420px]">
+        <div
+          data-frozen={frozen ? "" : undefined}
+          className="radar-field relative isolate mx-auto mt-5 aspect-square w-full max-w-[420px]"
+        >
           <div className="absolute inset-0 rounded-full border border-signal/30 bg-background/40" />
           {[78, 56, 34, 12].map((size) => (
             <div

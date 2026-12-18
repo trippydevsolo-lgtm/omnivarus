@@ -19,3 +19,9 @@
 - Landing label counts come from the `signal_counts` SQL function (all tracked repos, same rules as `classifySignal`). Why: counts must match the badges and not depend on the 48 loaded rows.
 - Adult-content filter: rules live in `src/lib/adult.ts` (Postgres regex plus exact topics, mirrored in JS and tested in `src/test/adult.test.ts`); public lists chain `ADULT_FILTER` after `flagged = false`, and the screener's `adult` param shows them. Why: the owner wants adult repos out of default lists without a schema change; it is a filter, not a safety rating.
 - Quick answers live in `src/lib/help.ts` (`FAQ`), shared by the Method page `#faq` and the helper (`src/components/help-helper.tsx`, header Help button, `?` key, palette "Quick answers"). Matching is plain word rules with a synonym list, no AI and no network; every entry links a stable `/docs` anchor. Why: the owner wants newcomers who skip the docs to find the honest answer in one step, and one list keeps the two places from drifting.
+
+## Motion
+- Use the tokens in `src/styles.css`: `--ease-out`, `--dur-fast` (150ms), `--dur-base` (240ms).
+- Motion explains a change (opened, moved, arrived). Loops only for live things (radar sweep, top-5 blips, live dots).
+- Every animation must stop under `prefers-reduced-motion: reduce`; JS smooth scrolling must check it too (see BackToTop).
+- `.reveal` on a landing section fades it in with a scroll-driven animation; it is progressive enhancement and never hides content without support.

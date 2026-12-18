@@ -5,6 +5,11 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-18",
+    title: "Calmer, quicker motion",
+    body: "Panels and sheets open faster, buttons share one easing, and home page sections rise in gently as you scroll to them. Freeze on the radar now stops the pulsing top dots as well as the sweep. If your device is set to reduce motion, the scroll effects, pulses and smooth scrolling are all switched off and the Freeze button is hidden because nothing moves.",
+  },
+  {
+    date: "2026-12-18",
     title: "Quick answers helper",
     body: "A Help button in the header (or the ? key) opens quick answers. Type a question in your own words and it finds the matching answer or term, with a link to the full explanation on the Method page. With nothing typed, it shows the questions that fit the page you are on. Search (/) also suggests answers. It matches words with fixed rules, uses no AI, and nothing you type leaves your browser.",
   },

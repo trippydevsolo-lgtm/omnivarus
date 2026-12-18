@@ -250,7 +250,9 @@
     text-decoration: none;
     color: color-mix(in oklab, var(--foreground) 88%, transparent);
     cursor: pointer;
-    transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+    transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out),
+      transform 0.1s var(--ease-out);
   }
   .btn-ghost:hover, .btn-line:hover, .btn-solid:hover, .btn-danger:hover, .chip:hover {
     border-color: var(--signal);
@@ -324,6 +326,36 @@
     flex-shrink: 0;
     background: currentColor;
   }
+}
+
+/* Motion: one easing and two speeds for the whole site. Motion explains a change
+   (something opened, moved or arrived); nothing loops unless it shows something live. */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 240ms;
+}
+
+/* Freeze on the radar stills the sweep and the pulsing top-5 blips together. */
+.radar-field[data-frozen] .blip-pulse { animation-play-state: paused; }
+
+/* Landing sections rise in gently as they scroll into view. Browsers without
+   scroll-driven animations, and anyone who asks for less motion, see them as is. */
+@keyframes reveal-rise {
+  from { opacity: 0.001; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+@media print {
+  .reveal { animation: none !important; }
 }
 
 @keyframes radar-spin {

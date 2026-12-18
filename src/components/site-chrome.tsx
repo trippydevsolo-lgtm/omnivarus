@@ -308,7 +308,8 @@ export function BackToTop() {
       type="button"
       aria-label="Back to top"
       onClick={() => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
         document.getElementById("main-content")?.focus({ preventScroll: true });
       }}
       className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] right-4 z-30 inline-flex size-11 items-center justify-center border border-signal/60 bg-background/90 text-signal backdrop-blur-sm transition-colors hover:bg-signal hover:text-primary-foreground md:bottom-6 md:right-6"

@@ -154,7 +154,10 @@ export function Tile({
       </dt>
       {pending ? (
         <dd className="mt-2 inline-flex items-center gap-2 text-sm text-muted-foreground">
-          <span className="size-1.5 animate-pulse rounded-full bg-signal" aria-hidden="true" />
+          <span
+            className="size-1.5 animate-pulse rounded-full bg-signal motion-reduce:animate-none"
+            aria-hidden="true"
+          />
           Warming up
           <DocsLink to="warming" className="text-[0.65rem]">
             Why?
@@ -238,7 +241,7 @@ export function StateBox({
     >
       {kind === "loading" || kind === "warming" ? (
         <span
-          className="size-1.5 shrink-0 animate-pulse rounded-full bg-signal"
+          className="size-1.5 shrink-0 animate-pulse rounded-full bg-signal motion-reduce:animate-none"
           aria-hidden="true"
         />
       ) : null}
