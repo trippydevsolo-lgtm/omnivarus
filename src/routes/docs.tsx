@@ -234,6 +234,14 @@ const SECTIONS: { id: string; title: string; body: string[]; formula?: string; f
     ],
   },
   {
+    id: "changes",
+    title: "Rule changes",
+    body: [
+      "Every change to a rule, threshold, filter or data source is listed with its date under Method changes on the Changelog page (/changelog#method), so you can tell which rules were in force when a number or a call was made.",
+      "To ask for a correction, a recheck of a malware flag or a removal, use the Takedown and corrections page (/takedown). Flags are never removed for payment or on request alone.",
+    ],
+  },
+  {
     id: "legal",
     title: "Not advice, not an audit",
     body: [

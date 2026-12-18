@@ -26,6 +26,8 @@ const PAGES = [
   { label: "Compare", to: "/compare" },
   { label: "Watchlist", to: "/watchlist" },
   { label: "Methodology", to: "/docs" },
+  { label: "Changelog", to: "/changelog" },
+  { label: "Takedown and corrections", to: "/takedown" },
 ] as const;
 
 export function CommandPalette() {
@@ -78,7 +80,7 @@ export function CommandPalette() {
         <Command shouldFilter={false}>
           <CommandInput value={text} onValueChange={setText} placeholder="Search repos, or type owner/name…" />
           <CommandList>
-            <CommandEmpty>{isFetching ? "Scanning…" : "No contacts match."}</CommandEmpty>
+            <CommandEmpty>{isFetching ? "Scanning…" : "No repositories match."}</CommandEmpty>
             {direct ? (
               <CommandGroup heading="Direct lookup">
                 <CommandItem

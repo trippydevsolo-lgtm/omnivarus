@@ -52,3 +52,4 @@ use the editor.
 ## Shared controls
 
 Buttons, small links and status labels use the shared classes in `src/styles.css`: `btn-solid` (main action), `btn-line` (signal outline), `btn-ghost` (quiet), `btn-danger` (sign out, remove), `chip` / `chip-signal` (small links) and `tag` (status labels). Use these instead of new one-off class lists. The site header in `src/components/site-chrome.tsx` keeps its own compact sizes so `--header-h` stays right.
+- Changelog: a shipped feature adds an entry to `PRODUCT_CHANGES`, and a changed rule, threshold, filter or data source adds one to `METHOD_CHANGES`, in `src/lib/changelog.ts`, in the same change. Why: the owner wants rule changes dated in public.

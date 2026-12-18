@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/trippydevsolo-lgtm/repo-radar-discovery/blob/main/SECURITY.md
+    about: Please report security issues privately, never as a public issue.
+  - name: Method and docs
+    url: https://repo-radar-discovery.lovable.app/docs
+    about: How signals, Calls, the malware guard and Q-Day scores work, and what they don't check.
+  - name: Wrong flag, correction or takedown
+    url: https://repo-radar-discovery.lovable.app/takedown
+    about: Ask for a recheck, a correction or a removal.

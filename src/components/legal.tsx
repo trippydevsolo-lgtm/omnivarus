@@ -8,15 +8,16 @@ export const LEGAL_EMAIL = "trippydevsolo@gmail.com";
 const A = "text-signal underline underline-offset-4";
 
 /** One layout for Terms, Privacy, Cookies and the Disclaimer. */
-export function LegalPage({ title, intro, sections }: { title: string; intro: string; sections: { heading: string; body: ReactNode[] }[] }) {
+export function LegalPage({ title, intro, sections, updated }: { title: string; intro: string; updated?: string; sections: { heading: string; body: ReactNode[] }[] }) {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <PageHeader crumbs={<Breadcrumbs><Link to="/">Radar</Link><span>{title}</span></Breadcrumbs>} label={`Last updated ${LEGAL_UPDATED}`} title={title} intro={intro} />
+      <PageHeader crumbs={<Breadcrumbs><Link to="/">Radar</Link><span>{title}</span></Breadcrumbs>} label={`Last updated ${updated ?? LEGAL_UPDATED}`} title={title} intro={intro} />
       <nav aria-label="Legal pages" className="label-mono mt-6 flex flex-wrap gap-x-5 gap-y-2">
         <Link to="/terms" className={A}>Terms</Link>
         <Link to="/privacy" className={A}>Privacy</Link>
         <Link to="/cookies" className={A}>Cookies</Link>
         <Link to="/disclaimer" className={A}>Disclaimer</Link>
+        <Link to="/takedown" className={A}>Takedown</Link>
       </nav>
       <div className="mt-10 space-y-10">
         {sections.map((s) => (

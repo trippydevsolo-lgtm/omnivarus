@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthorsRouteImport } from './routes/authors'
 import { Route as CallsRouteImport } from './routes/calls'
+import { Route as ChangelogRouteImport } from './routes/changelog'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as CompareRouteImport } from './routes/compare'
 import { Route as CookiesRouteImport } from './routes/cookies'
@@ -25,6 +26,7 @@ import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as ScannerRouteImport } from './routes/scanner'
 import { Route as ScreenerRouteImport } from './routes/screener'
+import { Route as TakedownRouteImport } from './routes/takedown'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WatchlistRouteImport } from './routes/watchlist'
 import { Route as AdminReportsRouteImport } from './routes/admin.reports'
@@ -54,6 +56,11 @@ const AuthorsRoute = AuthorsRouteImport.update({
 const CallsRoute = CallsRouteImport.update({
   id: '/calls',
   path: '/calls',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChangelogRoute = ChangelogRouteImport.update({
+  id: '/changelog',
+  path: '/changelog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CommunityRoute = CommunityRouteImport.update({
@@ -116,6 +123,11 @@ const ScreenerRoute = ScreenerRouteImport.update({
   path: '/screener',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TakedownRoute = TakedownRouteImport.update({
+  id: '/takedown',
+  path: '/takedown',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TermsRoute = TermsRouteImport.update({
   id: '/terms',
   path: '/terms',
@@ -172,6 +184,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/authors': typeof AuthorsRoute
   '/calls': typeof CallsRoute
+  '/changelog': typeof ChangelogRoute
   '/community': typeof CommunityRoute
   '/compare': typeof CompareRoute
   '/cookies': typeof CookiesRoute
@@ -184,6 +197,7 @@ export interface FileRoutesByFullPath {
   '/roadmap': typeof RoadmapRoute
   '/scanner': typeof ScannerRoute
   '/screener': typeof ScreenerRoute
+  '/takedown': typeof TakedownRoute
   '/terms': typeof TermsRoute
   '/watchlist': typeof WatchlistRoute
   '/admin/reports': typeof AdminReportsRoute
@@ -200,6 +214,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/authors': typeof AuthorsRoute
   '/calls': typeof CallsRoute
+  '/changelog': typeof ChangelogRoute
   '/community': typeof CommunityRoute
   '/compare': typeof CompareRoute
   '/cookies': typeof CookiesRoute
@@ -212,6 +227,7 @@ export interface FileRoutesByTo {
   '/roadmap': typeof RoadmapRoute
   '/scanner': typeof ScannerRoute
   '/screener': typeof ScreenerRoute
+  '/takedown': typeof TakedownRoute
   '/terms': typeof TermsRoute
   '/watchlist': typeof WatchlistRoute
   '/admin/reports': typeof AdminReportsRoute
@@ -229,6 +245,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/authors': typeof AuthorsRoute
   '/calls': typeof CallsRoute
+  '/changelog': typeof ChangelogRoute
   '/community': typeof CommunityRoute
   '/compare': typeof CompareRoute
   '/cookies': typeof CookiesRoute
@@ -241,6 +258,7 @@ export interface FileRoutesById {
   '/roadmap': typeof RoadmapRoute
   '/scanner': typeof ScannerRoute
   '/screener': typeof ScreenerRoute
+  '/takedown': typeof TakedownRoute
   '/terms': typeof TermsRoute
   '/watchlist': typeof WatchlistRoute
   '/admin/reports': typeof AdminReportsRoute
@@ -259,6 +277,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/authors'
     | '/calls'
+    | '/changelog'
     | '/community'
     | '/compare'
     | '/cookies'
@@ -271,6 +290,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/scanner'
     | '/screener'
+    | '/takedown'
     | '/terms'
     | '/watchlist'
     | '/admin/reports'
@@ -287,6 +307,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/authors'
     | '/calls'
+    | '/changelog'
     | '/community'
     | '/compare'
     | '/cookies'
@@ -299,6 +320,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/scanner'
     | '/screener'
+    | '/takedown'
     | '/terms'
     | '/watchlist'
     | '/admin/reports'
@@ -315,6 +337,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/authors'
     | '/calls'
+    | '/changelog'
     | '/community'
     | '/compare'
     | '/cookies'
@@ -327,6 +350,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/scanner'
     | '/screener'
+    | '/takedown'
     | '/terms'
     | '/watchlist'
     | '/admin/reports'
@@ -344,6 +368,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   AuthorsRoute: typeof AuthorsRoute
   CallsRoute: typeof CallsRoute
+  ChangelogRoute: typeof ChangelogRoute
   CommunityRoute: typeof CommunityRoute
   CompareRoute: typeof CompareRoute
   CookiesRoute: typeof CookiesRoute
@@ -356,6 +381,7 @@ export interface RootRouteChildren {
   RoadmapRoute: typeof RoadmapRoute
   ScannerRoute: typeof ScannerRoute
   ScreenerRoute: typeof ScreenerRoute
+  TakedownRoute: typeof TakedownRoute
   TermsRoute: typeof TermsRoute
   WatchlistRoute: typeof WatchlistRoute
   AdminReportsRoute: typeof AdminReportsRoute
@@ -396,6 +422,13 @@ declare module '@tanstack/react-router' {
       path: '/calls'
       fullPath: '/calls'
       preLoaderRoute: typeof CallsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/changelog': {
+      id: '/changelog'
+      path: '/changelog'
+      fullPath: '/changelog'
+      preLoaderRoute: typeof ChangelogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/community': {
@@ -482,6 +515,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ScreenerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/takedown': {
+      id: '/takedown'
+      path: '/takedown'
+      fullPath: '/takedown'
+      preLoaderRoute: typeof TakedownRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/terms': {
       id: '/terms'
       path: '/terms'
@@ -560,6 +600,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   AuthorsRoute: AuthorsRoute,
   CallsRoute: CallsRoute,
+  ChangelogRoute: ChangelogRoute,
   CommunityRoute: CommunityRoute,
   CompareRoute: CompareRoute,
   CookiesRoute: CookiesRoute,
@@ -572,6 +613,7 @@ const rootRouteChildren: RootRouteChildren = {
   RoadmapRoute: RoadmapRoute,
   ScannerRoute: ScannerRoute,
   ScreenerRoute: ScreenerRoute,
+  TakedownRoute: TakedownRoute,
   TermsRoute: TermsRoute,
   WatchlistRoute: WatchlistRoute,
   AdminReportsRoute: AdminReportsRoute,

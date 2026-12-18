@@ -1,0 +1,30 @@
+name: Bug report
+description: Something on FirstBlip is broken or shows the wrong thing.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Security problems go to the address in SECURITY.md, not here. A wrong malware flag goes to the takedown page."
+  - type: input
+    id: page
+    attributes:
+      label: Page link
+      placeholder: https://repo-radar-discovery.lovable.app/...
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: e.g. Android phone, Chrome
+  - type: dropdown
+    id: signed-in
+    attributes:
+      label: Were you signed in?
+      options: ["Yes", "No", "Not sure"]

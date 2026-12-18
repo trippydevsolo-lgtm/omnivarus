@@ -1,0 +1,13 @@
+name: Feature idea
+description: Suggest something for FirstBlip.
+labels: [idea]
+body:
+  - type: markdown
+    attributes:
+      value: "You can also suggest and upvote ideas on the Roadmap page: https://repo-radar-discovery.lovable.app/roadmap. Paid rankings, paid call placement and removing malware flags are never accepted."
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like, and what would it help you do?
+    validations:
+      required: true

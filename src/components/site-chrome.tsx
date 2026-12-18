@@ -305,6 +305,7 @@ export function SiteFooter() {
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
             <li><Link to="/docs" className="hover:text-foreground">Methodology</Link></li>
             <li><Link to="/roadmap" className="hover:text-foreground">Roadmap</Link></li>
+            <li><Link to="/changelog" className="hover:text-foreground">Changelog</Link></li>
             <li><Link to="/roadmap" hash="community" className="hover:text-foreground">Suggest a feature</Link></li>
             <li><Link to="/docs" hash="limitations" className="hover:text-foreground">Limitations</Link></li>
             <li><Link to="/profile" className="hover:text-foreground">Your profile</Link></li>
@@ -315,6 +316,7 @@ export function SiteFooter() {
             <li><Link to="/privacy" className="hover:text-foreground">Privacy policy</Link></li>
             <li><Link to="/cookies" className="hover:text-foreground">Cookie policy</Link></li>
             <li><Link to="/disclaimer" className="hover:text-foreground">Disclaimer</Link></li>
+            <li><Link to="/takedown" className="hover:text-foreground">Takedown and corrections</Link></li>
           </ul>
         </div>
       </div>
