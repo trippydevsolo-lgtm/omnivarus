@@ -26,11 +26,14 @@ import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as ScannerRouteImport } from './routes/scanner'
 import { Route as ScreenerRouteImport } from './routes/screener'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TakedownRouteImport } from './routes/takedown'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WatchlistRouteImport } from './routes/watchlist'
 import { Route as AdminReportsRouteImport } from './routes/admin.reports'
 import { Route as AuthorLoginRouteImport } from './routes/author.$login'
+import { Route as FeedsCallsDotxmlRouteImport } from './routes/feeds.calls[.]xml'
+import { Route as FeedsChangelogDotxmlRouteImport } from './routes/feeds.changelog[.]xml'
 import { Route as QdayIndexRouteImport } from './routes/qday.index'
 import { Route as QdayLeaderboardRouteImport } from './routes/qday.leaderboard'
 import { Route as SectorNameRouteImport } from './routes/sector.$name'
@@ -123,6 +126,11 @@ const ScreenerRoute = ScreenerRouteImport.update({
   path: '/screener',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TakedownRoute = TakedownRouteImport.update({
   id: '/takedown',
   path: '/takedown',
@@ -146,6 +154,16 @@ const AdminReportsRoute = AdminReportsRouteImport.update({
 const AuthorLoginRoute = AuthorLoginRouteImport.update({
   id: '/author/$login',
   path: '/author/$login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FeedsCallsDotxmlRoute = FeedsCallsDotxmlRouteImport.update({
+  id: '/feeds/calls.xml',
+  path: '/feeds/calls.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FeedsChangelogDotxmlRoute = FeedsChangelogDotxmlRouteImport.update({
+  id: '/feeds/changelog.xml',
+  path: '/feeds/changelog.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const QdayIndexRoute = QdayIndexRouteImport.update({
@@ -197,11 +215,14 @@ export interface FileRoutesByFullPath {
   '/roadmap': typeof RoadmapRoute
   '/scanner': typeof ScannerRoute
   '/screener': typeof ScreenerRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/takedown': typeof TakedownRoute
   '/terms': typeof TermsRoute
   '/watchlist': typeof WatchlistRoute
   '/admin/reports': typeof AdminReportsRoute
   '/author/$login': typeof AuthorLoginRoute
+  '/feeds/calls.xml': typeof FeedsCallsDotxmlRoute
+  '/feeds/changelog.xml': typeof FeedsChangelogDotxmlRoute
   '/qday/leaderboard': typeof QdayLeaderboardRoute
   '/sector/$name': typeof SectorNameRoute
   '/qday/': typeof QdayIndexRoute
@@ -227,11 +248,14 @@ export interface FileRoutesByTo {
   '/roadmap': typeof RoadmapRoute
   '/scanner': typeof ScannerRoute
   '/screener': typeof ScreenerRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/takedown': typeof TakedownRoute
   '/terms': typeof TermsRoute
   '/watchlist': typeof WatchlistRoute
   '/admin/reports': typeof AdminReportsRoute
   '/author/$login': typeof AuthorLoginRoute
+  '/feeds/calls.xml': typeof FeedsCallsDotxmlRoute
+  '/feeds/changelog.xml': typeof FeedsChangelogDotxmlRoute
   '/qday/leaderboard': typeof QdayLeaderboardRoute
   '/sector/$name': typeof SectorNameRoute
   '/qday': typeof QdayIndexRoute
@@ -258,11 +282,14 @@ export interface FileRoutesById {
   '/roadmap': typeof RoadmapRoute
   '/scanner': typeof ScannerRoute
   '/screener': typeof ScreenerRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/takedown': typeof TakedownRoute
   '/terms': typeof TermsRoute
   '/watchlist': typeof WatchlistRoute
   '/admin/reports': typeof AdminReportsRoute
   '/author/$login': typeof AuthorLoginRoute
+  '/feeds/calls.xml': typeof FeedsCallsDotxmlRoute
+  '/feeds/changelog.xml': typeof FeedsChangelogDotxmlRoute
   '/qday/leaderboard': typeof QdayLeaderboardRoute
   '/sector/$name': typeof SectorNameRoute
   '/qday/': typeof QdayIndexRoute
@@ -290,11 +317,14 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/scanner'
     | '/screener'
+    | '/sitemap.xml'
     | '/takedown'
     | '/terms'
     | '/watchlist'
     | '/admin/reports'
     | '/author/$login'
+    | '/feeds/calls.xml'
+    | '/feeds/changelog.xml'
     | '/qday/leaderboard'
     | '/sector/$name'
     | '/qday/'
@@ -320,11 +350,14 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/scanner'
     | '/screener'
+    | '/sitemap.xml'
     | '/takedown'
     | '/terms'
     | '/watchlist'
     | '/admin/reports'
     | '/author/$login'
+    | '/feeds/calls.xml'
+    | '/feeds/changelog.xml'
     | '/qday/leaderboard'
     | '/sector/$name'
     | '/qday'
@@ -350,11 +383,14 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/scanner'
     | '/screener'
+    | '/sitemap.xml'
     | '/takedown'
     | '/terms'
     | '/watchlist'
     | '/admin/reports'
     | '/author/$login'
+    | '/feeds/calls.xml'
+    | '/feeds/changelog.xml'
     | '/qday/leaderboard'
     | '/sector/$name'
     | '/qday/'
@@ -381,11 +417,14 @@ export interface RootRouteChildren {
   RoadmapRoute: typeof RoadmapRoute
   ScannerRoute: typeof ScannerRoute
   ScreenerRoute: typeof ScreenerRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TakedownRoute: typeof TakedownRoute
   TermsRoute: typeof TermsRoute
   WatchlistRoute: typeof WatchlistRoute
   AdminReportsRoute: typeof AdminReportsRoute
   AuthorLoginRoute: typeof AuthorLoginRoute
+  FeedsCallsDotxmlRoute: typeof FeedsCallsDotxmlRoute
+  FeedsChangelogDotxmlRoute: typeof FeedsChangelogDotxmlRoute
   QdayLeaderboardRoute: typeof QdayLeaderboardRoute
   SectorNameRoute: typeof SectorNameRoute
   QdayIndexRoute: typeof QdayIndexRoute
@@ -515,6 +554,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ScreenerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/takedown': {
       id: '/takedown'
       path: '/takedown'
@@ -548,6 +594,20 @@ declare module '@tanstack/react-router' {
       path: '/author/$login'
       fullPath: '/author/$login'
       preLoaderRoute: typeof AuthorLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/feeds/calls.xml': {
+      id: '/feeds/calls.xml'
+      path: '/feeds/calls.xml'
+      fullPath: '/feeds/calls.xml'
+      preLoaderRoute: typeof FeedsCallsDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/feeds/changelog.xml': {
+      id: '/feeds/changelog.xml'
+      path: '/feeds/changelog.xml'
+      fullPath: '/feeds/changelog.xml'
+      preLoaderRoute: typeof FeedsChangelogDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/qday/': {
@@ -613,11 +673,14 @@ const rootRouteChildren: RootRouteChildren = {
   RoadmapRoute: RoadmapRoute,
   ScannerRoute: ScannerRoute,
   ScreenerRoute: ScreenerRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TakedownRoute: TakedownRoute,
   TermsRoute: TermsRoute,
   WatchlistRoute: WatchlistRoute,
   AdminReportsRoute: AdminReportsRoute,
   AuthorLoginRoute: AuthorLoginRoute,
+  FeedsCallsDotxmlRoute: FeedsCallsDotxmlRoute,
+  FeedsChangelogDotxmlRoute: FeedsChangelogDotxmlRoute,
   QdayLeaderboardRoute: QdayLeaderboardRoute,
   SectorNameRoute: SectorNameRoute,
   QdayIndexRoute: QdayIndexRoute,

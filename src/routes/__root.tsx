@@ -94,6 +94,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:description", content: "FirstBlip sweeps 23 developer sectors on GitHub, measures star velocity and momentum, and surfaces breakout open-source repos early." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "theme-color", content: "#000000" },
+      { name: "apple-mobile-web-app-title", content: "FirstBlip" },
     ],
     links: [
       {
@@ -101,6 +103,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png" },
+      { rel: "alternate", type: "application/rss+xml", title: "FirstBlip changelog", href: "/feeds/changelog.xml" },
+      { rel: "alternate", type: "application/rss+xml", title: "FirstBlip: Called it", href: "/feeds/calls.xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -153,6 +159,13 @@ function RootComponent() {
     });
     return () => sub.subscription.unsubscribe();
   }, [router, queryClient]);
+
+  // Installable app: the service worker only adds an offline page and never caches data.
+  // Skipped in development and inside the editor preview frame.
+  useEffect(() => {
+    if (!import.meta.env.PROD || !("serviceWorker" in navigator) || window.self !== window.top) return;
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  }, []);
 
   // Remember the last page that isn't /auth, so signing in returns there (read in auth.tsx).
   useEffect(() => {

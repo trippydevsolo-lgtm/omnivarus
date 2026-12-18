@@ -52,6 +52,8 @@ function Changelog() {
         <a href="#whats-new" className={A}>What's new</a>
         <a href="#method" className={A}>Method changes</a>
         <Link to="/roadmap" className={A}>What's next</Link>
+        <a href="/feeds/changelog.xml" className={A}>RSS: changelog</a>
+        <a href="/feeds/calls.xml" className={A}>RSS: calls</a>
       </nav>
       <section id="whats-new" className="mt-12 scroll-mt-[calc(var(--header-h)+2rem)] border-t border-border pt-8">
         <h2 className="font-display text-2xl font-bold">What's new</h2>

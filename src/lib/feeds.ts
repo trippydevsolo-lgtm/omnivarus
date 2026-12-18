@@ -1,0 +1,46 @@
+// Shared helpers for the sitemap and RSS feeds.
+export const xmlEsc = (s: string) =>
+  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]!);
+
+export const originOf = (request: Request) => new URL(request.url).origin;
+
+export const repoPath = (fullName: string) =>
+  `/repo/${fullName.split("/").map(encodeURIComponent).join("/")}`;
+
+export function xmlResponse(body: string, type: "application/xml" | "application/rss+xml") {
+  return new Response(body, {
+    headers: { "content-type": `${type}; charset=utf-8`, "cache-control": "public, max-age=900" },
+  });
+}
+
+export function rss({ origin, path, title, description, items }: {
+  origin: string;
+  path: string;
+  title: string;
+  description: string;
+  items: { title: string; link: string; guid: string; date: string; body: string; category?: string }[];
+}) {
+  const latest = items[0]?.date ?? new Date().toISOString();
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>${xmlEsc(title)}</title>
+<link>${origin}/</link>
+<description>${xmlEsc(description)}</description>
+<language>en</language>
+<lastBuildDate>${new Date(latest).toUTCString()}</lastBuildDate>
+<atom:link href="${origin}${path}" rel="self" type="application/rss+xml"/>
+${items
+  .map(
+    (i) => `<item>
+<title>${xmlEsc(i.title)}</title>
+<link>${xmlEsc(i.link)}</link>
+<guid isPermaLink="false">${xmlEsc(i.guid)}</guid>
+<pubDate>${new Date(i.date).toUTCString()}</pubDate>${i.category ? `\n<category>${xmlEsc(i.category)}</category>` : ""}
+<description>${xmlEsc(i.body)}</description>
+</item>`,
+  )
+  .join("\n")}
+</channel>
+</rss>`;
+}

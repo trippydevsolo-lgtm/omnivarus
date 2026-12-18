@@ -242,6 +242,15 @@ const SECTIONS: { id: string; title: string; body: string[]; formula?: string; f
     ],
   },
   {
+    id: "feeds",
+    title: "Feeds, sitemap and the app",
+    body: [
+      "Two RSS feeds follow FirstBlip without an account: the changelog (/feeds/changelog.xml) and calls (/feeds/calls.xml). The calls feed lists the 50 newest calls with their 7-day and 30-day results once they are in, and leaves out repos flagged since their call.",
+      "The sitemap (/sitemap.xml) lists public pages, sectors and up to 2,000 tracked repos by momentum, without flagged or likely adult-content repos. Sign-in, profile, watchlist and admin pages are left out.",
+      "FirstBlip can be installed as an app from your browser menu (Install app, or Add to Home Screen on iPhone). The app stores no repository data offline: without a connection it shows an offline page, and every number loads live when you are back.",
+    ],
+  },
+  {
     id: "legal",
     title: "Not advice, not an audit",
     body: [
