@@ -119,6 +119,6 @@ export async function runScan(owner: string, name: string): Promise<ScanOutcome>
     .upsert({ repo_id: repo.id, full_name: full, score, result: result as unknown as NonNullable<Json>, scanned_at: scannedAt });
   if (error) console.error("Saving scan failed", error.message);
   // Malware flags stay public: a dependency on a listed malicious package flags the repo straight away.
-  if ((vulnerablePackages?.malicious ?? 0) > 0) await saveFlags(repo.id, repo.flag_reasons, flagsFor(repo, repo.details, vulnerablePackages?.malicious ?? 0));
+  if ((vulnerablePackages?.malicious ?? 0) > 0) await saveFlags(repo.id, repo.flag_reasons, flagsFor(repo, repo.details, vulnerablePackages?.malicious ?? 0), { fullName: repo.full_name, source: "Dependency scan (OSV malicious-packages list)" });
   return { status: "done", score, result, scannedAt, fullName: full };
 }

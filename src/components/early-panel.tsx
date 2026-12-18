@@ -1,7 +1,7 @@
 // The Early Signal block on a dossier: score (or warming-up state), direction, confidence and the evidence behind it.
 import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react";
 
-import { InfoTip, Panel, StateBox } from "@/components/kit";
+import { DocsLink, InfoTip, Panel, StateBox } from "@/components/kit";
 import { PARTS, WARMUP_DAYS, earlyView, type Parts } from "@/lib/early";
 import { cn } from "@/lib/utils";
 
@@ -61,6 +61,7 @@ export function EarlyPanel({ repo, parts }: {
           );
         })}
       </ul>
+      <DocsLink to="early-signal" className="mt-3" />
     </Panel>
   );
 }

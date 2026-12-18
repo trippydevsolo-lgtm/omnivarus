@@ -67,3 +67,66 @@ describe("running hit rate", () => {
     expect(firstCallDay(null)).toBeNull();
   });
 });
+
+import { isEstablished, isHidden } from "@/lib/guard";
+import { isPublicRepo } from "@/lib/visibility";
+
+describe("malware guard: key tools and the needs-review state", () => {
+  // Regression: googleapis/php-jwt was flagged and hidden because its README example uses ssh-keygen.
+  const phpJwtReadme = [
+    "PHP-JWT: a simple library to encode and decode JSON Web Tokens (JWT) in PHP, conforming to RFC 7519.",
+    "Example with a passphrase:",
+    "// Your private key file with passphrase. Can be generated with \"ssh-keygen -t rsa -m pem\"",
+    "$privateKeyFile = '/path/to/key-with-passphrase.pem';",
+    "// Public key can be generated with \"ssh-keygen -t ed25519\" or openssl genrsa -out private.pem 2048",
+  ].join("\n");
+  const phpJwt = {
+    description: "PHP package for JWT",
+    topics: ["jwt", "php"],
+    root: [{ path: "src", type: "dir" as const }, { path: "tests", type: "dir" as const }, { path: "composer.json", type: "file" as const }, { path: "LICENSE", type: "file" as const }, { path: "README.md", type: "file" as const }],
+    gain24h: 3,
+    ownerAgeDays: 3900,
+    commits90d: 6,
+    repoAgeDays: 4200,
+  };
+
+  it("does not flag googleapis/php-jwt for its ssh-keygen example", () => {
+    expect(textHits(phpJwtReadme)).toEqual([]);
+    expect(guardFlags({ ...phpJwt, readmeHits: textHits(phpJwtReadme) })).toEqual([]);
+  });
+
+  it("exempts standard key-generation commands and still catches a real keygen offer", () => {
+    for (const cmd of ["ssh-keygen -t ed25519", "openssl genrsa -out key.pem 4096", "gpg --gen-key", "gpg --full-generate-key", "age-keygen -o key.txt", "wg genkey", "keytool -genkeypair"]) {
+      expect(textHits(`Create a key with ${cmd} first.`)).toEqual([]);
+    }
+    expect(textHits("Photoshop 2026 keygen download")).toEqual(["text-crack"]);
+    expect(textHits("Run ssh-keygen, then grab the Photoshop keygen")).toEqual(["text-crack"]);
+  });
+
+  it("shows Needs review, not a flag, when README wording is the only signal on an established repo", () => {
+    const flags = guardFlags({ ...phpJwt, readmeHits: ["text-crack"] });
+    expect(flags.map((f) => [f.id, f.level])).toEqual([["readme-crack", "review"]]);
+    expect(isHidden(flags)).toBe(false);
+  });
+
+  it("still flags and hides when the repo is not established or another check fires", () => {
+    expect(isHidden(guardFlags({ ...phpJwt, ownerAgeDays: 200, readmeHits: ["text-crack"] }))).toBe(true);
+    expect(isHidden(guardFlags({ ...phpJwt, commits90d: 1, repoAgeDays: 40, readmeHits: ["text-crack"] }))).toBe(true);
+    expect(isHidden(guardFlags({ ...phpJwt, root: [...phpJwt.root, { path: "Setup.exe", type: "file" }], readmeHits: ["text-crack"] }))).toBe(true);
+    expect(isHidden(guardFlags({ ...phpJwt, description: "Photoshop cracked", readmeHits: ["text-crack"] }))).toBe(true);
+    expect(isHidden(guardFlags({ ...phpJwt, maliciousDeps: 1, readmeHits: ["text-crack"] }))).toBe(true);
+    expect(isEstablished({ ...phpJwt, root: [] })).toBe(false);
+  });
+});
+
+describe("private repos", () => {
+  it("accepts only repos GitHub explicitly marks public", () => {
+    expect(isPublicRepo({ private: false })).toBe(true);
+    expect(isPublicRepo({ private: false, visibility: "public" })).toBe(true);
+    // Regression: the owner's own private repo was stored because nothing read the flag.
+    expect(isPublicRepo({ private: true, visibility: "private" })).toBe(false);
+    expect(isPublicRepo({ private: false, visibility: "internal" })).toBe(false);
+    expect(isPublicRepo({})).toBe(false);
+    expect(isPublicRepo(null)).toBe(false);
+  });
+});

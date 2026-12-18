@@ -3,7 +3,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
 import { FollowButton } from "@/components/follow-button";
-import { Breadcrumbs, PageHeader, Panel, StateBox, Tile, TileGrid } from "@/components/kit";
+import { DocsLink, Breadcrumbs, PageHeader, Panel, StateBox, Tile, TileGrid } from "@/components/kit";
 import { RepoLine, SectionLabel, SectorChip } from "@/components/repo-bits";
 import { authorQuery } from "@/lib/radar.queries";
 import { formatCompact } from "@/lib/signals";
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/author/$login")({
       : { meta: [{ title: `${params.login} — FirstBlip` }, { name: "robots", content: "noindex" }] },
   component: AuthorPage,
   errorComponent: () => (
-    <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6"><StateBox kind="error">This author could not load. Try again shortly.</StateBox></div>
+    <div className="mx-auto max-w-[100rem] px-4 py-24 sm:px-6"><StateBox kind="error">This author could not load. Try again shortly.</StateBox></div>
   ),
   notFoundComponent: NoAuthor,
 });
@@ -106,6 +106,7 @@ function AuthorPage() {
           <dd className="mt-1 text-xs text-muted-foreground">{author.followers !== null ? "Read from GitHub. Not counted in Followers trending." : "Not read from GitHub yet."}</dd>
         </div>
       </dl>
+      <DocsLink to="builders" className="mt-2">How follower counts work / why the two numbers differ</DocsLink>
 
       {launches.length > 0 ? (
         <div className="mt-12">

@@ -65,7 +65,7 @@ export const Route = createFileRoute("/compare")({
   }),
   component: Compare,
   errorComponent: () => (
-    <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6"><StateBox kind="error">The comparison could not load. Try again shortly.</StateBox></div>
+    <div className="mx-auto max-w-[100rem] px-4 py-24 sm:px-6"><StateBox kind="error">The comparison could not load. Try again shortly.</StateBox></div>
   ),
   notFoundComponent: () => null,
 });
@@ -323,7 +323,7 @@ function Compare() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
       <PageHeader
         crumbs={<Breadcrumbs><Link to="/">Radar</Link><span>Compare</span></Breadcrumbs>}
         label="Head-to-head"

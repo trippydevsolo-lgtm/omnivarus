@@ -75,6 +75,16 @@ export const GLOSSARY = {
     body: "The mean momentum score of every tracked repo in this sector. It shows whether the whole sector is heating up, not just one repo.",
     anchor: "momentum",
   },
+  needsReview: {
+    title: "Needs review",
+    body: "One wording check matched this repo's README, and nothing else did. Because the repo is established (an owner account and history over a year old, no installers), it stays listed and is only marked for a closer look. The guard reads wording, not code.",
+    anchor: "malware-guard",
+  },
+  guard: {
+    title: "Malware guard",
+    body: "Automatic checks on wording, top-level file names of near-empty repos, star spikes on brand-new accounts and known-malicious dependencies. It does not read or run the source code. A flag is a warning, not proof.",
+    anchor: "malware-guard",
+  },
 } as const;
 
 export type GlossaryKey = keyof typeof GLOSSARY;

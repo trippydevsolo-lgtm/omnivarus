@@ -107,6 +107,13 @@ export type Database = {
             referencedRelation: "repos"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "early_history_repo_id_fkey"
+            columns: ["repo_id"]
+            isOneToOne: false
+            referencedRelation: "repos_visible"
+            referencedColumns: ["id"]
+          },
         ]
       }
       feature_requests: {
@@ -162,6 +169,34 @@ export type Database = {
           created_at?: string
           login?: string
           user_id?: string
+        }
+        Relationships: []
+      }
+      guard_log: {
+        Row: {
+          action: string
+          created_at: string
+          full_name: string | null
+          id: number
+          reason: string
+          repo_id: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          created_at?: string
+          full_name?: string | null
+          id?: never
+          reason: string
+          repo_id?: number | null
+        }
+        Update: {
+          action?: string
+          created_at?: string
+          full_name?: string | null
+          id?: never
+          reason?: string
+          repo_id?: number | null
         }
         Relationships: []
       }
@@ -243,6 +278,13 @@ export type Database = {
             referencedRelation: "repos"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "pq_scans_repo_id_fkey"
+            columns: ["repo_id"]
+            isOneToOne: true
+            referencedRelation: "repos_visible"
+            referencedColumns: ["id"]
+          },
         ]
       }
       radar_state: {
@@ -319,32 +361,48 @@ export type Database = {
             referencedRelation: "repos"
             referencedColumns: ["id"]
           },
+          {
+            foreignKeyName: "repo_builders_repo_id_fkey"
+            columns: ["repo_id"]
+            isOneToOne: false
+            referencedRelation: "repos_visible"
+            referencedColumns: ["id"]
+          },
         ]
       }
       repo_reports: {
         Row: {
+          admin_note: string | null
           created_at: string
           full_name: string
           id: string
           reason: string
           repo_id: number
+          reviewed_at: string | null
+          status: string
           user_id: string
         }
         ComputedFields: never
         Insert: {
+          admin_note?: string | null
           created_at?: string
           full_name: string
           id?: string
           reason: string
           repo_id: number
+          reviewed_at?: string | null
+          status?: string
           user_id?: string
         }
         Update: {
+          admin_note?: string | null
           created_at?: string
           full_name?: string
           id?: string
           reason?: string
           repo_id?: number
+          reviewed_at?: string | null
+          status?: string
           user_id?: string
         }
         Relationships: [
@@ -353,6 +411,13 @@ export type Database = {
             columns: ["repo_id"]
             isOneToOne: false
             referencedRelation: "repos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "repo_reports_repo_id_fkey"
+            columns: ["repo_id"]
+            isOneToOne: false
+            referencedRelation: "repos_visible"
             referencedColumns: ["id"]
           },
         ]
@@ -383,6 +448,13 @@ export type Database = {
             columns: ["repo_id"]
             isOneToOne: false
             referencedRelation: "repos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "repo_snapshots_repo_id_fkey"
+            columns: ["repo_id"]
+            isOneToOne: false
+            referencedRelation: "repos_visible"
             referencedColumns: ["id"]
           },
         ]
@@ -651,7 +723,136 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      repos_visible: {
+        Row: {
+          archived: boolean | null
+          avatar_url: string | null
+          description: string | null
+          details: Json | null
+          details_fetched_at: string | null
+          early_at: string | null
+          early_conf: number | null
+          early_days: number | null
+          early_parts: Json | null
+          early_prev: number | null
+          early_score: number | null
+          ext: Json | null
+          ext_at: string | null
+          fetched_at: string | null
+          flag_reasons: Json | null
+          flagged: boolean | null
+          forks: number | null
+          found_by: string | null
+          full_name: string | null
+          gain_24h: number | null
+          homepage: string | null
+          id: number | null
+          language: string | null
+          license: string | null
+          momentum: number | null
+          name: string | null
+          open_issues: number | null
+          owner: string | null
+          pushed_at: string | null
+          repo_created_at: string | null
+          sector: string | null
+          stars: number | null
+          stars_per_day: number | null
+          topics: string[] | null
+          v1h: number | null
+          v1h_measured: boolean | null
+          v24h: number | null
+          v24h_measured: boolean | null
+          v7d: number | null
+          v7d_measured: boolean | null
+        }
+        ComputedFields: never
+        Insert: {
+          archived?: boolean | null
+          avatar_url?: string | null
+          description?: string | null
+          details?: Json | null
+          details_fetched_at?: string | null
+          early_at?: string | null
+          early_conf?: number | null
+          early_days?: number | null
+          early_parts?: Json | null
+          early_prev?: number | null
+          early_score?: number | null
+          ext?: Json | null
+          ext_at?: string | null
+          fetched_at?: string | null
+          flag_reasons?: Json | null
+          flagged?: boolean | null
+          forks?: number | null
+          found_by?: string | null
+          full_name?: string | null
+          gain_24h?: number | null
+          homepage?: string | null
+          id?: number | null
+          language?: string | null
+          license?: string | null
+          momentum?: number | null
+          name?: string | null
+          open_issues?: number | null
+          owner?: string | null
+          pushed_at?: string | null
+          repo_created_at?: string | null
+          sector?: string | null
+          stars?: number | null
+          stars_per_day?: number | null
+          topics?: string[] | null
+          v1h?: number | null
+          v1h_measured?: boolean | null
+          v24h?: number | null
+          v24h_measured?: boolean | null
+          v7d?: number | null
+          v7d_measured?: boolean | null
+        }
+        Update: {
+          archived?: boolean | null
+          avatar_url?: string | null
+          description?: string | null
+          details?: Json | null
+          details_fetched_at?: string | null
+          early_at?: string | null
+          early_conf?: number | null
+          early_days?: number | null
+          early_parts?: Json | null
+          early_prev?: number | null
+          early_score?: number | null
+          ext?: Json | null
+          ext_at?: string | null
+          fetched_at?: string | null
+          flag_reasons?: Json | null
+          flagged?: boolean | null
+          forks?: number | null
+          found_by?: string | null
+          full_name?: string | null
+          gain_24h?: number | null
+          homepage?: string | null
+          id?: number | null
+          language?: string | null
+          license?: string | null
+          momentum?: number | null
+          name?: string | null
+          open_issues?: number | null
+          owner?: string | null
+          pushed_at?: string | null
+          repo_created_at?: string | null
+          sector?: string | null
+          stars?: number | null
+          stars_per_day?: number | null
+          topics?: string[] | null
+          v1h?: number | null
+          v1h_measured?: boolean | null
+          v24h?: number | null
+          v24h_measured?: boolean | null
+          v7d?: number | null
+          v7d_measured?: boolean | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       builder_graph: { Args: { max_builders?: number }; Returns: Json }

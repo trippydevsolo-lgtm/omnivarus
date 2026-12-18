@@ -1,7 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { Breadcrumbs, PageHeader, Panel, StateBox, T, Tile, TileGrid } from "@/components/kit";
+import { DocsLink, Breadcrumbs, PageHeader, Panel, StateBox, T, Tile, TileGrid } from "@/components/kit";
 import { pqGrade } from "@/lib/pq";
 import { boardQuery } from "@/lib/pq.queries";
 import { KIND_LABEL, MIN_GROUP, groupReadiness } from "@/lib/qday";
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/qday/leaderboard")({
   }),
   component: Leaderboard,
   errorComponent: () => (
-    <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6"><StateBox kind="error">The leaderboard could not load. Try again shortly.</StateBox></div>
+    <div className="mx-auto max-w-[100rem] px-4 py-24 sm:px-6"><StateBox kind="error">The leaderboard could not load. Try again shortly.</StateBox></div>
   ),
   notFoundComponent: () => null,
 });
@@ -65,7 +65,7 @@ function Leaderboard() {
   const byKind = groupReadiness(data.map((r) => ({ key: KIND_LABEL[r.kind], score: r.score })));
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
       <PageHeader
         crumbs={<Breadcrumbs><Link to="/">Radar</Link><Link to="/qday">Q-Day clock</Link><span>Leaderboard</span></Breadcrumbs>}
         label="Who is ready for Q-Day"
@@ -74,7 +74,7 @@ function Leaderboard() {
       />
       <p className="mt-6 border border-warn/50 p-4 text-sm text-muted-foreground">
         <span className="label-mono text-warn">First-pass reading, not a security audit. </span>
-        The scanner looks for algorithm names in public code and dependency lists. A low score can mean a library supports old algorithms on purpose; a high score does not prove it is used safely. <Link to="/qday" className="text-signal underline underline-offset-4">What Q-Day means</Link>.
+        The scanner looks for algorithm names in public code and dependency lists. A low score can mean a library supports old algorithms on purpose; a high score does not prove it is used safely. <Link to="/qday" className="text-signal underline underline-offset-4">What Q-Day means</Link>. <DocsLink to="qday" />
       </p>
 
       <TileGrid className="mt-8 grid-cols-2 md:grid-cols-4">

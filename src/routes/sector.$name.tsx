@@ -26,7 +26,7 @@ export const Route = createFileRoute("/sector/$name")({
   }),
   component: SectorPage,
   errorComponent: () => (
-    <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6"><StateBox kind="error">This sector could not load. Try again shortly.</StateBox></div>
+    <div className="mx-auto max-w-[100rem] px-4 py-24 sm:px-6"><StateBox kind="error">This sector could not load. Try again shortly.</StateBox></div>
   ),
   notFoundComponent: () => (
     <div className="mx-auto max-w-3xl px-6 py-24">
@@ -53,7 +53,7 @@ function SectorPage() {
   const next = SECTOR_NAMES[(idx + 1) % SECTOR_NAMES.length] ?? name;
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6" style={hueStyle(name)}>
+    <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6" style={hueStyle(name)}>
       <PageHeader
         crumbs={<Breadcrumbs><Link to="/">Radar</Link><span>Sectors</span><span>{name}</span></Breadcrumbs>}
         label={`Sector breakdown · ${idx + 1} of ${SECTOR_NAMES.length}`}

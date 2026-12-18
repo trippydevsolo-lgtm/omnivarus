@@ -4,7 +4,8 @@ import type { Json } from "@/integrations/supabase/types";
 import { CALL_MIN_CONFIDENCE, CALL_THRESHOLD, NOTABLE_FOLLOWERS, computeEarly, type Ext } from "./early";
 import { builderMove } from "./builders";
 import { runQday } from "./qday.server";
-import { LIST_COLS, daysAgo, gh, publicDb, runSweep, toRow, withSparks, type GhRepo } from "./radar.server";
+import { LIST_COLS, daysAgo, gh, publicDb, removeRepos, runSweep, toRow, withSparks, type GhRepo } from "./radar.server";
+import { isPublicRepo } from "./visibility";
 import { guessSector } from "./sectors";
 import { guardFlags, isListFlag, type GuardFlag } from "./guard";
 import { saveFlags } from "./radar.server";
@@ -23,7 +24,7 @@ async function pooled<T, R>(items: T[], size: number, fn: (item: T) => Promise<R
   return out;
 }
 
-type GqlRepo = { databaseId: number; stargazerCount: number; forkCount: number; pushedAt: string | null; isArchived: boolean };
+type GqlRepo = { databaseId: number; stargazerCount: number; forkCount: number; pushedAt: string | null; isArchived: boolean; isPrivate: boolean };
 
 /** The hourly readings are split into this many parts, one scheduled call each, so every call finishes in seconds. */
 export const READING_PARTS = 8;
@@ -40,19 +41,26 @@ export async function refreshReadings(part: number, minGapSeconds = 50 * 60): Pr
   }
   const chunks: (typeof repos)[] = [];
   for (let i = 0; i < repos.length; i += 100) chunks.push(repos.slice(i, i + 100));
+  const wentPrivate: number[] = [];
   const counts = (
     await pooled(chunks, 10, async (chunk) => {
       const query = `{ ${chunk
-        .map((r, i) => `r${i}: repository(owner: ${JSON.stringify(r.owner)}, name: ${JSON.stringify(r.name)}) { databaseId stargazerCount forkCount pushedAt isArchived }`)
+        .map((r, i) => `r${i}: repository(owner: ${JSON.stringify(r.owner)}, name: ${JSON.stringify(r.name)}) { databaseId stargazerCount forkCount pushedAt isArchived isPrivate }`)
         .join(" ")} }`;
       const res = await gh<{ data: Record<string, GqlRepo | null> | null }>("/graphql", { query });
       return chunk.flatMap((r, i) => {
         const g = res?.data?.[`r${i}`];
+        // A tracked repo that GitHub now marks private is removed, not refreshed.
+        if (g && g.databaseId === r.id && g.isPrivate !== false) {
+          wentPrivate.push(r.id);
+          return [];
+        }
         // A different id under the same name is a recreated repo; the next sector sweep sorts that out.
         return g && g.databaseId === r.id ? [{ id: r.id, stars: g.stargazerCount, forks: g.forkCount, pushed_at: g.pushedAt, archived: g.isArchived }] : [];
       });
     })
   ).flat();
+  await removeRepos(wentPrivate);
   if (counts.length === 0) return 0;
   const { data, error } = await db.rpc("ingest_counts", { payload: counts as unknown as Json });
   if (error) console.error("Readings refresh failed", error.message);
@@ -67,7 +75,7 @@ export async function discover(): Promise<number> {
     await Promise.all(
       queries.map((q) => gh<{ items: GhRepo[] }>(`/search/repositories?q=${encodeURIComponent(q)}&sort=stars&order=desc&per_page=100`)),
     )
-  ).flatMap((r) => r?.items ?? []);
+  ).flatMap((r) => r?.items ?? []).filter(isPublicRepo);
   const rows = [...new Map(found.map((r) => [r.id, toRow(r, guessSector(r.topics ?? [], r.language))])).values()];
   if (rows.length === 0) return 0;
   const db = await admin();
@@ -241,13 +249,13 @@ export async function guardSweep(): Promise<number | null> {
   const db = await admin();
   let changed = 0;
   for (let from = 0; ; from += 1000) {
-    const { data } = await db.from("repos").select("id, description, topics, flag_reasons").order("id").range(from, from + 999);
+    const { data } = await db.from("repos").select("id, full_name, description, topics, flag_reasons").order("id").range(from, from + 999);
     if (!data || data.length === 0) break;
     for (const r of data) {
       const stored = Array.isArray(r.flag_reasons) ? (r.flag_reasons as unknown as GuardFlag[]) : [];
       const next = [...guardFlags({ description: r.description, topics: r.topics }), ...stored.filter((f) => !isListFlag(f.id))];
       if (stored.map((f) => f.id).sort().join() !== next.map((f) => f.id).sort().join()) {
-        await saveFlags(r.id, stored, next);
+        await saveFlags(r.id, stored, next, { fullName: r.full_name, source: "Hourly wording check (description and topics)" });
         changed += 1;
       }
     }

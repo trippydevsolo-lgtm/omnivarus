@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 
 import { FollowButton } from "@/components/follow-button";
-import { Panel, StateBox, Tile, TileGrid } from "@/components/kit";
+import { DocsLink, Panel, StateBox, Tile, TileGrid } from "@/components/kit";
 import { followTrend, type FollowTotal } from "@/lib/builders";
 import { useSessionUser } from "@/lib/session";
 
@@ -14,6 +14,7 @@ export function FollowersBoard({ rows }: { rows: FollowTotal[] }) {
       <p className="max-w-3xl text-muted-foreground">
         Builders ranked by how many FirstBlip members follow them. Only follows made while signed in are counted, and only the totals are shown, never who follows whom. GitHub follower counts are a separate number, shown on each builder's page.
       </p>
+      <DocsLink to="builders" className="mt-3">How follower counts work / what isn't counted</DocsLink>
       <TileGrid className="mt-8 grid-cols-1 sm:grid-cols-3">
         <Tile label="Builders followed" value={t.ranked.length} />
         <Tile label="Follows on FirstBlip" value={t.total} tone="signal" />

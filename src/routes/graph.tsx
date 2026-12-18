@@ -21,7 +21,7 @@ export const Route = createFileRoute("/graph")({
   }),
   component: GraphPage,
   errorComponent: () => (
-    <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6"><StateBox kind="error">The builder graph could not load. Try again shortly.</StateBox></div>
+    <div className="mx-auto max-w-[100rem] px-4 py-24 sm:px-6"><StateBox kind="error">The builder graph could not load. Try again shortly.</StateBox></div>
   ),
   notFoundComponent: () => null,
 });
@@ -58,7 +58,7 @@ function GraphPage() {
   const hover = (id: string) => ({ onMouseEnter: () => setActive(id), onMouseLeave: () => setActive(null), onFocus: () => setActive(id), onBlur: () => setActive(null) });
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
       <PageHeader
         crumbs={<Breadcrumbs><Link to="/">Radar</Link><Link to="/authors">Builders</Link><span>Graph</span></Breadcrumbs>}
         label="Who builds with whom"

@@ -41,7 +41,7 @@ export const Route = createFileRoute("/repo/$owner/$name")({
       : { meta: [{ title: "Repository — FirstBlip" }, { name: "robots", content: "noindex" }] },
   component: RepoPage,
   errorComponent: () => (
-    <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6"><StateBox kind="error">This dossier could not load. Try again shortly.</StateBox></div>
+    <div className="mx-auto max-w-[100rem] px-4 py-24 sm:px-6"><StateBox kind="error">This dossier could not load. Try again shortly.</StateBox></div>
   ),
   notFoundComponent: NotFound,
 });
@@ -197,7 +197,7 @@ function RepoPage() {
     : [];
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-[100rem] px-4 py-10 sm:px-6">
       <Breadcrumbs>
         <Link to="/">Radar</Link>
         {repo.sector ? <Link to="/sector/$name" params={{ name: repo.sector }}>{repo.sector}</Link> : <Link to="/screener">Screener</Link>}

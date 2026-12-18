@@ -22,6 +22,7 @@ function Privacy() {
           "You can sign in with Google or with Lovable. We receive your email address, display name and profile picture from the service you choose, and store them with your account. Your sign-in is kept in your browser's storage so you stay signed in.",
           "With an account we also store your watchlist, the builders you follow, your votes and your discussion posts. Posts are public and shown with your display name and picture. Your email address is never shown.",
           "Repositories you scan, and their scan results, are stored and shown publicly. They are not linked to your name.",
+          "FirstBlip tracks public GitHub repositories only. A repository GitHub marks private is never stored or shown, and one that turns private is removed with its readings at the next hourly check.",
         ] },
         { heading: "Visit statistics", body: [
           "We use Lovable's built-in analytics. It uses no cookies, stores nothing on your device, doesn't keep IP addresses and doesn't identify visitors.",

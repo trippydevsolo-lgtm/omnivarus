@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUp, Search, SlidersHorizontal, X } from "lucide-react";
 import { useState } from "react";
 import { z } from "zod";
 
-import { InfoTip, PageHeader, StateBox, T } from "@/components/kit";
+import { DocsLink, InfoTip, PageHeader, StateBox, T } from "@/components/kit";
 import { EarlyChip, RepoCard, SectorChip, SignalBadge, Spark, Velocity, WatchButton } from "@/components/repo-bits";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { listQuery, overviewQuery } from "@/lib/radar.queries";
@@ -59,7 +59,7 @@ export const Route = createFileRoute("/screener")({
   }),
   component: Screener,
   errorComponent: () => (
-    <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6"><StateBox kind="error">The screener could not load. Try again shortly.</StateBox></div>
+    <div className="mx-auto max-w-[100rem] px-4 py-24 sm:px-6"><StateBox kind="error">The screener could not load. Try again shortly.</StateBox></div>
   ),
   notFoundComponent: () => null,
 });
@@ -134,7 +134,7 @@ function Screener() {
     ));
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
       <PageHeader label="Every repo on the radar" title="Screener" intro="Search, filter and rank the whole catalogue by momentum, velocity, stars or age." />
 
       {leader ? (
@@ -238,6 +238,7 @@ function Screener() {
           />
           Hide flagged repos
         </label>
+        <DocsLink to="malware-guard" className="ml-3">What the guard doesn't check</DocsLink>
       </div>
       <p className="label-mono mt-2 text-muted-foreground" aria-live="polite">
         {data.total.toLocaleString("en-US")} matches · page {data.page} of {pages}

@@ -27,6 +27,7 @@ import { Route as ScannerRouteImport } from './routes/scanner'
 import { Route as ScreenerRouteImport } from './routes/screener'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WatchlistRouteImport } from './routes/watchlist'
+import { Route as AdminReportsRouteImport } from './routes/admin.reports'
 import { Route as AuthorLoginRouteImport } from './routes/author.$login'
 import { Route as QdayIndexRouteImport } from './routes/qday.index'
 import { Route as QdayLeaderboardRouteImport } from './routes/qday.leaderboard'
@@ -125,6 +126,11 @@ const WatchlistRoute = WatchlistRouteImport.update({
   path: '/watchlist',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminReportsRoute = AdminReportsRouteImport.update({
+  id: '/admin/reports',
+  path: '/admin/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthorLoginRoute = AuthorLoginRouteImport.update({
   id: '/author/$login',
   path: '/author/$login',
@@ -180,6 +186,7 @@ export interface FileRoutesByFullPath {
   '/screener': typeof ScreenerRoute
   '/terms': typeof TermsRoute
   '/watchlist': typeof WatchlistRoute
+  '/admin/reports': typeof AdminReportsRoute
   '/author/$login': typeof AuthorLoginRoute
   '/qday/leaderboard': typeof QdayLeaderboardRoute
   '/sector/$name': typeof SectorNameRoute
@@ -207,6 +214,7 @@ export interface FileRoutesByTo {
   '/screener': typeof ScreenerRoute
   '/terms': typeof TermsRoute
   '/watchlist': typeof WatchlistRoute
+  '/admin/reports': typeof AdminReportsRoute
   '/author/$login': typeof AuthorLoginRoute
   '/qday/leaderboard': typeof QdayLeaderboardRoute
   '/sector/$name': typeof SectorNameRoute
@@ -235,6 +243,7 @@ export interface FileRoutesById {
   '/screener': typeof ScreenerRoute
   '/terms': typeof TermsRoute
   '/watchlist': typeof WatchlistRoute
+  '/admin/reports': typeof AdminReportsRoute
   '/author/$login': typeof AuthorLoginRoute
   '/qday/leaderboard': typeof QdayLeaderboardRoute
   '/sector/$name': typeof SectorNameRoute
@@ -264,6 +273,7 @@ export interface FileRouteTypes {
     | '/screener'
     | '/terms'
     | '/watchlist'
+    | '/admin/reports'
     | '/author/$login'
     | '/qday/leaderboard'
     | '/sector/$name'
@@ -291,6 +301,7 @@ export interface FileRouteTypes {
     | '/screener'
     | '/terms'
     | '/watchlist'
+    | '/admin/reports'
     | '/author/$login'
     | '/qday/leaderboard'
     | '/sector/$name'
@@ -318,6 +329,7 @@ export interface FileRouteTypes {
     | '/screener'
     | '/terms'
     | '/watchlist'
+    | '/admin/reports'
     | '/author/$login'
     | '/qday/leaderboard'
     | '/sector/$name'
@@ -346,6 +358,7 @@ export interface RootRouteChildren {
   ScreenerRoute: typeof ScreenerRoute
   TermsRoute: typeof TermsRoute
   WatchlistRoute: typeof WatchlistRoute
+  AdminReportsRoute: typeof AdminReportsRoute
   AuthorLoginRoute: typeof AuthorLoginRoute
   QdayLeaderboardRoute: typeof QdayLeaderboardRoute
   SectorNameRoute: typeof SectorNameRoute
@@ -483,6 +496,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WatchlistRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/reports': {
+      id: '/admin/reports'
+      path: '/admin/reports'
+      fullPath: '/admin/reports'
+      preLoaderRoute: typeof AdminReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/author/$login': {
       id: '/author/$login'
       path: '/author/$login'
@@ -554,6 +574,7 @@ const rootRouteChildren: RootRouteChildren = {
   ScreenerRoute: ScreenerRoute,
   TermsRoute: TermsRoute,
   WatchlistRoute: WatchlistRoute,
+  AdminReportsRoute: AdminReportsRoute,
   AuthorLoginRoute: AuthorLoginRoute,
   QdayLeaderboardRoute: QdayLeaderboardRoute,
   SectorNameRoute: SectorNameRoute,

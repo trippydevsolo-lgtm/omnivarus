@@ -28,9 +28,9 @@ export const PHASES: Phase[] = [
       { id: "home-hit-rate", title: "Hit rate on the home page", text: "The Called it hit rate at 7 and 30 days, with the number of checked calls.", match: ["hit rate", "track record home", "accuracy home page"], status: "shipped" },
       { id: "disclosure-rule", title: "Security disclosure rule", text: "Public pages show grades and counts only, never file paths, exploit details or secrets.", match: ["disclosure rule", "disclosure policy", "responsible disclosure"], status: "shipped" },
       { id: "speed-pass", title: "Speed pass", text: "Faster first load and lighter pages, measured before and after.", match: ["faster loading", "page speed", "performance", "slow site", "load time"], status: "planned" },
-      { id: "share-images", title: "Share images", text: "A picture for every page you share. Compare has one today; dossiers and calls are next.", match: ["share image", "share card", "social image", "preview image", "og image"], status: "progress" },
-      { id: "legal-details", title: "Legal details", text: "Terms, Privacy, Cookies and Disclaimer are live; the operator name and governing law still need adding.", match: ["legal pages", "terms privacy", "governing law", "imprint"], status: "progress" },
-      { id: "hourly-readings", title: "Verified hourly readings", text: "Star and fork readings taken every hour without visitors, confirmed running on their own.", match: ["hourly readings", "hourly updates", "automatic readings", "scheduled readings"], status: "shipped" },
+      { id: "share-images", title: "Share images", text: "A picture for every page you share. Compare has one today; dossiers and calls are planned.", match: ["share image", "share card", "social image", "preview image", "og image"], status: "planned" },
+      { id: "legal-details", title: "Legal details", text: "Terms, Privacy, Cookies and Disclaimer are live; the operator name and governing law are planned.", match: ["legal pages", "terms privacy", "governing law", "imprint"], status: "planned" },
+      { id: "hourly-readings", title: "Verified hourly readings", text: "Star and fork readings taken every hour without visitors. Scheduled; running on its own is not yet confirmed.", match: ["hourly readings", "hourly updates", "automatic readings", "scheduled readings"], status: "progress" },
     ],
   },
   {

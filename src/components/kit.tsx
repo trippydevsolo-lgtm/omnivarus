@@ -63,6 +63,15 @@ export function Breadcrumbs({ children }: { children: ReactNode }) {
   );
 }
 
+/** Small link to the exact Method section that explains a feature and its limits. Anchors are the section ids in docs.tsx. */
+export function DocsLink({ to, children, className }: { to: string; children?: ReactNode; className?: string }) {
+  return (
+    <Link to="/docs" hash={to} className={cn("label-mono inline-flex min-h-6 items-center text-muted-foreground underline underline-offset-4 hover:text-signal", className)}>
+      {children ?? "How this works / what it doesn't check"}
+    </Link>
+  );
+}
+
 /** Grid of tiles with hairline dividers. Empty trailing cells stay blank. */
 export function TileGrid({ className, children }: { className?: string; children: ReactNode }) {
   return (
@@ -92,6 +101,7 @@ export function Tile({ label, value, hint, tone, pending, info, className }: {
         <dd className="mt-2 inline-flex items-center gap-2 text-sm text-muted-foreground">
           <span className="size-1.5 animate-pulse rounded-full bg-signal" aria-hidden="true" />
           Warming up
+          <DocsLink to="warming" className="text-[0.65rem]">Why?</DocsLink>
         </dd>
       ) : (
         <dd className={cn("num mt-1 break-words text-2xl", tone === "signal" && "text-signal", tone === "hot" && "text-hot", tone === "muted" && "text-muted-foreground")}>

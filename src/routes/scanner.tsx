@@ -43,9 +43,9 @@ export const Route = createFileRoute("/scanner")({
   }),
   component: ScannerPage,
   errorComponent: () => (
-    <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6"><StateBox kind="error">The scanner could not load. Try again shortly.</StateBox></div>
+    <div className="mx-auto max-w-[100rem] px-4 py-24 sm:px-6"><StateBox kind="error">The scanner could not load. Try again shortly.</StateBox></div>
   ),
-  notFoundComponent: () => <p className="label-mono mx-auto max-w-7xl px-6 py-24 text-warn">Not found.</p>,
+  notFoundComponent: () => <p className="label-mono mx-auto max-w-[100rem] px-6 py-24 text-warn">Not found.</p>,
 });
 
 const CHECKS = [
@@ -91,7 +91,7 @@ function ScannerPage() {
   });
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
       <Breadcrumbs>
         <Link to="/">Radar</Link>
         {target ? <Link to="/scanner">Scanner</Link> : <span>Scanner</span>}

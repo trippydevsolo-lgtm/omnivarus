@@ -4,12 +4,38 @@ import { Flag, ShieldAlert } from "lucide-react";
 import { useState } from "react";
 
 import { supabase } from "@/integrations/supabase/client";
-import type { GuardFlag } from "@/lib/guard";
+import { DocsLink, InfoTip } from "@/components/kit";
+import { isHidden, type GuardFlag } from "@/lib/guard";
 import { useSessionUser } from "@/lib/session";
 
 /** Warning shown at the top of a flagged repo's dossier: which checks fired, and what that does and does not mean. */
 export function GuardBanner({ flags }: { flags: GuardFlag[] }) {
   if (flags.length === 0) return null;
+  if (!isHidden(flags)) {
+    return (
+      <section role="note" aria-labelledby="guard-title" className="mb-8 border border-warn/60 p-4 sm:p-5">
+        <h2 id="guard-title" className="flex items-center gap-2 font-display text-lg font-black uppercase text-warn">
+          <ShieldAlert className="size-5 shrink-0" aria-hidden="true" /> Needs review
+          <InfoTip term="needsReview" />
+        </h2>
+        <p className="mt-2 max-w-3xl text-sm">
+          A wording check matched this repo's README. It is the only signal on an established repo, so the repo is not flagged and stays in the
+          rankings. Wording checks can misread ordinary documentation; have a look before you download anything.
+        </p>
+        <ul className="mt-3 space-y-2">
+          {flags.map((f) => (
+            <li key={f.id} className="border-l-2 border-warn/60 pl-3">
+              <p className="text-sm font-bold">{f.label}</p>
+              <p className="text-sm text-muted-foreground">{f.detail}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-xs text-muted-foreground">
+          The guard reads wording, file names and activity. It does not read or run the source code. <DocsLink to="malware-guard" />
+        </p>
+      </section>
+    );
+  }
   return (
     <section role="alert" aria-labelledby="guard-title" className="mb-8 border-2 border-warn bg-warn/10 p-4 sm:p-5">
       <h2 id="guard-title" className="flex items-center gap-2 font-display text-lg font-black uppercase text-warn">
@@ -30,7 +56,7 @@ export function GuardBanner({ flags }: { flags: GuardFlag[] }) {
       <p className="mt-3 text-xs text-muted-foreground">
         This is a warning system, not a guarantee. A flag is not proof of malware, and a repo with no flag is not proven safe.
         Checks look at content and activity only, never at where a repo or its owner is from.{" "}
-        <Link to="/docs" hash="disclosure" className="underline underline-offset-4">How the checks work</Link>
+        The guard does not read or run the source code. <DocsLink to="malware-guard" />
       </p>
     </section>
   );

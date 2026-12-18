@@ -3,7 +3,8 @@ import { createClient } from "@supabase/supabase-js";
 
 import type { Database, Json } from "@/integrations/supabase/types";
 import { readmeExcerpt } from "./early";
-import { guardFlags, textHits, type GuardFlag } from "./guard";
+import { guardFlags, isHidden, textHits, type GuardFlag } from "./guard";
+import { isPublicRepo } from "./visibility";
 import { SWEEP_TARGETS } from "./sectors";
 
 export const LIST_COLS =
@@ -51,7 +52,19 @@ export type GhRepo = {
   archived: boolean;
   created_at: string;
   pushed_at: string | null;
+  private?: boolean;
+  visibility?: string;
 };
+
+/** Removes repos that turned out to be private, with their readings, snapshots, scans and calls. */
+export async function removeRepos(ids: number[]) {
+  if (ids.length === 0) return;
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  await supabaseAdmin.from("calls").delete().in("repo_id", ids);
+  const { error } = await supabaseAdmin.from("repos").delete().in("id", ids);
+  if (error) console.error("Removing private repos failed", error.message);
+  else await supabaseAdmin.from("guard_log").insert(ids.map((id) => ({ repo_id: id, action: "removed-private", reason: "GitHub marks this repository private; FirstBlip tracks public repositories only." })));
+}
 
 // Uses the owner's GitHub connection when linked; otherwise GitHub's lower public limits apply.
 export async function gh<T>(path: string, post?: unknown): Promise<T | null> {
@@ -147,7 +160,7 @@ export async function runSweep(): Promise<{ ran: boolean; stored: number }> {
         const data = await gh<{ items: GhRepo[] }>(
           `/search/repositories?q=${encodeURIComponent(q)}&sort=stars&order=desc&per_page=${established ? 40 : 60}`,
         );
-        return (data?.items ?? []).map((r) => toRow(r, s.sector));
+        return (data?.items ?? []).filter(isPublicRepo).map((r) => toRow(r, s.sector));
       }),
     );
     const rows = results.flat();
@@ -170,7 +183,7 @@ const NAME_RE = /^[A-Za-z0-9_.-]{1,100}$/;
 const escapeLike = (s: string) => s.replace(/[\\%_]/g, (c) => `\\${c}`);
 
 export type RepoDetails = {
-  v: 3;
+  v: 4;
   /** First real paragraph of the README, when it has one. */
   readme: string | null;
   languages: { name: string; bytes: number }[];
@@ -238,7 +251,7 @@ async function fetchDetails(fullName: string, owner: string): Promise<RepoDetail
     }
   }
   return {
-    v: 3,
+    v: 4,
     readme: excerpt,
     languages: Object.entries(languages)
       .map(([n, bytes]) => ({ name: n, bytes }))
@@ -261,7 +274,7 @@ async function fetchDetails(fullName: string, owner: string): Promise<RepoDetail
 
 /** The malware-guard checks for one repo, from what is on file about it. */
 export function flagsFor(
-  repo: { description: string | null; topics: string[]; gain_24h: number | null },
+  repo: { description: string | null; topics: string[]; gain_24h: number | null; repo_created_at: string | null },
   details: RepoDetails | null,
   maliciousDeps: number | null,
 ): GuardFlag[] {
@@ -274,20 +287,34 @@ export function flagsFor(
     gain24h: repo.gain_24h,
     ownerAgeDays: since ? Math.floor((Date.now() - new Date(since).getTime()) / 86_400_000) : null,
     commits90d: details ? details.commits.sampled : null,
+    repoAgeDays: repo.repo_created_at ? Math.floor((Date.now() - new Date(repo.repo_created_at).getTime()) / 86_400_000) : null,
     maliciousDeps,
   });
 }
 
-/** Stores a repo's flags when they changed. A flagged repo also loses its Early Signal score. */
-export async function saveFlags(id: number, stored: unknown, next: GuardFlag[]) {
-  const before = (Array.isArray(stored) ? (stored as GuardFlag[]) : []).map((f) => f.id).sort().join();
-  if (before === next.map((f) => f.id).sort().join()) return;
+const flagKey = (flags: GuardFlag[]) => flags.map((f) => `${f.id}${f.level === "review" ? ":review" : ""}`).sort().join();
+
+/** Stores a repo's flags when they changed and logs the change with its reason. A hidden repo also loses its Early Signal score. */
+export async function saveFlags(id: number, stored: unknown, next: GuardFlag[], meta: { fullName?: string | undefined; source?: string } = {}) {
+  const prev = Array.isArray(stored) ? (stored as GuardFlag[]) : [];
+  if (flagKey(prev) === flagKey(next)) return;
+  const hidden = isHidden(next);
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { error } = await supabaseAdmin
     .from("repos")
-    .update({ flagged: next.length > 0, flag_reasons: next as unknown as NonNullable<Json>, ...(next.length > 0 ? { early_score: null } : {}) })
+    .update({ flagged: hidden, flag_reasons: next as unknown as NonNullable<Json>, ...(hidden ? { early_score: null } : {}) })
     .eq("id", id);
-  if (error) console.error("Saving flags failed", error.message);
+  if (error) {
+    console.error("Saving flags failed", error.message);
+    return;
+  }
+  const action = hidden ? "flagged" : next.length > 0 ? "needs-review" : "cleared";
+  await supabaseAdmin.from("guard_log").insert({
+    repo_id: id,
+    full_name: meta.fullName ?? null,
+    action,
+    reason: `${meta.source ?? "Automatic check"}. Checks before: ${flagKey(prev) || "none"}. Checks now: ${flagKey(next) || "none"}.`,
+  });
 }
 
 /** A repository with its snapshots and context. Unknown repositories are fetched from GitHub on demand. */
@@ -304,7 +331,8 @@ export async function loadRepo(owner: string, name: string) {
   let { data: repo } = await find();
   if (!repo) {
     const fresh = await gh<GhRepo>(`/repos/${owner}/${name}`);
-    if (!fresh) return null;
+    // Private repos the GitHub connection happens to see are never stored or shown.
+    if (!fresh || !isPublicRepo(fresh)) return null;
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     await supabaseAdmin.rpc("ingest_repos", { payload: [toRow(fresh, null)] as unknown as Json });
     // GitHub answers with the current name, which differs when the repo was renamed.
@@ -313,7 +341,7 @@ export async function loadRepo(owner: string, name: string) {
   }
 
   const cached = repo.details as { v?: number } | null;
-  let details = cached?.v === 3 ? (cached as RepoDetails) : null;
+  let details = cached?.v === 4 ? (cached as RepoDetails) : null;
   const age = repo.details_fetched_at
     ? Date.now() - new Date(repo.details_fetched_at).getTime()
     : Infinity;
@@ -354,11 +382,11 @@ export async function loadRepo(owner: string, name: string) {
   const base = [...points].reverse().find((p) => new Date(p.taken_at).getTime() <= dayAgo);
   const scanResult = scan.data?.result as { vulnerablePackages?: { affected?: number; malicious?: number } | null; advisories?: unknown[] | null } | null | undefined;
   const flags = flagsFor(repo, details, scanResult?.vulnerablePackages?.malicious ?? null);
-  await saveFlags(repo.id, repo.flag_reasons, flags);
+  await saveFlags(repo.id, repo.flag_reasons, flags, { fullName: repo.full_name, source: "Dossier check (README, files, activity)" });
   const { details: _d, details_fetched_at: _f, ...rest } = repo;
   return {
     ...rest,
-    flagged: flags.length > 0,
+    flagged: isHidden(flags),
     flag_reasons: flags,
     details,
     snapshots: points,
@@ -387,6 +415,7 @@ export async function loadAuthor(login: string) {
     .from("repos")
     .select(LIST_COLS)
     .ilike("owner", escapeLike(login))
+    .eq("flagged", false)
     .order("momentum", { ascending: false })
     .order("stars", { ascending: false })
     .limit(60);

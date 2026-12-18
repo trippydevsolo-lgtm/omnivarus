@@ -33,7 +33,7 @@ export const Route = createFileRoute("/authors")({
   }),
   component: Authors,
   errorComponent: () => (
-    <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6"><StateBox kind="error">Authors could not load. Try again shortly.</StateBox></div>
+    <div className="mx-auto max-w-[100rem] px-4 py-24 sm:px-6"><StateBox kind="error">Authors could not load. Try again shortly.</StateBox></div>
   ),
   notFoundComponent: () => null,
 });
@@ -48,7 +48,7 @@ function Authors() {
   const tabClass = (on: boolean) =>
     `label-mono -mb-px inline-flex min-h-11 items-center border-b-2 px-4 ${on ? "border-signal text-signal" : "border-transparent text-foreground/80 hover:text-signal"}`;
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
       <PageHeader
         crumbs={<Breadcrumbs><Link to="/">Radar</Link><span>Builders</span></Breadcrumbs>}
         label="The builders behind the code"

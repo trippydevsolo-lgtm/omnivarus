@@ -2,7 +2,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
-import { Breadcrumbs, PageHeader, Panel, StateBox, T, Tile, TileGrid } from "@/components/kit";
+import { DocsLink, Breadcrumbs, PageHeader, Panel, StateBox, T, Tile, TileGrid } from "@/components/kit";
 import { RepoLine } from "@/components/repo-bits";
 import { CALL_MIN_CONFIDENCE, CALL_THRESHOLD, HIT_30D, HIT_7D, WARMUP_DAYS, callOutcome } from "@/lib/early";
 import { callsQuery } from "@/lib/radar.queries";
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/calls")({
   }),
   component: Calls,
   errorComponent: () => (
-    <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6"><StateBox kind="error">The track record could not load. Try again shortly.</StateBox></div>
+    <div className="mx-auto max-w-[100rem] px-4 py-24 sm:px-6"><StateBox kind="error">The track record could not load. Try again shortly.</StateBox></div>
   ),
   notFoundComponent: () => null,
 });
@@ -65,13 +65,14 @@ function Calls() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-[100rem] px-4 py-10 sm:px-6">
       <PageHeader
         crumbs={<Breadcrumbs><Link to="/">Radar</Link><span>Called it</span></Breadcrumbs>}
         label="Track record"
         title="Called it"
         intro="Every time a repo's Early Signal crosses the line, FirstBlip logs a dated call here and records what happened 7 and 30 days later. Hits and misses both stay on the page."
       />
+      <DocsLink to="called-it" className="mt-4">How calls and hit rates work / what they don't prove</DocsLink>
 
       <TileGrid className="mt-10 grid-cols-2 md:grid-cols-4">
         <Tile label="Calls made" value={calls.length} pending={calls.length === 0} hint={calls.length === 0 && firstPossible ? `First possible ${firstPossible}` : undefined} />

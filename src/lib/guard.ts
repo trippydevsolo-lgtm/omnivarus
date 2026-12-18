@@ -1,7 +1,11 @@
 // Malware guard: content-based checks only. Nothing here reads a country, language or owner name.
 // A flag is a warning to look closer, not proof; a clean result is not a guarantee.
 
-export type GuardFlag = { id: string; label: string; detail: string };
+/** `level: "review"` marks a weaker signal: the repo stays listed and its dossier says "Needs review". */
+export type GuardFlag = { id: string; label: string; detail: string; level?: "review" };
+
+/** True when at least one check is a full flag, so the repo is hidden from rankings. Review-level checks alone never hide a repo. */
+export const isHidden = (flags: GuardFlag[]) => flags.some((f) => f.level !== "review");
 
 /** Star gain in a day that counts as a spike for the activity check. */
 export const SPIKE_GAIN_24H = 50;
@@ -11,6 +15,12 @@ export const NEW_ACCOUNT_DAYS = 30;
 export const THIN_COMMITS = 3;
 /** Root-file checks only fire on near-empty repos: at most this many top-level entries. */
 export const BARE_ROOT = 8;
+/** "Established": the owner account, and the repo when it has few recent commits, are at least this old. */
+export const ESTABLISHED_DAYS = 365;
+
+// Standard key-generation commands. They are removed from the text before the wording checks run,
+// so `ssh-keygen` in a README is never read as a cracked-software "keygen".
+const KEY_TOOLS = /\b(?:(?:ssh|age|wg|step|minisign|cosign|jwt|jwk|rsa|ecdsa|ed25519|dkim|tls|ssl|gpg|pgp|sops|nkeys|paseto|dnssec|tsig|rndc)-keygen|wg\s+genkey|puttygen|keytool\s+-genkey(?:pair)?|openssl\s+(?:genrsa|genpkey|gendsa|ecparam|req|rand)|gpg2?\s+--(?:full-|quick-)?gen(?:erate)?-key)\b/gi;
 
 // Words that show the text is about defending against malware, not handing it out.
 const DEFENSIVE = /\b(detect(ion|or|s)?|analy[sz](is|er|e)|defen[cs]e|research|removal|remover|protect(ion)?|awesome|yara|honeypot|sandbox|anti-?(cheat|malware|virus)|forensic|threat intel|cheat ?sheet)/i;
@@ -26,8 +36,9 @@ const TEXT_CHECKS: { id: string; label: string; re: RegExp }[] = [
 /** Ids of the text patterns found in a description, topic list or README. */
 export function textHits(text: string | null | undefined): string[] {
   if (!text) return [];
-  const defensive = DEFENSIVE.test(text);
-  return TEXT_CHECKS.filter((c) => c.re.test(text) && !(defensive && c.id !== "text-archive")).map((c) => c.id);
+  const cleaned = text.replace(KEY_TOOLS, " ");
+  const defensive = DEFENSIVE.test(cleaned);
+  return TEXT_CHECKS.filter((c) => c.re.test(cleaned) && !(defensive && c.id !== "text-archive")).map((c) => c.id);
 }
 
 /** True for flags the hourly text pass owns (the rest come from the dossier's deeper checks). */
@@ -49,11 +60,34 @@ export type GuardInput = {
   ownerAgeDays?: number | null | undefined;
   /** Commits in the last 90 days; null when not read. */
   commits90d?: number | null | undefined;
+  /** Days since the repo was created; null when unknown. */
+  repoAgeDays?: number | null | undefined;
   /** Dependencies listed as malicious packages (OSV "MAL-" entries). */
   maliciousDeps?: number | null | undefined;
 };
 
+/**
+ * Established repo: an owner account at least ESTABLISHED_DAYS old, a real commit history (more than THIN_COMMITS
+ * commits in 90 days, or a repo at least ESTABLISHED_DAYS old) and no program file or archive at the top level.
+ */
+export function isEstablished(input: GuardInput): boolean {
+  const root = input.root ?? [];
+  if (root.length === 0) return false;
+  if (root.some((e) => e.type === "file" && (BINARY.test(e.path) || ARCHIVE.test(e.path)))) return false;
+  const history = (input.commits90d ?? 0) > THIN_COMMITS || (input.repoAgeDays ?? 0) >= ESTABLISHED_DAYS;
+  return (input.ownerAgeDays ?? 0) >= ESTABLISHED_DAYS && history;
+}
+
 export function guardFlags(input: GuardInput): GuardFlag[] {
+  const flags = rawFlags(input);
+  // README wording alone on an established repo is a reason to look, not a reason to hide it.
+  if (flags.length > 0 && flags.every((f) => f.id.startsWith("readme-")) && isEstablished(input)) {
+    return flags.map((f) => ({ ...f, level: "review" as const, detail: "Wording check: the README matched this pattern. It is the only signal on an established repo, so the repo stays listed and is marked for review." }));
+  }
+  return flags;
+}
+
+function rawFlags(input: GuardInput): GuardFlag[] {
   const flags: GuardFlag[] = [];
   const listed = textHits(`${input.description ?? ""} ${input.topics.join(" ")}`);
   const readme = input.readmeHits ?? [];

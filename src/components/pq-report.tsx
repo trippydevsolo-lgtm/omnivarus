@@ -1,4 +1,4 @@
-import { InfoTip, StateBox, T } from "@/components/kit";
+import { DocsLink, InfoTip, StateBox, T } from "@/components/kit";
 import { SectionLabel } from "@/components/repo-bits";
 import { migrationGuide, pqGrade, type ScanResult } from "@/lib/pq";
 
@@ -141,6 +141,7 @@ export function PqReport({ fullName, score, result, scannedAt }: { fullName: str
         This is a name-based reading of GitHub's code index and dependency list, not an audit. A match can be a test, a comment or documentation;
         a miss can hide in vendored code or a dependency's own dependencies. Dependency vulnerabilities come from the OSV database for the pinned
         versions GitHub reports and may not affect how this project uses them.
+       <DocsLink to="post-quantum" />
       </p>
     </div>
   );

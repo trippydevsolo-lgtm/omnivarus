@@ -6,7 +6,7 @@ import { useState, type ReactNode } from "react";
 import heroImage from "@/assets/hero-monolith.jpg";
 import { openPalette } from "@/components/command-palette";
 import { firstCallDay } from "@/lib/early";
-import { Bars, StateBox, Tile, TileGrid } from "@/components/kit";
+import { DocsLink, Bars, StateBox, Tile, TileGrid } from "@/components/kit";
 import { RadarScope } from "@/components/radar-scope";
 import { hueStyle, RepoCard, RepoLine, SectionLabel, SignalBadge, Spark, Velocity } from "@/components/repo-bits";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -45,12 +45,12 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
   errorComponent: () => (
-    <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6"><StateBox kind="error">Telemetry is unavailable. Try again shortly.</StateBox></div>
+    <div className="mx-auto max-w-[100rem] px-4 py-24 sm:px-6"><StateBox kind="error">Telemetry is unavailable. Try again shortly.</StateBox></div>
   ),
   notFoundComponent: () => null,
 });
 
-const WRAP = "mx-auto max-w-7xl px-4 sm:px-6";
+const WRAP = "mx-auto max-w-[100rem] px-4 sm:px-6";
 const H2 = "mt-2 font-display text-3xl font-bold uppercase leading-none sm:text-5xl";
 const LEAD = "mt-4 max-w-2xl text-muted-foreground";
 
@@ -257,6 +257,7 @@ function Index() {
               )}
               <span className="label-mono ml-auto text-muted-foreground">Track record →</span>
             </Link>
+            <DocsLink to="called-it" className="mt-1">How calls and hit rates work</DocsLink>
             {leader ? (
               <Link
                 to="/repo/$owner/$name"
@@ -394,7 +395,8 @@ function Index() {
       {/* Signal labels */}
       <section className={`${WRAP} py-20`}>
         <Head label="Four labels, plain rules" title="What the radar is saying">
-          Every repository carries one label. {counts ? <>The counts cover all {counts.total.toLocaleString("en-US")} tracked repos and update as new readings come in.</> : "The counts cover every tracked repo and update as new readings come in."}
+          Every repository carries one label. {counts ? <>The counts cover all {counts.total.toLocaleString("en-US")} tracked repos and update as new readings come in.</> : "The counts cover every tracked repo and update as new readings come in."}{" "}
+          <DocsLink to="labels">How labels work / why Breakout can be 0</DocsLink>
         </Head>
         <ol className="mt-10 grid grid-cols-2 border-l border-t border-border lg:grid-cols-4">
           {SIGNALS.map(([label, rule, text]) => (

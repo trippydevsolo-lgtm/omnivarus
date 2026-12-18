@@ -132,7 +132,7 @@ function AccountControl() {
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 sm:px-6">
+      <div className="mx-auto flex max-w-[100rem] items-center gap-4 px-4 py-3 sm:px-6">
         <Link to="/" className="flex shrink-0 items-center gap-2.5 text-signal">
           <BrandMark className="size-8" />
           <span className="font-display text-base font-bold tracking-tight text-foreground">
@@ -180,7 +180,7 @@ export function SiteHeader() {
         ))}
       </nav>
       <div className="border-t border-border bg-surface">
-        <div className="mx-auto max-w-7xl px-4 py-1.5 sm:px-6">
+        <div className="mx-auto max-w-[100rem] px-4 py-1.5 sm:px-6">
           <StatusStrip />
         </div>
       </div>
@@ -273,7 +273,7 @@ export function BackToTop() {
 export function SiteFooter() {
   return (
     <footer className="mt-24 border-t border-border bg-surface pb-16 md:pb-0">
-      <div className="mx-auto grid grid-cols-1 max-w-7xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="mx-auto grid grid-cols-1 max-w-[100rem] gap-8 px-4 py-12 sm:px-6 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
         <div>
           <p className="font-display text-2xl font-bold">
             FIRST<span className="text-signal">BLIP</span>

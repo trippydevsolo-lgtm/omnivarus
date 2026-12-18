@@ -31,7 +31,7 @@ export const Route = createFileRoute("/roadmap")({
   component: Roadmap,
 });
 
-const WRAP = "mx-auto max-w-7xl px-4 sm:px-6";
+const WRAP = "mx-auto max-w-[100rem] px-4 sm:px-6";
 const ANCHOR = "scroll-mt-[calc(var(--header-h)+1.5rem)]";
 const A = "text-signal underline underline-offset-4";
 const BTN = "label-mono inline-flex min-h-9 items-center justify-center border px-3 py-2 transition-colors disabled:opacity-50";
@@ -234,6 +234,9 @@ function Roadmap() {
         </div>
       </section>
 
+      {admin.data === true ? (
+        <p className="mt-16"><Link to="/admin/reports" className="label-mono text-signal underline underline-offset-4">Admin: repo reports and malware guard log</Link></p>
+      ) : null}
       {admin.data === true ? <AdminPanel /> : null}
     </div>
   );
