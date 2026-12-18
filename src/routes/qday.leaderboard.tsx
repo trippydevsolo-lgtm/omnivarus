@@ -143,6 +143,7 @@ function Leaderboard() {
         />
         <Tile
           label="Reading PQC-ready"
+          info="pqReady"
           pending={scored.length === 0}
           value={ready}
           hint="First-pass score of 80 or more"
@@ -199,6 +200,7 @@ function Leaderboard() {
       {/* Tablet and up: table */}
       <div className={`${T.wrap} mt-4 hidden md:block`}>
         <table className={T.table}>
+          <caption className="sr-only">Libraries ranked by post-quantum readiness</caption>
           <thead className={T.head}>
             <tr className={T.headRow}>
               <th scope="col" className={`${T.th} w-10`}>

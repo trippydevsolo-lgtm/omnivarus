@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { CompareTray } from "@/components/compare-tray";
 import { CommandPalette } from "@/components/command-palette";
 import { BackToTop, MobileTabBar, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { Toaster } from "@/components/ui/sonner";
@@ -217,6 +218,7 @@ function RootComponent() {
       </main>
       <SiteFooter />
       <BackToTop />
+      <CompareTray />
       <MobileTabBar />
       <CommandPalette />
       <Toaster theme="dark" position="bottom-right" />

@@ -28,6 +28,7 @@ function Cookies() {
           body: [
             "Your watchlist and followed builders are kept in your browser's storage while you are signed out, so they work without an account. When you sign in they move to your account.",
             "When you sign in, the sign-in itself is kept in your browser's storage so you stay signed in. Signing out removes it.",
+            "Three more things stay in your browser only and are never sent to FirstBlip: the last 10 dossiers you opened (Recently viewed), up to 4 repos in the compare tray, and the numbers your watchlist showed when you last pressed Mark all seen. Each has a Clear or Mark all seen button, and clearing your browser's site data removes them all.",
           ],
         },
         {

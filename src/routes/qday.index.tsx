@@ -73,6 +73,7 @@ function QDayClock() {
       <TileGrid className="mt-10 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
         <Tile
           label="Q-Day itself"
+          info="qday"
           value="Unknown"
           tone="muted"
           hint="No public estimate is reliable. Anyone giving a date is guessing."
@@ -101,7 +102,7 @@ function QDayClock() {
 
       <h2 className="sr-only">Why it matters</h2>
       <div className="mt-14 grid grid-cols-1 gap-12 md:grid-cols-2">
-        <Panel title="Harvest now, decrypt later">
+        <Panel title="Harvest now, decrypt later" info="hndl">
           <div className="space-y-4 text-sm leading-relaxed text-muted-foreground">
             <p>
               An attacker does not need a quantum computer today. They can{" "}

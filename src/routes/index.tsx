@@ -1,3 +1,4 @@
+import { RecentStrip } from "@/components/recent-strip";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
@@ -471,6 +472,8 @@ function Index() {
           </div>
         </div>
       </section>
+
+      <RecentStrip className={`${WRAP} pt-8`} />
 
       {/* What FirstBlip is, in plain words */}
       <section className={`${WRAP} py-20`}>

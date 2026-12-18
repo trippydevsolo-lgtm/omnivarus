@@ -1,3 +1,4 @@
+import { CompareButton } from "@/components/compare-tray";
 import { Link } from "@tanstack/react-router";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Bookmark, BookmarkCheck } from "lucide-react";
 import type { CSSProperties } from "react";
@@ -317,7 +318,10 @@ export function RepoCard({
             <EarlyChip repo={repo} />
           </span>
         </Link>
-        <WatchButton fullName={repo.full_name} />
+        <span className="flex shrink-0 flex-col gap-1.5">
+          <WatchButton fullName={repo.full_name} />
+          <CompareButton fullName={repo.full_name} />
+        </span>
       </div>
       {description && repo.description ? (
         <p className="mt-3 line-clamp-2 text-sm text-muted-foreground">{repo.description}</p>

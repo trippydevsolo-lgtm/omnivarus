@@ -235,12 +235,14 @@ function Calls() {
       <TileGrid className="mt-10 grid-cols-2 md:grid-cols-4">
         <Tile
           label="Calls made"
+          info="call"
           value={calls.length}
           pending={calls.length === 0}
           hint={calls.length === 0 && firstPossible ? `First possible ${firstPossible}` : undefined}
         />
         <Tile
           label="7-day hit rate"
+          info="hitRate"
           value={rate7 ? `${rate7.pct}%` : null}
           pending={!rate7}
           hint={rate7 ? `Of ${rate7.n} checked calls` : "Needs calls 7 days old"}
@@ -248,6 +250,7 @@ function Calls() {
         />
         <Tile
           label="30-day hit rate"
+          info="hitRate"
           value={rate30 ? `${rate30.pct}%` : null}
           pending={!rate30}
           hint={rate30 ? `Of ${rate30.n} checked calls` : "Needs calls 30 days old"}
@@ -320,6 +323,9 @@ function Calls() {
             </ul>
             <div className={cn(T.wrap, "mt-6 hidden md:block")}>
               <table className={T.table}>
+                <caption className="sr-only">
+                  Every call with its date, score and 7-day and 30-day results
+                </caption>
                 <thead className={T.head}>
                   <tr className={T.headRow}>
                     <th scope="col" className={T.th}>
@@ -391,6 +397,7 @@ function Calls() {
       <div className="mt-16 grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2">
         <Panel
           title="How a call is made"
+          info="call"
           note="The score is a signal, not advice. The rules are fixed in advance so a call can't be picked after the fact."
         >
           <ol className="divide-y divide-border border border-border text-sm">

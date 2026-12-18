@@ -240,6 +240,14 @@ const SECTIONS: {
         "Open Watchlist, press Export, then Import that file on the other device. Or sign in on both: a signed-in watchlist follows your account. Import only adds and never removes anything.",
       ],
       [
+        "Why does my watchlist show different changes on another device?",
+        '"Since your last visit" is worked out in each browser from the numbers that browser last saw, so each device has its own starting point. Press Mark all seen to reset it on that device.',
+      ],
+      [
+        "Is my compare tray or recently viewed list saved to my account?",
+        "No. Both stay in this browser only and are never sent to FirstBlip. Use Clear to empty them.",
+      ],
+      [
         "Can FirstBlip show my private repository?",
         "No. Only repositories GitHub marks public are stored or shown, and a tracked repo that turns private is removed at the next hourly check.",
       ],
@@ -320,6 +328,23 @@ const SECTIONS: {
       "Export saves your watchlist and the builders you follow to a JSON file named firstblip-watchlist-YYYY-MM-DD.json. It holds only repository names (owner/name), builder logins and the export date: no email, no account id, no votes or posts. The file is made in your browser and never uploaded to FirstBlip.",
       "Import reads a FirstBlip export, a JSON list of names, or a plain text or CSV file with one repository per line; github.com links and FirstBlip dossier links work too. Import only adds: nothing already saved is removed, duplicates are skipped, and lines that are not a repository name are skipped and counted. A file can be up to 200 KB with up to 500 entries.",
       "Signed out, the list is saved on this device, which keeps up to 60 repos and 60 builders; anything over that is left out and counted. Signed in, imported items go to your account and show on every device.",
+    ],
+  },
+  {
+    id: "watchlist-changes",
+    title: "Watchlist: since your last visit",
+    body: [
+      "The watchlist compares each repo's stars, momentum, signal label and Early Signal with the numbers this browser saw when you last pressed Mark all seen. On your first visit it quietly saves a starting point. The comparison runs in your browser; nothing about it is sent to FirstBlip.",
+      "Small moves are left out: momentum changes under 1 point and Early Signal changes under 5 points. A repo added since then shows as new on your list. Label changes come first, then the biggest movers. Repos FirstBlip does not track yet have no numbers to compare.",
+      "The starting point belongs to this browser, so a signed-in watchlist can show different changes on your phone and your laptop.",
+    ],
+  },
+  {
+    id: "compare-tray",
+    title: "Compare tray and recently viewed",
+    body: [
+      "Add to compare on a dossier, a screener row or a repo card puts the repo in a tray at the bottom of the screen. It holds up to 4 repos; Compare now opens them side by side. Recently viewed keeps the last 10 dossiers you opened, on the home page and in the search palette (Ctrl+K or /).",
+      "Both are kept in this browser only, are never sent to FirstBlip, and can be cleared with their Clear button.",
     ],
   },
   {

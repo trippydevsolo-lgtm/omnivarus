@@ -85,6 +85,46 @@ export const GLOSSARY = {
     body: "Automatic checks on wording, top-level file names of near-empty repos, star spikes on brand-new accounts and known-malicious dependencies. It does not read or run the source code. A flag is a warning, not proof.",
     anchor: "malware-guard",
   },
+  call: {
+    title: "Call",
+    body: "A dated prediction FirstBlip makes when a repo's Early Signal reaches 70 with confidence of 60 or more. Every call is kept, hits and misses alike, and is never edited afterwards.",
+    anchor: "called-it",
+  },
+  hitRate: {
+    title: "Hit rate",
+    body: 'The share of checked calls that came true: +10% stars within 7 days, or +25% within 30 days. The two are graded separately and always shown with how many calls were checked. It says "Warming up" until calls are old enough.',
+    anchor: "called-it",
+  },
+  qday: {
+    title: "Q-Day",
+    body: "The day a quantum computer can break today's RSA and elliptic-curve encryption. Nobody knows when it comes; the clock shows published standards and deadlines, not a prediction.",
+    anchor: "qday",
+  },
+  hndl: {
+    title: "Harvest now, decrypt later",
+    body: "Attackers can record encrypted traffic today and read it once Q-Day arrives. That is why data that must stay secret for years needs post-quantum protection now.",
+    anchor: "qday",
+  },
+  pqReady: {
+    title: "PQC-ready",
+    body: "A library whose scan found post-quantum algorithms (ML-KEM or ML-DSA) in its code. It is name-based triage of public code, not an audit of how they are used.",
+    anchor: "post-quantum",
+  },
+  risingBuilder: {
+    title: "Rising builder",
+    body: "A GitHub account whose tracked repos gained the most momentum recently. Only repos FirstBlip tracks count, so a builder's work elsewhere is not included.",
+    anchor: "builders",
+  },
+  sharedBuilders: {
+    title: "Shared builders",
+    body: "Two repos are linked when the same people committed to both in their recent history. It hints at related projects, not at ownership or endorsement.",
+    anchor: "builders",
+  },
+  warming: {
+    title: "Warming up",
+    body: "FirstBlip measures with its own hourly readings. Until a repo or a window has enough of them, the number stays hidden instead of showing a guess or a fake zero.",
+    anchor: "warming",
+  },
 } as const;
 
 export type GlossaryKey = keyof typeof GLOSSARY;

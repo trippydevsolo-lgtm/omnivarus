@@ -1,3 +1,4 @@
+import { CompareButton } from "@/components/compare-tray";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, stripSearchParams } from "@tanstack/react-router";
 import { ArrowDown, ArrowUp, LayoutGrid, List, Search, SlidersHorizontal, X } from "lucide-react";
@@ -431,6 +432,9 @@ function Screener() {
           {/* Tablet and up in list view: table */}
           <div className={cn(T.wrap, "mt-3 hidden", !grid && "md:block")}>
             <table className={T.table}>
+              <caption className="sr-only">
+                Repositories matching your filters; column headers sort the list
+              </caption>
               <thead className={T.head}>
                 <tr className={T.headRow}>
                   <th scope="col" className={cn(T.th, "w-10")}>
@@ -554,7 +558,10 @@ function Screener() {
                         <SignalBadge repo={r} />
                       </td>
                       <td className={cn(T.td, "text-right")}>
-                        <WatchButton fullName={r.full_name} />
+                        <span className="inline-flex gap-1.5">
+                          <CompareButton fullName={r.full_name} />
+                          <WatchButton fullName={r.full_name} />
+                        </span>
                       </td>
                     </tr>
                   );

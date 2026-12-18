@@ -104,6 +104,7 @@ function Authors() {
           <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-2">
             <Panel
               title="Rising builders"
+              info="risingBuilder"
               note={`A builder is rising when their newest repo gains stars at least ${RISING_RATIO}× faster than the middle of their older tracked repos.`}
             >
               {builders.rising.length === 0 ? (
@@ -290,6 +291,9 @@ function Authors() {
               {/* Tablet and up: table */}
               <div className={`${T.wrap} mt-6 hidden md:block`}>
                 <table className={T.table}>
+                  <caption className="sr-only">
+                    Builders with their loudest repo, repo count, stars and momentum
+                  </caption>
                   <thead className={T.head}>
                     <tr className={T.headRow}>
                       <th scope="col" className={`${T.th} w-10`}>

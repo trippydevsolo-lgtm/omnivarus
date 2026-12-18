@@ -11,6 +11,7 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { useRecent } from "@/hooks/use-recent";
 import { listQuery } from "@/lib/radar.queries";
 import { formatCompact } from "@/lib/signals";
 
@@ -42,6 +43,7 @@ export function CommandPalette() {
   const [text, setText] = useState("");
   const [q, setQ] = useState("");
   const navigate = useNavigate();
+  const recent = useRecent();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -131,6 +133,24 @@ export function CommandPalette() {
                     </span>
                   </CommandItem>
                 ))}
+              </CommandGroup>
+            ) : null}
+            {!text && recent.length > 0 ? (
+              <CommandGroup heading="Recently viewed">
+                {recent.map((n) => {
+                  const [owner = "", name = ""] = n.split("/");
+                  return (
+                    <CommandItem
+                      key={n}
+                      value={`recent-${n}`}
+                      onSelect={() =>
+                        go(() => navigate({ to: "/repo/$owner/$name", params: { owner, name } }))
+                      }
+                    >
+                      <span className="min-w-0 flex-1 truncate font-mono">{n}</span>
+                    </CommandItem>
+                  );
+                })}
               </CommandGroup>
             ) : null}
             {!text ? (

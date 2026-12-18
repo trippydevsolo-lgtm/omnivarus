@@ -821,6 +821,9 @@ function Compare() {
               {/* Tablet and up: table */}
               <div className={cn(T.wrap, "mt-4 hidden md:block")}>
                 <table className={cn(T.table, "table-fixed")}>
+                  <caption className="sr-only">
+                    Side-by-side comparison of the chosen repositories
+                  </caption>
                   <thead className={T.head}>
                     <tr className={T.headRow}>
                       <th scope="col" className={cn(T.th, "w-[22%]")}>

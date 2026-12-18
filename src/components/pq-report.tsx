@@ -124,6 +124,9 @@ export function PqReport({
             </ul>
             <div className={`${T.wrap} mt-4 hidden md:block`}>
               <table className={T.table}>
+                <caption className="sr-only">
+                  Dependencies with their version and post-quantum reading
+                </caption>
                 <thead className={T.head}>
                   <tr className={T.headRow}>
                     <th scope="col" className={T.th}>

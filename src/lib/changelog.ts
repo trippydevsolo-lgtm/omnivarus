@@ -5,6 +5,16 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-18",
+    title: "Watchlist changes, compare tray and recently viewed",
+    body: "Your watchlist now shows what moved since you last checked. Add repos to a compare tray from any page and compare up to 4 at once, and find your last 10 dossiers on the home page and in search. All three stay in your browser only.",
+  },
+  {
+    date: "2026-12-18",
+    title: "More explanations and screen-reader captions",
+    body: "Info pop-ups now explain calls, hit rates, Q-Day, harvest-now-decrypt-later, PQC-ready, rising builders and shared builders, each with a link to the method. Every data table has a caption for screen readers.",
+  },
+  {
+    date: "2026-12-18",
     title: "Watchlist export and import",
     body: "Download your watchlist and followed builders as a file, and import it on another device or browser. Import only adds, and the file never leaves your device.",
   },

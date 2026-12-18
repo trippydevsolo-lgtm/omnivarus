@@ -1,3 +1,5 @@
+import { CompareButton } from "@/components/compare-tray";
+import { recordRecent } from "@/hooks/use-recent";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound, useHydrated } from "@tanstack/react-router";
 import { ArrowUpRight, Check, Copy, Minus, ShieldCheck, Swords } from "lucide-react";
@@ -228,6 +230,7 @@ function RepoPage() {
   const badgePath = `/api/public/badge/${repo.owner}/${repo.name}`;
   const origin = hydrated ? window.location.origin : "";
   const [flat, setFlat] = useState(false);
+  useEffect(() => recordRecent(repo.full_name), [repo.full_name]);
   const badgeSrc = flat ? `${badgePath}?style=flat` : badgePath;
   const markdown = `[![FirstBlip momentum](${origin}${badgeSrc})](${origin}/repo/${repo.owner}/${repo.name})`;
   const flags = anomalies({
@@ -388,8 +391,9 @@ function RepoPage() {
         </div>
         <div className="flex flex-wrap gap-2">
           <WatchButton fullName={repo.full_name} withLabel />
+          <CompareButton fullName={repo.full_name} withLabel />
           <Link to="/compare" search={{ a: repo.full_name }} className="btn-ghost gap-2">
-            <Swords className="size-4" /> Compare
+            <Swords className="size-4" aria-hidden="true" /> Compare
           </Link>
           <a
             href={gh}
@@ -1016,6 +1020,7 @@ function RepoPage() {
             >
               <div className={T.wrap} tabIndex={0} role="region" aria-label="Fight card table">
                 <table className={T.table}>
+                  <caption className="sr-only">This repository against its sector rival</caption>
                   <thead className={T.head}>
                     <tr className={T.headRow}>
                       <th scope="col" className={T.th}>

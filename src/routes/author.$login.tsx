@@ -136,6 +136,7 @@ function AuthorPage() {
         <Tile label="Combined momentum" info="momentum" value={momentum.toFixed(1)} tone="signal" />
         <Tile
           label="Call hit rate"
+          info="hitRate"
           pending={record.rate === null}
           value={record.rate === null ? null : `${Math.round(record.rate * 100)}%`}
           hint={

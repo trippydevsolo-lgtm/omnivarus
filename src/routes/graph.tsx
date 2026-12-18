@@ -213,6 +213,7 @@ function GraphPage() {
           <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-2">
             <Panel
               title="Repos that share builders"
+              info="sharedBuilders"
               note="Two or more of the builders above committed to each of these."
             >
               {model.shared.length === 0 ? (
