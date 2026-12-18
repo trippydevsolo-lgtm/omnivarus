@@ -5,6 +5,11 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-18",
+    title: "Quick answers helper",
+    body: "A Help button in the header (or the ? key) opens quick answers. Type a question in your own words and it finds the matching answer or term, with a link to the full explanation on the Method page. With nothing typed, it shows the questions that fit the page you are on. Search (/) also suggests answers. It matches words with fixed rules, uses no AI, and nothing you type leaves your browser.",
+  },
+  {
+    date: "2026-12-18",
     title: "Builder cards",
     body: "The Builders page has a Cards view next to the table: each builder shows their main sector, tracked repos, stars, combined momentum, their loudest repo, a Follow button and a bar comparing their momentum with the top 10% of builders, so one runaway repo can't flatten every bar. Phones always get cards. Builder pages now have Copy link and Share buttons.",
   },

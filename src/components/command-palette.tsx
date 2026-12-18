@@ -11,7 +11,9 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { openHelp } from "@/components/help-helper";
 import { useRecent } from "@/hooks/use-recent";
+import { searchHelp } from "@/lib/help";
 import { listQuery } from "@/lib/radar.queries";
 import { formatCompact } from "@/lib/signals";
 
@@ -33,7 +35,7 @@ const PAGES = [
   { label: "Roadmap and feature requests", to: "/roadmap" },
   { label: "Compare", to: "/compare" },
   { label: "Watchlist", to: "/watchlist" },
-  { label: "Methodology", to: "/docs" },
+  { label: "Methodology and quick answers", to: "/docs" },
   { label: "Changelog", to: "/changelog" },
   { label: "Takedown and corrections", to: "/takedown" },
 ] as const;
@@ -131,6 +133,23 @@ export function CommandPalette() {
                     <span className="label-mono shrink-0 text-muted-foreground">
                       ★ {formatCompact(r.stars)}
                     </span>
+                  </CommandItem>
+                ))}
+              </CommandGroup>
+            ) : null}
+            {text.trim().length > 2 && searchHelp(text, 3).length > 0 ? (
+              <CommandGroup heading="Quick answers">
+                {searchHelp(text, 3).map((h) => (
+                  <CommandItem
+                    key={h.title}
+                    value={`help-${h.title}`}
+                    onSelect={() => {
+                      const asked = text;
+                      go(() => openHelp(asked));
+                    }}
+                  >
+                    <span className="min-w-0 flex-1 truncate">{h.title}</span>
+                    <span className="label-mono shrink-0 text-muted-foreground">Answer</span>
                   </CommandItem>
                 ))}
               </CommandGroup>

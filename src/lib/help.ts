@@ -1,0 +1,271 @@
+// Quick answers shared by the Method page (#faq) and the newbie helper.
+// Plain data and rule-based matching only: no AI reads a question and nothing typed is sent anywhere.
+// Each answer must match the rule it describes; change both together and log it in changelog.ts.
+import { GLOSSARY } from "@/lib/glossary";
+
+export type HelpEntry = {
+  q: string;
+  a: string;
+  /** Stable Method page anchor (#id) that explains it in full. */
+  anchor: string;
+  /** Route prefixes where this answer is suggested first. "/" means the home page only. */
+  pages: string[];
+};
+
+export const FAQ: HelpEntry[] = [
+  {
+    q: "Does the malware guard scan the code?",
+    a: "Not yet. It checks wording, top-level file names on near-empty repos, activity spikes on new accounts, and known malicious dependencies (OSV). It does not read or run the source code.",
+    anchor: "malware-guard",
+    pages: ["/screener", "/repo"],
+  },
+  {
+    q: 'What does "Needs review" mean on a repo?',
+    a: "One README wording check matched and nothing else did, on an established repo. The repo is not flagged and stays listed; the notice only asks you to look before downloading.",
+    anchor: "malware-guard",
+    pages: ["/repo"],
+  },
+  {
+    q: "A README mentions ssh-keygen. Will that flag the repo?",
+    a: 'No. Standard key-generation commands such as ssh-keygen, openssl genrsa and gpg --gen-key are exempt from the "keygen" wording check.',
+    anchor: "malware-guard",
+    pages: ["/repo"],
+  },
+  {
+    q: "Why is a repo missing from the screener or the rankings?",
+    a: 'It may be flagged by the malware guard. Untick "Hide flagged repos" in the screener to see flagged repos. Adult-content repos are hidden by default too; untick "Hide adult content" to see them. Private repositories are never listed at all.',
+    anchor: "malware-guard",
+    pages: ["/screener", "/"],
+  },
+  {
+    q: "Why don't I see NSFW or adult repos?",
+    a: 'Lists hide them by default with a rule-based word and topic filter. Untick "Hide adult content" in the screener to see them. The filter can miss some adult repos and can hide a repo that only mentions a term.',
+    anchor: "adult-content",
+    pages: ["/screener"],
+  },
+  {
+    q: "Does no flag mean a repo is safe?",
+    a: "No. The guard is a warning system with narrow checks. A repo with no flag is not proven safe, and a flag is not proof of malware.",
+    anchor: "malware-guard",
+    pages: ["/repo", "/screener"],
+  },
+  {
+    q: "Is the Early Signal a prediction I can rely on?",
+    a: 'No. It is a 0–100 score built from six public signals, shown with its confidence. It is a signal, not advice, and it stays "warming up" until a repo has 7 days of readings.',
+    anchor: "early-signal",
+    pages: ["/", "/repo", "/calls"],
+  },
+  {
+    q: "Why is nothing labelled Breakout?",
+    a: "Breakout needs measured growth: the measured velocity windows alone must add up to 25 or more. Estimates count for nothing, so Breakout can be 0 while readings build up.",
+    anchor: "labels",
+    pages: ["/", "/screener"],
+  },
+  {
+    q: 'What does "Warming up" or ≈ mean next to a number?',
+    a: "Warming up means FirstBlip does not have enough of its own readings yet. ≈ marks an estimate from the lifetime star rate, not observed growth. Neither is ever shown as a velocity of 0. A repo with zero stars and no readings has a momentum of 0, because there is no growth to estimate.",
+    anchor: "warming",
+    pages: ["/", "/repo", "/screener", "/calls"],
+  },
+  {
+    q: "Is the Called it hit rate cherry-picked?",
+    a: "No. Every call is logged with its date when it is made and is never edited or removed; misses stay next to hits. The rate only counts calls old enough to check, and the number of checked calls is shown with it. A small number of calls says little.",
+    anchor: "called-it",
+    pages: ["/calls"],
+  },
+  {
+    q: "Is a Q-Day readiness score a security audit?",
+    a: "No. It is a first-pass reading: the scanner matches algorithm names in public code and dependency lists. It cannot tell how an algorithm is used, and tests, comments and documentation count as matches.",
+    anchor: "qday",
+    pages: ["/qday", "/scanner"],
+  },
+  {
+    q: "Does the post-quantum scanner show where the problems are?",
+    a: "No. Public pages show a grade and counts only, never file paths, package names or advisory text. Full findings are planned for verified repo owners.",
+    anchor: "post-quantum",
+    pages: ["/scanner", "/qday"],
+  },
+  {
+    q: "Why does a builder have two follower numbers?",
+    a: '"Follows on FirstBlip" counts signed-in FirstBlip members who follow the builder here. "GitHub followers" is read from GitHub. Followers trending uses only the first; follows saved on a device while signed out are not counted.',
+    anchor: "builders",
+    pages: ["/authors", "/followers", "/author", "/graph"],
+  },
+  {
+    q: "How do I move my watchlist to another device?",
+    a: "Open Watchlist, press Export, then Import that file on the other device. Or sign in on both: a signed-in watchlist follows your account. Import only adds and never removes anything.",
+    anchor: "watchlist-export",
+    pages: ["/watchlist"],
+  },
+  {
+    q: "Why does my watchlist show different changes on another device?",
+    a: '"Since your last visit" is worked out in each browser from the numbers that browser last saw, so each device has its own starting point. Press Mark all seen to reset it on that device.',
+    anchor: "watchlist-changes",
+    pages: ["/watchlist"],
+  },
+  {
+    q: "Is my compare tray or recently viewed list saved to my account?",
+    a: "No. Both stay in this browser only and are never sent to FirstBlip. Use Clear to empty them.",
+    anchor: "compare-tray",
+    pages: ["/compare"],
+  },
+  {
+    q: "Can FirstBlip show my private repository?",
+    a: "No. Only repositories GitHub marks public are stored or shown, and a tracked repo that turns private is removed at the next hourly check.",
+    anchor: "data-source",
+    pages: ["/repo", "/screener"],
+  },
+  {
+    q: 'Why did my suggestion say "Already planned"?',
+    a: "Its words matched an item on the main or future roadmap. Upvote that item instead; if the match is wrong, reword the title to say what is different.",
+    anchor: "roadmap",
+    pages: ["/roadmap"],
+  },
+  {
+    q: "Why can't I see my suggestion on the Roadmap page?",
+    a: 'New accounts (under 7 days) and accounts with a rejected post go to the admin queue first. You can see it under "Your suggestions" while it waits.',
+    anchor: "roadmap",
+    pages: ["/roadmap"],
+  },
+  {
+    q: "Why was my suggestion blocked?",
+    a: "The reason is shown when it happens: more than 2 links, links only, too short, a repeat, a fourth suggestion in a day, or a house-rule conflict. A suggestion sharing 60% or more of its words with an existing request becomes an upvote instead.",
+    anchor: "roadmap",
+    pages: ["/roadmap"],
+  },
+  {
+    q: "Do the label counts on the home page cover every repo?",
+    a: "Yes. Breakout, Climbing, Steady and Cooling are counted across every tracked repo that is not flagged, with the same rules as the badges, and refresh every minute.",
+    anchor: "labels",
+    pages: ["/"],
+  },
+  {
+    q: "Is the ? helper an AI chatbot?",
+    a: "No. It matches the words you type against these quick answers and the glossary, with fixed rules. Nothing you type leaves your browser, and it can only answer what is written here; for anything else, read the Method page or suggest a question on the Roadmap.",
+    anchor: "faq",
+    pages: [],
+  },
+];
+
+export type HelpResult = {
+  kind: "answer" | "term";
+  title: string;
+  body: string;
+  anchor: string;
+};
+
+const STOP = new Set(
+  "a an and are as at be but by can do does did for from how i if in is it its me my of on or so that the this to was what when where which who why will with you your there their they them about any get got not no".split(
+    " ",
+  ),
+);
+
+// Words newcomers use, mapped to the words the answers use. Keep both sides lowercase.
+const SYNONYMS: Record<string, string[]> = {
+  virus: ["malware"],
+  malicious: ["malware"],
+  scam: ["malware"],
+  safe: ["malware", "flag"],
+  safety: ["malware", "flag"],
+  dangerous: ["malware", "flag"],
+  nsfw: ["adult"],
+  porn: ["adult"],
+  explicit: ["adult"],
+  hidden: ["missing", "hide"],
+  gone: ["missing"],
+  disappeared: ["missing"],
+  predict: ["early", "signal", "prediction"],
+  prediction: ["early", "signal"],
+  score: ["signal", "momentum"],
+  trending: ["momentum", "breakout"],
+  quantum: ["q-day", "post-quantum"],
+  qday: ["q-day"],
+  pqc: ["post-quantum", "q-day"],
+  crypto: ["post-quantum"],
+  backup: ["export", "watchlist"],
+  save: ["watchlist", "export"],
+  bookmark: ["watchlist"],
+  phone: ["device"],
+  laptop: ["device"],
+  accuracy: ["hit", "rate", "called"],
+  track: ["called", "record"],
+  zero: ["warming"],
+  approx: ["estimate"],
+  estimated: ["estimate"],
+  idea: ["suggestion", "roadmap"],
+  request: ["suggestion", "roadmap"],
+  follower: ["followers", "follows"],
+  private: ["private"],
+  ai: ["ai", "chatbot"],
+  bot: ["chatbot", "ai"],
+};
+
+export function tokens(text: string): string[] {
+  return text
+    .toLowerCase()
+    .replace(/≈/g, " estimate ")
+    .replace(/[^a-z0-9\s-]/g, " ")
+    .split(/\s+/)
+    .map((t) => t.replace(/^-+|-+$/g, ""))
+    .filter((t) => t.length > 1 && !STOP.has(t));
+}
+
+const stem = (t: string) => (t.length > 4 ? t.replace(/(ing|ed|es|s)$/, "") : t);
+
+function scoreText(query: string[], title: string, body: string): number {
+  const tt = tokens(title).map(stem);
+  const bt = tokens(body).map(stem);
+  let score = 0;
+  for (const raw of query) {
+    const q = stem(raw);
+    const hit = (list: string[]) => list.some((w) => w === q || (q.length >= 4 && w.startsWith(q)));
+    if (hit(tt)) score += 3;
+    else if (hit(bt)) score += 1;
+  }
+  return score;
+}
+
+function expand(query: string): string[] {
+  const base = tokens(query);
+  const out = new Set(base);
+  for (const t of base) for (const s of SYNONYMS[t] ?? []) out.add(s);
+  return [...out];
+}
+
+const TERMS: HelpResult[] = Object.values(GLOSSARY).map((g) => ({
+  kind: "term",
+  title: g.title,
+  body: g.body,
+  anchor: g.anchor,
+}));
+
+const ANSWERS: HelpResult[] = FAQ.map((e) => ({
+  kind: "answer",
+  title: e.q,
+  body: e.a,
+  anchor: e.anchor,
+}));
+
+/** Best matches first; empty when nothing shares a word with the question. */
+export function searchHelp(query: string, limit = 6): HelpResult[] {
+  const q = expand(query);
+  if (q.length === 0) return [];
+  return [...ANSWERS, ...TERMS]
+    .map((r, i) => ({ r, i, s: scoreText(q, r.title, r.body) }))
+    .filter((x) => x.s > 0)
+    .sort((a, b) => b.s - a.s || a.i - b.i)
+    .slice(0, limit)
+    .map((x) => x.r);
+}
+
+export function matchesPage(pathname: string, prefix: string): boolean {
+  if (prefix === "/") return pathname === "/";
+  return pathname === prefix || pathname.startsWith(`${prefix}/`);
+}
+
+/** Answers suggested for the page you are on, or a starter set elsewhere. */
+export function pageSuggestions(pathname: string, limit = 4): HelpResult[] {
+  const here = ANSWERS.filter((_, i) => FAQ[i]?.pages.some((p) => matchesPage(pathname, p)));
+  const starters = [6, 8, 5, 9].flatMap((i) => ANSWERS[i] ?? []);
+  return (here.length ? here : starters).slice(0, limit);
+}

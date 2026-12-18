@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Breadcrumbs, PageHeader } from "@/components/kit";
+import { FAQ } from "@/lib/help";
 
 export const Route = createFileRoute("/docs")({
   head: () => ({
@@ -185,92 +186,7 @@ const SECTIONS: {
     id: "faq",
     title: "Quick answers",
     body: [],
-    faq: [
-      [
-        "Does the malware guard scan the code?",
-        "Not yet. It checks wording, top-level file names on near-empty repos, activity spikes on new accounts, and known malicious dependencies (OSV). It does not read or run the source code.",
-      ],
-      [
-        'What does "Needs review" mean on a repo?',
-        "One README wording check matched and nothing else did, on an established repo. The repo is not flagged and stays listed; the notice only asks you to look before downloading.",
-      ],
-      [
-        "A README mentions ssh-keygen. Will that flag the repo?",
-        'No. Standard key-generation commands such as ssh-keygen, openssl genrsa and gpg --gen-key are exempt from the "keygen" wording check.',
-      ],
-      [
-        "Why is a repo missing from the screener or the rankings?",
-        'It may be flagged by the malware guard. Untick "Hide flagged repos" in the screener to see flagged repos. Adult-content repos are hidden by default too; untick "Hide adult content" to see them. Private repositories are never listed at all.',
-      ],
-      [
-        "Why don't I see NSFW or adult repos?",
-        'Lists hide them by default with a rule-based word and topic filter. Untick "Hide adult content" in the screener to see them. The filter can miss some adult repos and can hide a repo that only mentions a term.',
-      ],
-      [
-        "Does no flag mean a repo is safe?",
-        "No. The guard is a warning system with narrow checks. A repo with no flag is not proven safe, and a flag is not proof of malware.",
-      ],
-      [
-        "Is the Early Signal a prediction I can rely on?",
-        'No. It is a 0–100 score built from six public signals, shown with its confidence. It is a signal, not advice, and it stays "warming up" until a repo has 7 days of readings.',
-      ],
-      [
-        "Why is nothing labelled Breakout?",
-        "Breakout needs measured growth: the measured velocity windows alone must add up to 25 or more. Estimates count for nothing, so Breakout can be 0 while readings build up.",
-      ],
-      [
-        'What does "Warming up" or ≈ mean next to a number?',
-        "Warming up means FirstBlip does not have enough of its own readings yet. ≈ marks an estimate from the lifetime star rate, not observed growth. Neither is ever shown as a velocity of 0. A repo with zero stars and no readings has a momentum of 0, because there is no growth to estimate.",
-      ],
-      [
-        "Is the Called it hit rate cherry-picked?",
-        "No. Every call is logged with its date when it is made and is never edited or removed; misses stay next to hits. The rate only counts calls old enough to check, and the number of checked calls is shown with it. A small number of calls says little.",
-      ],
-      [
-        "Is a Q-Day readiness score a security audit?",
-        "No. It is a first-pass reading: the scanner matches algorithm names in public code and dependency lists. It cannot tell how an algorithm is used, and tests, comments and documentation count as matches.",
-      ],
-      [
-        "Does the post-quantum scanner show where the problems are?",
-        "No. Public pages show a grade and counts only, never file paths, package names or advisory text. Full findings are planned for verified repo owners.",
-      ],
-      [
-        "Why does a builder have two follower numbers?",
-        '"Follows on FirstBlip" counts signed-in FirstBlip members who follow the builder here. "GitHub followers" is read from GitHub. Followers trending uses only the first; follows saved on a device while signed out are not counted.',
-      ],
-      [
-        "How do I move my watchlist to another device?",
-        "Open Watchlist, press Export, then Import that file on the other device. Or sign in on both: a signed-in watchlist follows your account. Import only adds and never removes anything.",
-      ],
-      [
-        "Why does my watchlist show different changes on another device?",
-        '"Since your last visit" is worked out in each browser from the numbers that browser last saw, so each device has its own starting point. Press Mark all seen to reset it on that device.',
-      ],
-      [
-        "Is my compare tray or recently viewed list saved to my account?",
-        "No. Both stay in this browser only and are never sent to FirstBlip. Use Clear to empty them.",
-      ],
-      [
-        "Can FirstBlip show my private repository?",
-        "No. Only repositories GitHub marks public are stored or shown, and a tracked repo that turns private is removed at the next hourly check.",
-      ],
-      [
-        'Why did my suggestion say "Already planned"?',
-        "Its words matched an item on the main or future roadmap. Upvote that item instead; if the match is wrong, reword the title to say what is different.",
-      ],
-      [
-        "Why can't I see my suggestion on the Roadmap page?",
-        'New accounts (under 7 days) and accounts with a rejected post go to the admin queue first. You can see it under "Your suggestions" while it waits.',
-      ],
-      [
-        "Why was my suggestion blocked?",
-        "The reason is shown when it happens: more than 2 links, links only, too short, a repeat, a fourth suggestion in a day, or a house-rule conflict. A suggestion sharing 60% or more of its words with an existing request becomes an upvote instead.",
-      ],
-      [
-        "Do the label counts on the home page cover every repo?",
-        "Yes. Breakout, Climbing, Steady and Cooling are counted across every tracked repo that is not flagged, with the same rules as the badges, and refresh every minute.",
-      ],
-    ],
+    faq: FAQ.map((e) => [e.q, e.a]),
   },
   {
     id: "limitations",

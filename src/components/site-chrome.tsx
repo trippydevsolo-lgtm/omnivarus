@@ -15,6 +15,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 
 import { openPalette } from "@/components/command-palette";
+import { HelpButton } from "@/components/help-helper";
 import { BrandMark } from "@/components/repo-bits";
 import {
   Sheet,
@@ -174,7 +175,7 @@ export function SiteHeader() {
             FIRST<span className="text-signal">BLIP</span>
           </span>
         </Link>
-        <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
+        <nav aria-label="Main" className="hidden items-center xl:flex 2xl:gap-1">
           {NAV.map((n) => (
             <Link
               key={n.to}
@@ -182,24 +183,27 @@ export function SiteHeader() {
               activeOptions={{ exact: n.to === "/" }}
               activeProps={{ className: "bg-signal text-primary-foreground" }}
               inactiveProps={{ className: "text-foreground/85 hover:text-signal" }}
-              className="whitespace-nowrap px-2.5 py-2 font-mono text-xs font-medium uppercase tracking-wider transition-colors"
+              className="whitespace-nowrap px-1.5 py-2 font-mono text-xs font-medium uppercase tracking-wider transition-colors 2xl:px-2.5"
             >
               {n.label}
             </Link>
           ))}
         </nav>
-        <button
-          type="button"
-          onClick={openPalette}
-          className="label-mono ml-auto inline-flex shrink-0 items-center gap-2 border border-border px-3 py-2 text-muted-foreground transition-colors hover:border-signal hover:text-signal"
-        >
-          <Search className="size-3.5" />
-          <span className="hidden whitespace-nowrap sm:inline">
-            Search<span className="xl:hidden 2xl:inline"> repos</span>
-          </span>
-          <span className="sr-only sm:hidden">Search repos</span>
-          <kbd className="hidden border border-border px-1 sm:inline">/</kbd>
-        </button>
+        <div className="ml-auto flex shrink-0 items-center gap-2">
+          <HelpButton />
+          <button
+            type="button"
+            onClick={openPalette}
+            className="label-mono inline-flex shrink-0 items-center gap-2 border border-border px-3 py-2 text-muted-foreground transition-colors hover:border-signal hover:text-signal"
+          >
+            <Search className="size-3.5" />
+            <span className="hidden whitespace-nowrap sm:inline">
+              Search<span className="xl:hidden 2xl:inline"> repos</span>
+            </span>
+            <span className="sr-only sm:hidden">Search repos</span>
+            <kbd className="hidden border border-border px-1 sm:inline">/</kbd>
+          </button>
+        </div>
         <AccountControl />
       </div>
       <nav

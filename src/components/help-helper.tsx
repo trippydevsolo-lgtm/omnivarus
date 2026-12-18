@@ -1,0 +1,196 @@
+import { Link, useRouterState } from "@tanstack/react-router";
+import { ChevronDown, CircleHelp } from "lucide-react";
+import { useEffect, useId, useMemo, useState } from "react";
+
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { type HelpResult, pageSuggestions, searchHelp } from "@/lib/help";
+
+const OPEN_EVENT = "firstblip:help";
+
+/** Opens the helper, optionally with a question already typed. */
+export const openHelp = (query = "") =>
+  window.dispatchEvent(new CustomEvent<string>(OPEN_EVENT, { detail: query }));
+
+/** Header button for the helper. */
+export function HelpButton() {
+  return (
+    <button
+      type="button"
+      onClick={() => openHelp()}
+      aria-keyshortcuts="Shift+/"
+      aria-label="Help: quick answers"
+      className="label-mono inline-flex shrink-0 items-center gap-2 border border-border px-3 py-2 text-muted-foreground transition-colors hover:border-signal hover:text-signal"
+    >
+      <CircleHelp className="size-3.5" aria-hidden="true" />
+      <span className="hidden whitespace-nowrap sm:inline xl:hidden 2xl:inline">Help</span>
+      <kbd className="hidden border border-border px-1 2xl:inline">?</kbd>
+    </button>
+  );
+}
+
+function Answer({
+  r,
+  onLeave,
+  startOpen,
+}: {
+  r: HelpResult;
+  onLeave: () => void;
+  startOpen: boolean;
+}) {
+  const [open, setOpen] = useState(startOpen);
+  const id = useId();
+  return (
+    <li className="border-b border-border last:border-b-0">
+      <h3>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={() => setOpen((o) => !o)}
+          className="flex w-full items-start gap-3 py-3 text-left font-bold text-foreground transition-colors hover:text-signal"
+        >
+          <span className="min-w-0 flex-1">
+            {r.kind === "term" ? (
+              <span className="label-mono mr-2 border border-border px-1 text-muted-foreground">
+                Term
+              </span>
+            ) : null}
+            {r.title}
+          </span>
+          <ChevronDown
+            aria-hidden="true"
+            className={`mt-1 size-4 shrink-0 transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
+          />
+        </button>
+      </h3>
+      <div id={id} hidden={!open} className="pb-4">
+        <p className="leading-relaxed text-muted-foreground">{r.body}</p>
+        <Link
+          to="/docs"
+          hash={r.anchor}
+          onClick={onLeave}
+          className="label-mono mt-2 inline-block text-signal underline-offset-4 hover:underline"
+        >
+          Read the full explanation →
+        </Link>
+      </div>
+    </li>
+  );
+}
+
+/** Rule-based quick answers in a side sheet: no AI, nothing typed leaves the browser. */
+export function HelpHelper() {
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState("");
+  const phone = useIsMobile();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      setText((e as CustomEvent<string>).detail ?? "");
+      setOpen(true);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target;
+      const typing =
+        t instanceof HTMLElement &&
+        (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable);
+      if (e.key === "?" && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        setText("");
+        setOpen(true);
+      }
+    };
+    window.addEventListener(OPEN_EVENT, onOpen);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener(OPEN_EVENT, onOpen);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, []);
+
+  const query = text.trim();
+  const results = useMemo(() => (query ? searchHelp(query) : []), [query]);
+  const suggested = useMemo(() => pageSuggestions(pathname), [pathname]);
+  const close = () => setOpen(false);
+
+  return (
+    <Sheet open={open} onOpenChange={setOpen}>
+      <SheetContent
+        side={phone ? "bottom" : "right"}
+        className={`flex flex-col gap-0 border-signal p-0 ${phone ? "max-h-[85dvh]" : "w-full sm:max-w-md"}`}
+      >
+        <SheetHeader className="border-b border-border p-5 text-left">
+          <SheetTitle className="font-display text-xl">Quick answers</SheetTitle>
+          <SheetDescription>
+            Ask in your own words. Answers come from the Method page. No AI reads your question and
+            nothing you type leaves this browser.
+          </SheetDescription>
+          <label className="mt-3 block">
+            <span className="sr-only">Your question</span>
+            <input
+              type="search"
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              placeholder="e.g. why is a repo missing?"
+              autoComplete="off"
+              className="w-full border border-border bg-background px-3 py-2.5 text-base outline-none focus-visible:border-signal focus-visible:ring-2 focus-visible:ring-signal/40 sm:text-sm"
+            />
+          </label>
+        </SheetHeader>
+        <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
+          <p aria-live="polite" className="label-mono pt-4 text-muted-foreground">
+            {query
+              ? results.length
+                ? `${results.length} ${results.length === 1 ? "answer" : "answers"} found`
+                : "No answer found"
+              : "Common questions for this page"}
+          </p>
+          {query && results.length === 0 ? (
+            <div className="mt-3 leading-relaxed text-muted-foreground">
+              <p>
+                Nothing matched. Try one plain word such as <em>malware</em>, <em>watchlist</em> or{" "}
+                <em>estimate</em>.
+              </p>
+              <p className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+                <Link
+                  to="/docs"
+                  hash="faq"
+                  onClick={close}
+                  className="text-signal underline-offset-4 hover:underline"
+                >
+                  Browse all quick answers
+                </Link>
+                <Link
+                  to="/roadmap"
+                  onClick={close}
+                  className="text-signal underline-offset-4 hover:underline"
+                >
+                  Suggest a question
+                </Link>
+              </p>
+            </div>
+          ) : (
+            <ul className="mt-1" key={query || pathname}>
+              {(query ? results : suggested).map((r, i) => (
+                <Answer
+                  key={r.kind + r.title}
+                  r={r}
+                  onLeave={close}
+                  startOpen={Boolean(query) && i === 0}
+                />
+              ))}
+            </ul>
+          )}
+        </div>
+      </SheetContent>
+    </Sheet>
+  );
+}
