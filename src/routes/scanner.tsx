@@ -8,7 +8,9 @@ import { toast } from "sonner";
 import { z } from "zod";
 
 import { PqReport } from "@/components/pq-report";
-import { Breadcrumbs, StateBox } from "@/components/kit";
+import { ScanTimer, SharePanel, StepTrail } from "@/components/scan-flow";
+import { SCAN_EXAMPLES, currentStep } from "@/lib/scan-flow";
+import { Breadcrumbs, DocsLink, StateBox } from "@/components/kit";
 import { SectionLabel } from "@/components/repo-bits";
 import { startScan } from "@/lib/pq.functions";
 import { pqGrade } from "@/lib/pq";
@@ -89,6 +91,7 @@ function ScannerPage() {
   const target = parseRepo(repo);
   const [input, setInput] = useState(repo ?? "");
   const [formError, setFormError] = useState<string | null>(null);
+  const [scanError, setScanError] = useState<string | null>(null);
 
   const { data: recent } = useSuspenseQuery({ ...recentScansQuery, initialData: loaded.recent });
   const { data: scan } = useQuery({
@@ -102,17 +105,22 @@ function ScannerPage() {
     mutationFn: (t: { owner: string; name: string }) => run({ data: t }),
     onSuccess: (outcome, t) => {
       if (!("result" in outcome)) {
-        toast(
+        setScanError(
           outcome.status === "busy"
             ? "Another scan is running. Try again in about a minute."
             : "GitHub didn't return that repository. Check the spelling; private repos can't be scanned.",
         );
       } else {
+        setScanError(null);
         void qc.invalidateQueries({ queryKey: scanQuery(t.owner, t.name).queryKey });
         void qc.invalidateQueries({ queryKey: recentScansQuery.queryKey });
       }
     },
-    onError: () => toast("The scan didn't finish. Please try again."),
+    onMutate: () => setScanError(null),
+    onError: () => {
+      setScanError("The scan didn't finish. Please try again.");
+      toast("The scan didn't finish. Please try again.");
+    },
   });
 
   return (
@@ -134,7 +142,9 @@ function ScannerPage() {
           Readiness leaderboard
         </Link>
       </p>
-      <SectionLabel>Post-quantum scanner · free</SectionLabel>
+      <div className="mt-6">
+        <SectionLabel>Post-quantum scanner · free</SectionLabel>
+      </div>
       <h1 className="mt-2 max-w-4xl font-display text-4xl font-black uppercase leading-none sm:text-6xl">
         Will this repo survive <span className="text-hot">Q-day?</span>
       </h1>
@@ -143,6 +153,11 @@ function ScannerPage() {
         public repository to see where those algorithms appear, whether it already speaks ML-KEM or
         ML-DSA, and what to swap in.
       </p>
+      <DocsLink to="post-quantum" className="mt-3">
+        How the scan works and what it doesn't check
+      </DocsLink>
+
+      <StepTrail now={currentStep(target !== null, Boolean(scan))} />
 
       <form
         className="mt-8 grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_auto]"
@@ -154,6 +169,7 @@ function ScannerPage() {
             return;
           }
           setFormError(null);
+          setScanError(null);
           void navigate({ search: { repo: `${next.owner}/${next.name}` } });
         }}
       >
@@ -182,6 +198,22 @@ function ScannerPage() {
           {formError}
         </p>
       ) : null}
+      {!target ? (
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <span className="label-mono text-muted-foreground">Try one:</span>
+          {SCAN_EXAMPLES.map((r) => (
+            <Link
+              key={r}
+              to="/scanner"
+              search={{ repo: r }}
+              onClick={() => setInput(r)}
+              className="chip font-mono normal-case"
+            >
+              {r}
+            </Link>
+          ))}
+        </div>
+      ) : null}
 
       {target ? (
         <div className="mt-12">
@@ -208,6 +240,13 @@ function ScannerPage() {
                   </button>
                 ) : null}
               </div>
+              <ScanTimer running={start.isPending} />
+              {scanError ? (
+                <p role="alert" className="label-mono mt-3 text-warn">
+                  {scanError}
+                </p>
+              ) : null}
+              <SharePanel fullName={scan.fullName} grade={pqGrade(scan.score)} score={scan.score} />
             </>
           ) : (
             <div className="border border-border bg-surface p-6 sm:p-10">
@@ -236,6 +275,12 @@ function ScannerPage() {
                   to run a new scan — scans share a limited GitHub search allowance.
                 </p>
               )}
+              <ScanTimer running={start.isPending} />
+              {scanError ? (
+                <p role="alert" className="label-mono mt-3 text-warn">
+                  {scanError}
+                </p>
+              ) : null}
             </div>
           )}
         </div>

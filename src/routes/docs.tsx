@@ -116,6 +116,7 @@ const SECTIONS: {
     body: [
       "A scan searches GitHub's code index for three quantum-vulnerable families (RSA, ECDSA / ECDH, Curve25519) and two post-quantum ones (ML-KEM / Kyber, ML-DSA / Dilithium), one algorithm name at a time, then matches the repository's dependency list against a list of known crypto libraries. The score is clamped to 0–100: 80 and above reads PQC-ready, 55 and above In transition, below that Not ready. With no public-key cryptography found there is no score.",
       "Other risks come from the repository's published security advisories, the OSV database for pinned dependency versions (up to 500), the presence of a security policy and the date of the last push. Matching is by name: tests, comments and documentation count as hits, vendored code and indirect use can be missed, and GitHub only indexes the default branch. It is a triage aid, not an audit. Reports are kept for 24 hours and scans are spaced out to stay within GitHub's search allowance.",
+      "The scanner page guides you through four steps: pick a repo, scan it, read the report and share it. The example repos are only links; nothing is scanned until a signed-in visitor presses Run scan. The progress bar counts real seconds against the usual ten and never invents stages. A shared link always opens the latest report for that repository, so it can change after a rescan.",
     ],
   },
   {

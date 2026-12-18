@@ -5,6 +5,11 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-18",
+    title: "Guided post-quantum scanner",
+    body: "The scanner now walks you through four steps: pick a repo (or try an example), scan it with a live timer, read the report and share it with a link, Markdown line or your device's share sheet. Errors now stay on the page instead of flashing past.",
+  },
+  {
+    date: "2026-12-18",
     title: "Screener filters in a bottom sheet on phones",
     body: "On a phone, Filters now opens a sheet from the bottom with sort, order, language, sector and the hide toggles in one place. Results update as you pick, and the button shows how many repos match. Reset puts everything back to the defaults.",
   },
