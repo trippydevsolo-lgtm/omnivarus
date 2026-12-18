@@ -12,9 +12,16 @@ export const Route = createFileRoute("/community")({
   head: () => ({
     meta: [
       { title: "Community — repo discussions and sector rooms · FirstBlip" },
-      { name: "description", content: "Talk about what's breaking out in open source: a discussion on every repository and a room for every sector." },
+      {
+        name: "description",
+        content:
+          "Talk about what's breaking out in open source: a discussion on every repository and a room for every sector.",
+      },
       { property: "og:title", content: "Community — FirstBlip" },
-      { property: "og:description", content: "A discussion on every repository and a room for every sector." },
+      {
+        property: "og:description",
+        content: "A discussion on every repository and a room for every sector.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -37,20 +44,45 @@ function roomLabel(room: string) {
   return room.startsWith("sector:") ? `${room.slice(7)} room` : room.slice(5);
 }
 
-function RoomLink({ room, className = "text-signal hover:underline" }: { room: string; className?: string }) {
+function RoomLink({
+  room,
+  className = "text-signal hover:underline",
+}: {
+  room: string;
+  className?: string;
+}) {
   if (room.startsWith("sector:")) {
     const name = room.slice(7);
-    return <Link to="/sector/$name" params={{ name }} hash="discussion" className={className}>{name} room</Link>;
+    return (
+      <Link to="/sector/$name" params={{ name }} hash="discussion" className={className}>
+        {name} room
+      </Link>
+    );
   }
   const [owner = "", name = ""] = room.slice(5).split("/");
-  return <Link to="/repo/$owner/$name" params={{ owner, name }} hash="discussion" className={className}>{owner}/{name}</Link>;
+  return (
+    <Link to="/repo/$owner/$name" params={{ owner, name }} hash="discussion" className={className}>
+      {owner}/{name}
+    </Link>
+  );
 }
 
 function Avatar({ name, src }: { name: string; src: string | null }) {
   return src ? (
-    <img src={src} alt="" width={32} height={32} loading="lazy" referrerPolicy="no-referrer" className="size-8 shrink-0 border border-border" />
+    <img
+      src={src}
+      alt=""
+      width={32}
+      height={32}
+      loading="lazy"
+      referrerPolicy="no-referrer"
+      className="size-8 shrink-0 border border-border"
+    />
   ) : (
-    <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center border border-border font-mono text-xs text-signal">
+    <span
+      aria-hidden="true"
+      className="flex size-8 shrink-0 items-center justify-center border border-border font-mono text-xs text-signal"
+    >
       {name.slice(0, 1).toUpperCase()}
     </span>
   );
@@ -58,7 +90,12 @@ function Avatar({ name, src }: { name: string; src: string | null }) {
 
 function CommunityPage() {
   const [filter, setFilter] = useState<Filter>("all");
-  const { data: posts, isPending, isError, dataUpdatedAt } = useQuery({
+  const {
+    data: posts,
+    isPending,
+    isError,
+    dataUpdatedAt,
+  } = useQuery({
     queryKey: ["community", "latest"],
     queryFn: async () => {
       const { data, error } = await supabase.rpc("room_messages", { max_rows: SAMPLE });
@@ -92,19 +129,29 @@ function CommunityPage() {
     return { rooms, hot, day, people: people.size, active24 };
   }, [posts, now]);
 
-  const feed = (posts ?? []).filter((p) => filter === "all" || p.room.startsWith(`${filter}:`)).slice(0, 40);
+  const feed = (posts ?? [])
+    .filter((p) => filter === "all" || p.room.startsWith(`${filter}:`))
+    .slice(0, 40);
   const capped = (posts?.length ?? 0) >= SAMPLE;
 
   return (
     <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
       <PageHeader
-        crumbs={<Breadcrumbs><Link to="/">Radar</Link><span>Community</span></Breadcrumbs>}
+        crumbs={
+          <Breadcrumbs>
+            <Link to="/">Radar</Link>
+            <span>Community</span>
+          </Breadcrumbs>
+        }
         label="Community"
         title="Open channel"
         intro="Every repository has its own discussion and every sector has a room. Reading is open; sign in to post."
       />
 
-      <section aria-label="Community pulse" className="mt-10 grid grid-cols-2 gap-px bg-border sm:grid-cols-4">
+      <section
+        aria-label="Community pulse"
+        className="mt-10 grid grid-cols-2 gap-px bg-border sm:grid-cols-4"
+      >
         {[
           ["Posts · 24h", isPending ? "…" : String(stats.day)],
           ["People posting · 24h", isPending ? "…" : String(stats.people)],
@@ -118,14 +165,20 @@ function CommunityPage() {
         ))}
       </section>
       <p className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
-        <span aria-hidden="true" className="size-1.5 animate-pulse rounded-full bg-signal motion-reduce:animate-none" />
-        Live · refreshes every 30 seconds.{capped ? ` Counts come from the latest ${SAMPLE} posts.` : ""}
+        <span
+          aria-hidden="true"
+          className="size-1.5 animate-pulse rounded-full bg-signal motion-reduce:animate-none"
+        />
+        Live · refreshes every 30 seconds.
+        {capped ? ` Counts come from the latest ${SAMPLE} posts.` : ""}
       </p>
 
       <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <section aria-labelledby="feed-title">
           <div className="flex flex-wrap items-end justify-between gap-3">
-            <h2 id="feed-title" className="label-mono text-signal">{"// "}Latest posts</h2>
+            <h2 id="feed-title" className="label-mono text-signal">
+              {"// "}Latest posts
+            </h2>
             <div role="group" aria-label="Show posts from" className="flex gap-1">
               {FILTERS.map(([key, label]) => (
                 <button
@@ -155,7 +208,10 @@ function CommunityPage() {
               <ol className="relative space-y-1 border-l border-border pl-5">
                 {feed.map((p) => (
                   <li key={p.id} className="relative py-3">
-                    <span aria-hidden="true" className="absolute -left-[1.6rem] top-5 size-2 rounded-full bg-signal/70" />
+                    <span
+                      aria-hidden="true"
+                      className="absolute -left-[1.6rem] top-5 size-2 rounded-full bg-signal/70"
+                    />
                     <div className="flex items-start gap-3">
                       <Avatar name={p.author_name} src={p.author_avatar} />
                       <div className="min-w-0 flex-1">
@@ -163,11 +219,16 @@ function CommunityPage() {
                           <span className="text-foreground">{p.mine ? "You" : p.author_name}</span>
                           <span aria-hidden="true">→</span>
                           <RoomLink room={p.room} />
-                          <time dateTime={p.created_at} title={new Date(p.created_at).toUTCString()}>
+                          <time
+                            dateTime={p.created_at}
+                            title={new Date(p.created_at).toUTCString()}
+                          >
                             {timeAgo(p.created_at, now)}
                           </time>
                         </p>
-                        <p className="mt-1 line-clamp-4 whitespace-pre-wrap break-words text-sm leading-relaxed">{p.body}</p>
+                        <p className="mt-1 line-clamp-4 whitespace-pre-wrap break-words text-sm leading-relaxed">
+                          {p.body}
+                        </p>
                       </div>
                     </div>
                   </li>
@@ -179,28 +240,40 @@ function CommunityPage() {
 
         <aside className="space-y-12">
           <section aria-labelledby="hot-title">
-            <h2 id="hot-title" className="label-mono text-signal">{"// "}Busiest rooms · 24h</h2>
+            <h2 id="hot-title" className="label-mono text-signal">
+              {"// "}Busiest rooms · 24h
+            </h2>
             {stats.hot.length === 0 || stats.hot.every(([, r]) => r.day === 0) ? (
               <p className="mt-4 text-sm text-muted-foreground">
-                {isPending ? "Reading the rooms…" : "Every room has been quiet for a day. A good moment to start the conversation."}
+                {isPending
+                  ? "Reading the rooms…"
+                  : "Every room has been quiet for a day. A good moment to start the conversation."}
               </p>
             ) : (
               <ol className="mt-4 space-y-3">
-                {stats.hot.filter(([, r]) => r.day > 0).map(([room, r], i) => (
-                  <li key={room} className="flex items-baseline gap-3">
-                    <span className="num w-5 text-muted-foreground">{i + 1}</span>
-                    <RoomLink room={room} className="min-w-0 flex-1 truncate text-foreground hover:text-signal" />
-                    <span className="label-mono shrink-0 text-muted-foreground">
-                      <span className="text-signal">{r.day}</span> {r.day === 1 ? "post" : "posts"} · {timeAgo(r.last, now)}
-                    </span>
-                  </li>
-                ))}
+                {stats.hot
+                  .filter(([, r]) => r.day > 0)
+                  .map(([room, r], i) => (
+                    <li key={room} className="flex items-baseline gap-3">
+                      <span className="num w-5 text-muted-foreground">{i + 1}</span>
+                      <RoomLink
+                        room={room}
+                        className="min-w-0 flex-1 truncate text-foreground hover:text-signal"
+                      />
+                      <span className="label-mono shrink-0 text-muted-foreground">
+                        <span className="text-signal">{r.day}</span>{" "}
+                        {r.day === 1 ? "post" : "posts"} · {timeAgo(r.last, now)}
+                      </span>
+                    </li>
+                  ))}
               </ol>
             )}
           </section>
 
           <section aria-labelledby="rooms-title">
-            <h2 id="rooms-title" className="label-mono text-signal">{"// "}Sector rooms</h2>
+            <h2 id="rooms-title" className="label-mono text-signal">
+              {"// "}Sector rooms
+            </h2>
             <ul className="mt-4 grid grid-cols-1 gap-px bg-border sm:grid-cols-2">
               {SECTOR_NAMES.map((name) => {
                 const r = stats.rooms.get(`sector:${name}`);
@@ -215,7 +288,17 @@ function CommunityPage() {
                     >
                       <span className="hue-text label-mono truncate">{name}</span>
                       <span className="label-mono shrink-0 text-muted-foreground group-hover:text-foreground">
-                        {r ? (r.day > 0 ? <><span className="text-signal">●</span> {r.day} today</> : timeAgo(r.last, now)) : "quiet"}
+                        {r ? (
+                          r.day > 0 ? (
+                            <>
+                              <span className="text-signal">●</span> {r.day} today
+                            </>
+                          ) : (
+                            timeAgo(r.last, now)
+                          )
+                        ) : (
+                          "quiet"
+                        )}
                       </span>
                     </Link>
                   </li>
@@ -232,8 +315,20 @@ function CommunityPage() {
               <li>Found a security problem? Please report it privately, never in a room.</li>
             </ul>
             <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
-              <Link to="/docs" hash="community" className="text-signal underline underline-offset-4">How this works</Link>
-              <Link to="/docs" hash="disclosure" className="text-signal underline underline-offset-4">Reporting security issues</Link>
+              <Link
+                to="/docs"
+                hash="community"
+                className="text-signal underline underline-offset-4"
+              >
+                How this works
+              </Link>
+              <Link
+                to="/docs"
+                hash="disclosure"
+                className="text-signal underline underline-offset-4"
+              >
+                Reporting security issues
+              </Link>
             </p>
           </section>
         </aside>

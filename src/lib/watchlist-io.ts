@@ -16,9 +16,18 @@ export type WatchlistExport = {
   follows: string[];
 };
 
-export type ParsedImport = { watchlist: string[]; follows: string[]; invalid: number; error?: string };
+export type ParsedImport = {
+  watchlist: string[];
+  follows: string[];
+  invalid: number;
+  error?: string;
+};
 
-export function buildExport(watchlist: string[], follows: string[], now = new Date()): WatchlistExport {
+export function buildExport(
+  watchlist: string[],
+  follows: string[],
+  now = new Date(),
+): WatchlistExport {
   return {
     format: EXPORT_FORMAT,
     version: EXPORT_VERSION,
@@ -36,7 +45,10 @@ export function exportFileName(now = new Date()): string {
 export function normaliseRepo(input: string): string | null {
   let s = input.trim().replace(/^["']|["']$/g, "");
   s = s.replace(/^https?:\/\/(www\.)?github\.com\//i, "").replace(/^https?:\/\/[^/]+\/repo\//i, "");
-  s = s.replace(/\.git$/i, "").replace(/[?#].*$/, "").replace(/\/+$/, "");
+  s = s
+    .replace(/\.git$/i, "")
+    .replace(/[?#].*$/, "")
+    .replace(/\/+$/, "");
   const parts = s.split("/");
   if (parts.length < 2) return null;
   const name = `${parts[0]}/${parts[1]}`;
@@ -44,7 +56,11 @@ export function normaliseRepo(input: string): string | null {
 }
 
 export function normaliseLogin(input: string): string | null {
-  const s = input.trim().replace(/^@/, "").replace(/^https?:\/\/(www\.)?github\.com\//i, "").replace(/\/+$/, "");
+  const s = input
+    .trim()
+    .replace(/^@/, "")
+    .replace(/^https?:\/\/(www\.)?github\.com\//i, "")
+    .replace(/\/+$/, "");
   return LOGIN.test(s) && !s.endsWith("-") ? s : null;
 }
 
@@ -72,7 +88,8 @@ function collect(raw: unknown[], norm: (s: string) => string | null) {
 /** Reads a FirstBlip export, a JSON list of repo names, or plain text / CSV with one repo per line. */
 export function parseImport(text: string): ParsedImport {
   const empty = { watchlist: [], follows: [], invalid: 0 };
-  if (text.length > MAX_IMPORT_BYTES) return { ...empty, error: "That file is too big. Exports are well under 200 KB." };
+  if (text.length > MAX_IMPORT_BYTES)
+    return { ...empty, error: "That file is too big. Exports are well under 200 KB." };
   const trimmed = text.trim();
   if (!trimmed) return { ...empty, error: "That file is empty." };
 
@@ -88,19 +105,29 @@ export function parseImport(text: string): ParsedImport {
     if (Array.isArray(data)) repos = data;
     else if (data && typeof data === "object") {
       const o = data as Record<string, unknown>;
-      if (Array.isArray(o['watchlist'])) repos = o['watchlist'];
-      if (Array.isArray(o['follows'])) logins = o['follows'];
-      if (!Array.isArray(o['watchlist']) && !Array.isArray(o['follows'])) return { ...empty, error: "No watchlist or followed builders found in that file." };
+      if (Array.isArray(o["watchlist"])) repos = o["watchlist"];
+      if (Array.isArray(o["follows"])) logins = o["follows"];
+      if (!Array.isArray(o["watchlist"]) && !Array.isArray(o["follows"]))
+        return { ...empty, error: "No watchlist or followed builders found in that file." };
     }
   } else {
-    repos = trimmed.split(/[\r\n,;\t]+/).map((s) => s.trim()).filter(Boolean).filter((s) => !/^(full_?name|repo(sitory)?|name)$/i.test(s));
+    repos = trimmed
+      .split(/[\r\n,;\t]+/)
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .filter((s) => !/^(full_?name|repo(sitory)?|name)$/i.test(s));
   }
 
-  if (repos.length + logins.length > MAX_IMPORT_ITEMS) return { ...empty, error: `That file has more than ${MAX_IMPORT_ITEMS} entries.` };
+  if (repos.length + logins.length > MAX_IMPORT_ITEMS)
+    return { ...empty, error: `That file has more than ${MAX_IMPORT_ITEMS} entries.` };
   const r = collect(repos, normaliseRepo);
   const l = collect(logins, normaliseLogin);
   const result = { watchlist: r.list, follows: l.list, invalid: r.invalid + l.invalid };
-  if (result.watchlist.length === 0 && result.follows.length === 0) return { ...result, error: "No repository names found. Use owner/name, one per line, or a FirstBlip export." };
+  if (result.watchlist.length === 0 && result.follows.length === 0)
+    return {
+      ...result,
+      error: "No repository names found. Use owner/name, one per line, or a FirstBlip export.",
+    };
   return result;
 }
 

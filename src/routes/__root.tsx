@@ -88,10 +88,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "FirstBlip — open-source breakout radar" },
-      { name: "description", content: "FirstBlip sweeps 23 developer sectors on GitHub, measures star velocity and momentum, and surfaces breakout open-source repos early." },
+      {
+        name: "description",
+        content:
+          "FirstBlip sweeps 23 developer sectors on GitHub, measures star velocity and momentum, and surfaces breakout open-source repos early.",
+      },
       { name: "author", content: "FirstBlip" },
       { property: "og:title", content: "FirstBlip — open-source breakout radar" },
-      { property: "og:description", content: "FirstBlip sweeps 23 developer sectors on GitHub, measures star velocity and momentum, and surfaces breakout open-source repos early." },
+      {
+        property: "og:description",
+        content:
+          "FirstBlip sweeps 23 developer sectors on GitHub, measures star velocity and momentum, and surfaces breakout open-source repos early.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#000000" },
@@ -105,8 +113,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png" },
-      { rel: "alternate", type: "application/rss+xml", title: "FirstBlip changelog", href: "/feeds/changelog.xml" },
-      { rel: "alternate", type: "application/rss+xml", title: "FirstBlip: Called it", href: "/feeds/calls.xml" },
+      {
+        rel: "alternate",
+        type: "application/rss+xml",
+        title: "FirstBlip changelog",
+        href: "/feeds/changelog.xml",
+      },
+      {
+        rel: "alternate",
+        type: "application/rss+xml",
+        title: "FirstBlip: Called it",
+        href: "/feeds/calls.xml",
+      },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -152,9 +170,11 @@ function RootComponent() {
       const userId = session?.user.id;
       // Deferred: Supabase calls inside this callback would deadlock on the auth lock.
       setTimeout(() => {
-        void (userId ? Promise.all([uploadLocalWatchlist(userId), uploadLocalFollows(userId)]) : Promise.resolve()).then(() =>
-          queryClient.invalidateQueries(),
-        );
+        void (
+          userId
+            ? Promise.all([uploadLocalWatchlist(userId), uploadLocalFollows(userId)])
+            : Promise.resolve()
+        ).then(() => queryClient.invalidateQueries());
       }, 0);
     });
     return () => sub.subscription.unsubscribe();
@@ -163,7 +183,8 @@ function RootComponent() {
   // Installable app: the service worker only adds an offline page and never caches data.
   // Skipped in development and inside the editor preview frame.
   useEffect(() => {
-    if (!import.meta.env.PROD || !("serviceWorker" in navigator) || window.self !== window.top) return;
+    if (!import.meta.env.PROD || !("serviceWorker" in navigator) || window.self !== window.top)
+      return;
     navigator.serviceWorker.register("/sw.js").catch(() => {});
   }, []);
 

@@ -1,11 +1,7 @@
 // Pure rules shared by pages and tests: license tiers, signal labels and number formatting.
 
 export type LicenseTier =
-  | "Permissive"
-  | "Weak copyleft"
-  | "Strong copyleft"
-  | "Source-available"
-  | "Unspecified";
+  "Permissive" | "Weak copyleft" | "Strong copyleft" | "Source-available" | "Unspecified";
 
 export const LICENSE_TIERS: readonly LicenseTier[] = [
   "Permissive",
@@ -15,7 +11,8 @@ export const LICENSE_TIERS: readonly LicenseTier[] = [
   "Unspecified",
 ];
 
-const PERMISSIVE = /^(MIT|MIT-0|Apache-2\.0|BSD-.*|ISC|Unlicense|0BSD|CC0-1\.0|Zlib|BSL-1\.0|WTFPL)$/i;
+const PERMISSIVE =
+  /^(MIT|MIT-0|Apache-2\.0|BSD-.*|ISC|Unlicense|0BSD|CC0-1\.0|Zlib|BSL-1\.0|WTFPL)$/i;
 const WEAK = /^(LGPL-.*|MPL-.*|EPL-.*|CDDL-.*)$/i;
 const STRONG = /^(GPL-.*|AGPL-.*|OSL-.*|EUPL-.*)$/i;
 const SOURCE_AVAILABLE = /^(BUSL-.*|SSPL-.*|Elastic-.*|PolyForm-.*)$/i;
@@ -46,7 +43,11 @@ export function measuredMomentum(r: {
   v7d: number;
   v7d_measured: boolean;
 }): number {
-  return momentumScore(r.v1h_measured ? r.v1h : 0, r.v24h_measured ? r.v24h : 0, r.v7d_measured ? r.v7d : 0);
+  return momentumScore(
+    r.v1h_measured ? r.v1h : 0,
+    r.v24h_measured ? r.v24h : 0,
+    r.v7d_measured ? r.v7d : 0,
+  );
 }
 
 /**

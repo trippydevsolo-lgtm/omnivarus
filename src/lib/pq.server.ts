@@ -1,17 +1,33 @@
 // Server-only: runs a post-quantum readiness scan of one repository and stores the result.
 import type { Json } from "@/integrations/supabase/types";
-import { classifyDependency, PQC_FAMILIES, pqScore, VULNERABLE_FAMILIES, type CodeSignal, type CryptoDep, type ScanResult } from "./pq";
+import {
+  classifyDependency,
+  PQC_FAMILIES,
+  pqScore,
+  VULNERABLE_FAMILIES,
+  type CodeSignal,
+  type CryptoDep,
+  type ScanResult,
+} from "./pq";
 import { flagsFor, gh, loadRepo, publicDb, saveFlags } from "./radar.server";
 
 const SCAN_GAP_SECONDS = 65; // nine code searches per scan against GitHub's 10-per-minute limit
 const RESCAN_AFTER_MS = 86_400_000;
 
-type Sbom = { sbom: { packages: { externalRefs?: { referenceType: string; referenceLocator: string }[] }[] } };
+type Sbom = {
+  sbom: { packages: { externalRefs?: { referenceType: string; referenceLocator: string }[] }[] };
+};
 type CodeSearch = { total_count: number };
 type Advisory = { severity: string | null; state: string };
 
 export type ScanOutcome =
-  | { status: "done" | "cached"; score: number | null; result: ScanResult; scannedAt: string; fullName: string }
+  | {
+      status: "done" | "cached";
+      score: number | null;
+      result: ScanResult;
+      scannedAt: string;
+      fullName: string;
+    }
   | { status: "busy" | "not_found" };
 
 export async function readScan(owner: string, name: string) {
@@ -22,7 +38,12 @@ export async function readScan(owner: string, name: string) {
     .ilike("full_name", full)
     .maybeSingle();
   if (!data) return null;
-  return { fullName: data.full_name, score: data.score, result: data.result as unknown as ScanResult, scannedAt: data.scanned_at };
+  return {
+    fullName: data.full_name,
+    score: data.score,
+    result: data.result as unknown as ScanResult,
+    scannedAt: data.scanned_at,
+  };
 }
 
 export async function runScan(owner: string, name: string): Promise<ScanOutcome> {
@@ -33,14 +54,20 @@ export async function runScan(owner: string, name: string): Promise<ScanOutcome>
     return { status: "cached", ...existing };
   }
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { data: claimed } = await supabaseAdmin.rpc("claim_scan", { min_gap_seconds: SCAN_GAP_SECONDS });
+  const { data: claimed } = await supabaseAdmin.rpc("claim_scan", {
+    min_gap_seconds: SCAN_GAP_SECONDS,
+  });
   if (!claimed) return { status: "busy" };
 
   const full = repo.full_name;
   const searchTerm = (term: string) =>
     gh<CodeSearch>(`/search/code?q=${encodeURIComponent(`${term} repo:${full}`)}&per_page=1`);
   // A family's hit count is its best single term, so a file matching two terms is not counted twice.
-  const search = async (f: { id: string; label: string; terms: readonly string[] }): Promise<CodeSignal | null> => {
+  const search = async (f: {
+    id: string;
+    label: string;
+    terms: readonly string[];
+  }): Promise<CodeSignal | null> => {
     const results = await Promise.all(f.terms.map(searchTerm));
     if (results.some((r) => r === null)) return null;
     const ok = results.filter((r): r is CodeSearch => r !== null);
@@ -66,7 +93,8 @@ export async function runScan(owner: string, name: string): Promise<ScanOutcome>
   const crypto = new Map<string, CryptoDep>();
   for (const purl of purls) {
     const dep = classifyDependency(purl);
-    if (dep && !crypto.has(`${dep.ecosystem}:${dep.name}`)) crypto.set(`${dep.ecosystem}:${dep.name}`, dep);
+    if (dep && !crypto.has(`${dep.ecosystem}:${dep.name}`))
+      crypto.set(`${dep.ecosystem}:${dep.name}`, dep);
   }
 
   // Known vulnerabilities for pinned dependency versions, from the OSV database.
@@ -101,7 +129,11 @@ export async function runScan(owner: string, name: string): Promise<ScanOutcome>
     families: found(vulnerable),
     pqc: found(pqc),
     codeSearched: vulnerable.every((s) => s !== null) && pqc.every((s) => s !== null),
-    deps: { total: purls.length, available: sbom !== null, crypto: [...crypto.values()].slice(0, 40) },
+    deps: {
+      total: purls.length,
+      available: sbom !== null,
+      crypto: [...crypto.values()].slice(0, 40),
+    },
     vulnerablePackages,
     advisories: advisories
       ? advisories
@@ -109,16 +141,28 @@ export async function runScan(owner: string, name: string): Promise<ScanOutcome>
           .map((a) => ({ severity: a.severity ?? "unknown" }))
       : null,
     securityPolicy: repo.details?.securityPolicy ?? false,
-    lastPushDays: repo.pushed_at ? Math.floor((Date.now() - new Date(repo.pushed_at).getTime()) / 86_400_000) : null,
+    lastPushDays: repo.pushed_at
+      ? Math.floor((Date.now() - new Date(repo.pushed_at).getTime()) / 86_400_000)
+      : null,
     archived: repo.archived,
   };
   const score = pqScore(result);
   const scannedAt = new Date().toISOString();
-  const { error } = await supabaseAdmin
-    .from("pq_scans")
-    .upsert({ repo_id: repo.id, full_name: full, score, result: result as unknown as NonNullable<Json>, scanned_at: scannedAt });
+  const { error } = await supabaseAdmin.from("pq_scans").upsert({
+    repo_id: repo.id,
+    full_name: full,
+    score,
+    result: result as unknown as NonNullable<Json>,
+    scanned_at: scannedAt,
+  });
   if (error) console.error("Saving scan failed", error.message);
   // Malware flags stay public: a dependency on a listed malicious package flags the repo straight away.
-  if ((vulnerablePackages?.malicious ?? 0) > 0) await saveFlags(repo.id, repo.flag_reasons, flagsFor(repo, repo.details, vulnerablePackages?.malicious ?? 0), { fullName: repo.full_name, source: "Dependency scan (OSV malicious-packages list)" });
+  if ((vulnerablePackages?.malicious ?? 0) > 0)
+    await saveFlags(
+      repo.id,
+      repo.flag_reasons,
+      flagsFor(repo, repo.details, vulnerablePackages?.malicious ?? 0),
+      { fullName: repo.full_name, source: "Dependency scan (OSV malicious-packages list)" },
+    );
   return { status: "done", score, result, scannedAt, fullName: full };
 }

@@ -43,7 +43,12 @@ export function builderMove(i: MoveInput): "started" | "joined" | null {
 }
 
 /** A builder's track record over the calls made on their repos. A call is a hit when either window hit. */
-export function hitRate(calls: { s: number; s7: number | null; s30: number | null }[]): { calls: number; resolved: number; hits: number; rate: number | null } {
+export function hitRate(calls: { s: number; s7: number | null; s30: number | null }[]): {
+  calls: number;
+  resolved: number;
+  hits: number;
+  rate: number | null;
+} {
   let resolved = 0;
   let hits = 0;
   for (const c of calls) {
@@ -57,7 +62,13 @@ export function hitRate(calls: { s: number; s7: number | null; s30: number | nul
 }
 
 /** Deterministic force layout: linked nodes pull together, all nodes push apart. Same input, same picture. */
-export function layoutGraph(ids: string[], links: [string, string][], w = 1000, h = 640, steps = 240): Map<string, { x: number; y: number }> {
+export function layoutGraph(
+  ids: string[],
+  links: [string, string][],
+  w = 1000,
+  h = 640,
+  steps = 240,
+): Map<string, { x: number; y: number }> {
   const n = ids.length;
   const pos = ids.map((_, i) => {
     const r = Math.sqrt((i + 0.5) / Math.max(n, 1)) * Math.min(w, h) * 0.45;
@@ -81,16 +92,20 @@ export function layoutGraph(ids: string[], links: [string, string][], w = 1000, 
         const dy = pos[i]!.y - pos[j]!.y;
         const dist = Math.max(Math.hypot(dx, dy), 0.01);
         const f = (0.3 * k * k) / dist / dist;
-        d[i]!.x += dx * f; d[i]!.y += dy * f;
-        d[j]!.x -= dx * f; d[j]!.y -= dy * f;
+        d[i]!.x += dx * f;
+        d[i]!.y += dy * f;
+        d[j]!.x -= dx * f;
+        d[j]!.y -= dy * f;
       }
     }
     for (const [i, j] of edges) {
       const dx = pos[i]!.x - pos[j]!.x;
       const dy = pos[i]!.y - pos[j]!.y;
       const f = Math.hypot(dx, dy) / k;
-      d[i]!.x -= dx * f; d[i]!.y -= dy * f;
-      d[j]!.x += dx * f; d[j]!.y += dy * f;
+      d[i]!.x -= dx * f;
+      d[i]!.y -= dy * f;
+      d[j]!.x += dx * f;
+      d[j]!.y += dy * f;
     }
     for (let i = 0; i < n; i += 1) {
       const p = pos[i]!;

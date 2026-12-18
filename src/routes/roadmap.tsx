@@ -10,12 +10,27 @@ import { SectionLabel } from "@/components/repo-bits";
 import { supabase } from "@/integrations/supabase/client";
 import { submitRequest } from "@/lib/roadmap.functions";
 import type { SubmitResult } from "@/lib/roadmap.server";
-import { ALL_ITEMS, checkRequest, IDEAS, matchRoadmap, MAX_BODY, MAX_PER_DAY, MAX_TITLE, MIN_ACCOUNT_DAYS, MIN_TITLE, PHASES, STATUS_LABEL, type ItemStatus, type RoadmapItem } from "@/lib/roadmap";
+import {
+  ALL_ITEMS,
+  checkRequest,
+  IDEAS,
+  matchRoadmap,
+  MAX_BODY,
+  MAX_PER_DAY,
+  MAX_TITLE,
+  MIN_ACCOUNT_DAYS,
+  MIN_TITLE,
+  PHASES,
+  STATUS_LABEL,
+  type ItemStatus,
+  type RoadmapItem,
+} from "@/lib/roadmap";
 import { useSessionUser } from "@/lib/session";
 import { timeAgo } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
-const DESCRIPTION = "What FirstBlip is building, phase by phase, the ideas that need funding, and the features the community has asked for.";
+const DESCRIPTION =
+  "What FirstBlip is building, phase by phase, the ideas that need funding, and the features the community has asked for.";
 
 export const Route = createFileRoute("/roadmap")({
   head: () => ({
@@ -34,11 +49,20 @@ export const Route = createFileRoute("/roadmap")({
 const WRAP = "mx-auto max-w-[100rem] px-4 sm:px-6";
 const ANCHOR = "scroll-mt-[calc(var(--header-h)+1.5rem)]";
 const A = "text-signal underline underline-offset-4";
-const BTN = "label-mono inline-flex min-h-9 items-center justify-center border px-3 py-2 transition-colors disabled:opacity-50";
-const FIELD = "mt-1.5 w-full border border-border bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-signal";
+const BTN =
+  "label-mono inline-flex min-h-9 items-center justify-center border px-3 py-2 transition-colors disabled:opacity-50";
+const FIELD =
+  "mt-1.5 w-full border border-border bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-signal";
 
 type Totals = Map<string, { votes: number; voted: boolean }>;
-type Request = { id: string; title: string; body: string; status: string; created_at: string; mine: boolean };
+type Request = {
+  id: string;
+  title: string;
+  body: string;
+  status: string;
+  created_at: string;
+  mine: boolean;
+};
 
 const VOTES_KEY = ["roadmap", "votes"];
 const voteWord = (n: number) => `${n} ${n === 1 ? "vote" : "votes"}`;
@@ -53,10 +77,25 @@ const STATUS_STYLE: Record<string, string> = {
   rejected: "border-warn text-warn",
   idea: "border-dashed border-border text-muted-foreground",
 };
-const REQUEST_LABEL: Record<string, string> = { approved: "Open", planned: "Planned", shipped: "Shipped", pending: "Waiting for review", rejected: "Not accepted" };
+const REQUEST_LABEL: Record<string, string> = {
+  approved: "Open",
+  planned: "Planned",
+  shipped: "Shipped",
+  pending: "Waiting for review",
+  rejected: "Not accepted",
+};
 
 function Chip({ kind, children }: { kind: string; children: string }) {
-  return <span className={cn("label-mono inline-flex shrink-0 items-center border px-2 py-0.5", STATUS_STYLE[kind])}>{children}</span>;
+  return (
+    <span
+      className={cn(
+        "label-mono inline-flex shrink-0 items-center border px-2 py-0.5",
+        STATUS_STYLE[kind],
+      )}
+    >
+      {children}
+    </span>
+  );
 }
 
 /** Upvote toggle. Totals only; signed-out visitors are sent to sign in. */
@@ -76,7 +115,13 @@ function VoteButton({ target, totals, label }: { target: string; totals: Totals;
     onSuccess: () => void qc.invalidateQueries({ queryKey: VOTES_KEY }),
     onError: () => toast("Your vote didn't save. Please try again."),
   });
-  const cls = cn(BTN, "num shrink-0 gap-1.5 px-2.5", state.voted ? "border-signal bg-signal text-primary-foreground" : "border-border text-foreground/85 hover:border-signal hover:text-signal");
+  const cls = cn(
+    BTN,
+    "num shrink-0 gap-1.5 px-2.5",
+    state.voted
+      ? "border-signal bg-signal text-primary-foreground"
+      : "border-border text-foreground/85 hover:border-signal hover:text-signal",
+  );
   const inner = (
     <>
       <ChevronUp className="size-3.5" aria-hidden="true" />
@@ -84,24 +129,57 @@ function VoteButton({ target, totals, label }: { target: string; totals: Totals;
     </>
   );
   if (!user) {
-    return <Link to="/auth" className={cls} aria-label={`Sign in to upvote ${label}. ${voteWord(state.votes)}`}>{inner}</Link>;
+    return (
+      <Link
+        to="/auth"
+        className={cls}
+        aria-label={`Sign in to upvote ${label}. ${voteWord(state.votes)}`}
+      >
+        {inner}
+      </Link>
+    );
   }
   return (
-    <button type="button" onClick={() => vote.mutate()} disabled={vote.isPending} aria-pressed={state.voted} aria-label={`${state.voted ? "Remove your upvote from" : "Upvote"} ${label}. ${voteWord(state.votes)}`} className={cls}>
+    <button
+      type="button"
+      onClick={() => vote.mutate()}
+      disabled={vote.isPending}
+      aria-pressed={state.voted}
+      aria-label={`${state.voted ? "Remove your upvote from" : "Upvote"} ${label}. ${voteWord(state.votes)}`}
+      className={cls}
+    >
       {inner}
     </button>
   );
 }
 
-function ItemCard({ item, chip, chipLabel, totals }: { item: RoadmapItem; chip: string; chipLabel: string; totals: Totals }) {
+function ItemCard({
+  item,
+  chip,
+  chipLabel,
+  totals,
+}: {
+  item: RoadmapItem;
+  chip: string;
+  chipLabel: string;
+  totals: Totals;
+}) {
   return (
-    <li id={`item-${item.id}`} className={cn(ANCHOR, "flex min-w-0 flex-col gap-3 border-b border-r border-border bg-background p-4 target:bg-surface sm:p-5")}>
+    <li
+      id={`item-${item.id}`}
+      className={cn(
+        ANCHOR,
+        "flex min-w-0 flex-col gap-3 border-b border-r border-border bg-background p-4 target:bg-surface sm:p-5",
+      )}
+    >
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
         <h4 className="min-w-0 font-display text-base font-bold leading-snug">{item.title}</h4>
         <VoteButton target={`item:${item.id}`} totals={totals} label={item.title} />
       </div>
       <p className="text-sm text-muted-foreground">{item.text}</p>
-      <p className="mt-auto"><Chip kind={chip}>{chipLabel}</Chip></p>
+      <p className="mt-auto">
+        <Chip kind={chip}>{chipLabel}</Chip>
+      </p>
     </li>
   );
 }
@@ -116,7 +194,13 @@ function Roadmap() {
       return data;
     },
   });
-  const totals: Totals = useMemo(() => new Map((votes.data ?? []).map((v) => [v.target, { votes: Number(v.votes), voted: v.voted }])), [votes.data]);
+  const totals: Totals = useMemo(
+    () =>
+      new Map(
+        (votes.data ?? []).map((v) => [v.target, { votes: Number(v.votes), voted: v.voted }]),
+      ),
+    [votes.data],
+  );
   const requests = useQuery({
     queryKey: [...REQUESTS_KEY, user?.id ?? "anon"],
     queryFn: async (): Promise<Request[]> => {
@@ -135,18 +219,28 @@ function Roadmap() {
     },
   });
 
-  const count = (s: ItemStatus) => PHASES.reduce((n, p) => n + p.items.filter((i) => i.status === s).length, 0);
+  const count = (s: ItemStatus) =>
+    PHASES.reduce((n, p) => n + p.items.filter((i) => i.status === s).length, 0);
   const all = requests.data ?? [];
   const shown = all
     .filter((r) => r.status === "approved" || r.status === "planned" || r.status === "shipped")
-    .sort((a, b) => (totals.get(`req:${b.id}`)?.votes ?? 0) - (totals.get(`req:${a.id}`)?.votes ?? 0) || b.created_at.localeCompare(a.created_at));
+    .sort(
+      (a, b) =>
+        (totals.get(`req:${b.id}`)?.votes ?? 0) - (totals.get(`req:${a.id}`)?.votes ?? 0) ||
+        b.created_at.localeCompare(a.created_at),
+    );
   const waiting = all.filter((r) => r.mine && (r.status === "pending" || r.status === "rejected"));
 
   return (
     <div className="pb-20">
       <div className={`${WRAP} pt-12`}>
         <PageHeader
-          crumbs={<Breadcrumbs><Link to="/">Radar</Link><span>Roadmap</span></Breadcrumbs>}
+          crumbs={
+            <Breadcrumbs>
+              <Link to="/">Radar</Link>
+              <span>Roadmap</span>
+            </Breadcrumbs>
+          }
           label="Where FirstBlip is going"
           title="Roadmap"
           intro="What is being built now, what comes next over the years, the ideas that would need funding and a team, and what the community has asked for."
@@ -158,8 +252,21 @@ function Roadmap() {
           <Tile label="Ideas" value={IDEAS.length} hint="Not promises" />
         </TileGrid>
         <nav aria-label="Roadmap sections" className="mt-6 flex flex-wrap gap-2">
-          {[["main", "Main roadmap"], ["future", "Future ideas"], ["community", "Community requested"]].map(([id, label]) => (
-            <a key={id} href={`#${id}`} className={cn(BTN, "border-border text-foreground/85 hover:border-signal hover:text-signal")}>{label}</a>
+          {[
+            ["main", "Main roadmap"],
+            ["future", "Future ideas"],
+            ["community", "Community requested"],
+          ].map(([id, label]) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              className={cn(
+                BTN,
+                "border-border text-foreground/85 hover:border-signal hover:text-signal",
+              )}
+            >
+              {label}
+            </a>
           ))}
         </nav>
       </div>
@@ -167,11 +274,23 @@ function Roadmap() {
       {/* Main roadmap */}
       <section id="main" className={cn(WRAP, ANCHOR, "mt-16")}>
         <SectionLabel>Main roadmap</SectionLabel>
-        <h2 className="mt-2 font-display text-3xl font-black uppercase sm:text-4xl">Ten years, five phases</h2>
-        <p className="mt-3 max-w-2xl text-muted-foreground">Time spans are aims, not deadlines. A status is changed only when the work is live and checked.</p>
+        <h2 className="mt-2 font-display text-3xl font-black uppercase sm:text-4xl">
+          Ten years, five phases
+        </h2>
+        <p className="mt-3 max-w-2xl text-muted-foreground">
+          Time spans are aims, not deadlines. A status is changed only when the work is live and
+          checked.
+        </p>
         <ol className="mt-8 space-y-8">
           {PHASES.map((phase, i) => (
-            <li key={phase.id} id={phase.id} className={cn(ANCHOR, "grid grid-cols-1 gap-4 border-t border-border pt-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-8")}>
+            <li
+              key={phase.id}
+              id={phase.id}
+              className={cn(
+                ANCHOR,
+                "grid grid-cols-1 gap-4 border-t border-border pt-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-8",
+              )}
+            >
               <div className="min-w-0">
                 <p className="num text-sm text-signal">Phase {i + 1}</p>
                 <h3 className="mt-1 font-display text-2xl font-bold uppercase">{phase.name}</h3>
@@ -180,7 +299,13 @@ function Roadmap() {
               </div>
               <ul className="grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 xl:grid-cols-3">
                 {phase.items.map((item) => (
-                  <ItemCard key={item.id} item={item} chip={item.status ?? "planned"} chipLabel={STATUS_LABEL[item.status ?? "planned"]} totals={totals} />
+                  <ItemCard
+                    key={item.id}
+                    item={item}
+                    chip={item.status ?? "planned"}
+                    chipLabel={STATUS_LABEL[item.status ?? "planned"]}
+                    totals={totals}
+                  />
                 ))}
               </ul>
             </li>
@@ -192,13 +317,18 @@ function Roadmap() {
       <section id="future" className={cn(ANCHOR, "mt-20 border-y border-border bg-surface py-16")}>
         <div className={WRAP}>
           <SectionLabel>Future roadmap</SectionLabel>
-          <h2 className="mt-2 font-display text-3xl font-black uppercase sm:text-4xl">Ideas, not promises</h2>
+          <h2 className="mt-2 font-display text-3xl font-black uppercase sm:text-4xl">
+            Ideas, not promises
+          </h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">
-            These are things FirstBlip may build with funding and a team. None has a date, and none is guaranteed to happen. Upvotes show which ones people want most.
+            These are things FirstBlip may build with funding and a team. None has a date, and none
+            is guaranteed to happen. Upvotes show which ones people want most.
           </p>
           <h3 className="sr-only">Idea list</h3>
           <ul className="mt-8 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 lg:grid-cols-3">
-            {IDEAS.map((item) => <ItemCard key={item.id} item={item} chip="idea" chipLabel="Idea" totals={totals} />)}
+            {IDEAS.map((item) => (
+              <ItemCard key={item.id} item={item} chip="idea" chipLabel="Idea" totals={totals} />
+            ))}
           </ul>
         </div>
       </section>
@@ -206,10 +336,15 @@ function Roadmap() {
       {/* Community */}
       <section id="community" className={cn(WRAP, ANCHOR, "mt-20")}>
         <SectionLabel>Community requested</SectionLabel>
-        <h2 className="mt-2 font-display text-3xl font-black uppercase sm:text-4xl">Asked for by you</h2>
+        <h2 className="mt-2 font-display text-3xl font-black uppercase sm:text-4xl">
+          Asked for by you
+        </h2>
         <p className="mt-3 max-w-2xl text-muted-foreground">
-          Signed-in visitors can suggest a feature and upvote others. Only approved requests are listed, without names. Being listed or upvoted is not a promise to build it.{" "}
-          <Link to="/docs" hash="roadmap" className={A}>How requests are checked, and what the check can't do</Link>
+          Signed-in visitors can suggest a feature and upvote others. Only approved requests are
+          listed, without names. Being listed or upvoted is not a promise to build it.{" "}
+          <Link to="/docs" hash="roadmap" className={A}>
+            How requests are checked, and what the check can't do
+          </Link>
         </p>
         <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
           <div className="min-w-0">
@@ -221,13 +356,21 @@ function Roadmap() {
               <StateBox>No approved requests yet. Yours could be the first.</StateBox>
             ) : (
               <ul className="border-t border-border">
-                {shown.map((r) => <RequestRow key={r.id} r={r} totals={totals} />)}
+                {shown.map((r) => (
+                  <RequestRow key={r.id} r={r} totals={totals} />
+                ))}
               </ul>
             )}
             {waiting.length > 0 ? (
-              <Panel title="Your suggestions" note="Only you and the admins can see these." className="mt-10">
+              <Panel
+                title="Your suggestions"
+                note="Only you and the admins can see these."
+                className="mt-10"
+              >
                 <ul className="border-t border-border">
-                  {waiting.map((r) => <RequestRow key={r.id} r={r} totals={totals} own />)}
+                  {waiting.map((r) => (
+                    <RequestRow key={r.id} r={r} totals={totals} own />
+                  ))}
                 </ul>
               </Panel>
             ) : null}
@@ -237,7 +380,11 @@ function Roadmap() {
       </section>
 
       {admin.data === true ? (
-        <p className="mt-16"><Link to="/admin/reports" className="label-mono text-signal underline underline-offset-4">Admin: repo reports and malware guard log</Link></p>
+        <p className="mt-16">
+          <Link to="/admin/reports" className="label-mono text-signal underline underline-offset-4">
+            Admin: repo reports and malware guard log
+          </Link>
+        </p>
       ) : null}
       {admin.data === true ? <AdminPanel /> : null}
     </div>
@@ -246,15 +393,29 @@ function Roadmap() {
 
 function RequestRow({ r, totals, own }: { r: Request; totals: Totals; own?: boolean }) {
   return (
-    <li id={`req-${r.id}`} className={cn(ANCHOR, "grid grid-cols-[auto_minmax(0,1fr)] gap-4 border-b border-border py-4 target:bg-surface")}>
-      {own ? <span aria-hidden="true" className="w-12" /> : <VoteButton target={`req:${r.id}`} totals={totals} label={r.title} />}
+    <li
+      id={`req-${r.id}`}
+      className={cn(
+        ANCHOR,
+        "grid grid-cols-[auto_minmax(0,1fr)] gap-4 border-b border-border py-4 target:bg-surface",
+      )}
+    >
+      {own ? (
+        <span aria-hidden="true" className="w-12" />
+      ) : (
+        <VoteButton target={`req:${r.id}`} totals={totals} label={r.title} />
+      )}
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
           <h3 className="min-w-0 break-words font-display text-base font-bold">{r.title}</h3>
           <Chip kind={r.status}>{REQUEST_LABEL[r.status] ?? r.status}</Chip>
           {r.mine && !own ? <span className="label-mono text-muted-foreground">Yours</span> : null}
         </div>
-        {r.body ? <p className="mt-1.5 whitespace-pre-line break-words text-sm text-muted-foreground">{r.body}</p> : null}
+        {r.body ? (
+          <p className="mt-1.5 whitespace-pre-line break-words text-sm text-muted-foreground">
+            {r.body}
+          </p>
+        ) : null}
         <p className="label-mono mt-2 text-muted-foreground">{timeAgo(r.created_at, Date.now())}</p>
       </div>
     </li>
@@ -271,7 +432,14 @@ function SuggestForm({ requests, totals }: { requests: Request[]; totals: Totals
 
   // The same check the server runs, shown while typing. The server's answer is the one that counts.
   const preview = useMemo(
-    () => (title.trim().length >= MIN_TITLE ? checkRequest(title.trim(), body.trim(), requests.filter((r) => r.status !== "rejected")) : null),
+    () =>
+      title.trim().length >= MIN_TITLE
+        ? checkRequest(
+            title.trim(),
+            body.trim(),
+            requests.filter((r) => r.status !== "rejected"),
+          )
+        : null,
     [title, body, requests],
   );
   const submit = useMutation({
@@ -288,17 +456,31 @@ function SuggestForm({ requests, totals }: { requests: Request[]; totals: Totals
     onError: () => toast("Your suggestion didn't send. Please try again."),
   });
 
-  const plannedId = result?.outcome === "planned" ? result.itemId : preview?.kind === "planned" ? preview.itemId : null;
+  const plannedId =
+    result?.outcome === "planned"
+      ? result.itemId
+      : preview?.kind === "planned"
+        ? preview.itemId
+        : null;
   const planned = plannedId ? ALL_ITEMS.find((i) => i.id === plannedId) : undefined;
   const dupId = preview?.kind === "duplicate" ? preview.requestId : null;
-  const blocked = preview?.kind === "blocked" && preview.rule !== "too-short" ? preview.reason : null;
+  const blocked =
+    preview?.kind === "blocked" && preview.rule !== "too-short" ? preview.reason : null;
 
   return (
-    <aside aria-labelledby="suggest-title" className="min-w-0 self-start border border-signal bg-background p-5 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]">
-      <h3 id="suggest-title" className="font-display text-xl font-bold uppercase">Suggest a feature</h3>
+    <aside
+      aria-labelledby="suggest-title"
+      className="min-w-0 self-start border border-signal bg-background p-5 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]"
+    >
+      <h3 id="suggest-title" className="font-display text-xl font-bold uppercase">
+        Suggest a feature
+      </h3>
       {!user ? (
         <p className="mt-3 text-sm text-muted-foreground">
-          <Link to="/auth" className={A}>Sign in</Link> to suggest a feature or upvote one. Reading the roadmap needs no account.
+          <Link to="/auth" className={A}>
+            Sign in
+          </Link>{" "}
+          to suggest a feature or upvote one. Reading the roadmap needs no account.
         </p>
       ) : (
         <form
@@ -309,41 +491,121 @@ function SuggestForm({ requests, totals }: { requests: Request[]; totals: Totals
             submit.mutate();
           }}
         >
-          <label className="label-mono block text-foreground/85" htmlFor="req-title">What would you like?</label>
-          <input id="req-title" value={title} onChange={(e) => { setTitle(e.target.value); setResult(null); }} maxLength={MAX_TITLE} required minLength={MIN_TITLE} placeholder="Keyboard shortcuts in the screener" className={FIELD} />
-          <label className="label-mono mt-4 block text-foreground/85" htmlFor="req-body">Details (optional)</label>
-          <textarea id="req-body" value={body} onChange={(e) => { setBody(e.target.value); setResult(null); }} maxLength={MAX_BODY} rows={4} placeholder="Who is it for, and what problem does it solve?" className={FIELD} />
+          <label className="label-mono block text-foreground/85" htmlFor="req-title">
+            What would you like?
+          </label>
+          <input
+            id="req-title"
+            value={title}
+            onChange={(e) => {
+              setTitle(e.target.value);
+              setResult(null);
+            }}
+            maxLength={MAX_TITLE}
+            required
+            minLength={MIN_TITLE}
+            placeholder="Keyboard shortcuts in the screener"
+            className={FIELD}
+          />
+          <label className="label-mono mt-4 block text-foreground/85" htmlFor="req-body">
+            Details (optional)
+          </label>
+          <textarea
+            id="req-body"
+            value={body}
+            onChange={(e) => {
+              setBody(e.target.value);
+              setResult(null);
+            }}
+            maxLength={MAX_BODY}
+            rows={4}
+            placeholder="Who is it for, and what problem does it solve?"
+            className={FIELD}
+          />
 
           <div aria-live="polite" className="mt-3 space-y-3 text-sm">
             {planned && !(result && result.outcome !== "planned") ? (
               <div className="border border-signal p-3">
                 <p className="font-bold text-signal">Already planned</p>
                 <p className="mt-1 text-muted-foreground">
-                  This looks like <a href={`#item-${planned.id}`} className={A}>{planned.title}</a> on the {planned.where === "main" ? "main" : "future"} roadmap. Upvote it instead of sending a duplicate.
+                  This looks like{" "}
+                  <a href={`#item-${planned.id}`} className={A}>
+                    {planned.title}
+                  </a>{" "}
+                  on the {planned.where === "main" ? "main" : "future"} roadmap. Upvote it instead
+                  of sending a duplicate.
                 </p>
-                <div className="mt-2"><VoteButton target={`item:${planned.id}`} totals={totals} label={planned.title} /></div>
+                <div className="mt-2">
+                  <VoteButton target={`item:${planned.id}`} totals={totals} label={planned.title} />
+                </div>
               </div>
             ) : null}
             {!result && dupId ? (
               <p className="border border-border p-3 text-muted-foreground">
-                A similar request already exists: <a href={`#req-${dupId}`} className={A}>{preview?.kind === "duplicate" ? preview.requestTitle : ""}</a>. Sending this adds your upvote to it.
+                A similar request already exists:{" "}
+                <a href={`#req-${dupId}`} className={A}>
+                  {preview?.kind === "duplicate" ? preview.requestTitle : ""}
+                </a>
+                . Sending this adds your upvote to it.
               </p>
             ) : null}
-            {!result && blocked ? <p role="alert" className="border border-warn p-3 text-warn">{blocked}</p> : null}
-            {result?.outcome === "blocked" ? <p role="alert" className="border border-warn p-3 text-warn">Not sent. {result.reason}</p> : null}
-            {result?.outcome === "merged" ? (
-              <p className="border border-signal p-3 text-foreground">Someone already asked for this: <a href={`#req-${result.requestId}`} className={A}>{result.requestTitle}</a>. Your upvote was added to it.</p>
+            {!result && blocked ? (
+              <p role="alert" className="border border-warn p-3 text-warn">
+                {blocked}
+              </p>
             ) : null}
-            {result?.outcome === "approved" ? <p className="border border-signal p-3 text-foreground">Thanks. Your suggestion passed the checks and is <a href={`#req-${result.requestId}`} className={A}>listed now</a>.</p> : null}
-            {result?.outcome === "queued" ? <p className="border border-signal p-3 text-foreground">Thanks. Your suggestion passed the checks and is waiting for an admin to review it. You can see it under "Your suggestions".</p> : null}
+            {result?.outcome === "blocked" ? (
+              <p role="alert" className="border border-warn p-3 text-warn">
+                Not sent. {result.reason}
+              </p>
+            ) : null}
+            {result?.outcome === "merged" ? (
+              <p className="border border-signal p-3 text-foreground">
+                Someone already asked for this:{" "}
+                <a href={`#req-${result.requestId}`} className={A}>
+                  {result.requestTitle}
+                </a>
+                . Your upvote was added to it.
+              </p>
+            ) : null}
+            {result?.outcome === "approved" ? (
+              <p className="border border-signal p-3 text-foreground">
+                Thanks. Your suggestion passed the checks and is{" "}
+                <a href={`#req-${result.requestId}`} className={A}>
+                  listed now
+                </a>
+                .
+              </p>
+            ) : null}
+            {result?.outcome === "queued" ? (
+              <p className="border border-signal p-3 text-foreground">
+                Thanks. Your suggestion passed the checks and is waiting for an admin to review it.
+                You can see it under "Your suggestions".
+              </p>
+            ) : null}
           </div>
 
-          <button type="submit" disabled={submit.isPending || title.trim().length < MIN_TITLE || Boolean(blocked) || Boolean(planned && !result)} className={cn(BTN, "mt-4 w-full border-signal text-signal hover:bg-signal hover:text-primary-foreground")}>
+          <button
+            type="submit"
+            disabled={
+              submit.isPending ||
+              title.trim().length < MIN_TITLE ||
+              Boolean(blocked) ||
+              Boolean(planned && !result)
+            }
+            className={cn(
+              BTN,
+              "mt-4 w-full border-signal text-signal hover:bg-signal hover:text-primary-foreground",
+            )}
+          >
             {submit.isPending ? "Checking" : dupId ? "Add my upvote" : "Check and send"}
           </button>
           <p className="mt-3 text-xs text-muted-foreground">
-            Checked automatically by keyword and word matching, no AI. Up to {MAX_PER_DAY} a day. Accounts under {MIN_ACCOUNT_DAYS} days old go to review first.{" "}
-            <Link to="/docs" hash="roadmap" className={A}>House rules and limits</Link>
+            Checked automatically by keyword and word matching, no AI. Up to {MAX_PER_DAY} a day.
+            Accounts under {MIN_ACCOUNT_DAYS} days old go to review first.{" "}
+            <Link to="/docs" hash="roadmap" className={A}>
+              House rules and limits
+            </Link>
           </p>
         </form>
       )}
@@ -353,7 +615,12 @@ function SuggestForm({ requests, totals }: { requests: Request[]; totals: Totals
 
 // ---- Admin tools: rendered only for admins; the data behind them is admin-only in the database. ----
 
-const ADMIN_STATUSES = [["approved", "Approve"], ["planned", "Planned"], ["shipped", "Shipped"], ["rejected", "Reject"]] as const;
+const ADMIN_STATUSES = [
+  ["approved", "Approve"],
+  ["planned", "Planned"],
+  ["shipped", "Shipped"],
+  ["rejected", "Reject"],
+] as const;
 
 function AdminPanel() {
   const qc = useQueryClient();
@@ -361,7 +628,11 @@ function AdminPanel() {
   const queue = useQuery({
     queryKey: ["roadmap", "admin", "queue"],
     queryFn: async () => {
-      const { data, error } = await supabase.from("feature_requests").select("id, title, body, status, auto, reason, created_at").order("created_at", { ascending: false }).limit(200);
+      const { data, error } = await supabase
+        .from("feature_requests")
+        .select("id, title, body, status, auto, reason, created_at")
+        .order("created_at", { ascending: false })
+        .limit(200);
       if (error) throw error;
       return data;
     },
@@ -369,7 +640,11 @@ function AdminPanel() {
   const log = useQuery({
     queryKey: ["roadmap", "admin", "log"],
     queryFn: async () => {
-      const { data, error } = await supabase.from("request_log").select("id, title, decision, reason, created_at").order("created_at", { ascending: false }).limit(100);
+      const { data, error } = await supabase
+        .from("request_log")
+        .select("id, title, decision, reason, created_at")
+        .order("created_at", { ascending: false })
+        .limit(100);
       if (error) throw error;
       return data;
     },
@@ -379,7 +654,10 @@ function AdminPanel() {
   };
   const setStatus = useMutation({
     mutationFn: async ({ id, status, reason }: { id: string; status: string; reason: string }) => {
-      const { error } = await supabase.from("feature_requests").update({ status, auto: false, reason: reason || null }).eq("id", id);
+      const { error } = await supabase
+        .from("feature_requests")
+        .update({ status, auto: false, reason: reason || null })
+        .eq("id", id);
       if (error) throw error;
     },
     onSuccess: refresh,
@@ -400,36 +678,84 @@ function AdminPanel() {
   return (
     <section id="admin" aria-labelledby="admin-title" className={cn(WRAP, ANCHOR, "mt-20")}>
       <SectionLabel>Admins only</SectionLabel>
-      <h2 id="admin-title" className="mt-2 font-display text-3xl font-black uppercase sm:text-4xl">Request review</h2>
-      <p className="mt-3 max-w-2xl text-muted-foreground">Only admin accounts see this section. Approve only requests that don't conflict with the main or future roadmap.</p>
+      <h2 id="admin-title" className="mt-2 font-display text-3xl font-black uppercase sm:text-4xl">
+        Request review
+      </h2>
+      <p className="mt-3 max-w-2xl text-muted-foreground">
+        Only admin accounts see this section. Approve only requests that don't conflict with the
+        main or future roadmap.
+      </p>
       <div className="mt-6 flex flex-wrap gap-2">
         {(["pending", "all"] as const).map((f) => (
-          <button key={f} type="button" aria-pressed={filter === f} onClick={() => setFilter(f)} className={cn(BTN, filter === f ? "border-signal bg-signal text-primary-foreground" : "border-border text-foreground/85 hover:border-signal")}>
+          <button
+            key={f}
+            type="button"
+            aria-pressed={filter === f}
+            onClick={() => setFilter(f)}
+            className={cn(
+              BTN,
+              filter === f
+                ? "border-signal bg-signal text-primary-foreground"
+                : "border-border text-foreground/85 hover:border-signal",
+            )}
+          >
             {f === "pending" ? `Waiting (${pending})` : `All (${queue.data?.length ?? 0})`}
           </button>
         ))}
       </div>
       <div className="mt-6 grid grid-cols-1 gap-10 xl:grid-cols-2">
         <Panel title="Requests">
-          {queue.isPending ? <StateBox kind="loading">Loading</StateBox> : rows.length === 0 ? <StateBox>Nothing here.</StateBox> : (
+          {queue.isPending ? (
+            <StateBox kind="loading">Loading</StateBox>
+          ) : rows.length === 0 ? (
+            <StateBox>Nothing here.</StateBox>
+          ) : (
             <ul className="border-t border-border">
               {rows.map((r) => (
-                <AdminRow key={r.id} r={r} busy={setStatus.isPending || remove.isPending} onStatus={(status, reason) => setStatus.mutate({ id: r.id, status, reason })} onRemove={() => remove.mutate(r.id)} />
+                <AdminRow
+                  key={r.id}
+                  r={r}
+                  busy={setStatus.isPending || remove.isPending}
+                  onStatus={(status, reason) => setStatus.mutate({ id: r.id, status, reason })}
+                  onRemove={() => remove.mutate(r.id)}
+                />
               ))}
             </ul>
           )}
         </Panel>
-        <Panel title="Decision log" note="Every automatic decision and admin change, newest first (last 100).">
-          {log.isPending ? <StateBox kind="loading">Loading</StateBox> : (log.data ?? []).length === 0 ? <StateBox>No decisions logged yet.</StateBox> : (
-            <ul className="max-h-[40rem] overflow-y-auto border-t border-border" tabIndex={0} aria-label="Decision log">
+        <Panel
+          title="Decision log"
+          note="Every automatic decision and admin change, newest first (last 100)."
+        >
+          {log.isPending ? (
+            <StateBox kind="loading">Loading</StateBox>
+          ) : (log.data ?? []).length === 0 ? (
+            <StateBox>No decisions logged yet.</StateBox>
+          ) : (
+            <ul
+              className="max-h-[40rem] overflow-y-auto border-t border-border"
+              tabIndex={0}
+              aria-label="Decision log"
+            >
               {(log.data ?? []).map((l) => (
                 <li key={l.id} className="border-b border-border py-3 text-sm">
                   <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <span className={cn("label-mono", l.decision === "blocked" ? "text-warn" : "text-signal")}>{l.decision}</span>
-                    <span className="label-mono text-muted-foreground">{timeAgo(l.created_at, Date.now())}</span>
+                    <span
+                      className={cn(
+                        "label-mono",
+                        l.decision === "blocked" ? "text-warn" : "text-signal",
+                      )}
+                    >
+                      {l.decision}
+                    </span>
+                    <span className="label-mono text-muted-foreground">
+                      {timeAgo(l.created_at, Date.now())}
+                    </span>
                   </p>
                   <p className="mt-1 break-words font-bold">{l.title}</p>
-                  {l.reason ? <p className="mt-0.5 break-words text-muted-foreground">{l.reason}</p> : null}
+                  {l.reason ? (
+                    <p className="mt-0.5 break-words text-muted-foreground">{l.reason}</p>
+                  ) : null}
                 </li>
               ))}
             </ul>
@@ -440,8 +766,21 @@ function AdminPanel() {
   );
 }
 
-function AdminRow({ r, busy, onStatus, onRemove }: {
-  r: { id: string; title: string; body: string; status: string; auto: boolean; reason: string | null; created_at: string };
+function AdminRow({
+  r,
+  busy,
+  onStatus,
+  onRemove,
+}: {
+  r: {
+    id: string;
+    title: string;
+    body: string;
+    status: string;
+    auto: boolean;
+    reason: string | null;
+    created_at: string;
+  };
   busy: boolean;
   onStatus: (status: string, reason: string) => void;
   onRemove: () => void;
@@ -455,18 +794,57 @@ function AdminRow({ r, busy, onStatus, onRemove }: {
         <Chip kind={r.status}>{REQUEST_LABEL[r.status] ?? r.status}</Chip>
         {r.auto ? <span className="label-mono text-muted-foreground">Automatic</span> : null}
       </div>
-      {r.body ? <p className="mt-1.5 whitespace-pre-line break-words text-sm text-muted-foreground">{r.body}</p> : null}
-      <p className="mt-2 text-xs text-muted-foreground">{timeAgo(r.created_at, Date.now())}{r.reason ? ` · ${r.reason}` : ""}</p>
-      {overlap ? <p className="mt-2 text-xs text-warn">Overlaps the roadmap item "{overlap.title}".</p> : null}
-      <label className="sr-only" htmlFor={`reason-${r.id}`}>Reason for {r.title}</label>
-      <input id={`reason-${r.id}`} value={reason} onChange={(e) => setReason(e.target.value)} maxLength={200} placeholder="Reason (optional, logged)" className={cn(FIELD, "mt-3")} />
+      {r.body ? (
+        <p className="mt-1.5 whitespace-pre-line break-words text-sm text-muted-foreground">
+          {r.body}
+        </p>
+      ) : null}
+      <p className="mt-2 text-xs text-muted-foreground">
+        {timeAgo(r.created_at, Date.now())}
+        {r.reason ? ` · ${r.reason}` : ""}
+      </p>
+      {overlap ? (
+        <p className="mt-2 text-xs text-warn">Overlaps the roadmap item "{overlap.title}".</p>
+      ) : null}
+      <label className="sr-only" htmlFor={`reason-${r.id}`}>
+        Reason for {r.title}
+      </label>
+      <input
+        id={`reason-${r.id}`}
+        value={reason}
+        onChange={(e) => setReason(e.target.value)}
+        maxLength={200}
+        placeholder="Reason (optional, logged)"
+        className={cn(FIELD, "mt-3")}
+      />
       <div className="mt-3 flex flex-wrap gap-2">
         {ADMIN_STATUSES.filter(([s]) => s !== r.status).map(([status, label]) => (
-          <button key={status} type="button" disabled={busy} onClick={() => onStatus(status, reason.trim())} className={cn(BTN, status === "rejected" ? "border-warn text-warn hover:bg-warn hover:text-background" : "border-signal text-signal hover:bg-signal hover:text-primary-foreground")}>
+          <button
+            key={status}
+            type="button"
+            disabled={busy}
+            onClick={() => onStatus(status, reason.trim())}
+            className={cn(
+              BTN,
+              status === "rejected"
+                ? "border-warn text-warn hover:bg-warn hover:text-background"
+                : "border-signal text-signal hover:bg-signal hover:text-primary-foreground",
+            )}
+          >
             {label}
           </button>
         ))}
-        <button type="button" disabled={busy} onClick={() => { if (window.confirm(`Remove "${r.title}" for good?`)) onRemove(); }} className={cn(BTN, "border-border text-muted-foreground hover:border-warn hover:text-warn")}>
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => {
+            if (window.confirm(`Remove "${r.title}" for good?`)) onRemove();
+          }}
+          className={cn(
+            BTN,
+            "border-border text-muted-foreground hover:border-warn hover:text-warn",
+          )}
+        >
           Remove
         </button>
       </div>

@@ -3,28 +3,112 @@
 export type ChangeEntry = { date: string; title: string; body: string };
 
 export const PRODUCT_CHANGES: ChangeEntry[] = [
-  { date: "2026-12-18", title: "Watchlist export and import", body: "Download your watchlist and followed builders as a file, and import it on another device or browser. Import only adds, and the file never leaves your device." },
-  { date: "2026-12-18", title: "Sitemap, RSS feeds and installable app", body: "A sitemap for search engines, RSS feeds for the changelog and for calls, and FirstBlip can now be installed as an app on phones and desktops. The app keeps no data offline; numbers always load live." },
-  { date: "2026-12-18", title: "Changelog and takedown page", body: "This page, plus a takedown and corrections page for repo owners and anyone named in FirstBlip content." },
-  { date: "2026-12-18", title: "Mobile polish", body: "Bigger touch targets for footer links, breadcrumbs and checkboxes, a shorter home search hint, and full repo names in Loudest signals on phones." },
-  { date: "2026-12-18", title: "Adult-content filter and Method links on dossiers", body: "Lists hide likely adult-content repos by default, with a Screener toggle. Every dossier panel now links to the Method section that explains it." },
-  { date: "2026-12-18", title: "Screener grid, Called it countdown and shared styling", body: "A list or grid view in the Screener, a live countdown to the first possible call with an example receipt marked as not real, and one consistent style for buttons, chips and tags." },
-  { date: "2026-12-18", title: "Interactive star chart and community rooms upgrade", body: "Dossier charts with 24H to All ranges and values on hover, tap or arrow keys. Rooms got activity counts, filters, a character meter and clearer vote states." },
-  { date: "2026-12-18", title: "Malware guard fixes and wider pages", body: "Fewer false flags on established repos, private repos never stored or shown, and pages that use more of a wide desktop screen." },
-  { date: "2026-12-17", title: "Roadmap page", body: "A yearly main roadmap, a future ideas list and community requests with upvotes and an automatic check before anything is posted." },
-  { date: "2026-12-16", title: "Malware guard and Called it hit rate on the home page", body: "Repos that look like malware bait are warned about and kept out of rankings and calls. The running hit rate now sits on the home page." },
-  { date: "2026-12-15", title: "Review fixes from the Lovable Discord", body: "One live indicator, a shorter tagline, stats inside the hero, a quieter radar with a hotspot list, and a lighter mobile layout." },
-  { date: "2026-12-14", title: "Builders, Q-Day tools and legal pages", body: "Builder profiles, rising builders, the builder graph, Followers trending, the Q-Day clock and readiness leaderboard, and Terms, Privacy, Cookies and Disclaimer pages." },
-  { date: "2026-12-14", title: "Early Signal, Called it and Compare", body: "A 0 to 100 Early Signal score with confidence, dated calls checked after 7 and 30 days, and Compare for up to four repos." },
-  { date: "2026-12-14", title: "FirstBlip goes live", body: "The radar, Screener, dossiers, sectors, post-quantum scanner, community rooms and watchlists." },
+  {
+    date: "2026-12-18",
+    title: "Watchlist export and import",
+    body: "Download your watchlist and followed builders as a file, and import it on another device or browser. Import only adds, and the file never leaves your device.",
+  },
+  {
+    date: "2026-12-18",
+    title: "Sitemap, RSS feeds and installable app",
+    body: "A sitemap for search engines, RSS feeds for the changelog and for calls, and FirstBlip can now be installed as an app on phones and desktops. The app keeps no data offline; numbers always load live.",
+  },
+  {
+    date: "2026-12-18",
+    title: "Changelog and takedown page",
+    body: "This page, plus a takedown and corrections page for repo owners and anyone named in FirstBlip content.",
+  },
+  {
+    date: "2026-12-18",
+    title: "Mobile polish",
+    body: "Bigger touch targets for footer links, breadcrumbs and checkboxes, a shorter home search hint, and full repo names in Loudest signals on phones.",
+  },
+  {
+    date: "2026-12-18",
+    title: "Adult-content filter and Method links on dossiers",
+    body: "Lists hide likely adult-content repos by default, with a Screener toggle. Every dossier panel now links to the Method section that explains it.",
+  },
+  {
+    date: "2026-12-18",
+    title: "Screener grid, Called it countdown and shared styling",
+    body: "A list or grid view in the Screener, a live countdown to the first possible call with an example receipt marked as not real, and one consistent style for buttons, chips and tags.",
+  },
+  {
+    date: "2026-12-18",
+    title: "Interactive star chart and community rooms upgrade",
+    body: "Dossier charts with 24H to All ranges and values on hover, tap or arrow keys. Rooms got activity counts, filters, a character meter and clearer vote states.",
+  },
+  {
+    date: "2026-12-18",
+    title: "Malware guard fixes and wider pages",
+    body: "Fewer false flags on established repos, private repos never stored or shown, and pages that use more of a wide desktop screen.",
+  },
+  {
+    date: "2026-12-17",
+    title: "Roadmap page",
+    body: "A yearly main roadmap, a future ideas list and community requests with upvotes and an automatic check before anything is posted.",
+  },
+  {
+    date: "2026-12-16",
+    title: "Malware guard and Called it hit rate on the home page",
+    body: "Repos that look like malware bait are warned about and kept out of rankings and calls. The running hit rate now sits on the home page.",
+  },
+  {
+    date: "2026-12-15",
+    title: "Review fixes from the Lovable Discord",
+    body: "One live indicator, a shorter tagline, stats inside the hero, a quieter radar with a hotspot list, and a lighter mobile layout.",
+  },
+  {
+    date: "2026-12-14",
+    title: "Builders, Q-Day tools and legal pages",
+    body: "Builder profiles, rising builders, the builder graph, Followers trending, the Q-Day clock and readiness leaderboard, and Terms, Privacy, Cookies and Disclaimer pages.",
+  },
+  {
+    date: "2026-12-14",
+    title: "Early Signal, Called it and Compare",
+    body: "A 0 to 100 Early Signal score with confidence, dated calls checked after 7 and 30 days, and Compare for up to four repos.",
+  },
+  {
+    date: "2026-12-14",
+    title: "FirstBlip goes live",
+    body: "The radar, Screener, dossiers, sectors, post-quantum scanner, community rooms and watchlists.",
+  },
 ];
 
 export const METHOD_CHANGES: ChangeEntry[] = [
-  { date: "2026-12-18", title: "Adult-content filter", body: "Lists hide repos whose name, description or exact topics match an adult-content word list, by default. The filter reads no source code and can be turned off in the Screener." },
-  { date: "2026-12-18", title: "Malware guard: Needs review and key tools", body: "On established repos, a match from the README wording check alone now shows Needs review instead of a flag. Standard key-generation commands (ssh-keygen, openssl genrsa, gpg --gen-key) no longer trigger the keygen wording check." },
-  { date: "2026-12-18", title: "Private repositories removed", body: "A repo GitHub marks private is never stored. A tracked repo that turns private is removed with its readings, scans and calls at the next hourly check." },
-  { date: "2026-12-16", title: "Malware guard thresholds", body: "Flags come from wording (description, topics, README), top-level file names on near-empty repos (8 entries or fewer), star spikes of 50 or more a day on accounts under 30 days old with 3 commits or fewer, and dependencies on the OSV malicious-packages list." },
-  { date: "2026-12-14", title: "Followers trending counts FirstBlip follows", body: "Ranking uses follows made on FirstBlip while signed in. GitHub follower counts are shown separately and labelled." },
-  { date: "2026-12-14", title: "Call rules", body: "A call is logged at an Early Signal of 70 or more with confidence 60 or more and 7 days of readings. It is a hit at +10% stars in 7 days or +25% in 30 days, graded separately." },
-  { date: "2026-12-14", title: "Breakout needs measured growth", body: "The Breakout label counts only windows FirstBlip measured itself. Estimates cap a repo at Climbing." },
+  {
+    date: "2026-12-18",
+    title: "Adult-content filter",
+    body: "Lists hide repos whose name, description or exact topics match an adult-content word list, by default. The filter reads no source code and can be turned off in the Screener.",
+  },
+  {
+    date: "2026-12-18",
+    title: "Malware guard: Needs review and key tools",
+    body: "On established repos, a match from the README wording check alone now shows Needs review instead of a flag. Standard key-generation commands (ssh-keygen, openssl genrsa, gpg --gen-key) no longer trigger the keygen wording check.",
+  },
+  {
+    date: "2026-12-18",
+    title: "Private repositories removed",
+    body: "A repo GitHub marks private is never stored. A tracked repo that turns private is removed with its readings, scans and calls at the next hourly check.",
+  },
+  {
+    date: "2026-12-16",
+    title: "Malware guard thresholds",
+    body: "Flags come from wording (description, topics, README), top-level file names on near-empty repos (8 entries or fewer), star spikes of 50 or more a day on accounts under 30 days old with 3 commits or fewer, and dependencies on the OSV malicious-packages list.",
+  },
+  {
+    date: "2026-12-14",
+    title: "Followers trending counts FirstBlip follows",
+    body: "Ranking uses follows made on FirstBlip while signed in. GitHub follower counts are shown separately and labelled.",
+  },
+  {
+    date: "2026-12-14",
+    title: "Call rules",
+    body: "A call is logged at an Early Signal of 70 or more with confidence 60 or more and 7 days of readings. It is a hit at +10% stars in 7 days or +25% in 30 days, graded separately.",
+  },
+  {
+    date: "2026-12-14",
+    title: "Breakout needs measured growth",
+    body: "The Breakout label counts only windows FirstBlip measured itself. Estimates cap a repo at Climbing.",
+  },
 ];

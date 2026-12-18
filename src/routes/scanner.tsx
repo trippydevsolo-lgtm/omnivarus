@@ -16,7 +16,12 @@ import { useSessionUser } from "@/lib/session";
 
 const REPO_RE = /^([A-Za-z0-9_.-]{1,100})\/([A-Za-z0-9_.-]{1,100})$/;
 const parseRepo = (value: string | undefined) => {
-  const m = REPO_RE.exec((value ?? "").trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\/+$/, ""));
+  const m = REPO_RE.exec(
+    (value ?? "")
+      .trim()
+      .replace(/^https?:\/\/github\.com\//i, "")
+      .replace(/\/+$/, ""),
+  );
   return m && m[1] && m[2] ? { owner: m[1], name: m[2] } : null;
 };
 
@@ -34,25 +39,46 @@ export const Route = createFileRoute("/scanner")({
   head: () => ({
     meta: [
       { title: "Post-quantum scanner — is this repo ready for quantum-safe crypto? · FirstBlip" },
-      { name: "description", content: "Scan any public GitHub repository for RSA and elliptic-curve cryptography, check ML-KEM and ML-DSA support, and get a migration guide. Free." },
+      {
+        name: "description",
+        content:
+          "Scan any public GitHub repository for RSA and elliptic-curve cryptography, check ML-KEM and ML-DSA support, and get a migration guide. Free.",
+      },
       { property: "og:title", content: "Post-quantum scanner — FirstBlip" },
-      { property: "og:description", content: "Find quantum-vulnerable cryptography in a repository and what to replace it with." },
+      {
+        property: "og:description",
+        content:
+          "Find quantum-vulnerable cryptography in a repository and what to replace it with.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ScannerPage,
   errorComponent: () => (
-    <div className="mx-auto max-w-[100rem] px-4 py-24 sm:px-6"><StateBox kind="error">The scanner could not load. Try again shortly.</StateBox></div>
+    <div className="mx-auto max-w-[100rem] px-4 py-24 sm:px-6">
+      <StateBox kind="error">The scanner could not load. Try again shortly.</StateBox>
+    </div>
   ),
-  notFoundComponent: () => <p className="label-mono mx-auto max-w-[100rem] px-6 py-24 text-warn">Not found.</p>,
+  notFoundComponent: () => (
+    <p className="label-mono mx-auto max-w-[100rem] px-6 py-24 text-warn">Not found.</p>
+  ),
 });
 
 const CHECKS = [
-  ["Vulnerable algorithms", "RSA, ECDSA / ECDH and Curve25519 in the repository's code and in its dependency list."],
-  ["PQC readiness score", "Whether the code already supports ML-KEM (FIPS 203) or ML-DSA (FIPS 204)."],
+  [
+    "Vulnerable algorithms",
+    "RSA, ECDSA / ECDH and Curve25519 in the repository's code and in its dependency list.",
+  ],
+  [
+    "PQC readiness score",
+    "Whether the code already supports ML-KEM (FIPS 203) or ML-DSA (FIPS 204).",
+  ],
   ["Migration guide", "A suggested replacement for every finding, in the order worth doing them."],
-  ["Other risks", "Published advisories, dependencies with known vulnerabilities, missing security policy, stale code."],
+  [
+    "Other risks",
+    "Published advisories, dependencies with known vulnerabilities, missing security policy, stale code.",
+  ],
 ] as const;
 
 function ScannerPage() {
@@ -95,19 +121,28 @@ function ScannerPage() {
       <Breadcrumbs>
         <Link to="/">Radar</Link>
         {target ? <Link to="/scanner">Scanner</Link> : <span>Scanner</span>}
-        {target ? <span>{target.owner}/{target.name}</span> : null}
+        {target ? (
+          <span>
+            {target.owner}/{target.name}
+          </span>
+        ) : null}
       </Breadcrumbs>
       <p className="label-mono mt-4 flex flex-wrap gap-x-5 gap-y-2">
-        <Link to="/qday" className="text-signal underline underline-offset-4">Q-Day clock: what this is about</Link>
-        <Link to="/qday/leaderboard" className="text-signal underline underline-offset-4">Readiness leaderboard</Link>
+        <Link to="/qday" className="text-signal underline underline-offset-4">
+          Q-Day clock: what this is about
+        </Link>
+        <Link to="/qday/leaderboard" className="text-signal underline underline-offset-4">
+          Readiness leaderboard
+        </Link>
       </p>
       <SectionLabel>Post-quantum scanner · free</SectionLabel>
       <h1 className="mt-2 max-w-4xl font-display text-4xl font-black uppercase leading-none sm:text-6xl">
         Will this repo survive <span className="text-hot">Q-day?</span>
       </h1>
       <p className="mt-4 max-w-2xl text-muted-foreground">
-        Quantum computers will break RSA and elliptic-curve cryptography. Point the scanner at any public repository to see
-        where those algorithms appear, whether it already speaks ML-KEM or ML-DSA, and what to swap in.
+        Quantum computers will break RSA and elliptic-curve cryptography. Point the scanner at any
+        public repository to see where those algorithms appear, whether it already speaks ML-KEM or
+        ML-DSA, and what to swap in.
       </p>
 
       <form
@@ -123,7 +158,9 @@ function ScannerPage() {
           void navigate({ search: { repo: `${next.owner}/${next.name}` } });
         }}
       >
-        <label htmlFor="scan-repo" className="sr-only">Repository (owner/name)</label>
+        <label htmlFor="scan-repo" className="sr-only">
+          Repository (owner/name)
+        </label>
         <input
           id="scan-repo"
           value={input}
@@ -134,15 +171,29 @@ function ScannerPage() {
           aria-describedby={formError ? "scan-error" : undefined}
           className="h-12 min-w-0 border border-border bg-surface px-4 font-mono outline-hidden focus-visible:border-signal"
         />
-        <button type="submit" className="label-mono h-12 bg-signal px-6 font-bold text-primary-foreground">Open report</button>
+        <button
+          type="submit"
+          className="label-mono h-12 bg-signal px-6 font-bold text-primary-foreground"
+        >
+          Open report
+        </button>
       </form>
-      {formError ? <p id="scan-error" role="alert" className="label-mono mt-2 text-warn">{formError}</p> : null}
+      {formError ? (
+        <p id="scan-error" role="alert" className="label-mono mt-2 text-warn">
+          {formError}
+        </p>
+      ) : null}
 
       {target ? (
         <div className="mt-12">
           {scan ? (
             <>
-              <PqReport fullName={scan.fullName} score={scan.score} result={scan.result} scannedAt={scan.scannedAt} />
+              <PqReport
+                fullName={scan.fullName}
+                score={scan.score}
+                result={scan.result}
+                scannedAt={scan.scannedAt}
+              />
               <div className="mt-8 flex flex-wrap gap-2">
                 <Link to="/repo/$owner/$name" params={target} className="btn-ghost">
                   Open repo dossier
@@ -162,8 +213,12 @@ function ScannerPage() {
           ) : (
             <div className="border border-border bg-surface p-6 sm:p-10">
               <ShieldCheck className="size-10 text-signal" aria-hidden="true" />
-              <h2 className="mt-4 break-words font-display text-2xl font-bold">{target.owner}/{target.name}</h2>
-              <p className="mt-2 max-w-xl text-muted-foreground">No report on file yet. A scan takes about ten seconds.</p>
+              <h2 className="mt-4 break-words font-display text-2xl font-bold">
+                {target.owner}/{target.name}
+              </h2>
+              <p className="mt-2 max-w-xl text-muted-foreground">
+                No report on file yet. A scan takes about ten seconds.
+              </p>
               {user ? (
                 <button
                   type="button"
@@ -175,8 +230,11 @@ function ScannerPage() {
                 </button>
               ) : (
                 <p className="mt-6 text-sm text-muted-foreground">
-                  Reports are free to read. <Link to="/auth" className="text-signal underline underline-offset-4">Sign in</Link> to run a new scan
-                  — scans share a limited GitHub search allowance.
+                  Reports are free to read.{" "}
+                  <Link to="/auth" className="text-signal underline underline-offset-4">
+                    Sign in
+                  </Link>{" "}
+                  to run a new scan — scans share a limited GitHub search allowance.
                 </p>
               )}
             </div>
@@ -202,12 +260,18 @@ function ScannerPage() {
           <ul className="mt-4 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 lg:grid-cols-3">
             {recent.map((r) => (
               <li key={r.full_name} className="border-b border-r border-border bg-background">
-                <Link to="/scanner" search={{ repo: r.full_name }} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 p-4 hover:bg-accent">
+                <Link
+                  to="/scanner"
+                  search={{ repo: r.full_name }}
+                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 p-4 hover:bg-accent"
+                >
                   <span className="min-w-0">
                     <span className="block truncate font-mono text-sm">{r.full_name}</span>
                     <span className="label-mono text-muted-foreground">{pqGrade(r.score)}</span>
                   </span>
-                  <span className={`num text-2xl ${r.score === null ? "text-muted-foreground" : r.score >= 80 ? "text-signal" : r.score >= 55 ? "text-warn" : "text-hot"}`}>
+                  <span
+                    className={`num text-2xl ${r.score === null ? "text-muted-foreground" : r.score >= 80 ? "text-signal" : r.score >= 55 ? "text-warn" : "text-hot"}`}
+                  >
                     {r.score ?? "—"}
                   </span>
                 </Link>

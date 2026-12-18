@@ -2,12 +2,28 @@ import { UserRound } from "lucide-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useHydrated } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { ArrowUp, Bookmark, LogOut, Menu, Radar, Search, ShieldCheck, SlidersHorizontal } from "lucide-react";
+import {
+  ArrowUp,
+  Bookmark,
+  LogOut,
+  Menu,
+  Radar,
+  Search,
+  ShieldCheck,
+  SlidersHorizontal,
+} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { openPalette } from "@/components/command-palette";
 import { BrandMark } from "@/components/repo-bits";
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { supabase } from "@/integrations/supabase/client";
 import { sweepRadar } from "@/lib/radar.functions";
 import { overviewQuery } from "@/lib/radar.queries";
@@ -48,7 +64,9 @@ function useAutoSweep() {
       const { overview: o, isPending: busy } = latest.current;
       if (!o || busy) return;
       const maxAge = o.state.step < o.seedSteps ? 30_000 : 300_000;
-      const age = o.state.refreshed_at ? Date.now() - new Date(o.state.refreshed_at).getTime() : Infinity;
+      const age = o.state.refreshed_at
+        ? Date.now() - new Date(o.state.refreshed_at).getTime()
+        : Infinity;
       if (age > maxAge) mutate();
     };
     const first = setTimeout(check, 2_000);
@@ -72,13 +90,22 @@ function StatusStrip() {
   }, []);
 
   if (!hydrated || !overview || now === 0) {
-    return <p className="label-mono whitespace-nowrap text-muted-foreground">Open-source signal, measured</p>;
+    return (
+      <p className="label-mono whitespace-nowrap text-muted-foreground">
+        Open-source signal, measured
+      </p>
+    );
   }
   const seeding = overview.state.step < overview.seedSteps;
-  const ageMs = overview.state.refreshed_at ? now - new Date(overview.state.refreshed_at).getTime() : 0;
+  const ageMs = overview.state.refreshed_at
+    ? now - new Date(overview.state.refreshed_at).getTime()
+    : 0;
   const old = ageMs > 3_600_000;
   return (
-    <p className="label-mono flex items-center gap-x-4 overflow-hidden whitespace-nowrap text-muted-foreground" aria-live="polite">
+    <p
+      className="label-mono flex items-center gap-x-4 overflow-hidden whitespace-nowrap text-muted-foreground"
+      aria-live="polite"
+    >
       <span className={cn("inline-flex items-center gap-2", old ? "text-warn" : "text-signal")}>
         <span className={cn("size-1.5 rounded-full", old ? "bg-warn" : "bg-signal")} />
         {sweeping ? "Refreshing" : old ? "Stored data" : "Live"}
@@ -99,32 +126,40 @@ function AccountControl() {
   const queryClient = useQueryClient();
   if (!user) {
     return (
-      <Link to="/auth" className="label-mono shrink-0 border border-signal px-3 py-2 text-signal transition-colors hover:bg-signal hover:text-primary-foreground">
+      <Link
+        to="/auth"
+        className="label-mono shrink-0 border border-signal px-3 py-2 text-signal transition-colors hover:bg-signal hover:text-primary-foreground"
+      >
         Sign in
       </Link>
     );
   }
   return (
     <>
-    <Link to="/profile" aria-label="Your profile" title={user.email ?? "Your profile"} className="inline-flex min-h-9 min-w-9 shrink-0 items-center justify-center border border-border text-muted-foreground transition-colors hover:border-signal hover:text-signal">
-      <UserRound className="size-4" aria-hidden="true" />
-    </Link>
-    <button
-      type="button"
-      title={user.email ?? "Signed in"}
-      onClick={() => {
-        void (async () => {
-          await queryClient.cancelQueries({ queryKey: ["watchlist"] });
-          queryClient.removeQueries({ queryKey: ["watchlist"] });
-          await supabase.auth.signOut();
-        })();
-      }}
-      className="label-mono inline-flex shrink-0 items-center gap-2 border border-border px-3 py-2 text-muted-foreground transition-colors hover:border-hot hover:text-hot"
-    >
-      <LogOut className="size-3.5" />
-      <span className="hidden sm:inline">Sign out</span>
-      <span className="sr-only sm:hidden">Sign out</span>
-    </button>
+      <Link
+        to="/profile"
+        aria-label="Your profile"
+        title={user.email ?? "Your profile"}
+        className="inline-flex min-h-9 min-w-9 shrink-0 items-center justify-center border border-border text-muted-foreground transition-colors hover:border-signal hover:text-signal"
+      >
+        <UserRound className="size-4" aria-hidden="true" />
+      </Link>
+      <button
+        type="button"
+        title={user.email ?? "Signed in"}
+        onClick={() => {
+          void (async () => {
+            await queryClient.cancelQueries({ queryKey: ["watchlist"] });
+            queryClient.removeQueries({ queryKey: ["watchlist"] });
+            await supabase.auth.signOut();
+          })();
+        }}
+        className="label-mono inline-flex shrink-0 items-center gap-2 border border-border px-3 py-2 text-muted-foreground transition-colors hover:border-hot hover:text-hot"
+      >
+        <LogOut className="size-3.5" />
+        <span className="hidden sm:inline">Sign out</span>
+        <span className="sr-only sm:hidden">Sign out</span>
+      </button>
     </>
   );
 }
@@ -159,13 +194,18 @@ export function SiteHeader() {
           className="label-mono ml-auto inline-flex shrink-0 items-center gap-2 border border-border px-3 py-2 text-muted-foreground transition-colors hover:border-signal hover:text-signal"
         >
           <Search className="size-3.5" />
-          <span className="hidden whitespace-nowrap sm:inline">Search<span className="xl:hidden 2xl:inline"> repos</span></span>
+          <span className="hidden whitespace-nowrap sm:inline">
+            Search<span className="xl:hidden 2xl:inline"> repos</span>
+          </span>
           <span className="sr-only sm:hidden">Search repos</span>
           <kbd className="hidden border border-border px-1 sm:inline">/</kbd>
         </button>
         <AccountControl />
       </div>
-      <nav aria-label="Main" className="no-scrollbar hidden overflow-x-auto border-t border-border px-3 md:flex xl:hidden">
+      <nav
+        aria-label="Main"
+        className="no-scrollbar hidden overflow-x-auto border-t border-border px-3 md:flex xl:hidden"
+      >
         {NAV.map((n) => (
           <Link
             key={n.to}
@@ -198,9 +238,13 @@ const TABS = [
 /** Phone navigation: four main tabs and a sheet with everything else. */
 export function MobileTabBar() {
   const [open, setOpen] = useState(false);
-  const tab = "flex min-w-0 flex-col items-center gap-1 px-1 py-2 font-mono text-[0.625rem] uppercase tracking-wider";
+  const tab =
+    "flex min-w-0 flex-col items-center gap-1 px-1 py-2 font-mono text-[0.625rem] uppercase tracking-wider";
   return (
-    <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
+    <nav
+      aria-label="Main"
+      className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+    >
       {TABS.map((t) => (
         <Link
           key={t.to}
@@ -279,44 +323,132 @@ export function SiteFooter() {
             FIRST<span className="text-signal">BLIP</span>
           </p>
           <p className="mt-3 max-w-md text-sm text-muted-foreground">
-            Open-source signal, measured. Repository data comes from the public GitHub API. FirstBlip is an
-            independent project and is not affiliated with or endorsed by GitHub. Signals are not advice and scans
-            are not security audits.
+            Open-source signal, measured. Repository data comes from the public GitHub API.
+            FirstBlip is an independent project and is not affiliated with or endorsed by GitHub.
+            Signals are not advice and scans are not security audits.
           </p>
         </div>
         <div>
           <p className="label-mono text-signal">Terminal</p>
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-            <li><Link to="/screener" className="hover:text-foreground">Screener</Link></li>
-            <li><Link to="/calls" className="hover:text-foreground">Called it: track record</Link></li>
-            <li><Link to="/authors" className="hover:text-foreground">Builders</Link></li>
-            <li><Link to="/graph" className="hover:text-foreground">Builder graph</Link></li>
-            <li><Link to="/authors" search={{ tab: "followers" }} className="hover:text-foreground">Followers trending</Link></li>
-            <li><Link to="/scanner" className="hover:text-foreground">Post-quantum scanner</Link></li>
-            <li><Link to="/qday" className="hover:text-foreground">Q-Day clock</Link></li>
-            <li><Link to="/qday/leaderboard" className="hover:text-foreground">Q-Day leaderboard</Link></li>
-            <li><Link to="/community" className="hover:text-foreground">Community</Link></li>
-            <li><Link to="/compare" className="hover:text-foreground">Compare</Link></li>
-            <li><Link to="/watchlist" className="hover:text-foreground">Watchlist</Link></li>
+            <li>
+              <Link to="/screener" className="hover:text-foreground">
+                Screener
+              </Link>
+            </li>
+            <li>
+              <Link to="/calls" className="hover:text-foreground">
+                Called it: track record
+              </Link>
+            </li>
+            <li>
+              <Link to="/authors" className="hover:text-foreground">
+                Builders
+              </Link>
+            </li>
+            <li>
+              <Link to="/graph" className="hover:text-foreground">
+                Builder graph
+              </Link>
+            </li>
+            <li>
+              <Link to="/authors" search={{ tab: "followers" }} className="hover:text-foreground">
+                Followers trending
+              </Link>
+            </li>
+            <li>
+              <Link to="/scanner" className="hover:text-foreground">
+                Post-quantum scanner
+              </Link>
+            </li>
+            <li>
+              <Link to="/qday" className="hover:text-foreground">
+                Q-Day clock
+              </Link>
+            </li>
+            <li>
+              <Link to="/qday/leaderboard" className="hover:text-foreground">
+                Q-Day leaderboard
+              </Link>
+            </li>
+            <li>
+              <Link to="/community" className="hover:text-foreground">
+                Community
+              </Link>
+            </li>
+            <li>
+              <Link to="/compare" className="hover:text-foreground">
+                Compare
+              </Link>
+            </li>
+            <li>
+              <Link to="/watchlist" className="hover:text-foreground">
+                Watchlist
+              </Link>
+            </li>
           </ul>
         </div>
         <div>
           <p className="label-mono text-signal">Signal</p>
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-            <li><Link to="/docs" className="hover:text-foreground">Methodology</Link></li>
-            <li><Link to="/roadmap" className="hover:text-foreground">Roadmap</Link></li>
-            <li><Link to="/changelog" className="hover:text-foreground">Changelog</Link></li>
-            <li><Link to="/roadmap" hash="community" className="hover:text-foreground">Suggest a feature</Link></li>
-            <li><Link to="/docs" hash="limitations" className="hover:text-foreground">Limitations</Link></li>
-            <li><Link to="/profile" className="hover:text-foreground">Your profile</Link></li>
+            <li>
+              <Link to="/docs" className="hover:text-foreground">
+                Methodology
+              </Link>
+            </li>
+            <li>
+              <Link to="/roadmap" className="hover:text-foreground">
+                Roadmap
+              </Link>
+            </li>
+            <li>
+              <Link to="/changelog" className="hover:text-foreground">
+                Changelog
+              </Link>
+            </li>
+            <li>
+              <Link to="/roadmap" hash="community" className="hover:text-foreground">
+                Suggest a feature
+              </Link>
+            </li>
+            <li>
+              <Link to="/docs" hash="limitations" className="hover:text-foreground">
+                Limitations
+              </Link>
+            </li>
+            <li>
+              <Link to="/profile" className="hover:text-foreground">
+                Your profile
+              </Link>
+            </li>
           </ul>
           <p className="label-mono mt-6 text-signal">Legal</p>
           <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-            <li><Link to="/terms" className="hover:text-foreground">Terms of use</Link></li>
-            <li><Link to="/privacy" className="hover:text-foreground">Privacy policy</Link></li>
-            <li><Link to="/cookies" className="hover:text-foreground">Cookie policy</Link></li>
-            <li><Link to="/disclaimer" className="hover:text-foreground">Disclaimer</Link></li>
-            <li><Link to="/takedown" className="hover:text-foreground">Takedown and corrections</Link></li>
+            <li>
+              <Link to="/terms" className="hover:text-foreground">
+                Terms of use
+              </Link>
+            </li>
+            <li>
+              <Link to="/privacy" className="hover:text-foreground">
+                Privacy policy
+              </Link>
+            </li>
+            <li>
+              <Link to="/cookies" className="hover:text-foreground">
+                Cookie policy
+              </Link>
+            </li>
+            <li>
+              <Link to="/disclaimer" className="hover:text-foreground">
+                Disclaimer
+              </Link>
+            </li>
+            <li>
+              <Link to="/takedown" className="hover:text-foreground">
+                Takedown and corrections
+              </Link>
+            </li>
           </ul>
         </div>
       </div>

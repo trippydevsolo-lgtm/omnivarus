@@ -22,10 +22,18 @@ export async function loadBuilder(login: string) {
     loadAuthor(login),
     db.rpc("builder_profile", { who: login }),
     // LOGIN_RE allows no wildcard characters, so ilike is a case-insensitive exact match.
-    db.from("followed_builders").select("login", { count: "exact", head: true }).ilike("login", login),
+    db
+      .from("followed_builders")
+      .select("login", { count: "exact", head: true })
+      .ilike("login", login),
   ]);
   if (profile.error) console.error("Builder profile failed", profile.error.message);
-  const p = (profile.data as unknown as Profile | null) ?? { followers: null, contributes: [], collaborators: [], calls: [] };
+  const p = (profile.data as unknown as Profile | null) ?? {
+    followers: null,
+    contributes: [],
+    collaborators: [],
+    calls: [],
+  };
   if (!author && p.contributes.length === 0) return null;
   return {
     owner: author?.owner ?? login,
@@ -39,8 +47,24 @@ export async function loadBuilder(login: string) {
   };
 }
 
-type RisingRow = { owner: string; avatar_url: string | null; name: string; sector: string; stars: number; rate: number; repo_created_at: string; older: number; median: number };
-type MoveRow = { login: string; followers: number | null; move: "started" | "joined"; moved_at: string; repos: RepoRef | null };
+type RisingRow = {
+  owner: string;
+  avatar_url: string | null;
+  name: string;
+  sector: string;
+  stars: number;
+  rate: number;
+  repo_created_at: string;
+  older: number;
+  median: number;
+};
+type MoveRow = {
+  login: string;
+  followers: number | null;
+  move: "started" | "joined";
+  moved_at: string;
+  repos: RepoRef | null;
+};
 
 export async function loadBuilders() {
   const db = await admin();
@@ -63,14 +87,31 @@ export async function loadBuilders() {
       })
       .slice(0, 12),
     moves: ((moves.data as unknown as MoveRow[] | null) ?? []).flatMap((m) =>
-      m.repos ? [{ login: m.login, followers: m.followers, move: m.move, moved_at: m.moved_at, repo: m.repos }] : [],
+      m.repos
+        ? [
+            {
+              login: m.login,
+              followers: m.followers,
+              move: m.move,
+              moved_at: m.moved_at,
+              repo: m.repos,
+            },
+          ]
+        : [],
     ),
   };
 }
 
 export type BuilderGraph = {
   builders: { login: string; repos: number; commits: number; followers: number | null }[];
-  repos: { id: number; full_name: string; owner: string; name: string; sector: string; stars: number }[];
+  repos: {
+    id: number;
+    full_name: string;
+    owner: string;
+    name: string;
+    sector: string;
+    stars: number;
+  }[];
   links: { login: string; repo_id: number; commits: number }[];
 };
 

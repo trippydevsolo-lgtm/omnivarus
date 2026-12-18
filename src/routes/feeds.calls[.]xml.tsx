@@ -15,7 +15,9 @@ export const Route = createFileRoute("/feeds/calls.xml")({
         const db = publicDb();
         const { data } = await db
           .from("calls")
-          .select("id, repo_id, full_name, called_at, score, confidence, stars_at_call, stars_7d, stars_30d")
+          .select(
+            "id, repo_id, full_name, called_at, score, confidence, stars_at_call, stars_7d, stars_30d",
+          )
           .order("called_at", { ascending: false })
           .limit(50);
         const calls = data ?? [];
@@ -28,8 +30,14 @@ export const Route = createFileRoute("/feeds/calls.xml")({
           .filter((c) => !flagged.has(c.repo_id))
           .map((c) => {
             const base = c.stars_at_call;
-            const week = c.stars_7d == null ? "7-day check: pending" : `7-day check: ${c.stars_7d.toLocaleString("en-US")} stars${pct(c.stars_7d, base)}`;
-            const month = c.stars_30d == null ? "30-day check: pending" : `30-day check: ${c.stars_30d.toLocaleString("en-US")} stars${pct(c.stars_30d, base)}`;
+            const week =
+              c.stars_7d == null
+                ? "7-day check: pending"
+                : `7-day check: ${c.stars_7d.toLocaleString("en-US")} stars${pct(c.stars_7d, base)}`;
+            const month =
+              c.stars_30d == null
+                ? "30-day check: pending"
+                : `30-day check: ${c.stars_30d.toLocaleString("en-US")} stars${pct(c.stars_30d, base)}`;
             return {
               title: `Called: ${c.full_name}`,
               link: `${origin}${repoPath(c.full_name)}`,
@@ -43,7 +51,8 @@ export const Route = createFileRoute("/feeds/calls.xml")({
             origin,
             path: "/feeds/calls.xml",
             title: "FirstBlip: Called it",
-            description: "Every dated FirstBlip call, with its 7-day and 30-day results once they are in.",
+            description:
+              "Every dated FirstBlip call, with its 7-day and 30-day results once they are in.",
             items,
           }),
           "application/rss+xml",

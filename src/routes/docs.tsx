@@ -6,9 +6,16 @@ export const Route = createFileRoute("/docs")({
   head: () => ({
     meta: [
       { title: "Methodology — how FirstBlip measures momentum" },
-      { name: "description", content: "Data sources, snapshots, velocity and momentum formulas, signal labels and the limits of every FirstBlip metric." },
+      {
+        name: "description",
+        content:
+          "Data sources, snapshots, velocity and momentum formulas, signal labels and the limits of every FirstBlip metric.",
+      },
       { property: "og:title", content: "Methodology — how FirstBlip measures momentum" },
-      { property: "og:description", content: "Formulas, windows and honest uncertainty behind the radar." },
+      {
+        property: "og:description",
+        content: "Formulas, windows and honest uncertainty behind the radar.",
+      },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -17,7 +24,13 @@ export const Route = createFileRoute("/docs")({
 });
 
 // Section ids are stable anchors: quick links across the app and info pop-ups point at them. Add ids, never rename one.
-const SECTIONS: { id: string; title: string; body: string[]; formula?: string; faq?: [string, string][] }[] = [
+const SECTIONS: {
+  id: string;
+  title: string;
+  body: string[];
+  formula?: string;
+  faq?: [string, string][];
+}[] = [
   {
     id: "data-source",
     title: "Data source",
@@ -96,7 +109,8 @@ const SECTIONS: { id: string; title: string; body: string[]; formula?: string; f
   {
     id: "post-quantum",
     title: "Post-quantum scanner",
-    formula: "score = 100 − 20·vulnerable families − 5·classical libraries (max 20) + 25·ML-KEM + 25·ML-DSA + 10·PQC libraries (max 20)",
+    formula:
+      "score = 100 − 20·vulnerable families − 5·classical libraries (max 20) + 25·ML-KEM + 25·ML-DSA + 10·PQC libraries (max 20)",
     body: [
       "A scan searches GitHub's code index for three quantum-vulnerable families (RSA, ECDSA / ECDH, Curve25519) and two post-quantum ones (ML-KEM / Kyber, ML-DSA / Dilithium), one algorithm name at a time, then matches the repository's dependency list against a list of known crypto libraries. The score is clamped to 0–100: 80 and above reads PQC-ready, 55 and above In transition, below that Not ready. With no public-key cryptography found there is no score.",
       "Other risks come from the repository's published security advisories, the OSV database for pinned dependency versions (up to 500), the presence of a security policy and the date of the last push. Matching is by name: tests, comments and documentation count as hits, vendored code and indirect use can be missed, and GitHub only indexes the default branch. It is a triage aid, not an audit. Reports are kept for 24 hours and scans are spaced out to stay within GitHub's search allowance.",
@@ -123,7 +137,7 @@ const SECTIONS: { id: string; title: string; body: string[]; formula?: string; f
     id: "disclosure",
     title: "Security disclosure rule and malware guard",
     body: [
-      "Disclosure rule: public pages show only a grade or a category for security findings, for example \"Q-Day readiness 45\" or \"2 known-vulnerable dependencies\". They never show file paths, exploit details, advisory text, affected package names or secrets, and FirstBlip does not store them. Full findings will later be visible only to verified repo owners. Secrets are never shown to anyone. Malware flags stay public, because they protect the people about to download something.",
+      'Disclosure rule: public pages show only a grade or a category for security findings, for example "Q-Day readiness 45" or "2 known-vulnerable dependencies". They never show file paths, exploit details, advisory text, affected package names or secrets, and FirstBlip does not store them. Full findings will later be visible only to verified repo owners. Secrets are never shown to anyone. Malware flags stay public, because they protect the people about to download something.',
       "The malware guard is described in its own section below.",
     ],
   },
@@ -131,10 +145,10 @@ const SECTIONS: { id: string; title: string; body: string[]; formula?: string; f
     id: "malware-guard",
     title: "Malware guard: what it checks and what it doesn't",
     body: [
-      "The malware guard checks content and activity, never the country, language or name of a repo or its owner. It does not read or run the source code. Wording checks read the description, topics and README for offers of cracked software and key generators, game cheats, paid features for free, stealer or remote-access malware, and password-protected archive downloads; text that is clearly about detecting or analysing malware is left alone. Standard key-generation commands are exempt from the \"keygen\" wording: ssh-keygen, openssl genrsa / genpkey / ecparam / req, gpg --gen-key and --full-generate-key, age-keygen, wg genkey, keytool -genkeypair, puttygen and similarly named key tools (for example jwt-keygen or step-keygen).",
+      'The malware guard checks content and activity, never the country, language or name of a repo or its owner. It does not read or run the source code. Wording checks read the description, topics and README for offers of cracked software and key generators, game cheats, paid features for free, stealer or remote-access malware, and password-protected archive downloads; text that is clearly about detecting or analysing malware is left alone. Standard key-generation commands are exempt from the "keygen" wording: ssh-keygen, openssl genrsa / genpkey / ecparam / req, gpg --gen-key and --full-generate-key, age-keygen, wg genkey, keytool -genkeypair, puttygen and similarly named key tools (for example jwt-keygen or step-keygen).',
       "File checks look at the top level of near-empty repos (8 entries or fewer) for program files and installers (.exe, .scr, .msi), launcher scripts with no source (.bat, .cmd, .ps1, .vbs), archives, and pre-minified or obfuscated-looking scripts; FirstBlip cannot verify signatures and does not open the files. The activity check fires on 50 or more stars in a day on an owner account under 30 days old with 3 or fewer commits. The list check fires when a scan finds a dependency in the OSV malicious-packages list.",
-      "Needs review: when README wording is the only check that fired and the repo is established, the repo is not flagged or hidden. It stays in every list and its dossier shows a \"Needs review\" notice instead. Established means all three: the owner account is at least a year old; there is a real history (more than 3 commits in the last 90 days, or the repo itself is at least a year old); and there is no program file or archive at the top level. Wording in the description or topics, a file check, the activity check or a malicious dependency always flags, established or not.",
-      "A flagged repo is left out of the home page, the radar, sector tops and sector counts, builder pages and builder rankings, the builder graph, Compare suggestions, Called it and Early Signal, and the screener hides it unless you untick \"Hide flagged repos\". Its dossier shows a warning naming each check that fired. Wording in descriptions and topics is checked hourly for every repo; files, README and activity are checked when a dossier is opened, at most once a day. Every time a flag is set, cleared or changed to Needs review, the change and its reason are logged for admins.",
+      'Needs review: when README wording is the only check that fired and the repo is established, the repo is not flagged or hidden. It stays in every list and its dossier shows a "Needs review" notice instead. Established means all three: the owner account is at least a year old; there is a real history (more than 3 commits in the last 90 days, or the repo itself is at least a year old); and there is no program file or archive at the top level. Wording in the description or topics, a file check, the activity check or a malicious dependency always flags, established or not.',
+      'A flagged repo is left out of the home page, the radar, sector tops and sector counts, builder pages and builder rankings, the builder graph, Compare suggestions, Called it and Early Signal, and the screener hides it unless you untick "Hide flagged repos". Its dossier shows a warning naming each check that fired. Wording in descriptions and topics is checked hourly for every repo; files, README and activity are checked when a dossier is opened, at most once a day. Every time a flag is set, cleared or changed to Needs review, the change and its reason are logged for admins.',
       "Anyone signed in can report a repo; reports are reviewed by hand by an admin and do not flag a repo on their own. This is a warning system, not a guarantee: a flag is not proof of malware, checks can be wrong in both directions, and a repo with no flag is not proven safe.",
     ],
   },
@@ -142,7 +156,7 @@ const SECTIONS: { id: string; title: string; body: string[]; formula?: string; f
     id: "adult-content",
     title: "Adult-content filter",
     body: [
-      "Lists hide repos about adult content by default: the home page, the screener, sector tops, Early Signal, Hacker News mentions, new discoveries, dossier alternatives and builder pages. Untick \"Hide adult content\" in the screener to see them. A dossier opened by its address still shows. Called it keeps every call, including any made for an adult repo, because calls are never edited or removed.",
+      'Lists hide repos about adult content by default: the home page, the screener, sector tops, Early Signal, Hacker News mentions, new discoveries, dossier alternatives and builder pages. Untick "Hide adult content" in the screener to see them. A dossier opened by its address still shows. Called it keeps every call, including any made for an adult repo, because calls are never edited or removed.',
       "The filter is rule-based, like the malware guard, and never reads code. It matches adult words in a repo's name or description (such as porn, hentai, NSFW, nudity, OnlyFans or \"for adults\") and exact GitHub topics such as nsfw, hentai and adult-content. Words that only contain a term, like Sussex, don't match. Repos about blocking or detecting adult content, such as porn-filter hosts lists and NSFW detectors, stay listed.",
       "It is a filter, not a safety or content rating. It can miss adult repos that use other words, and it can hide a repo that only mentions one of the terms.",
     ],
@@ -151,7 +165,7 @@ const SECTIONS: { id: string; title: string; body: string[]; formula?: string; f
     id: "warming",
     title: "Warming up and ≈ estimates",
     body: [
-      "FirstBlip only calls a number measured when it took the readings itself. \"Warming up\" means there are not enough readings yet: a 24-hour window needs a reading at least a day old, the Early Signal needs 7 days, and hit rates need calls that are 7 or 30 days old. A warming number is never shown as 0 or 0%.",
+      'FirstBlip only calls a number measured when it took the readings itself. "Warming up" means there are not enough readings yet: a 24-hour window needs a reading at least a day old, the Early Signal needs 7 days, and hit rates need calls that are 7 or 30 days old. A warming number is never shown as 0 or 0%.',
       "A ≈ prefix marks an estimate worked out from a repo's lifetime star rate. It is not observed growth. Estimates never earn a Breakout label, never count as Cooling and are replaced by the measured value as soon as one exists. In the screener, in both list and grid view, windows that are not measured yet read “warming” instead of showing the estimate.",
     ],
   },
@@ -169,25 +183,82 @@ const SECTIONS: { id: string; title: string; body: string[]; formula?: string; f
     title: "Quick answers",
     body: [],
     faq: [
-      ["Does the malware guard scan the code?", "Not yet. It checks wording, top-level file names on near-empty repos, activity spikes on new accounts, and known malicious dependencies (OSV). It does not read or run the source code."],
-      ["What does \"Needs review\" mean on a repo?", "One README wording check matched and nothing else did, on an established repo. The repo is not flagged and stays listed; the notice only asks you to look before downloading."],
-      ["A README mentions ssh-keygen. Will that flag the repo?", "No. Standard key-generation commands such as ssh-keygen, openssl genrsa and gpg --gen-key are exempt from the \"keygen\" wording check."],
-      ["Why is a repo missing from the screener or the rankings?", "It may be flagged by the malware guard. Untick \"Hide flagged repos\" in the screener to see flagged repos. Adult-content repos are hidden by default too; untick \"Hide adult content\" to see them. Private repositories are never listed at all."],
-      ["Why don't I see NSFW or adult repos?", "Lists hide them by default with a rule-based word and topic filter. Untick \"Hide adult content\" in the screener to see them. The filter can miss some adult repos and can hide a repo that only mentions a term."],
-      ["Does no flag mean a repo is safe?", "No. The guard is a warning system with narrow checks. A repo with no flag is not proven safe, and a flag is not proof of malware."],
-      ["Is the Early Signal a prediction I can rely on?", "No. It is a 0–100 score built from six public signals, shown with its confidence. It is a signal, not advice, and it stays \"warming up\" until a repo has 7 days of readings."],
-      ["Why is nothing labelled Breakout?", "Breakout needs measured growth: the measured velocity windows alone must add up to 25 or more. Estimates count for nothing, so Breakout can be 0 while readings build up."],
-      ["What does \"Warming up\" or ≈ mean next to a number?", "Warming up means FirstBlip does not have enough of its own readings yet. ≈ marks an estimate from the lifetime star rate, not observed growth. Neither is ever shown as 0."],
-      ["Is the Called it hit rate cherry-picked?", "No. Every call is logged with its date when it is made and is never edited or removed; misses stay next to hits. The rate only counts calls old enough to check, and the number of checked calls is shown with it. A small number of calls says little."],
-      ["Is a Q-Day readiness score a security audit?", "No. It is a first-pass reading: the scanner matches algorithm names in public code and dependency lists. It cannot tell how an algorithm is used, and tests, comments and documentation count as matches."],
-      ["Does the post-quantum scanner show where the problems are?", "No. Public pages show a grade and counts only, never file paths, package names or advisory text. Full findings are planned for verified repo owners."],
-      ["Why does a builder have two follower numbers?", "\"Follows on FirstBlip\" counts signed-in FirstBlip members who follow the builder here. \"GitHub followers\" is read from GitHub. Followers trending uses only the first; follows saved on a device while signed out are not counted."],
-      ["How do I move my watchlist to another device?", "Open Watchlist, press Export, then Import that file on the other device. Or sign in on both: a signed-in watchlist follows your account. Import only adds and never removes anything."],
-      ["Can FirstBlip show my private repository?", "No. Only repositories GitHub marks public are stored or shown, and a tracked repo that turns private is removed at the next hourly check."],
-      ["Why did my suggestion say \"Already planned\"?", "Its words matched an item on the main or future roadmap. Upvote that item instead; if the match is wrong, reword the title to say what is different."],
-      ["Why can't I see my suggestion on the Roadmap page?", "New accounts (under 7 days) and accounts with a rejected post go to the admin queue first. You can see it under \"Your suggestions\" while it waits."],
-      ["Why was my suggestion blocked?", "The reason is shown when it happens: more than 2 links, links only, too short, a repeat, a fourth suggestion in a day, or a house-rule conflict. A suggestion sharing 60% or more of its words with an existing request becomes an upvote instead."],
-      ["Do the label counts on the home page cover every repo?", "Yes. Breakout, Climbing, Steady and Cooling are counted across every tracked repo that is not flagged, with the same rules as the badges, and refresh every minute."],
+      [
+        "Does the malware guard scan the code?",
+        "Not yet. It checks wording, top-level file names on near-empty repos, activity spikes on new accounts, and known malicious dependencies (OSV). It does not read or run the source code.",
+      ],
+      [
+        'What does "Needs review" mean on a repo?',
+        "One README wording check matched and nothing else did, on an established repo. The repo is not flagged and stays listed; the notice only asks you to look before downloading.",
+      ],
+      [
+        "A README mentions ssh-keygen. Will that flag the repo?",
+        'No. Standard key-generation commands such as ssh-keygen, openssl genrsa and gpg --gen-key are exempt from the "keygen" wording check.',
+      ],
+      [
+        "Why is a repo missing from the screener or the rankings?",
+        'It may be flagged by the malware guard. Untick "Hide flagged repos" in the screener to see flagged repos. Adult-content repos are hidden by default too; untick "Hide adult content" to see them. Private repositories are never listed at all.',
+      ],
+      [
+        "Why don't I see NSFW or adult repos?",
+        'Lists hide them by default with a rule-based word and topic filter. Untick "Hide adult content" in the screener to see them. The filter can miss some adult repos and can hide a repo that only mentions a term.',
+      ],
+      [
+        "Does no flag mean a repo is safe?",
+        "No. The guard is a warning system with narrow checks. A repo with no flag is not proven safe, and a flag is not proof of malware.",
+      ],
+      [
+        "Is the Early Signal a prediction I can rely on?",
+        'No. It is a 0–100 score built from six public signals, shown with its confidence. It is a signal, not advice, and it stays "warming up" until a repo has 7 days of readings.',
+      ],
+      [
+        "Why is nothing labelled Breakout?",
+        "Breakout needs measured growth: the measured velocity windows alone must add up to 25 or more. Estimates count for nothing, so Breakout can be 0 while readings build up.",
+      ],
+      [
+        'What does "Warming up" or ≈ mean next to a number?',
+        "Warming up means FirstBlip does not have enough of its own readings yet. ≈ marks an estimate from the lifetime star rate, not observed growth. Neither is ever shown as 0.",
+      ],
+      [
+        "Is the Called it hit rate cherry-picked?",
+        "No. Every call is logged with its date when it is made and is never edited or removed; misses stay next to hits. The rate only counts calls old enough to check, and the number of checked calls is shown with it. A small number of calls says little.",
+      ],
+      [
+        "Is a Q-Day readiness score a security audit?",
+        "No. It is a first-pass reading: the scanner matches algorithm names in public code and dependency lists. It cannot tell how an algorithm is used, and tests, comments and documentation count as matches.",
+      ],
+      [
+        "Does the post-quantum scanner show where the problems are?",
+        "No. Public pages show a grade and counts only, never file paths, package names or advisory text. Full findings are planned for verified repo owners.",
+      ],
+      [
+        "Why does a builder have two follower numbers?",
+        '"Follows on FirstBlip" counts signed-in FirstBlip members who follow the builder here. "GitHub followers" is read from GitHub. Followers trending uses only the first; follows saved on a device while signed out are not counted.',
+      ],
+      [
+        "How do I move my watchlist to another device?",
+        "Open Watchlist, press Export, then Import that file on the other device. Or sign in on both: a signed-in watchlist follows your account. Import only adds and never removes anything.",
+      ],
+      [
+        "Can FirstBlip show my private repository?",
+        "No. Only repositories GitHub marks public are stored or shown, and a tracked repo that turns private is removed at the next hourly check.",
+      ],
+      [
+        'Why did my suggestion say "Already planned"?',
+        "Its words matched an item on the main or future roadmap. Upvote that item instead; if the match is wrong, reword the title to say what is different.",
+      ],
+      [
+        "Why can't I see my suggestion on the Roadmap page?",
+        'New accounts (under 7 days) and accounts with a rejected post go to the admin queue first. You can see it under "Your suggestions" while it waits.',
+      ],
+      [
+        "Why was my suggestion blocked?",
+        "The reason is shown when it happens: more than 2 links, links only, too short, a repeat, a fourth suggestion in a day, or a house-rule conflict. A suggestion sharing 60% or more of its words with an existing request becomes an upvote instead.",
+      ],
+      [
+        "Do the label counts on the home page cover every repo?",
+        "Yes. Breakout, Climbing, Steady and Cooling are counted across every tracked repo that is not flagged, with the same rules as the badges, and refresh every minute.",
+      ],
     ],
   },
   {
@@ -276,23 +347,36 @@ function Docs() {
         <ul className="sticky top-[calc(var(--header-h)+2rem)] space-y-2">
           {SECTIONS.map((s) => (
             <li key={s.id}>
-              <a href={`#${s.id}`} className="label-mono text-foreground/80 hover:text-signal">{s.title}</a>
+              <a href={`#${s.id}`} className="label-mono text-foreground/80 hover:text-signal">
+                {s.title}
+              </a>
             </li>
           ))}
         </ul>
       </nav>
       <article className="max-w-3xl">
         <PageHeader
-          crumbs={<Breadcrumbs><Link to="/">Radar</Link><span>Method</span></Breadcrumbs>}
+          crumbs={
+            <Breadcrumbs>
+              <Link to="/">Radar</Link>
+              <span>Method</span>
+            </Breadcrumbs>
+          }
           label="Docs"
           title="Method"
           intro="How FirstBlip turns raw GitHub activity into signals — and where those signals stop being reliable."
         />
         {SECTIONS.map((s) => (
-          <section key={s.id} id={s.id} className="mt-12 scroll-mt-[calc(var(--header-h)+2rem)] border-t border-border pt-8">
+          <section
+            key={s.id}
+            id={s.id}
+            className="mt-12 scroll-mt-[calc(var(--header-h)+2rem)] border-t border-border pt-8"
+          >
             <h2 className="font-display text-2xl font-bold">{s.title}</h2>
             {s.body.map((p) => (
-              <p key={p.slice(0, 24)} className="mt-4 leading-relaxed text-muted-foreground">{p}</p>
+              <p key={p.slice(0, 24)} className="mt-4 leading-relaxed text-muted-foreground">
+                {p}
+              </p>
             ))}
             {s.faq ? (
               <dl className="mt-2">
@@ -305,7 +389,9 @@ function Docs() {
               </dl>
             ) : null}
             {s.formula ? (
-              <code className="mt-4 block overflow-x-auto border border-signal bg-surface p-4 font-mono text-sm text-signal">{s.formula}</code>
+              <code className="mt-4 block overflow-x-auto border border-signal bg-surface p-4 font-mono text-sm text-signal">
+                {s.formula}
+              </code>
             ) : null}
           </section>
         ))}

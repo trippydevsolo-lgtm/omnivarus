@@ -5,14 +5,40 @@ import { useState } from "react";
 import { z } from "zod";
 
 import { DocsLink, InfoTip, PageHeader, StateBox, T } from "@/components/kit";
-import { EarlyChip, RepoCard, sameAsSector, SectorChip, SignalBadge, Spark, Velocity, WatchButton } from "@/components/repo-bits";
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import {
+  EarlyChip,
+  RepoCard,
+  sameAsSector,
+  SectorChip,
+  SignalBadge,
+  Spark,
+  Velocity,
+  WatchButton,
+} from "@/components/repo-bits";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { listQuery, overviewQuery } from "@/lib/radar.queries";
 import { SECTOR_NAMES } from "@/lib/sectors";
 import { classifySignal, formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
-const defaults = { q: "", sector: "", lang: "", sort: "momentum", asc: false, page: 1, flagged: false, adult: false, view: "list" as const };
+const defaults = {
+  q: "",
+  sector: "",
+  lang: "",
+  sort: "momentum",
+  asc: false,
+  page: 1,
+  flagged: false,
+  adult: false,
+  view: "list" as const,
+};
 
 const searchSchema = z.object({
   q: z.string().default("").catch(""),
@@ -54,17 +80,23 @@ export const Route = createFileRoute("/screener")({
       { title: "Repository screener — FirstBlip" },
       {
         name: "description",
-        content: "Filter and rank monitored GitHub repositories by momentum, star velocity, sector and language.",
+        content:
+          "Filter and rank monitored GitHub repositories by momentum, star velocity, sector and language.",
       },
       { property: "og:title", content: "Repository screener — FirstBlip" },
-      { property: "og:description", content: "Rank open-source repositories by measured momentum and velocity." },
+      {
+        property: "og:description",
+        content: "Rank open-source repositories by measured momentum and velocity.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Screener,
   errorComponent: () => (
-    <div className="mx-auto max-w-[100rem] px-4 py-24 sm:px-6"><StateBox kind="error">The screener could not load. Try again shortly.</StateBox></div>
+    <div className="mx-auto max-w-[100rem] px-4 py-24 sm:px-6">
+      <StateBox kind="error">The screener could not load. Try again shortly.</StateBox>
+    </div>
   ),
   notFoundComponent: () => null,
 });
@@ -96,12 +128,21 @@ function Screener() {
   const { view, ...query } = search;
   const { data } = useSuspenseQuery({ ...listQuery(query), initialData: loaded.list });
   const grid = view === "grid";
-  const { data: overviewData } = useSuspenseQuery({ ...overviewQuery, initialData: loaded.overview });
+  const { data: overviewData } = useSuspenseQuery({
+    ...overviewQuery,
+    initialData: loaded.overview,
+  });
   const [drawer, setDrawer] = useState(false);
   const pages = Math.max(1, Math.ceil(data.total / data.size));
-  const leader = !search.q && !search.sector && !search.lang && search.sort === "momentum" && !search.asc && data.page === 1
-    ? data.rows[0]
-    : undefined;
+  const leader =
+    !search.q &&
+    !search.sector &&
+    !search.lang &&
+    search.sort === "momentum" &&
+    !search.asc &&
+    data.page === 1
+      ? data.rows[0]
+      : undefined;
   const languages = overviewData.overview.languages;
   const activeFilters = (search.sector ? 1 : 0) + (search.lang ? 1 : 0);
 
@@ -111,14 +152,20 @@ function Screener() {
       <select
         id={id}
         value={search.lang}
-        onChange={(e) => void navigate({ search: (prev) => ({ ...prev, lang: e.target.value, page: 1 }) })}
+        onChange={(e) =>
+          void navigate({ search: (prev) => ({ ...prev, lang: e.target.value, page: 1 }) })
+        }
         className="label-mono h-11 w-full border border-border bg-background px-3 text-foreground"
       >
         <option value="">All languages</option>
         {languages.map((l) => (
-          <option key={l.language} value={l.language}>{l.language}</option>
+          <option key={l.language} value={l.language}>
+            {l.language}
+          </option>
         ))}
-        {search.lang && !languages.some((l) => l.language === search.lang) ? <option value={search.lang}>{search.lang}</option> : null}
+        {search.lang && !languages.some((l) => l.language === search.lang) ? (
+          <option value={search.lang}>{search.lang}</option>
+        ) : null}
       </select>
     </label>
   );
@@ -133,7 +180,9 @@ function Screener() {
         onClick={onPick}
         className={cn(
           "label-mono border px-2.5 py-1.5 transition-colors",
-          search.sector === s ? "border-signal bg-signal text-primary-foreground" : "border-border text-foreground/80 hover:border-signal hover:text-signal",
+          search.sector === s
+            ? "border-signal bg-signal text-primary-foreground"
+            : "border-border text-foreground/80 hover:border-signal hover:text-signal",
         )}
       >
         {s || "All sectors"}
@@ -142,10 +191,19 @@ function Screener() {
 
   return (
     <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
-      <PageHeader label="Every repo on the radar" title="Screener" intro="Search, filter and rank the whole catalogue by momentum, velocity, stars or age." />
+      <PageHeader
+        label="Every repo on the radar"
+        title="Screener"
+        intro="Search, filter and rank the whole catalogue by momentum, velocity, stars or age."
+      />
 
       {leader ? (
-        <div className={cn("mt-8 grid grid-cols-1 gap-6 border bg-surface p-6 md:grid-cols-[minmax(0,1fr)_auto]", classifySignal(leader) === "BREAKOUT" ? "border-hot hot-row" : "border-signal")}>
+        <div
+          className={cn(
+            "mt-8 grid grid-cols-1 gap-6 border bg-surface p-6 md:grid-cols-[minmax(0,1fr)_auto]",
+            classifySignal(leader) === "BREAKOUT" ? "border-hot hot-row" : "border-signal",
+          )}
+        >
           <div className="min-w-0">
             <p className="label-mono text-signal">Current signal leader</p>
             <Link
@@ -155,7 +213,9 @@ function Screener() {
             >
               {leader.full_name}
             </Link>
-            <p className="mt-2 line-clamp-2 max-w-2xl text-sm text-muted-foreground">{leader.description}</p>
+            <p className="mt-2 line-clamp-2 max-w-2xl text-sm text-muted-foreground">
+              {leader.description}
+            </p>
           </div>
           <div className="md:text-right">
             <p className="label-mono text-muted-foreground">Momentum</p>
@@ -184,7 +244,12 @@ function Screener() {
           />
         </label>
         <div className="hidden lg:block">{languageSelect("lang-inline")}</div>
-        <button type="submit" className="label-mono h-11 bg-signal px-5 font-bold text-primary-foreground">Scan</button>
+        <button
+          type="submit"
+          className="label-mono h-11 bg-signal px-5 font-bold text-primary-foreground"
+        >
+          Scan
+        </button>
       </form>
 
       {/* Desktop: sector chips inline */}
@@ -199,10 +264,15 @@ function Screener() {
             <SlidersHorizontal className="size-4" aria-hidden="true" />
             Filters{activeFilters > 0 ? ` · ${activeFilters}` : ""}
           </SheetTrigger>
-          <SheetContent side="left" className="w-[min(22rem,88vw)] overflow-y-auto border-border bg-background">
+          <SheetContent
+            side="left"
+            className="w-[min(22rem,88vw)] overflow-y-auto border-border bg-background"
+          >
             <SheetHeader>
               <SheetTitle className="font-display uppercase">Filters</SheetTitle>
-              <SheetDescription className="sr-only">Filter the screener by language and sector</SheetDescription>
+              <SheetDescription className="sr-only">
+                Filter the screener by language and sector
+              </SheetDescription>
             </SheetHeader>
             <div className="mt-6">{languageSelect("lang-drawer")}</div>
             <p className="label-mono mb-2 mt-6 text-muted-foreground">Sector</p>
@@ -215,29 +285,57 @@ function Screener() {
           <span className="sr-only">Sort by</span>
           <select
             value={search.sort}
-            onChange={(e) => void navigate({ search: (prev) => ({ ...prev, sort: e.target.value, asc: false, page: 1 }) })}
+            onChange={(e) =>
+              void navigate({
+                search: (prev) => ({ ...prev, sort: e.target.value, asc: false, page: 1 }),
+              })
+            }
             className="label-mono h-11 w-full border border-border bg-background px-3 text-foreground"
           >
-            {Object.entries(SORT_LABELS).map(([key, label]) => <option key={key} value={key}>Sort: {label}</option>)}
+            {Object.entries(SORT_LABELS).map(([key, label]) => (
+              <option key={key} value={key}>
+                Sort: {label}
+              </option>
+            ))}
           </select>
         </label>
         <button
           type="button"
-          onClick={() => void navigate({ search: (prev) => ({ ...prev, asc: !prev.asc, page: 1 }) })}
-          aria-label={search.asc ? "Sorted lowest first. Switch to highest first" : "Sorted highest first. Switch to lowest first"}
+          onClick={() =>
+            void navigate({ search: (prev) => ({ ...prev, asc: !prev.asc, page: 1 }) })
+          }
+          aria-label={
+            search.asc
+              ? "Sorted lowest first. Switch to highest first"
+              : "Sorted highest first. Switch to lowest first"
+          }
           className="btn-ghost gap-1.5 md:hidden"
         >
-          {search.asc ? <ArrowUp className="size-4" aria-hidden="true" /> : <ArrowDown className="size-4" aria-hidden="true" />}
+          {search.asc ? (
+            <ArrowUp className="size-4" aria-hidden="true" />
+          ) : (
+            <ArrowDown className="size-4" aria-hidden="true" />
+          )}
           {search.asc ? "Low" : "High"}
         </button>
         <div className="hidden min-w-0 flex-wrap gap-1 md:flex">
           {search.sector ? (
-            <Link from="/screener" to="/screener" search={(prev) => ({ ...prev, sector: "", page: 1 })} className="label-mono inline-flex items-center gap-1.5 border border-signal px-2.5 py-1.5 text-signal">
+            <Link
+              from="/screener"
+              to="/screener"
+              search={(prev) => ({ ...prev, sector: "", page: 1 })}
+              className="label-mono inline-flex items-center gap-1.5 border border-signal px-2.5 py-1.5 text-signal"
+            >
               {search.sector} <X className="size-3" aria-label="Remove sector filter" />
             </Link>
           ) : null}
           {search.lang ? (
-            <Link from="/screener" to="/screener" search={(prev) => ({ ...prev, lang: "", page: 1 })} className="label-mono inline-flex items-center gap-1.5 border border-signal px-2.5 py-1.5 text-signal">
+            <Link
+              from="/screener"
+              to="/screener"
+              search={(prev) => ({ ...prev, lang: "", page: 1 })}
+              className="label-mono inline-flex items-center gap-1.5 border border-signal px-2.5 py-1.5 text-signal"
+            >
               {search.lang} <X className="size-3" aria-label="Remove language filter" />
             </Link>
           ) : null}
@@ -249,7 +347,11 @@ function Screener() {
           <input
             type="checkbox"
             checked={!search.flagged}
-            onChange={(e) => void navigate({ search: (prev) => ({ ...prev, flagged: !e.target.checked, page: 1 }) })}
+            onChange={(e) =>
+              void navigate({
+                search: (prev) => ({ ...prev, flagged: !e.target.checked, page: 1 }),
+              })
+            }
             className="size-4 accent-(--color-signal)"
           />
           Hide flagged repos
@@ -259,7 +361,9 @@ function Screener() {
           <input
             type="checkbox"
             checked={!search.adult}
-            onChange={(e) => void navigate({ search: (prev) => ({ ...prev, adult: !e.target.checked, page: 1 }) })}
+            onChange={(e) =>
+              void navigate({ search: (prev) => ({ ...prev, adult: !e.target.checked, page: 1 }) })
+            }
             className="size-4 accent-(--color-signal)"
           />
           Hide adult content
@@ -269,10 +373,20 @@ function Screener() {
       <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
         <p className="label-mono text-muted-foreground" aria-live="polite">
           {data.total.toLocaleString("en-US")} matches · page {data.page} of {pages}
-          {activeFilters > 0 ? <span className="md:hidden"> · {[search.sector, search.lang].filter(Boolean).join(" · ")}</span> : null}
+          {activeFilters > 0 ? (
+            <span className="md:hidden">
+              {" "}
+              · {[search.sector, search.lang].filter(Boolean).join(" · ")}
+            </span>
+          ) : null}
         </p>
         <div role="group" aria-label="Layout" className="hidden items-center md:inline-flex">
-          {([["list", "List", List], ["grid", "Grid", LayoutGrid]] as const).map(([v, label, Icon]) => (
+          {(
+            [
+              ["list", "List", List],
+              ["grid", "Grid", LayoutGrid],
+            ] as const
+          ).map(([v, label, Icon]) => (
             <Link
               key={v}
               from="/screener"
@@ -281,7 +395,9 @@ function Screener() {
               aria-pressed={view === v}
               className={cn(
                 "label-mono inline-flex min-h-9 items-center gap-1.5 border px-3 transition-colors",
-                view === v ? "border-signal text-signal" : "border-border/60 text-muted-foreground hover:text-foreground",
+                view === v
+                  ? "border-signal text-signal"
+                  : "border-border/60 text-muted-foreground hover:text-foreground",
               )}
             >
               <Icon className="size-3.5" aria-hidden="true" /> {label}
@@ -295,8 +411,21 @@ function Screener() {
       ) : (
         <>
           {/* Phone always, and every screen in grid view: cards */}
-          <div className={cn("mt-3 grid grid-cols-1 gap-3", grid ? "md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" : "md:hidden")}>
-            {data.rows.map((r, i) => <RepoCard key={r.id} repo={r} rank={(data.page - 1) * data.size + i + 1} description={grid} hideEstimates />)}
+          <div
+            className={cn(
+              "mt-3 grid grid-cols-1 gap-3",
+              grid ? "md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" : "md:hidden",
+            )}
+          >
+            {data.rows.map((r, i) => (
+              <RepoCard
+                key={r.id}
+                repo={r}
+                rank={(data.page - 1) * data.size + i + 1}
+                description={grid}
+                hideEstimates
+              />
+            ))}
           </div>
 
           {/* Tablet and up in list view: table */}
@@ -304,28 +433,65 @@ function Screener() {
             <table className={T.table}>
               <thead className={T.head}>
                 <tr className={T.headRow}>
-                  <th scope="col" className={cn(T.th, "w-10")}>#</th>
-                  <th scope="col" className={T.th}>Repository</th>
-                  <th scope="col" className={T.th}><span className="inline-flex items-center gap-1">Trend <InfoTip term="trend" /></span></th>
+                  <th scope="col" className={cn(T.th, "w-10")}>
+                    #
+                  </th>
+                  <th scope="col" className={T.th}>
+                    Repository
+                  </th>
+                  <th scope="col" className={T.th}>
+                    <span className="inline-flex items-center gap-1">
+                      Trend <InfoTip term="trend" />
+                    </span>
+                  </th>
                   {COLUMNS.map((c) => {
                     const active = search.sort === c.key;
                     return (
-                      <th key={c.key} scope="col" aria-sort={active ? (search.asc ? "ascending" : "descending") : "none"} className={cn("px-3 py-3 text-right", c.className)}>
+                      <th
+                        key={c.key}
+                        scope="col"
+                        aria-sort={active ? (search.asc ? "ascending" : "descending") : "none"}
+                        className={cn("px-3 py-3 text-right", c.className)}
+                      >
                         <Link
                           from="/screener"
                           to="/screener"
-                          search={(prev) => ({ ...prev, sort: c.key, asc: active ? !prev.asc : false, page: 1 })}
-                          className={cn("label-mono inline-flex items-center gap-1", active ? "text-signal" : "text-muted-foreground hover:text-foreground")}
+                          search={(prev) => ({
+                            ...prev,
+                            sort: c.key,
+                            asc: active ? !prev.asc : false,
+                            page: 1,
+                          })}
+                          className={cn(
+                            "label-mono inline-flex items-center gap-1",
+                            active ? "text-signal" : "text-muted-foreground hover:text-foreground",
+                          )}
                         >
                           {c.label}
-                          {active ? search.asc ? <ArrowUp className="size-3" /> : <ArrowDown className="size-3" /> : null}
+                          {active ? (
+                            search.asc ? (
+                              <ArrowUp className="size-3" />
+                            ) : (
+                              <ArrowDown className="size-3" />
+                            )
+                          ) : null}
                         </Link>
-                        {c.key === "momentum" ? <InfoTip term="momentum" className="ml-1" /> : c.key === "v24h" ? <InfoTip term="estimate" className="ml-1" /> : null}
+                        {c.key === "momentum" ? (
+                          <InfoTip term="momentum" className="ml-1" />
+                        ) : c.key === "v24h" ? (
+                          <InfoTip term="estimate" className="ml-1" />
+                        ) : null}
                       </th>
                     );
                   })}
-                  <th scope="col" className={cn(T.th, "hidden lg:table-cell")}><span className="inline-flex items-center gap-1">Signal <InfoTip term="signal" /></span></th>
-                  <th scope="col" className="px-3 py-3"><span className="sr-only">Watch</span></th>
+                  <th scope="col" className={cn(T.th, "hidden lg:table-cell")}>
+                    <span className="inline-flex items-center gap-1">
+                      Signal <InfoTip term="signal" />
+                    </span>
+                  </th>
+                  <th scope="col" className="px-3 py-3">
+                    <span className="sr-only">Watch</span>
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -333,31 +499,63 @@ function Screener() {
                   const hot = classifySignal(r) === "BREAKOUT";
                   return (
                     <tr key={r.id} className={cn(T.row, hot && "hot-row")}>
-                      <td className={cn(T.td, "font-mono tabular-nums text-muted-foreground")}>{(data.page - 1) * data.size + i + 1}</td>
+                      <td className={cn(T.td, "font-mono tabular-nums text-muted-foreground")}>
+                        {(data.page - 1) * data.size + i + 1}
+                      </td>
                       <td className={cn(T.td, "max-w-[13rem] lg:max-w-[16rem]")}>
-                        <Link to="/repo/$owner/$name" params={{ owner: r.owner, name: r.name }} className="group block min-w-0">
+                        <Link
+                          to="/repo/$owner/$name"
+                          params={{ owner: r.owner, name: r.name }}
+                          className="group block min-w-0"
+                        >
                           <span className="flex min-w-0 items-center gap-2">
-                            {r.avatar_url ? <img src={`${r.avatar_url}&s=48`} alt="" width={20} height={20} loading="lazy" className="size-5 shrink-0" /> : null}
+                            {r.avatar_url ? (
+                              <img
+                                src={`${r.avatar_url}&s=48`}
+                                alt=""
+                                width={20}
+                                height={20}
+                                loading="lazy"
+                                className="size-5 shrink-0"
+                              />
+                            ) : null}
                             <span className="truncate font-mono group-hover:text-signal">
-                              <span className="text-muted-foreground">{r.owner}/</span>{r.name}
+                              <span className="text-muted-foreground">{r.owner}/</span>
+                              {r.name}
                             </span>
                           </span>
                           <span className="mt-1 flex items-center gap-3">
                             <SectorChip sector={r.sector} />
-                            {r.language && !sameAsSector(r.language, r.sector) ? <span className="label-mono text-muted-foreground">{r.language}</span> : null}
+                            {r.language && !sameAsSector(r.language, r.sector) ? (
+                              <span className="label-mono text-muted-foreground">{r.language}</span>
+                            ) : null}
                             <EarlyChip repo={r} />
                           </span>
                         </Link>
                       </td>
-                      <td className={T.td}><Spark points={r.spark} hot={hot} /></td>
+                      <td className={T.td}>
+                        <Spark points={r.spark} hot={hot} />
+                      </td>
                       <td className={T.tdNum}>{formatCompact(r.stars)}</td>
-                      <td className={cn(T.tdNum, "hidden text-muted-foreground xl:table-cell")}>{formatCompact(r.forks)}</td>
-                      <td className={cn(T.tdNum, "hidden lg:table-cell")}><Velocity value={r.v1h} measured={r.v1h_measured} estimate="hide" /></td>
-                      <td className={T.tdNum}><Velocity value={r.v24h} measured={r.v24h_measured} estimate="hide" /></td>
-                      <td className={cn(T.tdNum, "hidden lg:table-cell")}><Velocity value={r.v7d} measured={r.v7d_measured} estimate="hide" /></td>
+                      <td className={cn(T.tdNum, "hidden text-muted-foreground xl:table-cell")}>
+                        {formatCompact(r.forks)}
+                      </td>
+                      <td className={cn(T.tdNum, "hidden lg:table-cell")}>
+                        <Velocity value={r.v1h} measured={r.v1h_measured} estimate="hide" />
+                      </td>
+                      <td className={T.tdNum}>
+                        <Velocity value={r.v24h} measured={r.v24h_measured} estimate="hide" />
+                      </td>
+                      <td className={cn(T.tdNum, "hidden lg:table-cell")}>
+                        <Velocity value={r.v7d} measured={r.v7d_measured} estimate="hide" />
+                      </td>
                       <td className={cn(T.td, "num text-right")}>{r.momentum.toFixed(1)}</td>
-                      <td className={cn(T.td, "hidden lg:table-cell")}><SignalBadge repo={r} /></td>
-                      <td className={cn(T.td, "text-right")}><WatchButton fullName={r.full_name} /></td>
+                      <td className={cn(T.td, "hidden lg:table-cell")}>
+                        <SignalBadge repo={r} />
+                      </td>
+                      <td className={cn(T.td, "text-right")}>
+                        <WatchButton fullName={r.full_name} />
+                      </td>
                     </tr>
                   );
                 })}
@@ -366,7 +564,11 @@ function Screener() {
           </div>
         </>
       )}
-      <p className="mt-3 text-xs text-muted-foreground">Windows FirstBlip has not measured yet read “warming” here instead of an estimate, so rows never repeat look-alike guesses. Sorting by such a window still orders by the lifetime-rate estimate until a measured value replaces it. A dashed trend line is still warming up.</p>
+      <p className="mt-3 text-xs text-muted-foreground">
+        Windows FirstBlip has not measured yet read “warming” here instead of an estimate, so rows
+        never repeat look-alike guesses. Sorting by such a window still orders by the lifetime-rate
+        estimate until a measured value replaces it. A dashed trend line is still warming up.
+      </p>
 
       <nav aria-label="Pagination" className="mt-6 flex items-center justify-between">
         <Link
@@ -374,7 +576,12 @@ function Screener() {
           to="/screener"
           search={(prev) => ({ ...prev, page: Math.max(1, data.page - 1) })}
           disabled={data.page <= 1}
-          className={cn("label-mono border border-border px-4 py-2", data.page <= 1 ? "pointer-events-none opacity-40" : "hover:border-signal hover:text-signal")}
+          className={cn(
+            "label-mono border border-border px-4 py-2",
+            data.page <= 1
+              ? "pointer-events-none opacity-40"
+              : "hover:border-signal hover:text-signal",
+          )}
         >
           ← Previous
         </Link>
@@ -383,7 +590,12 @@ function Screener() {
           to="/screener"
           search={(prev) => ({ ...prev, page: Math.min(pages, data.page + 1) })}
           disabled={data.page >= pages}
-          className={cn("label-mono border border-border px-4 py-2", data.page >= pages ? "pointer-events-none opacity-40" : "hover:border-signal hover:text-signal")}
+          className={cn(
+            "label-mono border border-border px-4 py-2",
+            data.page >= pages
+              ? "pointer-events-none opacity-40"
+              : "hover:border-signal hover:text-signal",
+          )}
         >
           Next →
         </Link>

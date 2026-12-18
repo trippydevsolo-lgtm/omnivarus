@@ -22,10 +22,18 @@ export function InfoTip({ term, className }: { term: GlossaryKey; className?: st
       >
         <CircleHelp className="size-3.5" aria-hidden="true" />
       </PopoverTrigger>
-      <PopoverContent align="start" collisionPadding={12} className="w-72 max-w-[calc(100vw-1.5rem)] rounded-none border-signal/50 bg-popover p-4 text-left font-sans text-sm normal-case tracking-normal">
+      <PopoverContent
+        align="start"
+        collisionPadding={12}
+        className="w-72 max-w-[calc(100vw-1.5rem)] rounded-none border-signal/50 bg-popover p-4 text-left font-sans text-sm normal-case tracking-normal"
+      >
         <p className="label-mono text-signal">{g.title}</p>
         <p className="mt-2 leading-relaxed text-popover-foreground">{g.body}</p>
-        <Link to="/docs" hash={g.anchor} className="label-mono mt-3 inline-block text-foreground underline underline-offset-4 hover:text-signal">
+        <Link
+          to="/docs"
+          hash={g.anchor}
+          className="label-mono mt-3 inline-block text-foreground underline underline-offset-4 hover:text-signal"
+        >
           Read the method
         </Link>
       </PopoverContent>
@@ -34,12 +42,26 @@ export function InfoTip({ term, className }: { term: GlossaryKey; className?: st
 }
 
 /** Page title block: optional breadcrumbs, a small label, the h1 and an intro. */
-export function PageHeader({ label, title, intro, crumbs, children }: { label: string; title: ReactNode; intro?: ReactNode; crumbs?: ReactNode; children?: ReactNode }) {
+export function PageHeader({
+  label,
+  title,
+  intro,
+  crumbs,
+  children,
+}: {
+  label: string;
+  title: ReactNode;
+  intro?: ReactNode;
+  crumbs?: ReactNode;
+  children?: ReactNode;
+}) {
   return (
     <header>
       {crumbs}
       <p className="label-mono text-signal">// {label}</p>
-      <h1 className="mt-2 break-words font-display text-4xl font-black uppercase leading-none sm:text-6xl">{title}</h1>
+      <h1 className="mt-2 break-words font-display text-4xl font-black uppercase leading-none sm:text-6xl">
+        {title}
+      </h1>
       {intro ? <p className="mt-4 max-w-2xl text-muted-foreground">{intro}</p> : null}
       {children}
     </header>
@@ -53,9 +75,14 @@ export function Breadcrumbs({ children }: { children: ReactNode }) {
     <nav aria-label="Breadcrumb" className="mb-6">
       <ol className="label-mono flex flex-wrap items-center gap-x-1.5 gap-y-1 text-muted-foreground">
         {items.map((item, i) => (
-          <li key={i} className="inline-flex min-w-0 items-center gap-1.5 [&_a:hover]:text-signal [&_a]:text-foreground/80">
+          <li
+            key={i}
+            className="inline-flex min-w-0 items-center gap-1.5 [&_a:hover]:text-signal [&_a]:text-foreground/80"
+          >
             {i > 0 ? <ChevronRight className="size-3 shrink-0" aria-hidden="true" /> : null}
-            <span className="truncate" aria-current={i === items.length - 1 ? "page" : undefined}>{item}</span>
+            <span className="truncate" aria-current={i === items.length - 1 ? "page" : undefined}>
+              {item}
+            </span>
           </li>
         ))}
       </ol>
@@ -64,9 +91,24 @@ export function Breadcrumbs({ children }: { children: ReactNode }) {
 }
 
 /** Small link to the exact Method section that explains a feature and its limits. Anchors are the section ids in docs.tsx. */
-export function DocsLink({ to, children, className }: { to: string; children?: ReactNode; className?: string }) {
+export function DocsLink({
+  to,
+  children,
+  className,
+}: {
+  to: string;
+  children?: ReactNode;
+  className?: string;
+}) {
   return (
-    <Link to="/docs" hash={to} className={cn("label-mono inline-flex min-h-6 items-center text-muted-foreground underline underline-offset-4 hover:text-signal", className)}>
+    <Link
+      to="/docs"
+      hash={to}
+      className={cn(
+        "label-mono inline-flex min-h-6 items-center text-muted-foreground underline underline-offset-4 hover:text-signal",
+        className,
+      )}
+    >
       {children ?? "How this works / what it doesn't check"}
     </Link>
   );
@@ -75,14 +117,27 @@ export function DocsLink({ to, children, className }: { to: string; children?: R
 /** Grid of tiles with hairline dividers. Empty trailing cells stay blank. */
 export function TileGrid({ className, children }: { className?: string; children: ReactNode }) {
   return (
-    <dl className={cn("grid border-l border-t border-border [&>*]:border-b [&>*]:border-r [&>*]:border-border", className)}>
+    <dl
+      className={cn(
+        "grid border-l border-t border-border [&>*]:border-b [&>*]:border-r [&>*]:border-border",
+        className,
+      )}
+    >
       {children}
     </dl>
   );
 }
 
 /** One number with a label. `pending` shows the warming-up state instead of an empty value. */
-export function Tile({ label, value, hint, tone, pending, info, className }: {
+export function Tile({
+  label,
+  value,
+  hint,
+  tone,
+  pending,
+  info,
+  className,
+}: {
   label: string;
   value?: ReactNode;
   hint?: string | undefined;
@@ -101,10 +156,19 @@ export function Tile({ label, value, hint, tone, pending, info, className }: {
         <dd className="mt-2 inline-flex items-center gap-2 text-sm text-muted-foreground">
           <span className="size-1.5 animate-pulse rounded-full bg-signal" aria-hidden="true" />
           Warming up
-          <DocsLink to="warming" className="text-[0.65rem]">Why?</DocsLink>
+          <DocsLink to="warming" className="text-[0.65rem]">
+            Why?
+          </DocsLink>
         </dd>
       ) : (
-        <dd className={cn("num mt-1 break-words text-2xl", tone === "signal" && "text-signal", tone === "hot" && "text-hot", tone === "muted" && "text-muted-foreground")}>
+        <dd
+          className={cn(
+            "num mt-1 break-words text-2xl",
+            tone === "signal" && "text-signal",
+            tone === "hot" && "text-hot",
+            tone === "muted" && "text-muted-foreground",
+          )}
+        >
           {value}
         </dd>
       )}
@@ -114,7 +178,25 @@ export function Tile({ label, value, hint, tone, pending, info, className }: {
 }
 
 /** A titled block with an optional footnote and an optional link to the Method section that explains it (docs = section id). */
-export function Panel({ title, note, id, info, docs, docsLabel, children, className }: { title: string; note?: string | undefined; id?: string; info?: GlossaryKey | undefined; docs?: string; docsLabel?: string; children: ReactNode; className?: string }) {
+export function Panel({
+  title,
+  note,
+  id,
+  info,
+  docs,
+  docsLabel,
+  children,
+  className,
+}: {
+  title: string;
+  note?: string | undefined;
+  id?: string;
+  info?: GlossaryKey | undefined;
+  docs?: string;
+  docsLabel?: string;
+  children: ReactNode;
+  className?: string;
+}) {
   return (
     <section id={id} className={cn("min-w-0", className)}>
       <div className="flex items-center gap-1">
@@ -123,13 +205,25 @@ export function Panel({ title, note, id, info, docs, docsLabel, children, classN
       </div>
       <div className="mt-4">{children}</div>
       {note ? <p className="mt-3 text-xs text-muted-foreground">{note}</p> : null}
-      {docs ? <DocsLink to={docs} className="mt-2">{docsLabel}</DocsLink> : null}
+      {docs ? (
+        <DocsLink to={docs} className="mt-2">
+          {docsLabel}
+        </DocsLink>
+      ) : null}
     </section>
   );
 }
 
 /** Empty, loading, warming-up and error messages: one look everywhere. */
-export function StateBox({ kind = "empty", children, className }: { kind?: "empty" | "loading" | "warming" | "error"; children: ReactNode; className?: string }) {
+export function StateBox({
+  kind = "empty",
+  children,
+  className,
+}: {
+  kind?: "empty" | "loading" | "warming" | "error";
+  children: ReactNode;
+  className?: string;
+}) {
   return (
     <p
       role={kind === "error" ? "alert" : undefined}
@@ -139,7 +233,12 @@ export function StateBox({ kind = "empty", children, className }: { kind?: "empt
         className,
       )}
     >
-      {kind === "loading" || kind === "warming" ? <span className="size-1.5 shrink-0 animate-pulse rounded-full bg-signal" aria-hidden="true" /> : null}
+      {kind === "loading" || kind === "warming" ? (
+        <span
+          className="size-1.5 shrink-0 animate-pulse rounded-full bg-signal"
+          aria-hidden="true"
+        />
+      ) : null}
       <span className="min-w-0">{children}</span>
     </p>
   );
@@ -159,16 +258,32 @@ export const T = {
 } as const;
 
 /** Horizontal bars for a ranked breakdown. */
-export function Bars({ rows, hue }: { rows: { label: string; count: number; suffix?: string }[]; hue?: boolean }) {
+export function Bars({
+  rows,
+  hue,
+}: {
+  rows: { label: string; count: number; suffix?: string }[];
+  hue?: boolean;
+}) {
   const max = Math.max(1, ...rows.map((r) => r.count));
   if (rows.length === 0) return <StateBox>No data yet.</StateBox>;
   return (
     <ul className="space-y-2">
       {rows.map((r) => (
-        <li key={r.label} className="grid grid-cols-[minmax(0,8rem)_minmax(0,1fr)_3.5rem] items-center gap-3">
+        <li
+          key={r.label}
+          className="grid grid-cols-[minmax(0,8rem)_minmax(0,1fr)_3.5rem] items-center gap-3"
+        >
           <span className="truncate font-mono text-sm">{r.label}</span>
-          <span className="h-3 bg-muted"><span className={cn("block h-full", hue ? "hue-bg" : "bg-signal")} style={{ width: `${(r.count / max) * 100}%` }} /></span>
-          <span className="text-right font-mono text-sm tabular-nums text-muted-foreground">{r.suffix ?? r.count}</span>
+          <span className="h-3 bg-muted">
+            <span
+              className={cn("block h-full", hue ? "hue-bg" : "bg-signal")}
+              style={{ width: `${(r.count / max) * 100}%` }}
+            />
+          </span>
+          <span className="text-right font-mono text-sm tabular-nums text-muted-foreground">
+            {r.suffix ?? r.count}
+          </span>
         </li>
       ))}
     </ul>

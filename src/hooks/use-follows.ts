@@ -17,7 +17,10 @@ function readLocal(): string[] {
   let list = EMPTY;
   try {
     const parsed: unknown = raw ? JSON.parse(raw) : [];
-    if (Array.isArray(parsed)) list = parsed.filter((x): x is string => typeof x === "string" && /^[A-Za-z0-9-]{1,39}$/.test(x));
+    if (Array.isArray(parsed))
+      list = parsed.filter(
+        (x): x is string => typeof x === "string" && /^[A-Za-z0-9-]{1,39}$/.test(x),
+      );
   } catch {
     list = EMPTY;
   }
@@ -34,9 +37,10 @@ function writeLocal(list: string[]) {
 export async function uploadLocalFollows(userId: string) {
   const local = readLocal();
   if (local.length === 0) return;
-  const { error } = await supabase
-    .from("followed_builders")
-    .upsert(local.map((login) => ({ user_id: userId, login })), { ignoreDuplicates: true });
+  const { error } = await supabase.from("followed_builders").upsert(
+    local.map((login) => ({ user_id: userId, login })),
+    { ignoreDuplicates: true },
+  );
   if (!error) writeLocal([]);
 }
 
@@ -60,7 +64,10 @@ export function useFollows() {
     queryKey: key,
     enabled: user !== null,
     queryFn: async () => {
-      const { data, error } = await supabase.from("followed_builders").select("login").order("created_at");
+      const { data, error } = await supabase
+        .from("followed_builders")
+        .select("login")
+        .order("created_at");
       if (error) throw error;
       return data.map((r) => r.login);
     },
@@ -79,10 +86,15 @@ export function useFollows() {
       const k = ["follows", user.id] as const;
       const current = queryClient.getQueryData<string[]>(k) ?? EMPTY;
       const stored = current.find((l) => same(l, login));
-      queryClient.setQueryData<string[]>(k, stored ? current.filter((l) => l !== stored) : [...current, login]);
+      queryClient.setQueryData<string[]>(
+        k,
+        stored ? current.filter((l) => l !== stored) : [...current, login],
+      );
       const request = stored
         ? supabase.from("followed_builders").delete().eq("user_id", user.id).eq("login", stored)
-        : supabase.from("followed_builders").upsert({ user_id: user.id, login }, { ignoreDuplicates: true });
+        : supabase
+            .from("followed_builders")
+            .upsert({ user_id: user.id, login }, { ignoreDuplicates: true });
       void request.then(() => {
         void queryClient.invalidateQueries({ queryKey: k });
         void queryClient.invalidateQueries({ queryKey: ["radar", "followers"] });
@@ -105,9 +117,10 @@ export function useFollows() {
       const k = ["follows", user.id] as const;
       const fresh = newOnly(queryClient.getQueryData<string[]>(k) ?? EMPTY, logins);
       if (fresh.length > 0) {
-        const { error } = await supabase
-          .from("followed_builders")
-          .upsert(fresh.map((login) => ({ user_id: user.id, login })), { ignoreDuplicates: true });
+        const { error } = await supabase.from("followed_builders").upsert(
+          fresh.map((login) => ({ user_id: user.id, login })),
+          { ignoreDuplicates: true },
+        );
         if (error) throw error;
         await queryClient.invalidateQueries({ queryKey: k });
         void queryClient.invalidateQueries({ queryKey: ["radar", "followers"] });
@@ -117,5 +130,12 @@ export function useFollows() {
     [user, queryClient],
   );
 
-  return { list, toggle, addMany, isFollowing: (login: string) => list.some((l) => same(l, login)), synced: user !== null, loading: user !== null && remote.isPending };
+  return {
+    list,
+    toggle,
+    addMany,
+    isFollowing: (login: string) => list.some((l) => same(l, login)),
+    synced: user !== null,
+    loading: user !== null && remote.isPending,
+  };
 }

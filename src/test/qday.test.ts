@@ -34,9 +34,16 @@ describe("Q-Day leaderboard", () => {
   });
   it("averages a group only from three scored libraries", () => {
     const out = groupReadiness([
-      { key: "Rust", score: 90 }, { key: "Rust", score: 60 }, { key: "Rust", score: 30 }, { key: "Rust", score: null },
-      { key: "Go", score: 80 }, { key: "Go", score: 70 },
+      { key: "Rust", score: 90 },
+      { key: "Rust", score: 60 },
+      { key: "Rust", score: 30 },
+      { key: "Rust", score: null },
+      { key: "Go", score: 80 },
+      { key: "Go", score: 70 },
     ]);
-    expect(out).toEqual([{ key: "Rust", scored: 3, average: 60 }, { key: "Go", scored: 2, average: null }]);
+    expect(out).toEqual([
+      { key: "Rust", scored: 3, average: 60 },
+      { key: "Go", scored: 2, average: null },
+    ]);
   });
 });

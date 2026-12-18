@@ -18,4 +18,8 @@ const subscribe = (cb: () => void) => {
 };
 
 export const useSessionUser = () =>
-  useSyncExternalStore(subscribe, () => current, () => null);
+  useSyncExternalStore(
+    subscribe,
+    () => current,
+    () => null,
+  );

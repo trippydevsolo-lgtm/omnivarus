@@ -11,7 +11,10 @@ export const SECTORS = [
   { name: "Web3", queries: ["topic:blockchain"] },
   { name: "Cybersecurity", queries: ["topic:security"] },
   { name: "Databases", queries: ["topic:database"] },
-  { name: "Cloud & Infra", queries: ["topic:kubernetes", "topic:infrastructure-as-code", "topic:terraform"] },
+  {
+    name: "Cloud & Infra",
+    queries: ["topic:kubernetes", "topic:infrastructure-as-code", "topic:terraform"],
+  },
   { name: "Frontend", queries: ["topic:react"] },
   { name: "Mobile", queries: ["topic:android"] },
   { name: "GameDev", queries: ["topic:game-engine"] },
@@ -20,9 +23,18 @@ export const SECTORS = [
   { name: "Self-hosted", queries: ["topic:self-hosted"] },
   { name: "Systems", queries: ["language:C"] },
   { name: "Creative Coding", queries: ["topic:creative-coding"] },
-  { name: "Supply Chain", queries: ["topic:sbom", "topic:supply-chain-security", "topic:sigstore"] },
-  { name: "AppSec & Scanners", queries: ["topic:sast", "topic:vulnerability-scanners", "topic:secret-scanning"] },
-  { name: "Identity & Crypto", queries: ["topic:authentication", "topic:cryptography", "topic:secrets-management"] },
+  {
+    name: "Supply Chain",
+    queries: ["topic:sbom", "topic:supply-chain-security", "topic:sigstore"],
+  },
+  {
+    name: "AppSec & Scanners",
+    queries: ["topic:sast", "topic:vulnerability-scanners", "topic:secret-scanning"],
+  },
+  {
+    name: "Identity & Crypto",
+    queries: ["topic:authentication", "topic:cryptography", "topic:secrets-management"],
+  },
 ] as const;
 
 export const SECTOR_NAMES: readonly string[] = SECTORS.map((s) => s.name);
@@ -39,9 +51,20 @@ export function sectorHue(sector: string): number {
 }
 
 const TOPIC_ALIASES: Record<string, string> = {
-  ai: "AI & Agents", agents: "AI & Agents", "ai-agent": "AI & Agents", agent: "AI & Agents", mcp: "AI & Agents",
-  llms: "LLMs", "large-language-models": "LLMs", rag: "LLMs",
-  cli: "DevTools", security: "Cybersecurity", docker: "DevOps", nextjs: "Frontend", ios: "Mobile", gamedev: "GameDev",
+  ai: "AI & Agents",
+  agents: "AI & Agents",
+  "ai-agent": "AI & Agents",
+  agent: "AI & Agents",
+  mcp: "AI & Agents",
+  llms: "LLMs",
+  "large-language-models": "LLMs",
+  rag: "LLMs",
+  cli: "DevTools",
+  security: "Cybersecurity",
+  docker: "DevOps",
+  nextjs: "Frontend",
+  ios: "Mobile",
+  gamedev: "GameDev",
 };
 
 /** Best-fit sector for a repo found outside the sector sweeps: topics first, then language. Null when nothing fits. */

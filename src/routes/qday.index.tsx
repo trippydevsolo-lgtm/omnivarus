@@ -6,9 +6,16 @@ export const Route = createFileRoute("/qday/")({
   head: () => ({
     meta: [
       { title: "Q-Day clock — FirstBlip" },
-      { name: "description", content: "Harvest now, decrypt later, and the new NIST standards ML-KEM and ML-DSA, explained in plain words, with the dates that are actually known." },
+      {
+        name: "description",
+        content:
+          "Harvest now, decrypt later, and the new NIST standards ML-KEM and ML-DSA, explained in plain words, with the dates that are actually known.",
+      },
       { property: "og:title", content: "Q-Day clock — FirstBlip" },
-      { property: "og:description", content: "What Q-Day is, why it matters today, and how ready open-source libraries are." },
+      {
+        property: "og:description",
+        content: "What Q-Day is, why it matters today, and how ready open-source libraries are.",
+      },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -23,8 +30,20 @@ const DISALLOWED = Date.UTC(2035, 11, 31);
 const days = (ms: number) => Math.max(0, Math.floor(ms / DAY)).toLocaleString("en-US");
 
 const STANDARDS = [
-  { name: "ML-KEM", fips: "FIPS 203", was: "Kyber", does: "Agrees on a shared secret key between two sides.", replaces: "RSA and elliptic-curve key exchange (ECDH, X25519)." },
-  { name: "ML-DSA", fips: "FIPS 204", was: "Dilithium", does: "Signs things so others can check who made them.", replaces: "RSA and elliptic-curve signatures (ECDSA, Ed25519)." },
+  {
+    name: "ML-KEM",
+    fips: "FIPS 203",
+    was: "Kyber",
+    does: "Agrees on a shared secret key between two sides.",
+    replaces: "RSA and elliptic-curve key exchange (ECDH, X25519).",
+  },
+  {
+    name: "ML-DSA",
+    fips: "FIPS 204",
+    was: "Dilithium",
+    does: "Signs things so others can check who made them.",
+    replaces: "RSA and elliptic-curve signatures (ECDSA, Ed25519).",
+  },
 ];
 
 function QDayClock() {
@@ -32,38 +51,90 @@ function QDayClock() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
       <PageHeader
-        crumbs={<Breadcrumbs><Link to="/">Radar</Link><Link to="/scanner">Scanner</Link><span>Q-Day clock</span></Breadcrumbs>}
+        crumbs={
+          <Breadcrumbs>
+            <Link to="/">Radar</Link>
+            <Link to="/scanner">Scanner</Link>
+            <span>Q-Day clock</span>
+          </Breadcrumbs>
+        }
         label="Post-quantum, in plain words"
         title="Q-Day clock"
         intro="Q-Day is the day a quantum computer becomes able to break the public-key encryption most software relies on today. Nobody knows that date. These are the dates that are known."
       >
-        <Link to="/qday/leaderboard" className="label-mono mt-6 inline-flex min-h-11 items-center bg-signal px-5 font-bold text-primary-foreground">
+        <Link
+          to="/qday/leaderboard"
+          className="label-mono mt-6 inline-flex min-h-11 items-center bg-signal px-5 font-bold text-primary-foreground"
+        >
           See the readiness leaderboard
         </Link>
       </PageHeader>
 
       <TileGrid className="mt-10 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-        <Tile label="Q-Day itself" value="Unknown" tone="muted" hint="No public estimate is reliable. Anyone giving a date is guessing." />
-        <Tile label="Days since the standards" value={<span suppressHydrationWarning>{days(now - STANDARDS_OUT)}</span>} tone="signal" hint="NIST published ML-KEM and ML-DSA on 13 Aug 2024." />
-        <Tile label="Days to deprecation" value={<span suppressHydrationWarning>{days(DEPRECATED - now)}</span>} hint="NIST's draft transition plan (IR 8547) deprecates today's RSA and elliptic-curve strengths after 2030." />
-        <Tile label="Days to the cut-off" value={<span suppressHydrationWarning>{days(DISALLOWED - now)}</span>} hint="The same draft plan disallows them after 2035." />
+        <Tile
+          label="Q-Day itself"
+          value="Unknown"
+          tone="muted"
+          hint="No public estimate is reliable. Anyone giving a date is guessing."
+        />
+        <Tile
+          label="Days since the standards"
+          value={<span suppressHydrationWarning>{days(now - STANDARDS_OUT)}</span>}
+          tone="signal"
+          hint="NIST published ML-KEM and ML-DSA on 13 Aug 2024."
+        />
+        <Tile
+          label="Days to deprecation"
+          value={<span suppressHydrationWarning>{days(DEPRECATED - now)}</span>}
+          hint="NIST's draft transition plan (IR 8547) deprecates today's RSA and elliptic-curve strengths after 2030."
+        />
+        <Tile
+          label="Days to the cut-off"
+          value={<span suppressHydrationWarning>{days(DISALLOWED - now)}</span>}
+          hint="The same draft plan disallows them after 2035."
+        />
       </TileGrid>
-      <p className="mt-3 text-xs text-muted-foreground">The 2030 and 2035 dates come from a NIST draft and can still change. They are planning deadlines, not a forecast of Q-Day.</p>
+      <p className="mt-3 text-xs text-muted-foreground">
+        The 2030 and 2035 dates come from a NIST draft and can still change. They are planning
+        deadlines, not a forecast of Q-Day.
+      </p>
 
       <h2 className="sr-only">Why it matters</h2>
       <div className="mt-14 grid grid-cols-1 gap-12 md:grid-cols-2">
         <Panel title="Harvest now, decrypt later">
           <div className="space-y-4 text-sm leading-relaxed text-muted-foreground">
-            <p>An attacker does not need a quantum computer today. They can <span className="text-foreground">record encrypted traffic and stolen files now</span>, store them, and decrypt them years later once the machine exists.</p>
-            <p>So the question is not "when is Q-Day?" but <span className="text-foreground">"how long must this data stay secret?"</span> Medical records, source code, keys and contracts that still matter in ten years are already exposed if they travel under RSA or elliptic-curve key exchange today.</p>
-            <p>Signatures are different: a forged signature only helps an attacker once the machine exists. That is why key exchange is being upgraded first.</p>
+            <p>
+              An attacker does not need a quantum computer today. They can{" "}
+              <span className="text-foreground">record encrypted traffic and stolen files now</span>
+              , store them, and decrypt them years later once the machine exists.
+            </p>
+            <p>
+              So the question is not "when is Q-Day?" but{" "}
+              <span className="text-foreground">"how long must this data stay secret?"</span>{" "}
+              Medical records, source code, keys and contracts that still matter in ten years are
+              already exposed if they travel under RSA or elliptic-curve key exchange today.
+            </p>
+            <p>
+              Signatures are different: a forged signature only helps an attacker once the machine
+              exists. That is why key exchange is being upgraded first.
+            </p>
           </div>
         </Panel>
         <Panel title="What breaks, what holds">
           <ul className="space-y-3 text-sm leading-relaxed text-muted-foreground">
-            <li><span className="text-warn">Breaks:</span> RSA, Diffie-Hellman and elliptic-curve cryptography (ECDSA, ECDH, Ed25519, X25519). A large quantum computer solves the maths they rest on.</li>
-            <li><span className="text-signal">Holds, with bigger sizes:</span> symmetric encryption and hashes such as AES-256 and SHA-384. Quantum computers only weaken them.</li>
-            <li><span className="text-signal">Built for it:</span> the new NIST standards below, which rest on different maths.</li>
+            <li>
+              <span className="text-warn">Breaks:</span> RSA, Diffie-Hellman and elliptic-curve
+              cryptography (ECDSA, ECDH, Ed25519, X25519). A large quantum computer solves the maths
+              they rest on.
+            </li>
+            <li>
+              <span className="text-signal">Holds, with bigger sizes:</span> symmetric encryption
+              and hashes such as AES-256 and SHA-384. Quantum computers only weaken them.
+            </li>
+            <li>
+              <span className="text-signal">Built for it:</span> the new NIST standards below, which
+              rest on different maths.
+            </li>
           </ul>
         </Panel>
       </div>
@@ -74,22 +145,46 @@ function QDayClock() {
           {STANDARDS.map((s) => (
             <div key={s.name} className="border-b border-r border-border bg-surface p-6">
               <p className="font-display text-3xl font-bold text-signal">{s.name}</p>
-              <p className="label-mono mt-1 text-muted-foreground">{s.fips} · formerly {s.was}</p>
-              <p className="mt-4 text-sm"><span className="text-muted-foreground">What it does: </span>{s.does}</p>
-              <p className="mt-2 text-sm"><span className="text-muted-foreground">What it replaces: </span>{s.replaces}</p>
+              <p className="label-mono mt-1 text-muted-foreground">
+                {s.fips} · formerly {s.was}
+              </p>
+              <p className="mt-4 text-sm">
+                <span className="text-muted-foreground">What it does: </span>
+                {s.does}
+              </p>
+              <p className="mt-2 text-sm">
+                <span className="text-muted-foreground">What it replaces: </span>
+                {s.replaces}
+              </p>
             </div>
           ))}
         </div>
-        <p className="mt-3 text-xs text-muted-foreground">A third standard, SLH-DSA (FIPS 205), is a slower backup signature scheme built only on hashes. Many projects first ship a hybrid: an old algorithm and a new one together, so breaking one is not enough.</p>
+        <p className="mt-3 text-xs text-muted-foreground">
+          A third standard, SLH-DSA (FIPS 205), is a slower backup signature scheme built only on
+          hashes. Many projects first ship a hybrid: an old algorithm and a new one together, so
+          breaking one is not enough.
+        </p>
       </div>
 
       <div className="mt-14">
         <h2 className="label-mono text-signal">// What to do about it</h2>
         <ol className="mt-4 grid grid-cols-1 border-l border-t border-border md:grid-cols-3">
           {[
-            ["01", "Find it", "List where your project uses RSA or elliptic curves, in its own code and in what it depends on."],
-            ["02", "Rank it", "Start with key exchange protecting data that must stay secret for years."],
-            ["03", "Move it", "Upgrade to libraries that already ship ML-KEM and ML-DSA, hybrid first where offered."],
+            [
+              "01",
+              "Find it",
+              "List where your project uses RSA or elliptic curves, in its own code and in what it depends on.",
+            ],
+            [
+              "02",
+              "Rank it",
+              "Start with key exchange protecting data that must stay secret for years.",
+            ],
+            [
+              "03",
+              "Move it",
+              "Upgrade to libraries that already ship ML-KEM and ML-DSA, hybrid first where offered.",
+            ],
           ].map(([n, title, text]) => (
             <li key={n} className="border-b border-r border-border p-6">
               <p className="font-display text-4xl font-black text-outline">{n}</p>
@@ -99,10 +194,17 @@ function QDayClock() {
           ))}
         </ol>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link to="/qday/leaderboard" className="btn-line">Which libraries are ready</Link>
-          <Link to="/scanner" className="btn-ghost">Scan a repository</Link>
+          <Link to="/qday/leaderboard" className="btn-line">
+            Which libraries are ready
+          </Link>
+          <Link to="/scanner" className="btn-ghost">
+            Scan a repository
+          </Link>
         </div>
-        <p className="mt-6 text-xs text-muted-foreground">This page is a plain-words overview, not security advice. FirstBlip's scores are first-pass readings, not a security audit.</p>
+        <p className="mt-6 text-xs text-muted-foreground">
+          This page is a plain-words overview, not security advice. FirstBlip's scores are
+          first-pass readings, not a security audit.
+        </p>
       </div>
     </div>
   );

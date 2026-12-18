@@ -1,10 +1,26 @@
 // Server-only: the jobs behind the Early Signal — hourly readings, the discovery sweep,
 // outside evidence (Hacker News, contributors, notable stargazers) and the score update.
 import type { Json } from "@/integrations/supabase/types";
-import { CALL_MIN_CONFIDENCE, CALL_THRESHOLD, NOTABLE_FOLLOWERS, computeEarly, type Ext } from "./early";
+import {
+  CALL_MIN_CONFIDENCE,
+  CALL_THRESHOLD,
+  NOTABLE_FOLLOWERS,
+  computeEarly,
+  type Ext,
+} from "./early";
 import { builderMove } from "./builders";
 import { runQday } from "./qday.server";
-import { LIST_COLS, daysAgo, gh, publicDb, removeRepos, runSweep, toRow, withSparks, type GhRepo } from "./radar.server";
+import {
+  LIST_COLS,
+  daysAgo,
+  gh,
+  publicDb,
+  removeRepos,
+  runSweep,
+  toRow,
+  withSparks,
+  type GhRepo,
+} from "./radar.server";
 import { isPublicRepo } from "./visibility";
 import { ADULT_FILTER } from "./adult";
 import { guessSector } from "./sectors";
@@ -21,11 +37,19 @@ async function claim(job: string, gapSeconds: number): Promise<boolean> {
 
 async function pooled<T, R>(items: T[], size: number, fn: (item: T) => Promise<R>): Promise<R[]> {
   const out: R[] = [];
-  for (let i = 0; i < items.length; i += size) out.push(...(await Promise.all(items.slice(i, i + size).map(fn))));
+  for (let i = 0; i < items.length; i += size)
+    out.push(...(await Promise.all(items.slice(i, i + size).map(fn))));
   return out;
 }
 
-type GqlRepo = { databaseId: number; stargazerCount: number; forkCount: number; pushedAt: string | null; isArchived: boolean; isPrivate: boolean };
+type GqlRepo = {
+  databaseId: number;
+  stargazerCount: number;
+  forkCount: number;
+  pushedAt: string | null;
+  isArchived: boolean;
+  isPrivate: boolean;
+};
 
 /** The hourly readings are split into this many parts, one scheduled call each, so every call finishes in seconds. */
 export const READING_PARTS = 8;
@@ -36,7 +60,12 @@ export async function refreshReadings(part: number, minGapSeconds = 50 * 60): Pr
   const db = await admin();
   const repos: { id: number; owner: string; name: string }[] = [];
   for (let from = 0; ; from += 1000) {
-    const { data } = await db.from("repos").select("id, owner, name").eq("archived", false).order("id").range(from, from + 999);
+    const { data } = await db
+      .from("repos")
+      .select("id, owner, name")
+      .eq("archived", false)
+      .order("id")
+      .range(from, from + 999);
     repos.push(...(data ?? []).filter((r) => r.id % READING_PARTS === part));
     if (!data || data.length < 1000) break;
   }
@@ -46,7 +75,10 @@ export async function refreshReadings(part: number, minGapSeconds = 50 * 60): Pr
   const counts = (
     await pooled(chunks, 10, async (chunk) => {
       const query = `{ ${chunk
-        .map((r, i) => `r${i}: repository(owner: ${JSON.stringify(r.owner)}, name: ${JSON.stringify(r.name)}) { databaseId stargazerCount forkCount pushedAt isArchived isPrivate }`)
+        .map(
+          (r, i) =>
+            `r${i}: repository(owner: ${JSON.stringify(r.owner)}, name: ${JSON.stringify(r.name)}) { databaseId stargazerCount forkCount pushedAt isArchived isPrivate }`,
+        )
         .join(" ")} }`;
       const res = await gh<{ data: Record<string, GqlRepo | null> | null }>("/graphql", { query });
       return chunk.flatMap((r, i) => {
@@ -57,7 +89,17 @@ export async function refreshReadings(part: number, minGapSeconds = 50 * 60): Pr
           return [];
         }
         // A different id under the same name is a recreated repo; the next sector sweep sorts that out.
-        return g && g.databaseId === r.id ? [{ id: r.id, stars: g.stargazerCount, forks: g.forkCount, pushed_at: g.pushedAt, archived: g.isArchived }] : [];
+        return g && g.databaseId === r.id
+          ? [
+              {
+                id: r.id,
+                stars: g.stargazerCount,
+                forks: g.forkCount,
+                pushed_at: g.pushedAt,
+                archived: g.isArchived,
+              },
+            ]
+          : [];
       });
     })
   ).flat();
@@ -71,13 +113,26 @@ export async function refreshReadings(part: number, minGapSeconds = 50 * 60): Pr
 /** Daily: newly created repos already picking up stars, whether or not any sector sweep would find them. */
 export async function discover(): Promise<number> {
   if (!(await claim("discovery", 20 * 3600))) return 0;
-  const queries = [`created:>${daysAgo(7)} stars:>40`, `created:>${daysAgo(30)} stars:>200 pushed:>${daysAgo(3)}`];
+  const queries = [
+    `created:>${daysAgo(7)} stars:>40`,
+    `created:>${daysAgo(30)} stars:>200 pushed:>${daysAgo(3)}`,
+  ];
   const found = (
     await Promise.all(
-      queries.map((q) => gh<{ items: GhRepo[] }>(`/search/repositories?q=${encodeURIComponent(q)}&sort=stars&order=desc&per_page=100`)),
+      queries.map((q) =>
+        gh<{ items: GhRepo[] }>(
+          `/search/repositories?q=${encodeURIComponent(q)}&sort=stars&order=desc&per_page=100`,
+        ),
+      ),
     )
-  ).flatMap((r) => r?.items ?? []).filter(isPublicRepo);
-  const rows = [...new Map(found.map((r) => [r.id, toRow(r, guessSector(r.topics ?? [], r.language))])).values()];
+  )
+    .flatMap((r) => r?.items ?? [])
+    .filter(isPublicRepo);
+  const rows = [
+    ...new Map(
+      found.map((r) => [r.id, toRow(r, guessSector(r.topics ?? [], r.language))]),
+    ).values(),
+  ];
   if (rows.length === 0) return 0;
   const db = await admin();
   const ids = rows.map((r) => r.id);
@@ -94,9 +149,26 @@ export async function discover(): Promise<number> {
 }
 
 type GhEvent = { type: string; actor: { login: string } | null };
-type GhCommitLite = { commit: { author: { name: string; date: string } | null }; author: { login: string } | null };
-type BuilderRow = { login: string; commits: number; first_commit_at: string | null; followers: number | null; is_owner: boolean; move: "started" | "joined" | null };
-type HnHit = { objectID: string; title: string | null; url: string | null; points: number | null; num_comments: number | null; created_at: string };
+type GhCommitLite = {
+  commit: { author: { name: string; date: string } | null };
+  author: { login: string } | null;
+};
+type BuilderRow = {
+  login: string;
+  commits: number;
+  first_commit_at: string | null;
+  followers: number | null;
+  is_owner: boolean;
+  move: "started" | "joined" | null;
+};
+type HnHit = {
+  objectID: string;
+  title: string | null;
+  url: string | null;
+  points: number | null;
+  num_comments: number | null;
+  created_at: string;
+};
 
 async function hackerNews(fullName: string): Promise<NonNullable<Ext["hn"]> | null> {
   try {
@@ -108,13 +180,19 @@ async function hackerNews(fullName: string): Promise<NonNullable<Ext["hn"]> | nu
       return null;
     }
     const needle = `github.com/${fullName.toLowerCase()}`;
-    const hits = ((await res.json()) as { hits: HnHit[] }).hits.filter((h) => (h.url ?? "").toLowerCase().includes(needle));
+    const hits = ((await res.json()) as { hits: HnHit[] }).hits.filter((h) =>
+      (h.url ?? "").toLowerCase().includes(needle),
+    );
     const top = [...hits].sort((a, b) => (b.points ?? 0) - (a.points ?? 0))[0];
     return {
       stories: hits.length,
       points: hits.reduce((s, h) => s + (h.points ?? 0), 0),
       comments: hits.reduce((s, h) => s + (h.num_comments ?? 0), 0),
-      latest_at: hits.map((h) => h.created_at).sort().at(-1) ?? null,
+      latest_at:
+        hits
+          .map((h) => h.created_at)
+          .sort()
+          .at(-1) ?? null,
       top_id: top?.objectID ?? null,
       top_title: top?.title ? top.title.slice(0, 140) : null,
     };
@@ -124,7 +202,11 @@ async function hackerNews(fullName: string): Promise<NonNullable<Ext["hn"]> | nu
   }
 }
 
-async function evidenceFor(repo: { full_name: string; owner: string; repo_created_at: string }): Promise<{ ext: Ext; builders: BuilderRow[] }> {
+async function evidenceFor(repo: {
+  full_name: string;
+  owner: string;
+  repo_created_at: string;
+}): Promise<{ ext: Ext; builders: BuilderRow[] }> {
   const fullName = repo.full_name;
   const since = new Date(Date.now() - 90 * 86_400_000).toISOString();
   const [events, commits, hn] = await Promise.all([
@@ -137,7 +219,13 @@ async function evidenceFor(repo: { full_name: string; owner: string; repo_create
 
   // Recent stargazers come from the repo's public activity feed.
   const stargazers = events
-    ? [...new Set(events.filter((e) => e.type === "WatchEvent" && e.actor && valid(e.actor.login)).map((e) => e.actor!.login))].slice(0, 40)
+    ? [
+        ...new Set(
+          events
+            .filter((e) => e.type === "WatchEvent" && e.actor && valid(e.actor.login))
+            .map((e) => e.actor!.login),
+        ),
+      ].slice(0, 40)
     : null;
 
   // New contributors: authors whose first commit in the sample is under two weeks old.
@@ -159,25 +247,37 @@ async function evidenceFor(repo: { full_name: string; owner: string; repo_create
       if (at >= now - 7 * 86_400_000) commits7d += 1;
       if (c.author && valid(c.author.login)) {
         const seen = team.get(c.author.login);
-        team.set(c.author.login, { commits: (seen?.commits ?? 0) + 1, first: Math.min(seen?.first ?? Infinity, at) });
+        team.set(c.author.login, {
+          commits: (seen?.commits ?? 0) + 1,
+          first: Math.min(seen?.first ?? Infinity, at),
+        });
       }
     }
     const cutoff = now - 14 * 86_400_000;
     reachesBack = oldest < cutoff;
     if (commits.length < 100 || oldest < cutoff) {
-      newContributors = oldest < cutoff ? [...first.values()].filter((at) => at >= cutoff).length : 0;
+      newContributors =
+        oldest < cutoff ? [...first.values()].filter((at) => at >= cutoff).length : 0;
     }
   }
 
   // The builders worth storing: the busiest committers plus the owner. One request gets every follower count.
-  const busiest = [...team.entries()].sort((x, y) => y[1].commits - x[1].commits).slice(0, 12).map(([login]) => login);
-  const people = valid(repo.owner) && !busiest.some((l) => l.toLowerCase() === repo.owner.toLowerCase()) ? [...busiest, repo.owner] : busiest;
+  const busiest = [...team.entries()]
+    .sort((x, y) => y[1].commits - x[1].commits)
+    .slice(0, 12)
+    .map(([login]) => login);
+  const people =
+    valid(repo.owner) && !busiest.some((l) => l.toLowerCase() === repo.owner.toLowerCase())
+      ? [...busiest, repo.owner]
+      : busiest;
   const lookups = [...new Set([...(stargazers ?? []), ...people])];
   const followers = new Map<string, number>();
   let looked = false;
   if (lookups.length > 0) {
     const query = `{ ${lookups.map((l, i) => `u${i}: user(login: ${JSON.stringify(l)}) { followers { totalCount } }`).join(" ")} }`;
-    const res = await gh<{ data: Record<string, { followers: { totalCount: number } } | null> | null }>("/graphql", { query });
+    const res = await gh<{
+      data: Record<string, { followers: { totalCount: number } } | null> | null;
+    }>("/graphql", { query });
     if (res?.data) {
       looked = true;
       lookups.forEach((login, i) => {
@@ -194,7 +294,11 @@ async function evidenceFor(repo: { full_name: string; owner: string; repo_create
       .map((login) => ({ login, followers: followers.get(login) ?? 0 }))
       .filter((u) => u.followers >= NOTABLE_FOLLOWERS)
       .sort((x, y) => y.followers - x.followers);
-    notable = { count: big.length, sampled: stargazers.length, names: big.slice(0, 3).map((u) => u.login) };
+    notable = {
+      count: big.length,
+      sampled: stargazers.length,
+      names: big.slice(0, 3).map((u) => u.login),
+    };
   }
 
   const builders: BuilderRow[] = people.map((login) => {
@@ -207,11 +311,22 @@ async function evidenceFor(repo: { full_name: string; owner: string; repo_create
       first_commit_at: seen ? new Date(seen.first).toISOString() : null,
       followers: count,
       is_owner: isOwner,
-      move: builderMove({ followers: count, isOwner, commits: seen?.commits ?? 0, firstCommitAt: seen?.first ?? null, reachesBack, repoCreatedAt: new Date(repo.repo_created_at).getTime(), now }),
+      move: builderMove({
+        followers: count,
+        isOwner,
+        commits: seen?.commits ?? 0,
+        firstCommitAt: seen?.first ?? null,
+        reachesBack,
+        repoCreatedAt: new Date(repo.repo_created_at).getTime(),
+        now,
+      }),
     };
   });
   const moves = commits && looked ? builders.filter((b) => b.move !== null).length : null;
-  return { ext: { hn, notable, new_contributors: newContributors, commits_7d: commits7d, moves }, builders };
+  return {
+    ext: { hn, notable, new_contributors: newContributors, commits_7d: commits7d, moves },
+    builders,
+  };
 }
 
 /** Gathers outside evidence for the most promising repos that have none yet, or whose evidence is 3 days old. */
@@ -219,19 +334,37 @@ export async function enrich(limit = 16): Promise<number> {
   if (!(await claim("enrich", 50 * 60))) return 0;
   const db = await admin();
   const stale = new Date(Date.now() - 3 * 86_400_000).toISOString();
-  const due = () => db.from("repos").select("id, full_name, owner, repo_created_at").eq("archived", false).or(`ext_at.is.null,ext_at.lt.${stale}`);
+  const due = () =>
+    db
+      .from("repos")
+      .select("id, full_name, owner, repo_created_at")
+      .eq("archived", false)
+      .or(`ext_at.is.null,ext_at.lt.${stale}`);
   // Half by score once scores are out of warm-up (a call needs evidence), the rest by raw momentum.
   const [byScore, byMomentum] = await Promise.all([
-    due().gte("early_days", 7).order("early_score", { ascending: false, nullsFirst: false }).limit(Math.ceil(limit / 2)),
+    due()
+      .gte("early_days", 7)
+      .order("early_score", { ascending: false, nullsFirst: false })
+      .limit(Math.ceil(limit / 2)),
     due().order("momentum", { ascending: false }).order("stars", { ascending: false }).limit(limit),
   ]);
-  const data = [...new Map([...(byScore.data ?? []), ...(byMomentum.data ?? [])].map((r) => [r.id, r])).values()].slice(0, limit);
+  const data = [
+    ...new Map(
+      [...(byScore.data ?? []), ...(byMomentum.data ?? [])].map((r) => [r.id, r]),
+    ).values(),
+  ].slice(0, limit);
   await Promise.all(
     data.map(async (r) => {
       const { ext, builders } = await evidenceFor(r);
-      await db.from("repos").update({ ext: ext as unknown as Json, ext_at: new Date().toISOString() }).eq("id", r.id);
+      await db
+        .from("repos")
+        .update({ ext: ext as unknown as Json, ext_at: new Date().toISOString() })
+        .eq("id", r.id);
       if (builders.length > 0) {
-        const { error } = await db.rpc("store_builders", { repo: r.id, payload: builders as unknown as Json });
+        const { error } = await db.rpc("store_builders", {
+          repo: r.id,
+          payload: builders as unknown as Json,
+        });
         if (error) console.error("Storing builders failed", error.message);
       }
     }),
@@ -240,8 +373,17 @@ export async function enrich(limit = 16): Promise<number> {
 }
 
 type InputRow = {
-  id: number; stars: number; forks: number; pushed_at: string | null; days: number;
-  s1: number | null; s7: number | null; f1: number | null; f7: number | null; c7: number | null; ext: Ext | null;
+  id: number;
+  stars: number;
+  forks: number;
+  pushed_at: string | null;
+  days: number;
+  s1: number | null;
+  s7: number | null;
+  f1: number | null;
+  f7: number | null;
+  c7: number | null;
+  ext: Ext | null;
 };
 
 /** Hourly wording pass of the malware guard over every repo's description and topics. Deeper flags are kept. */
@@ -250,13 +392,34 @@ export async function guardSweep(): Promise<number | null> {
   const db = await admin();
   let changed = 0;
   for (let from = 0; ; from += 1000) {
-    const { data } = await db.from("repos").select("id, full_name, description, topics, flag_reasons").order("id").range(from, from + 999);
+    const { data } = await db
+      .from("repos")
+      .select("id, full_name, description, topics, flag_reasons")
+      .order("id")
+      .range(from, from + 999);
     if (!data || data.length === 0) break;
     for (const r of data) {
-      const stored = Array.isArray(r.flag_reasons) ? (r.flag_reasons as unknown as GuardFlag[]) : [];
-      const next = [...guardFlags({ description: r.description, topics: r.topics }), ...stored.filter((f) => !isListFlag(f.id))];
-      if (stored.map((f) => f.id).sort().join() !== next.map((f) => f.id).sort().join()) {
-        await saveFlags(r.id, stored, next, { fullName: r.full_name, source: "Hourly wording check (description and topics)" });
+      const stored = Array.isArray(r.flag_reasons)
+        ? (r.flag_reasons as unknown as GuardFlag[])
+        : [];
+      const next = [
+        ...guardFlags({ description: r.description, topics: r.topics }),
+        ...stored.filter((f) => !isListFlag(f.id)),
+      ];
+      if (
+        stored
+          .map((f) => f.id)
+          .sort()
+          .join() !==
+        next
+          .map((f) => f.id)
+          .sort()
+          .join()
+      ) {
+        await saveFlags(r.id, stored, next, {
+          fullName: r.full_name,
+          source: "Hourly wording check (description and topics)",
+        });
         changed += 1;
       }
     }
@@ -278,11 +441,35 @@ export async function recompute(): Promise<{ updated: number; calls: number } | 
   // Flagged repos get no score and can never be logged as a call.
   const { data: flaggedRows } = await db.from("repos").select("id").eq("flagged", true).limit(5000);
   const flagged = new Set((flaggedRows ?? []).map((r) => r.id));
-  const payload = (data as unknown as InputRow[]).filter((r) => !flagged.has(r.id)).map((r) => {
-    const e = computeEarly({ stars: r.stars, forks: r.forks, s1: r.s1, s7: r.s7, f1: r.f1, f7: r.f7, days: r.days, pushedAt: r.pushed_at, commits7d: r.c7, ext: r.ext, now });
-    return { id: r.id, score: e.score, conf: e.conf, days: r.days, parts: { p: e.parts, f: e.facts } };
+  const payload = (data as unknown as InputRow[])
+    .filter((r) => !flagged.has(r.id))
+    .map((r) => {
+      const e = computeEarly({
+        stars: r.stars,
+        forks: r.forks,
+        s1: r.s1,
+        s7: r.s7,
+        f1: r.f1,
+        f7: r.f7,
+        days: r.days,
+        pushedAt: r.pushed_at,
+        commits7d: r.c7,
+        ext: r.ext,
+        now,
+      });
+      return {
+        id: r.id,
+        score: e.score,
+        conf: e.conf,
+        days: r.days,
+        parts: { p: e.parts, f: e.facts },
+      };
+    });
+  const stored = await db.rpc("store_early", {
+    payload: payload as unknown as Json,
+    threshold: CALL_THRESHOLD,
+    min_conf: CALL_MIN_CONFIDENCE,
   });
-  const stored = await db.rpc("store_early", { payload: payload as unknown as Json, threshold: CALL_THRESHOLD, min_conf: CALL_MIN_CONFIDENCE });
   if (stored.error) {
     console.error("Early Signal store failed", stored.error.message);
     return null;
@@ -295,7 +482,8 @@ export async function runSignals() {
   // The steps that write whole batches of repos run one after another, never side by side.
   const discovered = await discover();
   let readings = 0;
-  for (let part = 0; part < READING_PARTS; part += 1) readings += await refreshReadings(part, 65 * 60); // fallback only: the hourly schedule normally gets there first
+  for (let part = 0; part < READING_PARTS; part += 1)
+    readings += await refreshReadings(part, 65 * 60); // fallback only: the hourly schedule normally gets there first
   const enriched = await enrich();
   const guarded = await guardSweep();
   const scored = await recompute();
@@ -313,7 +501,8 @@ export async function runJob(job: string, part: number) {
   return { sweep, discovered, enriched, guarded, scored: await recompute() };
 }
 
-const CALL_COLS = "id, repo_id, full_name, called_at, score, confidence, stars_at_call, stars_7d, stars_30d" as const;
+const CALL_COLS =
+  "id, repo_id, full_name, called_at, score, confidence, stars_at_call, stars_7d, stars_30d" as const;
 
 /** The public track record, plus what there is to show while scores warm up. */
 export async function loadCalls() {
@@ -321,15 +510,51 @@ export async function loadCalls() {
   const [calls, first, close, evidence, discovered, scored] = await Promise.all([
     db.from("calls").select(CALL_COLS).order("called_at", { ascending: false }).limit(200),
     db.from("repo_snapshots").select("taken_at").order("taken_at", { ascending: true }).limit(1),
-    db.from("repos").select(LIST_COLS).eq("flagged", false).not("full_name", "imatch", ADULT_FILTER.name).or(ADULT_FILTER.description).not("topics", "ov", ADULT_FILTER.topics).gte("early_days", 7).order("early_score", { ascending: false, nullsFirst: false }).limit(8),
-    db.from("repos").select(`${LIST_COLS}, ext`).eq("flagged", false).not("full_name", "imatch", ADULT_FILTER.name).or(ADULT_FILTER.description).not("topics", "ov", ADULT_FILTER.topics).not("ext", "is", null).order("ext_at", { ascending: false }).limit(60),
-    db.from("repos").select(LIST_COLS).eq("flagged", false).not("full_name", "imatch", ADULT_FILTER.name).or(ADULT_FILTER.description).not("topics", "ov", ADULT_FILTER.topics).eq("found_by", "discovery").order("repo_created_at", { ascending: false }).limit(8),
-    db.from("repos").select("id", { count: "exact", head: true }).gte("early_days", 7).not("early_score", "is", null),
+    db
+      .from("repos")
+      .select(LIST_COLS)
+      .eq("flagged", false)
+      .not("full_name", "imatch", ADULT_FILTER.name)
+      .or(ADULT_FILTER.description)
+      .not("topics", "ov", ADULT_FILTER.topics)
+      .gte("early_days", 7)
+      .order("early_score", { ascending: false, nullsFirst: false })
+      .limit(8),
+    db
+      .from("repos")
+      .select(`${LIST_COLS}, ext`)
+      .eq("flagged", false)
+      .not("full_name", "imatch", ADULT_FILTER.name)
+      .or(ADULT_FILTER.description)
+      .not("topics", "ov", ADULT_FILTER.topics)
+      .not("ext", "is", null)
+      .order("ext_at", { ascending: false })
+      .limit(60),
+    db
+      .from("repos")
+      .select(LIST_COLS)
+      .eq("flagged", false)
+      .not("full_name", "imatch", ADULT_FILTER.name)
+      .or(ADULT_FILTER.description)
+      .not("topics", "ov", ADULT_FILTER.topics)
+      .eq("found_by", "discovery")
+      .order("repo_created_at", { ascending: false })
+      .limit(8),
+    db
+      .from("repos")
+      .select("id", { count: "exact", head: true })
+      .gte("early_days", 7)
+      .not("early_score", "is", null),
   ]);
   const withEvidence = (evidence.data ?? [])
     .map(({ ext, ...repo }) => ({ repo, ext: ext as Ext | null }))
     .filter((e) => (e.ext?.hn?.points ?? 0) > 0 || (e.ext?.notable?.count ?? 0) > 0)
-    .sort((a, b) => (b.ext?.hn?.points ?? 0) + 100 * (b.ext?.notable?.count ?? 0) - ((a.ext?.hn?.points ?? 0) + 100 * (a.ext?.notable?.count ?? 0)))
+    .sort(
+      (a, b) =>
+        (b.ext?.hn?.points ?? 0) +
+        100 * (b.ext?.notable?.count ?? 0) -
+        ((a.ext?.hn?.points ?? 0) + 100 * (a.ext?.notable?.count ?? 0)),
+    )
     .slice(0, 8);
   return {
     calls: calls.data ?? [],

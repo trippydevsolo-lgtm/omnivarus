@@ -1,6 +1,9 @@
 // Shared helpers for the sitemap and RSS feeds.
 export const xmlEsc = (s: string) =>
-  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]!);
+  s.replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]!,
+  );
 
 export const originOf = (request: Request) => new URL(request.url).origin;
 
@@ -13,12 +16,25 @@ export function xmlResponse(body: string, type: "application/xml" | "application
   });
 }
 
-export function rss({ origin, path, title, description, items }: {
+export function rss({
+  origin,
+  path,
+  title,
+  description,
+  items,
+}: {
   origin: string;
   path: string;
   title: string;
   description: string;
-  items: { title: string; link: string; guid: string; date: string; body: string; category?: string }[];
+  items: {
+    title: string;
+    link: string;
+    guid: string;
+    date: string;
+    body: string;
+    category?: string;
+  }[];
 }) {
   const latest = items[0]?.date ?? new Date().toISOString();
   return `<?xml version="1.0" encoding="UTF-8"?>

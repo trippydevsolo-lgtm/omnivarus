@@ -12,10 +12,24 @@ import { RepoLine, SectorChip, SignalBadge, Velocity, WatchButton } from "@/comp
 import { EarlyPanel } from "@/components/early-panel";
 import { StarChart } from "@/components/star-chart";
 import { repoQuery } from "@/lib/radar.queries";
-import { anomalies, audienceShape, integrityChecks, landmarks, setupReadiness, stagnantSpike, trendingStreak } from "@/lib/dossier";
+import {
+  anomalies,
+  audienceShape,
+  integrityChecks,
+  landmarks,
+  setupReadiness,
+  stagnantSpike,
+  trendingStreak,
+} from "@/lib/dossier";
 import { whyRising, type Facts, type Parts } from "@/lib/early";
 import { pqGrade } from "@/lib/pq";
-import { builderRatio, classifySignal, formatCompact, formatVelocity, licenseTier } from "@/lib/signals";
+import {
+  builderRatio,
+  classifySignal,
+  formatCompact,
+  formatVelocity,
+  licenseTier,
+} from "@/lib/signals";
 
 export const Route = createFileRoute("/repo/$owner/$name")({
   loader: async ({ context, params }) => {
@@ -30,10 +44,17 @@ export const Route = createFileRoute("/repo/$owner/$name")({
             { title: `${loaderData.full_name} — momentum & velocity · FirstBlip` },
             {
               name: "description",
-              content: `${loaderData.full_name}: ${formatCompact(loaderData.stars)} stars, momentum ${loaderData.momentum.toFixed(1)}. ${loaderData.description ?? ""}`.slice(0, 158),
+              content:
+                `${loaderData.full_name}: ${formatCompact(loaderData.stars)} stars, momentum ${loaderData.momentum.toFixed(1)}. ${loaderData.description ?? ""}`.slice(
+                  0,
+                  158,
+                ),
             },
             { property: "og:title", content: `${loaderData.full_name} — FirstBlip dossier` },
-            { property: "og:description", content: (loaderData.description ?? "Repository signal dossier").slice(0, 158) },
+            {
+              property: "og:description",
+              content: (loaderData.description ?? "Repository signal dossier").slice(0, 158),
+            },
             { property: "og:type", content: "article" },
             { name: "twitter:card", content: "summary" },
           ],
@@ -41,7 +62,9 @@ export const Route = createFileRoute("/repo/$owner/$name")({
       : { meta: [{ title: "Repository — FirstBlip" }, { name: "robots", content: "noindex" }] },
   component: RepoPage,
   errorComponent: () => (
-    <div className="mx-auto max-w-[100rem] px-4 py-24 sm:px-6"><StateBox kind="error">This dossier could not load. Try again shortly.</StateBox></div>
+    <div className="mx-auto max-w-[100rem] px-4 py-24 sm:px-6">
+      <StateBox kind="error">This dossier could not load. Try again shortly.</StateBox>
+    </div>
   ),
   notFoundComponent: NotFound,
 });
@@ -51,11 +74,19 @@ function NotFound() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-24">
       <p className="label-mono text-hot">No contact</p>
-      <h1 className="mt-2 break-words font-display text-3xl font-bold">{owner}/{name}</h1>
+      <h1 className="mt-2 break-words font-display text-3xl font-bold">
+        {owner}/{name}
+      </h1>
       <p className="mt-4 text-muted-foreground">
-        This repository isn't in the catalogue and GitHub didn't return it. It may be private, renamed or misspelled.
+        This repository isn't in the catalogue and GitHub didn't return it. It may be private,
+        renamed or misspelled.
       </p>
-      <Link to="/screener" className="label-mono mt-6 inline-block border border-signal px-4 py-2 text-signal">Back to screener</Link>
+      <Link
+        to="/screener"
+        className="label-mono mt-6 inline-block border border-signal px-4 py-2 text-signal"
+      >
+        Back to screener
+      </Link>
     </div>
   );
 }
@@ -63,10 +94,16 @@ function NotFound() {
 function Flag({ ok, label, value }: { ok: boolean; label: string; value: string }) {
   return (
     <li className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 bg-background p-3">
-      {ok ? <Check className="size-4 text-signal" aria-hidden="true" /> : <Minus className="size-4 text-muted-foreground" aria-hidden="true" />}
+      {ok ? (
+        <Check className="size-4 text-signal" aria-hidden="true" />
+      ) : (
+        <Minus className="size-4 text-muted-foreground" aria-hidden="true" />
+      )}
       <span className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <span className="label-mono text-muted-foreground">{label}</span>
-        <span className={`label-mono ${ok ? "text-foreground" : "text-muted-foreground"}`}>{value}</span>
+        <span className={`label-mono ${ok ? "text-foreground" : "text-muted-foreground"}`}>
+          {value}
+        </span>
       </span>
     </li>
   );
@@ -90,7 +127,9 @@ function useActiveSection() {
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
         if (visible) setActive(visible.target.id);
       },
       { rootMargin: "-25% 0px -60% 0px" },
@@ -104,12 +143,25 @@ function useActiveSection() {
   return active;
 }
 
-function Group({ id, title, hint, children }: { id: string; title: string; hint: string; children: React.ReactNode }) {
+function Group({
+  id,
+  title,
+  hint,
+  children,
+}: {
+  id: string;
+  title: string;
+  hint: string;
+  children: React.ReactNode;
+}) {
   return (
     <section id={id} className="scroll-mt-[calc(var(--header-h)+4rem)] pt-14">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-1 border-b border-border pb-3">
         <h2 className="font-display text-2xl font-bold uppercase sm:text-3xl">{title}</h2>
-        <p className="label-mono text-muted-foreground">{hint}<span className="sm:hidden"> · swipe →</span></p>
+        <p className="label-mono text-muted-foreground">
+          {hint}
+          <span className="sm:hidden"> · swipe →</span>
+        </p>
       </div>
       {children}
     </section>
@@ -124,8 +176,13 @@ function RepoPage() {
   const hydrated = useHydrated();
   // "Now" is the last reading, so the page renders the same on the server and in the browser.
   const now = new Date(repo.fetched_at).getTime();
-  const ageDays = Math.max(1, Math.floor((now - new Date(repo.repo_created_at).getTime()) / 86_400_000));
-  const daysSincePush = repo.pushed_at ? Math.max(0, Math.floor((now - new Date(repo.pushed_at).getTime()) / 86_400_000)) : null;
+  const ageDays = Math.max(
+    1,
+    Math.floor((now - new Date(repo.repo_created_at).getTime()) / 86_400_000),
+  );
+  const daysSincePush = repo.pushed_at
+    ? Math.max(0, Math.floor((now - new Date(repo.pushed_at).getTime()) / 86_400_000))
+    : null;
   const d = repo.details;
   const root = d?.root ?? [];
   const tier = licenseTier(repo.license);
@@ -138,60 +195,137 @@ function RepoPage() {
   const sampled = d?.commits.sampled ?? 0;
   const topShare = authors[0] ? pct(authors[0].count, sampled) : null;
   const topTwo = authors[0] ? pct(authors[0].count + (authors[1]?.count ?? 0), sampled) : null;
-  const checks = integrityChecks({ gain24h: repo.gain_24h, commits7d, stars: repo.stars, forks: repo.forks });
+  const checks = integrityChecks({
+    gain24h: repo.gain_24h,
+    commits7d,
+    stars: repo.stars,
+    forks: repo.forks,
+  });
   const passed = checks.filter((c) => c.ok).length;
-  const silentSpike = stagnantSpike({ v24h: repo.v24h, v24hMeasured: repo.v24h_measured, v7d: repo.v7d, v7dMeasured: repo.v7d_measured, daysSincePush });
+  const silentSpike = stagnantSpike({
+    v24h: repo.v24h,
+    v24hMeasured: repo.v24h_measured,
+    v7d: repo.v7d,
+    v7dMeasured: repo.v7d_measured,
+    daysSincePush,
+  });
   const setup = setupReadiness(root);
   const marks = landmarks(root);
   const streak = trendingStreak(repo.snapshots);
-  const rootBinaries = root.filter((e) => e.type === "file" && /\.(exe|dll|so|dylib|bin|jar|apk|msi)$|\.min\.js$/i.test(e.path));
+  const rootBinaries = root.filter(
+    (e) => e.type === "file" && /\.(exe|dll|so|dylib|bin|jar|apk|msi)$|\.min\.js$/i.test(e.path),
+  );
   const rival = repo.alternatives[0] ?? null;
   const signal = classifySignal(repo);
   const gh = `https://github.com/${repo.full_name}`;
   const firstSnapshot = repo.snapshots[0];
   const lastSnapshot = repo.snapshots[repo.snapshots.length - 1];
-  const coverageDays = firstSnapshot && lastSnapshot ? (new Date(lastSnapshot.taken_at).getTime() - new Date(firstSnapshot.taken_at).getTime()) / 86_400_000 : 0;
+  const coverageDays =
+    firstSnapshot && lastSnapshot
+      ? (new Date(lastSnapshot.taken_at).getTime() - new Date(firstSnapshot.taken_at).getTime()) /
+        86_400_000
+      : 0;
   const badgePath = `/api/public/badge/${repo.owner}/${repo.name}`;
   const origin = hydrated ? window.location.origin : "";
   const [flat, setFlat] = useState(false);
   const badgeSrc = flat ? `${badgePath}?style=flat` : badgePath;
   const markdown = `[![FirstBlip momentum](${origin}${badgeSrc})](${origin}/repo/${repo.owner}/${repo.name})`;
   const flags = anomalies({
-    stars: repo.stars, forks: repo.forks, ageDays, v24h: repo.v24h, v24hMeasured: repo.v24h_measured, v7d: repo.v7d, v7dMeasured: repo.v7d_measured,
-    gain24h: repo.gain_24h, forkGain24h: repo.forkGain24h, commits7d, daysSincePush,
+    stars: repo.stars,
+    forks: repo.forks,
+    ageDays,
+    v24h: repo.v24h,
+    v24hMeasured: repo.v24h_measured,
+    v7d: repo.v7d,
+    v7dMeasured: repo.v7d_measured,
+    gain24h: repo.gain_24h,
+    forkGain24h: repo.forkGain24h,
+    commits7d,
+    daysSincePush,
   });
   const active = useActiveSection();
 
-  const verdict =
-    silentSpike ? "Stars are climbing but the code has gone quiet — look closer before trusting this one."
-    : signal === "BREAKOUT" && passed === 3 ? "Breakout with a heartbeat: stars, commits and forks are all moving together."
-    : signal === "BREAKOUT" ? "Breakout on stars; not every corroborating signal is in yet."
-    : signal === "CLIMBING" ? "Climbing steadily, with room to run."
-    : signal === "COOLING" ? "Cooling off: measured stars slipped over the last day."
-    : "Holding steady. No unusual movement in the stored readings.";
+  const verdict = silentSpike
+    ? "Stars are climbing but the code has gone quiet — look closer before trusting this one."
+    : signal === "BREAKOUT" && passed === 3
+      ? "Breakout with a heartbeat: stars, commits and forks are all moving together."
+      : signal === "BREAKOUT"
+        ? "Breakout on stars; not every corroborating signal is in yet."
+        : signal === "CLIMBING"
+          ? "Climbing steadily, with room to run."
+          : signal === "COOLING"
+            ? "Cooling off: measured stars slipped over the last day."
+            : "Holding steady. No unusual movement in the stored readings.";
 
   const reasons: [string, string][] = [];
-  if (daysSincePush !== null && daysSincePush <= 7) reasons.push(["Active development", `Last push ${daysSincePush === 0 ? "today" : `${daysSincePush}d ago`}${d ? `; ${commits7dText} commits in the last 7 days` : ""}.`]);
-  if (repo.v24h_measured && repo.v24h >= 1) reasons.push(["Measured star acceleration", `24h velocity ${formatVelocity(repo.v24h, true)} from stored snapshots, not an estimate.`]);
-  if (repo.forkGain24h !== null && repo.forkGain24h > 0) reasons.push(["Fork expansion", `+${repo.forkGain24h.toLocaleString("en-US")} net forks in 24h — people are copying the code, not just starring it.`]);
-  if (ageDays <= 30) reasons.push(["Fresh launch", `Created ${ageDays}d ago and already at ${formatCompact(repo.stars)} stars.`]);
-  if (!repo.v24h_measured) reasons.push(["Velocity still initialising", "≈ values are lifetime-rate estimates until a full snapshot window exists; they describe baseline popularity, not a fresh breakout."]);
+  if (daysSincePush !== null && daysSincePush <= 7)
+    reasons.push([
+      "Active development",
+      `Last push ${daysSincePush === 0 ? "today" : `${daysSincePush}d ago`}${d ? `; ${commits7dText} commits in the last 7 days` : ""}.`,
+    ]);
+  if (repo.v24h_measured && repo.v24h >= 1)
+    reasons.push([
+      "Measured star acceleration",
+      `24h velocity ${formatVelocity(repo.v24h, true)} from stored snapshots, not an estimate.`,
+    ]);
+  if (repo.forkGain24h !== null && repo.forkGain24h > 0)
+    reasons.push([
+      "Fork expansion",
+      `+${repo.forkGain24h.toLocaleString("en-US")} net forks in 24h — people are copying the code, not just starring it.`,
+    ]);
+  if (ageDays <= 30)
+    reasons.push([
+      "Fresh launch",
+      `Created ${ageDays}d ago and already at ${formatCompact(repo.stars)} stars.`,
+    ]);
+  if (!repo.v24h_measured)
+    reasons.push([
+      "Velocity still initialising",
+      "≈ values are lifetime-rate estimates until a full snapshot window exists; they describe baseline popularity, not a fresh breakout.",
+    ]);
 
   const early = repo.early_parts as { p?: Parts; f?: Facts } | null;
   const rising = whyRising(early?.f ?? null, early?.p ?? null);
   // The readings explain the rise; the older notes only add what they don't already cover.
-  const why = rising.length > 0
-    ? [...rising.map((r) => [r.title, r.text] as [string, string]), ...reasons.filter(([t]) => t === "Fresh launch" || t === "Velocity still initialising")]
-    : reasons;
+  const why =
+    rising.length > 0
+      ? [
+          ...rising.map((r) => [r.title, r.text] as [string, string]),
+          ...reasons.filter(([t]) => t === "Fresh launch" || t === "Velocity still initialising"),
+        ]
+      : reasons;
   const about = d?.readme ?? repo.description;
 
   const fight = rival
     ? ([
-        ["Total stars", formatCompact(repo.stars), formatCompact(rival.stars), repo.stars > rival.stars, rival.stars > repo.stars],
-        ["24h velocity", formatVelocity(repo.v24h, repo.v24h_measured), formatVelocity(rival.v24h, rival.v24h_measured),
-          repo.v24h_measured && (!rival.v24h_measured || repo.v24h > rival.v24h), rival.v24h_measured && (!repo.v24h_measured || rival.v24h > repo.v24h)],
-        ["Stars / day", formatCompact(repo.stars_per_day), formatCompact(rival.stars_per_day), repo.stars_per_day > rival.stars_per_day, rival.stars_per_day > repo.stars_per_day],
-        ["Momentum", repo.momentum.toFixed(1), rival.momentum.toFixed(1), repo.momentum > rival.momentum, rival.momentum > repo.momentum],
+        [
+          "Total stars",
+          formatCompact(repo.stars),
+          formatCompact(rival.stars),
+          repo.stars > rival.stars,
+          rival.stars > repo.stars,
+        ],
+        [
+          "24h velocity",
+          formatVelocity(repo.v24h, repo.v24h_measured),
+          formatVelocity(rival.v24h, rival.v24h_measured),
+          repo.v24h_measured && (!rival.v24h_measured || repo.v24h > rival.v24h),
+          rival.v24h_measured && (!repo.v24h_measured || rival.v24h > repo.v24h),
+        ],
+        [
+          "Stars / day",
+          formatCompact(repo.stars_per_day),
+          formatCompact(rival.stars_per_day),
+          repo.stars_per_day > rival.stars_per_day,
+          rival.stars_per_day > repo.stars_per_day,
+        ],
+        [
+          "Momentum",
+          repo.momentum.toFixed(1),
+          rival.momentum.toFixed(1),
+          repo.momentum > rival.momentum,
+          rival.momentum > repo.momentum,
+        ],
         ["License", repo.license ?? "none", rival.license ?? "none", false, false],
       ] as const)
     : [];
@@ -200,8 +334,16 @@ function RepoPage() {
     <div className="mx-auto max-w-[100rem] px-4 py-10 sm:px-6">
       <Breadcrumbs>
         <Link to="/">Radar</Link>
-        {repo.sector ? <Link to="/sector/$name" params={{ name: repo.sector }}>{repo.sector}</Link> : <Link to="/screener">Screener</Link>}
-        <Link to="/author/$login" params={{ login: repo.owner }}>{repo.owner}</Link>
+        {repo.sector ? (
+          <Link to="/sector/$name" params={{ name: repo.sector }}>
+            {repo.sector}
+          </Link>
+        ) : (
+          <Link to="/screener">Screener</Link>
+        )}
+        <Link to="/author/$login" params={{ login: repo.owner }}>
+          {repo.owner}
+        </Link>
         <span>{repo.name}</span>
       </Breadcrumbs>
 
@@ -210,45 +352,68 @@ function RepoPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
         <div className="min-w-0">
           <div className="flex min-w-0 items-center gap-4">
-            {repo.avatar_url ? <img src={`${repo.avatar_url}&s=128`} alt="" width={56} height={56} className="size-14 shrink-0 border border-border" /> : null}
+            {repo.avatar_url ? (
+              <img
+                src={`${repo.avatar_url}&s=128`}
+                alt=""
+                width={56}
+                height={56}
+                className="size-14 shrink-0 border border-border"
+              />
+            ) : null}
             <h1 className="min-w-0 break-words font-display text-2xl font-black sm:text-4xl">
-              <span className="text-muted-foreground">{repo.owner}/</span>{repo.name}
+              <span className="text-muted-foreground">{repo.owner}/</span>
+              {repo.name}
             </h1>
           </div>
-          <p className="mt-4 max-w-3xl break-words text-muted-foreground">{repo.description ?? "No description provided."}</p>
+          <p className="mt-4 max-w-3xl break-words text-muted-foreground">
+            {repo.description ?? "No description provided."}
+          </p>
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
             <SignalBadge repo={repo} />
             <SectorChip sector={repo.sector} />
-            {repo.language ? <span className="label-mono text-muted-foreground">{repo.language}</span> : null}
+            {repo.language ? (
+              <span className="label-mono text-muted-foreground">{repo.language}</span>
+            ) : null}
             {repo.archived ? <span className="label-mono text-warn">Archived</span> : null}
             {repo.topics.slice(0, 6).map((t) => (
-              <span key={t} className="label-mono text-muted-foreground">#{t}</span>
+              <span key={t} className="label-mono text-muted-foreground">
+                #{t}
+              </span>
             ))}
           </div>
-          <p className="label-mono mt-4 text-muted-foreground">Last reading {stamp(repo.fetched_at)} · kept on file if GitHub is unreachable</p>
+          <p className="label-mono mt-4 text-muted-foreground">
+            Last reading {stamp(repo.fetched_at)} · kept on file if GitHub is unreachable
+          </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <WatchButton fullName={repo.full_name} withLabel />
-          <Link
-            to="/compare"
-            search={{ a: repo.full_name }}
-            className="btn-ghost gap-2"
-          >
+          <Link to="/compare" search={{ a: repo.full_name }} className="btn-ghost gap-2">
             <Swords className="size-4" /> Compare
           </Link>
-          <a href={gh} target="_blank" rel="noreferrer" className="label-mono inline-flex items-center gap-2 bg-signal px-3 py-1.5 font-bold text-primary-foreground">
+          <a
+            href={gh}
+            target="_blank"
+            rel="noreferrer"
+            className="label-mono inline-flex items-center gap-2 bg-signal px-3 py-1.5 font-bold text-primary-foreground"
+          >
             GitHub <ArrowUpRight className="size-4" />
           </a>
           <ReportRepo repoId={repo.id} fullName={repo.full_name} />
         </div>
       </div>
 
-      <p className={`mt-8 border-l-4 py-2 pl-4 font-display text-lg font-bold sm:text-2xl ${silentSpike ? "border-warn" : signal === "BREAKOUT" ? "border-hot" : "border-signal"}`}>
+      <p
+        className={`mt-8 border-l-4 py-2 pl-4 font-display text-lg font-bold sm:text-2xl ${silentSpike ? "border-warn" : signal === "BREAKOUT" ? "border-hot" : "border-signal"}`}
+      >
         {verdict}
       </p>
 
       {/* Sticky section menu */}
-      <nav aria-label="Dossier sections" className="sticky top-(--header-h) z-30 -mx-4 mt-8 border-y border-border bg-background/95 px-4 backdrop-blur-md sm:-mx-6 sm:px-6">
+      <nav
+        aria-label="Dossier sections"
+        className="sticky top-(--header-h) z-30 -mx-4 mt-8 border-y border-border bg-background/95 px-4 backdrop-blur-md sm:-mx-6 sm:px-6"
+      >
         <ul className="no-scrollbar flex gap-1 overflow-x-auto">
           {SECTIONS.map(([id, label]) => (
             <li key={id} className="shrink-0">
@@ -266,42 +431,96 @@ function RepoPage() {
 
       <Group id="signal" title="Signal" hint="How fast, and for how long">
         <div className="grid grid-cols-1 border-l border-t border-border lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-          <div className={`border-b border-r border-border bg-surface p-6 ${signal === "BREAKOUT" ? "hot-row" : ""}`}>
+          <div
+            className={`border-b border-r border-border bg-surface p-6 ${signal === "BREAKOUT" ? "hot-row" : ""}`}
+          >
             <p className="label-mono text-signal">Momentum score</p>
             <p className="num mt-2 text-6xl sm:text-7xl">{repo.momentum.toFixed(1)}</p>
-            <p className="mt-3 text-sm text-muted-foreground">3·v₁ₕ + 1.5·v₂₄ₕ + 0.5·v₇d. Not a percentage and not advice.</p>
+            <p className="mt-3 text-sm text-muted-foreground">
+              3·v₁ₕ + 1.5·v₂₄ₕ + 0.5·v₇d. Not a percentage and not advice.
+            </p>
           </div>
           <dl className="grid grid-cols-3">
-            {([
-              ["1H velocity", repo.v1h, repo.v1h_measured],
-              ["24H velocity", repo.v24h, repo.v24h_measured],
-              ["7D velocity", repo.v7d, repo.v7d_measured],
-            ] as const).map(([label, v, m]) => (
+            {(
+              [
+                ["1H velocity", repo.v1h, repo.v1h_measured],
+                ["24H velocity", repo.v24h, repo.v24h_measured],
+                ["7D velocity", repo.v7d, repo.v7d_measured],
+              ] as const
+            ).map(([label, v, m]) => (
               <div key={label} className="border-b border-r border-border bg-background p-4 sm:p-6">
                 <dt className="label-mono text-muted-foreground">{label}</dt>
-                <dd className="mt-2 text-lg sm:text-3xl"><Velocity value={v} measured={m} /></dd>
-                <dd className="label-mono mt-2 text-muted-foreground">{m ? "Measured" : "≈ Estimate"}</dd>
+                <dd className="mt-2 text-lg sm:text-3xl">
+                  <Velocity value={v} measured={m} />
+                </dd>
+                <dd className="label-mono mt-2 text-muted-foreground">
+                  {m ? "Measured" : "≈ Estimate"}
+                </dd>
               </div>
             ))}
           </dl>
         </div>
 
         <TileGrid className="mt-6 grid-cols-2 md:grid-cols-4">
-          <Tile label="Stars" value={formatCompact(repo.stars)} hint={`${formatCompact(repo.stars_per_day)} / day lifetime`} />
-          <Tile label="Forks" info="builderRatio" value={formatCompact(repo.forks)} hint={`Builder ratio ${ratio.toFixed(1)}%`} />
-          <Tile label="24h star gain" pending={repo.gain_24h === null} value={repo.gain_24h === null ? null : `${repo.gain_24h >= 0 ? "+" : ""}${repo.gain_24h.toLocaleString("en-US")}`} hint={repo.gain_24h === null ? "Needs a 24h snapshot" : "Measured"} />
-          <Tile label="24h fork gain" pending={repo.forkGain24h === null} value={repo.forkGain24h === null ? null : `${repo.forkGain24h >= 0 ? "+" : ""}${repo.forkGain24h.toLocaleString("en-US")}`} hint={repo.forkGain24h === null ? "Needs a 24h snapshot" : "Net change"} />
+          <Tile
+            label="Stars"
+            value={formatCompact(repo.stars)}
+            hint={`${formatCompact(repo.stars_per_day)} / day lifetime`}
+          />
+          <Tile
+            label="Forks"
+            info="builderRatio"
+            value={formatCompact(repo.forks)}
+            hint={`Builder ratio ${ratio.toFixed(1)}%`}
+          />
+          <Tile
+            label="24h star gain"
+            pending={repo.gain_24h === null}
+            value={
+              repo.gain_24h === null
+                ? null
+                : `${repo.gain_24h >= 0 ? "+" : ""}${repo.gain_24h.toLocaleString("en-US")}`
+            }
+            hint={repo.gain_24h === null ? "Needs a 24h snapshot" : "Measured"}
+          />
+          <Tile
+            label="24h fork gain"
+            pending={repo.forkGain24h === null}
+            value={
+              repo.forkGain24h === null
+                ? null
+                : `${repo.forkGain24h >= 0 ? "+" : ""}${repo.forkGain24h.toLocaleString("en-US")}`
+            }
+            hint={repo.forkGain24h === null ? "Needs a 24h snapshot" : "Net change"}
+          />
           <Tile label="Commits / 7d" value={commits7dText} hint="Default branch" />
-          <Tile label="Committers / 90d" value={d ? `${authors.length}${authors.length === 8 ? "+" : ""}` : "—"} hint="In the sampled commits" />
-          <Tile label="Open issues" value={formatCompact(repo.open_issues)} hint="Includes pull requests" />
-          <Tile label="Age" value={`${ageDays.toLocaleString("en-US")}d`} hint={daysSincePush === null ? "Push date unknown" : `Last push ${daysSincePush}d ago`} />
+          <Tile
+            label="Committers / 90d"
+            value={d ? `${authors.length}${authors.length === 8 ? "+" : ""}` : "—"}
+            hint="In the sampled commits"
+          />
+          <Tile
+            label="Open issues"
+            value={formatCompact(repo.open_issues)}
+            hint="Includes pull requests"
+          />
+          <Tile
+            label="Age"
+            value={`${ageDays.toLocaleString("en-US")}d`}
+            hint={daysSincePush === null ? "Push date unknown" : `Last push ${daysSincePush}d ago`}
+          />
         </TileGrid>
 
         <div className="mt-12">
           <SwipeRow>
             <EarlyPanel repo={repo} parts={early?.p ?? null} />
 
-            <Panel docs="early-signal" docsLabel="How the score works / what it can't predict" title="Why it's rising" note="Written from the stored readings and the project's README — a reading aid, not an endorsement or advice.">
+            <Panel
+              docs="early-signal"
+              docsLabel="How the score works / what it can't predict"
+              title="Why it's rising"
+              note="Written from the stored readings and the project's README — a reading aid, not an endorsement or advice."
+            >
               {about ? (
                 <p className="border border-border bg-surface p-4 text-sm leading-relaxed">
                   <span className="label-mono mb-1 block text-signal">What it is</span>
@@ -309,7 +528,9 @@ function RepoPage() {
                 </p>
               ) : null}
               {why.length === 0 ? (
-                <StateBox className="mt-3">Nothing unusual right now: this one is in the catalogue on its lifetime numbers.</StateBox>
+                <StateBox className="mt-3">
+                  Nothing unusual right now: this one is in the catalogue on its lifetime numbers.
+                </StateBox>
               ) : (
                 <ul className="mt-3 divide-y divide-border border border-border">
                   {why.map(([title, text]) => (
@@ -321,32 +542,53 @@ function RepoPage() {
                 </ul>
               )}
               {early?.f?.hnId ? (
-                <a href={`https://news.ycombinator.com/item?id=${early.f.hnId}`} target="_blank" rel="noreferrer" className="label-mono mt-3 inline-flex items-center gap-1.5 text-foreground underline underline-offset-4 hover:text-signal">
-                  Read the Hacker News thread <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                <a
+                  href={`https://news.ycombinator.com/item?id=${early.f.hnId}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="label-mono mt-3 inline-flex items-center gap-1.5 text-foreground underline underline-offset-4 hover:text-signal"
+                >
+                  Read the Hacker News thread{" "}
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
                 </a>
               ) : null}
             </Panel>
 
             <Panel
-              title="Star telemetry" docs="snapshots" docsLabel="How readings are taken / why history starts late"
+              title="Star telemetry"
+              docs="snapshots"
+              docsLabel="How readings are taken / why history starts late"
               note={`${repo.snapshots.length} stored snapshots across ${coverageDays.toFixed(1)} days${lastSnapshot ? `; latest ${stamp(lastSnapshot.taken_at)}` : ""}. Real timestamps only; the hatched stretch is before tracking began.`}
             >
               <StarChart points={repo.snapshots} now={now} />
             </Panel>
 
-            <Panel docs="snapshots" title="Trending streak · last 35 days" info="streak" note="Filled = stars gained that day. Outlined = observed, no gain. Days before tracking began aren't shown.">
+            <Panel
+              docs="snapshots"
+              title="Trending streak · last 35 days"
+              info="streak"
+              note="Filled = stars gained that day. Outlined = observed, no gain. Days before tracking began aren't shown."
+            >
               <TileGrid className="grid-cols-3">
                 <Tile label="Current streak" value={`${streak.streak}d`} />
                 <Tile label="Active days" value={streak.activeDays} />
                 <Tile label="Observed days" value={streak.observedDays} />
               </TileGrid>
               {streak.cells.length === 0 ? (
-                <StateBox kind="warming" className="mt-3">Warming up — needs two days of readings</StateBox>
+                <StateBox kind="warming" className="mt-3">
+                  Warming up — needs two days of readings
+                </StateBox>
               ) : (
                 <ul className="mt-3 flex flex-wrap gap-1" aria-label="Daily star gains">
                   {streak.cells.map((c) => (
-                    <li key={c.day} title={`${c.day}: ${c.gain >= 0 ? "+" : ""}${c.gain}`} className={`size-4 border ${c.gain > 0 ? "border-signal bg-signal" : "border-border"}`}>
-                      <span className="sr-only">{c.day}: {c.gain} stars</span>
+                    <li
+                      key={c.day}
+                      title={`${c.day}: ${c.gain >= 0 ? "+" : ""}${c.gain}`}
+                      className={`size-4 border ${c.gain > 0 ? "border-signal bg-signal" : "border-border"}`}
+                    >
+                      <span className="sr-only">
+                        {c.day}: {c.gain} stars
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -359,22 +601,35 @@ function RepoPage() {
       <Group id="trust" title="Trust" hint="Do the stars hold up?">
         <SwipeRow>
           <Panel
-            title="Star integrity" docs="dossier" docsLabel="How integrity is checked / what it doesn't prove"
+            title="Star integrity"
+            docs="dossier"
+            docsLabel="How integrity is checked / what it doesn't prove"
             info="integrity"
             note="Low corroboration only means the star gain lacks a commit heartbeat or fork follow-through. It is not evidence of manipulation, quality or security."
           >
             <div className="grid grid-cols-1 border-l border-t border-border sm:grid-cols-[10rem_minmax(0,1fr)]">
               <div className="border-b border-r border-border bg-surface p-4">
-                <p className="num text-5xl">{passed}<span className="text-2xl text-muted-foreground"> / 3</span></p>
+                <p className="num text-5xl">
+                  {passed}
+                  <span className="text-2xl text-muted-foreground"> / 3</span>
+                </p>
                 <p className="label-mono mt-1 text-muted-foreground">Corroborating signals</p>
               </div>
               <ul className="divide-y divide-border border-b border-r border-border">
-                {checks.map((c) => <Flag key={c.label} ok={c.ok} label={c.label} value={c.value} />)}
+                {checks.map((c) => (
+                  <Flag key={c.label} ok={c.ok} label={c.label} value={c.value} />
+                ))}
               </ul>
             </div>
           </Panel>
 
-          <Panel docs="dossier" docsLabel="What each indicator means / what it doesn't prove" title="Anomaly radar" info="anomaly" note="Review indicators, not evidence of manipulation. Growth rules use measured windows only; ≈ estimates never trigger one.">
+          <Panel
+            docs="dossier"
+            docsLabel="What each indicator means / what it doesn't prove"
+            title="Anomaly radar"
+            info="anomaly"
+            note="Review indicators, not evidence of manipulation. Growth rules use measured windows only; ≈ estimates never trigger one."
+          >
             {flags.length === 0 ? (
               <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 border border-border bg-background p-5">
                 <span className="relative flex size-12 items-center justify-center rounded-full border border-signal">
@@ -382,7 +637,9 @@ function RepoPage() {
                 </span>
                 <span>
                   <span className="block font-display font-bold">All clear</span>
-                  <span className="block text-sm text-muted-foreground">No review thresholds triggered in the available readings.</span>
+                  <span className="block text-sm text-muted-foreground">
+                    No review thresholds triggered in the available readings.
+                  </span>
                 </span>
               </div>
             ) : (
@@ -397,13 +654,35 @@ function RepoPage() {
             )}
           </Panel>
 
-          <Panel docs="dossier" title="Why stars lie" note="Heartbeat rule: measured ≥10% 7-day or ≥5% 24-hour star growth with no pushes for 90+ days. Only root files are checked for binaries.">
+          <Panel
+            docs="dossier"
+            title="Why stars lie"
+            note="Heartbeat rule: measured ≥10% 7-day or ≥5% 24-hour star growth with no pushes for 90+ days. Only root files are checked for binaries."
+          >
             <TileGrid className="grid-cols-1">
-              <Tile label={`Audience · forks ÷ stars ${ratio.toFixed(1)}%`} value={<span className="text-xl">{audienceShape(ratio)}</span>} />
-              <Tile label="Velocity vs commit heartbeat" value={<span className={`text-xl ${silentSpike ? "text-warn" : ""}`}>{silentSpike ? "Stars up, code silent" : "Heartbeat OK"}</span>} />
+              <Tile
+                label={`Audience · forks ÷ stars ${ratio.toFixed(1)}%`}
+                value={<span className="text-xl">{audienceShape(ratio)}</span>}
+              />
+              <Tile
+                label="Velocity vs commit heartbeat"
+                value={
+                  <span className={`text-xl ${silentSpike ? "text-warn" : ""}`}>
+                    {silentSpike ? "Stars up, code silent" : "Heartbeat OK"}
+                  </span>
+                }
+              />
               <Tile
                 label="Root files"
-                value={<span className={`text-xl ${rootBinaries.length > 0 ? "text-warn" : ""}`}>{!d ? "Not read yet" : rootBinaries.length > 0 ? `${rootBinaries.length} binary or minified file${rootBinaries.length > 1 ? "s" : ""}` : "Clean root"}</span>}
+                value={
+                  <span className={`text-xl ${rootBinaries.length > 0 ? "text-warn" : ""}`}>
+                    {!d
+                      ? "Not read yet"
+                      : rootBinaries.length > 0
+                        ? `${rootBinaries.length} binary or minified file${rootBinaries.length > 1 ? "s" : ""}`
+                        : "Clean root"}
+                  </span>
+                }
               />
             </TileGrid>
           </Panel>
@@ -412,13 +691,37 @@ function RepoPage() {
 
       <Group id="people" title="People & risk" hint="Who builds it, and what to check">
         <SwipeRow>
-          <Panel docs="builders" docsLabel="How builder counts work" title="Author" note="Other tracked repos are the ones FirstBlip follows, not the owner's full GitHub profile.">
+          <Panel
+            docs="builders"
+            docsLabel="How builder counts work"
+            title="Author"
+            note="Other tracked repos are the ones FirstBlip follows, not the owner's full GitHub profile."
+          >
             <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 border border-border bg-background p-4">
-              {repo.avatar_url ? <img src={`${repo.avatar_url}&s=96`} alt="" width={48} height={48} loading="lazy" className="size-12 shrink-0 border border-border" /> : <span />}
+              {repo.avatar_url ? (
+                <img
+                  src={`${repo.avatar_url}&s=96`}
+                  alt=""
+                  width={48}
+                  height={48}
+                  loading="lazy"
+                  className="size-12 shrink-0 border border-border"
+                />
+              ) : (
+                <span />
+              )}
               <div className="min-w-0">
-                <Link to="/author/$login" params={{ login: repo.owner }} className="block truncate font-display text-xl font-bold hover:text-signal">{repo.owner}</Link>
+                <Link
+                  to="/author/$login"
+                  params={{ login: repo.owner }}
+                  className="block truncate font-display text-xl font-bold hover:text-signal"
+                >
+                  {repo.owner}
+                </Link>
                 <p className="label-mono text-muted-foreground">
-                  {d?.owner ? `${d.owner.type}${d.owner.since ? ` · on GitHub since ${d.owner.since.slice(0, 4)}` : ""}` : "Profile not read"}
+                  {d?.owner
+                    ? `${d.owner.type}${d.owner.since ? ` · on GitHub since ${d.owner.since.slice(0, 4)}` : ""}`
+                    : "Profile not read"}
                 </p>
               </div>
             </div>
@@ -437,12 +740,20 @@ function RepoPage() {
           </Panel>
 
           <Panel
-            title="Maintainer concentration · 90 days" docs="dossier" docsLabel="How commits are sampled"
+            title="Maintainer concentration · 90 days"
+            docs="dossier"
+            docsLabel="How commits are sampled"
             info="concentration"
-            note={d ? `${sampled} sampled commits (the latest 100 at most), bots included. Concentration isn't proof of ownership or fragility.` : undefined}
+            note={
+              d
+                ? `${sampled} sampled commits (the latest 100 at most), bots included. Concentration isn't proof of ownership or fragility.`
+                : undefined
+            }
           >
             {authors.length === 0 ? (
-              <StateBox>{d ? "No commits on the default branch in 90 days." : "Not read yet."}</StateBox>
+              <StateBox>
+                {d ? "No commits on the default branch in 90 days." : "Not read yet."}
+              </StateBox>
             ) : (
               <>
                 <TileGrid className="grid-cols-2">
@@ -450,22 +761,51 @@ function RepoPage() {
                   <Tile label="Top two" value={`${topTwo}%`} />
                 </TileGrid>
                 <div className="mt-4">
-                  <Bars rows={authors.slice(0, 6).map((a) => ({ label: a.login, count: a.count, suffix: `${pct(a.count, sampled)}%` }))} />
+                  <Bars
+                    rows={authors.slice(0, 6).map((a) => ({
+                      label: a.login,
+                      count: a.count,
+                      suffix: `${pct(a.count, sampled)}%`,
+                    }))}
+                  />
                 </div>
               </>
             )}
           </Panel>
 
-          <Panel docs="licenses" docsLabel="How license tiers work / not legal advice" title="Risk & hygiene" note="Read from public metadata. Not a security audit, reliability guarantee or legal opinion.">
+          <Panel
+            docs="licenses"
+            docsLabel="How license tiers work / not legal advice"
+            title="Risk & hygiene"
+            note="Read from public metadata. Not a security audit, reliability guarantee or legal opinion."
+          >
             <div className="border border-border bg-background p-4">
               <p className="num text-2xl">{tier}</p>
-              <p className="label-mono mt-1 text-muted-foreground">Declared license: {repo.license ?? "none"}</p>
+              <p className="label-mono mt-1 text-muted-foreground">
+                Declared license: {repo.license ?? "none"}
+              </p>
             </div>
             <ul className="divide-y divide-border border border-t-0 border-border">
-              <Flag ok={(d?.workflows ?? 0) > 0} label="CI/CD workflows" value={d ? (d.workflows > 0 ? `${d.workflows} found` : "No signal") : "Not read"} />
-              <Flag ok={d?.securityPolicy ?? false} label="Security policy" value={d?.securityPolicy ? "Present" : "No signal"} />
-              <Flag ok={d?.dependabot ?? false} label="Dependency updates" value={d?.dependabot ? "Configured" : "No signal"} />
-              <Flag ok={daysSincePush !== null && daysSincePush <= 30} label="Pushed in 30 days" value={daysSincePush === null ? "Unknown" : `${daysSincePush}d ago`} />
+              <Flag
+                ok={(d?.workflows ?? 0) > 0}
+                label="CI/CD workflows"
+                value={d ? (d.workflows > 0 ? `${d.workflows} found` : "No signal") : "Not read"}
+              />
+              <Flag
+                ok={d?.securityPolicy ?? false}
+                label="Security policy"
+                value={d?.securityPolicy ? "Present" : "No signal"}
+              />
+              <Flag
+                ok={d?.dependabot ?? false}
+                label="Dependency updates"
+                value={d?.dependabot ? "Configured" : "No signal"}
+              />
+              <Flag
+                ok={daysSincePush !== null && daysSincePush <= 30}
+                label="Pushed in 30 days"
+                value={daysSincePush === null ? "Unknown" : `${daysSincePush}d ago`}
+              />
             </ul>
             <Link
               to="/scanner"
@@ -474,9 +814,19 @@ function RepoPage() {
             >
               <ShieldCheck className="size-6 text-signal" aria-hidden="true" />
               <span className="min-w-0">
-                <span className="label-mono block text-muted-foreground">Post-quantum readiness</span>
-                <span className="font-display font-bold">{repo.scan ? `${repo.scan.score ?? "—"} · ${pqGrade(repo.scan.score)}` : "Not scanned yet — run a scan"}</span>
-                {repo.scan && publicFindings(repo.scan.affected, repo.scan.advisories) ? <span className="label-mono mt-1 block text-muted-foreground">{publicFindings(repo.scan.affected, repo.scan.advisories)}</span> : null}
+                <span className="label-mono block text-muted-foreground">
+                  Post-quantum readiness
+                </span>
+                <span className="font-display font-bold">
+                  {repo.scan
+                    ? `${repo.scan.score ?? "—"} · ${pqGrade(repo.scan.score)}`
+                    : "Not scanned yet — run a scan"}
+                </span>
+                {repo.scan && publicFindings(repo.scan.affected, repo.scan.advisories) ? (
+                  <span className="label-mono mt-1 block text-muted-foreground">
+                    {publicFindings(repo.scan.affected, repo.scan.advisories)}
+                  </span>
+                ) : null}
               </span>
               <ArrowUpRight className="size-4 text-muted-foreground" aria-hidden="true" />
             </Link>
@@ -486,42 +836,101 @@ function RepoPage() {
 
       <Group id="code" title="Code" hint="What's inside, and how to run it">
         <SwipeRow>
-          <Panel docs="dossier" docsLabel="What's scanned / what isn't" title="Architecture x-ray · root of default branch" note="Missing landmarks are only missing at the root; subfolders aren't scanned.">
+          <Panel
+            docs="dossier"
+            docsLabel="What's scanned / what isn't"
+            title="Architecture x-ray · root of default branch"
+            note="Missing landmarks are only missing at the root; subfolders aren't scanned."
+          >
             {langs.length === 0 ? (
               <StateBox>Languages not read yet.</StateBox>
             ) : (
-              <Bars rows={langs.map((l) => ({ label: l.name, count: l.bytes, suffix: `${((l.bytes / Math.max(1, langTotal)) * 100).toFixed(1)}%` }))} />
+              <Bars
+                rows={langs.map((l) => ({
+                  label: l.name,
+                  count: l.bytes,
+                  suffix: `${((l.bytes / Math.max(1, langTotal)) * 100).toFixed(1)}%`,
+                }))}
+              />
             )}
             <ul className="mt-5 flex flex-wrap gap-1">
               {marks.map((m) =>
                 m.path ? (
                   <li key={m.label}>
-                    <a href={`${gh}/tree/HEAD/${encodeURIComponent(m.path)}`} target="_blank" rel="noreferrer" className="chip-signal">{m.label}</a>
+                    <a
+                      href={`${gh}/tree/HEAD/${encodeURIComponent(m.path)}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="chip-signal"
+                    >
+                      {m.label}
+                    </a>
                   </li>
                 ) : (
-                  <li key={m.label} className="label-mono border border-dashed border-border px-2 py-1 text-muted-foreground">{m.label} · none</li>
+                  <li
+                    key={m.label}
+                    className="label-mono border border-dashed border-border px-2 py-1 text-muted-foreground"
+                  >
+                    {m.label} · none
+                  </li>
                 ),
               )}
             </ul>
             {root.length > 0 ? (
-              <ul tabIndex={0} aria-label="Root files" className="mt-4 grid max-h-48 grid-cols-2 gap-x-4 gap-y-1 overflow-y-auto border border-border bg-surface p-3 md:grid-cols-3">
+              <ul
+                tabIndex={0}
+                aria-label="Root files"
+                className="mt-4 grid max-h-48 grid-cols-2 gap-x-4 gap-y-1 overflow-y-auto border border-border bg-surface p-3 md:grid-cols-3"
+              >
                 {root.map((e) => (
-                  <li key={e.path} className={`truncate font-mono text-xs ${e.type === "dir" ? "text-foreground" : "text-muted-foreground"}`}>{e.path}{e.type === "dir" ? "/" : ""}</li>
+                  <li
+                    key={e.path}
+                    className={`truncate font-mono text-xs ${e.type === "dir" ? "text-foreground" : "text-muted-foreground"}`}
+                  >
+                    {e.path}
+                    {e.type === "dir" ? "/" : ""}
+                  </li>
                 ))}
               </ul>
             ) : null}
           </Panel>
 
-          <Panel docs="dossier" docsLabel="Where commands come from / not tested" title="Quick launch" note="Commands are generated from root files — not tested runs. Read the project's own instructions before running anything.">
+          <Panel
+            docs="dossier"
+            docsLabel="Where commands come from / not tested"
+            title="Quick launch"
+            note="Commands are generated from root files — not tested runs. Read the project's own instructions before running anything."
+          >
             <TileGrid className="grid-cols-2">
               <Tile label={setup.label} value={setup.time} hint="Estimated time to first run" />
-              <Tile label="Detected" value={<span className="break-all font-mono text-base font-normal">{setup.detected}</span>} />
+              <Tile
+                label="Detected"
+                value={
+                  <span className="break-all font-mono text-base font-normal">
+                    {setup.detected}
+                  </span>
+                }
+              />
             </TileGrid>
-            <pre tabIndex={0} aria-label="Quick launch commands" className="mt-3 overflow-x-auto border border-border bg-surface p-4 font-mono text-xs leading-6">
+            <pre
+              tabIndex={0}
+              aria-label="Quick launch commands"
+              className="mt-3 overflow-x-auto border border-border bg-surface p-4 font-mono text-xs leading-6"
+            >
               <code>
                 <span className="text-muted-foreground">$ </span>git clone {gh}.git{"\n"}
-                {setup.build ? <><span className="text-muted-foreground">$ </span>cd {repo.name} && {setup.build}{"\n"}</> : null}
-                {setup.run ? <><span className="text-muted-foreground">$ </span>{setup.run}</> : null}
+                {setup.build ? (
+                  <>
+                    <span className="text-muted-foreground">$ </span>cd {repo.name} && {setup.build}
+                    {"\n"}
+                  </>
+                ) : null}
+                {setup.run ? (
+                  <>
+                    <span className="text-muted-foreground">$ </span>
+                    {setup.run}
+                  </>
+                ) : null}
               </code>
             </pre>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -530,28 +939,57 @@ function RepoPage() {
                 ["Codespaces", `https://codespaces.new/${repo.full_name}`],
                 ["Gitpod", `https://gitpod.io/#${gh}`],
               ].map(([label, href]) => (
-                <a key={label} href={href} target="_blank" rel="noreferrer" className="btn-ghost">Open in {label}</a>
+                <a key={label} href={href} target="_blank" rel="noreferrer" className="btn-ghost">
+                  Open in {label}
+                </a>
               ))}
             </div>
           </Panel>
 
-          <Panel title="README badge" note="Shows the stored momentum reading; a badge request never calls GitHub.">
+          <Panel
+            title="README badge"
+            note="Shows the stored momentum reading; a badge request never calls GitHub."
+          >
             <div className="border border-border bg-background p-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <img src={badgeSrc} alt={`FirstBlip momentum badge for ${repo.full_name}`} height={20} className="h-5" />
-                <div role="group" aria-label="Badge style" className="inline-flex border border-border">
-                  {([["Dark", false], ["Flat", true]] as const).map(([label, value]) => (
-                    <button key={label} type="button" aria-pressed={flat === value} onClick={() => setFlat(value)} className={`label-mono px-3 py-1.5 ${flat === value ? "bg-signal text-primary-foreground" : "text-foreground/80 hover:text-signal"}`}>
+                <img
+                  src={badgeSrc}
+                  alt={`FirstBlip momentum badge for ${repo.full_name}`}
+                  height={20}
+                  className="h-5"
+                />
+                <div
+                  role="group"
+                  aria-label="Badge style"
+                  className="inline-flex border border-border"
+                >
+                  {(
+                    [
+                      ["Dark", false],
+                      ["Flat", true],
+                    ] as const
+                  ).map(([label, value]) => (
+                    <button
+                      key={label}
+                      type="button"
+                      aria-pressed={flat === value}
+                      onClick={() => setFlat(value)}
+                      className={`label-mono px-3 py-1.5 ${flat === value ? "bg-signal text-primary-foreground" : "text-foreground/80 hover:text-signal"}`}
+                    >
                       {label}
                     </button>
                   ))}
                 </div>
               </div>
-              <code className="mt-3 block break-all font-mono text-xs text-muted-foreground">{markdown}</code>
+              <code className="mt-3 block break-all font-mono text-xs text-muted-foreground">
+                {markdown}
+              </code>
               <button
                 type="button"
                 onClick={() => {
-                  void navigator.clipboard.writeText(markdown).then(() => toast("Badge markdown copied"));
+                  void navigator.clipboard
+                    .writeText(markdown)
+                    .then(() => toast("Badge markdown copied"));
                 }}
                 className="btn-ghost mt-3 gap-2"
               >
@@ -564,38 +1002,72 @@ function RepoPage() {
 
       <Group id="rivals" title="Rivals" hint="Same sector, side by side">
         {!rival ? (
-          <StateBox>No sector rivals: this repository was pulled in on demand and isn't assigned to a sector yet.</StateBox>
+          <StateBox>
+            No sector rivals: this repository was pulled in on demand and isn't assigned to a sector
+            yet.
+          </StateBox>
         ) : (
           <SwipeRow>
-            <Panel docs="compare" docsLabel="How verdicts are picked" title="Fight card · vs top sector rival" note="Rival = the repo in the same sector with the most stars per day. ≈ estimates never win a row.">
+            <Panel
+              docs="compare"
+              docsLabel="How verdicts are picked"
+              title="Fight card · vs top sector rival"
+              note="Rival = the repo in the same sector with the most stars per day. ≈ estimates never win a row."
+            >
               <div className={T.wrap} tabIndex={0} role="region" aria-label="Fight card table">
                 <table className={T.table}>
                   <thead className={T.head}>
                     <tr className={T.headRow}>
-                      <th scope="col" className={T.th}>Metric</th>
-                      <th scope="col" className={`${T.thNum} max-w-28 truncate`}>{repo.name}</th>
-                      <th scope="col" className={`${T.thNum} max-w-28 truncate`}>{rival.name}</th>
+                      <th scope="col" className={T.th}>
+                        Metric
+                      </th>
+                      <th scope="col" className={`${T.thNum} max-w-28 truncate`}>
+                        {repo.name}
+                      </th>
+                      <th scope="col" className={`${T.thNum} max-w-28 truncate`}>
+                        {rival.name}
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
                     {fight.map(([label, mine, theirs, iWin, theyWin]) => (
                       <tr key={label} className={T.row}>
-                        <th scope="row" className={T.th}>{label}</th>
-                        <td className={`${T.tdNum} ${iWin ? "font-bold text-signal" : ""}`}>{mine}</td>
-                        <td className={`${T.tdNum} ${theyWin ? "font-bold text-hot" : ""}`}>{theirs}</td>
+                        <th scope="row" className={T.th}>
+                          {label}
+                        </th>
+                        <td className={`${T.tdNum} ${iWin ? "font-bold text-signal" : ""}`}>
+                          {mine}
+                        </td>
+                        <td className={`${T.tdNum} ${theyWin ? "font-bold text-hot" : ""}`}>
+                          {theirs}
+                        </td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
-                <Link to="/compare" search={{ a: repo.full_name, b: rival.full_name }} className="btn-ghost">Open full compare</Link>
-                <Link to="/repo/$owner/$name" params={{ owner: rival.owner, name: rival.name }} className="btn-ghost">Rival dossier</Link>
+                <Link
+                  to="/compare"
+                  search={{ a: repo.full_name, b: rival.full_name }}
+                  className="btn-ghost"
+                >
+                  Open full compare
+                </Link>
+                <Link
+                  to="/repo/$owner/$name"
+                  params={{ owner: rival.owner, name: rival.name }}
+                  className="btn-ghost"
+                >
+                  Rival dossier
+                </Link>
               </div>
             </Panel>
             <Panel title={`Trending alternatives · ${repo.sector ?? "same sector"}`}>
               <div className="border border-border">
-                {repo.alternatives.map((r) => <RepoLine key={r.id} repo={r} />)}
+                {repo.alternatives.map((r) => (
+                  <RepoLine key={r.id} repo={r} />
+                ))}
               </div>
             </Panel>
           </SwipeRow>
@@ -605,7 +1077,11 @@ function RepoPage() {
       <Group id="community" title="Community" hint="What people who use it say">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
           <CommunitySignals fullName={repo.full_name} />
-          <Discussion room={repoRoom(repo.full_name)} title="Discussion" intro={`Using ${repo.name}? Share what you've found: wins, gotchas, alternatives.`} />
+          <Discussion
+            room={repoRoom(repo.full_name)}
+            title="Discussion"
+            intro={`Using ${repo.name}? Share what you've found: wins, gotchas, alternatives.`}
+          />
         </div>
       </Group>
     </div>

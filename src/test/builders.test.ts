@@ -18,12 +18,28 @@ describe("rising builders", () => {
 });
 
 describe("builder moves", () => {
-  const base = { followers: 5000, isOwner: false, commits: 4, firstCommitAt: now - 3 * DAY, reachesBack: true, repoCreatedAt: now - 400 * DAY, now };
+  const base = {
+    followers: 5000,
+    isOwner: false,
+    commits: 4,
+    firstCommitAt: now - 3 * DAY,
+    reachesBack: true,
+    repoCreatedAt: now - 400 * DAY,
+    now,
+  };
   it("flags a notable builder's first commits to an existing repo as joined", () => {
     expect(builderMove(base)).toBe("joined");
   });
   it("flags a notable builder on a repo under 30 days old as started", () => {
-    expect(builderMove({ ...base, isOwner: true, commits: 0, firstCommitAt: null, repoCreatedAt: now - 10 * DAY })).toBe("started");
+    expect(
+      builderMove({
+        ...base,
+        isOwner: true,
+        commits: 0,
+        firstCommitAt: null,
+        repoCreatedAt: now - 10 * DAY,
+      }),
+    ).toBe("started");
   });
   it("ignores builders under 1,000 followers, long-time contributors and short commit samples", () => {
     expect(builderMove({ ...base, followers: 999 })).toBeNull();
@@ -32,9 +48,23 @@ describe("builder moves", () => {
     expect(builderMove({ ...base, followers: null })).toBeNull();
   });
   it("feeds the Early Signal's notable-builders part", () => {
-    const input = { stars: 100, forks: 10, s1: null, s7: null, f1: null, f7: null, days: 8, pushedAt: null, commits7d: null, now };
+    const input = {
+      stars: 100,
+      forks: 10,
+      s1: null,
+      s7: null,
+      f1: null,
+      f7: null,
+      days: 8,
+      pushedAt: null,
+      commits7d: null,
+      now,
+    };
     expect(earlyParts({ ...input, ext: { moves: 3 } }).parts.notable).toBe(1);
-    expect(earlyParts({ ...input, ext: { notable: { count: 1, sampled: 10, names: [] }, moves: 1 } }).parts.notable).toBeCloseTo(2 / 3);
+    expect(
+      earlyParts({ ...input, ext: { notable: { count: 1, sampled: 10, names: [] }, moves: 1 } })
+        .parts.notable,
+    ).toBeCloseTo(2 / 3);
     expect(earlyParts({ ...input, ext: {} }).parts.notable).toBeNull();
   });
 });
@@ -66,7 +96,8 @@ describe("graph layout", () => {
       expect(p.y).toBeGreaterThanOrEqual(28);
       expect(p.y).toBeLessThanOrEqual(612);
     }
-    const dist = (x: string, y: string) => Math.hypot(one.get(x)!.x - one.get(y)!.x, one.get(x)!.y - one.get(y)!.y);
+    const dist = (x: string, y: string) =>
+      Math.hypot(one.get(x)!.x - one.get(y)!.x, one.get(x)!.y - one.get(y)!.y);
     expect(dist("a", "b")).toBeLessThan(dist("c", "d"));
   });
 });

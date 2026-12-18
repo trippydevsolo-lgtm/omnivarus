@@ -12,21 +12,44 @@ const DIRECTION = {
   new: { icon: null, text: "First scored reading" },
 } as const;
 
-export function EarlyPanel({ repo, parts }: {
-  repo: { early_score: number | null; early_prev: number | null; early_days: number; early_conf: number | null };
+export function EarlyPanel({
+  repo,
+  parts,
+}: {
+  repo: {
+    early_score: number | null;
+    early_prev: number | null;
+    early_days: number;
+    early_conf: number | null;
+  };
   parts: Parts | null;
 }) {
   const view = earlyView(repo);
   const d = view.state === "ready" ? DIRECTION[view.direction] : null;
   return (
-    <Panel title="Early Signal" info="early" note="A signal, not advice. Signals without evidence are left out of the score, not counted as zero.">
+    <Panel
+      title="Early Signal"
+      info="early"
+      note="A signal, not advice. Signals without evidence are left out of the score, not counted as zero."
+    >
       {view.state === "warming" ? (
         <StateBox kind="warming">
-          Warming up — day {view.day + 1} of {WARMUP_DAYS}. The score appears once FirstBlip has a week of readings for this repo.
+          Warming up — day {view.day + 1} of {WARMUP_DAYS}. The score appears once FirstBlip has a
+          week of readings for this repo.
         </StateBox>
       ) : (
-        <div className={cn("grid grid-cols-[auto_minmax(0,1fr)] items-center gap-6 border bg-background p-5", view.band === "Strong" ? "border-signal glow-signal" : "border-border")}>
-          <p className={cn("num text-6xl leading-none", view.band === "Strong" ? "text-signal" : "text-foreground")}>
+        <div
+          className={cn(
+            "grid grid-cols-[auto_minmax(0,1fr)] items-center gap-6 border bg-background p-5",
+            view.band === "Strong" ? "border-signal glow-signal" : "border-border",
+          )}
+        >
+          <p
+            className={cn(
+              "num text-6xl leading-none",
+              view.band === "Strong" ? "text-signal" : "text-foreground",
+            )}
+          >
             {view.score}
             <span className="text-xl text-muted-foreground">/100</span>
           </p>
@@ -42,19 +65,34 @@ export function EarlyPanel({ repo, parts }: {
           </div>
         </div>
       )}
-      <p className="label-mono mt-5 text-muted-foreground">{view.state === "warming" ? "Evidence so far" : "What the score is made of"}</p>
+      <p className="label-mono mt-5 text-muted-foreground">
+        {view.state === "warming" ? "Evidence so far" : "What the score is made of"}
+      </p>
       <ul className="mt-2 divide-y divide-border border border-border">
         {PARTS.map((p) => {
           const v = parts ? parts[p.key] : null;
           return (
-            <li key={p.key} className="grid grid-cols-[minmax(0,1fr)_5rem_4.5rem] items-center gap-3 bg-background px-4 py-2.5 sm:grid-cols-[minmax(0,1fr)_8rem_4.5rem]">
+            <li
+              key={p.key}
+              className="grid grid-cols-[minmax(0,1fr)_5rem_4.5rem] items-center gap-3 bg-background px-4 py-2.5 sm:grid-cols-[minmax(0,1fr)_8rem_4.5rem]"
+            >
               <span className="min-w-0 text-sm">
                 {p.label} <span className="label-mono text-muted-foreground">· {p.weight}</span>
               </span>
               <span className="h-2 bg-muted" aria-hidden="true">
-                {v !== null ? <span className="block h-full bg-signal" style={{ width: `${Math.round(v * 100)}%` }} /> : null}
+                {v !== null ? (
+                  <span
+                    className="block h-full bg-signal"
+                    style={{ width: `${Math.round(v * 100)}%` }}
+                  />
+                ) : null}
               </span>
-              <span className={cn("text-right font-mono text-xs tabular-nums", v === null && "text-muted-foreground")}>
+              <span
+                className={cn(
+                  "text-right font-mono text-xs tabular-nums",
+                  v === null && "text-muted-foreground",
+                )}
+              >
                 {v === null ? "No data yet" : `${Math.round(v * 100)}%`}
               </span>
             </li>

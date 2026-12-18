@@ -23,11 +23,19 @@ export function Discussion({ room, title, intro }: { room: string; title: string
   const [confirming, setConfirming] = useState<string | null>(null);
   const key = ["community", "room", room];
 
-  const { data: messages, isPending, isError, dataUpdatedAt } = useQuery({
+  const {
+    data: messages,
+    isPending,
+    isError,
+    dataUpdatedAt,
+  } = useQuery({
     queryKey: key,
     queryFn: async () => {
       // The table itself is private; this feed returns only the public parts of each post.
-      const { data, error } = await supabase.rpc("room_messages", { room_name: room, max_rows: 50 });
+      const { data, error } = await supabase.rpc("room_messages", {
+        room_name: room,
+        max_rows: 50,
+      });
       if (error) throw error;
       return data;
     },
@@ -80,7 +88,10 @@ export function Discussion({ room, title, intro }: { room: string; title: string
           <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{intro}</p>
         </div>
         <p className="label-mono flex items-center gap-2 text-muted-foreground" aria-live="polite">
-          <span aria-hidden="true" className="size-1.5 animate-pulse bg-signal motion-reduce:animate-none" />
+          <span
+            aria-hidden="true"
+            className="size-1.5 animate-pulse bg-signal motion-reduce:animate-none"
+          />
           {isPending
             ? "Tuning in"
             : `${messages?.length ?? 0} ${messages?.length === 1 ? "post" : "posts"} · ${people} ${people === 1 ? "person" : "people"}${last ? ` · last ${timeAgo(last, now)}` : ""}`}
@@ -95,7 +106,9 @@ export function Discussion({ room, title, intro }: { room: string; title: string
             submit();
           }}
         >
-          <label htmlFor={`post-${room}`} className="sr-only">Your message</label>
+          <label htmlFor={`post-${room}`} className="sr-only">
+            Your message
+          </label>
           <textarea
             id={`post-${room}`}
             value={body}
@@ -129,7 +142,9 @@ export function Discussion({ room, title, intro }: { room: string; title: string
       ) : (
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border border-dashed border-border p-4 text-sm text-muted-foreground">
           <span>Reading is open to everyone. Sign in to join the conversation.</span>
-          <Link to="/auth" className="btn-line">Sign in to post</Link>
+          <Link to="/auth" className="btn-line">
+            Sign in to post
+          </Link>
         </div>
       )}
 
@@ -143,11 +158,25 @@ export function Discussion({ room, title, intro }: { room: string; title: string
         ) : (
           <ol className="divide-y divide-border border-y border-border">
             {messages.map((m) => (
-              <li key={m.id} className={`grid grid-cols-[auto_minmax(0,1fr)_auto] gap-3 py-4 ${m.mine ? "border-l-2 border-l-signal pl-3" : ""}`}>
+              <li
+                key={m.id}
+                className={`grid grid-cols-[auto_minmax(0,1fr)_auto] gap-3 py-4 ${m.mine ? "border-l-2 border-l-signal pl-3" : ""}`}
+              >
                 {m.author_avatar ? (
-                  <img src={m.author_avatar} alt="" width={32} height={32} loading="lazy" referrerPolicy="no-referrer" className="size-8 shrink-0 border border-border" />
+                  <img
+                    src={m.author_avatar}
+                    alt=""
+                    width={32}
+                    height={32}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className="size-8 shrink-0 border border-border"
+                  />
                 ) : (
-                  <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center border border-border font-mono text-xs text-signal">
+                  <span
+                    aria-hidden="true"
+                    className="flex size-8 shrink-0 items-center justify-center border border-border font-mono text-xs text-signal"
+                  >
                     {m.author_name.slice(0, 1).toUpperCase()}
                   </span>
                 )}
@@ -155,9 +184,13 @@ export function Discussion({ room, title, intro }: { room: string; title: string
                   <p className="label-mono truncate text-muted-foreground">
                     <span className="text-foreground">{m.author_name}</span>
                     {m.mine ? <span className="text-signal"> · you</span> : null} ·{" "}
-                    <time dateTime={m.created_at} title={new Date(m.created_at).toUTCString()}>{timeAgo(m.created_at, now)}</time>
+                    <time dateTime={m.created_at} title={new Date(m.created_at).toUTCString()}>
+                      {timeAgo(m.created_at, now)}
+                    </time>
                   </p>
-                  <p className="mt-1 whitespace-pre-wrap break-words text-sm leading-relaxed">{m.body}</p>
+                  <p className="mt-1 whitespace-pre-wrap break-words text-sm leading-relaxed">
+                    {m.body}
+                  </p>
                 </div>
                 {user && m.mine ? (
                   confirming === m.id ? (
@@ -170,7 +203,11 @@ export function Discussion({ room, title, intro }: { room: string; title: string
                       >
                         {remove.isPending ? "Deleting…" : "Delete"}
                       </button>
-                      <button type="button" onClick={() => setConfirming(null)} className="label-mono px-2 py-1 text-muted-foreground hover:text-foreground">
+                      <button
+                        type="button"
+                        onClick={() => setConfirming(null)}
+                        className="label-mono px-2 py-1 text-muted-foreground hover:text-foreground"
+                      >
                         Keep
                       </button>
                     </span>
@@ -223,7 +260,11 @@ export function CommunitySignals({ fullName }: { fullName: string }) {
     queryKey: mineKey,
     enabled: user !== null,
     queryFn: async () => {
-      const { data, error } = await supabase.from("repo_votes").select("kind").eq("full_name", name).eq("day", today);
+      const { data, error } = await supabase
+        .from("repo_votes")
+        .select("kind")
+        .eq("full_name", name)
+        .eq("day", today);
       if (error) throw error;
       return data.map((v) => v.kind);
     },
@@ -232,13 +273,22 @@ export function CommunitySignals({ fullName }: { fullName: string }) {
   const toggle = useMutation({
     mutationFn: async (kind: string) => {
       const res = mine?.includes(kind)
-        ? await supabase.from("repo_votes").delete().eq("full_name", name).eq("kind", kind).eq("day", today)
+        ? await supabase
+            .from("repo_votes")
+            .delete()
+            .eq("full_name", name)
+            .eq("kind", kind)
+            .eq("day", today)
         : await supabase.from("repo_votes").insert({ full_name: name, kind });
       if (res.error) throw res.error;
     },
     onSuccess: () => void qc.invalidateQueries({ queryKey: countsKey }),
     onError: (error) =>
-      toast(error.message.includes("Daily vote cap") ? "You've used today's 10 votes." : "That vote didn't register. Try again."),
+      toast(
+        error.message.includes("Daily vote cap")
+          ? "You've used today's 10 votes."
+          : "That vote didn't register. Try again.",
+      ),
   });
 
   return (
@@ -255,12 +305,20 @@ export function CommunitySignals({ fullName }: { fullName: string }) {
                 disabled={!user || toggle.isPending}
                 aria-pressed={on}
                 onClick={() => toggle.mutate(kind)}
-                title={user ? (on ? `You voted ${label} today. Press to take it back.` : `Vote ${label}`) : "Sign in to vote"}
+                title={
+                  user
+                    ? on
+                      ? `You voted ${label} today. Press to take it back.`
+                      : `Vote ${label}`
+                    : "Sign in to vote"
+                }
                 className={`block h-full w-full p-4 text-left transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:hover:bg-background ${on ? "bg-signal/10 text-signal shadow-[inset_0_-2px_0_var(--color-signal)]" : ""}`}
               >
                 <span className="num block text-2xl">{votes}</span>
                 <span className="label-mono text-muted-foreground">{label}</span>
-                <span className={`label-mono mt-1 block text-[0.65rem] ${on ? "text-signal" : "text-muted-foreground/70"}`}>
+                <span
+                  className={`label-mono mt-1 block text-[0.65rem] ${on ? "text-signal" : "text-muted-foreground/70"}`}
+                >
                   {!user ? "Sign in" : on ? "✓ Your vote" : "+ Vote"}
                 </span>
               </button>
@@ -269,8 +327,17 @@ export function CommunitySignals({ fullName }: { fullName: string }) {
         })}
       </ul>
       <p className="mt-2 text-xs text-muted-foreground">
-        Self-reported by signed-in visitors, not measured data. One vote per repo and kind per day, 10 votes a day.
-        {user ? null : <> <Link to="/auth" className="text-signal underline underline-offset-4">Sign in</Link> to vote.</>}
+        Self-reported by signed-in visitors, not measured data. One vote per repo and kind per day,
+        10 votes a day.
+        {user ? null : (
+          <>
+            {" "}
+            <Link to="/auth" className="text-signal underline underline-offset-4">
+              Sign in
+            </Link>{" "}
+            to vote.
+          </>
+        )}
       </p>
     </section>
   );

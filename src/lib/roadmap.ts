@@ -15,7 +15,11 @@ export type RoadmapItem = {
 
 export type Phase = { id: string; name: string; when: string; aim: string; items: RoadmapItem[] };
 
-export const STATUS_LABEL: Record<ItemStatus, string> = { shipped: "Shipped", progress: "In progress", planned: "Planned" };
+export const STATUS_LABEL: Record<ItemStatus, string> = {
+  shipped: "Shipped",
+  progress: "In progress",
+  planned: "Planned",
+};
 
 export const PHASES: Phase[] = [
   {
@@ -24,13 +28,55 @@ export const PHASES: Phase[] = [
     when: "Now to 6 months",
     aim: "Make the signals trustworthy and the site fast.",
     items: [
-      { id: "malware-guard", title: "Malware guard", text: "Warns about repos that look like malware bait and keeps them out of rankings and calls. Built; not yet seen firing on a real repo.", match: ["malware guard", "malware warning", "flag malware", "scam repos", "fake repos"], status: "progress" },
-      { id: "home-hit-rate", title: "Hit rate on the home page", text: "The Called it hit rate at 7 and 30 days, with the number of checked calls.", match: ["hit rate", "track record home", "accuracy home page"], status: "shipped" },
-      { id: "disclosure-rule", title: "Security disclosure rule", text: "Public pages show grades and counts only, never file paths, exploit details or secrets.", match: ["disclosure rule", "disclosure policy", "responsible disclosure"], status: "shipped" },
-      { id: "speed-pass", title: "Speed pass", text: "Faster first load and lighter pages, measured before and after.", match: ["faster loading", "page speed", "performance", "slow site", "load time"], status: "planned" },
-      { id: "share-images", title: "Share images", text: "A picture for every page you share. Compare has one today; dossiers and calls are planned.", match: ["share image", "share card", "social image", "preview image", "og image"], status: "planned" },
-      { id: "legal-details", title: "Legal details", text: "Terms, Privacy, Cookies and Disclaimer are live; the operator name and governing law are planned.", match: ["legal pages", "terms privacy", "governing law", "imprint"], status: "planned" },
-      { id: "hourly-readings", title: "Verified hourly readings", text: "Star and fork readings taken every hour without visitors. Scheduled; running on its own is not yet confirmed.", match: ["hourly readings", "hourly updates", "automatic readings", "scheduled readings"], status: "progress" },
+      {
+        id: "malware-guard",
+        title: "Malware guard",
+        text: "Warns about repos that look like malware bait and keeps them out of rankings and calls. Built; not yet seen firing on a real repo.",
+        match: ["malware guard", "malware warning", "flag malware", "scam repos", "fake repos"],
+        status: "progress",
+      },
+      {
+        id: "home-hit-rate",
+        title: "Hit rate on the home page",
+        text: "The Called it hit rate at 7 and 30 days, with the number of checked calls.",
+        match: ["hit rate", "track record home", "accuracy home page"],
+        status: "shipped",
+      },
+      {
+        id: "disclosure-rule",
+        title: "Security disclosure rule",
+        text: "Public pages show grades and counts only, never file paths, exploit details or secrets.",
+        match: ["disclosure rule", "disclosure policy", "responsible disclosure"],
+        status: "shipped",
+      },
+      {
+        id: "speed-pass",
+        title: "Speed pass",
+        text: "Faster first load and lighter pages, measured before and after.",
+        match: ["faster loading", "page speed", "performance", "slow site", "load time"],
+        status: "planned",
+      },
+      {
+        id: "share-images",
+        title: "Share images",
+        text: "A picture for every page you share. Compare has one today; dossiers and calls are planned.",
+        match: ["share image", "share card", "social image", "preview image", "og image"],
+        status: "planned",
+      },
+      {
+        id: "legal-details",
+        title: "Legal details",
+        text: "Terms, Privacy, Cookies and Disclaimer are live; the operator name and governing law are planned.",
+        match: ["legal pages", "terms privacy", "governing law", "imprint"],
+        status: "planned",
+      },
+      {
+        id: "hourly-readings",
+        title: "Verified hourly readings",
+        text: "Star and fork readings taken every hour without visitors. Scheduled; running on its own is not yet confirmed.",
+        match: ["hourly readings", "hourly updates", "automatic readings", "scheduled readings"],
+        status: "progress",
+      },
     ],
   },
   {
@@ -39,11 +85,55 @@ export const PHASES: Phase[] = [
     when: "6 to 18 months",
     aim: "Let others build on FirstBlip and check its work.",
     items: [
-      { id: "public-api", title: "Free public API", text: "Read signals, scores and calls from your own tools.", match: ["public api", "rest api", "api access", "json api", "developer api"], status: "planned" },
-      { id: "badges-widgets", title: "Badges and widgets", text: "More README badges and small embeds for sites and docs.", match: ["badge", "badges", "widget", "widgets", "embed"], status: "planned" },
-      { id: "report-cards", title: "Monthly report cards", text: "A monthly public summary of calls, hits and misses.", match: ["report card", "monthly report", "monthly summary", "monthly recap"], status: "planned" },
-      { id: "owner-verification", title: "Owner verification", text: "Repo owners prove ownership with GitHub sign-in and see their full findings.", match: ["owner verification", "verify owner", "verified owner", "github sign in", "github login", "claim repo"], status: "planned" },
-      { id: "translations", title: "Translations", text: "FirstBlip in more languages.", match: ["translation", "translations", "translate", "other languages", "localization", "localisation"], status: "planned" },
+      {
+        id: "public-api",
+        title: "Free public API",
+        text: "Read signals, scores and calls from your own tools.",
+        match: ["public api", "rest api", "api access", "json api", "developer api"],
+        status: "planned",
+      },
+      {
+        id: "badges-widgets",
+        title: "Badges and widgets",
+        text: "More README badges and small embeds for sites and docs.",
+        match: ["badge", "badges", "widget", "widgets", "embed"],
+        status: "planned",
+      },
+      {
+        id: "report-cards",
+        title: "Monthly report cards",
+        text: "A monthly public summary of calls, hits and misses.",
+        match: ["report card", "monthly report", "monthly summary", "monthly recap"],
+        status: "planned",
+      },
+      {
+        id: "owner-verification",
+        title: "Owner verification",
+        text: "Repo owners prove ownership with GitHub sign-in and see their full findings.",
+        match: [
+          "owner verification",
+          "verify owner",
+          "verified owner",
+          "github sign in",
+          "github login",
+          "claim repo",
+        ],
+        status: "planned",
+      },
+      {
+        id: "translations",
+        title: "Translations",
+        text: "FirstBlip in more languages.",
+        match: [
+          "translation",
+          "translations",
+          "translate",
+          "other languages",
+          "localization",
+          "localisation",
+        ],
+        status: "planned",
+      },
     ],
   },
   {
@@ -52,9 +142,34 @@ export const PHASES: Phase[] = [
     when: "18 months to 3 years",
     aim: "Useful to a whole engineering team, not only one person.",
     items: [
-      { id: "team-tools", title: "Team tools", text: "Shared watchlists, notes and reviews for a team.", match: ["team tools", "team watchlist", "shared watchlist", "team workspace", "organisation account", "organization account"], status: "planned" },
-      { id: "github-app", title: "GitHub App", text: "Install FirstBlip on your organisation to check the repos you depend on.", match: ["github app", "github integration", "github action"], status: "planned" },
-      { id: "chat-alerts", title: "Slack and Discord alerts", text: "A message when a watched repo breaks out or gets flagged.", match: ["slack", "discord", "chat alerts", "slack alerts", "discord bot"], status: "planned" },
+      {
+        id: "team-tools",
+        title: "Team tools",
+        text: "Shared watchlists, notes and reviews for a team.",
+        match: [
+          "team tools",
+          "team watchlist",
+          "shared watchlist",
+          "team workspace",
+          "organisation account",
+          "organization account",
+        ],
+        status: "planned",
+      },
+      {
+        id: "github-app",
+        title: "GitHub App",
+        text: "Install FirstBlip on your organisation to check the repos you depend on.",
+        match: ["github app", "github integration", "github action"],
+        status: "planned",
+      },
+      {
+        id: "chat-alerts",
+        title: "Slack and Discord alerts",
+        text: "A message when a watched repo breaks out or gets flagged.",
+        match: ["slack", "discord", "chat alerts", "slack alerts", "discord bot"],
+        status: "planned",
+      },
     ],
   },
   {
@@ -63,9 +178,34 @@ export const PHASES: Phase[] = [
     when: "3 to 6 years",
     aim: "The place people cite for open-source momentum and Q-Day readiness.",
     items: [
-      { id: "qday-tracker", title: "Q-Day migration tracker", text: "Follow how the ecosystem moves to post-quantum cryptography over time.", match: ["migration tracker", "q-day tracker", "qday tracker", "post-quantum migration", "pqc migration", "quantum migration"], status: "planned" },
-      { id: "research-reports", title: "Research reports", text: "Long-form studies built on FirstBlip's history.", match: ["research report", "research reports", "whitepaper", "annual report", "study"], status: "planned" },
-      { id: "security-feeds", title: "Security feeds", text: "Machine-readable feeds of flags and readiness grades.", match: ["security feed", "security feeds", "rss feed", "flag feed", "threat feed"], status: "planned" },
+      {
+        id: "qday-tracker",
+        title: "Q-Day migration tracker",
+        text: "Follow how the ecosystem moves to post-quantum cryptography over time.",
+        match: [
+          "migration tracker",
+          "q-day tracker",
+          "qday tracker",
+          "post-quantum migration",
+          "pqc migration",
+          "quantum migration",
+        ],
+        status: "planned",
+      },
+      {
+        id: "research-reports",
+        title: "Research reports",
+        text: "Long-form studies built on FirstBlip's history.",
+        match: ["research report", "research reports", "whitepaper", "annual report", "study"],
+        status: "planned",
+      },
+      {
+        id: "security-feeds",
+        title: "Security feeds",
+        text: "Machine-readable feeds of flags and readiness grades.",
+        match: ["security feed", "security feeds", "rss feed", "flag feed", "threat feed"],
+        status: "planned",
+      },
     ],
   },
   {
@@ -74,30 +214,177 @@ export const PHASES: Phase[] = [
     when: "6 to 10 years",
     aim: "Outlast its founder.",
     items: [
-      { id: "data-licensing", title: "Data licensing", text: "License the history to researchers and companies.", match: ["data licensing", "license data", "licence data", "buy data", "dataset"], status: "planned" },
-      { id: "standards-work", title: "Standards work", text: "Contribute the methods to open standards bodies.", match: ["standards work", "standards body", "open standard"], status: "planned" },
-      { id: "open-data-foundation", title: "Open-data foundation", text: "A foundation that keeps the data open and independent.", match: ["foundation", "open data", "non-profit", "nonprofit"], status: "planned" },
+      {
+        id: "data-licensing",
+        title: "Data licensing",
+        text: "License the history to researchers and companies.",
+        match: ["data licensing", "license data", "licence data", "buy data", "dataset"],
+        status: "planned",
+      },
+      {
+        id: "standards-work",
+        title: "Standards work",
+        text: "Contribute the methods to open standards bodies.",
+        match: ["standards work", "standards body", "open standard"],
+        status: "planned",
+      },
+      {
+        id: "open-data-foundation",
+        title: "Open-data foundation",
+        text: "A foundation that keeps the data open and independent.",
+        match: ["foundation", "open data", "non-profit", "nonprofit"],
+        status: "planned",
+      },
     ],
   },
 ];
 
 /** Ideas that need funding and a team. Not promises. */
 export const IDEAS: RoadmapItem[] = [
-  { id: "dependency-health", title: "Dependency health checks", text: "A health reading for everything a project depends on.", match: ["dependency health", "dependency check", "dependencies check", "outdated dependencies", "dependency scan"] },
-  { id: "ci-guard", title: "CI guard", text: "Fail a build when a new dependency is flagged or cooling fast.", match: ["ci guard", "ci check", "continuous integration", "pipeline check", "build check", "pull request check"] },
-  { id: "approved-list", title: "Approved open-source list", text: "A company's own list of vetted repos, kept up to date.", match: ["approved list", "allow list", "allowlist", "vetted list", "approved open source"] },
-  { id: "qday-tracker-idea", title: "Q-Day migration tracker", text: "Track a codebase's own move to post-quantum cryptography.", match: ["migration tracker", "track migration", "pqc tracker"] },
-  { id: "alerts-webhooks", title: "Alerts and webhooks", text: "Email, push or webhook when something you watch changes.", match: ["alerts", "alert", "webhook", "webhooks", "notifications", "notification", "email alerts", "notify me"] },
-  { id: "tickets", title: "Findings to tickets", text: "Send findings to Jira, Linear or GitHub Issues.", match: ["jira", "linear", "github issues", "ticket", "tickets", "issue tracker"] },
-  { id: "malware-feed", title: "Malware intelligence feed", text: "A feed of flagged repos for security teams.", match: ["malware feed", "malware intelligence", "intelligence feed", "threat intelligence"] },
-  { id: "owner-portal", title: "Verified owner portal", text: "A private area for repo owners with their full findings.", match: ["owner portal", "owner dashboard", "maintainer dashboard", "maintainer portal"] },
-  { id: "security-reviews", title: "Security reviews", text: "Human-led reviews on top of the automatic first pass.", match: ["security review", "security reviews", "security audit", "manual audit", "code audit"] },
-  { id: "scout-pipeline", title: "Scout pipeline", text: "Tools for investors and hiring teams to follow rising builders.", match: ["scout", "scouting", "deal flow", "investor tools", "talent pipeline", "recruiting"] },
-  { id: "evaluation-reports", title: "Evaluation reports", text: "A printable report comparing options before you adopt one.", match: ["evaluation report", "evaluation reports", "pdf report", "export report", "due diligence"] },
-  { id: "data-licensing-idea", title: "Data licensing", text: "Bulk access to readings and calls.", match: ["bulk data", "data export", "data dump", "csv export"] },
-  { id: "multilingual", title: "Multilingual UI", text: "The whole interface in several languages.", match: ["multilingual", "multi-language", "language switcher", "spanish", "french", "german", "portuguese", "japanese", "hindi"] },
-  { id: "newbie-assistant", title: "Newbie assistant", text: "A guide that explains a repo to someone new to open source.", match: ["newbie", "beginner", "beginners", "assistant", "chatbot", "explain repo", "onboarding guide"] },
-  { id: "public-stats", title: "Public stats and bug board", text: "Open usage numbers and a public list of known bugs.", match: ["public stats", "usage stats", "bug board", "bug tracker", "known bugs", "status page", "changelog"] },
+  {
+    id: "dependency-health",
+    title: "Dependency health checks",
+    text: "A health reading for everything a project depends on.",
+    match: [
+      "dependency health",
+      "dependency check",
+      "dependencies check",
+      "outdated dependencies",
+      "dependency scan",
+    ],
+  },
+  {
+    id: "ci-guard",
+    title: "CI guard",
+    text: "Fail a build when a new dependency is flagged or cooling fast.",
+    match: [
+      "ci guard",
+      "ci check",
+      "continuous integration",
+      "pipeline check",
+      "build check",
+      "pull request check",
+    ],
+  },
+  {
+    id: "approved-list",
+    title: "Approved open-source list",
+    text: "A company's own list of vetted repos, kept up to date.",
+    match: ["approved list", "allow list", "allowlist", "vetted list", "approved open source"],
+  },
+  {
+    id: "qday-tracker-idea",
+    title: "Q-Day migration tracker",
+    text: "Track a codebase's own move to post-quantum cryptography.",
+    match: ["migration tracker", "track migration", "pqc tracker"],
+  },
+  {
+    id: "alerts-webhooks",
+    title: "Alerts and webhooks",
+    text: "Email, push or webhook when something you watch changes.",
+    match: [
+      "alerts",
+      "alert",
+      "webhook",
+      "webhooks",
+      "notifications",
+      "notification",
+      "email alerts",
+      "notify me",
+    ],
+  },
+  {
+    id: "tickets",
+    title: "Findings to tickets",
+    text: "Send findings to Jira, Linear or GitHub Issues.",
+    match: ["jira", "linear", "github issues", "ticket", "tickets", "issue tracker"],
+  },
+  {
+    id: "malware-feed",
+    title: "Malware intelligence feed",
+    text: "A feed of flagged repos for security teams.",
+    match: ["malware feed", "malware intelligence", "intelligence feed", "threat intelligence"],
+  },
+  {
+    id: "owner-portal",
+    title: "Verified owner portal",
+    text: "A private area for repo owners with their full findings.",
+    match: ["owner portal", "owner dashboard", "maintainer dashboard", "maintainer portal"],
+  },
+  {
+    id: "security-reviews",
+    title: "Security reviews",
+    text: "Human-led reviews on top of the automatic first pass.",
+    match: ["security review", "security reviews", "security audit", "manual audit", "code audit"],
+  },
+  {
+    id: "scout-pipeline",
+    title: "Scout pipeline",
+    text: "Tools for investors and hiring teams to follow rising builders.",
+    match: ["scout", "scouting", "deal flow", "investor tools", "talent pipeline", "recruiting"],
+  },
+  {
+    id: "evaluation-reports",
+    title: "Evaluation reports",
+    text: "A printable report comparing options before you adopt one.",
+    match: [
+      "evaluation report",
+      "evaluation reports",
+      "pdf report",
+      "export report",
+      "due diligence",
+    ],
+  },
+  {
+    id: "data-licensing-idea",
+    title: "Data licensing",
+    text: "Bulk access to readings and calls.",
+    match: ["bulk data", "data export", "data dump", "csv export"],
+  },
+  {
+    id: "multilingual",
+    title: "Multilingual UI",
+    text: "The whole interface in several languages.",
+    match: [
+      "multilingual",
+      "multi-language",
+      "language switcher",
+      "spanish",
+      "french",
+      "german",
+      "portuguese",
+      "japanese",
+      "hindi",
+    ],
+  },
+  {
+    id: "newbie-assistant",
+    title: "Newbie assistant",
+    text: "A guide that explains a repo to someone new to open source.",
+    match: [
+      "newbie",
+      "beginner",
+      "beginners",
+      "assistant",
+      "chatbot",
+      "explain repo",
+      "onboarding guide",
+    ],
+  },
+  {
+    id: "public-stats",
+    title: "Public stats and bug board",
+    text: "Open usage numbers and a public list of known bugs.",
+    match: [
+      "public stats",
+      "usage stats",
+      "bug board",
+      "bug tracker",
+      "known bugs",
+      "status page",
+      "changelog",
+    ],
+  },
 ];
 
 export const ALL_ITEMS: (RoadmapItem & { where: "main" | "future" })[] = [
@@ -129,7 +416,9 @@ export const HOUSE_RULES: { id: string; reason: string; test: RegExp[] }[] = [
   {
     id: "malware-flags",
     reason: "Malware flags can't be removed, hidden or switched off on request.",
-    test: [/\b(remove|hide|hiding|disable|delete|suppress|bypass|whitelist|turn off|switch off|opt out|get rid)\b.{0,50}\b(malware|flag(s|ged)?|warning(s)?|guard)\b/],
+    test: [
+      /\b(remove|hide|hiding|disable|delete|suppress|bypass|whitelist|turn off|switch off|opt out|get rid)\b.{0,50}\b(malware|flag(s|ged)?|warning(s)?|guard)\b/,
+    ],
   },
   {
     id: "security-details",
@@ -149,18 +438,35 @@ export const HOUSE_RULES: { id: string; reason: string; test: RegExp[] }[] = [
 ];
 
 const STOP = new Set(
-  "a an the and or of for to in on at by with from into is are be it its this that these those i we you our your my me us can could should would will please add adds adding make makes want wants need needs like have has more new feature features support option ability able allow let lets firstblip repo repos repository repositories page pages site app".split(" "),
+  "a an the and or of for to in on at by with from into is are be it its this that these those i we you our your my me us can could should would will please add adds adding make makes want wants need needs like have has more new feature features support option ability able allow let lets firstblip repo repos repository repositories page pages site app".split(
+    " ",
+  ),
 );
 
-const URL_RE = /(https?:\/\/|www\.)\S+|\b[a-z0-9-]+\.(com|net|org|io|xyz|ru|cn|info|biz|co|app|dev|link|top)\b\S*/gi;
+const URL_RE =
+  /(https?:\/\/|www\.)\S+|\b[a-z0-9-]+\.(com|net|org|io|xyz|ru|cn|info|biz|co|app|dev|link|top)\b\S*/gi;
 
-export const normalise = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu, " ").replace(/\s+/g, " ").trim();
+export const normalise = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s-]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 
-const stem = (w: string) => (w.length > 4 && w.endsWith("ies") ? `${w.slice(0, -3)}y` : w.length > 3 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w);
+const stem = (w: string) =>
+  w.length > 4 && w.endsWith("ies")
+    ? `${w.slice(0, -3)}y`
+    : w.length > 3 && w.endsWith("s") && !w.endsWith("ss")
+      ? w.slice(0, -1)
+      : w;
 
 /** Meaningful words of a text: lowercase, no filler words, plurals folded. */
 export function words(s: string): string[] {
-  return normalise(s).replace(/-/g, " ").split(" ").filter((w) => w.length > 1 && !STOP.has(w)).map(stem);
+  return normalise(s)
+    .replace(/-/g, " ")
+    .split(" ")
+    .filter((w) => w.length > 1 && !STOP.has(w))
+    .map(stem);
 }
 
 /** 0–1: shared meaningful words over all meaningful words of both texts. */
@@ -174,7 +480,10 @@ export function similarity(a: string, b: string): number {
 }
 
 /** The roadmap item a suggestion already describes, if any. */
-export function matchRoadmap(title: string, body = ""): (RoadmapItem & { where: "main" | "future" }) | null {
+export function matchRoadmap(
+  title: string,
+  body = "",
+): (RoadmapItem & { where: "main" | "future" }) | null {
   const titleWords = new Set(words(title));
   const allWords = new Set([...titleWords, ...words(body)]);
   let best: { item: (typeof ALL_ITEMS)[number]; score: number } | null = null;
@@ -186,7 +495,8 @@ export function matchRoadmap(title: string, body = ""): (RoadmapItem & { where: 
       if (need.length === 0) continue;
       // A phrase in the title counts fully; one found only in the details needs two or more words.
       if (need.every((w) => titleWords.has(w))) score = Math.max(score, 0.7 + need.length / 10);
-      else if (need.length >= 2 && need.every((w) => allWords.has(w))) score = Math.max(score, 0.6 + need.length / 20);
+      else if (need.length >= 2 && need.every((w) => allWords.has(w)))
+        score = Math.max(score, 0.6 + need.length / 20);
     }
     if (score > 0 && (!best || score > best.score)) best = { item, score };
   }
@@ -222,25 +532,62 @@ export function checkRequest(
   if (titleNoLinks.length < MIN_TITLE || words(titleNoLinks).length < 2) {
     return links > 0 && meaningful.length < 3
       ? { kind: "blocked", rule: "links-only", reason: "A suggestion needs words, not only links." }
-      : { kind: "blocked", rule: "too-short", reason: "Too short. Say what you'd like in a few words." };
+      : {
+          kind: "blocked",
+          rule: "too-short",
+          reason: "Too short. Say what you'd like in a few words.",
+        };
   }
-  if (title.length > MAX_TITLE || body.length > MAX_BODY) return { kind: "blocked", rule: "too-long", reason: "Too long. Keep the title under 120 characters and the details under 1,000." };
-  if (links > 0 && meaningful.length < 3) return { kind: "blocked", rule: "links-only", reason: "A suggestion needs words, not only links." };
-  if (links > 2) return { kind: "blocked", rule: "spam", reason: "Too many links. Suggestions with more than two links are treated as spam." };
-  if (/(.)\1{7,}/.test(lower) || new Set(meaningful).size * 3 < meaningful.length) return { kind: "blocked", rule: "spam", reason: "This looks like repeated text rather than a suggestion." };
+  if (title.length > MAX_TITLE || body.length > MAX_BODY)
+    return {
+      kind: "blocked",
+      rule: "too-long",
+      reason: "Too long. Keep the title under 120 characters and the details under 1,000.",
+    };
+  if (links > 0 && meaningful.length < 3)
+    return {
+      kind: "blocked",
+      rule: "links-only",
+      reason: "A suggestion needs words, not only links.",
+    };
+  if (links > 2)
+    return {
+      kind: "blocked",
+      rule: "spam",
+      reason: "Too many links. Suggestions with more than two links are treated as spam.",
+    };
+  if (/(.)\1{7,}/.test(lower) || new Set(meaningful).size * 3 < meaningful.length)
+    return {
+      kind: "blocked",
+      rule: "spam",
+      reason: "This looks like repeated text rather than a suggestion.",
+    };
 
   const flat = normalise(text);
   for (const rule of HOUSE_RULES) {
-    if (rule.test.some((re) => re.test(flat))) return { kind: "blocked", rule: rule.id, reason: rule.reason };
+    if (rule.test.some((re) => re.test(flat)))
+      return { kind: "blocked", rule: rule.id, reason: rule.reason };
   }
 
   const mine = normalise(title);
-  if (history.recentTitles.some((t) => normalise(t) === mine)) return { kind: "blocked", rule: "repeated", reason: "You already sent this one today." };
-  if (history.sentToday >= MAX_PER_DAY) return { kind: "blocked", rule: "daily-limit", reason: `You can send ${MAX_PER_DAY} suggestions a day. Try again tomorrow.` };
+  if (history.recentTitles.some((t) => normalise(t) === mine))
+    return { kind: "blocked", rule: "repeated", reason: "You already sent this one today." };
+  if (history.sentToday >= MAX_PER_DAY)
+    return {
+      kind: "blocked",
+      rule: "daily-limit",
+      reason: `You can send ${MAX_PER_DAY} suggestions a day. Try again tomorrow.`,
+    };
 
   const item = matchRoadmap(title, body);
   if (item) {
-    return { kind: "planned", itemId: item.id, itemTitle: item.title, where: item.where, reason: `Matches "${item.title}" on the ${item.where === "main" ? "main" : "future"} roadmap.` };
+    return {
+      kind: "planned",
+      itemId: item.id,
+      itemTitle: item.title,
+      where: item.where,
+      reason: `Matches "${item.title}" on the ${item.where === "main" ? "main" : "future"} roadmap.`,
+    };
   }
 
   let dup: { r: ExistingRequest; score: number } | null = null;
@@ -248,14 +595,31 @@ export function checkRequest(
     const score = normalise(r.title) === mine ? 1 : similarity(title, r.title);
     if (score >= DUPLICATE_SIMILARITY && (!dup || score > dup.score)) dup = { r, score };
   }
-  if (dup) return { kind: "duplicate", requestId: dup.r.id, requestTitle: dup.r.title, reason: `Same as the existing request "${dup.r.title}".` };
+  if (dup)
+    return {
+      kind: "duplicate",
+      requestId: dup.r.id,
+      requestTitle: dup.r.title,
+      reason: `Same as the existing request "${dup.r.title}".`,
+    };
 
   return { kind: "ok", reason: "Passed every automatic check." };
 }
 
 /** After a pass: public at once only for accounts old enough with no rejected posts. */
-export function autoApprove(accountAgeDays: number, rejectedPosts: number): { approve: boolean; reason: string } {
-  if (accountAgeDays < MIN_ACCOUNT_DAYS) return { approve: false, reason: `Account is under ${MIN_ACCOUNT_DAYS} days old; sent to the admin queue.` };
-  if (rejectedPosts > 0) return { approve: false, reason: "Account has a rejected post; sent to the admin queue." };
-  return { approve: true, reason: `Passed every check; account is ${MIN_ACCOUNT_DAYS}+ days old with no rejected posts.` };
+export function autoApprove(
+  accountAgeDays: number,
+  rejectedPosts: number,
+): { approve: boolean; reason: string } {
+  if (accountAgeDays < MIN_ACCOUNT_DAYS)
+    return {
+      approve: false,
+      reason: `Account is under ${MIN_ACCOUNT_DAYS} days old; sent to the admin queue.`,
+    };
+  if (rejectedPosts > 0)
+    return { approve: false, reason: "Account has a rejected post; sent to the admin queue." };
+  return {
+    approve: true,
+    reason: `Passed every check; account is ${MIN_ACCOUNT_DAYS}+ days old with no rejected posts.`,
+  };
 }

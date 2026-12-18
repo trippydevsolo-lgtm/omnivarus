@@ -20,17 +20,39 @@ export const ESTABLISHED_DAYS = 365;
 
 // Standard key-generation commands. They are removed from the text before the wording checks run,
 // so `ssh-keygen` in a README is never read as a cracked-software "keygen".
-const KEY_TOOLS = /\b(?:(?:ssh|age|wg|step|minisign|cosign|jwt|jwk|rsa|ecdsa|ed25519|dkim|tls|ssl|gpg|pgp|sops|nkeys|paseto|dnssec|tsig|rndc)-keygen|wg\s+genkey|puttygen|keytool\s+-genkey(?:pair)?|openssl\s+(?:genrsa|genpkey|gendsa|ecparam|req|rand)|gpg2?\s+--(?:full-|quick-)?gen(?:erate)?-key)\b/gi;
+const KEY_TOOLS =
+  /\b(?:(?:ssh|age|wg|step|minisign|cosign|jwt|jwk|rsa|ecdsa|ed25519|dkim|tls|ssl|gpg|pgp|sops|nkeys|paseto|dnssec|tsig|rndc)-keygen|wg\s+genkey|puttygen|keytool\s+-genkey(?:pair)?|openssl\s+(?:genrsa|genpkey|gendsa|ecparam|req|rand)|gpg2?\s+--(?:full-|quick-)?gen(?:erate)?-key)\b/gi;
 
 // Words that show the text is about defending against malware, not handing it out.
-const DEFENSIVE = /\b(detect(ion|or|s)?|analy[sz](is|er|e)|defen[cs]e|research|removal|remover|protect(ion)?|awesome|yara|honeypot|sandbox|anti-?(cheat|malware|virus)|forensic|threat intel|cheat ?sheet)/i;
+const DEFENSIVE =
+  /\b(detect(ion|or|s)?|analy[sz](is|er|e)|defen[cs]e|research|removal|remover|protect(ion)?|awesome|yara|honeypot|sandbox|anti-?(cheat|malware|virus)|forensic|threat intel|cheat ?sheet)/i;
 
 const TEXT_CHECKS: { id: string; label: string; re: RegExp }[] = [
-  { id: "text-crack", label: "Offers cracked or pirated software", re: /\b(cracked|keygen|key generator|activator|nulled|warez|pre-?activated|license bypass|serial key|crack (download|free|latest|full|20\d\d))\b/i },
-  { id: "text-cheat", label: "Offers game cheats or hacks", re: /\b(aimbot|wallhack|esp hack|mod menu|hwid spoofer|undetected (cheat|hack)|(roblox|fortnite|valorant|cs2|csgo|gta ?v?|minecraft|warzone|apex)\b.{0,40}\b(executor|cheat|hack|injector))\b/i },
-  { id: "text-premium", label: "Promises paid features for free", re: /\b(free (premium|nitro|robux|v-?bucks)|premium (unlocked|for free)|unlock(ed)? premium|free (spotify|netflix|adobe|office) (premium|account|license))\b/i },
-  { id: "text-stealer", label: "Mentions stealer or remote-access malware", re: /\b(stealer|token grabber|password grabber|crypter|fud (crypter|payload|rat)|rat builder|remote access trojan|hvnc|clipper malware|ransomware builder)\b/i },
-  { id: "text-archive", label: "Points to a password-protected download", re: /(password[- ]protected (archive|zip|rar|7z)|\b(archive|zip|rar|7z) password\b|\bpass(word)?\s*[:=]\s*\S{3,}[^\n]{0,60}\.(zip|rar|7z)|\.(zip|rar|7z)\b[^\n]{0,60}\bpass(word)?\s*[:=]\s*\S{3,})/i },
+  {
+    id: "text-crack",
+    label: "Offers cracked or pirated software",
+    re: /\b(cracked|keygen|key generator|activator|nulled|warez|pre-?activated|license bypass|serial key|crack (download|free|latest|full|20\d\d))\b/i,
+  },
+  {
+    id: "text-cheat",
+    label: "Offers game cheats or hacks",
+    re: /\b(aimbot|wallhack|esp hack|mod menu|hwid spoofer|undetected (cheat|hack)|(roblox|fortnite|valorant|cs2|csgo|gta ?v?|minecraft|warzone|apex)\b.{0,40}\b(executor|cheat|hack|injector))\b/i,
+  },
+  {
+    id: "text-premium",
+    label: "Promises paid features for free",
+    re: /\b(free (premium|nitro|robux|v-?bucks)|premium (unlocked|for free)|unlock(ed)? premium|free (spotify|netflix|adobe|office) (premium|account|license))\b/i,
+  },
+  {
+    id: "text-stealer",
+    label: "Mentions stealer or remote-access malware",
+    re: /\b(stealer|token grabber|password grabber|crypter|fud (crypter|payload|rat)|rat builder|remote access trojan|hvnc|clipper malware|ransomware builder)\b/i,
+  },
+  {
+    id: "text-archive",
+    label: "Points to a password-protected download",
+    re: /(password[- ]protected (archive|zip|rar|7z)|\b(archive|zip|rar|7z) password\b|\bpass(word)?\s*[:=]\s*\S{3,}[^\n]{0,60}\.(zip|rar|7z)|\.(zip|rar|7z)\b[^\n]{0,60}\bpass(word)?\s*[:=]\s*\S{3,})/i,
+  },
 ];
 
 /** Ids of the text patterns found in a description, topic list or README. */
@@ -38,7 +60,9 @@ export function textHits(text: string | null | undefined): string[] {
   if (!text) return [];
   const cleaned = text.replace(KEY_TOOLS, " ");
   const defensive = DEFENSIVE.test(cleaned);
-  return TEXT_CHECKS.filter((c) => c.re.test(cleaned) && !(defensive && c.id !== "text-archive")).map((c) => c.id);
+  return TEXT_CHECKS.filter(
+    (c) => c.re.test(cleaned) && !(defensive && c.id !== "text-archive"),
+  ).map((c) => c.id);
 }
 
 /** True for flags the hourly text pass owns (the rest come from the dossier's deeper checks). */
@@ -73,8 +97,10 @@ export type GuardInput = {
 export function isEstablished(input: GuardInput): boolean {
   const root = input.root ?? [];
   if (root.length === 0) return false;
-  if (root.some((e) => e.type === "file" && (BINARY.test(e.path) || ARCHIVE.test(e.path)))) return false;
-  const history = (input.commits90d ?? 0) > THIN_COMMITS || (input.repoAgeDays ?? 0) >= ESTABLISHED_DAYS;
+  if (root.some((e) => e.type === "file" && (BINARY.test(e.path) || ARCHIVE.test(e.path))))
+    return false;
+  const history =
+    (input.commits90d ?? 0) > THIN_COMMITS || (input.repoAgeDays ?? 0) >= ESTABLISHED_DAYS;
   return (input.ownerAgeDays ?? 0) >= ESTABLISHED_DAYS && history;
 }
 
@@ -82,7 +108,12 @@ export function guardFlags(input: GuardInput): GuardFlag[] {
   const flags = rawFlags(input);
   // README wording alone on an established repo is a reason to look, not a reason to hide it.
   if (flags.length > 0 && flags.every((f) => f.id.startsWith("readme-")) && isEstablished(input)) {
-    return flags.map((f) => ({ ...f, level: "review" as const, detail: "Wording check: the README matched this pattern. It is the only signal on an established repo, so the repo stays listed and is marked for review." }));
+    return flags.map((f) => ({
+      ...f,
+      level: "review" as const,
+      detail:
+        "Wording check: the README matched this pattern. It is the only signal on an established repo, so the repo stays listed and is marked for review.",
+    }));
   }
   return flags;
 }
@@ -94,29 +125,66 @@ function rawFlags(input: GuardInput): GuardFlag[] {
   for (const c of TEXT_CHECKS) {
     const inList = listed.includes(c.id);
     if (inList || readme.includes(c.id)) {
-      flags.push({ id: inList ? c.id : c.id.replace("text-", "readme-"), label: c.label, detail: `Wording check: the ${inList ? "description or topics" : "README"} matched this pattern.` });
+      flags.push({
+        id: inList ? c.id : c.id.replace("text-", "readme-"),
+        label: c.label,
+        detail: `Wording check: the ${inList ? "description or topics" : "README"} matched this pattern.`,
+      });
     }
   }
 
   const root = input.root ?? [];
   const files = root.filter((e) => e.type === "file").map((e) => e.path);
   if (root.length > 0 && root.length <= BARE_ROOT) {
-    if (files.some((f) => BINARY.test(f))) flags.push({ id: "root-binary", label: "Ships a program file with almost no source", detail: "File check: a near-empty repo with an executable or installer at the top level. FirstBlip cannot verify who built or signed it." });
-    else if (files.some((f) => SCRIPT.test(f)) && root.every((e) => e.type === "file")) flags.push({ id: "root-script", label: "Only a launcher script and no source", detail: "File check: a near-empty repo whose top level holds a .bat, .cmd, .ps1 or .vbs script and no source folders." });
-    if (files.some((f) => ARCHIVE.test(f))) flags.push({ id: "root-archive", label: "Ships an archive with almost no source", detail: "File check: a near-empty repo with a zip, rar or 7z download at the top level." });
-    if (files.some((f) => PACKED_JS.test(f))) flags.push({ id: "root-packed", label: "Ships a packed or obfuscated script", detail: "File check: a near-empty repo with a pre-minified or obfuscated-looking script at the top level." });
+    if (files.some((f) => BINARY.test(f)))
+      flags.push({
+        id: "root-binary",
+        label: "Ships a program file with almost no source",
+        detail:
+          "File check: a near-empty repo with an executable or installer at the top level. FirstBlip cannot verify who built or signed it.",
+      });
+    else if (files.some((f) => SCRIPT.test(f)) && root.every((e) => e.type === "file"))
+      flags.push({
+        id: "root-script",
+        label: "Only a launcher script and no source",
+        detail:
+          "File check: a near-empty repo whose top level holds a .bat, .cmd, .ps1 or .vbs script and no source folders.",
+      });
+    if (files.some((f) => ARCHIVE.test(f)))
+      flags.push({
+        id: "root-archive",
+        label: "Ships an archive with almost no source",
+        detail: "File check: a near-empty repo with a zip, rar or 7z download at the top level.",
+      });
+    if (files.some((f) => PACKED_JS.test(f)))
+      flags.push({
+        id: "root-packed",
+        label: "Ships a packed or obfuscated script",
+        detail:
+          "File check: a near-empty repo with a pre-minified or obfuscated-looking script at the top level.",
+      });
   }
 
   if (
     (input.gain24h ?? 0) >= SPIKE_GAIN_24H &&
-    input.ownerAgeDays != null && input.ownerAgeDays < NEW_ACCOUNT_DAYS &&
-    input.commits90d != null && input.commits90d <= THIN_COMMITS
+    input.ownerAgeDays != null &&
+    input.ownerAgeDays < NEW_ACCOUNT_DAYS &&
+    input.commits90d != null &&
+    input.commits90d <= THIN_COMMITS
   ) {
-    flags.push({ id: "activity-spike", label: "Star spike on a brand-new account with no real commits", detail: `Activity check: +${input.gain24h} stars in a day, an owner account under ${NEW_ACCOUNT_DAYS} days old and ${input.commits90d} commits.` });
+    flags.push({
+      id: "activity-spike",
+      label: "Star spike on a brand-new account with no real commits",
+      detail: `Activity check: +${input.gain24h} stars in a day, an owner account under ${NEW_ACCOUNT_DAYS} days old and ${input.commits90d} commits.`,
+    });
   }
 
   if ((input.maliciousDeps ?? 0) > 0) {
-    flags.push({ id: "osv-malicious", label: "Depends on a package listed as malicious", detail: `List check: ${input.maliciousDeps} of its dependencies appear in the OSV malicious-packages list.` });
+    flags.push({
+      id: "osv-malicious",
+      label: "Depends on a package listed as malicious",
+      detail: `List check: ${input.maliciousDeps} of its dependencies appear in the OSV malicious-packages list.`,
+    });
   }
   return flags;
 }
@@ -124,7 +192,9 @@ function rawFlags(input: GuardInput): GuardFlag[] {
 /** Disclosure rule: what a public page may say about scan findings is a count, never a path, id or summary. */
 export function publicFindings(affected: number | null, advisories: number | null): string {
   const parts: string[] = [];
-  if (affected !== null) parts.push(`${affected} known-vulnerable ${affected === 1 ? "dependency" : "dependencies"}`);
-  if (advisories !== null) parts.push(`${advisories} published ${advisories === 1 ? "advisory" : "advisories"}`);
+  if (affected !== null)
+    parts.push(`${affected} known-vulnerable ${affected === 1 ? "dependency" : "dependencies"}`);
+  if (advisories !== null)
+    parts.push(`${advisories} published ${advisories === 1 ? "advisory" : "advisories"}`);
   return parts.join(" · ");
 }

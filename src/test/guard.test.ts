@@ -8,30 +8,57 @@ const ids = (input: Parameters<typeof guardFlags>[0]) => guardFlags(input).map((
 
 describe("malware guard", () => {
   it("leaves an ordinary repo unflagged", () => {
-    expect(guardFlags({ ...clean, root: [{ path: "src", type: "dir" }, { path: "build.bat", type: "file" }, { path: "go.mod", type: "file" }] })).toEqual([]);
+    expect(
+      guardFlags({
+        ...clean,
+        root: [
+          { path: "src", type: "dir" },
+          { path: "build.bat", type: "file" },
+          { path: "go.mod", type: "file" },
+        ],
+      }),
+    ).toEqual([]);
   });
 
   it("flags cracks, cheats, free premium, stealers and password-protected downloads by wording", () => {
-    expect(ids({ description: "Photoshop 2026 cracked + keygen", topics: [] })).toContain("text-crack");
+    expect(ids({ description: "Photoshop 2026 cracked + keygen", topics: [] })).toContain(
+      "text-crack",
+    );
     expect(ids({ description: "Valorant aimbot, undetected", topics: [] })).toContain("text-cheat");
-    expect(ids({ description: "Get free premium in one click", topics: [] })).toContain("text-premium");
-    expect(ids({ description: "Discord token grabber and stealer", topics: [] })).toContain("text-stealer");
+    expect(ids({ description: "Get free premium in one click", topics: [] })).toContain(
+      "text-premium",
+    );
+    expect(ids({ description: "Discord token grabber and stealer", topics: [] })).toContain(
+      "text-stealer",
+    );
     expect(textHits("Download setup.zip, password: 2026")).toContain("text-archive");
     expect(ids({ ...clean, readmeHits: ["text-crack"] })).toEqual(["readme-crack"]);
   });
 
   it("does not flag defensive tools or cheat sheets", () => {
-    expect(ids({ description: "YARA rules for stealer detection and malware analysis", topics: [] })).toEqual([]);
+    expect(
+      ids({ description: "YARA rules for stealer detection and malware analysis", topics: [] }),
+    ).toEqual([]);
     expect(ids({ description: "A git cheat sheet", topics: [] })).toEqual([]);
   });
 
   it("flags droppers only in near-empty repos", () => {
     const bare = [{ path: "README.md", type: "file" as const }];
-    expect(ids({ ...clean, root: [...bare, { path: "Setup.exe", type: "file" }] })).toEqual(["root-binary"]);
-    expect(ids({ ...clean, root: [...bare, { path: "screensaver.scr", type: "file" }] })).toEqual(["root-binary"]);
-    expect(ids({ ...clean, root: [...bare, { path: "run.bat", type: "file" }] })).toEqual(["root-script"]);
-    expect(ids({ ...clean, root: [...bare, { path: "install.ps1", type: "file" }] })).toEqual(["root-script"]);
-    expect(ids({ ...clean, root: [...bare, { path: "loader.min.js", type: "file" }] })).toEqual(["root-packed"]);
+    expect(ids({ ...clean, root: [...bare, { path: "Setup.exe", type: "file" }] })).toEqual([
+      "root-binary",
+    ]);
+    expect(ids({ ...clean, root: [...bare, { path: "screensaver.scr", type: "file" }] })).toEqual([
+      "root-binary",
+    ]);
+    expect(ids({ ...clean, root: [...bare, { path: "run.bat", type: "file" }] })).toEqual([
+      "root-script",
+    ]);
+    expect(ids({ ...clean, root: [...bare, { path: "install.ps1", type: "file" }] })).toEqual([
+      "root-script",
+    ]);
+    expect(ids({ ...clean, root: [...bare, { path: "loader.min.js", type: "file" }] })).toEqual([
+      "root-packed",
+    ]);
   });
 
   it("flags a star spike on a brand-new account with no real commits, and only that combination", () => {
@@ -76,14 +103,20 @@ describe("malware guard: key tools and the needs-review state", () => {
   const phpJwtReadme = [
     "PHP-JWT: a simple library to encode and decode JSON Web Tokens (JWT) in PHP, conforming to RFC 7519.",
     "Example with a passphrase:",
-    "// Your private key file with passphrase. Can be generated with \"ssh-keygen -t rsa -m pem\"",
+    '// Your private key file with passphrase. Can be generated with "ssh-keygen -t rsa -m pem"',
     "$privateKeyFile = '/path/to/key-with-passphrase.pem';",
-    "// Public key can be generated with \"ssh-keygen -t ed25519\" or openssl genrsa -out private.pem 2048",
+    '// Public key can be generated with "ssh-keygen -t ed25519" or openssl genrsa -out private.pem 2048',
   ].join("\n");
   const phpJwt = {
     description: "PHP package for JWT",
     topics: ["jwt", "php"],
-    root: [{ path: "src", type: "dir" as const }, { path: "tests", type: "dir" as const }, { path: "composer.json", type: "file" as const }, { path: "LICENSE", type: "file" as const }, { path: "README.md", type: "file" as const }],
+    root: [
+      { path: "src", type: "dir" as const },
+      { path: "tests", type: "dir" as const },
+      { path: "composer.json", type: "file" as const },
+      { path: "LICENSE", type: "file" as const },
+      { path: "README.md", type: "file" as const },
+    ],
     gain24h: 3,
     ownerAgeDays: 3900,
     commits90d: 6,
@@ -96,7 +129,15 @@ describe("malware guard: key tools and the needs-review state", () => {
   });
 
   it("exempts standard key-generation commands and still catches a real keygen offer", () => {
-    for (const cmd of ["ssh-keygen -t ed25519", "openssl genrsa -out key.pem 4096", "gpg --gen-key", "gpg --full-generate-key", "age-keygen -o key.txt", "wg genkey", "keytool -genkeypair"]) {
+    for (const cmd of [
+      "ssh-keygen -t ed25519",
+      "openssl genrsa -out key.pem 4096",
+      "gpg --gen-key",
+      "gpg --full-generate-key",
+      "age-keygen -o key.txt",
+      "wg genkey",
+      "keytool -genkeypair",
+    ]) {
       expect(textHits(`Create a key with ${cmd} first.`)).toEqual([]);
     }
     expect(textHits("Photoshop 2026 keygen download")).toEqual(["text-crack"]);
@@ -110,11 +151,31 @@ describe("malware guard: key tools and the needs-review state", () => {
   });
 
   it("still flags and hides when the repo is not established or another check fires", () => {
-    expect(isHidden(guardFlags({ ...phpJwt, ownerAgeDays: 200, readmeHits: ["text-crack"] }))).toBe(true);
-    expect(isHidden(guardFlags({ ...phpJwt, commits90d: 1, repoAgeDays: 40, readmeHits: ["text-crack"] }))).toBe(true);
-    expect(isHidden(guardFlags({ ...phpJwt, root: [...phpJwt.root, { path: "Setup.exe", type: "file" }], readmeHits: ["text-crack"] }))).toBe(true);
-    expect(isHidden(guardFlags({ ...phpJwt, description: "Photoshop cracked", readmeHits: ["text-crack"] }))).toBe(true);
-    expect(isHidden(guardFlags({ ...phpJwt, maliciousDeps: 1, readmeHits: ["text-crack"] }))).toBe(true);
+    expect(isHidden(guardFlags({ ...phpJwt, ownerAgeDays: 200, readmeHits: ["text-crack"] }))).toBe(
+      true,
+    );
+    expect(
+      isHidden(
+        guardFlags({ ...phpJwt, commits90d: 1, repoAgeDays: 40, readmeHits: ["text-crack"] }),
+      ),
+    ).toBe(true);
+    expect(
+      isHidden(
+        guardFlags({
+          ...phpJwt,
+          root: [...phpJwt.root, { path: "Setup.exe", type: "file" }],
+          readmeHits: ["text-crack"],
+        }),
+      ),
+    ).toBe(true);
+    expect(
+      isHidden(
+        guardFlags({ ...phpJwt, description: "Photoshop cracked", readmeHits: ["text-crack"] }),
+      ),
+    ).toBe(true);
+    expect(isHidden(guardFlags({ ...phpJwt, maliciousDeps: 1, readmeHits: ["text-crack"] }))).toBe(
+      true,
+    );
     expect(isEstablished({ ...phpJwt, root: [] })).toBe(false);
   });
 });

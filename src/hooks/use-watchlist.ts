@@ -34,9 +34,10 @@ function writeLocal(list: string[]) {
 export async function uploadLocalWatchlist(userId: string) {
   const local = readLocalWatchlist();
   if (local.length === 0) return;
-  const { error } = await supabase
-    .from("watchlist_items")
-    .upsert(local.map((full_name) => ({ user_id: userId, full_name })), { ignoreDuplicates: true });
+  const { error } = await supabase.from("watchlist_items").upsert(
+    local.map((full_name) => ({ user_id: userId, full_name })),
+    { ignoreDuplicates: true },
+  );
   if (!error) writeLocal([]);
 }
 
@@ -59,7 +60,10 @@ export function useWatchlist() {
     queryKey: watchlistKey(user?.id ?? "none"),
     enabled: user !== null,
     queryFn: async () => {
-      const { data, error } = await supabase.from("watchlist_items").select("full_name").order("created_at");
+      const { data, error } = await supabase
+        .from("watchlist_items")
+        .select("full_name")
+        .order("created_at");
       if (error) throw error;
       return data.map((r) => r.full_name);
     },
@@ -78,10 +82,15 @@ export function useWatchlist() {
       const key = watchlistKey(user.id);
       const current = queryClient.getQueryData<string[]>(key) ?? EMPTY;
       const has = current.includes(fullName);
-      queryClient.setQueryData<string[]>(key, has ? current.filter((n) => n !== fullName) : [...current, fullName]);
+      queryClient.setQueryData<string[]>(
+        key,
+        has ? current.filter((n) => n !== fullName) : [...current, fullName],
+      );
       const request = has
         ? supabase.from("watchlist_items").delete().eq("user_id", user.id).eq("full_name", fullName)
-        : supabase.from("watchlist_items").upsert({ user_id: user.id, full_name: fullName }, { ignoreDuplicates: true });
+        : supabase
+            .from("watchlist_items")
+            .upsert({ user_id: user.id, full_name: fullName }, { ignoreDuplicates: true });
       void request.then(() => queryClient.invalidateQueries({ queryKey: key }));
       return !has;
     },
@@ -101,9 +110,10 @@ export function useWatchlist() {
       const key = watchlistKey(user.id);
       const fresh = newOnly(queryClient.getQueryData<string[]>(key) ?? EMPTY, names);
       if (fresh.length > 0) {
-        const { error } = await supabase
-          .from("watchlist_items")
-          .upsert(fresh.map((full_name) => ({ user_id: user.id, full_name })), { ignoreDuplicates: true });
+        const { error } = await supabase.from("watchlist_items").upsert(
+          fresh.map((full_name) => ({ user_id: user.id, full_name })),
+          { ignoreDuplicates: true },
+        );
         if (error) throw error;
         await queryClient.invalidateQueries({ queryKey: key });
       }
@@ -112,5 +122,11 @@ export function useWatchlist() {
     [user, queryClient],
   );
 
-  return { list, toggle, addMany, synced: user !== null, loading: user !== null && remote.isPending };
+  return {
+    list,
+    toggle,
+    addMany,
+    synced: user !== null,
+    loading: user !== null && remote.isPending,
+  };
 }

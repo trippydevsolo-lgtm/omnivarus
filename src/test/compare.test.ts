@@ -3,8 +3,17 @@ import { describe, expect, it } from "vitest";
 import { busFactor, setupMinutes, verdicts, type CompareInput } from "@/lib/compare";
 
 const repo = (name: string, over: Partial<CompareInput> = {}): CompareInput => ({
-  name, measured: null, topShare: null, commits7d: null, daysSincePush: null, licenseTier: "Unspecified",
-  securityPolicy: null, dependencyUpdates: null, pqScore: null, setupMinutes: null, ...over,
+  name,
+  measured: null,
+  topShare: null,
+  commits7d: null,
+  daysSincePush: null,
+  licenseTier: "Unspecified",
+  securityPolicy: null,
+  dependencyUpdates: null,
+  pqScore: null,
+  setupMinutes: null,
+  ...over,
 });
 
 describe("compare", () => {
@@ -20,16 +29,41 @@ describe("compare", () => {
   });
 
   it("speed only counts measured growth", () => {
-    expect(verdicts([repo("a"), repo("b")]).speed).toEqual({ winner: null, text: "Too early to call: no clear measured growth yet." });
+    expect(verdicts([repo("a"), repo("b")]).speed).toEqual({
+      winner: null,
+      text: "Too early to call: no clear measured growth yet.",
+    });
     expect(verdicts([repo("a", { measured: 0.4 }), repo("b")]).speed.winner).toBeNull();
-    expect(verdicts([repo("a", { measured: 12 }), repo("b", { measured: 30 }), repo("c")]).speed.winner).toBe("b");
-    expect(verdicts([repo("a", { measured: 12 }), repo("b", { measured: 12 })]).speed).toEqual({ winner: null, text: "Level: no repo is clearly ahead." });
+    expect(
+      verdicts([repo("a", { measured: 12 }), repo("b", { measured: 30 }), repo("c")]).speed.winner,
+    ).toBe("b");
+    expect(verdicts([repo("a", { measured: 12 }), repo("b", { measured: 12 })]).speed).toEqual({
+      winner: null,
+      text: "Level: no repo is clearly ahead.",
+    });
   });
 
   it("stability, safety and setup pick a single leader", () => {
     const v = verdicts([
-      repo("a", { topShare: 90, commits7d: 5, daysSincePush: 2, licenseTier: "Permissive", securityPolicy: true, dependencyUpdates: true, pqScore: 80, setupMinutes: 30 }),
-      repo("b", { topShare: 40, commits7d: 5, daysSincePush: 2, licenseTier: "Strong copyleft", securityPolicy: false, dependencyUpdates: false, setupMinutes: 5 }),
+      repo("a", {
+        topShare: 90,
+        commits7d: 5,
+        daysSincePush: 2,
+        licenseTier: "Permissive",
+        securityPolicy: true,
+        dependencyUpdates: true,
+        pqScore: 80,
+        setupMinutes: 30,
+      }),
+      repo("b", {
+        topShare: 40,
+        commits7d: 5,
+        daysSincePush: 2,
+        licenseTier: "Strong copyleft",
+        securityPolicy: false,
+        dependencyUpdates: false,
+        setupMinutes: 5,
+      }),
     ]);
     expect(v.stability.winner).toBe("b");
     expect(v.safety.winner).toBe("a");

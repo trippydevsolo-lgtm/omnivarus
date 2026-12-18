@@ -12,7 +12,9 @@ export const LIST_COLS =
   "id, full_name, owner, name, avatar_url, description, language, topics, license, sector, stars, forks, open_issues, repo_created_at, pushed_at, fetched_at, v1h, v24h, v7d, v1h_measured, v24h_measured, v7d_measured, gain_24h, momentum, stars_per_day, early_score, early_prev, early_days, early_conf, flagged" as const;
 
 /** Adds each row's recent star counts (oldest first) for its trend line. */
-export async function withSparks<T extends { id: number }>(rows: T[]): Promise<(T & { spark: number[] })[]> {
+export async function withSparks<T extends { id: number }>(
+  rows: T[],
+): Promise<(T & { spark: number[] })[]> {
   if (rows.length === 0) return [];
   const { data } = await publicDb().rpc("repo_sparks", { ids: rows.map((r) => r.id) });
   const byId = new Map((data ?? []).map((d) => [d.repo_id, d.points]));
@@ -64,7 +66,14 @@ export async function removeRepos(ids: number[]) {
   await supabaseAdmin.from("calls").delete().in("repo_id", ids);
   const { error } = await supabaseAdmin.from("repos").delete().in("id", ids);
   if (error) console.error("Removing private repos failed", error.message);
-  else await supabaseAdmin.from("guard_log").insert(ids.map((id) => ({ repo_id: id, action: "removed-private", reason: "GitHub marks this repository private; FirstBlip tracks public repositories only." })));
+  else
+    await supabaseAdmin.from("guard_log").insert(
+      ids.map((id) => ({
+        repo_id: id,
+        action: "removed-private",
+        reason: "GitHub marks this repository private; FirstBlip tracks public repositories only.",
+      })),
+    );
 }
 
 // Uses the owner's GitHub connection when linked; otherwise GitHub's lower public limits apply.
@@ -72,7 +81,9 @@ export async function gh<T>(path: string, post?: unknown): Promise<T | null> {
   const lovableKey = process.env["LOVABLE_API_KEY"];
   const connectionKey = process.env["GITHUB_API_KEY"];
   const viaGateway = Boolean(lovableKey && connectionKey);
-  const base = viaGateway ? "https://connector-gateway.lovable.dev/github" : "https://api.github.com";
+  const base = viaGateway
+    ? "https://connector-gateway.lovable.dev/github"
+    : "https://api.github.com";
   try {
     const res = await fetch(`${base}${path}`, {
       ...(post === undefined ? {} : { method: "POST", body: JSON.stringify(post) }),
@@ -92,7 +103,9 @@ export async function gh<T>(path: string, post?: unknown): Promise<T | null> {
       if (next && !path.startsWith("/repositories/")) return await gh<T>(next);
     }
     if (!res.ok) {
-      console.error(`GitHub request failed [${res.status}] for ${path}: ${(await res.text()).slice(0, 300)}`);
+      console.error(
+        `GitHub request failed [${res.status}] for ${path}: ${(await res.text()).slice(0, 300)}`,
+      );
       return null;
     }
     return (await res.json()) as T;
@@ -129,7 +142,8 @@ const STEPS_PER_ROUND = Math.ceil(SWEEP_TARGETS.length / BATCH);
 /** Sweeps needed before every sector has both its fresh and its established repos. */
 export const SEED_STEPS = STEPS_PER_ROUND * 2;
 
-export const daysAgo = (d: number) => new Date(Date.now() - d * 86_400_000).toISOString().slice(0, 10);
+export const daysAgo = (d: number) =>
+  new Date(Date.now() - d * 86_400_000).toISOString().slice(0, 10);
 
 /** One sweep: claims the lease, pulls a batch of sectors from GitHub and stores them. */
 export async function runSweep(): Promise<{ ran: boolean; stored: number }> {
@@ -229,7 +243,11 @@ async function fetchDetails(fullName: string, owner: string): Promise<RepoDetail
   let in7d = 0;
   for (const c of list) {
     const login = c.author?.login ?? c.commit.author?.name ?? "unknown";
-    const entry = byAuthor.get(login) ?? { login, avatar_url: c.author?.avatar_url ?? null, count: 0 };
+    const entry = byAuthor.get(login) ?? {
+      login,
+      avatar_url: c.author?.avatar_url ?? null,
+      count: 0,
+    };
     entry.count += 1;
     byAuthor.set(login, entry);
     if (c.commit.author && new Date(c.commit.author.date).getTime() >= weekAgo) in7d += 1;
@@ -243,7 +261,9 @@ async function fetchDetails(fullName: string, owner: string): Promise<RepoDetail
   let readmeHits: string[] = [];
   if (readme?.encoding === "base64") {
     try {
-      const bytes = Uint8Array.from(atob(readme.content.replace(/\s/g, "")), (c) => c.charCodeAt(0));
+      const bytes = Uint8Array.from(atob(readme.content.replace(/\s/g, "")), (c) =>
+        c.charCodeAt(0),
+      );
       const text = new TextDecoder().decode(bytes.slice(0, 20_000));
       excerpt = readmeExcerpt(text);
       readmeHits = textHits(text);
@@ -265,7 +285,9 @@ async function fetchDetails(fullName: string, owner: string): Promise<RepoDetail
     },
     root,
     workflows: (workflows ?? []).filter((e) => /\.ya?ml$/i.test(e.name)).length,
-    dependabot: gitHubDir.some((n) => n === "dependabot.yml" || n === "dependabot.yaml" || n === "renovate.json"),
+    dependabot: gitHubDir.some(
+      (n) => n === "dependabot.yml" || n === "dependabot.yaml" || n === "renovate.json",
+    ),
     securityPolicy:
       gitHubDir.includes("security.md") || root.some((e) => e.path.toLowerCase() === "security.md"),
     owner: user ? { type: user.type, since: user.created_at } : null,
@@ -275,7 +297,12 @@ async function fetchDetails(fullName: string, owner: string): Promise<RepoDetail
 
 /** The malware-guard checks for one repo, from what is on file about it. */
 export function flagsFor(
-  repo: { description: string | null; topics: string[]; gain_24h: number | null; repo_created_at: string | null },
+  repo: {
+    description: string | null;
+    topics: string[];
+    gain_24h: number | null;
+    repo_created_at: string | null;
+  },
   details: RepoDetails | null,
   maliciousDeps: number | null,
 ): GuardFlag[] {
@@ -288,22 +315,37 @@ export function flagsFor(
     gain24h: repo.gain_24h,
     ownerAgeDays: since ? Math.floor((Date.now() - new Date(since).getTime()) / 86_400_000) : null,
     commits90d: details ? details.commits.sampled : null,
-    repoAgeDays: repo.repo_created_at ? Math.floor((Date.now() - new Date(repo.repo_created_at).getTime()) / 86_400_000) : null,
+    repoAgeDays: repo.repo_created_at
+      ? Math.floor((Date.now() - new Date(repo.repo_created_at).getTime()) / 86_400_000)
+      : null,
     maliciousDeps,
   });
 }
 
-const flagKey = (flags: GuardFlag[]) => flags.map((f) => `${f.id}${f.level === "review" ? ":review" : ""}`).sort().join();
+const flagKey = (flags: GuardFlag[]) =>
+  flags
+    .map((f) => `${f.id}${f.level === "review" ? ":review" : ""}`)
+    .sort()
+    .join();
 
 /** Stores a repo's flags when they changed and logs the change with its reason. A hidden repo also loses its Early Signal score. */
-export async function saveFlags(id: number, stored: unknown, next: GuardFlag[], meta: { fullName?: string | undefined; source?: string } = {}) {
+export async function saveFlags(
+  id: number,
+  stored: unknown,
+  next: GuardFlag[],
+  meta: { fullName?: string | undefined; source?: string } = {},
+) {
   const prev = Array.isArray(stored) ? (stored as GuardFlag[]) : [];
   if (flagKey(prev) === flagKey(next)) return;
   const hidden = isHidden(next);
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { error } = await supabaseAdmin
     .from("repos")
-    .update({ flagged: hidden, flag_reasons: next as unknown as NonNullable<Json>, ...(hidden ? { early_score: null } : {}) })
+    .update({
+      flagged: hidden,
+      flag_reasons: next as unknown as NonNullable<Json>,
+      ...(hidden ? { early_score: null } : {}),
+    })
     .eq("id", id);
   if (error) {
     console.error("Saving flags failed", error.message);
@@ -325,7 +367,9 @@ export async function loadRepo(owner: string, name: string) {
   const find = (fullName = `${owner}/${name}`) =>
     db
       .from("repos")
-      .select(`${LIST_COLS}, homepage, archived, details, details_fetched_at, early_parts, ext, found_by, flag_reasons`)
+      .select(
+        `${LIST_COLS}, homepage, archived, details, details_fetched_at, early_parts, ext, found_by, flag_reasons`,
+      )
       .ilike("full_name", escapeLike(fullName))
       .maybeSingle();
 
@@ -353,7 +397,10 @@ export async function loadRepo(owner: string, name: string) {
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
       await supabaseAdmin
         .from("repos")
-        .update({ details: details as unknown as Json, details_fetched_at: new Date().toISOString() })
+        .update({
+          details: details as unknown as Json,
+          details_fetched_at: new Date().toISOString(),
+        })
         .eq("id", repo.id);
     }
   }
@@ -384,9 +431,18 @@ export async function loadRepo(owner: string, name: string) {
   const points = snapshots.data ?? [];
   const dayAgo = Date.now() - 86_400_000;
   const base = [...points].reverse().find((p) => new Date(p.taken_at).getTime() <= dayAgo);
-  const scanResult = scan.data?.result as { vulnerablePackages?: { affected?: number; malicious?: number } | null; advisories?: unknown[] | null } | null | undefined;
+  const scanResult = scan.data?.result as
+    | {
+        vulnerablePackages?: { affected?: number; malicious?: number } | null;
+        advisories?: unknown[] | null;
+      }
+    | null
+    | undefined;
   const flags = flagsFor(repo, details, scanResult?.vulnerablePackages?.malicious ?? null);
-  await saveFlags(repo.id, repo.flag_reasons, flags, { fullName: repo.full_name, source: "Dossier check (README, files, activity)" });
+  await saveFlags(repo.id, repo.flag_reasons, flags, {
+    fullName: repo.full_name,
+    source: "Dossier check (README, files, activity)",
+  });
   const { details: _d, details_fetched_at: _f, ...rest } = repo;
   return {
     ...rest,
@@ -405,7 +461,10 @@ export async function loadRepo(owner: string, name: string) {
       ? {
           score: scan.data.score,
           scanned_at: scan.data.scanned_at,
-          affected: typeof scanResult?.vulnerablePackages?.affected === "number" ? scanResult.vulnerablePackages.affected : null,
+          affected:
+            typeof scanResult?.vulnerablePackages?.affected === "number"
+              ? scanResult.vulnerablePackages.affected
+              : null,
           advisories: Array.isArray(scanResult?.advisories) ? scanResult.advisories.length : null,
         }
       : null,

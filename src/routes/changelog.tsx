@@ -3,7 +3,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Breadcrumbs, PageHeader } from "@/components/kit";
 import { METHOD_CHANGES, PRODUCT_CHANGES, type ChangeEntry } from "@/lib/changelog";
 
-const DESCRIPTION = "What's new on FirstBlip, and every dated change to its rules, thresholds and data sources.";
+const DESCRIPTION =
+  "What's new on FirstBlip, and every dated change to its rules, thresholds and data sources.";
 
 export const Route = createFileRoute("/changelog")({
   head: () => ({
@@ -22,15 +23,25 @@ export const Route = createFileRoute("/changelog")({
 const A = "text-signal underline underline-offset-4";
 
 const day = (iso: string) =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 
 function Entries({ items }: { items: ChangeEntry[] }) {
   return (
     <ol className="mt-6 border-l border-border">
       {items.map((e) => (
         <li key={`${e.date}-${e.title}`} className="relative pb-8 pl-6 last:pb-0">
-          <span aria-hidden="true" className="absolute -left-[3px] top-2 size-1.5 rounded-full bg-signal" />
-          <p className="label-mono text-muted-foreground"><time dateTime={e.date}>{day(e.date)}</time></p>
+          <span
+            aria-hidden="true"
+            className="absolute -left-[3px] top-2 size-1.5 rounded-full bg-signal"
+          />
+          <p className="label-mono text-muted-foreground">
+            <time dateTime={e.date}>{day(e.date)}</time>
+          </p>
           <h3 className="mt-1 font-bold text-foreground">{e.title}</h3>
           <p className="mt-1 leading-relaxed text-muted-foreground">{e.body}</p>
         </li>
@@ -43,26 +54,55 @@ function Changelog() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       <PageHeader
-        crumbs={<Breadcrumbs><Link to="/">Radar</Link><span>Changelog</span></Breadcrumbs>}
+        crumbs={
+          <Breadcrumbs>
+            <Link to="/">Radar</Link>
+            <span>Changelog</span>
+          </Breadcrumbs>
+        }
         label="Updates"
         title="Changelog"
         intro="What shipped, and every change to how FirstBlip measures. Rule changes are dated so you can tell which rules a number or a call was made under."
       />
-      <nav aria-label="Changelog sections" className="label-mono mt-6 flex flex-wrap gap-x-5 gap-y-2">
-        <a href="#whats-new" className={A}>What's new</a>
-        <a href="#method" className={A}>Method changes</a>
-        <Link to="/roadmap" className={A}>What's next</Link>
-        <a href="/feeds/changelog.xml" className={A}>RSS: changelog</a>
-        <a href="/feeds/calls.xml" className={A}>RSS: calls</a>
+      <nav
+        aria-label="Changelog sections"
+        className="label-mono mt-6 flex flex-wrap gap-x-5 gap-y-2"
+      >
+        <a href="#whats-new" className={A}>
+          What's new
+        </a>
+        <a href="#method" className={A}>
+          Method changes
+        </a>
+        <Link to="/roadmap" className={A}>
+          What's next
+        </Link>
+        <a href="/feeds/changelog.xml" className={A}>
+          RSS: changelog
+        </a>
+        <a href="/feeds/calls.xml" className={A}>
+          RSS: calls
+        </a>
       </nav>
-      <section id="whats-new" className="mt-12 scroll-mt-[calc(var(--header-h)+2rem)] border-t border-border pt-8">
+      <section
+        id="whats-new"
+        className="mt-12 scroll-mt-[calc(var(--header-h)+2rem)] border-t border-border pt-8"
+      >
         <h2 className="font-display text-2xl font-bold">What's new</h2>
         <Entries items={PRODUCT_CHANGES} />
       </section>
-      <section id="method" className="mt-12 scroll-mt-[calc(var(--header-h)+2rem)] border-t border-border pt-8">
+      <section
+        id="method"
+        className="mt-12 scroll-mt-[calc(var(--header-h)+2rem)] border-t border-border pt-8"
+      >
         <h2 className="font-display text-2xl font-bold">Method changes</h2>
         <p className="mt-4 leading-relaxed text-muted-foreground">
-          Changes to scoring, labels, thresholds, filters and data sources. The current rules are on the <Link to="/docs" className={A}>Method page</Link>.
+          Changes to scoring, labels, thresholds, filters and data sources. The current rules are on
+          the{" "}
+          <Link to="/docs" className={A}>
+            Method page
+          </Link>
+          .
         </p>
         <Entries items={METHOD_CHANGES} />
       </section>

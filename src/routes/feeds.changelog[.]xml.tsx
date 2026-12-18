@@ -3,7 +3,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { METHOD_CHANGES, PRODUCT_CHANGES } from "@/lib/changelog";
 import { originOf, rss, xmlResponse } from "@/lib/feeds";
 
-const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const slug = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 
 export const Route = createFileRoute("/feeds/changelog.xml")({
   server: {
@@ -28,7 +32,8 @@ export const Route = createFileRoute("/feeds/changelog.xml")({
             origin,
             path: "/feeds/changelog.xml",
             title: "FirstBlip changelog",
-            description: "What shipped on FirstBlip, and every dated change to its rules, thresholds and data sources.",
+            description:
+              "What shipped on FirstBlip, and every dated change to its rules, thresholds and data sources.",
             items,
           }),
           "application/rss+xml",

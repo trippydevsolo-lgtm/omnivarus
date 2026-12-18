@@ -13,7 +13,11 @@ export const Route = createFileRoute("/watchlist")({
   head: () => ({
     meta: [
       { title: "Watchlist — FirstBlip" },
-      { name: "description", content: "Track the open-source repositories you care about and watch their momentum change." },
+      {
+        name: "description",
+        content:
+          "Track the open-source repositories you care about and watch their momentum change.",
+      },
       { property: "og:title", content: "Watchlist — FirstBlip" },
       { property: "og:description", content: "Your tracked repositories, ranked by momentum." },
       { property: "og:type", content: "website" },
@@ -28,68 +32,135 @@ function Watchlist() {
   const { list, synced, loading } = useWatchlist();
   const follows = useFollows();
   const sorted = [...list].sort();
-  const { data, isPending } = useQuery({ ...namesQuery(sorted), enabled: hydrated && sorted.length > 0 });
+  const { data, isPending } = useQuery({
+    ...namesQuery(sorted),
+    enabled: hydrated && sorted.length > 0,
+  });
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
       <PageHeader
-        crumbs={<Breadcrumbs><Link to="/">Radar</Link><span>Watchlist</span></Breadcrumbs>}
+        crumbs={
+          <Breadcrumbs>
+            <Link to="/">Radar</Link>
+            <span>Watchlist</span>
+          </Breadcrumbs>
+        }
         label="Tracked contacts"
         title="Watchlist"
-        intro={synced ? "Synced to your account. Ranked by momentum." : "Saved on this device. Ranked by momentum."}
+        intro={
+          synced
+            ? "Synced to your account. Ranked by momentum."
+            : "Saved on this device. Ranked by momentum."
+        }
       />
       {hydrated && !synced ? (
         <p className="mt-2 text-sm text-muted-foreground">
-          <Link to="/auth" className="text-signal underline underline-offset-4">Sign in</Link> to keep it on every device.
+          <Link to="/auth" className="text-signal underline underline-offset-4">
+            Sign in
+          </Link>{" "}
+          to keep it on every device.
         </p>
       ) : null}
 
       {hydrated && !loading && !follows.loading ? <WatchlistTransfer className="mt-6" /> : null}
 
       {!hydrated || loading ? (
-        <StateBox kind="loading" className="mt-10">Loading watchlist…</StateBox>
+        <StateBox kind="loading" className="mt-10">
+          Loading watchlist…
+        </StateBox>
       ) : sorted.length === 0 ? (
         <div className="mt-10 border border-dashed border-border p-10 text-center">
           <p className="font-display text-xl font-bold">Nothing on watch yet</p>
-          <p className="mt-2 text-sm text-muted-foreground">Tap the bookmark on any repository to track it here.</p>
-          <Link to="/screener" className="label-mono mt-6 inline-block bg-signal px-5 py-3 font-bold text-primary-foreground">Open the screener</Link>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Tap the bookmark on any repository to track it here.
+          </p>
+          <Link
+            to="/screener"
+            className="label-mono mt-6 inline-block bg-signal px-5 py-3 font-bold text-primary-foreground"
+          >
+            Open the screener
+          </Link>
         </div>
       ) : isPending ? (
-        <StateBox kind="loading" className="mt-10">Scanning {sorted.length} contacts…</StateBox>
+        <StateBox kind="loading" className="mt-10">
+          Scanning {sorted.length} contacts…
+        </StateBox>
       ) : (
         <div className="mt-10 border border-border">
           {(data ?? []).map((repo, i) => (
-            <div key={repo.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center border-b border-border last:border-b-0 [&>div:first-child]:border-b-0">
+            <div
+              key={repo.id}
+              className="grid grid-cols-[minmax(0,1fr)_auto] items-center border-b border-border last:border-b-0 [&>div:first-child]:border-b-0"
+            >
               <RepoLine repo={repo} rank={i + 1} />
-              <div className="px-3"><WatchButton fullName={repo.full_name} /></div>
-            </div>
-          ))}
-          {sorted.filter((n) => !(data ?? []).some((r) => r.full_name.toLowerCase() === n.toLowerCase())).map((n) => (
-            <div key={n} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border p-3 last:border-b-0">
-              <div className="min-w-0">
-                <a href={`https://github.com/${n}`} target="_blank" rel="noreferrer" className="block truncate font-mono text-sm hover:text-signal">{n}</a>
-                <p className="label-mono mt-1 text-muted-foreground">Saved, not tracked by FirstBlip yet, so no momentum reading</p>
+              <div className="px-3">
+                <WatchButton fullName={repo.full_name} />
               </div>
-              <div className="px-3"><WatchButton fullName={n} /></div>
             </div>
           ))}
+          {sorted
+            .filter((n) => !(data ?? []).some((r) => r.full_name.toLowerCase() === n.toLowerCase()))
+            .map((n) => (
+              <div
+                key={n}
+                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border p-3 last:border-b-0"
+              >
+                <div className="min-w-0">
+                  <a
+                    href={`https://github.com/${n}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block truncate font-mono text-sm hover:text-signal"
+                  >
+                    {n}
+                  </a>
+                  <p className="label-mono mt-1 text-muted-foreground">
+                    Saved, not tracked by FirstBlip yet, so no momentum reading
+                  </p>
+                </div>
+                <div className="px-3">
+                  <WatchButton fullName={n} />
+                </div>
+              </div>
+            ))}
         </div>
       )}
 
       <div className="mt-14">
         <SectionLabel>Builders you follow</SectionLabel>
         {!hydrated || follows.loading ? (
-          <StateBox kind="loading" className="mt-4">Loading builders…</StateBox>
+          <StateBox kind="loading" className="mt-4">
+            Loading builders…
+          </StateBox>
         ) : follows.list.length === 0 ? (
           <StateBox className="mt-4">
-            Nobody followed yet. Tap Follow on any <Link to="/authors" className="text-signal underline underline-offset-4">builder</Link> to keep them here.
+            Nobody followed yet. Tap Follow on any{" "}
+            <Link to="/authors" className="text-signal underline underline-offset-4">
+              builder
+            </Link>{" "}
+            to keep them here.
           </StateBox>
         ) : (
           <ul className="mt-4 border border-border">
             {follows.list.map((login) => (
-              <li key={login} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border p-3 last:border-b-0">
-                <Link to="/author/$login" params={{ login }} className="flex min-w-0 items-center gap-3 hover:text-signal">
-                  <img src={`https://github.com/${login}.png?size=64`} alt="" width={28} height={28} loading="lazy" className="size-7 shrink-0 border border-border" />
+              <li
+                key={login}
+                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border p-3 last:border-b-0"
+              >
+                <Link
+                  to="/author/$login"
+                  params={{ login }}
+                  className="flex min-w-0 items-center gap-3 hover:text-signal"
+                >
+                  <img
+                    src={`https://github.com/${login}.png?size=64`}
+                    alt=""
+                    width={28}
+                    height={28}
+                    loading="lazy"
+                    className="size-7 shrink-0 border border-border"
+                  />
                   <span className="truncate font-mono text-sm">{login}</span>
                 </Link>
                 <FollowButton login={login} />

@@ -19,13 +19,21 @@ export type Overview = {
   seedSteps: number;
 };
 
-export type SignalCounts = { total: number; breakout: number; climbing: number; steady: number; cooling: number };
+export type SignalCounts = {
+  total: number;
+  breakout: number;
+  climbing: number;
+  steady: number;
+  cooling: number;
+};
 
 /** Label counts across every tracked repo, counted in the database with the badge rules. */
-export const getSignalCounts = createServerFn({ method: "GET" }).handler(async (): Promise<SignalCounts | null> => {
-  const { data, error } = await publicDb().rpc("signal_counts");
-  return error ? null : (data as unknown as SignalCounts);
-});
+export const getSignalCounts = createServerFn({ method: "GET" }).handler(
+  async (): Promise<SignalCounts | null> => {
+    const { data, error } = await publicDb().rpc("signal_counts");
+    return error ? null : (data as unknown as SignalCounts);
+  },
+);
 
 export const getOverview = createServerFn({ method: "GET" }).handler(async () => {
   const db = publicDb();
@@ -53,12 +61,19 @@ export const getOverview = createServerFn({ method: "GET" }).handler(async () =>
       .gt("repo_created_at", monthAgo)
       .order("stars", { ascending: false })
       .limit(6),
-    db.from("calls").select("stars_at_call, stars_7d, stars_30d").order("called_at", { ascending: false }).limit(1000),
+    db
+      .from("calls")
+      .select("stars_at_call, stars_7d, stars_30d")
+      .order("called_at", { ascending: false })
+      .limit(1000),
     db.from("repo_snapshots").select("taken_at").order("taken_at", { ascending: true }).limit(1),
   ]);
   if (overview.error) throw new Error("Catalogue unavailable");
   return {
-    overview: { ...(overview.data as unknown as Omit<Overview, "seedSteps">), seedSteps: SEED_STEPS },
+    overview: {
+      ...(overview.data as unknown as Omit<Overview, "seedSteps">),
+      seedSteps: SEED_STEPS,
+    },
     top: await withSparks(top.data ?? []),
     fresh: await withSparks(fresh.data ?? []),
     signals: signals.error ? null : (signals.data as unknown as SignalCounts),
@@ -67,7 +82,16 @@ export const getOverview = createServerFn({ method: "GET" }).handler(async () =>
   };
 });
 
-const SORTS = ["momentum", "stars", "forks", "v1h", "v24h", "v7d", "stars_per_day", "repo_created_at"] as const;
+const SORTS = [
+  "momentum",
+  "stars",
+  "forks",
+  "v1h",
+  "v24h",
+  "v7d",
+  "stars_per_day",
+  "repo_created_at",
+] as const;
 
 const listInput = z.object({
   q: z.string().max(80).default(""),
@@ -98,8 +122,16 @@ export const listRepos = createServerFn({ method: "GET" })
     if (data.sector) query = query.eq("sector", data.sector);
     if (data.lang) query = query.eq("language", data.lang);
     if (!data.flagged) query = query.eq("flagged", false);
-    if (!data.adult) query = query.not("full_name", "imatch", ADULT_FILTER.name).or(ADULT_FILTER.description).not("topics", "ov", ADULT_FILTER.topics);
-    const { data: rows, count, error } = await query
+    if (!data.adult)
+      query = query
+        .not("full_name", "imatch", ADULT_FILTER.name)
+        .or(ADULT_FILTER.description)
+        .not("topics", "ov", ADULT_FILTER.topics);
+    const {
+      data: rows,
+      count,
+      error,
+    } = await query
       .order(sort, { ascending: data.asc })
       .order("stars", { ascending: false })
       .order("id")
@@ -188,7 +220,10 @@ export const getSector = createServerFn({ method: "GET" })
         .limit(10),
     ]);
     if (breakdown.error) throw new Error("Sector unavailable");
-    return { breakdown: breakdown.data as unknown as SectorBreakdown, top: await withSparks(top.data ?? []) };
+    return {
+      breakdown: breakdown.data as unknown as SectorBreakdown,
+      top: await withSparks(top.data ?? []),
+    };
   });
 
 export const getAuthor = createServerFn({ method: "GET" })

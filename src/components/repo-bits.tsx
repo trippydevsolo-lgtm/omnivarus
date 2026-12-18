@@ -15,8 +15,24 @@ export const hueStyle = (sector: string) => ({ "--hue": sectorHue(sector) }) as 
 export function BrandMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
-      <circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" strokeWidth="3" opacity=".35" />
-      <circle cx="32" cy="32" r="16" fill="none" stroke="currentColor" strokeWidth="3" opacity=".7" />
+      <circle
+        cx="32"
+        cy="32"
+        r="27"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="3"
+        opacity=".35"
+      />
+      <circle
+        cx="32"
+        cy="32"
+        r="16"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="3"
+        opacity=".7"
+      />
       <path d="M32 32 L56 19" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
       <circle cx="44" cy="43" r="6" className="fill-hot" />
     </svg>
@@ -36,20 +52,28 @@ const SIGNAL_STYLES = {
 
 export function SignalBadge({ repo, className }: { repo: RepoLike; className?: string }) {
   // A flagged repo never carries a growth label.
-  if (repo.flagged) return <span className={cn("tag border-warn text-warn", className)}>FLAGGED</span>;
+  if (repo.flagged)
+    return <span className={cn("tag border-warn text-warn", className)}>FLAGGED</span>;
   const label = classifySignal(repo);
-  return (
-    <span className={cn("tag", SIGNAL_STYLES[label], className)}>
-      {label}
-    </span>
-  );
+  return <span className={cn("tag", SIGNAL_STYLES[label], className)}>{label}</span>;
 }
 
 /** estimate="hide" shows "warming" instead of a lifetime-rate estimate (used in the screener table). */
-export function Velocity({ value, measured, estimate = "show" }: { value: number; measured: boolean; estimate?: "show" | "hide" }) {
+export function Velocity({
+  value,
+  measured,
+  estimate = "show",
+}: {
+  value: number;
+  measured: boolean;
+  estimate?: "show" | "hide";
+}) {
   if (!measured && estimate === "hide") {
     return (
-      <span title="Not measured yet: FirstBlip needs its own readings for this window" className="label-mono text-muted-foreground">
+      <span
+        title="Not measured yet: FirstBlip needs its own readings for this window"
+        className="label-mono text-muted-foreground"
+      >
         warming<span className="sr-only"> up, not measured yet</span>
       </span>
     );
@@ -59,7 +83,13 @@ export function Velocity({ value, measured, estimate = "show" }: { value: number
       title={measured ? "Measured from stored snapshots" : "Estimate from lifetime star rate"}
       className={cn(
         "font-mono tabular-nums",
-        !measured ? "text-muted-foreground" : value > 0 ? "text-signal" : value < 0 ? "text-ice" : "text-foreground",
+        !measured
+          ? "text-muted-foreground"
+          : value > 0
+            ? "text-signal"
+            : value < 0
+              ? "text-ice"
+              : "text-foreground",
       )}
     >
       {formatVelocity(value, measured)}
@@ -70,7 +100,10 @@ export function Velocity({ value, measured, estimate = "show" }: { value: number
 
 export function SectorChip({ sector }: { sector: string }) {
   return (
-    <span className="label-mono inline-flex items-center gap-1.5 text-muted-foreground" style={hueStyle(sector)}>
+    <span
+      className="label-mono inline-flex items-center gap-1.5 text-muted-foreground"
+      style={hueStyle(sector)}
+    >
       <span className="hue-bg size-1.5 shrink-0" />
       {sector}
     </span>
@@ -115,7 +148,13 @@ export function EarlyChip({ repo, className }: { repo: RepoLike; className?: str
   if (view.state === "warming") return null;
   const d = DIRECTION[view.direction];
   return (
-    <span className={cn("label-mono inline-flex items-center gap-1", view.band === "Strong" ? "text-signal" : "text-foreground/80", className)}>
+    <span
+      className={cn(
+        "label-mono inline-flex items-center gap-1",
+        view.band === "Strong" ? "text-signal" : "text-foreground/80",
+        className,
+      )}
+    >
       <span className="text-muted-foreground">Early</span> {view.score}
       {d.icon ? <d.icon className="size-3" aria-hidden="true" /> : null}
       <span className="sr-only">, {d.text}</span>
@@ -124,7 +163,15 @@ export function EarlyChip({ repo, className }: { repo: RepoLike; className?: str
 }
 
 /** Tiny trend line from a row's recent star counts. Renders nothing until there are two readings. */
-export function Spark({ points, hot, className }: { points: number[] | undefined; hot?: boolean; className?: string }) {
+export function Spark({
+  points,
+  hot,
+  className,
+}: {
+  points: number[] | undefined;
+  hot?: boolean;
+  className?: string;
+}) {
   const pts = points ?? [];
   const min = Math.min(...pts);
   const max = Math.max(...pts);
@@ -132,10 +179,24 @@ export function Spark({ points, hot, className }: { points: number[] | undefined
   const h = 20;
   if (pts.length < 2) return null;
   const span = max - min;
-  const coords = pts.map((v, i) => `${((i / (pts.length - 1)) * w).toFixed(1)},${(span === 0 ? h / 2 : h - 2 - ((v - min) / span) * (h - 4)).toFixed(1)}`);
+  const coords = pts.map(
+    (v, i) =>
+      `${((i / (pts.length - 1)) * w).toFixed(1)},${(span === 0 ? h / 2 : h - 2 - ((v - min) / span) * (h - 4)).toFixed(1)}`,
+  );
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className={cn("h-5 w-16 shrink-0", className)} role="img" aria-label={`Recent stars: ${min.toLocaleString("en-US")} to ${max.toLocaleString("en-US")}`}>
-      <polyline points={coords.join(" ")} fill="none" className={hot ? "stroke-hot" : "stroke-signal"} strokeWidth="1.5" strokeLinejoin="round" />
+    <svg
+      viewBox={`0 0 ${w} ${h}`}
+      className={cn("h-5 w-16 shrink-0", className)}
+      role="img"
+      aria-label={`Recent stars: ${min.toLocaleString("en-US")} to ${max.toLocaleString("en-US")}`}
+    >
+      <polyline
+        points={coords.join(" ")}
+        fill="none"
+        className={hot ? "stroke-hot" : "stroke-signal"}
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
@@ -144,16 +205,34 @@ export function Spark({ points, hot, className }: { points: number[] | undefined
 export function RepoLine({ repo, rank }: { repo: RepoLike; rank?: number }) {
   const hot = classifySignal(repo) === "BREAKOUT";
   return (
-    <div className={cn("grid grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-3 border-b border-border bg-background px-4 py-3 last:border-b-0", hot && "hot-row")}>
+    <div
+      className={cn(
+        "grid grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-3 border-b border-border bg-background px-4 py-3 last:border-b-0",
+        hot && "hot-row",
+      )}
+    >
       {rank !== undefined ? (
-        <span className="num w-7 text-lg text-muted-foreground">{String(rank).padStart(2, "0")}</span>
+        <span className="num w-7 text-lg text-muted-foreground">
+          {String(rank).padStart(2, "0")}
+        </span>
       ) : (
         <span />
       )}
-      <Link to="/repo/$owner/$name" params={{ owner: repo.owner, name: repo.name }} className="group min-w-0">
+      <Link
+        to="/repo/$owner/$name"
+        params={{ owner: repo.owner, name: repo.name }}
+        className="group min-w-0"
+      >
         <span className="flex min-w-0 items-center gap-2">
           {repo.avatar_url ? (
-            <img src={`${repo.avatar_url}&s=48`} alt="" width={20} height={20} loading="lazy" className="size-5 shrink-0" />
+            <img
+              src={`${repo.avatar_url}&s=48`}
+              alt=""
+              width={20}
+              height={20}
+              loading="lazy"
+              className="size-5 shrink-0"
+            />
           ) : null}
           <span className="truncate font-mono text-sm group-hover:text-signal">
             <span className="text-muted-foreground max-sm:sr-only">{repo.owner}/</span>
@@ -166,7 +245,9 @@ export function RepoLine({ repo, rank }: { repo: RepoLike; rank?: number }) {
           <EarlyChip repo={repo} />
         </span>
       </Link>
-      <span className="hidden min-[26rem]:block"><Spark points={repo.spark} hot={hot} /></span>
+      <span className="hidden min-[26rem]:block">
+        <Spark points={repo.spark} hot={hot} />
+      </span>
       <span className="flex flex-col items-end gap-1">
         <span className="num text-base">{repo.momentum.toFixed(1)}</span>
         <SignalBadge repo={repo} />
@@ -180,45 +261,88 @@ export const sameAsSector = (language: string | null | undefined, sector: string
   !!language && language.trim().toLowerCase() === sector.trim().toLowerCase();
 
 /** A repository as a card: phones, and the screener's grid view. */
-export function RepoCard({ repo, rank, description, hideEstimates }: { repo: RepoLike; rank?: number; description?: boolean; hideEstimates?: boolean }) {
+export function RepoCard({
+  repo,
+  rank,
+  description,
+  hideEstimates,
+}: {
+  repo: RepoLike;
+  rank?: number;
+  description?: boolean;
+  hideEstimates?: boolean;
+}) {
   const hot = classifySignal(repo) === "BREAKOUT";
   return (
-    <article className={cn("flex h-full flex-col border border-border/60 bg-background p-4 transition-colors hover:border-signal/70", hot && "hot-row")}>
+    <article
+      className={cn(
+        "flex h-full flex-col border border-border/60 bg-background p-4 transition-colors hover:border-signal/70",
+        hot && "hot-row",
+      )}
+    >
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
-        <Link to="/repo/$owner/$name" params={{ owner: repo.owner, name: repo.name }} className="group min-w-0">
+        <Link
+          to="/repo/$owner/$name"
+          params={{ owner: repo.owner, name: repo.name }}
+          className="group min-w-0"
+        >
           <span className="flex min-w-0 items-center gap-2">
-            {rank !== undefined ? <span className="num text-sm text-muted-foreground">{String(rank).padStart(2, "0")}</span> : null}
-            {repo.avatar_url ? <img src={`${repo.avatar_url}&s=48`} alt="" width={20} height={20} loading="lazy" className="size-5 shrink-0" /> : null}
+            {rank !== undefined ? (
+              <span className="num text-sm text-muted-foreground">
+                {String(rank).padStart(2, "0")}
+              </span>
+            ) : null}
+            {repo.avatar_url ? (
+              <img
+                src={`${repo.avatar_url}&s=48`}
+                alt=""
+                width={20}
+                height={20}
+                loading="lazy"
+                className="size-5 shrink-0"
+              />
+            ) : null}
             <span className="truncate font-mono text-sm group-hover:text-signal">
-              <span className="text-muted-foreground max-sm:sr-only">{repo.owner}/</span>{repo.name}
+              <span className="text-muted-foreground max-sm:sr-only">{repo.owner}/</span>
+              {repo.name}
             </span>
           </span>
           <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
             <SectorChip sector={repo.sector} />
-            {repo.language && !sameAsSector(repo.language, repo.sector) ? <span className="label-mono text-muted-foreground">{repo.language}</span> : null}
+            {repo.language && !sameAsSector(repo.language, repo.sector) ? (
+              <span className="label-mono text-muted-foreground">{repo.language}</span>
+            ) : null}
             <SignalBadge repo={repo} />
             <EarlyChip repo={repo} />
           </span>
         </Link>
         <WatchButton fullName={repo.full_name} />
       </div>
-      {description && repo.description ? <p className="mt-3 line-clamp-2 text-sm text-muted-foreground">{repo.description}</p> : null}
+      {description && repo.description ? (
+        <p className="mt-3 line-clamp-2 text-sm text-muted-foreground">{repo.description}</p>
+      ) : null}
       <div className="mt-auto pt-3" />
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3 border-t border-border/60 pt-3">
-      <dl className="grid grid-cols-3 gap-3">
-        <div>
-          <dt className="label-mono text-muted-foreground">Stars</dt>
-          <dd className="font-mono text-sm tabular-nums">{formatCompact(repo.stars)}</dd>
-        </div>
-        <div>
-          <dt className="label-mono text-muted-foreground">24h</dt>
-          <dd className="text-sm"><Velocity value={repo.v24h} measured={repo.v24h_measured} estimate={hideEstimates ? "hide" : "show"} /></dd>
-        </div>
-        <div>
-          <dt className="label-mono text-muted-foreground">Momentum</dt>
-          <dd className="num text-sm">{repo.momentum.toFixed(1)}</dd>
-        </div>
-      </dl>
+        <dl className="grid grid-cols-3 gap-3">
+          <div>
+            <dt className="label-mono text-muted-foreground">Stars</dt>
+            <dd className="font-mono text-sm tabular-nums">{formatCompact(repo.stars)}</dd>
+          </div>
+          <div>
+            <dt className="label-mono text-muted-foreground">24h</dt>
+            <dd className="text-sm">
+              <Velocity
+                value={repo.v24h}
+                measured={repo.v24h_measured}
+                estimate={hideEstimates ? "hide" : "show"}
+              />
+            </dd>
+          </div>
+          <div>
+            <dt className="label-mono text-muted-foreground">Momentum</dt>
+            <dd className="num text-sm">{repo.momentum.toFixed(1)}</dd>
+          </div>
+        </dl>
         <Spark points={repo.spark} hot={hot} />
       </div>
     </article>

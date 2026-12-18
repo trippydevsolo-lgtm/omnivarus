@@ -5,36 +5,251 @@ export type DepKind = "vulnerable" | "pqc" | "mixed";
 
 type KbEntry = { eco: string; names: string[]; kind: DepKind; note: string; replacement: string };
 
-const SIG = "Move signatures to ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) where a hash-based scheme is preferred.";
-const KEX = "Move key exchange to ML-KEM-768 (FIPS 203), ideally hybrid with X25519 during the transition.";
+const SIG =
+  "Move signatures to ML-DSA-65 (FIPS 204); SLH-DSA (FIPS 205) where a hash-based scheme is preferred.";
+const KEX =
+  "Move key exchange to ML-KEM-768 (FIPS 203), ideally hybrid with X25519 during the transition.";
 const BOTH = `${KEX} ${SIG}`;
-const JWT = "Plan for ML-DSA token signatures (JOSE/COSE drafts); keep RS/ES/EdDSA only for short-lived tokens meanwhile.";
-const KEEP = "Already offers post-quantum algorithms — make sure they are the ones actually in use.";
+const JWT =
+  "Plan for ML-DSA token signatures (JOSE/COSE drafts); keep RS/ES/EdDSA only for short-lived tokens meanwhile.";
+const KEEP =
+  "Already offers post-quantum algorithms — make sure they are the ones actually in use.";
 
 // Names are lowercase. A trailing * matches a prefix.
 const KB: KbEntry[] = [
-  { eco: "npm", names: ["node-rsa", "jsrsasign", "node-forge", "openpgp", "sshpk"], kind: "vulnerable", note: "RSA / classical public-key toolkit", replacement: BOTH },
-  { eco: "npm", names: ["elliptic", "secp256k1", "@noble/curves", "@noble/secp256k1", "@noble/ed25519", "tweetnacl", "libsodium-wrappers", "ed25519"], kind: "vulnerable", note: "Elliptic-curve signatures or key exchange", replacement: BOTH },
-  { eco: "npm", names: ["jsonwebtoken", "jwks-rsa", "jws"], kind: "vulnerable", note: "JWT signing with RSA / ECDSA", replacement: JWT },
-  { eco: "npm", names: ["jose"], kind: "mixed", note: "JOSE toolkit: classical by default, ML-DSA support in recent versions", replacement: JWT },
-  { eco: "npm", names: ["@noble/post-quantum", "mlkem", "crystals-kyber", "pqc-kyber", "dilithium-crystals", "@openforge-sh/liboqs", "pqclean"], kind: "pqc", note: "Post-quantum algorithms (ML-KEM / ML-DSA)", replacement: KEEP },
-  { eco: "pypi", names: ["rsa", "pycrypto", "pycryptodome", "pycryptodomex", "paramiko", "pyopenssl", "m2crypto"], kind: "vulnerable", note: "RSA / classical public-key toolkit", replacement: BOTH },
-  { eco: "pypi", names: ["ecdsa", "pynacl", "ed25519", "coincurve", "eth-keys"], kind: "vulnerable", note: "Elliptic-curve signatures or key exchange", replacement: BOTH },
-  { eco: "pypi", names: ["pyjwt", "python-jose", "authlib", "jwcrypto"], kind: "vulnerable", note: "JWT signing with RSA / ECDSA", replacement: JWT },
-  { eco: "pypi", names: ["cryptography"], kind: "mixed", note: "General crypto library: mostly classical primitives; newer releases add ML-KEM / ML-DSA", replacement: BOTH },
-  { eco: "pypi", names: ["liboqs-python", "oqs", "pqcrypto", "kyber-py", "dilithium-py", "pqcrypto-kyber", "quantcrypt"], kind: "pqc", note: "Post-quantum algorithms (ML-KEM / ML-DSA)", replacement: KEEP },
-  { eco: "cargo", names: ["rsa", "ring", "p256", "p384", "p521", "k256", "ecdsa", "ed25519-dalek", "x25519-dalek", "curve25519-dalek", "secp256k1", "sodiumoxide", "jsonwebtoken"], kind: "vulnerable", note: "RSA / elliptic-curve cryptography", replacement: BOTH },
-  { eco: "cargo", names: ["openssl", "rustls", "aws-lc-rs", "boring"], kind: "mixed", note: "TLS / crypto stack: classical by default, hybrid ML-KEM available in recent versions", replacement: "Enable the hybrid X25519MLKEM768 key exchange and track ML-DSA certificate support." },
-  { eco: "cargo", names: ["ml-kem", "ml-dsa", "slh-dsa", "oqs", "pqcrypto*", "fips203", "fips204", "fips205", "pqc_kyber", "pqc_dilithium", "kyber"], kind: "pqc", note: "Post-quantum algorithms (ML-KEM / ML-DSA)", replacement: KEEP },
-  { eco: "golang", names: ["github.com/golang-jwt/jwt*", "github.com/dgrijalva/jwt-go", "github.com/lestrrat-go/jwx*", "github.com/go-jose/go-jose*"], kind: "vulnerable", note: "JWT signing with RSA / ECDSA", replacement: JWT },
-  { eco: "golang", names: ["github.com/btcsuite/btcd/btcec*", "github.com/decred/dcrd/dcrec/secp256k1*", "filippo.io/edwards25519", "github.com/protonmail/go-crypto"], kind: "vulnerable", note: "Elliptic-curve signatures or key exchange", replacement: BOTH },
-  { eco: "golang", names: ["golang.org/x/crypto"], kind: "mixed", note: "Go extended crypto: classical primitives; ML-KEM lives in the standard library from Go 1.24", replacement: BOTH },
-  { eco: "golang", names: ["github.com/cloudflare/circl", "github.com/open-quantum-safe/liboqs-go", "filippo.io/mlkem768"], kind: "pqc", note: "Post-quantum algorithms (ML-KEM / ML-DSA)", replacement: KEEP },
-  { eco: "maven", names: ["com.nimbusds/nimbus-jose-jwt", "io.jsonwebtoken/jjwt*", "com.auth0/java-jwt", "com.jcraft/jsch"], kind: "vulnerable", note: "RSA / ECDSA signing or key exchange", replacement: JWT },
-  { eco: "maven", names: ["org.bouncycastle/*"], kind: "mixed", note: "Bouncy Castle: classical by default, ML-KEM / ML-DSA from 1.79", replacement: "Upgrade to 1.79+ and switch to its ML-KEM / ML-DSA providers." },
-  { eco: "gem", names: ["jwt", "rbnacl", "ed25519", "net-ssh", "ruby-jose"], kind: "vulnerable", note: "RSA / elliptic-curve cryptography", replacement: BOTH },
-  { eco: "nuget", names: ["system.identitymodel.tokens.jwt", "nsec.cryptography", "jose-jwt"], kind: "vulnerable", note: "RSA / ECDSA signing", replacement: JWT },
-  { eco: "nuget", names: ["bouncycastle.cryptography", "portable.bouncycastle"], kind: "mixed", note: "Bouncy Castle: classical by default, post-quantum algorithms in 2.5+", replacement: "Upgrade and switch to its ML-KEM / ML-DSA implementations." },
+  {
+    eco: "npm",
+    names: ["node-rsa", "jsrsasign", "node-forge", "openpgp", "sshpk"],
+    kind: "vulnerable",
+    note: "RSA / classical public-key toolkit",
+    replacement: BOTH,
+  },
+  {
+    eco: "npm",
+    names: [
+      "elliptic",
+      "secp256k1",
+      "@noble/curves",
+      "@noble/secp256k1",
+      "@noble/ed25519",
+      "tweetnacl",
+      "libsodium-wrappers",
+      "ed25519",
+    ],
+    kind: "vulnerable",
+    note: "Elliptic-curve signatures or key exchange",
+    replacement: BOTH,
+  },
+  {
+    eco: "npm",
+    names: ["jsonwebtoken", "jwks-rsa", "jws"],
+    kind: "vulnerable",
+    note: "JWT signing with RSA / ECDSA",
+    replacement: JWT,
+  },
+  {
+    eco: "npm",
+    names: ["jose"],
+    kind: "mixed",
+    note: "JOSE toolkit: classical by default, ML-DSA support in recent versions",
+    replacement: JWT,
+  },
+  {
+    eco: "npm",
+    names: [
+      "@noble/post-quantum",
+      "mlkem",
+      "crystals-kyber",
+      "pqc-kyber",
+      "dilithium-crystals",
+      "@openforge-sh/liboqs",
+      "pqclean",
+    ],
+    kind: "pqc",
+    note: "Post-quantum algorithms (ML-KEM / ML-DSA)",
+    replacement: KEEP,
+  },
+  {
+    eco: "pypi",
+    names: [
+      "rsa",
+      "pycrypto",
+      "pycryptodome",
+      "pycryptodomex",
+      "paramiko",
+      "pyopenssl",
+      "m2crypto",
+    ],
+    kind: "vulnerable",
+    note: "RSA / classical public-key toolkit",
+    replacement: BOTH,
+  },
+  {
+    eco: "pypi",
+    names: ["ecdsa", "pynacl", "ed25519", "coincurve", "eth-keys"],
+    kind: "vulnerable",
+    note: "Elliptic-curve signatures or key exchange",
+    replacement: BOTH,
+  },
+  {
+    eco: "pypi",
+    names: ["pyjwt", "python-jose", "authlib", "jwcrypto"],
+    kind: "vulnerable",
+    note: "JWT signing with RSA / ECDSA",
+    replacement: JWT,
+  },
+  {
+    eco: "pypi",
+    names: ["cryptography"],
+    kind: "mixed",
+    note: "General crypto library: mostly classical primitives; newer releases add ML-KEM / ML-DSA",
+    replacement: BOTH,
+  },
+  {
+    eco: "pypi",
+    names: [
+      "liboqs-python",
+      "oqs",
+      "pqcrypto",
+      "kyber-py",
+      "dilithium-py",
+      "pqcrypto-kyber",
+      "quantcrypt",
+    ],
+    kind: "pqc",
+    note: "Post-quantum algorithms (ML-KEM / ML-DSA)",
+    replacement: KEEP,
+  },
+  {
+    eco: "cargo",
+    names: [
+      "rsa",
+      "ring",
+      "p256",
+      "p384",
+      "p521",
+      "k256",
+      "ecdsa",
+      "ed25519-dalek",
+      "x25519-dalek",
+      "curve25519-dalek",
+      "secp256k1",
+      "sodiumoxide",
+      "jsonwebtoken",
+    ],
+    kind: "vulnerable",
+    note: "RSA / elliptic-curve cryptography",
+    replacement: BOTH,
+  },
+  {
+    eco: "cargo",
+    names: ["openssl", "rustls", "aws-lc-rs", "boring"],
+    kind: "mixed",
+    note: "TLS / crypto stack: classical by default, hybrid ML-KEM available in recent versions",
+    replacement:
+      "Enable the hybrid X25519MLKEM768 key exchange and track ML-DSA certificate support.",
+  },
+  {
+    eco: "cargo",
+    names: [
+      "ml-kem",
+      "ml-dsa",
+      "slh-dsa",
+      "oqs",
+      "pqcrypto*",
+      "fips203",
+      "fips204",
+      "fips205",
+      "pqc_kyber",
+      "pqc_dilithium",
+      "kyber",
+    ],
+    kind: "pqc",
+    note: "Post-quantum algorithms (ML-KEM / ML-DSA)",
+    replacement: KEEP,
+  },
+  {
+    eco: "golang",
+    names: [
+      "github.com/golang-jwt/jwt*",
+      "github.com/dgrijalva/jwt-go",
+      "github.com/lestrrat-go/jwx*",
+      "github.com/go-jose/go-jose*",
+    ],
+    kind: "vulnerable",
+    note: "JWT signing with RSA / ECDSA",
+    replacement: JWT,
+  },
+  {
+    eco: "golang",
+    names: [
+      "github.com/btcsuite/btcd/btcec*",
+      "github.com/decred/dcrd/dcrec/secp256k1*",
+      "filippo.io/edwards25519",
+      "github.com/protonmail/go-crypto",
+    ],
+    kind: "vulnerable",
+    note: "Elliptic-curve signatures or key exchange",
+    replacement: BOTH,
+  },
+  {
+    eco: "golang",
+    names: ["golang.org/x/crypto"],
+    kind: "mixed",
+    note: "Go extended crypto: classical primitives; ML-KEM lives in the standard library from Go 1.24",
+    replacement: BOTH,
+  },
+  {
+    eco: "golang",
+    names: [
+      "github.com/cloudflare/circl",
+      "github.com/open-quantum-safe/liboqs-go",
+      "filippo.io/mlkem768",
+    ],
+    kind: "pqc",
+    note: "Post-quantum algorithms (ML-KEM / ML-DSA)",
+    replacement: KEEP,
+  },
+  {
+    eco: "maven",
+    names: [
+      "com.nimbusds/nimbus-jose-jwt",
+      "io.jsonwebtoken/jjwt*",
+      "com.auth0/java-jwt",
+      "com.jcraft/jsch",
+    ],
+    kind: "vulnerable",
+    note: "RSA / ECDSA signing or key exchange",
+    replacement: JWT,
+  },
+  {
+    eco: "maven",
+    names: ["org.bouncycastle/*"],
+    kind: "mixed",
+    note: "Bouncy Castle: classical by default, ML-KEM / ML-DSA from 1.79",
+    replacement: "Upgrade to 1.79+ and switch to its ML-KEM / ML-DSA providers.",
+  },
+  {
+    eco: "gem",
+    names: ["jwt", "rbnacl", "ed25519", "net-ssh", "ruby-jose"],
+    kind: "vulnerable",
+    note: "RSA / elliptic-curve cryptography",
+    replacement: BOTH,
+  },
+  {
+    eco: "nuget",
+    names: ["system.identitymodel.tokens.jwt", "nsec.cryptography", "jose-jwt"],
+    kind: "vulnerable",
+    note: "RSA / ECDSA signing",
+    replacement: JWT,
+  },
+  {
+    eco: "nuget",
+    names: ["bouncycastle.cryptography", "portable.bouncycastle"],
+    kind: "mixed",
+    note: "Bouncy Castle: classical by default, post-quantum algorithms in 2.5+",
+    replacement: "Upgrade and switch to its ML-KEM / ML-DSA implementations.",
+  },
 ];
 
 export type CryptoDep = {
@@ -47,7 +262,9 @@ export type CryptoDep = {
 };
 
 /** Parses a package URL such as pkg:npm/%40noble/curves@1.4.0. */
-export function parsePurl(purl: string): { eco: string; name: string; version: string | null } | null {
+export function parsePurl(
+  purl: string,
+): { eco: string; name: string; version: string | null } | null {
   const m = /^pkg:([a-z]+)\/([^@?#]+)(?:@([^?#]+))?/i.exec(purl);
   if (!m || !m[1] || !m[2]) return null;
   let name = m[2];
@@ -67,9 +284,18 @@ export function classifyDependency(purl: string): CryptoDep | null {
   if (!p) return null;
   for (const entry of KB) {
     if (entry.eco !== p.eco) continue;
-    const hit = entry.names.some((n) => (n.endsWith("*") ? p.name.startsWith(n.slice(0, -1)) : p.name === n));
+    const hit = entry.names.some((n) =>
+      n.endsWith("*") ? p.name.startsWith(n.slice(0, -1)) : p.name === n,
+    );
     if (hit) {
-      return { name: p.name, ecosystem: p.eco, version: p.version, kind: entry.kind, note: entry.note, replacement: entry.replacement };
+      return {
+        name: p.name,
+        ecosystem: p.eco,
+        version: p.version,
+        kind: entry.kind,
+        note: entry.note,
+        replacement: entry.replacement,
+      };
     }
   }
   return null;
@@ -120,7 +346,11 @@ export function pqScore(r: Pick<ScanResult, "families" | "pqc" | "deps">): numbe
   const pqcDeps = r.deps.crypto.filter((d) => d.kind === "pqc").length;
   if (vulnerableFamilies + pqcFamilies + r.deps.crypto.length === 0) return null;
   const score =
-    100 - 20 * vulnerableFamilies - Math.min(20, 5 * classicalDeps) + 25 * pqcFamilies + Math.min(20, 10 * pqcDeps);
+    100 -
+    20 * vulnerableFamilies -
+    Math.min(20, 5 * classicalDeps) +
+    25 * pqcFamilies +
+    Math.min(20, 10 * pqcDeps);
   return Math.max(0, Math.min(100, score));
 }
 
@@ -135,16 +365,36 @@ export type GuideStep = { finding: string; replacement: string; standard: string
 
 const FAMILY_GUIDE: Record<string, GuideStep[]> = {
   rsa: [
-    { finding: "RSA encryption / key transport", replacement: "ML-KEM-768, hybrid with X25519 while clients catch up", standard: "FIPS 203" },
-    { finding: "RSA signatures", replacement: "ML-DSA-65; SLH-DSA for long-lived roots and firmware", standard: "FIPS 204 / 205" },
+    {
+      finding: "RSA encryption / key transport",
+      replacement: "ML-KEM-768, hybrid with X25519 while clients catch up",
+      standard: "FIPS 203",
+    },
+    {
+      finding: "RSA signatures",
+      replacement: "ML-DSA-65; SLH-DSA for long-lived roots and firmware",
+      standard: "FIPS 204 / 205",
+    },
   ],
   ecc: [
-    { finding: "ECDH key agreement", replacement: "ML-KEM-768 in a hybrid exchange (X25519MLKEM768 in TLS 1.3)", standard: "FIPS 203" },
+    {
+      finding: "ECDH key agreement",
+      replacement: "ML-KEM-768 in a hybrid exchange (X25519MLKEM768 in TLS 1.3)",
+      standard: "FIPS 203",
+    },
     { finding: "ECDSA signatures", replacement: "ML-DSA-65", standard: "FIPS 204" },
   ],
   curve25519: [
-    { finding: "X25519 key agreement", replacement: "Keep X25519 inside a hybrid with ML-KEM-768", standard: "FIPS 203" },
-    { finding: "Ed25519 signatures", replacement: "ML-DSA-65, or dual-sign during migration", standard: "FIPS 204" },
+    {
+      finding: "X25519 key agreement",
+      replacement: "Keep X25519 inside a hybrid with ML-KEM-768",
+      standard: "FIPS 203",
+    },
+    {
+      finding: "Ed25519 signatures",
+      replacement: "ML-DSA-65, or dual-sign during migration",
+      standard: "FIPS 204",
+    },
   ],
 };
 
@@ -153,7 +403,11 @@ export function migrationGuide(r: Pick<ScanResult, "families" | "deps">): GuideS
   const steps = r.families.filter((f) => f.hits > 0).flatMap((f) => FAMILY_GUIDE[f.id] ?? []);
   for (const d of r.deps.crypto) {
     if (d.kind === "pqc") continue;
-    steps.push({ finding: `${d.name} (${d.ecosystem})`, replacement: d.replacement, standard: d.kind === "mixed" ? "Upgrade path" : "Library swap" });
+    steps.push({
+      finding: `${d.name} (${d.ecosystem})`,
+      replacement: d.replacement,
+      standard: d.kind === "mixed" ? "Upgrade path" : "Library swap",
+    });
   }
   return steps;
 }

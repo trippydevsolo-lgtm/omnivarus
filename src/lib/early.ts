@@ -26,7 +26,14 @@ export type Parts = Record<PartKey, number | null>;
 
 /** Evidence gathered outside the star snapshots. */
 export type Ext = {
-  hn?: { stories: number; points: number; comments: number; latest_at: string | null; top_id: string | null; top_title: string | null } | null;
+  hn?: {
+    stories: number;
+    points: number;
+    comments: number;
+    latest_at: string | null;
+    top_id: string | null;
+    top_title: string | null;
+  } | null;
   new_contributors?: number | null;
   commits_7d?: number | null;
   notable?: { count: number; sampled: number; names: string[] } | null;
@@ -106,15 +113,22 @@ export function earlyParts(i: EarlyInput): { parts: Parts; facts: Facts } {
 
   // Commit heartbeat: commits this week when known, otherwise how recently anything was pushed.
   const commits7d = i.commits7d ?? i.ext?.commits_7d ?? null;
-  const daysSincePush = i.pushedAt ? Math.max(0, (i.now - new Date(i.pushedAt).getTime()) / 86_400_000) : null;
+  const daysSincePush = i.pushedAt
+    ? Math.max(0, (i.now - new Date(i.pushedAt).getTime()) / 86_400_000)
+    : null;
   let heartbeat: number | null = null;
   if (commits7d !== null) heartbeat = clamp(commits7d / 20);
-  else if (daysSincePush !== null) heartbeat = daysSincePush <= 2 ? 0.6 : daysSincePush <= 7 ? 0.4 : daysSincePush <= 30 ? 0.15 : 0;
+  else if (daysSincePush !== null)
+    heartbeat =
+      daysSincePush <= 2 ? 0.6 : daysSincePush <= 7 ? 0.4 : daysSincePush <= 30 ? 0.15 : 0;
 
   // Notable builders: well-followed people who starred the repo, plus those who started or joined it.
   const notableCount = i.ext?.notable ? i.ext.notable.count : null;
   const moves = i.ext?.moves ?? null;
-  const notable = notableCount === null && moves === null ? null : clamp(((notableCount ?? 0) + (moves ?? 0)) / 3);
+  const notable =
+    notableCount === null && moves === null
+      ? null
+      : clamp(((notableCount ?? 0) + (moves ?? 0)) / 3);
 
   // Hacker News: points on stories linking to the repo; stories older than two weeks count for less.
   const h = i.ext?.hn;
@@ -127,10 +141,20 @@ export function earlyParts(i: EarlyInput): { parts: Parts; facts: Facts } {
   return {
     parts: { accel, forks, contributors, heartbeat, notable, hn },
     facts: {
-      gain24, priorPerDay, growth7, forkGain, forkWindow, newContributors, commits7d,
+      gain24,
+      priorPerDay,
+      growth7,
+      forkGain,
+      forkWindow,
+      newContributors,
+      commits7d,
       daysSincePush: daysSincePush === null ? null : Math.floor(daysSincePush),
-      notable: notableCount, notableNames: i.ext?.notable?.names ?? [], moves,
-      hnPoints: h ? h.points : null, hnTitle: h?.top_title ?? null, hnId: h?.top_id ?? null,
+      notable: notableCount,
+      notableNames: i.ext?.notable?.names ?? [],
+      moves,
+      hnPoints: h ? h.points : null,
+      hnTitle: h?.top_title ?? null,
+      hnId: h?.top_id ?? null,
     },
   };
 }
@@ -145,7 +169,10 @@ export function earlyScore(parts: Parts): { score: number; coverage: number } {
     sum += v * p.weight;
     available += p.weight;
   }
-  return { score: available === 0 ? 0 : Math.round((sum / available) * 100), coverage: available / 100 };
+  return {
+    score: available === 0 ? 0 : Math.round((sum / available) * 100),
+    coverage: available / 100,
+  };
 }
 
 /** Confidence 0–100: half from how long the repo has been watched (full at 14 days), half from evidence coverage. */
@@ -161,11 +188,23 @@ export function computeEarly(i: EarlyInput): EarlyResult {
 
 export type EarlyView =
   | { state: "warming"; day: number }
-  | { state: "ready"; score: number; confidence: number; direction: "rising" | "falling" | "steady" | "new"; band: "Strong" | "Building" | "Quiet" };
+  | {
+      state: "ready";
+      score: number;
+      confidence: number;
+      direction: "rising" | "falling" | "steady" | "new";
+      band: "Strong" | "Building" | "Quiet";
+    };
 
 /** What a page may show. The score stays hidden until the repo has 7 days of readings. */
-export function earlyView(r: { early_score: number | null; early_prev: number | null; early_days: number; early_conf: number | null }): EarlyView {
-  if (r.early_score === null || r.early_days < WARMUP_DAYS) return { state: "warming", day: Math.min(WARMUP_DAYS - 1, Math.floor(r.early_days)) };
+export function earlyView(r: {
+  early_score: number | null;
+  early_prev: number | null;
+  early_days: number;
+  early_conf: number | null;
+}): EarlyView {
+  if (r.early_score === null || r.early_days < WARMUP_DAYS)
+    return { state: "warming", day: Math.min(WARMUP_DAYS - 1, Math.floor(r.early_days)) };
   const delta = r.early_prev === null ? null : r.early_score - r.early_prev;
   return {
     state: "ready",
@@ -177,7 +216,11 @@ export function earlyView(r: { early_score: number | null; early_prev: number | 
 }
 
 /** How a call turned out: stars later against stars at the call. */
-export function callOutcome(starsAtCall: number, starsLater: number | null, needed: number): "hit" | "miss" | "pending" {
+export function callOutcome(
+  starsAtCall: number,
+  starsLater: number | null,
+  needed: number,
+): "hit" | "miss" | "pending" {
   if (starsLater === null) return "pending";
   return starsAtCall > 0 && (starsLater - starsAtCall) / starsAtCall >= needed ? "hit" : "miss";
 }
@@ -193,58 +236,119 @@ export function readmeExcerpt(markdown: string): string | null {
     .replace(/[*_`]{1,3}/g, "");
   for (const block of text.split(/\n\s*\n/)) {
     const line = block.replace(/\s+/g, " ").trim();
-    if (line.startsWith("#") || line.startsWith("|") || line.startsWith(">") || /^[-=]{3,}$/.test(line)) continue;
+    if (
+      line.startsWith("#") ||
+      line.startsWith("|") ||
+      line.startsWith(">") ||
+      /^[-=]{3,}$/.test(line)
+    )
+      continue;
     if ((line.match(/\p{L}/gu) ?? []).length < 40) continue;
     return line.length > 300 ? `${line.slice(0, 297).trimEnd()}…` : line;
   }
   return null;
 }
 
-const plural = (n: number, word: string) => `${n.toLocaleString("en-US")} ${word}${n === 1 ? "" : "s"}`;
+const plural = (n: number, word: string) =>
+  `${n.toLocaleString("en-US")} ${word}${n === 1 ? "" : "s"}`;
 
 /** Plain-English reasons, strongest evidence first. Only says what the readings show. */
-export function whyRising(facts: Facts | null, parts: Parts | null): { title: string; text: string }[] {
+export function whyRising(
+  facts: Facts | null,
+  parts: Parts | null,
+): { title: string; text: string }[] {
   if (!facts || !parts) return [];
   const out: { title: string; text: string; weight: number }[] = [];
   const add = (key: PartKey, title: string, text: string) => {
     const v = parts[key];
-    if (v !== null && v > 0) out.push({ title, text, weight: v * (PARTS.find((p) => p.key === key)?.weight ?? 0) });
+    if (v !== null && v > 0)
+      out.push({ title, text, weight: v * (PARTS.find((p) => p.key === key)?.weight ?? 0) });
   };
   if (facts.gain24 !== null) {
-    const usual = facts.priorPerDay !== null ? `, against about ${Math.max(0, Math.round(facts.priorPerDay)).toLocaleString("en-US")} on a usual day this week` : "";
-    const week = facts.growth7 !== null ? ` It is ${Math.round(facts.growth7 * 100)}% bigger than a week ago.` : "";
-    add("accel", "Stars are speeding up", `${plural(Math.max(0, facts.gain24), "new star")} in the last 24 hours${usual}.${week}`);
+    const usual =
+      facts.priorPerDay !== null
+        ? `, against about ${Math.max(0, Math.round(facts.priorPerDay)).toLocaleString("en-US")} on a usual day this week`
+        : "";
+    const week =
+      facts.growth7 !== null
+        ? ` It is ${Math.round(facts.growth7 * 100)}% bigger than a week ago.`
+        : "";
+    add(
+      "accel",
+      "Stars are speeding up",
+      `${plural(Math.max(0, facts.gain24), "new star")} in the last 24 hours${usual}.${week}`,
+    );
   }
   if (facts.forkGain !== null) {
-    add("forks", "Builders are copying it", `${plural(facts.forkGain, "new fork")} in the last ${facts.forkWindow === "7d" ? "7 days" : "24 hours"} — people are taking the code to build with, not only bookmarking it.`);
+    add(
+      "forks",
+      "Builders are copying it",
+      `${plural(facts.forkGain, "new fork")} in the last ${facts.forkWindow === "7d" ? "7 days" : "24 hours"} — people are taking the code to build with, not only bookmarking it.`,
+    );
   }
   if (facts.newContributors !== null) {
-    add("contributors", "New people are contributing", `${plural(facts.newContributors, "author")} made a first commit in the last two weeks.`);
+    add(
+      "contributors",
+      "New people are contributing",
+      `${plural(facts.newContributors, "author")} made a first commit in the last two weeks.`,
+    );
   }
   if (facts.commits7d !== null) {
-    add("heartbeat", "The code is moving", `${plural(facts.commits7d, "commit")} landed on the main branch this week.`);
+    add(
+      "heartbeat",
+      "The code is moving",
+      `${plural(facts.commits7d, "commit")} landed on the main branch this week.`,
+    );
   } else if (facts.daysSincePush !== null) {
-    add("heartbeat", "The code is moving", facts.daysSincePush === 0 ? "Code was pushed today." : `Code was last pushed ${plural(facts.daysSincePush, "day")} ago.`);
+    add(
+      "heartbeat",
+      "The code is moving",
+      facts.daysSincePush === 0
+        ? "Code was pushed today."
+        : `Code was last pushed ${plural(facts.daysSincePush, "day")} ago.`,
+    );
   }
   if (facts.notable !== null && facts.notable > 0) {
     const names = facts.notableNames.length > 0 ? ` (${facts.notableNames.join(", ")})` : "";
-    add("notable", "Notable builders noticed", `${plural(facts.notable, "recent stargazer")} ${facts.notable === 1 ? "has" : "have"} over ${NOTABLE_FOLLOWERS.toLocaleString("en-US")} followers${names}.`);
+    add(
+      "notable",
+      "Notable builders noticed",
+      `${plural(facts.notable, "recent stargazer")} ${facts.notable === 1 ? "has" : "have"} over ${NOTABLE_FOLLOWERS.toLocaleString("en-US")} followers${names}.`,
+    );
   }
   if (facts.moves) {
-    add("notable", "A notable builder moved in", `${plural(facts.moves, "builder")} with over ${NOTABLE_FOLLOWERS.toLocaleString("en-US")} followers recently started or joined this repo.`);
+    add(
+      "notable",
+      "A notable builder moved in",
+      `${plural(facts.moves, "builder")} with over ${NOTABLE_FOLLOWERS.toLocaleString("en-US")} followers recently started or joined this repo.`,
+    );
   }
   if (facts.hnPoints !== null && facts.hnPoints > 0) {
-    add("hn", "It reached Hacker News", `${facts.hnTitle ? `“${facts.hnTitle}” — ` : ""}${plural(facts.hnPoints, "point")} across stories linking to this repo.`);
+    add(
+      "hn",
+      "It reached Hacker News",
+      `${facts.hnTitle ? `“${facts.hnTitle}” — ` : ""}${plural(facts.hnPoints, "point")} across stories linking to this repo.`,
+    );
   }
   return out.sort((a, b) => b.weight - a.weight).map(({ title, text }) => ({ title, text }));
 }
 
-export type HitRecord = { calls: number; checked7: number; hits7: number; checked30: number; hits30: number };
+export type HitRecord = {
+  calls: number;
+  checked7: number;
+  hits7: number;
+  checked30: number;
+  hits30: number;
+};
 
 /** The running track record: only calls old enough to have been checked count toward a rate. */
-export function hitRecord(calls: { stars_at_call: number; stars_7d: number | null; stars_30d: number | null }[]): HitRecord {
+export function hitRecord(
+  calls: { stars_at_call: number; stars_7d: number | null; stars_30d: number | null }[],
+): HitRecord {
   const tally = (pick: (c: (typeof calls)[number]) => number | null, needed: number) => {
-    const done = calls.map((c) => callOutcome(c.stars_at_call, pick(c), needed)).filter((r) => r !== "pending");
+    const done = calls
+      .map((c) => callOutcome(c.stars_at_call, pick(c), needed))
+      .filter((r) => r !== "pending");
     return [done.length, done.filter((r) => r === "hit").length] as const;
   };
   const [checked7, hits7] = tally((c) => c.stars_7d, HIT_7D);
@@ -255,5 +359,8 @@ export function hitRecord(calls: { stars_at_call: number; stars_7d: number | nul
 /** The first day a call can be logged: the warm-up after the first stored reading. */
 export function firstCallDay(firstReading: string | null): string | null {
   if (!firstReading) return null;
-  return new Date(new Date(firstReading).getTime() + WARMUP_DAYS * 86_400_000).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+  return new Date(new Date(firstReading).getTime() + WARMUP_DAYS * 86_400_000).toLocaleDateString(
+    "en-GB",
+    { day: "numeric", month: "short", timeZone: "UTC" },
+  );
 }

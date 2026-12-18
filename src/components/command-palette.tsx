@@ -2,7 +2,14 @@ import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command";
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { listQuery } from "@/lib/radar.queries";
 import { formatCompact } from "@/lib/signals";
@@ -38,7 +45,8 @@ export function CommandPalette() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const typing = e.target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
+      const typing =
+        e.target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
       if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) {
         e.preventDefault();
         setOpen(true);
@@ -78,7 +86,11 @@ export function CommandPalette() {
           Search the monitored catalogue or type owner/name to fetch any public repository.
         </DialogDescription>
         <Command shouldFilter={false}>
-          <CommandInput value={text} onValueChange={setText} placeholder="Search repos, or type owner/name…" />
+          <CommandInput
+            value={text}
+            onValueChange={setText}
+            placeholder="Search repos, or type owner/name…"
+          />
           <CommandList>
             <CommandEmpty>{isFetching ? "Scanning…" : "No repositories match."}</CommandEmpty>
             {direct ? (
@@ -87,7 +99,10 @@ export function CommandPalette() {
                   value={`direct-${direct[0]}`}
                   onSelect={() =>
                     go(() =>
-                      navigate({ to: "/repo/$owner/$name", params: { owner: direct[1] ?? "", name: direct[2] ?? "" } }),
+                      navigate({
+                        to: "/repo/$owner/$name",
+                        params: { owner: direct[1] ?? "", name: direct[2] ?? "" },
+                      }),
                     )
                   }
                 >
@@ -102,11 +117,18 @@ export function CommandPalette() {
                     key={r.id}
                     value={r.full_name}
                     onSelect={() =>
-                      go(() => navigate({ to: "/repo/$owner/$name", params: { owner: r.owner, name: r.name } }))
+                      go(() =>
+                        navigate({
+                          to: "/repo/$owner/$name",
+                          params: { owner: r.owner, name: r.name },
+                        }),
+                      )
                     }
                   >
                     <span className="min-w-0 flex-1 truncate font-mono">{r.full_name}</span>
-                    <span className="label-mono shrink-0 text-muted-foreground">★ {formatCompact(r.stars)}</span>
+                    <span className="label-mono shrink-0 text-muted-foreground">
+                      ★ {formatCompact(r.stars)}
+                    </span>
                   </CommandItem>
                 ))}
               </CommandGroup>
@@ -114,7 +136,11 @@ export function CommandPalette() {
             {!text ? (
               <CommandGroup heading="Pages">
                 {PAGES.map((p) => (
-                  <CommandItem key={p.to} value={`page-${p.to}`} onSelect={() => go(() => navigate({ to: p.to }))}>
+                  <CommandItem
+                    key={p.to}
+                    value={`page-${p.to}`}
+                    onSelect={() => go(() => navigate({ to: p.to }))}
+                  >
                     {p.label}
                   </CommandItem>
                 ))}

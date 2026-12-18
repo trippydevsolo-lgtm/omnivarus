@@ -1,7 +1,11 @@
 // Browser-only: draws the shareable comparison card on a canvas and returns it as a PNG.
 export type CardRepo = { name: string; stats: [string, string][] };
 
-export async function compareCard(repos: CardRepo[], verdictLines: string[], url: string): Promise<Blob> {
+export async function compareCard(
+  repos: CardRepo[],
+  verdictLines: string[],
+  url: string,
+): Promise<Blob> {
   await document.fonts.ready;
   const W = 1200;
   const H = 630;
@@ -59,5 +63,10 @@ export async function compareCard(repos: CardRepo[], verdictLines: string[], url
   c.font = "400 15px 'JetBrains Mono', monospace";
   c.fillText(fit(url, W - 128), 64, H - 44);
 
-  return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Could not draw the image"))), "image/png"));
+  return new Promise((resolve, reject) =>
+    canvas.toBlob(
+      (b) => (b ? resolve(b) : reject(new Error("Could not draw the image"))),
+      "image/png",
+    ),
+  );
 }

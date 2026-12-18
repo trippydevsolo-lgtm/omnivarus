@@ -1,9 +1,25 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, ArrowUpRight, GitCompareArrows, List, Pause, Play, ShieldCheck } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  GitCompareArrows,
+  List,
+  Pause,
+  Play,
+  ShieldCheck,
+} from "lucide-react";
 import { useMemo, useState, type CSSProperties } from "react";
 
 import { Tile, TileGrid } from "@/components/kit";
-import { EarlyChip, SectorChip, SignalBadge, Spark, Velocity, WatchButton } from "@/components/repo-bits";
+import {
+  EarlyChip,
+  SectorChip,
+  SignalBadge,
+  Spark,
+  Velocity,
+  WatchButton,
+} from "@/components/repo-bits";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import type { RepoLike as RepoRow } from "@/lib/radar.queries";
 import { SECTOR_NAMES, sectorHue } from "@/lib/sectors";
@@ -14,9 +30,15 @@ const GROUPS: { label: string; sectors: string[] | null }[] = [
   { label: "All", sectors: null },
   { label: "AI", sectors: ["AI & Agents", "LLMs", "Data & Analytics"] },
   { label: "Languages", sectors: ["Rust", "Go", "Python", "TypeScript", "Systems"] },
-  { label: "Web", sectors: ["Frontend", "Frameworks", "Mobile", "DevTools", "Creative Coding", "GameDev"] },
+  {
+    label: "Web",
+    sectors: ["Frontend", "Frameworks", "Mobile", "DevTools", "Creative Coding", "GameDev"],
+  },
   { label: "Infra", sectors: ["Cloud & Infra", "DevOps", "Databases", "Self-hosted"] },
-  { label: "Security", sectors: ["Cybersecurity", "Web3", "Supply Chain", "AppSec & Scanners", "Identity & Crypto"] },
+  {
+    label: "Security",
+    sectors: ["Cybersecurity", "Web3", "Supply Chain", "AppSec & Scanners", "Identity & Crypto"],
+  },
 ];
 
 // Blips closer than this (in % of the scope) share one tap target, so a tap opens a chooser instead.
@@ -57,7 +79,9 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
   // A dot standing alone opens its summary; dots crowded together open a list to choose from.
   const pick = (id: number) => {
     const me = blips.find((b) => b.repo.id === id);
-    const near = me ? blips.filter((b) => Math.hypot(b.left - me.left, b.top - me.top) < CROWD) : [];
+    const near = me
+      ? blips.filter((b) => Math.hypot(b.left - me.left, b.top - me.top) < CROWD)
+      : [];
     if (near.length > 1) setHotspot(near.map((b) => b.repo.id));
     else setOpenId(id);
   };
@@ -74,7 +98,13 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
               type="button"
               aria-pressed={group === i}
               onClick={() => setGroup(i)}
-              className={cn(toggle, "transition-colors", group === i ? "border-signal text-signal" : "border-border text-muted-foreground hover:text-foreground")}
+              className={cn(
+                toggle,
+                "transition-colors",
+                group === i
+                  ? "border-signal text-signal"
+                  : "border-border text-muted-foreground hover:text-foreground",
+              )}
             >
               {g.label}
             </button>
@@ -85,7 +115,12 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
             type="button"
             aria-pressed={listOpen}
             onClick={() => setListOpen((v) => !v)}
-            className={cn(toggle, listOpen ? "border-signal text-signal" : "border-border text-muted-foreground hover:text-foreground")}
+            className={cn(
+              toggle,
+              listOpen
+                ? "border-signal text-signal"
+                : "border-border text-muted-foreground hover:text-foreground",
+            )}
           >
             <List className="size-3" aria-hidden="true" />
             List
@@ -94,33 +129,54 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
             type="button"
             aria-pressed={frozen}
             onClick={() => setFrozen((f) => !f)}
-            className={cn(toggle, frozen ? "border-foreground text-foreground" : "border-border text-muted-foreground hover:text-foreground")}
+            className={cn(
+              toggle,
+              frozen
+                ? "border-foreground text-foreground"
+                : "border-border text-muted-foreground hover:text-foreground",
+            )}
           >
-            {frozen ? <Play className="size-3" aria-hidden="true" /> : <Pause className="size-3" aria-hidden="true" />}
+            {frozen ? (
+              <Play className="size-3" aria-hidden="true" />
+            ) : (
+              <Pause className="size-3" aria-hidden="true" />
+            )}
             {frozen ? "Resume" : "Freeze"}
           </button>
         </div>
       </div>
 
       {listOpen ? (
-        <ol className="mt-4 max-h-[26rem] overflow-y-auto border border-border bg-background/80" aria-label="Repos on the radar">
+        <ol
+          className="mt-4 max-h-[26rem] overflow-y-auto border border-border bg-background/80"
+          aria-label="Repos on the radar"
+        >
           {blips.map((b) => (
             <li key={b.repo.id} className="border-b border-border last:border-b-0">
               <ContactRow repo={b.repo} rank={b.rank} onPick={() => setOpenId(b.repo.id)} />
             </li>
           ))}
-          {blips.length === 0 ? <li className="label-mono p-4 text-muted-foreground">No contacts in this band yet</li> : null}
+          {blips.length === 0 ? (
+            <li className="label-mono p-4 text-muted-foreground">No contacts in this band yet</li>
+          ) : null}
         </ol>
       ) : (
         <div className="relative isolate mx-auto mt-5 aspect-square w-full max-w-[420px]">
           <div className="absolute inset-0 rounded-full border border-signal/30 bg-background/40" />
           {[78, 56, 34, 12].map((size) => (
-            <div key={size} className="absolute rounded-full border border-signal/15" style={{ inset: `${(100 - size) / 2}%` }} />
+            <div
+              key={size}
+              className="absolute rounded-full border border-signal/15"
+              style={{ inset: `${(100 - size) / 2}%` }}
+            />
           ))}
           <div className="absolute inset-y-0 left-1/2 w-px bg-signal/10" />
           <div className="absolute inset-x-0 top-1/2 h-px bg-signal/10" />
           <div className="absolute inset-0 overflow-hidden rounded-full opacity-40">
-            <div className="radar-sweep absolute inset-0 rounded-full" style={{ animationPlayState: frozen ? "paused" : "running" }} />
+            <div
+              className="radar-sweep absolute inset-0 rounded-full"
+              style={{ animationPlayState: frozen ? "paused" : "running" }}
+            />
           </div>
           <div className="absolute left-1/2 top-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-signal/70" />
 
@@ -132,7 +188,14 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
               aria-label={`${repo.full_name}, rank ${rank}, momentum ${repo.momentum.toFixed(1)}. Open summary`}
               onClick={() => pick(repo.id)}
               className="group absolute flex size-7 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full hover:z-50! focus-visible:z-50!"
-              style={{ left: `${left}%`, top: `${top}%`, zIndex: 40 - rank, "--hue": sectorHue(repo.sector) } as CSSProperties}
+              style={
+                {
+                  left: `${left}%`,
+                  top: `${top}%`,
+                  zIndex: 40 - rank,
+                  "--hue": sectorHue(repo.sector),
+                } as CSSProperties
+              }
             >
               <span
                 className={cn(
@@ -147,7 +210,9 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
           ))}
 
           {blips.length === 0 ? (
-            <p className="label-mono absolute inset-x-0 top-[58%] text-center text-muted-foreground">No contacts in this band yet</p>
+            <p className="label-mono absolute inset-x-0 top-[58%] text-center text-muted-foreground">
+              No contacts in this band yet
+            </p>
           ) : null}
         </div>
       )}
@@ -159,8 +224,12 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
         {crowd.length > 0 ? (
           <DialogContent className="max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-md gap-0 overflow-y-auto rounded-none border-signal/60 bg-popover p-0 sm:rounded-none">
             <div className="p-5 pr-12">
-              <DialogTitle className="font-display text-lg font-bold">{crowd.length} repos in this hotspot</DialogTitle>
-              <DialogDescription className="mt-1 text-sm text-muted-foreground">These dots sit close together. Pick one to open its summary.</DialogDescription>
+              <DialogTitle className="font-display text-lg font-bold">
+                {crowd.length} repos in this hotspot
+              </DialogTitle>
+              <DialogDescription className="mt-1 text-sm text-muted-foreground">
+                These dots sit close together. Pick one to open its summary.
+              </DialogDescription>
             </div>
             <ol className="border-t border-border">
               {crowd.map((b) => (
@@ -181,7 +250,14 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
       </Dialog>
 
       <Dialog open={current !== undefined} onOpenChange={(o) => (o ? undefined : setOpenId(null))}>
-        {current ? <ContactDialog repo={current.repo} rank={current.rank} total={blips.length} onStep={step} /> : null}
+        {current ? (
+          <ContactDialog
+            repo={current.repo}
+            rank={current.rank}
+            total={blips.length}
+            onStep={step}
+          />
+        ) : null}
       </Dialog>
     </div>
   );
@@ -200,7 +276,8 @@ function ContactRow({ repo, rank, onPick }: { repo: RepoRow; rank: number; onPic
       <span className="num w-6 text-sm text-muted-foreground">{String(rank).padStart(2, "0")}</span>
       <span className="hue-bg size-2 rounded-full" aria-hidden="true" />
       <span className="min-w-0 truncate font-mono text-sm">
-        <span className="text-muted-foreground">{repo.owner}/</span>{repo.name}
+        <span className="text-muted-foreground">{repo.owner}/</span>
+        {repo.name}
       </span>
       <span className="num text-sm text-signal">{repo.momentum.toFixed(1)}</span>
     </button>
@@ -208,23 +285,48 @@ function ContactRow({ repo, rank, onPick }: { repo: RepoRow; rank: number; onPic
 }
 
 /** The pop-up a radar blip opens: a short summary with a way into the full dossier. */
-function ContactDialog({ repo, rank, total, onStep }: { repo: RepoRow; rank: number; total: number; onStep: (by: number) => void }) {
+function ContactDialog({
+  repo,
+  rank,
+  total,
+  onStep,
+}: {
+  repo: RepoRow;
+  rank: number;
+  total: number;
+  onStep: (by: number) => void;
+}) {
   const hot = classifySignal(repo) === "BREAKOUT";
-  const action = "label-mono inline-flex min-h-11 items-center justify-center gap-2 border border-border px-3 text-foreground/90 transition-colors hover:border-signal hover:text-signal";
+  const action =
+    "label-mono inline-flex min-h-11 items-center justify-center gap-2 border border-border px-3 text-foreground/90 transition-colors hover:border-signal hover:text-signal";
   return (
     <DialogContent
-      className={cn("max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-lg gap-0 overflow-y-auto rounded-none border-signal/60 bg-popover p-0 sm:rounded-none", hot ? "glow-hot" : "glow-signal")}
+      className={cn(
+        "max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-lg gap-0 overflow-y-auto rounded-none border-signal/60 bg-popover p-0 sm:rounded-none",
+        hot ? "glow-hot" : "glow-signal",
+      )}
       onKeyDown={(e) => {
         if (e.key === "ArrowRight") onStep(1);
         if (e.key === "ArrowLeft") onStep(-1);
       }}
     >
       <div className="p-5 pr-12">
-        <p className="label-mono text-signal" aria-live="polite">// Contact {rank} of {total}</p>
+        <p className="label-mono text-signal" aria-live="polite">
+          // Contact {rank} of {total}
+        </p>
         <div className="mt-3 flex min-w-0 items-center gap-3">
-          {repo.avatar_url ? <img src={`${repo.avatar_url}&s=96`} alt="" width={40} height={40} className="size-10 shrink-0 border border-border" /> : null}
+          {repo.avatar_url ? (
+            <img
+              src={`${repo.avatar_url}&s=96`}
+              alt=""
+              width={40}
+              height={40}
+              className="size-10 shrink-0 border border-border"
+            />
+          ) : null}
           <DialogTitle className="min-w-0 break-words font-mono text-lg font-medium leading-tight">
-            <span className="text-muted-foreground">{repo.owner}/</span>{repo.name}
+            <span className="text-muted-foreground">{repo.owner}/</span>
+            {repo.name}
           </DialogTitle>
         </div>
         <DialogDescription className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
@@ -234,15 +336,36 @@ function ContactDialog({ repo, rank, total, onStep }: { repo: RepoRow; rank: num
           <SectorChip sector={repo.sector} />
           <SignalBadge repo={repo} />
           <EarlyChip repo={repo} />
-          {repo.language ? <span className="label-mono text-muted-foreground">{repo.language}</span> : null}
+          {repo.language ? (
+            <span className="label-mono text-muted-foreground">{repo.language}</span>
+          ) : null}
         </div>
       </div>
 
       <TileGrid className="grid-cols-2 border-l-0 sm:grid-cols-4 [&>*:nth-child(2n)]:border-r-0 sm:[&>*:nth-child(2n)]:border-r sm:[&>*:nth-child(4n)]:border-r-0 [&>*]:bg-transparent">
         <Tile label="Stars" value={formatCompact(repo.stars)} />
-        <Tile label="Momentum" value={repo.momentum.toFixed(1)} tone={hot ? "hot" : "signal"} info="momentum" />
-        <Tile label="24h" value={<span className="font-mono text-lg font-normal"><Velocity value={repo.v24h} measured={repo.v24h_measured} /></span>} />
-        <Tile label="7d" value={<span className="font-mono text-lg font-normal"><Velocity value={repo.v7d} measured={repo.v7d_measured} /></span>} />
+        <Tile
+          label="Momentum"
+          value={repo.momentum.toFixed(1)}
+          tone={hot ? "hot" : "signal"}
+          info="momentum"
+        />
+        <Tile
+          label="24h"
+          value={
+            <span className="font-mono text-lg font-normal">
+              <Velocity value={repo.v24h} measured={repo.v24h_measured} />
+            </span>
+          }
+        />
+        <Tile
+          label="7d"
+          value={
+            <span className="font-mono text-lg font-normal">
+              <Velocity value={repo.v7d} measured={repo.v7d_measured} />
+            </span>
+          }
+        />
       </TileGrid>
 
       {(repo.spark?.length ?? 0) >= 2 ? (
@@ -272,11 +395,21 @@ function ContactDialog({ repo, rank, total, onStep }: { repo: RepoRow; rank: num
       </div>
 
       <div className="flex items-center justify-between border-t border-border p-2">
-        <button type="button" onClick={() => onStep(-1)} className="label-mono inline-flex min-h-11 items-center gap-2 px-3 text-muted-foreground hover:text-foreground">
+        <button
+          type="button"
+          onClick={() => onStep(-1)}
+          className="label-mono inline-flex min-h-11 items-center gap-2 px-3 text-muted-foreground hover:text-foreground"
+        >
           <ArrowLeft className="size-4" aria-hidden="true" /> Previous
         </button>
-        <span className="label-mono hidden text-muted-foreground sm:inline">← → to step through</span>
-        <button type="button" onClick={() => onStep(1)} className="label-mono inline-flex min-h-11 items-center gap-2 px-3 text-muted-foreground hover:text-foreground">
+        <span className="label-mono hidden text-muted-foreground sm:inline">
+          ← → to step through
+        </span>
+        <button
+          type="button"
+          onClick={() => onStep(1)}
+          className="label-mono inline-flex min-h-11 items-center gap-2 px-3 text-muted-foreground hover:text-foreground"
+        >
           Next <ArrowRight className="size-4" aria-hidden="true" />
         </button>
       </div>

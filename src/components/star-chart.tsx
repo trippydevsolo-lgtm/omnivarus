@@ -21,19 +21,34 @@ const PAD_Y = 12;
 
 const fmt = (n: number) => n.toLocaleString("en-US");
 const signed = (n: number) => `${n > 0 ? "+" : n < 0 ? "−" : "±"}${fmt(Math.abs(n))}`;
-const pct = (n: number, base: number) => (base > 0 ? `${n >= 0 ? "+" : "−"}${Math.abs((n / base) * 100).toFixed(n / base < 0.01 && n !== 0 ? 2 : 1)}%` : "");
+const pct = (n: number, base: number) =>
+  base > 0
+    ? `${n >= 0 ? "+" : "−"}${Math.abs((n / base) * 100).toFixed(n / base < 0.01 && n !== 0 ? 2 : 1)}%`
+    : "";
 const when = (t: number, short: boolean) =>
-  new Date(t).toLocaleString("en-GB", short
-    ? { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }
-    : { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-const span = (ms: number) => (ms < 2 * DAY ? `${Math.max(1, Math.round(ms / HOUR))}h` : `${(ms / DAY).toFixed(ms < 10 * DAY ? 1 : 0)} days`);
+  new Date(t).toLocaleString(
+    "en-GB",
+    short
+      ? { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "UTC" }
+      : { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" },
+  );
+const span = (ms: number) =>
+  ms < 2 * DAY
+    ? `${Math.max(1, Math.round(ms / HOUR))}h`
+    : `${(ms / DAY).toFixed(ms < 10 * DAY ? 1 : 0)} days`;
 
 /**
  * Interactive star history on a true time axis. Hover, tap or use the arrow keys to read any
  * stored snapshot: its time, star count, change since the window start and since the previous
  * reading. The stretch before the first stored snapshot is hatched as unobserved, never drawn in.
  */
-export function StarChart({ points, now }: { points: { taken_at: string; stars: number }[]; now: number }) {
+export function StarChart({
+  points,
+  now,
+}: {
+  points: { taken_at: string; stars: number }[];
+  now: number;
+}) {
   const [range, setRange] = useState<RangeKey>("7D");
   const [active, setActive] = useState<number | null>(null);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -73,7 +88,8 @@ export function StarChart({ points, now }: { points: { taken_at: string; stars: 
     const r = el.getBoundingClientRect();
     const t = start + ((clientX - r.left) / Math.max(1, r.width)) * (now - start);
     let best = 0;
-    for (let i = 1; i < inWindow.length; i++) if (Math.abs(inWindow[i]!.t - t) < Math.abs(inWindow[best]!.t - t)) best = i;
+    for (let i = 1; i < inWindow.length; i++)
+      if (Math.abs(inWindow[i]!.t - t) < Math.abs(inWindow[best]!.t - t)) best = i;
     setActive(best);
   };
   const onPointer = (e: PointerEvent<HTMLDivElement>) => pick(e.clientX);
@@ -81,12 +97,17 @@ export function StarChart({ points, now }: { points: { taken_at: string; stars: 
     if (!inWindow.length) return;
     const cur = idx ?? inWindow.length - 1;
     const next =
-      e.key === "ArrowLeft" ? Math.max(0, cur - 1)
-      : e.key === "ArrowRight" ? Math.min(inWindow.length - 1, cur + 1)
-      : e.key === "Home" ? 0
-      : e.key === "End" ? inWindow.length - 1
-      : e.key === "Escape" ? null
-      : undefined;
+      e.key === "ArrowLeft"
+        ? Math.max(0, cur - 1)
+        : e.key === "ArrowRight"
+          ? Math.min(inWindow.length - 1, cur + 1)
+          : e.key === "Home"
+            ? 0
+            : e.key === "End"
+              ? inWindow.length - 1
+              : e.key === "Escape"
+                ? null
+                : undefined;
     if (next === undefined) return;
     e.preventDefault();
     setActive(next);
@@ -97,7 +118,11 @@ export function StarChart({ points, now }: { points: { taken_at: string; stars: 
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div role="group" aria-label="Chart range" className="inline-flex flex-wrap border border-border">
+        <div
+          role="group"
+          aria-label="Chart range"
+          className="inline-flex flex-wrap border border-border"
+        >
           {RANGES.map((r) => {
             const notYet = r.ms > 0 && tracked > now - r.ms && r.ms > 7 * DAY;
             return (
@@ -109,15 +134,25 @@ export function StarChart({ points, now }: { points: { taken_at: string; stars: 
                   setRange(r.key);
                   setActive(null);
                 }}
-                title={notYet ? `Tracking began ${when(tracked, false)}: most of this range is not observed yet` : undefined}
+                title={
+                  notYet
+                    ? `Tracking began ${when(tracked, false)}: most of this range is not observed yet`
+                    : undefined
+                }
                 className={cn(
                   "label-mono min-h-9 px-3 py-1.5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal",
-                  range === r.key ? "bg-signal text-primary-foreground" : "text-foreground/80 hover:text-signal",
+                  range === r.key
+                    ? "bg-signal text-primary-foreground"
+                    : "text-foreground/80 hover:text-signal",
                   notYet && range !== r.key && "text-muted-foreground",
                 )}
               >
                 {r.key}
-                {notYet ? <span aria-hidden className="ml-1 opacity-60">·</span> : null}
+                {notYet ? (
+                  <span aria-hidden className="ml-1 opacity-60">
+                    ·
+                  </span>
+                ) : null}
               </button>
             );
           })}
@@ -125,7 +160,9 @@ export function StarChart({ points, now }: { points: { taken_at: string; stars: 
         <p className="label-mono text-muted-foreground">
           {inWindow.length >= 2 ? (
             <>
-              <span className={cn(change > 0 ? "text-signal" : "text-foreground")}>{signed(change)} ★</span>{" "}
+              <span className={cn(change > 0 ? "text-signal" : "text-foreground")}>
+                {signed(change)} ★
+              </span>{" "}
               {first ? <span>{pct(change, first.stars)}</span> : null} · {inWindow.length} readings
             </>
           ) : (
@@ -136,7 +173,8 @@ export function StarChart({ points, now }: { points: { taken_at: string; stars: 
 
       {partial ? (
         <p className="label-mono mt-2 text-muted-foreground">
-          {span(observedMs)} of {range} observed · tracking began {when(tracked, false)} · the hatched part is before tracking
+          {span(observedMs)} of {range} observed · tracking began {when(tracked, false)} · the
+          hatched part is before tracking
         </p>
       ) : null}
 
@@ -160,9 +198,20 @@ export function StarChart({ points, now }: { points: { taken_at: string; stars: 
             onBlur={() => setActive(null)}
             className="relative h-[200px] w-full cursor-crosshair touch-pan-y select-none border border-border bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal"
           >
-            <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
+            <svg
+              viewBox={`0 0 ${W} ${H}`}
+              preserveAspectRatio="none"
+              className="absolute inset-0 h-full w-full"
+              aria-hidden
+            >
               <defs>
-                <pattern id="unobserved" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <pattern
+                  id="unobserved"
+                  width="8"
+                  height="8"
+                  patternUnits="userSpaceOnUse"
+                  patternTransform="rotate(45)"
+                >
                   <line x1="0" y1="0" x2="0" y2="8" className="stroke-border" strokeWidth="2" />
                 </pattern>
                 <linearGradient id="starfill" x1="0" x2="0" y1="0" y2="1">
@@ -171,17 +220,51 @@ export function StarChart({ points, now }: { points: { taken_at: string; stars: 
                 </linearGradient>
               </defs>
               {[0.25, 0.5, 0.75].map((f) => (
-                <line key={f} x1="0" x2={W} y1={H * f} y2={H * f} className="stroke-border" strokeDasharray="2 6" vectorEffect="non-scaling-stroke" />
+                <line
+                  key={f}
+                  x1="0"
+                  x2={W}
+                  y1={H * f}
+                  y2={H * f}
+                  className="stroke-border"
+                  strokeDasharray="2 6"
+                  vectorEffect="non-scaling-stroke"
+                />
               ))}
-              {unobserved > 1 ? <rect x="0" y="0" width={unobserved} height={H} fill="url(#unobserved)" /> : null}
-              <polygon points={`${x(first!.t).toFixed(1)},${H} ${coords.join(" ")} ${x(last!.t).toFixed(1)},${H}`} className="text-signal" fill="url(#starfill)" />
-              <polyline points={coords.join(" ")} fill="none" className="stroke-signal" strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+              {unobserved > 1 ? (
+                <rect x="0" y="0" width={unobserved} height={H} fill="url(#unobserved)" />
+              ) : null}
+              <polygon
+                points={`${x(first!.t).toFixed(1)},${H} ${coords.join(" ")} ${x(last!.t).toFixed(1)},${H}`}
+                className="text-signal"
+                fill="url(#starfill)"
+              />
+              <polyline
+                points={coords.join(" ")}
+                fill="none"
+                className="stroke-signal"
+                strokeWidth="2"
+                vectorEffect="non-scaling-stroke"
+                strokeLinejoin="round"
+              />
               {pt ? (
-                <line x1={x(pt.t)} x2={x(pt.t)} y1="0" y2={H} className="stroke-signal/60" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />
+                <line
+                  x1={x(pt.t)}
+                  x2={x(pt.t)}
+                  y1="0"
+                  y2={H}
+                  className="stroke-signal/60"
+                  strokeDasharray="3 3"
+                  vectorEffect="non-scaling-stroke"
+                />
               ) : null}
             </svg>
-            <span className="label-mono pointer-events-none absolute right-2 top-1 bg-surface/80 px-1 text-muted-foreground">{fmt(maxY)}</span>
-            <span className="label-mono pointer-events-none absolute bottom-1 right-2 bg-surface/80 px-1 text-muted-foreground">{fmt(minY)}</span>
+            <span className="label-mono pointer-events-none absolute right-2 top-1 bg-surface/80 px-1 text-muted-foreground">
+              {fmt(maxY)}
+            </span>
+            <span className="label-mono pointer-events-none absolute bottom-1 right-2 bg-surface/80 px-1 text-muted-foreground">
+              {fmt(minY)}
+            </span>
             {pt ? (
               <span
                 aria-hidden
@@ -203,26 +286,36 @@ export function StarChart({ points, now }: { points: { taken_at: string; stars: 
               <p className="mt-1 text-lg font-semibold tabular-nums">{fmt(pt.stars)} ★</p>
               <p className="label-mono mt-1 tabular-nums">
                 <span className="text-muted-foreground">since window start </span>
-                <span className={cn(pt.stars - first!.stars > 0 && "text-signal")}>{signed(pt.stars - first!.stars)}</span>
+                <span className={cn(pt.stars - first!.stars > 0 && "text-signal")}>
+                  {signed(pt.stars - first!.stars)}
+                </span>
               </p>
               {prev ? (
                 <p className="label-mono tabular-nums">
-                  <span className="text-muted-foreground">vs previous ({span(pt.t - prev.t)}) </span>
-                  <span className={cn(pt.stars - prev.stars > 0 && "text-signal")}>{signed(pt.stars - prev.stars)}</span>
+                  <span className="text-muted-foreground">
+                    vs previous ({span(pt.t - prev.t)}){" "}
+                  </span>
+                  <span className={cn(pt.stars - prev.stars > 0 && "text-signal")}>
+                    {signed(pt.stars - prev.stars)}
+                  </span>
                 </p>
               ) : null}
             </div>
           ) : null}
 
           <p className="sr-only" aria-live="polite">
-            {pt ? `${when(pt.t, true)} UTC, ${fmt(pt.stars)} stars, ${signed(pt.stars - first!.stars)} since window start` : ""}
+            {pt
+              ? `${when(pt.t, true)} UTC, ${fmt(pt.stars)} stars, ${signed(pt.stars - first!.stars)} since window start`
+              : ""}
           </p>
         </div>
       )}
 
       <p className="label-mono mt-2 flex justify-between text-muted-foreground">
         <span>{when(start, range === "24H")}</span>
-        <span className="hidden sm:inline">{inWindow.length >= 2 ? "Hover, tap or use ← → to read a snapshot" : ""}</span>
+        <span className="hidden sm:inline">
+          {inWindow.length >= 2 ? "Hover, tap or use ← → to read a snapshot" : ""}
+        </span>
         <span>{when(now, range === "24H")}</span>
       </p>
     </div>

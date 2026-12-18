@@ -42,7 +42,10 @@ export function setupMinutes(time: string): number | null {
 }
 
 /** The single best scorer, or null when nobody scores or the top is shared. */
-function leader<T>(items: T[], score: (item: T) => number | null): { item: T; score: number } | null {
+function leader<T>(
+  items: T[],
+  score: (item: T) => number | null,
+): { item: T; score: number } | null {
   const scored = items.flatMap((item) => {
     const s = score(item);
     return s === null ? [] : [{ item, score: s }];
@@ -55,32 +58,78 @@ function leader<T>(items: T[], score: (item: T) => number | null): { item: T; sc
 const stabilityPoints = (r: CompareInput) =>
   r.topShare === null || r.commits7d === null
     ? null
-    : (r.commits7d > 0 ? 1 : 0) + (r.topShare <= 50 ? 1 : 0) + (r.daysSincePush !== null && r.daysSincePush <= 30 ? 1 : 0);
+    : (r.commits7d > 0 ? 1 : 0) +
+      (r.topShare <= 50 ? 1 : 0) +
+      (r.daysSincePush !== null && r.daysSincePush <= 30 ? 1 : 0);
 
 const safetyPoints = (r: CompareInput) =>
   r.securityPolicy === null
     ? null
-    : (r.licenseTier === "Permissive" ? 1 : 0) + (r.securityPolicy ? 1 : 0) + (r.dependencyUpdates ? 1 : 0) + (r.pqScore !== null && r.pqScore >= 55 ? 1 : 0);
+    : (r.licenseTier === "Permissive" ? 1 : 0) +
+      (r.securityPolicy ? 1 : 0) +
+      (r.dependencyUpdates ? 1 : 0) +
+      (r.pqScore !== null && r.pqScore >= 55 ? 1 : 0);
 
 /** One plain sentence each for speed, stability, safety and setup. Ties and missing data are said out loud. */
-export function verdicts(items: CompareInput[]): Record<"speed" | "stability" | "safety" | "setup", Verdict> {
-  const speed = leader(items, (r) => (r.measured !== null && r.measured >= SPEED_FLOOR ? r.measured : null));
+export function verdicts(
+  items: CompareInput[],
+): Record<"speed" | "stability" | "safety" | "setup", Verdict> {
+  const speed = leader(items, (r) =>
+    r.measured !== null && r.measured >= SPEED_FLOOR ? r.measured : null,
+  );
   const stability = leader(items, stabilityPoints);
   const safety = leader(items, safetyPoints);
   const setup = leader(items, (r) => (r.setupMinutes === null ? null : -r.setupMinutes));
-  const none = (known: boolean, missing: string) => (known ? "Level: no repo is clearly ahead." : missing);
+  const none = (known: boolean, missing: string) =>
+    known ? "Level: no repo is clearly ahead." : missing;
   return {
     speed: speed
-      ? { winner: speed.item.name, text: `${speed.item.name} is gaining stars fastest on measured growth.` }
-      : { winner: null, text: none(items.filter((r) => r.measured !== null && r.measured >= SPEED_FLOOR).length > 1, "Too early to call: no clear measured growth yet.") },
+      ? {
+          winner: speed.item.name,
+          text: `${speed.item.name} is gaining stars fastest on measured growth.`,
+        }
+      : {
+          winner: null,
+          text: none(
+            items.filter((r) => r.measured !== null && r.measured >= SPEED_FLOOR).length > 1,
+            "Too early to call: no clear measured growth yet.",
+          ),
+        },
     stability: stability
-      ? { winner: stability.item.name, text: `${stability.item.name} looks steadiest: ${stability.score} of 3 for recent commits, shared authorship and a fresh push.` }
-      : { winner: null, text: none(items.some((r) => stabilityPoints(r) !== null), "Not enough commit data to judge.") },
+      ? {
+          winner: stability.item.name,
+          text: `${stability.item.name} looks steadiest: ${stability.score} of 3 for recent commits, shared authorship and a fresh push.`,
+        }
+      : {
+          winner: null,
+          text: none(
+            items.some((r) => stabilityPoints(r) !== null),
+            "Not enough commit data to judge.",
+          ),
+        },
     safety: safety
-      ? { winner: safety.item.name, text: `${safety.item.name} ticks the most safety boxes: ${safety.score} of 4 (licence, security policy, dependency updates, post-quantum).` }
-      : { winner: null, text: none(items.some((r) => safetyPoints(r) !== null), "Not enough repository data to judge.") },
+      ? {
+          winner: safety.item.name,
+          text: `${safety.item.name} ticks the most safety boxes: ${safety.score} of 4 (licence, security policy, dependency updates, post-quantum).`,
+        }
+      : {
+          winner: null,
+          text: none(
+            items.some((r) => safetyPoints(r) !== null),
+            "Not enough repository data to judge.",
+          ),
+        },
     setup: setup
-      ? { winner: setup.item.name, text: `${setup.item.name} should be quickest to run: about ${-setup.score} minutes to first run.` }
-      : { winner: null, text: none(items.some((r) => r.setupMinutes !== null), "No setup files found to judge.") },
+      ? {
+          winner: setup.item.name,
+          text: `${setup.item.name} should be quickest to run: about ${-setup.score} minutes to first run.`,
+        }
+      : {
+          winner: null,
+          text: none(
+            items.some((r) => r.setupMinutes !== null),
+            "No setup files found to judge.",
+          ),
+        },
   };
 }
