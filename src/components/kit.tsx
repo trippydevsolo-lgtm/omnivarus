@@ -113,8 +113,8 @@ export function Tile({ label, value, hint, tone, pending, info, className }: {
   );
 }
 
-/** A titled block with an optional footnote. */
-export function Panel({ title, note, id, info, children, className }: { title: string; note?: string | undefined; id?: string; info?: GlossaryKey | undefined; children: ReactNode; className?: string }) {
+/** A titled block with an optional footnote and an optional link to the Method section that explains it (docs = section id). */
+export function Panel({ title, note, id, info, docs, docsLabel, children, className }: { title: string; note?: string | undefined; id?: string; info?: GlossaryKey | undefined; docs?: string; docsLabel?: string; children: ReactNode; className?: string }) {
   return (
     <section id={id} className={cn("min-w-0", className)}>
       <div className="flex items-center gap-1">
@@ -123,6 +123,7 @@ export function Panel({ title, note, id, info, children, className }: { title: s
       </div>
       <div className="mt-4">{children}</div>
       {note ? <p className="mt-3 text-xs text-muted-foreground">{note}</p> : null}
+      {docs ? <DocsLink to={docs} className="mt-2">{docsLabel}</DocsLink> : null}
     </section>
   );
 }

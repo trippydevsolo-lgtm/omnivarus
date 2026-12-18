@@ -301,7 +301,7 @@ function RepoPage() {
           <SwipeRow>
             <EarlyPanel repo={repo} parts={early?.p ?? null} />
 
-            <Panel title="Why it's rising" note="Written from the stored readings and the project's README — a reading aid, not an endorsement or advice.">
+            <Panel docs="early-signal" docsLabel="How the score works / what it can't predict" title="Why it's rising" note="Written from the stored readings and the project's README — a reading aid, not an endorsement or advice.">
               {about ? (
                 <p className="border border-border bg-surface p-4 text-sm leading-relaxed">
                   <span className="label-mono mb-1 block text-signal">What it is</span>
@@ -328,13 +328,13 @@ function RepoPage() {
             </Panel>
 
             <Panel
-              title="Star telemetry"
+              title="Star telemetry" docs="snapshots" docsLabel="How readings are taken / why history starts late"
               note={`${repo.snapshots.length} stored snapshots across ${coverageDays.toFixed(1)} days${lastSnapshot ? `; latest ${stamp(lastSnapshot.taken_at)}` : ""}. Real timestamps only; the hatched stretch is before tracking began.`}
             >
               <StarChart points={repo.snapshots} now={now} />
             </Panel>
 
-            <Panel title="Trending streak · last 35 days" info="streak" note="Filled = stars gained that day. Outlined = observed, no gain. Days before tracking began aren't shown.">
+            <Panel docs="snapshots" title="Trending streak · last 35 days" info="streak" note="Filled = stars gained that day. Outlined = observed, no gain. Days before tracking began aren't shown.">
               <TileGrid className="grid-cols-3">
                 <Tile label="Current streak" value={`${streak.streak}d`} />
                 <Tile label="Active days" value={streak.activeDays} />
@@ -359,7 +359,7 @@ function RepoPage() {
       <Group id="trust" title="Trust" hint="Do the stars hold up?">
         <SwipeRow>
           <Panel
-            title="Star integrity"
+            title="Star integrity" docs="dossier" docsLabel="How integrity is checked / what it doesn't prove"
             info="integrity"
             note="Low corroboration only means the star gain lacks a commit heartbeat or fork follow-through. It is not evidence of manipulation, quality or security."
           >
@@ -374,7 +374,7 @@ function RepoPage() {
             </div>
           </Panel>
 
-          <Panel title="Anomaly radar" info="anomaly" note="Review indicators, not evidence of manipulation. Growth rules use measured windows only; ≈ estimates never trigger one.">
+          <Panel docs="dossier" docsLabel="What each indicator means / what it doesn't prove" title="Anomaly radar" info="anomaly" note="Review indicators, not evidence of manipulation. Growth rules use measured windows only; ≈ estimates never trigger one.">
             {flags.length === 0 ? (
               <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 border border-border bg-background p-5">
                 <span className="relative flex size-12 items-center justify-center rounded-full border border-signal">
@@ -397,7 +397,7 @@ function RepoPage() {
             )}
           </Panel>
 
-          <Panel title="Why stars lie" note="Heartbeat rule: measured ≥10% 7-day or ≥5% 24-hour star growth with no pushes for 90+ days. Only root files are checked for binaries.">
+          <Panel docs="dossier" title="Why stars lie" note="Heartbeat rule: measured ≥10% 7-day or ≥5% 24-hour star growth with no pushes for 90+ days. Only root files are checked for binaries.">
             <TileGrid className="grid-cols-1">
               <Tile label={`Audience · forks ÷ stars ${ratio.toFixed(1)}%`} value={<span className="text-xl">{audienceShape(ratio)}</span>} />
               <Tile label="Velocity vs commit heartbeat" value={<span className={`text-xl ${silentSpike ? "text-warn" : ""}`}>{silentSpike ? "Stars up, code silent" : "Heartbeat OK"}</span>} />
@@ -412,7 +412,7 @@ function RepoPage() {
 
       <Group id="people" title="People & risk" hint="Who builds it, and what to check">
         <SwipeRow>
-          <Panel title="Author" note="Other tracked repos are the ones FirstBlip follows, not the owner's full GitHub profile.">
+          <Panel docs="builders" docsLabel="How builder counts work" title="Author" note="Other tracked repos are the ones FirstBlip follows, not the owner's full GitHub profile.">
             <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 border border-border bg-background p-4">
               {repo.avatar_url ? <img src={`${repo.avatar_url}&s=96`} alt="" width={48} height={48} loading="lazy" className="size-12 shrink-0 border border-border" /> : <span />}
               <div className="min-w-0">
@@ -437,7 +437,7 @@ function RepoPage() {
           </Panel>
 
           <Panel
-            title="Maintainer concentration · 90 days"
+            title="Maintainer concentration · 90 days" docs="dossier" docsLabel="How commits are sampled"
             info="concentration"
             note={d ? `${sampled} sampled commits (the latest 100 at most), bots included. Concentration isn't proof of ownership or fragility.` : undefined}
           >
@@ -456,7 +456,7 @@ function RepoPage() {
             )}
           </Panel>
 
-          <Panel title="Risk & hygiene" note="Read from public metadata. Not a security audit, reliability guarantee or legal opinion.">
+          <Panel docs="licenses" docsLabel="How license tiers work / not legal advice" title="Risk & hygiene" note="Read from public metadata. Not a security audit, reliability guarantee or legal opinion.">
             <div className="border border-border bg-background p-4">
               <p className="num text-2xl">{tier}</p>
               <p className="label-mono mt-1 text-muted-foreground">Declared license: {repo.license ?? "none"}</p>
@@ -486,7 +486,7 @@ function RepoPage() {
 
       <Group id="code" title="Code" hint="What's inside, and how to run it">
         <SwipeRow>
-          <Panel title="Architecture x-ray · root of default branch" note="Missing landmarks are only missing at the root; subfolders aren't scanned.">
+          <Panel docs="dossier" docsLabel="What's scanned / what isn't" title="Architecture x-ray · root of default branch" note="Missing landmarks are only missing at the root; subfolders aren't scanned.">
             {langs.length === 0 ? (
               <StateBox>Languages not read yet.</StateBox>
             ) : (
@@ -512,7 +512,7 @@ function RepoPage() {
             ) : null}
           </Panel>
 
-          <Panel title="Quick launch" note="Commands are generated from root files — not tested runs. Read the project's own instructions before running anything.">
+          <Panel docs="dossier" docsLabel="Where commands come from / not tested" title="Quick launch" note="Commands are generated from root files — not tested runs. Read the project's own instructions before running anything.">
             <TileGrid className="grid-cols-2">
               <Tile label={setup.label} value={setup.time} hint="Estimated time to first run" />
               <Tile label="Detected" value={<span className="break-all font-mono text-base font-normal">{setup.detected}</span>} />
@@ -567,7 +567,7 @@ function RepoPage() {
           <StateBox>No sector rivals: this repository was pulled in on demand and isn't assigned to a sector yet.</StateBox>
         ) : (
           <SwipeRow>
-            <Panel title="Fight card · vs top sector rival" note="Rival = the repo in the same sector with the most stars per day. ≈ estimates never win a row.">
+            <Panel docs="compare" docsLabel="How verdicts are picked" title="Fight card · vs top sector rival" note="Rival = the repo in the same sector with the most stars per day. ≈ estimates never win a row.">
               <div className={T.wrap} tabIndex={0} role="region" aria-label="Fight card table">
                 <table className={T.table}>
                   <thead className={T.head}>
