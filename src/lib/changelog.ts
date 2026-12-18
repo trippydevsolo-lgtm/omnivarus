@@ -5,6 +5,11 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-18",
+    title: "Screener filters in a bottom sheet on phones",
+    body: "On a phone, Filters now opens a sheet from the bottom with sort, order, language, sector and the hide toggles in one place. Results update as you pick, and the button shows how many repos match. Reset puts everything back to the defaults.",
+  },
+  {
+    date: "2026-12-18",
     title: "Clearer loading and error states",
     body: "A thin green bar shows when a page is loading, and slow pages show a skeleton instead of a blank screen. When something fails, you now get a Try again button that reloads just that part, a note if your device is offline, and a link to known limits.",
   },

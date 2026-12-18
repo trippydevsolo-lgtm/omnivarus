@@ -4,6 +4,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, stripSearchParams } from "@tanstack/react-router";
 import { ArrowDown, ArrowUp, LayoutGrid, List, Search, SlidersHorizontal, X } from "lucide-react";
 import { useState } from "react";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { z } from "zod";
 
 import { DocsLink, InfoTip, PageHeader, StateBox, T } from "@/components/kit";
@@ -133,6 +134,8 @@ function Screener() {
     initialData: loaded.overview,
   });
   const [drawer, setDrawer] = useState(false);
+  // Phones get a bottom sheet with sort and the hide toggles too; tablets keep the side drawer.
+  const phone = useIsMobile();
   const pages = Math.max(1, Math.ceil(data.total / data.size));
   const leader =
     !search.q &&
@@ -145,6 +148,12 @@ function Screener() {
       : undefined;
   const languages = overviewData.overview.languages;
   const activeFilters = (search.sector ? 1 : 0) + (search.lang ? 1 : 0);
+  const sheetChanged =
+    activeFilters > 0 ||
+    search.sort !== "momentum" ||
+    !!search.asc ||
+    !!search.flagged ||
+    !!search.adult;
 
   const languageSelect = (id: string) => (
     <label htmlFor={id} className="block">
@@ -265,20 +274,147 @@ function Screener() {
             Filters{activeFilters > 0 ? ` · ${activeFilters}` : ""}
           </SheetTrigger>
           <SheetContent
-            side="left"
-            className="w-[min(22rem,88vw)] overflow-y-auto border-border bg-background"
+            side={phone ? "bottom" : "left"}
+            className={cn(
+              "flex flex-col gap-0 border-border bg-background p-0",
+              phone ? "max-h-[85dvh] rounded-t-xl" : "w-[min(22rem,88vw)]",
+            )}
           >
-            <SheetHeader>
+            {phone ? (
+              <div aria-hidden="true" className="mx-auto mt-3 h-1 w-10 rounded-full bg-border" />
+            ) : null}
+            <SheetHeader className="px-5 pt-4 text-left">
               <SheetTitle className="font-display uppercase">Filters</SheetTitle>
               <SheetDescription className="sr-only">
-                Filter the screener by language and sector
+                Sort and filter the screener. Results update as you pick.
               </SheetDescription>
             </SheetHeader>
-            <div className="mt-6">{languageSelect("lang-drawer")}</div>
-            <p className="label-mono mb-2 mt-6 text-muted-foreground">Sector</p>
-            <div className="flex flex-wrap gap-1" role="group" aria-label="Sector">
-              {sectorLinks(() => setDrawer(false))}
+            <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-4">
+              {phone ? (
+                <fieldset className="mt-5">
+                  <legend className="label-mono mb-2 text-muted-foreground">Sort by</legend>
+                  <div className="flex flex-wrap gap-1">
+                    {Object.entries(SORT_LABELS).map(([key, label]) => (
+                      <button
+                        key={key}
+                        type="button"
+                        aria-pressed={search.sort === key}
+                        onClick={() =>
+                          void navigate({
+                            search: (prev) => ({ ...prev, sort: key, asc: false, page: 1 }),
+                          })
+                        }
+                        className={cn(
+                          "label-mono min-h-10 border px-2.5 py-1.5 transition-colors",
+                          search.sort === key
+                            ? "border-signal bg-signal text-primary-foreground"
+                            : "border-border text-foreground/80 hover:border-signal hover:text-signal",
+                        )}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="mt-2 inline-flex" role="group" aria-label="Order">
+                    {([false, true] as const).map((asc) => (
+                      <button
+                        key={String(asc)}
+                        type="button"
+                        aria-pressed={!!search.asc === asc}
+                        onClick={() =>
+                          void navigate({ search: (prev) => ({ ...prev, asc, page: 1 }) })
+                        }
+                        className={cn(
+                          "label-mono inline-flex min-h-10 items-center gap-1.5 border px-3 transition-colors",
+                          !!search.asc === asc
+                            ? "border-signal text-signal"
+                            : "border-border/60 text-muted-foreground hover:text-foreground",
+                        )}
+                      >
+                        {asc ? (
+                          <ArrowUp className="size-4" aria-hidden="true" />
+                        ) : (
+                          <ArrowDown className="size-4" aria-hidden="true" />
+                        )}
+                        {asc ? "Lowest first" : "Highest first"}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+              ) : null}
+              <div className="mt-6">{languageSelect("lang-drawer")}</div>
+              <p className="label-mono mb-2 mt-6 text-muted-foreground">Sector</p>
+              <div className="flex flex-wrap gap-1" role="group" aria-label="Sector">
+                {sectorLinks(phone ? undefined : () => setDrawer(false))}
+              </div>
+              {phone ? (
+                <div className="mt-6 grid gap-1">
+                  <p className="label-mono text-muted-foreground">Hide</p>
+                  <label className="label-mono inline-flex min-h-11 cursor-pointer items-center gap-2 text-foreground/85">
+                    <input
+                      type="checkbox"
+                      checked={!search.flagged}
+                      onChange={(e) =>
+                        void navigate({
+                          search: (prev) => ({ ...prev, flagged: !e.target.checked, page: 1 }),
+                        })
+                      }
+                      className="size-4 accent-(--color-signal)"
+                    />
+                    Hide flagged repos
+                  </label>
+                  <label className="label-mono inline-flex min-h-11 cursor-pointer items-center gap-2 text-foreground/85">
+                    <input
+                      type="checkbox"
+                      checked={!search.adult}
+                      onChange={(e) =>
+                        void navigate({
+                          search: (prev) => ({ ...prev, adult: !e.target.checked, page: 1 }),
+                        })
+                      }
+                      className="size-4 accent-(--color-signal)"
+                    />
+                    Hide adult content
+                  </label>
+                  <div className="flex flex-wrap gap-x-4">
+                    <DocsLink to="malware-guard">What the guard doesn't check</DocsLink>
+                    <DocsLink to="adult-content">How the adult filter works</DocsLink>
+                  </div>
+                </div>
+              ) : null}
             </div>
+            {phone ? (
+              <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 border-t border-border bg-background px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3">
+                <button
+                  type="button"
+                  disabled={!sheetChanged}
+                  onClick={() =>
+                    void navigate({
+                      search: (prev) => ({
+                        ...prev,
+                        sector: "",
+                        lang: "",
+                        sort: "momentum",
+                        asc: false,
+                        flagged: false,
+                        adult: false,
+                        page: 1,
+                      }),
+                    })
+                  }
+                  className="btn-ghost disabled:opacity-40"
+                >
+                  Reset
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setDrawer(false)}
+                  className="label-mono h-11 bg-signal px-5 font-bold text-primary-foreground"
+                >
+                  Show {data.total.toLocaleString("en-US")} {data.total === 1 ? "repo" : "repos"}
+                </button>
+              </div>
+            ) : null}
           </SheetContent>
         </Sheet>
         <label className="min-w-0 md:hidden">
