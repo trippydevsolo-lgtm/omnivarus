@@ -72,7 +72,7 @@ const SIGNALS = [
 
 const DOSSIER = [
   "Momentum and 1h / 24h / 7d velocity, measured or marked ≈",
-  "Star history on a true time axis, with a 7, 30 and 90 day view",
+  "Interactive star history on a true time axis: 24H, 7D, 30D, 90D, 1Y and All, with every snapshot readable",
   "Star integrity: do commits and forks back the stars up?",
   "Anomaly radar for patterns worth a second look",
   "Maintainer concentration, license tier and hygiene checks",

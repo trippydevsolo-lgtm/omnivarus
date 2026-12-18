@@ -32,6 +32,7 @@ const SECTIONS: { id: string; title: string; body: string[]; formula?: string; f
     title: "Snapshots",
     body: [
       "GitHub only reports a repository's current star count, not when each star happened. FirstBlip therefore records its own snapshot of stars and forks every time a repository is refreshed, at most once per 10 minutes, and keeps 30 days of history.",
+      "The star chart on each dossier draws only these stored snapshots. Hover, tap or use the arrow keys to read one: its time, star count, change since the window began and change since the previous reading. Ranges longer than the readings so far are marked with a dot and the untracked stretch is hatched, never filled in.",
     ],
   },
   {
