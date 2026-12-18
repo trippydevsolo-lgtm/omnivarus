@@ -6,6 +6,7 @@ import { builderMove } from "./builders";
 import { runQday } from "./qday.server";
 import { LIST_COLS, daysAgo, gh, publicDb, removeRepos, runSweep, toRow, withSparks, type GhRepo } from "./radar.server";
 import { isPublicRepo } from "./visibility";
+import { ADULT_FILTER } from "./adult";
 import { guessSector } from "./sectors";
 import { guardFlags, isListFlag, type GuardFlag } from "./guard";
 import { saveFlags } from "./radar.server";
@@ -320,9 +321,9 @@ export async function loadCalls() {
   const [calls, first, close, evidence, discovered, scored] = await Promise.all([
     db.from("calls").select(CALL_COLS).order("called_at", { ascending: false }).limit(200),
     db.from("repo_snapshots").select("taken_at").order("taken_at", { ascending: true }).limit(1),
-    db.from("repos").select(LIST_COLS).eq("flagged", false).gte("early_days", 7).order("early_score", { ascending: false, nullsFirst: false }).limit(8),
-    db.from("repos").select(`${LIST_COLS}, ext`).eq("flagged", false).not("ext", "is", null).order("ext_at", { ascending: false }).limit(60),
-    db.from("repos").select(LIST_COLS).eq("flagged", false).eq("found_by", "discovery").order("repo_created_at", { ascending: false }).limit(8),
+    db.from("repos").select(LIST_COLS).eq("flagged", false).not("full_name", "imatch", ADULT_FILTER.name).or(ADULT_FILTER.description).not("topics", "ov", ADULT_FILTER.topics).gte("early_days", 7).order("early_score", { ascending: false, nullsFirst: false }).limit(8),
+    db.from("repos").select(`${LIST_COLS}, ext`).eq("flagged", false).not("full_name", "imatch", ADULT_FILTER.name).or(ADULT_FILTER.description).not("topics", "ov", ADULT_FILTER.topics).not("ext", "is", null).order("ext_at", { ascending: false }).limit(60),
+    db.from("repos").select(LIST_COLS).eq("flagged", false).not("full_name", "imatch", ADULT_FILTER.name).or(ADULT_FILTER.description).not("topics", "ov", ADULT_FILTER.topics).eq("found_by", "discovery").order("repo_created_at", { ascending: false }).limit(8),
     db.from("repos").select("id", { count: "exact", head: true }).gte("early_days", 7).not("early_score", "is", null),
   ]);
   const withEvidence = (evidence.data ?? [])

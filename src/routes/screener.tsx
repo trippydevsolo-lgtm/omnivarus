@@ -12,7 +12,7 @@ import { SECTOR_NAMES } from "@/lib/sectors";
 import { classifySignal, formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
-const defaults = { q: "", sector: "", lang: "", sort: "momentum", asc: false, page: 1, flagged: false, view: "list" as const };
+const defaults = { q: "", sector: "", lang: "", sort: "momentum", asc: false, page: 1, flagged: false, adult: false, view: "list" as const };
 
 const searchSchema = z.object({
   q: z.string().default("").catch(""),
@@ -23,6 +23,8 @@ const searchSchema = z.object({
   page: z.number().int().default(1).catch(1),
   /** True shows repos the malware guard flagged; they are hidden by default. */
   flagged: z.boolean().default(false).catch(false),
+  /** True shows adult-content repos; they are hidden by default. */
+  adult: z.boolean().default(false).catch(false),
   /** list = table on tablet and up; grid = cards on every screen. Display only, not sent to the server. */
   view: z.enum(["list", "grid"]).default("list").catch("list"),
 });
@@ -38,6 +40,7 @@ export const Route = createFileRoute("/screener")({
     asc: search.asc,
     page: search.page,
     flagged: search.flagged,
+    adult: search.adult,
   }),
   loader: async ({ context, deps }) => {
     const [list, overview] = await Promise.all([
@@ -241,7 +244,7 @@ function Screener() {
         </div>
       </div>
 
-      <div className="mt-4">
+      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1">
         <label className="label-mono inline-flex min-h-11 cursor-pointer items-center gap-2 text-foreground/85">
           <input
             type="checkbox"
@@ -251,7 +254,17 @@ function Screener() {
           />
           Hide flagged repos
         </label>
-        <DocsLink to="malware-guard" className="ml-3">What the guard doesn't check</DocsLink>
+        <DocsLink to="malware-guard">What the guard doesn't check</DocsLink>
+        <label className="label-mono ml-3 inline-flex min-h-11 cursor-pointer items-center gap-2 text-foreground/85">
+          <input
+            type="checkbox"
+            checked={!search.adult}
+            onChange={(e) => void navigate({ search: (prev) => ({ ...prev, adult: !e.target.checked, page: 1 }) })}
+            className="size-4 accent-(--color-signal)"
+          />
+          Hide adult content
+        </label>
+        <DocsLink to="adult-content">How this filter works</DocsLink>
       </div>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
         <p className="label-mono text-muted-foreground" aria-live="polite">

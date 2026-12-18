@@ -5,6 +5,7 @@ import { hitRecord } from "./early";
 import { loadCalls, runSignals } from "./early.server";
 import { loadBuilder } from "./builders.server";
 import { LIST_COLS, SEED_STEPS, loadRepo, publicDb, runSweep, withSparks } from "./radar.server";
+import { ADULT_FILTER } from "./adult";
 
 export type Overview = {
   repos: number;
@@ -36,6 +37,9 @@ export const getOverview = createServerFn({ method: "GET" }).handler(async () =>
       .from("repos")
       .select(LIST_COLS)
       .eq("flagged", false)
+      .not("full_name", "imatch", ADULT_FILTER.name)
+      .or(ADULT_FILTER.description)
+      .not("topics", "ov", ADULT_FILTER.topics)
       .order("momentum", { ascending: false })
       .order("stars", { ascending: false })
       .limit(48),
@@ -43,6 +47,9 @@ export const getOverview = createServerFn({ method: "GET" }).handler(async () =>
       .from("repos")
       .select(LIST_COLS)
       .eq("flagged", false)
+      .not("full_name", "imatch", ADULT_FILTER.name)
+      .or(ADULT_FILTER.description)
+      .not("topics", "ov", ADULT_FILTER.topics)
       .gt("repo_created_at", monthAgo)
       .order("stars", { ascending: false })
       .limit(6),
@@ -72,6 +79,8 @@ const listInput = z.object({
   size: z.number().int().default(25),
   /** Flagged repos are left out unless the visitor asks for them. */
   flagged: z.boolean().default(false),
+  /** Adult-content repos are left out unless the visitor asks for them. */
+  adult: z.boolean().default(false),
 });
 
 export const listRepos = createServerFn({ method: "GET" })
@@ -89,6 +98,7 @@ export const listRepos = createServerFn({ method: "GET" })
     if (data.sector) query = query.eq("sector", data.sector);
     if (data.lang) query = query.eq("language", data.lang);
     if (!data.flagged) query = query.eq("flagged", false);
+    if (!data.adult) query = query.not("full_name", "imatch", ADULT_FILTER.name).or(ADULT_FILTER.description).not("topics", "ov", ADULT_FILTER.topics);
     const { data: rows, count, error } = await query
       .order(sort, { ascending: data.asc })
       .order("stars", { ascending: false })
@@ -170,6 +180,9 @@ export const getSector = createServerFn({ method: "GET" })
         .select(LIST_COLS)
         .eq("sector", data.name)
         .eq("flagged", false)
+        .not("full_name", "imatch", ADULT_FILTER.name)
+        .or(ADULT_FILTER.description)
+        .not("topics", "ov", ADULT_FILTER.topics)
         .order("momentum", { ascending: false })
         .order("stars", { ascending: false })
         .limit(10),

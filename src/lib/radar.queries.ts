@@ -26,6 +26,7 @@ export type ListParams = {
   page: number;
   size?: number;
   flagged?: boolean;
+  adult?: boolean;
 };
 
 export const listQuery = (p: ListParams) =>

@@ -5,6 +5,7 @@ import type { Database, Json } from "@/integrations/supabase/types";
 import { readmeExcerpt } from "./early";
 import { guardFlags, isHidden, textHits, type GuardFlag } from "./guard";
 import { isPublicRepo } from "./visibility";
+import { ADULT_FILTER } from "./adult";
 import { SWEEP_TARGETS } from "./sectors";
 
 export const LIST_COLS =
@@ -371,6 +372,9 @@ export async function loadRepo(owner: string, name: string) {
       .select(LIST_COLS)
       .eq("sector", repo.sector ?? "")
       .eq("flagged", false)
+      .not("full_name", "imatch", ADULT_FILTER.name)
+      .or(ADULT_FILTER.description)
+      .not("topics", "ov", ADULT_FILTER.topics)
       .neq("id", repo.id)
       .order("stars_per_day", { ascending: false })
       .limit(5),
@@ -416,6 +420,9 @@ export async function loadAuthor(login: string) {
     .select(LIST_COLS)
     .ilike("owner", escapeLike(login))
     .eq("flagged", false)
+    .not("full_name", "imatch", ADULT_FILTER.name)
+    .or(ADULT_FILTER.description)
+    .not("topics", "ov", ADULT_FILTER.topics)
     .order("momentum", { ascending: false })
     .order("stars", { ascending: false })
     .limit(60);

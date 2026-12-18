@@ -139,6 +139,15 @@ const SECTIONS: { id: string; title: string; body: string[]; formula?: string; f
     ],
   },
   {
+    id: "adult-content",
+    title: "Adult-content filter",
+    body: [
+      "Lists hide repos about adult content by default: the home page, the screener, sector tops, Early Signal, Hacker News mentions, new discoveries, dossier alternatives and builder pages. Untick \"Hide adult content\" in the screener to see them. A dossier opened by its address still shows. Called it keeps every call, including any made for an adult repo, because calls are never edited or removed.",
+      "The filter is rule-based, like the malware guard, and never reads code. It matches adult words in a repo's name or description (such as porn, hentai, NSFW, nudity, OnlyFans or \"for adults\") and exact GitHub topics such as nsfw, hentai and adult-content. Words that only contain a term, like Sussex, don't match. Repos about blocking or detecting adult content, such as porn-filter hosts lists and NSFW detectors, stay listed.",
+      "It is a filter, not a safety or content rating. It can miss adult repos that use other words, and it can hide a repo that only mentions one of the terms.",
+    ],
+  },
+  {
     id: "warming",
     title: "Warming up and ≈ estimates",
     body: [
@@ -163,7 +172,8 @@ const SECTIONS: { id: string; title: string; body: string[]; formula?: string; f
       ["Does the malware guard scan the code?", "Not yet. It checks wording, top-level file names on near-empty repos, activity spikes on new accounts, and known malicious dependencies (OSV). It does not read or run the source code."],
       ["What does \"Needs review\" mean on a repo?", "One README wording check matched and nothing else did, on an established repo. The repo is not flagged and stays listed; the notice only asks you to look before downloading."],
       ["A README mentions ssh-keygen. Will that flag the repo?", "No. Standard key-generation commands such as ssh-keygen, openssl genrsa and gpg --gen-key are exempt from the \"keygen\" wording check."],
-      ["Why is a repo missing from the screener or the rankings?", "It may be flagged by the malware guard. Untick \"Hide flagged repos\" in the screener to see flagged repos. Private repositories are never listed at all."],
+      ["Why is a repo missing from the screener or the rankings?", "It may be flagged by the malware guard. Untick \"Hide flagged repos\" in the screener to see flagged repos. Adult-content repos are hidden by default too; untick \"Hide adult content\" to see them. Private repositories are never listed at all."],
+      ["Why don't I see NSFW or adult repos?", "Lists hide them by default with a rule-based word and topic filter. Untick \"Hide adult content\" in the screener to see them. The filter can miss some adult repos and can hide a repo that only mentions a term."],
       ["Does no flag mean a repo is safe?", "No. The guard is a warning system with narrow checks. A repo with no flag is not proven safe, and a flag is not proof of malware."],
       ["Is the Early Signal a prediction I can rely on?", "No. It is a 0–100 score built from six public signals, shown with its confidence. It is a signal, not advice, and it stays \"warming up\" until a repo has 7 days of readings."],
       ["Why is nothing labelled Breakout?", "Breakout needs measured growth: the measured velocity windows alone must add up to 25 or more. Estimates count for nothing, so Breakout can be 0 while readings build up."],
