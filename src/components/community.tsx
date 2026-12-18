@@ -20,9 +20,10 @@ export function Discussion({ room, title, intro }: { room: string; title: string
   const user = useSessionUser();
   const qc = useQueryClient();
   const [body, setBody] = useState("");
+  const [confirming, setConfirming] = useState<string | null>(null);
   const key = ["community", "room", room];
 
-  const { data: messages, isPending, isError } = useQuery({
+  const { data: messages, isPending, isError, dataUpdatedAt } = useQuery({
     queryKey: key,
     queryFn: async () => {
       // The table itself is private; this feed returns only the public parts of each post.
@@ -45,6 +46,7 @@ export function Discussion({ room, title, intro }: { room: string; title: string
     onSuccess: () => {
       setBody("");
       done();
+      toast("Posted.");
     },
     onError: () => toast("Your post didn't send. Please try again."),
   });
@@ -53,22 +55,44 @@ export function Discussion({ room, title, intro }: { room: string; title: string
       const { error } = await supabase.from("messages").delete().eq("id", id);
       if (error) throw error;
     },
-    onSuccess: done,
+    onSuccess: () => {
+      setConfirming(null);
+      done();
+      toast("Post deleted.");
+    },
     onError: () => toast("That post couldn't be deleted."),
   });
 
+  const now = dataUpdatedAt || Date.now();
   const text = body.trim();
+  const left = MAX - body.length;
+  const people = new Set((messages ?? []).map((m) => m.author_name)).size;
+  const last = messages?.[0]?.created_at;
+  const submit = () => {
+    if (text && !post.isPending) post.mutate(text);
+  };
+
   return (
     <section id="discussion" className="scroll-mt-[calc(var(--header-h)+4rem)]">
-      <SectionLabel>{title}</SectionLabel>
-      <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{intro}</p>
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+        <div>
+          <SectionLabel>{title}</SectionLabel>
+          <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{intro}</p>
+        </div>
+        <p className="label-mono flex items-center gap-2 text-muted-foreground" aria-live="polite">
+          <span aria-hidden="true" className="size-1.5 animate-pulse bg-signal motion-reduce:animate-none" />
+          {isPending
+            ? "Tuning in"
+            : `${messages?.length ?? 0} ${messages?.length === 1 ? "post" : "posts"} · ${people} ${people === 1 ? "person" : "people"}${last ? ` · last ${timeAgo(last, now)}` : ""}`}
+        </p>
+      </div>
 
       {user ? (
         <form
-          className="mt-4 border border-border bg-surface p-3"
+          className="mt-4 border border-border bg-surface p-3 focus-within:border-signal"
           onSubmit={(e) => {
             e.preventDefault();
-            if (text && !post.isPending) post.mutate(text);
+            submit();
           }}
         >
           <label htmlFor={`post-${room}`} className="sr-only">Your message</label>
@@ -76,40 +100,50 @@ export function Discussion({ room, title, intro }: { room: string; title: string
             id={`post-${room}`}
             value={body}
             onChange={(e) => setBody(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+                e.preventDefault();
+                submit();
+              }
+            }}
             maxLength={MAX}
             rows={3}
-            placeholder="What are you seeing?"
-            className="block w-full resize-y border border-border bg-background p-3 text-sm outline-hidden focus-visible:border-signal"
+            aria-describedby={`post-hint-${room}`}
+            placeholder="What are you seeing? Setup notes, benchmarks, why it's rising…"
+            className="block w-full resize-y bg-background p-3 text-sm outline-hidden"
           />
-          <div className="mt-2 flex items-center justify-between gap-3">
-            <span className="label-mono text-muted-foreground">{body.length} / {MAX}</span>
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+            <span id={`post-hint-${room}`} className="label-mono text-muted-foreground">
+              <span className={left < 100 ? "text-warn" : undefined}>{left} left</span>
+              <span className="hidden sm:inline"> · Ctrl + Enter to post</span>
+            </span>
             <button
               type="submit"
               disabled={!text || post.isPending}
-              className="label-mono bg-signal px-4 py-2 font-bold text-primary-foreground disabled:opacity-50"
+              className="label-mono min-h-11 bg-signal px-5 py-2 font-bold text-primary-foreground transition-opacity disabled:opacity-50"
             >
               {post.isPending ? "Posting…" : "Post"}
             </button>
           </div>
         </form>
       ) : (
-        <p className="mt-4 border border-dashed border-border p-4 text-sm text-muted-foreground">
-          Reading is open to everyone.{" "}
-          <Link to="/auth" className="text-signal underline underline-offset-4">Sign in</Link> to join the conversation.
-        </p>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border border-dashed border-border p-4 text-sm text-muted-foreground">
+          <span>Reading is open to everyone. Sign in to join the conversation.</span>
+          <Link to="/auth" className="label-mono border border-signal px-4 py-2 text-signal hover:bg-signal hover:text-primary-foreground">Sign in to post</Link>
+        </div>
       )}
 
-      <div className="mt-4 border border-border">
+      <div className="mt-4">
         {isPending ? (
-          <StateBox kind="loading" className="border-0">Tuning in…</StateBox>
+          <StateBox kind="loading">Tuning in…</StateBox>
         ) : isError ? (
-          <StateBox kind="error" className="border-0">The discussion couldn't load. Try again shortly.</StateBox>
+          <StateBox kind="error">The discussion couldn't load. Try again shortly.</StateBox>
         ) : messages.length === 0 ? (
-          <StateBox className="border-0">Quiet channel. Be the first blip.</StateBox>
+          <StateBox>Quiet channel. Be the first blip: what made you open this page?</StateBox>
         ) : (
-          <ul className="divide-y divide-border">
+          <ol className="divide-y divide-border border-y border-border">
             {messages.map((m) => (
-              <li key={m.id} className="grid grid-cols-[auto_minmax(0,1fr)_auto] gap-3 bg-background p-4">
+              <li key={m.id} className={`grid grid-cols-[auto_minmax(0,1fr)_auto] gap-3 py-4 ${m.mine ? "border-l-2 border-l-signal pl-3" : ""}`}>
                 {m.author_avatar ? (
                   <img src={m.author_avatar} alt="" width={32} height={32} loading="lazy" referrerPolicy="no-referrer" className="size-8 shrink-0 border border-border" />
                 ) : (
@@ -119,23 +153,41 @@ export function Discussion({ room, title, intro }: { room: string; title: string
                 )}
                 <div className="min-w-0">
                   <p className="label-mono truncate text-muted-foreground">
-                    <span className="text-foreground">{m.author_name}</span> · {timeAgo(m.created_at, Date.now())}
+                    <span className="text-foreground">{m.author_name}</span>
+                    {m.mine ? <span className="text-signal"> · you</span> : null} ·{" "}
+                    <time dateTime={m.created_at} title={new Date(m.created_at).toUTCString()}>{timeAgo(m.created_at, now)}</time>
                   </p>
-                  <p className="mt-1 whitespace-pre-wrap break-words text-sm">{m.body}</p>
+                  <p className="mt-1 whitespace-pre-wrap break-words text-sm leading-relaxed">{m.body}</p>
                 </div>
                 {user && m.mine ? (
-                  <button
-                    type="button"
-                    aria-label="Delete your post"
-                    onClick={() => remove.mutate(m.id)}
-                    className="self-start p-1 text-muted-foreground hover:text-hot"
-                  >
-                    <Trash2 className="size-4" />
-                  </button>
+                  confirming === m.id ? (
+                    <span className="flex items-start gap-1">
+                      <button
+                        type="button"
+                        onClick={() => remove.mutate(m.id)}
+                        disabled={remove.isPending}
+                        className="label-mono border border-hot px-2 py-1 text-hot hover:bg-hot hover:text-background"
+                      >
+                        {remove.isPending ? "Deleting…" : "Delete"}
+                      </button>
+                      <button type="button" onClick={() => setConfirming(null)} className="label-mono px-2 py-1 text-muted-foreground hover:text-foreground">
+                        Keep
+                      </button>
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      aria-label="Delete your post"
+                      onClick={() => setConfirming(m.id)}
+                      className="self-start p-2 text-muted-foreground hover:text-hot"
+                    >
+                      <Trash2 className="size-4" />
+                    </button>
+                  )
                 ) : null}
               </li>
             ))}
-          </ul>
+          </ol>
         )}
       </div>
     </section>
@@ -203,10 +255,14 @@ export function CommunitySignals({ fullName }: { fullName: string }) {
                 disabled={!user || toggle.isPending}
                 aria-pressed={on}
                 onClick={() => toggle.mutate(kind)}
-                className={`block w-full p-4 text-left hover:bg-accent disabled:hover:bg-background ${on ? "text-signal" : ""}`}
+                title={user ? (on ? `You voted ${label} today. Press to take it back.` : `Vote ${label}`) : "Sign in to vote"}
+                className={`block h-full w-full p-4 text-left transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:hover:bg-background ${on ? "bg-signal/10 text-signal shadow-[inset_0_-2px_0_var(--color-signal)]" : ""}`}
               >
                 <span className="num block text-2xl">{votes}</span>
                 <span className="label-mono text-muted-foreground">{label}</span>
+                <span className={`label-mono mt-1 block text-[0.65rem] ${on ? "text-signal" : "text-muted-foreground/70"}`}>
+                  {!user ? "Sign in" : on ? "✓ Your vote" : "+ Vote"}
+                </span>
               </button>
             </li>
           );

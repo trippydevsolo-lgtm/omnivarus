@@ -116,6 +116,7 @@ const SECTIONS: { id: string; title: string; body: string[]; formula?: string; f
     title: "Community",
     body: [
       "Every repository has a discussion and every sector has a room. Anyone can read; posting needs a sign-in, and you can delete your own posts. Community signals (Boost, Used in prod, Side project, Great docs, Setup friction) are self-reported by signed-in visitors — one per repository and kind per day, ten a day — and are shown as 7-day totals. They are opinions, never mixed into momentum.",
+      "The Community page shows a live pulse: posts, people posting and active rooms in the last 24 hours, the busiest rooms and when each sector room last had a post. These are counted in your browser from the latest 200 posts, so on a busy day they can undercount. A post can be up to 1,000 characters, and deleting your own post asks you to confirm first.",
     ],
   },
   {
