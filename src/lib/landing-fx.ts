@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 
 export const CHAPTERS = [
   { id: "what", label: "What it is" },
+  { id: "radar", label: "Live radar" },
   { id: "early", label: "Early Signal" },
   { id: "labels", label: "Labels" },
   { id: "read", label: "Read a blip" },
@@ -24,7 +25,7 @@ export type ChapterId = (typeof CHAPTERS)[number]["id"];
 export type RevealKind =
   "rise" | "early" | "ping" | "feed" | "unfold" | "scan" | "graph" | "steps" | "fight";
 
-/** "01" to "13", in page order. */
+/** "01" to "14", in page order. */
 export function chapterNumber(id: ChapterId): string {
   const i = CHAPTERS.findIndex((c) => c.id === id);
   return String(i + 1).padStart(2, "0");

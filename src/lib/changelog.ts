@@ -5,8 +5,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-18",
+    title: "A live dossier at the top of the home page",
+    body: "The home page now opens with a live mini-dossier of the loudest blip next to the search box: its momentum, 24-hour growth, stars, language, license and malware check, a star line from its recent readings, three plain reasons it is on top (built only from what FirstBlip has measured) and buttons to open the full dossier, watch it or add it to compare. The radar moved into its own chapter, Live radar, just below, with its sector filters, List and Freeze controls unchanged.",
+  },
+  {
+    date: "2026-12-18",
     title: "A home page you can read in chapters",
-    body: "The home page is now split into 13 numbered chapters, each with a marker line, bigger headings and more room. On desktop a slim rail on the left edge shows where you are; hover or tab to a mark to see its name and jump to it. A few chapters get a very faint backdrop: pulse rings behind Early Signal, a lattice behind Q-Day, node lines behind Builders and a blueprint grid behind the methodology. Each chapter now arrives its own way: Early Signal weights count up and their bars fill, the reading guide dots pop in with a ping, fresh launches slide in like a feed, the dossier panel unfolds, a scan line sweeps across Q-Day, builder graph lines draw themselves, the telemetry steps light up in order and the two fight card sides slide in from opposite edges. With a mouse, a soft glow follows your cursor across cards. Each effect plays once. If your device asks for reduced motion, none of it moves and everything is simply there.",
+    body: "The home page is now split into numbered chapters, each with a marker line, bigger headings and more room. On desktop a slim rail on the left edge shows where you are; hover or tab to a mark to see its name and jump to it. A few chapters get a very faint backdrop: pulse rings behind Early Signal, a lattice behind Q-Day, node lines behind Builders and a blueprint grid behind the methodology. Each chapter now arrives its own way: Early Signal weights count up and their bars fill, the reading guide dots pop in with a ping, fresh launches slide in like a feed, the dossier panel unfolds, a scan line sweeps across Q-Day, builder graph lines draw themselves, the telemetry steps light up in order and the two fight card sides slide in from opposite edges. With a mouse, a soft glow follows your cursor across cards. Each effect plays once. If your device asks for reduced motion, none of it moves and everything is simply there.",
   },
   {
     date: "2026-12-18",

@@ -22,6 +22,7 @@ import { openPalette } from "@/components/command-palette";
 import { firstCallDay } from "@/lib/early";
 import { DocsLink, Bars, StateBox, Tile, TileGrid } from "@/components/kit";
 import { RadarScope } from "@/components/radar-scope";
+import { HeroDossier } from "@/components/hero-dossier";
 import {
   hueStyle,
   RepoCard,
@@ -257,7 +258,6 @@ function Index() {
   const pct = (hits: number, checked: number) => `${Math.round((hits / checked) * 100)}%`;
   const empty = overview.repos === 0;
   const leader = top[0];
-  const leaderHot = leader ? classifySignal(leader) === "BREAKOUT" : false;
   const measuredShare = overview.repos > 0 ? overview.measured / overview.repos : 0;
   const sectorMap = new Map(overview.sectors.map((s) => [s.sector, s]));
   const maxSector = Math.max(1, ...overview.sectors.map((s) => s.count));
@@ -285,7 +285,7 @@ function Index() {
   return (
     <>
       <ChapterRail />
-      {/* Hero: the promise, one search box, the numbers, then the featured blip over a quiet radar */}
+      {/* Hero: the promise, one search box and the numbers, beside a live dossier of the loudest blip */}
       <section className="relative overflow-hidden border-b border-border">
         <img
           src={heroImage}
@@ -298,7 +298,7 @@ function Index() {
         <div className="absolute inset-0 bg-linear-to-r from-background via-background/95 to-background/80" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-background to-transparent" />
         <div
-          className={`relative ${WRAP} grid grid-cols-1 gap-x-12 gap-y-12 pb-14 pt-12 md:pb-16 md:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:grid-cols-[minmax(0,1fr)_minmax(0,30rem)]`}
+          className={`relative ${WRAP} grid grid-cols-1 gap-x-12 gap-y-12 pb-14 pt-12 md:pb-16 md:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] xl:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]`}
         >
           <div className="min-w-0">
             <p className="label-mono text-signal">Open-source radar · free · no account needed</p>
@@ -389,92 +389,16 @@ function Index() {
             <DocsLink to="called-it" className="mt-1">
               How calls and hit rates work
             </DocsLink>
+          </div>
+
+          <div className="min-w-0 lg:self-start lg:pt-2">
             {leader ? (
-              <Link
-                to="/repo/$owner/$name"
-                params={{ owner: leader.owner, name: leader.name }}
-                className={`group mt-6 grid min-w-0 grid-cols-1 gap-x-8 border bg-background/90 p-5 backdrop-blur-md transition-shadow sm:p-6 md:max-lg:grid-cols-[minmax(0,1fr)_auto] md:max-lg:items-center xl:grid-cols-[minmax(0,1fr)_auto] xl:items-center ${leaderHot ? "border-hot glow-hot" : "border-signal hover:glow-signal"}`}
-              >
-                <span className="min-w-0">
-                  <span className={`label-mono block ${leaderHot ? "text-hot" : "text-signal"}`}>
-                    Loudest blip right now
-                  </span>
-                  <span className="mt-3 flex min-w-0 items-center gap-3">
-                    {leader.avatar_url ? (
-                      <img
-                        src={`${leader.avatar_url}&s=96`}
-                        alt=""
-                        width={44}
-                        height={44}
-                        className="size-11 shrink-0 border border-border"
-                      />
-                    ) : null}
-                    <span className="min-w-0">
-                      <span className="label-mono block truncate text-muted-foreground">
-                        {leader.owner}
-                      </span>
-                      <span className="block truncate font-display text-xl font-bold group-hover:text-signal sm:text-2xl">
-                        {leader.name}
-                      </span>
-                    </span>
-                  </span>
-                  <span className="mt-3 line-clamp-2 block text-sm text-muted-foreground">
-                    {leader.description ?? "No description provided."}
-                  </span>
-                </span>
-                <span className="min-w-0">
-                  <span className="mt-5 grid grid-cols-[repeat(3,auto)] items-end justify-between gap-x-6 border-t border-border pt-4 md:max-lg:mt-0 md:max-lg:border-t-0 md:max-lg:pt-0 xl:mt-0 xl:border-t-0 xl:pt-0">
-                    <span className="min-w-0">
-                      <span className="label-mono block text-muted-foreground">Momentum</span>
-                      <span className="flex items-center gap-2">
-                        <span
-                          className={`num text-2xl sm:text-3xl ${leaderHot ? "text-hot" : "text-signal"}`}
-                        >
-                          {leader.momentum.toFixed(1)}
-                        </span>
-                        <Spark
-                          points={leader.spark}
-                          hot={leaderHot}
-                          className="h-4 w-12 opacity-60"
-                        />
-                      </span>
-                    </span>
-                    <span className="min-w-0">
-                      <span className="label-mono block text-muted-foreground">24h</span>
-                      <span className="block text-xl sm:text-2xl">
-                        <Velocity value={leader.v24h} measured={leader.v24h_measured} />
-                      </span>
-                    </span>
-                    <span className="min-w-0">
-                      <span className="label-mono block text-muted-foreground">Stars</span>
-                      <span className="num block text-2xl sm:text-3xl">
-                        {formatCompact(leader.stars)}
-                      </span>
-                    </span>
-                  </span>
-                  <span className="label-mono mt-4 flex items-center gap-2 text-signal md:max-lg:justify-end xl:justify-end">
-                    Open dossier <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                  </span>
-                </span>
-              </Link>
+              <HeroDossier repo={leader} />
             ) : (
-              <StateBox kind="warming" className="mt-6">
+              <StateBox kind="warming">
                 First sweep in progress — the loudest blip appears here within a minute.
               </StateBox>
             )}
-          </div>
-
-          <div className="min-w-0 lg:self-center">
-            <div className="min-w-0">
-              <h2 className="sr-only">Radar</h2>
-              {top.length === 0 ? (
-                <StateBox kind="warming">
-                  First sweep in progress — contacts appear within a minute.
-                </StateBox>
-              ) : (
-                <RadarScope repos={top} />
-              )}
-            </div>
           </div>
         </div>
       </section>
@@ -537,6 +461,39 @@ function Index() {
           </Link>
           .
         </p>
+      </section>
+
+      {/* The live radar, moved out of the hero into its own chapter */}
+      <section
+        {...chapter("radar", "ping")}
+        className="relative scroll-mt-20 overflow-hidden border-y border-border bg-surface"
+      >
+        <div
+          className={`relative ${WRAP} grid grid-cols-1 gap-10 ${PAD} lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-center`}
+        >
+          <ChapterHead id="radar" />
+          <div className="min-w-0">
+            <SectionLabel>Live radar</SectionLabel>
+            <h2 className={H2}>Every blip, on one scope</h2>
+            <p className={LEAD}>
+              The top movers right now, plotted by sector. The closer a blip sits to the centre, the
+              more momentum it has. Filter by sector, switch to a list, or freeze the sweep to read
+              it.
+            </p>
+            <DocsLink to="labels" className="mt-4">
+              How to read the radar
+            </DocsLink>
+          </div>
+          <div className="mx-auto w-full min-w-0 max-w-[44rem]">
+            {top.length === 0 ? (
+              <StateBox kind="warming">
+                First sweep in progress — contacts appear within a minute.
+              </StateBox>
+            ) : (
+              <RadarScope repos={top} />
+            )}
+          </div>
+        </div>
       </section>
 
       {/* Early Signal + top 5 */}

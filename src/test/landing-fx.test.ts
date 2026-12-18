@@ -13,7 +13,8 @@ import {
 describe("landing chapters", () => {
   it("numbers chapters in page order with two digits", () => {
     expect(chapterNumber("what")).toBe("01");
-    expect(chapterNumber("early")).toBe("02");
+    expect(chapterNumber("radar")).toBe("02");
+    expect(chapterNumber("early")).toBe("03");
     expect(chapterNumber("method")).toBe(String(CHAPTERS.length).padStart(2, "0"));
   });
 
