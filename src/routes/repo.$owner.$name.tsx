@@ -232,7 +232,7 @@ function RepoPage() {
           <Link
             to="/compare"
             search={{ a: repo.full_name }}
-            className="label-mono inline-flex items-center gap-2 border border-border px-3 py-1.5 text-foreground/80 hover:border-signal hover:text-signal"
+            className="btn-ghost gap-2"
           >
             <Swords className="size-4" /> Compare
           </Link>
@@ -430,7 +430,7 @@ function RepoPage() {
               href={`${gh}/issues?q=${encodeURIComponent('is:issue is:open label:"good first issue"')}`}
               target="_blank"
               rel="noreferrer"
-              className="label-mono mt-4 inline-flex items-center gap-2 border border-border px-3 py-2 hover:border-signal hover:text-signal"
+              className="btn-ghost mt-4 gap-2"
             >
               Good first issues <ArrowUpRight className="size-3.5" />
             </a>
@@ -496,7 +496,7 @@ function RepoPage() {
               {marks.map((m) =>
                 m.path ? (
                   <li key={m.label}>
-                    <a href={`${gh}/tree/HEAD/${encodeURIComponent(m.path)}`} target="_blank" rel="noreferrer" className="label-mono inline-block border border-signal px-2 py-1 text-signal hover:bg-signal hover:text-primary-foreground">{m.label}</a>
+                    <a href={`${gh}/tree/HEAD/${encodeURIComponent(m.path)}`} target="_blank" rel="noreferrer" className="chip-signal">{m.label}</a>
                   </li>
                 ) : (
                   <li key={m.label} className="label-mono border border-dashed border-border px-2 py-1 text-muted-foreground">{m.label} · none</li>
@@ -530,7 +530,7 @@ function RepoPage() {
                 ["Codespaces", `https://codespaces.new/${repo.full_name}`],
                 ["Gitpod", `https://gitpod.io/#${gh}`],
               ].map(([label, href]) => (
-                <a key={label} href={href} target="_blank" rel="noreferrer" className="label-mono border border-border px-3 py-2 hover:border-signal hover:text-signal">Open in {label}</a>
+                <a key={label} href={href} target="_blank" rel="noreferrer" className="btn-ghost">Open in {label}</a>
               ))}
             </div>
           </Panel>
@@ -553,7 +553,7 @@ function RepoPage() {
                 onClick={() => {
                   void navigator.clipboard.writeText(markdown).then(() => toast("Badge markdown copied"));
                 }}
-                className="label-mono mt-3 inline-flex items-center gap-2 border border-border px-3 py-1.5 hover:border-signal hover:text-signal"
+                className="btn-ghost mt-3 gap-2"
               >
                 <Copy className="size-3.5" /> Copy markdown
               </button>
@@ -589,8 +589,8 @@ function RepoPage() {
                 </table>
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
-                <Link to="/compare" search={{ a: repo.full_name, b: rival.full_name }} className="label-mono border border-border px-3 py-2 hover:border-signal hover:text-signal">Open full compare</Link>
-                <Link to="/repo/$owner/$name" params={{ owner: rival.owner, name: rival.name }} className="label-mono border border-border px-3 py-2 hover:border-signal hover:text-signal">Rival dossier</Link>
+                <Link to="/compare" search={{ a: repo.full_name, b: rival.full_name }} className="btn-ghost">Open full compare</Link>
+                <Link to="/repo/$owner/$name" params={{ owner: rival.owner, name: rival.name }} className="btn-ghost">Rival dossier</Link>
               </div>
             </Panel>
             <Panel title={`Trending alternatives · ${repo.sector ?? "same sector"}`}>

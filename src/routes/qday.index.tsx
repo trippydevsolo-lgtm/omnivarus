@@ -99,8 +99,8 @@ function QDayClock() {
           ))}
         </ol>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link to="/qday/leaderboard" className="label-mono inline-flex min-h-11 items-center border border-signal px-4 text-signal hover:bg-signal hover:text-primary-foreground">Which libraries are ready</Link>
-          <Link to="/scanner" className="label-mono inline-flex min-h-11 items-center border border-border px-4 hover:border-signal hover:text-signal">Scan a repository</Link>
+          <Link to="/qday/leaderboard" className="btn-line">Which libraries are ready</Link>
+          <Link to="/scanner" className="btn-ghost">Scan a repository</Link>
         </div>
         <p className="mt-6 text-xs text-muted-foreground">This page is a plain-words overview, not security advice. FirstBlip's scores are first-pass readings, not a security audit.</p>
       </div>

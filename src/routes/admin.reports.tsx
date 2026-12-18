@@ -115,7 +115,7 @@ function Review() {
                   <div className="min-w-0">
                     <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
                       <Link to="/repo/$owner/$name" params={{ owner, name }} className="break-all font-mono text-sm text-signal underline underline-offset-4">{r.full_name}</Link>
-                      <span className={cn("label-mono border px-1.5 py-0.5", r.status === "open" ? "border-warn text-warn" : "border-border text-muted-foreground")}>{r.status}</span>
+                      <span className={cn("tag", r.status === "open" ? "border-warn text-warn" : "border-border text-muted-foreground")}>{r.status}</span>
                       <span className="label-mono text-muted-foreground">{when(r.created_at)}</span>
                     </p>
                     <p className="mt-2 whitespace-pre-wrap break-words text-sm">{r.reason}</p>
@@ -155,7 +155,7 @@ function Review() {
             {(log.data ?? []).map((l) => (
               <li key={l.id} className="bg-background p-3">
                 <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <span className={cn("label-mono border px-1.5 py-0.5", l.action === "flagged" ? "border-warn text-warn" : "border-border text-foreground/85")}>{l.action}</span>
+                  <span className={cn("tag", l.action === "flagged" ? "border-warn text-warn" : "border-border text-foreground/85")}>{l.action}</span>
                   <span className="break-all font-mono text-sm">{l.full_name ?? `repo #${l.repo_id ?? "?"}`}</span>
                   <span className="label-mono text-muted-foreground">{when(l.created_at)}</span>
                 </p>

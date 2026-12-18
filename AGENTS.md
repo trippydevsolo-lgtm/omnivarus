@@ -48,3 +48,7 @@ use the editor.
 - Malware guard, key tools: `textHits()` strips `KEY_TOOLS` (`ssh-keygen`, `openssl genrsa`, `gpg --gen-key`) from text before the wording checks. Why: real key-generation commands must not trigger the cracked-software keygen rule.
 - Private repos: `isPublicRepo()` in `src/lib/visibility.ts` rejects private repos in `runSweep()` and `loadRepo()`, and `removeRepos()` removes any that were stored before. Why: private repos are never stored or shown in FirstBlip.
 - More rules sit beside the code: `src/components/AGENTS.md` (shared UI) and `src/lib/AGENTS.md` (data, scoring and jobs).
+
+## Shared controls
+
+Buttons, small links and status labels use the shared classes in `src/styles.css`: `btn-solid` (main action), `btn-line` (signal outline), `btn-ghost` (quiet), `btn-danger` (sign out, remove), `chip` / `chip-signal` (small links) and `tag` (status labels). Use these instead of new one-off class lists. The site header in `src/components/site-chrome.tsx` keeps its own compact sizes so `--header-h` stays right.

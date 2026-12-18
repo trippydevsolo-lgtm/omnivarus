@@ -144,7 +144,7 @@ function ScannerPage() {
             <>
               <PqReport fullName={scan.fullName} score={scan.score} result={scan.result} scannedAt={scan.scannedAt} />
               <div className="mt-8 flex flex-wrap gap-2">
-                <Link to="/repo/$owner/$name" params={target} className="label-mono border border-border px-4 py-2 hover:border-signal hover:text-signal">
+                <Link to="/repo/$owner/$name" params={target} className="btn-ghost">
                   Open repo dossier
                 </Link>
                 {user ? (
@@ -152,7 +152,7 @@ function ScannerPage() {
                     type="button"
                     disabled={start.isPending}
                     onClick={() => start.mutate(target)}
-                    className="label-mono border border-border px-4 py-2 text-muted-foreground hover:text-foreground disabled:opacity-50"
+                    className="btn-ghost"
                   >
                     {start.isPending ? "Scanning…" : "Scan again"}
                   </button>

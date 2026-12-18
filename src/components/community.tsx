@@ -129,7 +129,7 @@ export function Discussion({ room, title, intro }: { room: string; title: string
       ) : (
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border border-dashed border-border p-4 text-sm text-muted-foreground">
           <span>Reading is open to everyone. Sign in to join the conversation.</span>
-          <Link to="/auth" className="label-mono border border-signal px-4 py-2 text-signal hover:bg-signal hover:text-primary-foreground">Sign in to post</Link>
+          <Link to="/auth" className="btn-line">Sign in to post</Link>
         </div>
       )}
 

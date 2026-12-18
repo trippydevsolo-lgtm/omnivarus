@@ -192,7 +192,7 @@ function Screener() {
       {/* Phone and tablet: filters in a side drawer, sort as a menu */}
       <div className="mt-3 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 md:grid-cols-[auto_minmax(0,1fr)] lg:hidden">
         <Sheet open={drawer} onOpenChange={setDrawer}>
-          <SheetTrigger className="label-mono inline-flex h-11 items-center gap-2 border border-border px-4 text-foreground hover:border-signal hover:text-signal">
+          <SheetTrigger className="btn-ghost gap-2">
             <SlidersHorizontal className="size-4" aria-hidden="true" />
             Filters{activeFilters > 0 ? ` · ${activeFilters}` : ""}
           </SheetTrigger>
@@ -222,7 +222,7 @@ function Screener() {
           type="button"
           onClick={() => void navigate({ search: (prev) => ({ ...prev, asc: !prev.asc, page: 1 }) })}
           aria-label={search.asc ? "Sorted lowest first. Switch to highest first" : "Sorted highest first. Switch to lowest first"}
-          className="label-mono inline-flex h-11 items-center gap-1.5 border border-border px-3 text-foreground hover:border-signal hover:text-signal md:hidden"
+          className="btn-ghost gap-1.5 md:hidden"
         >
           {search.asc ? <ArrowUp className="size-4" aria-hidden="true" /> : <ArrowDown className="size-4" aria-hidden="true" />}
           {search.asc ? "Low" : "High"}

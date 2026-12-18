@@ -96,7 +96,7 @@ function Profile() {
                 <li><Link to="/privacy" className="text-signal underline underline-offset-4">Privacy policy</Link></li>
               </ul>
               {user ? (
-                <button type="button" onClick={() => void supabase.auth.signOut()} className="label-mono mt-5 inline-flex min-h-11 items-center border border-border px-4 hover:border-hot hover:text-hot">
+                <button type="button" onClick={() => void supabase.auth.signOut()} className="btn-danger mt-5">
                   Sign out
                 </button>
               ) : null}

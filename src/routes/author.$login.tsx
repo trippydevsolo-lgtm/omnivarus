@@ -75,7 +75,7 @@ function AuthorPage() {
             href={`https://github.com/${author.owner}`}
             target="_blank"
             rel="noreferrer"
-            className="label-mono inline-flex min-h-11 items-center gap-2 border border-border px-3 hover:border-signal hover:text-signal"
+            className="btn-ghost gap-2"
           >
             GitHub profile <ArrowUpRight className="size-3.5" />
           </a>
@@ -152,7 +152,7 @@ function AuthorPage() {
             <ul className="flex flex-wrap gap-2">
               {author.collaborators.map((c) => (
                 <li key={c.login}>
-                  <Link to="/author/$login" params={{ login: c.login }} className="label-mono inline-flex min-h-9 items-center gap-2 border border-border px-3 hover:border-signal hover:text-signal">
+                  <Link to="/author/$login" params={{ login: c.login }} className="btn-ghost gap-2">
                     {c.login}{c.shared > 1 ? <span className="text-muted-foreground">×{c.shared}</span> : null}
                   </Link>
                 </li>

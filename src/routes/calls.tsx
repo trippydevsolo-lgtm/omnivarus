@@ -121,7 +121,7 @@ function Outcome({ at, later, needed, calledAt, afterDays }: { at: number; later
   return (
     <span className="inline-flex flex-wrap items-center justify-end gap-2">
       <span className="font-mono tabular-nums">{formatCompact(later)} <span className="text-muted-foreground">({growth(at, later)})</span></span>
-      <span className={cn("label-mono border px-1.5 py-0.5", result === "hit" ? "border-signal text-signal" : "border-border text-muted-foreground")}>{result === "hit" ? "Hit" : "Miss"}</span>
+      <span className={cn("tag", result === "hit" ? "border-signal text-signal" : "border-border text-muted-foreground")}>{result === "hit" ? "Hit" : "Miss"}</span>
     </span>
   );
 }

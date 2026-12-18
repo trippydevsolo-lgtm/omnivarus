@@ -55,7 +55,7 @@ function Authors() {
         title="Builders"
         intro="People and organisations ranked by the combined momentum of their tracked repositories. One runaway repo can put an author on top; several steady ones can too."
       >
-        <Link to="/graph" className="label-mono mt-6 inline-flex min-h-11 items-center border border-signal px-4 text-signal hover:bg-signal hover:text-primary-foreground">
+        <Link to="/graph" className="btn-line mt-6">
           Open the builder graph
         </Link>
       </PageHeader>

@@ -256,7 +256,7 @@ function ContactDialog({ repo, rank, total, onStep }: { repo: RepoRow; rank: num
         <Link
           to="/repo/$owner/$name"
           params={{ owner: repo.owner, name: repo.name }}
-          className="label-mono inline-flex min-h-12 items-center justify-center gap-2 bg-signal px-4 font-bold text-primary-foreground hover:bg-signal/90"
+          className="btn-solid gap-2"
         >
           Open full dossier <ArrowUpRight className="size-4" aria-hidden="true" />
         </Link>

@@ -371,7 +371,7 @@ function Index() {
             <p className="mt-4 text-sm text-muted-foreground">
               A signal, not advice. A score stays “warming up” until a repo has {WARMUP_DAYS} days of readings.
             </p>
-            <Link to="/calls" className="label-mono mt-5 inline-flex items-center gap-2 bg-signal px-4 py-3 font-bold text-primary-foreground hover:bg-signal/90">
+            <Link to="/calls" className="btn-solid mt-5 gap-2">
               See the track record <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </Link>
           </div>
@@ -520,7 +520,7 @@ function Index() {
             aria-expanded={allSectors}
             aria-controls="sector-grid"
             onClick={() => setAllSectors((v) => !v)}
-            className="label-mono mt-6 inline-flex min-h-11 items-center gap-2 border border-signal px-4 text-signal hover:bg-signal hover:text-primary-foreground"
+            className="btn-line mt-6 gap-2"
           >
             {allSectors ? "Show fewer sectors" : `Show all ${SECTOR_COUNT} sectors`}
           </button>

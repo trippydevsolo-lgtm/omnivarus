@@ -63,8 +63,8 @@ function SectorPage() {
         <Link to="/screener" search={{ sector: name }} className="label-mono inline-flex items-center gap-2 bg-signal px-4 py-2 font-bold text-primary-foreground">
           Open in screener <ArrowUpRight className="size-3.5" />
         </Link>
-        <Link to="/sector/$name" params={{ name: prev }} className="label-mono border border-border px-4 py-2 text-muted-foreground hover:text-foreground">← {prev}</Link>
-        <Link to="/sector/$name" params={{ name: next }} className="label-mono border border-border px-4 py-2 text-muted-foreground hover:text-foreground">{next} →</Link>
+        <Link to="/sector/$name" params={{ name: prev }} className="btn-ghost">← {prev}</Link>
+        <Link to="/sector/$name" params={{ name: next }} className="btn-ghost">{next} →</Link>
       </div>
 
       <TileGrid className="mt-10 grid-cols-2 md:grid-cols-5">
@@ -115,7 +115,7 @@ function SectorPage() {
             <ul className="mt-4 flex flex-wrap gap-1">
               {b.topics.map((t) => (
                 <li key={t.topic}>
-                  <Link to="/screener" search={{ q: t.topic }} className="label-mono inline-block border border-border px-2 py-1 text-muted-foreground hover:border-signal hover:text-signal">
+                  <Link to="/screener" search={{ q: t.topic }} className="chip">
                     #{t.topic} <span className="text-foreground">{t.count}</span>
                   </Link>
                 </li>

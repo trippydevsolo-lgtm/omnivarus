@@ -363,7 +363,7 @@ function Compare() {
 
       <div className="mt-4 flex flex-wrap gap-1">
         {PRESETS.map(([label, pA, pB]) => (
-          <Link key={label} to="/compare" search={{ a: pA, b: pB }} className="label-mono border border-border px-2.5 py-1.5 text-foreground/80 hover:border-signal hover:text-signal">
+          <Link key={label} to="/compare" search={{ a: pA, b: pB }} className="chip">
             {label}
           </Link>
         ))}
@@ -411,11 +411,11 @@ function Compare() {
       {v ? (
         <>
           <div className="mt-4 flex flex-wrap gap-2">
-            <button type="button" onClick={() => void copyLink()} className="label-mono inline-flex min-h-11 items-center gap-2 border border-border px-4 text-foreground/90 hover:border-signal hover:text-signal">
+            <button type="button" onClick={() => void copyLink()} className="btn-ghost gap-2">
               {copied ? <Check className="size-4" aria-hidden="true" /> : <Link2 className="size-4" aria-hidden="true" />}
               <span aria-live="polite">{copied ? "Link copied" : "Copy link"}</span>
             </button>
-            <button type="button" disabled={drawing} onClick={() => void downloadImage()} className="label-mono inline-flex min-h-11 items-center gap-2 border border-border px-4 text-foreground/90 hover:border-signal hover:text-signal disabled:opacity-60">
+            <button type="button" disabled={drawing} onClick={() => void downloadImage()} className="btn-ghost gap-2">
               <Download className="size-4" aria-hidden="true" /> {drawing ? "Drawing…" : "Download image"}
             </button>
           </div>
