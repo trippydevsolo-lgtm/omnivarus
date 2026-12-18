@@ -305,7 +305,7 @@ const SECTIONS: {
       "A builder move is flagged when someone with 1,000+ followers starts a repo under 30 days old, or makes their first commits to an existing repo within the last 14 days. Moves count toward that repo's Early Signal, in the notable-builders part.",
       "The builder graph links builders to the repos they committed to in the last 90 days. FirstBlip reads commits for a few repos every hour, so the graph fills in over days.",
       "Followers trending is a tab on the Builders page. It ranks builders by follows made on FirstBlip while signed in: new follows in the last 7 days first, then total follows. Only totals are shown, never who follows whom. A builder's GitHub follower count is a separate number, shown on their page and labelled GitHub followers.",
-      "The Builders page has a Table view and a Cards view (phones always show cards). A card's \"vs #1\" bar is that builder's combined momentum as a percent of the top builder's on the same list. It compares positions on this list only: it is not a quality score, and it moves every hour as readings change.",
+      "The Builders page has a Table view and a Cards view (phones always show cards). A card's \"vs top 10%\" bar is that builder's combined momentum as a percent of the top-10% mark on the same list (the 90th percentile), capped at 100%, so the top 10% all show a full bar. FirstBlip uses that mark rather than #1 so one runaway repo can't shrink every other bar to nothing. It compares positions on this list only: it is not a quality score, and it moves every hour as readings change.",
     ],
   },
   {

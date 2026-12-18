@@ -6,7 +6,7 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-18",
     title: "Builder cards",
-    body: "The Builders page has a Cards view next to the table: each builder shows their main sector, tracked repos, stars, combined momentum, their loudest repo, a Follow button and a bar comparing their momentum with the #1 builder. Phones always get cards. Builder pages now have Copy link and Share buttons.",
+    body: "The Builders page has a Cards view next to the table: each builder shows their main sector, tracked repos, stars, combined momentum, their loudest repo, a Follow button and a bar comparing their momentum with the top 10% of builders, so one runaway repo can't flatten every bar. Phones always get cards. Builder pages now have Copy link and Share buttons.",
   },
   {
     date: "2026-12-18",

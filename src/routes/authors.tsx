@@ -11,7 +11,7 @@ import { FollowButton } from "@/components/follow-button";
 import { FollowersBoard } from "@/components/followers-board";
 import { Breadcrumbs, PageHeader, Panel, StateBox, T } from "@/components/kit";
 import { SectorChip } from "@/components/repo-bits";
-import { RISING_RATIO } from "@/lib/builders";
+import { RISING_RATIO, momentumYardstick } from "@/lib/builders";
 import { authorsQuery, buildersQuery, followersQuery } from "@/lib/radar.queries";
 import { formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
@@ -61,7 +61,7 @@ function Authors() {
   const search = Route.useSearch();
   const tab = search.tab === "followers" ? "followers" : "momentum";
   const cards = search.view === "cards";
-  const top = data[0]?.momentum ?? 0;
+  const yardstick = momentumYardstick(data.map((a) => a.momentum));
   const podium = data.slice(0, 3);
   const tabClass = (on: boolean) =>
     `label-mono -mb-px inline-flex min-h-11 items-center border-b-2 px-4 ${on ? "border-signal text-signal" : "border-transparent text-foreground/80 hover:text-signal"}`;
@@ -283,7 +283,7 @@ function Authors() {
                 )}
               >
                 {data.map((a, i) => (
-                  <BuilderCard key={a.owner} author={a} rank={i + 1} top={top} />
+                  <BuilderCard key={a.owner} author={a} rank={i + 1} yardstick={yardstick} />
                 ))}
               </ol>
 

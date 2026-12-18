@@ -137,7 +137,18 @@ export function followTrend(rows: FollowTotal[]) {
   };
 }
 
-/** A builder's combined momentum as a whole-number percent of the top builder's, 0 to 100. Null when there is nothing to compare against. */
+/** The builder cards' yardstick sits at this percentile of the list's combined momentum, so one runaway repo can't flatten every bar. */
+export const CARD_YARDSTICK_PERCENTILE = 0.9;
+
+/** Combined momentum at the yardstick percentile of a list (nearest rank). Zero for an empty list. */
+export function momentumYardstick(values: number[]): number {
+  const sorted = values.filter((v) => Number.isFinite(v) && v > 0).sort((a, b) => a - b);
+  if (sorted.length === 0) return 0;
+  const idx = Math.ceil(CARD_YARDSTICK_PERCENTILE * sorted.length) - 1;
+  return sorted[Math.max(0, Math.min(sorted.length - 1, idx))] ?? 0;
+}
+
+/** A builder's combined momentum as a whole-number percent of the yardstick, capped at 0 to 100. Null when there is nothing to compare against. */
 export function momentumShare(momentum: number, top: number): number | null {
   if (!Number.isFinite(momentum) || !Number.isFinite(top) || top <= 0) return null;
   return Math.max(0, Math.min(100, Math.round((momentum / top) * 100)));

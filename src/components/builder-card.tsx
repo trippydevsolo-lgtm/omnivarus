@@ -9,9 +9,17 @@ import { builderShareText, momentumShare } from "@/lib/builders";
 import type { Author } from "@/lib/radar.functions";
 import { formatCompact } from "@/lib/signals";
 
-/** One builder as a card: who, their main sector, totals, loudest repo, how they compare with #1, and Follow. */
-export function BuilderCard({ author, rank, top }: { author: Author; rank: number; top: number }) {
-  const share = momentumShare(author.momentum, top);
+/** One builder as a card: who, their main sector, totals, loudest repo, how they compare with the top 10%, and Follow. */
+export function BuilderCard({
+  author,
+  rank,
+  yardstick,
+}: {
+  author: Author;
+  rank: number;
+  yardstick: number;
+}) {
+  const share = momentumShare(author.momentum, yardstick);
   const nameId = `builder-${author.owner}`;
   return (
     <li
@@ -65,16 +73,16 @@ export function BuilderCard({ author, rank, top }: { author: Author; rank: numbe
       {share !== null ? (
         <div className="mt-3">
           <div className="flex items-baseline justify-between gap-2">
-            <span className="label-mono text-muted-foreground">vs #1</span>
+            <span className="label-mono text-muted-foreground">vs top 10%</span>
             <span className="font-mono text-xs tabular-nums">{share}%</span>
           </div>
           <div
             role="meter"
-            aria-label={`Momentum compared with the top builder`}
+            aria-label="Momentum compared with the top 10% of builders"
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={share}
-            aria-valuetext={`${share}% of the top builder's combined momentum`}
+            aria-valuetext={`${share}% of the top-10% mark for combined momentum`}
             className="mt-1 h-1.5 w-full bg-surface"
           >
             <div

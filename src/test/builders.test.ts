@@ -6,6 +6,7 @@ import {
   hitRate,
   layoutGraph,
   momentumShare,
+  momentumYardstick,
   risingRatio,
 } from "@/lib/builders";
 import { earlyParts } from "@/lib/early";
@@ -130,6 +131,14 @@ describe("builder cards", () => {
     expect(momentumShare(200, 200)).toBe(100);
     expect(momentumShare(-5, 200)).toBe(0);
     expect(momentumShare(300, 200)).toBe(100);
+  });
+  it("puts the yardstick at the 90th percentile so one outlier can't flatten the bars", () => {
+    const list = [4903, 354, 317, 275, 205, 190, 126, 118, 99, 80];
+    expect(momentumYardstick(list)).toBe(354);
+    expect(momentumShare(4903, momentumYardstick(list))).toBe(100);
+    expect(momentumShare(190, momentumYardstick(list))).toBe(54);
+    expect(momentumYardstick([])).toBe(0);
+    expect(momentumYardstick([12])).toBe(12);
   });
   it("shows no bar when there is nothing to compare against", () => {
     expect(momentumShare(10, 0)).toBeNull();
