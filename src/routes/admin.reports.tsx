@@ -162,7 +162,9 @@ function Review() {
         {reports.isPending ? (
           <StateBox kind="loading">Loading reports</StateBox>
         ) : reports.isError ? (
-          <StateBox kind="error">Reports could not be loaded.</StateBox>
+          <StateBox kind="error" onRetry={() => void reports.refetch()}>
+            Reports could not be loaded.
+          </StateBox>
         ) : shown.length === 0 ? (
           <StateBox>{filter === "open" ? "No open reports." : "No reports yet."}</StateBox>
         ) : (

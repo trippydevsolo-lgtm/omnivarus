@@ -94,6 +94,7 @@ function CommunityPage() {
     data: posts,
     isPending,
     isError,
+    refetch,
     dataUpdatedAt,
   } = useQuery({
     queryKey: ["community", "latest"],
@@ -197,7 +198,9 @@ function CommunityPage() {
             {isPending ? (
               <StateBox kind="loading">Tuning in…</StateBox>
             ) : isError ? (
-              <StateBox kind="error">Posts couldn't load. Try again shortly.</StateBox>
+              <StateBox kind="error" onRetry={() => void refetch()}>
+                Posts couldn't load.
+              </StateBox>
             ) : feed.length === 0 ? (
               <StateBox>
                 {filter === "repo"

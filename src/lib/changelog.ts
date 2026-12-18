@@ -5,6 +5,11 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-18",
+    title: "Clearer loading and error states",
+    body: "A thin green bar shows when a page is loading, and slow pages show a skeleton instead of a blank screen. When something fails, you now get a Try again button that reloads just that part, a note if your device is offline, and a link to known limits.",
+  },
+  {
+    date: "2026-12-18",
     title: "Dossier at a glance",
     body: "Every dossier now opens with six quick facts: stars and 24h gain, Early Signal (or how many warm-up days are left), last push and commits, safety warnings, license and Q-Day readiness. Each one jumps to the section that explains it.",
   },

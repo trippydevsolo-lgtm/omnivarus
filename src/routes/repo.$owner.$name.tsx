@@ -1,3 +1,4 @@
+import { RouteError } from "@/components/route-states";
 import { CompareButton } from "@/components/compare-tray";
 import { recordRecent } from "@/hooks/use-recent";
 import { useSuspenseQuery } from "@tanstack/react-query";
@@ -64,10 +65,8 @@ export const Route = createFileRoute("/repo/$owner/$name")({
         }
       : { meta: [{ title: "Repository — FirstBlip" }, { name: "robots", content: "noindex" }] },
   component: RepoPage,
-  errorComponent: () => (
-    <div className="mx-auto max-w-[100rem] px-4 py-24 sm:px-6">
-      <StateBox kind="error">This dossier could not load. Try again shortly.</StateBox>
-    </div>
+  errorComponent: ({ reset }) => (
+    <RouteError reset={reset}>This dossier could not load. Try again shortly.</RouteError>
   ),
   notFoundComponent: NotFound,
 });

@@ -1,3 +1,4 @@
+import { RouteError } from "@/components/route-states";
 import { CompareButton } from "@/components/compare-tray";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, stripSearchParams } from "@tanstack/react-router";
@@ -94,10 +95,8 @@ export const Route = createFileRoute("/screener")({
     ],
   }),
   component: Screener,
-  errorComponent: () => (
-    <div className="mx-auto max-w-[100rem] px-4 py-24 sm:px-6">
-      <StateBox kind="error">The screener could not load. Try again shortly.</StateBox>
-    </div>
+  errorComponent: ({ reset }) => (
+    <RouteError reset={reset}>The screener could not load. Try again shortly.</RouteError>
   ),
   notFoundComponent: () => null,
 });

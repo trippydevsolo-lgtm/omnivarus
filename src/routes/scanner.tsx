@@ -1,3 +1,4 @@
+import { RouteError } from "@/components/route-states";
 import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
@@ -55,10 +56,8 @@ export const Route = createFileRoute("/scanner")({
     ],
   }),
   component: ScannerPage,
-  errorComponent: () => (
-    <div className="mx-auto max-w-[100rem] px-4 py-24 sm:px-6">
-      <StateBox kind="error">The scanner could not load. Try again shortly.</StateBox>
-    </div>
+  errorComponent: ({ reset }) => (
+    <RouteError reset={reset}>The scanner could not load. Try again shortly.</RouteError>
   ),
   notFoundComponent: () => (
     <p className="label-mono mx-auto max-w-[100rem] px-6 py-24 text-warn">Not found.</p>

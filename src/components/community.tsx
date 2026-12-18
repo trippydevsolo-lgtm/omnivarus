@@ -27,6 +27,7 @@ export function Discussion({ room, title, intro }: { room: string; title: string
     data: messages,
     isPending,
     isError,
+    refetch,
     dataUpdatedAt,
   } = useQuery({
     queryKey: key,
@@ -152,7 +153,9 @@ export function Discussion({ room, title, intro }: { room: string; title: string
         {isPending ? (
           <StateBox kind="loading">Tuning in…</StateBox>
         ) : isError ? (
-          <StateBox kind="error">The discussion couldn't load. Try again shortly.</StateBox>
+          <StateBox kind="error" onRetry={() => void refetch()}>
+            The discussion couldn't load.
+          </StateBox>
         ) : messages.length === 0 ? (
           <StateBox>Quiet channel. Be the first blip: what made you open this page?</StateBox>
         ) : (

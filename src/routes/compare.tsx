@@ -1,3 +1,4 @@
+import { RouteError } from "@/components/route-states";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Check, Download, Link2, X } from "lucide-react";
@@ -88,10 +89,8 @@ export const Route = createFileRoute("/compare")({
     ],
   }),
   component: Compare,
-  errorComponent: () => (
-    <div className="mx-auto max-w-[100rem] px-4 py-24 sm:px-6">
-      <StateBox kind="error">The comparison could not load. Try again shortly.</StateBox>
-    </div>
+  errorComponent: ({ reset }) => (
+    <RouteError reset={reset}>The comparison could not load. Try again shortly.</RouteError>
   ),
   notFoundComponent: () => null,
 });

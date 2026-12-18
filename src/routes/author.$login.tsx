@@ -1,3 +1,4 @@
+import { RouteError } from "@/components/route-states";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
@@ -44,10 +45,8 @@ export const Route = createFileRoute("/author/$login")({
           meta: [{ title: `${params.login} — FirstBlip` }, { name: "robots", content: "noindex" }],
         },
   component: AuthorPage,
-  errorComponent: () => (
-    <div className="mx-auto max-w-[100rem] px-4 py-24 sm:px-6">
-      <StateBox kind="error">This author could not load. Try again shortly.</StateBox>
-    </div>
+  errorComponent: ({ reset }) => (
+    <RouteError reset={reset}>This author could not load. Try again shortly.</RouteError>
   ),
   notFoundComponent: NoAuthor,
 });

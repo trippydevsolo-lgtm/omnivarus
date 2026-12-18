@@ -1,3 +1,4 @@
+import { RouteError } from "@/components/route-states";
 import { RecentStrip } from "@/components/recent-strip";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
@@ -70,10 +71,8 @@ export const Route = createFileRoute("/")({
     ],
   }),
   component: Index,
-  errorComponent: () => (
-    <div className="mx-auto max-w-[100rem] px-4 py-24 sm:px-6">
-      <StateBox kind="error">Telemetry is unavailable. Try again shortly.</StateBox>
-    </div>
+  errorComponent: ({ reset }) => (
+    <RouteError reset={reset}>Telemetry is unavailable. Try again shortly.</RouteError>
   ),
   notFoundComponent: () => null,
 });

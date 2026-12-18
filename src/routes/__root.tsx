@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CompareTray } from "@/components/compare-tray";
 import { CommandPalette } from "@/components/command-palette";
+import { NavProgress } from "@/components/route-states";
 import { BackToTop, MobileTabBar, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { Toaster } from "@/components/ui/sonner";
 import { uploadLocalFollows } from "@/hooks/use-follows";
@@ -212,6 +213,7 @@ function RootComponent() {
       >
         Skip to main content
       </a>
+      <NavProgress />
       <SiteHeader />
       <main id="main-content" tabIndex={-1} className="outline-hidden">
         <Outlet />

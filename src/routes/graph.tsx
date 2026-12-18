@@ -1,3 +1,4 @@
+import { RouteError } from "@/components/route-states";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
@@ -27,10 +28,8 @@ export const Route = createFileRoute("/graph")({
     ],
   }),
   component: GraphPage,
-  errorComponent: () => (
-    <div className="mx-auto max-w-[100rem] px-4 py-24 sm:px-6">
-      <StateBox kind="error">The builder graph could not load. Try again shortly.</StateBox>
-    </div>
+  errorComponent: ({ reset }) => (
+    <RouteError reset={reset}>The builder graph could not load. Try again shortly.</RouteError>
   ),
   notFoundComponent: () => null,
 });

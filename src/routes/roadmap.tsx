@@ -351,7 +351,9 @@ function Roadmap() {
             {requests.isPending ? (
               <StateBox kind="loading">Loading requests</StateBox>
             ) : requests.isError ? (
-              <StateBox kind="error">Requests couldn't be loaded. Please reload the page.</StateBox>
+              <StateBox kind="error" onRetry={() => void requests.refetch()}>
+                Requests couldn't be loaded.
+              </StateBox>
             ) : shown.length === 0 ? (
               <StateBox>No approved requests yet. Yours could be the first.</StateBox>
             ) : (

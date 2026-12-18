@@ -1,3 +1,4 @@
+import { RouteError } from "@/components/route-states";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
@@ -37,10 +38,8 @@ export const Route = createFileRoute("/qday/leaderboard")({
     ],
   }),
   component: Leaderboard,
-  errorComponent: () => (
-    <div className="mx-auto max-w-[100rem] px-4 py-24 sm:px-6">
-      <StateBox kind="error">The leaderboard could not load. Try again shortly.</StateBox>
-    </div>
+  errorComponent: ({ reset }) => (
+    <RouteError reset={reset}>The leaderboard could not load. Try again shortly.</RouteError>
   ),
   notFoundComponent: () => null,
 });

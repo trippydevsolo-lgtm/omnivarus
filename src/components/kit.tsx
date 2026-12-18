@@ -219,14 +219,17 @@ export function StateBox({
   kind = "empty",
   children,
   className,
+  onRetry,
 }: {
   kind?: "empty" | "loading" | "warming" | "error";
   children: ReactNode;
   className?: string;
+  /** Error boxes only: shows a Try again button that refetches just this part of the page. */
+  onRetry?: () => void;
 }) {
   return (
     <p
-      role={kind === "error" ? "alert" : undefined}
+      role={kind === "error" ? "alert" : kind === "loading" ? "status" : undefined}
       className={cn(
         "label-mono flex items-center gap-2.5 border border-dashed border-border bg-background p-6",
         kind === "error" ? "text-warn" : "text-muted-foreground",
@@ -240,6 +243,11 @@ export function StateBox({
         />
       ) : null}
       <span className="min-w-0">{children}</span>
+      {kind === "error" && onRetry ? (
+        <button type="button" onClick={onRetry} className="btn-line ml-auto shrink-0">
+          Try again
+        </button>
+      ) : null}
     </p>
   );
 }
