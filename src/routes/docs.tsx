@@ -53,7 +53,7 @@ const SECTIONS: {
     title: "Velocity %",
     body: [
       "Velocity over a window compares today's star count with the most recent snapshot taken at least that long ago.",
-      "Until such a snapshot exists, a ≈ prefix marks an estimate from the lifetime star rate (window hours ÷ repository age). It is not observed growth, and no fake history is ever created. The measured value replaces it automatically.",
+      "Until such a snapshot exists, a ≈ prefix marks an estimate from the lifetime star rate (window hours ÷ repository age). It is not observed growth, and no fake history is ever created. A repo with zero stars gets no estimate at all: its windows show warming up and its momentum counts as 0 until it gets a star or a real reading. The measured value replaces it automatically.",
     ],
     formula: "velocity_w = (stars_now − stars_snapshot(≤ t−w)) / stars_snapshot(≤ t−w) × 100",
   },
@@ -69,7 +69,7 @@ const SECTIONS: {
     id: "labels",
     title: "Signal labels",
     body: [
-      "BREAKOUT: the measured velocity windows alone add up to 25 or more; windows that are still ≈ estimates count for nothing here, so a high score resting on estimates is Climbing at most. CLIMBING: momentum of 5 or more. STEADY: below 5. COOLING: a measured 24-hour window in which stars went down. Cooling is never assigned from an estimate. The four counts on the home page are taken across every tracked repo with these same rules and refresh every minute.",
+      "BREAKOUT: the measured velocity windows alone add up to 25 or more; windows that are still ≈ estimates count for nothing here, so a high score resting on estimates is Climbing at most. CLIMBING: momentum of 5 or more. STEADY: below 5. COOLING: a measured 24-hour window in which stars went down. Cooling is never assigned from an estimate. A repo with zero stars and no measured window has no growth evidence: it shows warming up instead of ≈ estimates, momentum 0 and Steady until it gets a star or a real reading. The four counts on the home page are taken across every tracked repo with these same rules and refresh every minute.",
     ],
   },
   {
@@ -217,7 +217,7 @@ const SECTIONS: {
       ],
       [
         'What does "Warming up" or ≈ mean next to a number?',
-        "Warming up means FirstBlip does not have enough of its own readings yet. ≈ marks an estimate from the lifetime star rate, not observed growth. Neither is ever shown as 0.",
+        "Warming up means FirstBlip does not have enough of its own readings yet. ≈ marks an estimate from the lifetime star rate, not observed growth. Neither is ever shown as a velocity of 0. A repo with zero stars and no readings has a momentum of 0, because there is no growth to estimate.",
       ],
       [
         "Is the Called it hit rate cherry-picked?",

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { publicDb } from "@/lib/radar.server";
+import { hasGrowthEvidence } from "@/lib/signals";
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
@@ -16,10 +17,11 @@ export const Route = createFileRoute("/api/public/badge/$owner/$name")({
           const full = `${params.owner}/${params.name}`.replace(/[\\%_]/g, (c) => `\\${c}`);
           const { data } = await publicDb()
             .from("repos")
-            .select("momentum")
+            .select("momentum, stars, v1h_measured, v24h_measured, v7d_measured")
             .ilike("full_name", full)
             .maybeSingle();
-          if (data) value = `momentum ${data.momentum.toFixed(1)}`;
+          if (data)
+            value = hasGrowthEvidence(data) ? `momentum ${data.momentum.toFixed(1)}` : "warming up";
         }
         const left = 62;
         const right = Math.round(value.length * 6.6) + 16;

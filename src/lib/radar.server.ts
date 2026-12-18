@@ -7,18 +7,33 @@ import { guardFlags, isHidden, textHits, type GuardFlag } from "./guard";
 import { isPublicRepo } from "./visibility";
 import { ADULT_FILTER } from "./adult";
 import { SWEEP_TARGETS } from "./sectors";
+import { withoutStarlessEstimates } from "./signals";
 
 export const LIST_COLS =
   "id, full_name, owner, name, avatar_url, description, language, topics, license, sector, stars, forks, open_issues, repo_created_at, pushed_at, fetched_at, v1h, v24h, v7d, v1h_measured, v24h_measured, v7d_measured, gain_24h, momentum, stars_per_day, early_score, early_prev, early_days, early_conf, flagged" as const;
 
-/** Adds each row's recent star counts (oldest first) for its trend line. */
+type Estimable = {
+  stars: number;
+  v1h: number;
+  v24h: number;
+  v7d: number;
+  momentum: number;
+  v1h_measured: boolean;
+  v24h_measured: boolean;
+  v7d_measured: boolean;
+};
+
+/** Adds each row's recent star counts (oldest first) for its trend line, and drops starless estimates. */
 export async function withSparks<T extends { id: number }>(
   rows: T[],
 ): Promise<(T & { spark: number[] })[]> {
   if (rows.length === 0) return [];
   const { data } = await publicDb().rpc("repo_sparks", { ids: rows.map((r) => r.id) });
   const byId = new Map((data ?? []).map((d) => [d.repo_id, d.points]));
-  return rows.map((r) => ({ ...r, spark: byId.get(r.id) ?? [] }));
+  return rows.map((r) => ({
+    ...("momentum" in r ? withoutStarlessEstimates(r as T & Estimable) : r),
+    spark: byId.get(r.id) ?? [],
+  }));
 }
 
 export function publicDb() {
@@ -445,7 +460,7 @@ export async function loadRepo(owner: string, name: string) {
   });
   const { details: _d, details_fetched_at: _f, ...rest } = repo;
   return {
-    ...rest,
+    ...withoutStarlessEstimates(rest),
     flagged: isHidden(flags),
     flag_reasons: flags,
     details,

@@ -34,6 +34,23 @@ export function momentumScore(v1h: number, v24h: number, v7d: number): number {
 
 export type SignalLabel = "BREAKOUT" | "CLIMBING" | "STEADY" | "COOLING";
 
+type Windows = { v1h_measured: boolean; v24h_measured: boolean; v7d_measured: boolean };
+
+/**
+ * A repo with zero stars and no measured window has no growth evidence. The lifetime-rate
+ * fallback (window ÷ age) would still give it a large ≈ estimate, so it counts as warming up.
+ */
+export function hasGrowthEvidence(r: Windows & { stars: number }): boolean {
+  return r.stars > 0 || r.v1h_measured || r.v24h_measured || r.v7d_measured;
+}
+
+/** Drops the lifetime-rate estimates and momentum of a repo with no growth evidence. */
+export function withoutStarlessEstimates<
+  T extends Windows & { stars: number; v1h: number; v24h: number; v7d: number; momentum: number },
+>(r: T): T {
+  return hasGrowthEvidence(r) ? r : { ...r, v1h: 0, v24h: 0, v7d: 0, momentum: 0 };
+}
+
 /** Momentum counted from measured windows only; windows that are still estimates contribute nothing. */
 export function measuredMomentum(r: {
   v1h: number;
@@ -54,8 +71,10 @@ export function measuredMomentum(r: {
  * Labels a repository's movement. Cooling needs a measured 24h window that went down.
  * Breakout needs measured growth: the measured windows alone must reach 25. A high score that
  * rests on estimates is Climbing at most. (sector_breakdown in the database counts the same way.)
+ * A repo with no stars and no measured window is Steady: it has no growth evidence at all.
  */
 export function classifySignal(r: {
+  stars?: number;
   momentum: number;
   v1h: number;
   v1h_measured: boolean;
@@ -65,6 +84,7 @@ export function classifySignal(r: {
   v7d_measured: boolean;
 }): SignalLabel {
   if (r.v24h_measured && r.v24h < 0) return "COOLING";
+  if (r.stars !== undefined && !hasGrowthEvidence({ ...r, stars: r.stars })) return "STEADY";
   if (measuredMomentum(r) >= 25) return "BREAKOUT";
   if (r.momentum >= 5) return "CLIMBING";
   return "STEADY";

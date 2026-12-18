@@ -68,7 +68,8 @@ export function Velocity({
   measured: boolean;
   estimate?: "show" | "hide";
 }) {
-  if (!measured && estimate === "hide") {
+  // An estimate of exactly zero only comes from a repo with no growth evidence yet.
+  if (!measured && (estimate === "hide" || value === 0)) {
     return (
       <span
         title="Not measured yet: FirstBlip needs its own readings for this window"

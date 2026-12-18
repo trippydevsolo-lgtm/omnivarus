@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { classifySignal, formatVelocity, licenseTier, momentumScore } from "@/lib/signals";
+import {
+  classifySignal,
+  formatVelocity,
+  hasGrowthEvidence,
+  licenseTier,
+  momentumScore,
+  withoutStarlessEstimates,
+} from "@/lib/signals";
 
 describe("momentum", () => {
   it("weights the 1h window 3x, 24h 1.5x and 7d 0.5x", () => {
@@ -47,6 +54,16 @@ describe("signal labels", () => {
     expect(classifySignal({ ...est, momentum: 56, v1h: 2, v1h_measured: true, v7d: 100 })).toBe(
       "CLIMBING",
     );
+  });
+  it("gives a starless repo with no readings no estimate and no climbing label", () => {
+    const starless = { ...est, stars: 0, momentum: 73.2, v1h: 0.6, v24h: 14.3, v7d: 100 };
+    expect(hasGrowthEvidence(starless)).toBe(false);
+    expect(classifySignal(starless)).toBe("STEADY");
+    const cleaned = withoutStarlessEstimates(starless);
+    expect([cleaned.momentum, cleaned.v1h, cleaned.v24h, cleaned.v7d]).toEqual([0, 0, 0, 0]);
+    // one star, or one measured window, is evidence: the row is left as it is
+    expect(withoutStarlessEstimates({ ...starless, stars: 1 }).momentum).toBe(73.2);
+    expect(hasGrowthEvidence({ ...starless, v24h_measured: true })).toBe(true);
   });
   it("labels climbing and steady by momentum", () => {
     expect(classifySignal({ ...est, momentum: 5 })).toBe("CLIMBING");
