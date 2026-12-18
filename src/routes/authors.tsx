@@ -278,7 +278,7 @@ function Authors() {
               <ol
                 aria-label="Builders ranked by combined momentum"
                 className={cn(
-                  "mt-6 grid grid-cols-1 gap-3",
+                  "list-fade mt-6 grid grid-cols-1 gap-3",
                   cards ? "md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" : "md:hidden",
                 )}
               >
@@ -315,7 +315,7 @@ function Authors() {
                       </th>
                     </tr>
                   </thead>
-                  <tbody>
+                  <tbody className="list-fade">
                     {data.map((a, i) => (
                       <tr key={a.owner} className={T.row}>
                         <td className={`${T.td} font-mono tabular-nums text-muted-foreground`}>

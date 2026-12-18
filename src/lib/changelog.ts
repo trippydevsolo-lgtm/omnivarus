@@ -5,6 +5,11 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-18",
+    title: "Jump to any Screener page",
+    body: "The Screener now has numbered pages with First and Last, a pager above the results as well as below, and a Go to page box: type a number and press Go. The page number stays in the link, so you can share it. Changing page takes you back to the top of the results, and the new rows fade in briefly. On phones you get Prev, Next and the page box, sized for thumbs. Builders rows fade in the same way. With reduced motion on, nothing fades.",
+  },
+  {
+    date: "2026-12-18",
     title: "Calmer, quicker motion",
     body: "Panels and sheets open faster, buttons share one easing, and home page sections rise in gently as you scroll to them. Freeze on the radar now stops the pulsing top dots as well as the sweep. If your device is set to reduce motion, the scroll effects, pulses and smooth scrolling are all switched off and the Freeze button is hidden because nothing moves.",
   },

@@ -24,4 +24,5 @@
 - Use the tokens in `src/styles.css`: `--ease-out`, `--dur-fast` (150ms), `--dur-base` (240ms).
 - Motion explains a change (opened, moved, arrived). Loops only for live things (radar sweep, top-5 blips, live dots).
 - Every animation must stop under `prefers-reduced-motion: reduce`; JS smooth scrolling must check it too (see BackToTop).
+- Paged lists use `components/pager.tsx` (numbers, First/Last, Go to page; page stays in the URL). Put `list-fade` on the element whose children are the rows and key the wrapper by page + filters so new results fade in.
 - `.reveal` on a landing section fades it in with a scroll-driven animation; it is progressive enhancement and never hides content without support.

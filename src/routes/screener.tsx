@@ -3,10 +3,11 @@ import { CompareButton } from "@/components/compare-tray";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, stripSearchParams } from "@tanstack/react-router";
 import { ArrowDown, ArrowUp, LayoutGrid, List, Search, SlidersHorizontal, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { z } from "zod";
 
+import { Pager } from "@/components/pager";
 import { DocsLink, InfoTip, PageHeader, StateBox, T } from "@/components/kit";
 import {
   EarlyChip,
@@ -137,6 +138,20 @@ function Screener() {
   // Phones get a bottom sheet with sort and the hide toggles too; tablets keep the side drawer.
   const phone = useIsMobile();
   const pages = Math.max(1, Math.ceil(data.total / data.size));
+  // A pager press scrolls back to the top of the results once the new page has arrived.
+  const resultsRef = useRef<HTMLDivElement>(null);
+  const scrollOnPage = useRef(false);
+  useEffect(() => {
+    if (!scrollOnPage.current) return;
+    scrollOnPage.current = false;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    resultsRef.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }, [data.page]);
+  const goPage = (p: number) => {
+    scrollOnPage.current = true;
+    void navigate({ search: (prev) => ({ ...prev, page: p }), resetScroll: false });
+  };
+  const listKey = `${data.page}|${search.q}|${search.sector}|${search.lang}|${search.sort}|${search.asc}|${search.flagged}|${search.adult}`;
   const leader =
     !search.q &&
     !search.sector &&
@@ -506,7 +521,10 @@ function Screener() {
         </label>
         <DocsLink to="adult-content">How this filter works</DocsLink>
       </div>
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+      <div
+        ref={resultsRef}
+        className="mt-2 flex scroll-mt-24 flex-wrap items-center justify-between gap-3"
+      >
         <p className="label-mono text-muted-foreground" aria-live="polite">
           {data.total.toLocaleString("en-US")} matches · page {data.page} of {pages}
           {activeFilters > 0 ? (
@@ -542,14 +560,23 @@ function Screener() {
         </div>
       </div>
 
+      <Pager
+        page={data.page}
+        pages={pages}
+        onPage={goPage}
+        label="Pagination, top"
+        className="mt-3"
+        compact
+      />
+
       {data.rows.length === 0 ? (
         <StateBox className="mt-3">No repos match these filters.</StateBox>
       ) : (
-        <>
+        <div key={listKey}>
           {/* Phone always, and every screen in grid view: cards */}
           <div
             className={cn(
-              "mt-3 grid grid-cols-1 gap-3",
+              "list-fade mt-3 grid grid-cols-1 gap-3",
               grid ? "md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" : "md:hidden",
             )}
           >
@@ -633,7 +660,7 @@ function Screener() {
                   </th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="list-fade">
                 {data.rows.map((r, i) => {
                   const hot = classifySignal(r) === "BREAKOUT";
                   return (
@@ -704,7 +731,7 @@ function Screener() {
               </tbody>
             </table>
           </div>
-        </>
+        </div>
       )}
       <p className="mt-3 text-xs text-muted-foreground">
         Windows FirstBlip has not measured yet read “warming” here instead of an estimate, so rows
@@ -712,36 +739,7 @@ function Screener() {
         estimate until a measured value replaces it. A dashed trend line is still warming up.
       </p>
 
-      <nav aria-label="Pagination" className="mt-6 flex items-center justify-between">
-        <Link
-          from="/screener"
-          to="/screener"
-          search={(prev) => ({ ...prev, page: Math.max(1, data.page - 1) })}
-          disabled={data.page <= 1}
-          className={cn(
-            "label-mono border border-border px-4 py-2",
-            data.page <= 1
-              ? "pointer-events-none opacity-40"
-              : "hover:border-signal hover:text-signal",
-          )}
-        >
-          ← Previous
-        </Link>
-        <Link
-          from="/screener"
-          to="/screener"
-          search={(prev) => ({ ...prev, page: Math.min(pages, data.page + 1) })}
-          disabled={data.page >= pages}
-          className={cn(
-            "label-mono border border-border px-4 py-2",
-            data.page >= pages
-              ? "pointer-events-none opacity-40"
-              : "hover:border-signal hover:text-signal",
-          )}
-        >
-          Next →
-        </Link>
-      </nav>
+      <Pager page={data.page} pages={pages} onPage={goPage} label="Pagination" className="mt-6" />
     </div>
   );
 }
