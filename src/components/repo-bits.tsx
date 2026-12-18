@@ -175,11 +175,15 @@ export function RepoLine({ repo, rank }: { repo: RepoLike; rank?: number }) {
   );
 }
 
-/** A repository as a card: what phones show instead of a table row. */
-export function RepoCard({ repo, rank }: { repo: RepoLike; rank?: number }) {
+/** True when the language label would only repeat the sector name (e.g. "Python" in sector "Python"). */
+export const sameAsSector = (language: string | null | undefined, sector: string) =>
+  !!language && language.trim().toLowerCase() === sector.trim().toLowerCase();
+
+/** A repository as a card: phones, and the screener's grid view. */
+export function RepoCard({ repo, rank, description, hideEstimates }: { repo: RepoLike; rank?: number; description?: boolean; hideEstimates?: boolean }) {
   const hot = classifySignal(repo) === "BREAKOUT";
   return (
-    <article className={cn("border border-border bg-background p-4", hot && "hot-row")}>
+    <article className={cn("flex h-full flex-col border border-border/60 bg-background p-4 transition-colors hover:border-signal/70", hot && "hot-row")}>
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
         <Link to="/repo/$owner/$name" params={{ owner: repo.owner, name: repo.name }} className="group min-w-0">
           <span className="flex min-w-0 items-center gap-2">
@@ -191,13 +195,16 @@ export function RepoCard({ repo, rank }: { repo: RepoLike; rank?: number }) {
           </span>
           <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
             <SectorChip sector={repo.sector} />
+            {repo.language && !sameAsSector(repo.language, repo.sector) ? <span className="label-mono text-muted-foreground">{repo.language}</span> : null}
             <SignalBadge repo={repo} />
             <EarlyChip repo={repo} />
           </span>
         </Link>
         <WatchButton fullName={repo.full_name} />
       </div>
-      <div className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3 border-t border-border pt-3">
+      {description && repo.description ? <p className="mt-3 line-clamp-2 text-sm text-muted-foreground">{repo.description}</p> : null}
+      <div className="mt-auto pt-3" />
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3 border-t border-border/60 pt-3">
       <dl className="grid grid-cols-3 gap-3">
         <div>
           <dt className="label-mono text-muted-foreground">Stars</dt>
@@ -205,7 +212,7 @@ export function RepoCard({ repo, rank }: { repo: RepoLike; rank?: number }) {
         </div>
         <div>
           <dt className="label-mono text-muted-foreground">24h</dt>
-          <dd className="text-sm"><Velocity value={repo.v24h} measured={repo.v24h_measured} /></dd>
+          <dd className="text-sm"><Velocity value={repo.v24h} measured={repo.v24h_measured} estimate={hideEstimates ? "hide" : "show"} /></dd>
         </div>
         <div>
           <dt className="label-mono text-muted-foreground">Momentum</dt>

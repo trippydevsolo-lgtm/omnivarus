@@ -65,7 +65,7 @@ const SECTIONS: { id: string; title: string; body: string[]; formula?: string; f
     body: [
       "The Early Signal is a 0–100 score for how likely a repository is to break out next. It blends six signals: star acceleration (30 points: the last day's gain against a usual day, plus growth over the week), fork jumps (15), new contributors (15: authors whose first commit is under two weeks old), commit heartbeat (15), notable stargazers (15: recent stargazers with 1,000 or more followers) and Hacker News (10: points on stories linking to the repo, counted for less after two weeks).",
       "A signal with no evidence yet is left out rather than counted as zero, and the score is taken over the signals that do have evidence. Confidence says how much it rests on: half from how long the repo has been watched (full at 14 days), half from how many signals have evidence. The score stays “warming up” until a repository has 7 days of readings.",
-      "When a repository reaches a score of 70 with confidence of 60 or more, FirstBlip logs a dated call on the Called it page and records the star count. Seven and thirty days later it records the star count again. A call is a hit when stars grew at least 10% in 7 days, or at least 25% in 30 days; otherwise it is a miss. Misses stay on the page. A repository is not called again within 30 days.",
+      "When a repository reaches a score of 70 with confidence of 60 or more, FirstBlip logs a dated call on the Called it page and records the star count. Seven and thirty days later it records the star count again. A call is a hit when stars grew at least 10% in 7 days, or at least 25% in 30 days; otherwise it is a miss. Misses stay on the page. A repository is not called again within 30 days. Until the first call exists, the page counts down to the earliest possible call date and shows an example receipt, clearly marked as not a real call.",
       "Every tracked repository is re-read from GitHub about once an hour. Once a day a discovery sweep looks for newly created repositories already picking up stars, whatever their sector. Outside evidence (Hacker News, contributors, stargazers) is gathered for about ten repositories an hour, the most promising first, and refreshed every three days. The score is a signal, not advice.",
     ],
   },
@@ -143,7 +143,7 @@ const SECTIONS: { id: string; title: string; body: string[]; formula?: string; f
     title: "Warming up and ≈ estimates",
     body: [
       "FirstBlip only calls a number measured when it took the readings itself. \"Warming up\" means there are not enough readings yet: a 24-hour window needs a reading at least a day old, the Early Signal needs 7 days, and hit rates need calls that are 7 or 30 days old. A warming number is never shown as 0 or 0%.",
-      "A ≈ prefix marks an estimate worked out from a repo's lifetime star rate. It is not observed growth. Estimates never earn a Breakout label, never count as Cooling and are replaced by the measured value as soon as one exists. In the screener table, windows that are not measured yet read “warming” instead of showing the estimate.",
+      "A ≈ prefix marks an estimate worked out from a repo's lifetime star rate. It is not observed growth. Estimates never earn a Breakout label, never count as Cooling and are replaced by the measured value as soon as one exists. In the screener, in both list and grid view, windows that are not measured yet read “warming” instead of showing the estimate.",
     ],
   },
   {

@@ -1,6 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import { DocsLink, Breadcrumbs, PageHeader, Panel, StateBox, T, Tile, TileGrid } from "@/components/kit";
 import { RepoLine } from "@/components/repo-bits";
@@ -34,6 +35,82 @@ const growth = (from: number, to: number) => {
   const pct = from > 0 ? ((to - from) / from) * 100 : 0;
   return `${pct >= 0 ? "+" : "−"}${Math.abs(pct).toFixed(1)}%`;
 };
+
+/** The current time, ticking each minute, only after the page has loaded (so server and browser render the same first). */
+function useMinuteClock(active: boolean) {
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => {
+    if (!active) return;
+    setNow(Date.now());
+    const id = setInterval(() => setNow(Date.now()), 60_000);
+    return () => clearInterval(id);
+  }, [active]);
+  return now;
+}
+
+/** Shown while no call exists yet: a countdown to the first possible call and an example of what a receipt will hold. */
+function WarmingCalls({ since }: { since?: string | null }) {
+  const first = since ? new Date(since).getTime() + WARMUP_DAYS * DAY : null;
+  const now = useMinuteClock(first !== null);
+  const left = first !== null && now !== null ? first - now : null;
+  const parts = left !== null && left > 0
+    ? [
+        [Math.floor(left / DAY), "days"],
+        [Math.floor((left % DAY) / 3_600_000), "hours"],
+        [Math.floor((left % 3_600_000) / 60_000), "min"],
+      ] as const
+    : null;
+  return (
+    <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div className="border border-border/60 bg-surface p-6">
+        <p className="label-mono text-signal">First possible call</p>
+        {first === null ? (
+          <p className="mt-3 text-muted-foreground">Readings haven't started yet, so the countdown starts with the first reading.</p>
+        ) : parts ? (
+          <p className="mt-3 flex flex-wrap items-baseline gap-x-6 gap-y-2">
+            {parts.map(([value, unit]) => (
+              <span key={unit} className="inline-flex items-baseline gap-2">
+                <span className="num text-5xl sm:text-6xl">{String(value).padStart(2, "0")}</span>
+                <span className="label-mono text-muted-foreground">{unit}</span>
+              </span>
+            ))}
+          </p>
+        ) : left !== null ? (
+          <p className="mt-3 font-display text-2xl font-bold uppercase">Warm-up is over</p>
+        ) : (
+          <p className="mt-3 num text-4xl">{day(first)}</p>
+        )}
+        <p className="mt-4 text-sm text-muted-foreground">
+          No call can be made before a repo has {WARMUP_DAYS} days of readings.
+          {since && first !== null ? ` Readings began ${day(since)}, so the earliest call can come on ${day(first)} (UTC).` : ""}
+          {left !== null && left <= 0 ? " A call appears here as soon as a repo crosses the line." : ""}
+        </p>
+        <a href="#closest" className="label-mono mt-4 inline-flex items-center gap-1.5 text-foreground underline underline-offset-4 hover:text-signal">
+          See the repos closest to a call <ArrowDown className="size-3.5" aria-hidden="true" />
+        </a>
+      </div>
+      <figure className="border border-dashed border-border p-6">
+        <p className="label-mono text-muted-foreground">Example receipt · not a real call</p>
+        <dl className="mt-4 divide-y divide-border/60 text-sm">
+          {[
+            ["Called", "The date and time, stored once"],
+            ["Repository", "owner/name"],
+            ["Score", `${CALL_THRESHOLD} or more, confidence ${CALL_MIN_CONFIDENCE}% or more`],
+            ["Stars at call", "Recorded at that moment, never edited"],
+            ["7 days later", `Hit at +${HIT_7D * 100}% stars or more, otherwise Miss`],
+            ["30 days later", `Hit at +${HIT_30D * 100}% stars or more, otherwise Miss`],
+          ].map(([label, text]) => (
+            <div key={label} className="grid grid-cols-[8.5rem_minmax(0,1fr)] gap-3 py-2">
+              <dt className="label-mono text-muted-foreground">{label}</dt>
+              <dd className="font-mono text-foreground/85">{text}</dd>
+            </div>
+          ))}
+        </dl>
+        <figcaption className="mt-4 text-sm text-muted-foreground">Every real call gets a line like this in the table. Misses stay next to hits.</figcaption>
+      </figure>
+    </div>
+  );
+}
 
 /** One outcome cell: the star count later with Hit or Miss, or the date the reading is due. */
 function Outcome({ at, later, needed, calledAt, afterDays }: { at: number; later: number | null; needed: number; calledAt: string; afterDays: number }) {
@@ -84,10 +161,7 @@ function Calls() {
       <section className="mt-12" aria-labelledby="calls-heading">
         <h2 id="calls-heading" className="font-display text-2xl font-bold uppercase sm:text-3xl">The calls</h2>
         {calls.length === 0 ? (
-          <StateBox kind="warming" className="mt-6">
-            No calls yet — and none can be made before a repo has {WARMUP_DAYS} days of readings.
-            {data.since ? ` Readings began ${day(data.since)}, so the first call can come from ${firstPossible}.` : ""}
-          </StateBox>
+          <WarmingCalls since={data.since} />
         ) : (
           <>
             <ul className="mt-6 grid grid-cols-1 gap-3 md:hidden">
@@ -156,6 +230,7 @@ function Calls() {
           </Link>
         </Panel>
 
+        <div id="closest" className="scroll-mt-24">
         <Panel title="Closest to a call" info="early" note="Highest Early Signal among repos past warm-up.">
           {data.close.length === 0 ? (
             <StateBox kind="warming">Warming up — scores appear once repos have {WARMUP_DAYS} days of readings.</StateBox>
@@ -163,6 +238,7 @@ function Calls() {
             <div className="border border-border">{data.close.map((r, i) => <RepoLine key={r.id} repo={r} rank={i + 1} />)}</div>
           )}
         </Panel>
+        </div>
 
         <Panel title="Early evidence" note="Gathered from Hacker News and each repo's public activity while scores warm up. About ten repos are checked an hour.">
           {data.evidence.length === 0 ? (

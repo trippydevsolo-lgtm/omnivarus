@@ -1,18 +1,18 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, stripSearchParams } from "@tanstack/react-router";
-import { ArrowDown, ArrowUp, Search, SlidersHorizontal, X } from "lucide-react";
+import { ArrowDown, ArrowUp, LayoutGrid, List, Search, SlidersHorizontal, X } from "lucide-react";
 import { useState } from "react";
 import { z } from "zod";
 
 import { DocsLink, InfoTip, PageHeader, StateBox, T } from "@/components/kit";
-import { EarlyChip, RepoCard, SectorChip, SignalBadge, Spark, Velocity, WatchButton } from "@/components/repo-bits";
+import { EarlyChip, RepoCard, sameAsSector, SectorChip, SignalBadge, Spark, Velocity, WatchButton } from "@/components/repo-bits";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { listQuery, overviewQuery } from "@/lib/radar.queries";
 import { SECTOR_NAMES } from "@/lib/sectors";
 import { classifySignal, formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
-const defaults = { q: "", sector: "", lang: "", sort: "momentum", asc: false, page: 1, flagged: false };
+const defaults = { q: "", sector: "", lang: "", sort: "momentum", asc: false, page: 1, flagged: false, view: "list" as const };
 
 const searchSchema = z.object({
   q: z.string().default("").catch(""),
@@ -23,6 +23,8 @@ const searchSchema = z.object({
   page: z.number().int().default(1).catch(1),
   /** True shows repos the malware guard flagged; they are hidden by default. */
   flagged: z.boolean().default(false).catch(false),
+  /** list = table on tablet and up; grid = cards on every screen. Display only, not sent to the server. */
+  view: z.enum(["list", "grid"]).default("list").catch("list"),
 });
 
 export const Route = createFileRoute("/screener")({
@@ -88,7 +90,9 @@ function Screener() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const loaded = Route.useLoaderData();
-  const { data } = useSuspenseQuery({ ...listQuery(search), initialData: loaded.list });
+  const { view, ...query } = search;
+  const { data } = useSuspenseQuery({ ...listQuery(query), initialData: loaded.list });
+  const grid = view === "grid";
   const { data: overviewData } = useSuspenseQuery({ ...overviewQuery, initialData: loaded.overview });
   const [drawer, setDrawer] = useState(false);
   const pages = Math.max(1, Math.ceil(data.total / data.size));
@@ -186,7 +190,7 @@ function Screener() {
       </div>
 
       {/* Phone and tablet: filters in a side drawer, sort as a menu */}
-      <div className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 lg:hidden">
+      <div className="mt-3 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 md:grid-cols-[auto_minmax(0,1fr)] lg:hidden">
         <Sheet open={drawer} onOpenChange={setDrawer}>
           <SheetTrigger className="label-mono inline-flex h-11 items-center gap-2 border border-border px-4 text-foreground hover:border-signal hover:text-signal">
             <SlidersHorizontal className="size-4" aria-hidden="true" />
@@ -214,6 +218,15 @@ function Screener() {
             {Object.entries(SORT_LABELS).map(([key, label]) => <option key={key} value={key}>Sort: {label}</option>)}
           </select>
         </label>
+        <button
+          type="button"
+          onClick={() => void navigate({ search: (prev) => ({ ...prev, asc: !prev.asc, page: 1 }) })}
+          aria-label={search.asc ? "Sorted lowest first. Switch to highest first" : "Sorted highest first. Switch to lowest first"}
+          className="label-mono inline-flex h-11 items-center gap-1.5 border border-border px-3 text-foreground hover:border-signal hover:text-signal md:hidden"
+        >
+          {search.asc ? <ArrowUp className="size-4" aria-hidden="true" /> : <ArrowDown className="size-4" aria-hidden="true" />}
+          {search.asc ? "Low" : "High"}
+        </button>
         <div className="hidden min-w-0 flex-wrap gap-1 md:flex">
           {search.sector ? (
             <Link from="/screener" to="/screener" search={(prev) => ({ ...prev, sector: "", page: 1 })} className="label-mono inline-flex items-center gap-1.5 border border-signal px-2.5 py-1.5 text-signal">
@@ -240,22 +253,41 @@ function Screener() {
         </label>
         <DocsLink to="malware-guard" className="ml-3">What the guard doesn't check</DocsLink>
       </div>
-      <p className="label-mono mt-2 text-muted-foreground" aria-live="polite">
-        {data.total.toLocaleString("en-US")} matches · page {data.page} of {pages}
-        {activeFilters > 0 ? <span className="md:hidden"> · {[search.sector, search.lang].filter(Boolean).join(" · ")}</span> : null}
-      </p>
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+        <p className="label-mono text-muted-foreground" aria-live="polite">
+          {data.total.toLocaleString("en-US")} matches · page {data.page} of {pages}
+          {activeFilters > 0 ? <span className="md:hidden"> · {[search.sector, search.lang].filter(Boolean).join(" · ")}</span> : null}
+        </p>
+        <div role="group" aria-label="Layout" className="hidden items-center md:inline-flex">
+          {([["list", "List", List], ["grid", "Grid", LayoutGrid]] as const).map(([v, label, Icon]) => (
+            <Link
+              key={v}
+              from="/screener"
+              to="/screener"
+              search={(prev) => ({ ...prev, view: v })}
+              aria-pressed={view === v}
+              className={cn(
+                "label-mono inline-flex min-h-9 items-center gap-1.5 border px-3 transition-colors",
+                view === v ? "border-signal text-signal" : "border-border/60 text-muted-foreground hover:text-foreground",
+              )}
+            >
+              <Icon className="size-3.5" aria-hidden="true" /> {label}
+            </Link>
+          ))}
+        </div>
+      </div>
 
       {data.rows.length === 0 ? (
         <StateBox className="mt-3">No repos match these filters.</StateBox>
       ) : (
         <>
-          {/* Phone: cards */}
-          <div className="mt-3 grid grid-cols-1 gap-3 md:hidden">
-            {data.rows.map((r, i) => <RepoCard key={r.id} repo={r} rank={(data.page - 1) * data.size + i + 1} />)}
+          {/* Phone always, and every screen in grid view: cards */}
+          <div className={cn("mt-3 grid grid-cols-1 gap-3", grid ? "md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" : "md:hidden")}>
+            {data.rows.map((r, i) => <RepoCard key={r.id} repo={r} rank={(data.page - 1) * data.size + i + 1} description={grid} hideEstimates />)}
           </div>
 
-          {/* Tablet and up: table */}
-          <div className={cn(T.wrap, "mt-3 hidden md:block")}>
+          {/* Tablet and up in list view: table */}
+          <div className={cn(T.wrap, "mt-3 hidden", !grid && "md:block")}>
             <table className={T.table}>
               <thead className={T.head}>
                 <tr className={T.headRow}>
@@ -299,7 +331,7 @@ function Screener() {
                           </span>
                           <span className="mt-1 flex items-center gap-3">
                             <SectorChip sector={r.sector} />
-                            {r.language ? <span className="label-mono text-muted-foreground">{r.language}</span> : null}
+                            {r.language && !sameAsSector(r.language, r.sector) ? <span className="label-mono text-muted-foreground">{r.language}</span> : null}
                             <EarlyChip repo={r} />
                           </span>
                         </Link>
