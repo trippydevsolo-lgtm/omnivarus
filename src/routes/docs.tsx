@@ -141,7 +141,7 @@ const SECTIONS: { id: string; title: string; body: string[]; formula?: string; f
     title: "Warming up and ≈ estimates",
     body: [
       "FirstBlip only calls a number measured when it took the readings itself. \"Warming up\" means there are not enough readings yet: a 24-hour window needs a reading at least a day old, the Early Signal needs 7 days, and hit rates need calls that are 7 or 30 days old. A warming number is never shown as 0 or 0%.",
-      "A ≈ prefix marks an estimate worked out from a repo's lifetime star rate. It is not observed growth. Estimates never earn a Breakout label, never count as Cooling and are replaced by the measured value as soon as one exists.",
+      "A ≈ prefix marks an estimate worked out from a repo's lifetime star rate. It is not observed growth. Estimates never earn a Breakout label, never count as Cooling and are replaced by the measured value as soon as one exists. In the screener table, windows that are not measured yet read “warming” instead of showing the estimate.",
     ],
   },
   {

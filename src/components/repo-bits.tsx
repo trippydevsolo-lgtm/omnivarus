@@ -45,7 +45,15 @@ export function SignalBadge({ repo, className }: { repo: RepoLike; className?: s
   );
 }
 
-export function Velocity({ value, measured }: { value: number; measured: boolean }) {
+/** estimate="hide" shows "warming" instead of a lifetime-rate estimate (used in the screener table). */
+export function Velocity({ value, measured, estimate = "show" }: { value: number; measured: boolean; estimate?: "show" | "hide" }) {
+  if (!measured && estimate === "hide") {
+    return (
+      <span title="Not measured yet: FirstBlip needs its own readings for this window" className="label-mono text-muted-foreground">
+        warming<span className="sr-only"> up, not measured yet</span>
+      </span>
+    );
+  }
   return (
     <span
       title={measured ? "Measured from stored snapshots" : "Estimate from lifetime star rate"}

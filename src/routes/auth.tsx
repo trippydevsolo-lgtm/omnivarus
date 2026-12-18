@@ -1,5 +1,5 @@
 import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
 import { BrandMark } from "@/components/repo-bits";
@@ -24,13 +24,23 @@ export const Route = createFileRoute("/auth")({
 
 function AuthPage() {
   const user = useSessionUser();
-  const navigate = useNavigate();
+  const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
+  // After sign-in, return to the page the visitor came from (stored by __root.tsx), else the watchlist.
   useEffect(() => {
-    if (user) void navigate({ to: "/watchlist", replace: true });
-  }, [user, navigate]);
+    if (!user) return;
+    let back = "/watchlist";
+    try {
+      const saved = sessionStorage.getItem("fb:returnTo");
+      sessionStorage.removeItem("fb:returnTo");
+      if (saved && saved.startsWith("/") && !saved.startsWith("//") && !saved.startsWith("/auth")) back = saved;
+    } catch {
+      // Storage blocked: keep the watchlist fallback.
+    }
+    router.history.replace(back);
+  }, [user, router]);
 
   const signIn = async (provider: "google" | "lovable") => {
     setError(null);

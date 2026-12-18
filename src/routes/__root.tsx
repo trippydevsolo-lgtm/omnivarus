@@ -154,6 +154,20 @@ function RootComponent() {
     return () => sub.subscription.unsubscribe();
   }, [router, queryClient]);
 
+  // Remember the last page that isn't /auth, so signing in returns there (read in auth.tsx).
+  useEffect(() => {
+    const remember = (loc: { pathname: string; searchStr: string }) => {
+      if (loc.pathname === "/auth" || loc.pathname.startsWith("/auth/")) return;
+      try {
+        sessionStorage.setItem("fb:returnTo", loc.pathname + loc.searchStr);
+      } catch {
+        // Storage can be blocked; sign-in then falls back to the watchlist.
+      }
+    };
+    remember(router.state.location);
+    return router.subscribe("onResolved", (evt) => remember(evt.toLocation));
+  }, [router]);
+
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}

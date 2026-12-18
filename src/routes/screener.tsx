@@ -246,7 +246,7 @@ function Screener() {
       </p>
 
       {data.rows.length === 0 ? (
-        <StateBox className="mt-3">No contacts match these filters.</StateBox>
+        <StateBox className="mt-3">No repos match these filters.</StateBox>
       ) : (
         <>
           {/* Phone: cards */}
@@ -307,9 +307,9 @@ function Screener() {
                       <td className={T.td}><Spark points={r.spark} hot={hot} /></td>
                       <td className={T.tdNum}>{formatCompact(r.stars)}</td>
                       <td className={cn(T.tdNum, "hidden text-muted-foreground xl:table-cell")}>{formatCompact(r.forks)}</td>
-                      <td className={cn(T.tdNum, "hidden lg:table-cell")}><Velocity value={r.v1h} measured={r.v1h_measured} /></td>
-                      <td className={T.tdNum}><Velocity value={r.v24h} measured={r.v24h_measured} /></td>
-                      <td className={cn(T.tdNum, "hidden lg:table-cell")}><Velocity value={r.v7d} measured={r.v7d_measured} /></td>
+                      <td className={cn(T.tdNum, "hidden lg:table-cell")}><Velocity value={r.v1h} measured={r.v1h_measured} estimate="hide" /></td>
+                      <td className={T.tdNum}><Velocity value={r.v24h} measured={r.v24h_measured} estimate="hide" /></td>
+                      <td className={cn(T.tdNum, "hidden lg:table-cell")}><Velocity value={r.v7d} measured={r.v7d_measured} estimate="hide" /></td>
                       <td className={cn(T.td, "num text-right")}>{r.momentum.toFixed(1)}</td>
                       <td className={cn(T.td, "hidden lg:table-cell")}><SignalBadge repo={r} /></td>
                       <td className={cn(T.td, "text-right")}><WatchButton fullName={r.full_name} /></td>
@@ -321,7 +321,7 @@ function Screener() {
           </div>
         </>
       )}
-      <p className="mt-3 text-xs text-muted-foreground">≈ marks an estimate from the lifetime star rate, shown until a stored snapshot is old enough to measure that window. A dashed trend line is still warming up.</p>
+      <p className="mt-3 text-xs text-muted-foreground">Windows FirstBlip has not measured yet read “warming” here instead of an estimate, so rows never repeat look-alike guesses. Sorting by such a window still orders by the lifetime-rate estimate until a measured value replaces it. A dashed trend line is still warming up.</p>
 
       <nav aria-label="Pagination" className="mt-6 flex items-center justify-between">
         <Link

@@ -41,6 +41,7 @@ type Totals = Map<string, { votes: number; voted: boolean }>;
 type Request = { id: string; title: string; body: string; status: string; created_at: string; mine: boolean };
 
 const VOTES_KEY = ["roadmap", "votes"];
+const voteWord = (n: number) => `${n} ${n === 1 ? "vote" : "votes"}`;
 const REQUESTS_KEY = ["roadmap", "requests"];
 
 const STATUS_STYLE: Record<string, string> = {
@@ -83,10 +84,10 @@ function VoteButton({ target, totals, label }: { target: string; totals: Totals;
     </>
   );
   if (!user) {
-    return <Link to="/auth" className={cls} aria-label={`Sign in to upvote ${label}. ${state.votes} votes`}>{inner}</Link>;
+    return <Link to="/auth" className={cls} aria-label={`Sign in to upvote ${label}. ${voteWord(state.votes)}`}>{inner}</Link>;
   }
   return (
-    <button type="button" onClick={() => vote.mutate()} disabled={vote.isPending} aria-pressed={state.voted} aria-label={`${state.voted ? "Remove your upvote from" : "Upvote"} ${label}. ${state.votes} votes`} className={cls}>
+    <button type="button" onClick={() => vote.mutate()} disabled={vote.isPending} aria-pressed={state.voted} aria-label={`${state.voted ? "Remove your upvote from" : "Upvote"} ${label}. ${voteWord(state.votes)}`} className={cls}>
       {inner}
     </button>
   );
