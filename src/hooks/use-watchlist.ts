@@ -1,4 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { sendLivePing } from "@/hooks/use-live";
 import { useCallback, useSyncExternalStore } from "react";
 
 import { supabase } from "@/integrations/supabase/client";
@@ -91,7 +92,10 @@ export function useWatchlist() {
         : supabase
             .from("watchlist_items")
             .upsert({ user_id: user.id, full_name: fullName }, { ignoreDuplicates: true });
-      void request.then(() => queryClient.invalidateQueries({ queryKey: key }));
+      void request.then(({ error }) => {
+        if (!error) sendLivePing({ kind: "watch" });
+        void queryClient.invalidateQueries({ queryKey: key });
+      });
       return !has;
     },
     [user, queryClient],

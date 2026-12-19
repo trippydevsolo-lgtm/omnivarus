@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { sendLivePing } from "@/hooks/use-live";
 import { Link } from "@tanstack/react-router";
 import { Trash2 } from "lucide-react";
 import { useState } from "react";
@@ -45,6 +46,7 @@ export function Discussion({ room, title, intro }: { room: string; title: string
   });
 
   const done = () => {
+    sendLivePing({ kind: "room", room });
     void qc.invalidateQueries({ queryKey: key });
     void qc.invalidateQueries({ queryKey: ["community", "latest"] });
   };
@@ -281,6 +283,7 @@ export function CommunitySignals({ fullName }: { fullName: string }) {
       if (res.error) throw res.error;
     },
     onSuccess: () => {
+      sendLivePing({ kind: "votes" });
       void qc.invalidateQueries({ queryKey: countsKey });
       void qc.invalidateQueries({ queryKey: ["community", "public-counts"] });
     },

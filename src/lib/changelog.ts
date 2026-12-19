@@ -5,6 +5,11 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-19",
+    title: "Live updates, a Build with us chapter and a cookie notice",
+    body: "Pages now update by themselves: when new readings land or someone votes, watches, posts or upvotes, open pages reload those numbers over a websocket, and the status strip says Updated just now. Nothing about anyone travels on it. The home page has a new Build with us chapter with the GitHub repo, its contributors and six ways to help. First-time visitors get a short notice that Omnivarus uses no tracking cookies, with links to the Cookie policy and Privacy policy.",
+  },
+  {
+    date: "2026-12-19",
     title: "Licenses GitHub can't name are read and named",
     body: "When GitHub reports a license as Other, the dossier now reads the license file and names a standard license when it finds that license's wording, such as CC-BY-4.0, GPL-3.0 or MIT, and says when a file holds several. Creative Commons licenses get their own tier with a note on what each variant allows, and real licenses outside the main groups now show as Other standard instead of Unspecified. Unspecified now only means no license file. Not legal advice: a file can still add its own terms.",
   },

@@ -19,6 +19,8 @@ import { Shortcuts } from "@/components/shortcuts";
 import { NavProgress } from "@/components/route-states";
 import { BackToTop, MobileTabBar, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { Toaster } from "@/components/ui/sonner";
+import { LiveSync } from "@/hooks/use-live";
+import { PrivacyNotice } from "@/components/privacy-notice";
 import { uploadLocalFollows } from "@/hooks/use-follows";
 import { uploadLocalWatchlist } from "@/hooks/use-watchlist";
 import { supabase } from "@/integrations/supabase/client";
@@ -225,6 +227,7 @@ function RootComponent() {
         Skip to main content
       </a>
       <NavProgress />
+      <LiveSync />
       <SiteHeader />
       <main id="main-content" tabIndex={-1} className="outline-hidden">
         <Outlet />
@@ -236,6 +239,7 @@ function RootComponent() {
       <CommandPalette />
       <HelpHelper />
       <Shortcuts />
+      <PrivacyNotice />
       <Toaster theme="dark" position="bottom-right" />
     </QueryClientProvider>
   );

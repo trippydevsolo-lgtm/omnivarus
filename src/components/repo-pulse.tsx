@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { sendLivePing } from "@/hooks/use-live";
 import { Link } from "@tanstack/react-router";
 import { Eye } from "lucide-react";
 import { useState } from "react";
@@ -114,7 +115,10 @@ function VoteMenu({ fullName, counts }: { fullName: string; counts: PublicCounts
         : await supabase.from("repo_votes").insert({ full_name: name, kind });
       if (res.error) throw res.error;
     },
-    onSuccess: () => void qc.invalidateQueries({ queryKey: ["community"] }),
+    onSuccess: () => {
+      sendLivePing({ kind: "votes" });
+      void qc.invalidateQueries({ queryKey: ["community"] });
+    },
     onError: (error) =>
       toast(
         error.message.includes("Daily vote cap")

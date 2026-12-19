@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { sendLivePing } from "@/hooks/use-live";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { ChevronUp } from "lucide-react";
@@ -112,7 +113,10 @@ function VoteButton({ target, totals, label }: { target: string; totals: Totals;
       const { error } = await q;
       if (error) throw error;
     },
-    onSuccess: () => void qc.invalidateQueries({ queryKey: VOTES_KEY }),
+    onSuccess: () => {
+      sendLivePing({ kind: "roadmap" });
+      void qc.invalidateQueries({ queryKey: VOTES_KEY });
+    },
     onError: () => toast("Your vote didn't save. Please try again."),
   });
   const cls = cn(

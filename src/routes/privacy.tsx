@@ -55,7 +55,7 @@ function Privacy() {
           body: [
             "Hosting and database: the site, accounts and stored data run on Lovable's hosting and backend.",
             "Google: if you sign in with Google, Google handles that sign-in. The site's fonts are served from Omnivarus itself, so no request goes to Google for them.",
-            "GitHub: profile pictures of repositories and builders are loaded from GitHub, so your browser contacts GitHub, which sees your IP address and browser details. Links to GitHub, Gitpod and other sites take you to services with their own policies.",
+            "GitHub: profile pictures of repositories and builders, and the home page's star count and contributor list for the Omnivarus repo, are loaded from GitHub, so your browser contacts GitHub, which sees your IP address and browser details. Links to GitHub, Gitpod and other sites take you to services with their own policies.",
             "Repository data, Hacker News mentions and vulnerability lookups are fetched by our servers, not by your browser.",
             "Translate on a dossier: where your browser supports it, the text is translated on your device and sent nowhere. Otherwise the button shows a link to Google Translate; if you open it, the description text in that link is sent to Google under Google's terms. Nothing is sent unless you open the link.",
             "We do not sell your data and we show no advertising.",

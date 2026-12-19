@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { authenticateCronRequest } from "@/integrations/supabase/cron-auth";
 import { READING_PARTS, runJob } from "@/lib/early.server";
+import { broadcastLive } from "@/lib/live.server";
 
 // Called on a schedule: keeps readings, discovery and Early Signal scores moving when nobody is visiting.
 export const Route = createFileRoute("/api/public/jobs/tick")({
@@ -15,11 +16,11 @@ export const Route = createFileRoute("/api/public/jobs/tick")({
           Number.isInteger(body.part) && (body.part ?? 0) >= 0 && (body.part ?? 0) < READING_PARTS
             ? (body.part ?? 0)
             : 0;
-        const result = await runJob(
-          body.job === "readings" || body.job === "qday" ? body.job : "signals",
-          part,
-        );
-        return Response.json({ ok: true, result });
+        const job = body.job === "readings" || body.job === "qday" ? body.job : "signals";
+        const result = await runJob(job, part);
+        // Open tabs refetch on this ping (throttled); a failed ping never fails the job.
+        const live = await broadcastLive({ kind: job });
+        return Response.json({ ok: true, result, live });
       },
     },
   },

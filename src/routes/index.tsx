@@ -24,6 +24,7 @@ import { DocsLink, Bars, StateBox, Tile, TileGrid } from "@/components/kit";
 import { HeroFeed } from "@/components/hero-feed";
 import { LazyInView } from "@/components/lazy-in-view";
 import { HeroDossier } from "@/components/hero-dossier";
+import { OpenSource } from "@/components/open-source";
 import {
   hueStyle,
   RepoCard,
@@ -1042,6 +1043,28 @@ function Index() {
               anywhere.
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* Open source: the repo, contributors, ways to help */}
+      <section
+        {...chapter("open", "steps")}
+        className="relative scroll-mt-20 overflow-hidden border-y border-border bg-surface"
+      >
+        <div className="fx-bg fx-nodes" aria-hidden="true" />
+        <div className={`relative ${WRAP} ${PAD}`}>
+          <ChapterHead id="open" />
+          <SectionLabel>Open source · AGPL-3.0</SectionLabel>
+          <h2 className={H2}>
+            Built in the open. <span className="text-signal">Build it with us.</span>
+          </h2>
+          <p className={`${LEAD} mb-10`}>
+            Omnivarus is one person's project with the code on GitHub. Bug reports, docs fixes,
+            feature ideas and pull requests all make it better.
+          </p>
+          <LazyInView fallback={<div className="min-h-[34rem]" aria-hidden="true" />}>
+            <OpenSource />
+          </LazyInView>
         </div>
       </section>
 

@@ -32,6 +32,24 @@ export const FAQ: HelpEntry[] = [
     pages: ["/authors", "/author"],
   },
   {
+    q: "Why do numbers change without me reloading?",
+    a: "Live updates: open pages keep a websocket connection and reload their numbers when new readings, votes, watches or posts come in. The connection carries no personal data, only a note that something changed. Readings still arrive hourly.",
+    anchor: "live-updates",
+    pages: ["/", "/screener", "/repo", "/community", "/roadmap"],
+  },
+  {
+    q: "How can I contribute to Omnivarus?",
+    a: "The code is on GitHub under AGPL-3.0. Start with a good first issue, report a bug, suggest a feature on the Roadmap or fix the docs. Pull requests need the CLA, agreed with one tick box. The home page's Build with us section has every link.",
+    anchor: "open-source",
+    pages: ["/", "/roadmap"],
+  },
+  {
+    q: "Does Omnivarus use cookies?",
+    a: "No tracking or advertising cookies. Only what the site needs: one hosting cookie, your watchlist and sign-in in browser storage, and the note that you closed the cookie notice. The Cookie policy lists everything.",
+    anchor: "legal",
+    pages: ["/"],
+  },
+  {
     q: "What does a repo's watch count include?",
     a: "Only signed-in members who added the repo to their watchlist. Watchlists saved on a device while signed out are never counted, and nobody can see who is watching. Community signal totals cover the last 7 days.",
     anchor: "community",

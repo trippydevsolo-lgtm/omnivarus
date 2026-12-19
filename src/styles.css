@@ -810,3 +810,36 @@ main section[data-chapter] {
   font-display: swap;
   src: url("/fonts/jetbrains-mono.woff2") format("woff2");
 }
+
+/* Live updates: the status-strip dot breathes while the websocket is connected, and flashes once
+   when an update lands. Still under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .live-dot {
+    animation: live-breathe 2.4s ease-out infinite;
+  }
+  .live-dot-flash {
+    animation: live-flash 0.9s ease-out 2;
+  }
+}
+@keyframes live-breathe {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-signal) 70%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+@keyframes live-flash {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 var(--color-signal);
+  }
+  50% {
+    transform: scale(1.8);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px transparent;
+  }
+}

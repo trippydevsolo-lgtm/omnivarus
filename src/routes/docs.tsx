@@ -405,6 +405,22 @@ const SECTIONS: {
     ],
   },
   {
+    id: "live-updates",
+    title: "Live updates",
+    body: [
+      "While a page is open, Omnivarus keeps one websocket connection to its database host. When the hourly readings, the signal sweep or a Q-Day scan finish, or someone votes, watches a repo, posts in a discussion or upvotes a roadmap item, a short ping goes out and open pages load the new numbers without a reload. The dot in the top status strip breathes while connected and says Updated just now when new data lands.",
+      "What it doesn't do: a ping carries no numbers and nothing about anyone, only the kind of change (and the room name for a discussion post). Pages never show what a ping says; they reload their data from the database as usual, so a fake ping can at most cause an extra reload. Repository readings refresh at most once a minute per tab and community counts at most every 5 seconds. Signed-out votes and watches don't exist, so those pings come from signed-in members only. If the connection drops, pages fall back to their normal refresh, and a tab closes its connection two minutes after you switch away and catches up when you come back. Data is still only as fresh as the hourly readings.",
+    ],
+  },
+  {
+    id: "open-source",
+    title: "Open source and contributing",
+    body: [
+      "The code is public at github.com/trippydevsolo-lgtm/omnivarus under AGPL-3.0. The home page's Build with us section shows the repo's stars, forks, open issues and contributors, read live from GitHub by your browser and kept for an hour; bots are left out of the contributor list. If GitHub doesn't answer, it links to the list on GitHub instead.",
+      "To contribute, read CONTRIBUTING.md and agree to the Contributor License Agreement (CLA.md) in your first pull request. You keep the copyright in your work.",
+    ],
+  },
+  {
     id: "legal",
     title: "Not advice, not an audit",
     body: [

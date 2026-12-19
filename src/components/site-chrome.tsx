@@ -1,4 +1,5 @@
 import { UserRound } from "lucide-react";
+import { useLiveStatus } from "@/hooks/use-live";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useHydrated } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
@@ -83,6 +84,7 @@ function useAutoSweep() {
 function StatusStrip() {
   const hydrated = useHydrated();
   const { overview, sweeping } = useAutoSweep();
+  const live = useLiveStatus();
   const [now, setNow] = useState(0);
   useEffect(() => {
     setNow(Date.now());
@@ -102,14 +104,26 @@ function StatusStrip() {
     ? now - new Date(overview.state.refreshed_at).getTime()
     : 0;
   const old = ageMs > 3_600_000;
+  const socket = live.status === "live";
+  const fresh = live.lastUpdate !== null && now - live.lastUpdate < 15_000;
   return (
     <p
       className="label-mono flex items-center gap-x-4 overflow-hidden whitespace-nowrap text-muted-foreground"
       aria-live="polite"
     >
       <span className={cn("inline-flex items-center gap-2", old ? "text-warn" : "text-signal")}>
-        <span className={cn("size-1.5 rounded-full", old ? "bg-warn" : "bg-signal")} />
-        {sweeping ? "Refreshing" : old ? "Stored data" : "Live"}
+        <span
+          className={cn(
+            "size-1.5 rounded-full",
+            old ? "bg-warn" : "bg-signal",
+            socket && !old && "live-dot",
+            fresh && "live-dot-flash",
+          )}
+        />
+        {sweeping ? "Refreshing" : old ? "Stored data" : fresh ? "Updated just now" : "Live"}
+        <span className="sr-only">
+          {socket ? ", connected for live updates" : ", live updates paused"}
+        </span>
       </span>
       <span>{overview.repos.toLocaleString("en-US")} repos</span>
       <span className="hidden sm:inline">★ {formatCompact(overview.stars)} monitored</span>
