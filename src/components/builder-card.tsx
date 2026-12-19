@@ -111,7 +111,7 @@ export function BuilderRow({ author, rank }: { author: Author; rank: number }) {
   return (
     <li
       aria-labelledby={nameId}
-      className="grid grid-cols-[2rem_2rem_minmax(0,1fr)_auto_auto] items-center gap-x-3 border-b border-border py-2.5 last:border-b-0"
+      className="row-tap grid min-h-14 grid-cols-[2rem_2rem_minmax(0,1fr)_auto_auto] items-center gap-x-3 border-b border-border py-2.5 last:border-b-0 hover:bg-surface/60"
     >
       <span className="num text-xs text-muted-foreground">#{String(rank).padStart(2, "0")}</span>
       {author.avatar_url ? (
@@ -131,7 +131,7 @@ export function BuilderRow({ author, rank }: { author: Author; rank: number }) {
           id={nameId}
           to="/author/$login"
           params={{ login: author.owner }}
-          className="block truncate font-mono text-sm hover:text-signal"
+          className="row-link block truncate font-mono text-sm hover:text-signal"
         >
           {author.owner}
         </Link>
@@ -144,7 +144,9 @@ export function BuilderRow({ author, rank }: { author: Author; rank: number }) {
         <span className="num block text-sm text-signal">{author.momentum.toFixed(1)}</span>
         <span className="label-mono block text-muted-foreground">mom.</span>
       </span>
-      <FollowButton login={author.owner} />
+      <span className="row-above">
+        <FollowButton login={author.owner} />
+      </span>
     </li>
   );
 }

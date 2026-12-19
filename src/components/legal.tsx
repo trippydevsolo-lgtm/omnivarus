@@ -20,55 +20,57 @@ export function LegalPage({
   sections: { heading: string; body: ReactNode[] }[];
 }) {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <PageHeader
-        crumbs={
-          <Breadcrumbs>
-            <Link to="/">Radar</Link>
-            <span>{title}</span>
-          </Breadcrumbs>
-        }
-        label={`Last updated ${updated ?? LEGAL_UPDATED}`}
-        title={title}
-        intro={intro}
-      />
-      <nav aria-label="Legal pages" className="label-mono mt-6 flex flex-wrap gap-x-5 gap-y-2">
-        <Link to="/terms" className={A}>
-          Terms
-        </Link>
-        <Link to="/privacy" className={A}>
-          Privacy
-        </Link>
-        <Link to="/cookies" className={A}>
-          Cookies
-        </Link>
-        <Link to="/disclaimer" className={A}>
-          Disclaimer
-        </Link>
-        <Link to="/takedown" className={A}>
-          Takedown
-        </Link>
-      </nav>
-      <div className="mt-10 space-y-10">
-        {sections.map((s) => (
-          <section key={s.heading}>
-            <h2 className="font-display text-xl font-bold">{s.heading}</h2>
-            <div className="mt-3 space-y-3 text-sm leading-relaxed text-muted-foreground">
-              {s.body.map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
-            </div>
+    <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
+      <div className="max-w-3xl">
+        <PageHeader
+          crumbs={
+            <Breadcrumbs>
+              <Link to="/">Radar</Link>
+              <span>{title}</span>
+            </Breadcrumbs>
+          }
+          label={`Last updated ${updated ?? LEGAL_UPDATED}`}
+          title={title}
+          intro={intro}
+        />
+        <nav aria-label="Legal pages" className="label-mono mt-6 flex flex-wrap gap-x-5 gap-y-2">
+          <Link to="/terms" className={A}>
+            Terms
+          </Link>
+          <Link to="/privacy" className={A}>
+            Privacy
+          </Link>
+          <Link to="/cookies" className={A}>
+            Cookies
+          </Link>
+          <Link to="/disclaimer" className={A}>
+            Disclaimer
+          </Link>
+          <Link to="/takedown" className={A}>
+            Takedown
+          </Link>
+        </nav>
+        <div className="mt-10 space-y-10">
+          {sections.map((s) => (
+            <section key={s.heading}>
+              <h2 className="font-display text-xl font-bold">{s.heading}</h2>
+              <div className="mt-3 space-y-3 text-sm leading-relaxed text-muted-foreground">
+                {s.body.map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+              </div>
+            </section>
+          ))}
+          <section>
+            <h2 className="font-display text-xl font-bold">Contact</h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Questions, data requests and reports:{" "}
+              <a href={`mailto:${LEGAL_EMAIL}`} className={A}>
+                {LEGAL_EMAIL}
+              </a>
+            </p>
           </section>
-        ))}
-        <section>
-          <h2 className="font-display text-xl font-bold">Contact</h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-            Questions, data requests and reports:{" "}
-            <a href={`mailto:${LEGAL_EMAIL}`} className={A}>
-              {LEGAL_EMAIL}
-            </a>
-          </p>
-        </section>
+        </div>
       </div>
     </div>
   );

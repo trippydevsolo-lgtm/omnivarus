@@ -257,7 +257,7 @@ const TABS = [
 export function MobileTabBar() {
   const [open, setOpen] = useState(false);
   const tab =
-    "flex min-w-0 flex-col items-center gap-1 px-1 py-2 font-mono text-[0.625rem] uppercase tracking-wider";
+    "flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 px-0.5 py-2 font-mono text-[0.6875rem] uppercase tracking-normal min-[360px]:text-xs min-[420px]:tracking-wider";
   return (
     <nav
       aria-label="Main"

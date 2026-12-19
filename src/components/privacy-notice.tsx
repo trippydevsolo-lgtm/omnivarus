@@ -32,26 +32,43 @@ export function PrivacyNotice() {
   return (
     <section
       aria-label="Cookies and privacy"
-      className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] left-4 right-4 z-40 border border-signal/60 bg-background/95 p-4 shadow-lg backdrop-blur-md md:bottom-6 md:left-6 md:right-auto md:max-w-md"
+      className="fixed bottom-[calc(4.25rem+env(safe-area-inset-bottom))] left-2 right-2 z-40 border border-signal/60 bg-background/95 px-3 py-2.5 shadow-lg backdrop-blur-md md:bottom-6 md:left-6 md:right-auto md:max-w-md md:p-4"
     >
-      <p className="text-sm">
-        <span className="font-bold">No tracking cookies here.</span> Omnivarus only keeps what the
-        site needs to work, like your watchlist and sign-in, and its visit stats use no cookies.
-      </p>
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <button
-          type="button"
-          onClick={close}
-          className="label-mono bg-signal px-4 py-2 text-primary-foreground hover:opacity-90"
-        >
-          Got it
-        </button>
-        <Link to="/cookies" className="label-mono text-signal underline underline-offset-4">
-          Cookie policy
-        </Link>
-        <Link to="/privacy" className="label-mono text-signal underline underline-offset-4">
-          Privacy
-        </Link>
+      <div className="flex items-center gap-3 md:block">
+        <p className="min-w-0 flex-1 text-xs md:text-sm">
+          <span className="font-bold">No tracking cookies here.</span>{" "}
+          <span className="md:hidden">
+            Only what the site needs to work.{" "}
+            <Link to="/cookies" className="text-signal underline underline-offset-4">
+              Cookie policy
+            </Link>
+          </span>
+          <span className="hidden md:inline">
+            Omnivarus only keeps what the site needs to work, like your watchlist and sign-in, and
+            its visit stats use no cookies.
+          </span>
+        </p>
+        <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 md:mt-3">
+          <button
+            type="button"
+            onClick={close}
+            className="label-mono min-h-10 bg-signal px-4 py-2 text-primary-foreground hover:opacity-90"
+          >
+            Got it
+          </button>
+          <Link
+            to="/cookies"
+            className="label-mono hidden text-signal underline underline-offset-4 md:inline"
+          >
+            Cookie policy
+          </Link>
+          <Link
+            to="/privacy"
+            className="label-mono hidden text-signal underline underline-offset-4 md:inline"
+          >
+            Privacy
+          </Link>
+        </div>
       </div>
     </section>
   );

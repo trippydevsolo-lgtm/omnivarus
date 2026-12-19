@@ -183,8 +183,11 @@ export function Panel({
   docsLabel,
   children,
   className,
+  level = 3,
 }: {
   title: string;
+  /** Heading level: 2 for a page's top-level sections (straight after the h1), 3 inside an h2 section. */
+  level?: 2 | 3;
   note?: string | undefined;
   id?: string;
   info?: GlossaryKey | undefined;
@@ -196,7 +199,11 @@ export function Panel({
   return (
     <section id={id} className={cn("min-w-0", className)}>
       <div className="flex items-center gap-1">
-        <h3 className="label-mono min-w-0 text-signal">// {title}</h3>
+        {level === 2 ? (
+          <h2 className="label-mono min-w-0 text-signal">// {title}</h2>
+        ) : (
+          <h3 className="label-mono min-w-0 text-signal">// {title}</h3>
+        )}
         {info ? <InfoTip term={info} className="-my-1" /> : null}
       </div>
       <div className="mt-4">{children}</div>

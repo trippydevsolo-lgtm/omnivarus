@@ -5,6 +5,11 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-19",
+    title: "Polish pass: bigger tap targets and tidier edges",
+    body: "Rows on Builders, Called it, the Builder graph and the Q-Day leaderboard can now be tapped anywhere, not just on the name. The Screener's tick boxes, its 1H/24H/7D column headers and the home page chapter markers are bigger. The phone tab bar labels went from 10px to 12px. Section headings follow the right order for screen readers, and the List/Grid switches announce the current view properly. Dossiers no longer repeat a tag like Rust Rust. On phones the cookie notice is a single slim line. The Q-Day clock, changelog, watchlist, profile, builder profiles and legal pages now line up with the same edges as the rest of the site.",
+  },
+  {
+    date: "2026-12-19",
     title: "Shorter, clearer pages",
     body: "Pages now share one outline and fold what most people don't need first. The Method page has a contents menu by topic and folding sections. The changelog is grouped by month. A dossier puts its summary first and folds Trust, People & risk, Code, Rivals and Community until you open them. The Q-Day leaderboard and the scanner's latest reports come in pages. Builders shows compact rows on phones. The Builder graph lists start with the top 10 and have bigger tap targets. The Roadmap shows one phase at a time as tabs. The home page is down from 15 chapters to 8, with the live label counts moved into the radar chapter. On phones the footer folds into Explore, Learn and Legal.",
   },

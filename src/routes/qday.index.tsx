@@ -50,208 +50,212 @@ const STANDARDS = [
 function QDayClock() {
   const now = Date.now();
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-      <PageHeader
-        crumbs={
-          <Breadcrumbs>
-            <Link to="/">Radar</Link>
-            <Link to="/scanner">Scanner</Link>
-            <span>Q-Day clock</span>
-          </Breadcrumbs>
-        }
-        label="Post-quantum, in plain words"
-        title="Q-Day clock"
-        intro="Q-Day is the day a quantum computer becomes able to break the public-key encryption most software relies on today. Nobody knows that date. These are the dates that are known."
-      >
-        <Link
-          to="/qday/leaderboard"
-          className="label-mono mt-6 inline-flex min-h-11 items-center bg-signal px-5 font-bold text-primary-foreground"
+    <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
+      <div className="max-w-5xl">
+        <PageHeader
+          crumbs={
+            <Breadcrumbs>
+              <Link to="/">Radar</Link>
+              <Link to="/scanner">Scanner</Link>
+              <span>Q-Day clock</span>
+            </Breadcrumbs>
+          }
+          label="Post-quantum, in plain words"
+          title="Q-Day clock"
+          intro="Q-Day is the day a quantum computer becomes able to break the public-key encryption most software relies on today. Nobody knows that date. These are the dates that are known."
         >
-          See the readiness leaderboard
-        </Link>
-      </PageHeader>
+          <Link
+            to="/qday/leaderboard"
+            className="label-mono mt-6 inline-flex min-h-11 items-center bg-signal px-5 font-bold text-primary-foreground"
+          >
+            See the readiness leaderboard
+          </Link>
+        </PageHeader>
 
-      <TileGrid className="mt-10 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-        <Tile
-          label="Q-Day itself"
-          info="qday"
-          value="Unknown"
-          tone="muted"
-          hint="No public estimate is reliable. Anyone giving a date is guessing."
-        />
-        <Tile
-          label="Days since the standards"
-          value={<span suppressHydrationWarning>{days(now - STANDARDS_OUT)}</span>}
-          tone="signal"
-          hint="NIST published ML-KEM and ML-DSA on 13 Aug 2024."
-        />
-        <Tile
-          label="Days to deprecation"
-          value={<span suppressHydrationWarning>{days(DEPRECATED - now)}</span>}
-          hint="NIST's draft transition plan (IR 8547) deprecates today's RSA and elliptic-curve strengths after 2030."
-        />
-        <Tile
-          label="Days to the cut-off"
-          value={<span suppressHydrationWarning>{days(DISALLOWED - now)}</span>}
-          hint="The same draft plan disallows them after 2035."
-        />
-      </TileGrid>
-      <p className="mt-3 text-xs text-muted-foreground">
-        The 2030 and 2035 dates come from a NIST draft and can still change. They are planning
-        deadlines, not a forecast of Q-Day.
-      </p>
-
-      <section
-        aria-labelledby="second-clock"
-        className="mt-14 grid grid-cols-1 gap-8 border border-warn/50 p-6 md:grid-cols-[minmax(0,1fr)_16rem]"
-      >
-        <div>
-          <p className="label-mono text-warn">December 2026 · a second clock</p>
-          <h2 id="second-clock" className="mt-2 font-display text-2xl font-bold">
-            256-bit elliptic curves are now under watch
-          </h2>
-          <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
-            <p>
-              On 2 December the NSA told national security systems to speed up their move to
-              post-quantum cryptography, citing discoveries that AI labs had disclosed privately,
-              and asked for an inventory of every elliptic curve other than P-384 and P-521.
-              Anthropic and OpenAI said the new standards ML-KEM and ML-DSA are not affected.
-            </p>
-            <p>
-              <span className="text-foreground">
-                Chrome stops trusting certificate chains that include a P-256 CA key on 15 March
-                2027.
-              </span>{" "}
-              Germany's BSI advised on 18 December moving 256-bit curves to at least 384 bits as a
-              precaution.
-            </p>
-            <p>
-              What is not known: nothing public shows a 256-bit curve broken, and no attack has been
-              published. Omnivarus marks these curves "under watch", never "broken", and the label
-              does not change any score.
-            </p>
-          </div>
-          <div className="mt-4">
-            <DocsLink to="december-2026">What changed in December 2026, with sources</DocsLink>
-          </div>
-        </div>
-        <TileGrid className="grid-cols-1 self-start">
+        <TileGrid className="mt-10 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           <Tile
-            label="Days to Chrome's P-256 cut-off"
-            value={<span suppressHydrationWarning>{days(CHROME_P256_CUTOFF - now)}</span>}
+            label="Q-Day itself"
+            info="qday"
+            value="Unknown"
+            tone="muted"
+            hint="No public estimate is reliable. Anyone giving a date is guessing."
+          />
+          <Tile
+            label="Days since the standards"
+            value={<span suppressHydrationWarning>{days(now - STANDARDS_OUT)}</span>}
             tone="signal"
-            hint="15 Mar 2027, 00:00 UTC. Chrome Root Program announcement, 3 Dec 2026."
+            hint="NIST published ML-KEM and ML-DSA on 13 Aug 2024."
+          />
+          <Tile
+            label="Days to deprecation"
+            value={<span suppressHydrationWarning>{days(DEPRECATED - now)}</span>}
+            hint="NIST's draft transition plan (IR 8547) deprecates today's RSA and elliptic-curve strengths after 2030."
+          />
+          <Tile
+            label="Days to the cut-off"
+            value={<span suppressHydrationWarning>{days(DISALLOWED - now)}</span>}
+            hint="The same draft plan disallows them after 2035."
           />
         </TileGrid>
-      </section>
+        <p className="mt-3 text-xs text-muted-foreground">
+          The 2030 and 2035 dates come from a NIST draft and can still change. They are planning
+          deadlines, not a forecast of Q-Day.
+        </p>
 
-      <h2 className="sr-only">Why it matters</h2>
-      <div className="mt-14 grid grid-cols-1 gap-12 md:grid-cols-2">
-        <Panel title="Harvest now, decrypt later" info="hndl">
-          <div className="space-y-4 text-sm leading-relaxed text-muted-foreground">
-            <p>
-              An attacker does not need a quantum computer today. They can{" "}
-              <span className="text-foreground">record encrypted traffic and stolen files now</span>
-              , store them, and decrypt them years later once the machine exists.
-            </p>
-            <p>
-              So the question is not "when is Q-Day?" but{" "}
-              <span className="text-foreground">"how long must this data stay secret?"</span>{" "}
-              Medical records, source code, keys and contracts that still matter in ten years are
-              already exposed if they travel under RSA or elliptic-curve key exchange today.
-            </p>
-            <p>
-              Signatures are different: a forged signature only helps an attacker once the machine
-              exists. That is why key exchange is being upgraded first.
-            </p>
-          </div>
-        </Panel>
-        <Panel title="What breaks, what holds">
-          <ul className="space-y-3 text-sm leading-relaxed text-muted-foreground">
-            <li>
-              <span className="text-warn">Breaks:</span> RSA, Diffie-Hellman and elliptic-curve
-              cryptography (ECDSA, ECDH, Ed25519, X25519). A large quantum computer solves the maths
-              they rest on. 256-bit curves are also under a separate, unconfirmed watch since
-              December 2026 (above).
-            </li>
-            <li>
-              <span className="text-signal">Holds, with bigger sizes:</span> symmetric encryption
-              and hashes such as AES-256 and SHA-384. Quantum computers only weaken them.
-            </li>
-            <li>
-              <span className="text-signal">Built for it:</span> the new NIST standards below, which
-              rest on different maths.
-            </li>
-          </ul>
-        </Panel>
-      </div>
-
-      <div className="mt-14">
-        <h2 className="label-mono text-signal">// The two standards to know</h2>
-        <div className="mt-4 grid grid-cols-1 border-l border-t border-border md:grid-cols-2">
-          {STANDARDS.map((s) => (
-            <div key={s.name} className="border-b border-r border-border bg-surface p-6">
-              <p className="font-display text-3xl font-bold text-signal">{s.name}</p>
-              <p className="label-mono mt-1 text-muted-foreground">
-                {s.fips} · formerly {s.was}
+        <section
+          aria-labelledby="second-clock"
+          className="mt-14 grid grid-cols-1 gap-8 border border-warn/50 p-6 md:grid-cols-[minmax(0,1fr)_16rem]"
+        >
+          <div>
+            <p className="label-mono text-warn">December 2026 · a second clock</p>
+            <h2 id="second-clock" className="mt-2 font-display text-2xl font-bold">
+              256-bit elliptic curves are now under watch
+            </h2>
+            <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
+              <p>
+                On 2 December the NSA told national security systems to speed up their move to
+                post-quantum cryptography, citing discoveries that AI labs had disclosed privately,
+                and asked for an inventory of every elliptic curve other than P-384 and P-521.
+                Anthropic and OpenAI said the new standards ML-KEM and ML-DSA are not affected.
               </p>
-              <p className="mt-4 text-sm">
-                <span className="text-muted-foreground">What it does: </span>
-                {s.does}
+              <p>
+                <span className="text-foreground">
+                  Chrome stops trusting certificate chains that include a P-256 CA key on 15 March
+                  2027.
+                </span>{" "}
+                Germany's BSI advised on 18 December moving 256-bit curves to at least 384 bits as a
+                precaution.
               </p>
-              <p className="mt-2 text-sm">
-                <span className="text-muted-foreground">What it replaces: </span>
-                {s.replaces}
+              <p>
+                What is not known: nothing public shows a 256-bit curve broken, and no attack has
+                been published. Omnivarus marks these curves "under watch", never "broken", and the
+                label does not change any score.
               </p>
             </div>
-          ))}
-        </div>
-        <p className="mt-3 text-xs text-muted-foreground">
-          A third standard, SLH-DSA (FIPS 205), is a slower backup signature scheme built only on
-          hashes. Many projects first ship a hybrid: an old algorithm and a new one together, so
-          breaking one is not enough.
-        </p>
-      </div>
+            <div className="mt-4">
+              <DocsLink to="december-2026">What changed in December 2026, with sources</DocsLink>
+            </div>
+          </div>
+          <TileGrid className="grid-cols-1 self-start">
+            <Tile
+              label="Days to Chrome's P-256 cut-off"
+              value={<span suppressHydrationWarning>{days(CHROME_P256_CUTOFF - now)}</span>}
+              tone="signal"
+              hint="15 Mar 2027, 00:00 UTC. Chrome Root Program announcement, 3 Dec 2026."
+            />
+          </TileGrid>
+        </section>
 
-      <div className="mt-14">
-        <h2 className="label-mono text-signal">// What to do about it</h2>
-        <ol className="mt-4 grid grid-cols-1 border-l border-t border-border md:grid-cols-3">
-          {[
-            [
-              "01",
-              "Find it",
-              "List where your project uses RSA or elliptic curves, in its own code and in what it depends on.",
-            ],
-            [
-              "02",
-              "Rank it",
-              "Start with key exchange protecting data that must stay secret for years.",
-            ],
-            [
-              "03",
-              "Move it",
-              "Upgrade to libraries that already ship ML-KEM and ML-DSA, hybrid first where offered.",
-            ],
-          ].map(([n, title, text]) => (
-            <li key={n} className="border-b border-r border-border p-6">
-              <p className="font-display text-4xl font-black text-outline">{n}</p>
-              <p className="mt-3 font-display text-lg font-bold">{title}</p>
-              <p className="mt-2 text-sm text-muted-foreground">{text}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link to="/qday/leaderboard" className="btn-line">
-            Which libraries are ready
-          </Link>
-          <Link to="/scanner" className="btn-ghost">
-            Scan a repository
-          </Link>
+        <h2 className="sr-only">Why it matters</h2>
+        <div className="mt-14 grid grid-cols-1 gap-12 md:grid-cols-2">
+          <Panel title="Harvest now, decrypt later" info="hndl">
+            <div className="space-y-4 text-sm leading-relaxed text-muted-foreground">
+              <p>
+                An attacker does not need a quantum computer today. They can{" "}
+                <span className="text-foreground">
+                  record encrypted traffic and stolen files now
+                </span>
+                , store them, and decrypt them years later once the machine exists.
+              </p>
+              <p>
+                So the question is not "when is Q-Day?" but{" "}
+                <span className="text-foreground">"how long must this data stay secret?"</span>{" "}
+                Medical records, source code, keys and contracts that still matter in ten years are
+                already exposed if they travel under RSA or elliptic-curve key exchange today.
+              </p>
+              <p>
+                Signatures are different: a forged signature only helps an attacker once the machine
+                exists. That is why key exchange is being upgraded first.
+              </p>
+            </div>
+          </Panel>
+          <Panel title="What breaks, what holds">
+            <ul className="space-y-3 text-sm leading-relaxed text-muted-foreground">
+              <li>
+                <span className="text-warn">Breaks:</span> RSA, Diffie-Hellman and elliptic-curve
+                cryptography (ECDSA, ECDH, Ed25519, X25519). A large quantum computer solves the
+                maths they rest on. 256-bit curves are also under a separate, unconfirmed watch
+                since December 2026 (above).
+              </li>
+              <li>
+                <span className="text-signal">Holds, with bigger sizes:</span> symmetric encryption
+                and hashes such as AES-256 and SHA-384. Quantum computers only weaken them.
+              </li>
+              <li>
+                <span className="text-signal">Built for it:</span> the new NIST standards below,
+                which rest on different maths.
+              </li>
+            </ul>
+          </Panel>
         </div>
-        <p className="mt-6 text-xs text-muted-foreground">
-          This page is a plain-words overview, not security advice. Omnivarus's scores are
-          first-pass readings, not a security audit.
-        </p>
+
+        <div className="mt-14">
+          <h2 className="label-mono text-signal">// The two standards to know</h2>
+          <div className="mt-4 grid grid-cols-1 border-l border-t border-border md:grid-cols-2">
+            {STANDARDS.map((s) => (
+              <div key={s.name} className="border-b border-r border-border bg-surface p-6">
+                <p className="font-display text-3xl font-bold text-signal">{s.name}</p>
+                <p className="label-mono mt-1 text-muted-foreground">
+                  {s.fips} · formerly {s.was}
+                </p>
+                <p className="mt-4 text-sm">
+                  <span className="text-muted-foreground">What it does: </span>
+                  {s.does}
+                </p>
+                <p className="mt-2 text-sm">
+                  <span className="text-muted-foreground">What it replaces: </span>
+                  {s.replaces}
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-3 text-xs text-muted-foreground">
+            A third standard, SLH-DSA (FIPS 205), is a slower backup signature scheme built only on
+            hashes. Many projects first ship a hybrid: an old algorithm and a new one together, so
+            breaking one is not enough.
+          </p>
+        </div>
+
+        <div className="mt-14">
+          <h2 className="label-mono text-signal">// What to do about it</h2>
+          <ol className="mt-4 grid grid-cols-1 border-l border-t border-border md:grid-cols-3">
+            {[
+              [
+                "01",
+                "Find it",
+                "List where your project uses RSA or elliptic curves, in its own code and in what it depends on.",
+              ],
+              [
+                "02",
+                "Rank it",
+                "Start with key exchange protecting data that must stay secret for years.",
+              ],
+              [
+                "03",
+                "Move it",
+                "Upgrade to libraries that already ship ML-KEM and ML-DSA, hybrid first where offered.",
+              ],
+            ].map(([n, title, text]) => (
+              <li key={n} className="border-b border-r border-border p-6">
+                <p className="font-display text-4xl font-black text-outline">{n}</p>
+                <p className="mt-3 font-display text-lg font-bold">{title}</p>
+                <p className="mt-2 text-sm text-muted-foreground">{text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link to="/qday/leaderboard" className="btn-line">
+              Which libraries are ready
+            </Link>
+            <Link to="/scanner" className="btn-ghost">
+              Scan a repository
+            </Link>
+          </div>
+          <p className="mt-6 text-xs text-muted-foreground">
+            This page is a plain-words overview, not security advice. Omnivarus's scores are
+            first-pass readings, not a security audit.
+          </p>
+        </div>
       </div>
     </div>
   );

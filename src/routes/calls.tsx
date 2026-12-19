@@ -274,14 +274,17 @@ function Calls() {
           <>
             <ul className="mt-6 grid grid-cols-1 gap-3 md:hidden">
               {calls.map((c) => (
-                <li key={c.id} className="border border-border bg-background p-4">
+                <li
+                  key={c.id}
+                  className="row-tap border border-border bg-background p-4 hover:border-signal/60"
+                >
                   <p className="label-mono text-muted-foreground">
                     Called {day(c.called_at)} · score {c.score}
                   </p>
                   <Link
                     to="/repo/$owner/$name"
                     params={repoLink(c.full_name)}
-                    className="mt-1 block break-words font-mono text-sm hover:text-signal"
+                    className="row-link mt-1 block break-words font-mono text-sm hover:text-signal"
                   >
                     {c.full_name}
                   </Link>
@@ -464,13 +467,13 @@ function Calls() {
               {data.evidence.map(({ repo, ext }) => (
                 <li
                   key={repo.id}
-                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 bg-background p-4"
+                  className="row-tap grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 bg-background p-4 hover:bg-surface/60"
                 >
                   <span className="min-w-0">
                     <Link
                       to="/repo/$owner/$name"
                       params={{ owner: repo.owner, name: repo.name }}
-                      className="block truncate font-mono text-sm hover:text-signal"
+                      className="row-link block truncate font-mono text-sm hover:text-signal"
                     >
                       <span className="text-muted-foreground">{repo.owner}/</span>
                       {repo.name}

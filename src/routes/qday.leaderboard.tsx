@@ -202,12 +202,14 @@ function Leaderboard() {
 
       <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-2">
         <Panel
+          level={2}
           title="Readiness by language"
           note={`Average first-pass reading. A language shows a number once ${MIN_GROUP} of its libraries have a score.`}
         >
           <Groups rows={byLanguage} />
         </Panel>
         <Panel
+          level={2}
           title="Readiness by category"
           note="The same averages, grouped by what the library is for."
         >
@@ -239,9 +241,13 @@ function Leaderboard() {
       {/* Phone: cards */}
       <ol className="mt-4 grid grid-cols-1 gap-3 md:hidden">
         {shown.map((r, i) => (
-          <li key={r.repo} className="border border-border p-4">
+          <li key={r.repo} className="row-tap border border-border p-4 hover:border-signal/60">
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
-              <Link to="/scanner" search={{ repo: r.repo }} className="min-w-0 hover:text-signal">
+              <Link
+                to="/scanner"
+                search={{ repo: r.repo }}
+                className="row-link min-w-0 hover:text-signal"
+              >
                 <span className="num mr-2 text-sm text-muted-foreground">
                   {String(offset + i + 1).padStart(2, "0")}
                 </span>
@@ -257,7 +263,7 @@ function Leaderboard() {
               {r.language} · {KIND_LABEL[r.kind]}
             </p>
             {r.scannedAt ? (
-              <p className="mt-2 text-xs">
+              <p className="row-above mt-2 text-xs">
                 {pqGrade(r.score)} · <Pqc mlkem={r.mlkem} mldsa={r.mldsa} evidence={r.evidence} />
                 <Curve curve={r.curve} />
               </p>

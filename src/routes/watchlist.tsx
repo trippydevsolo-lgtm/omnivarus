@@ -51,146 +51,148 @@ function Watchlist() {
   }, [movedKey]);
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
-      <PageHeader
-        crumbs={
-          <Breadcrumbs>
-            <Link to="/">Radar</Link>
-            <span>Watchlist</span>
-          </Breadcrumbs>
-        }
-        label="Tracked contacts"
-        title="Watchlist"
-        intro={
-          synced
-            ? "Synced to your account. Ranked by momentum."
-            : "Saved on this device. Ranked by momentum."
-        }
-      />
-      {hydrated && !synced ? (
-        <p className="mt-2 text-sm text-muted-foreground">
-          <Link to="/auth" className="text-signal underline underline-offset-4">
-            Sign in
-          </Link>{" "}
-          to keep it on every device.
-        </p>
-      ) : null}
-
-      {hydrated && !loading && !follows.loading ? <WatchlistTransfer className="mt-6" /> : null}
-
-      {!hydrated || loading ? (
-        <StateBox kind="loading" className="mt-10">
-          Loading watchlist…
-        </StateBox>
-      ) : sorted.length === 0 ? (
-        <div className="mt-10 border border-dashed border-border p-10 text-center">
-          <p className="font-display text-xl font-bold">Nothing on watch yet</p>
+    <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
+      <div className="max-w-4xl">
+        <PageHeader
+          crumbs={
+            <Breadcrumbs>
+              <Link to="/">Radar</Link>
+              <span>Watchlist</span>
+            </Breadcrumbs>
+          }
+          label="Tracked contacts"
+          title="Watchlist"
+          intro={
+            synced
+              ? "Synced to your account. Ranked by momentum."
+              : "Saved on this device. Ranked by momentum."
+          }
+        />
+        {hydrated && !synced ? (
           <p className="mt-2 text-sm text-muted-foreground">
-            Tap the bookmark on any repository to track it here.
+            <Link to="/auth" className="text-signal underline underline-offset-4">
+              Sign in
+            </Link>{" "}
+            to keep it on every device.
           </p>
-          <Link
-            to="/screener"
-            className="label-mono mt-6 inline-block bg-signal px-5 py-3 font-bold text-primary-foreground"
-          >
-            Open the screener
-          </Link>
-        </div>
-      ) : isPending ? (
-        <StateBox kind="loading" className="mt-10">
-          Scanning {sorted.length} contacts…
-        </StateBox>
-      ) : (
-        <>
-          <WatchlistChanges repos={data ?? []} />
-          <div className="mt-10 border border-border">
-            {(data ?? []).map((repo, i) => (
-              <div
-                key={repo.id}
-                className="grid grid-cols-[minmax(0,1fr)_auto] items-center border-b border-border last:border-b-0 [&>div:first-child]:border-b-0"
-              >
-                <RepoLine repo={repo} rank={i + 1} />
-                <div className="px-3">
-                  <WatchButton fullName={repo.full_name} />
-                </div>
-              </div>
-            ))}
-            {sorted
-              .filter(
-                (n) =>
-                  !(data ?? []).some(
-                    (r) =>
-                      r.full_name.toLowerCase() === n.toLowerCase() ||
-                      r.savedAs.some((s) => s.toLowerCase() === n.toLowerCase()),
-                  ),
-              )
-              .map((n) => (
+        ) : null}
+
+        {hydrated && !loading && !follows.loading ? <WatchlistTransfer className="mt-6" /> : null}
+
+        {!hydrated || loading ? (
+          <StateBox kind="loading" className="mt-10">
+            Loading watchlist…
+          </StateBox>
+        ) : sorted.length === 0 ? (
+          <div className="mt-10 border border-dashed border-border p-10 text-center">
+            <p className="font-display text-xl font-bold">Nothing on watch yet</p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Tap the bookmark on any repository to track it here.
+            </p>
+            <Link
+              to="/screener"
+              className="label-mono mt-6 inline-block bg-signal px-5 py-3 font-bold text-primary-foreground"
+            >
+              Open the screener
+            </Link>
+          </div>
+        ) : isPending ? (
+          <StateBox kind="loading" className="mt-10">
+            Scanning {sorted.length} contacts…
+          </StateBox>
+        ) : (
+          <>
+            <WatchlistChanges repos={data ?? []} />
+            <div className="mt-10 border border-border">
+              {(data ?? []).map((repo, i) => (
                 <div
-                  key={n}
-                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border p-3 last:border-b-0"
+                  key={repo.id}
+                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center border-b border-border last:border-b-0 [&>div:first-child]:border-b-0"
                 >
-                  <div className="min-w-0">
-                    <a
-                      href={`https://github.com/${n}`}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="block truncate font-mono text-sm hover:text-signal"
-                    >
-                      {n}
-                    </a>
-                    <p className="label-mono mt-1 text-muted-foreground">
-                      Saved, not tracked by Omnivarus yet, so no momentum reading
-                    </p>
-                  </div>
+                  <RepoLine repo={repo} rank={i + 1} />
                   <div className="px-3">
-                    <WatchButton fullName={n} />
+                    <WatchButton fullName={repo.full_name} />
                   </div>
                 </div>
               ))}
-          </div>
-        </>
-      )}
-
-      <div className="mt-14">
-        <SectionLabel>Builders you follow</SectionLabel>
-        {!hydrated || follows.loading ? (
-          <StateBox kind="loading" className="mt-4">
-            Loading builders…
-          </StateBox>
-        ) : follows.list.length === 0 ? (
-          <StateBox className="mt-4">
-            Nobody followed yet. Tap Follow on any{" "}
-            <Link to="/authors" className="text-signal underline underline-offset-4">
-              builder
-            </Link>{" "}
-            to keep them here.
-          </StateBox>
-        ) : (
-          <ul className="mt-4 border border-border">
-            {follows.list.map((login) => (
-              <li
-                key={login}
-                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border p-3 last:border-b-0"
-              >
-                <Link
-                  to="/author/$login"
-                  params={{ login }}
-                  className="flex min-w-0 items-center gap-3 hover:text-signal"
-                >
-                  <img
-                    src={`https://github.com/${login}.png?size=64`}
-                    alt=""
-                    width={28}
-                    height={28}
-                    loading="lazy"
-                    className="size-7 shrink-0 border border-border"
-                  />
-                  <span className="truncate font-mono text-sm">{login}</span>
-                </Link>
-                <FollowButton login={login} />
-              </li>
-            ))}
-          </ul>
+              {sorted
+                .filter(
+                  (n) =>
+                    !(data ?? []).some(
+                      (r) =>
+                        r.full_name.toLowerCase() === n.toLowerCase() ||
+                        r.savedAs.some((s) => s.toLowerCase() === n.toLowerCase()),
+                    ),
+                )
+                .map((n) => (
+                  <div
+                    key={n}
+                    className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border p-3 last:border-b-0"
+                  >
+                    <div className="min-w-0">
+                      <a
+                        href={`https://github.com/${n}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="block truncate font-mono text-sm hover:text-signal"
+                      >
+                        {n}
+                      </a>
+                      <p className="label-mono mt-1 text-muted-foreground">
+                        Saved, not tracked by Omnivarus yet, so no momentum reading
+                      </p>
+                    </div>
+                    <div className="px-3">
+                      <WatchButton fullName={n} />
+                    </div>
+                  </div>
+                ))}
+            </div>
+          </>
         )}
+
+        <div className="mt-14">
+          <SectionLabel>Builders you follow</SectionLabel>
+          {!hydrated || follows.loading ? (
+            <StateBox kind="loading" className="mt-4">
+              Loading builders…
+            </StateBox>
+          ) : follows.list.length === 0 ? (
+            <StateBox className="mt-4">
+              Nobody followed yet. Tap Follow on any{" "}
+              <Link to="/authors" className="text-signal underline underline-offset-4">
+                builder
+              </Link>{" "}
+              to keep them here.
+            </StateBox>
+          ) : (
+            <ul className="mt-4 border border-border">
+              {follows.list.map((login) => (
+                <li
+                  key={login}
+                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border p-3 last:border-b-0"
+                >
+                  <Link
+                    to="/author/$login"
+                    params={{ login }}
+                    className="flex min-w-0 items-center gap-3 hover:text-signal"
+                  >
+                    <img
+                      src={`https://github.com/${login}.png?size=64`}
+                      alt=""
+                      width={28}
+                      height={28}
+                      loading="lazy"
+                      className="size-7 shrink-0 border border-border"
+                    />
+                    <span className="truncate font-mono text-sm">{login}</span>
+                  </Link>
+                  <FollowButton login={login} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
     </div>
   );

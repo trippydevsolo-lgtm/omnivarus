@@ -213,6 +213,7 @@ function GraphPage() {
 
           <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-2">
             <Panel
+              level={2}
               title="Repos that share builders"
               info="sharedBuilders"
               note="Two or more of the builders above committed to each of these."
@@ -224,21 +225,26 @@ function GraphPage() {
               ) : (
                 <ul className="border border-border">
                   {(allShared ? model.shared : model.shared.slice(0, TOP)).map((s) => (
-                    <li key={s.repo.id} className="border-b border-border p-3 last:border-b-0">
+                    <li
+                      key={s.repo.id}
+                      className="row-tap border-b border-border p-3 last:border-b-0 hover:bg-surface/60"
+                    >
                       <Link
                         to="/repo/$owner/$name"
                         params={{ owner: s.repo.owner, name: s.repo.name }}
-                        className="block truncate font-mono text-sm hover:text-signal"
+                        className="row-link block truncate py-1 font-mono text-sm hover:text-signal"
                       >
                         {s.repo.full_name}
                       </Link>
-                      <Chips
-                        items={s.people.map((login) => ({
-                          key: login,
-                          label: login,
-                          link: { to: "/author/$login", params: { login } },
-                        }))}
-                      />
+                      <div className="row-above">
+                        <Chips
+                          items={s.people.map((login) => ({
+                            key: login,
+                            label: login,
+                            link: { to: "/author/$login", params: { login } },
+                          }))}
+                        />
+                      </div>
                     </li>
                   ))}
                 </ul>
@@ -251,6 +257,7 @@ function GraphPage() {
               />
             </Panel>
             <Panel
+              level={2}
               title="Builders and where they commit"
               note="The same connections as a list, for phones and screen readers."
             >

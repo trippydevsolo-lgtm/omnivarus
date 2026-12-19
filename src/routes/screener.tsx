@@ -386,7 +386,7 @@ function Screener() {
                           search: (prev) => ({ ...prev, flagged: !e.target.checked, page: 1 }),
                         })
                       }
-                      className="size-4 accent-(--color-signal)"
+                      className="size-5 accent-(--color-signal)"
                     />
                     Hide flagged repos
                   </label>
@@ -399,7 +399,7 @@ function Screener() {
                           search: (prev) => ({ ...prev, adult: !e.target.checked, page: 1 }),
                         })
                       }
-                      className="size-4 accent-(--color-signal)"
+                      className="size-5 accent-(--color-signal)"
                     />
                     Hide adult content
                   </label>
@@ -515,7 +515,7 @@ function Screener() {
                 search: (prev) => ({ ...prev, flagged: !e.target.checked, page: 1 }),
               })
             }
-            className="size-4 accent-(--color-signal)"
+            className="size-5 accent-(--color-signal)"
           />
           Hide flagged repos
         </label>
@@ -527,7 +527,7 @@ function Screener() {
             onChange={(e) =>
               void navigate({ search: (prev) => ({ ...prev, adult: !e.target.checked, page: 1 }) })
             }
-            className="size-4 accent-(--color-signal)"
+            className="size-5 accent-(--color-signal)"
           />
           Hide adult content
         </label>
@@ -596,7 +596,7 @@ function Screener() {
                 from="/screener"
                 to="/screener"
                 search={(prev) => ({ ...prev, view: v })}
-                aria-pressed={view === v}
+                aria-current={view === v ? "true" : undefined}
                 className={cn(
                   "label-mono inline-flex min-h-9 items-center gap-1.5 border px-3 transition-colors",
                   view === v
@@ -681,7 +681,7 @@ function Screener() {
                             page: 1,
                           })}
                           className={cn(
-                            "label-mono inline-flex items-center gap-1",
+                            "label-mono inline-flex min-h-6 items-center gap-1 py-1",
                             active ? "text-signal" : "text-muted-foreground hover:text-foreground",
                           )}
                         >

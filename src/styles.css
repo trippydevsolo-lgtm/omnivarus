@@ -843,3 +843,27 @@ main section[data-chapter] {
     box-shadow: 0 0 0 10px transparent;
   }
 }
+
+/* Whole-row tap target: put row-link on a row's main link and row-tap on the row.
+   The link's ::after covers the row; other links and buttons in the row sit above it (row-above). */
+@utility row-tap {
+  position: relative;
+}
+@utility row-link {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  &:focus-visible {
+    outline: none;
+  }
+  &:focus-visible::after {
+    outline: 2px solid var(--color-signal, currentColor);
+    outline-offset: -2px;
+  }
+}
+@utility row-above {
+  position: relative;
+  z-index: 1;
+}

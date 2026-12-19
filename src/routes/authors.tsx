@@ -144,6 +144,7 @@ function Authors() {
         <>
           <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-2">
             <Panel
+              level={2}
               title="Rising builders"
               info="risingBuilder"
               note={`A builder is rising when their newest repo gains stars at least ${RISING_RATIO}× faster than the middle of their older tracked repos.`}
@@ -157,13 +158,13 @@ function Authors() {
                   {builders.rising.map((r) => (
                     <li
                       key={r.owner}
-                      className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border p-3 last:border-b-0"
+                      className="row-tap grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border p-3 last:border-b-0 hover:bg-surface/60"
                     >
                       <div className="min-w-0">
                         <Link
                           to="/author/$login"
                           params={{ login: r.owner }}
-                          className="flex min-w-0 items-center gap-2 hover:text-signal"
+                          className="row-link flex min-w-0 items-center gap-2 hover:text-signal"
                         >
                           {r.avatar_url ? (
                             <img
@@ -180,13 +181,13 @@ function Authors() {
                         <Link
                           to="/repo/$owner/$name"
                           params={{ owner: r.owner, name: r.name }}
-                          className="mt-1 block truncate text-xs text-muted-foreground hover:text-signal"
+                          className="row-above mt-0.5 block truncate py-1 text-xs text-muted-foreground hover:text-signal"
                         >
                           Newest: {r.name} · {r.rate.toFixed(1)} stars/day vs {r.median.toFixed(1)}{" "}
                           usual
                         </Link>
                       </div>
-                      <div className="flex items-center gap-3">
+                      <div className="row-above flex items-center gap-3">
                         <span className="num text-lg text-signal">×{r.ratio.toFixed(1)}</span>
                         <FollowButton login={r.owner} />
                       </div>
@@ -196,6 +197,7 @@ function Authors() {
               )}
             </Panel>
             <Panel
+              level={2}
               title="Builder moves"
               note="A builder with 1,000+ followers starting a repo under 30 days old, or making their first commits to an existing one. Moves count toward that repo's Early Signal."
             >
@@ -284,7 +286,7 @@ function Authors() {
                     to="/authors"
                     search={(prev) => ({ ...prev, view: v })}
                     resetScroll={false}
-                    aria-pressed={search.view === v}
+                    aria-current={search.view === v ? "true" : undefined}
                     className={cn(
                       "label-mono inline-flex min-h-9 items-center gap-1.5 border px-3 transition-colors",
                       search.view === v

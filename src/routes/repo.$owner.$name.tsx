@@ -22,6 +22,7 @@ import {
   Tile,
   TileGrid,
 } from "@/components/kit";
+import { dedupeTags } from "@/lib/tags";
 import { RepoLine, SectorChip, SignalBadge, Velocity, WatchButton } from "@/components/repo-bits";
 import { EarlyPanel } from "@/components/early-panel";
 import { StarChart } from "@/components/star-chart";
@@ -413,6 +414,7 @@ function RepoPage() {
         ["License", repo.license ?? "none", rival.license ?? "none", false, false],
       ] as const)
     : [];
+  const tags = dedupeTags(repo.sector, repo.language, repo.topics);
 
   return (
     <div className="mx-auto max-w-[100rem] px-4 py-10 sm:px-6">
@@ -459,11 +461,11 @@ function RepoPage() {
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
             <SignalBadge repo={repo} />
             <SectorChip sector={repo.sector} />
-            {repo.language ? (
-              <span className="label-mono text-muted-foreground">{repo.language}</span>
+            {tags.language ? (
+              <span className="label-mono text-muted-foreground">{tags.language}</span>
             ) : null}
             {repo.archived ? <span className="label-mono text-warn">Archived</span> : null}
-            {repo.topics.slice(0, 6).map((t) => (
+            {tags.topics.map((t) => (
               <span key={t} className="label-mono text-muted-foreground">
                 #{t}
               </span>

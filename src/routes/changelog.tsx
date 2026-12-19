@@ -98,60 +98,62 @@ function MonthEntries({ items, label }: { items: ChangeEntry[]; label: string })
 
 function Changelog() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <PageHeader
-        crumbs={
-          <Breadcrumbs>
-            <Link to="/">Radar</Link>
-            <span>Changelog</span>
-          </Breadcrumbs>
-        }
-        label="Updates"
-        title="Changelog"
-        intro="What shipped, and every change to how Omnivarus measures. Rule changes are dated so you can tell which rules a number or a call was made under."
-      />
-      <nav
-        aria-label="Changelog sections"
-        className="label-mono mt-6 flex flex-wrap gap-x-5 gap-y-2"
-      >
-        <a href="#whats-new" className={A}>
-          What's new
-        </a>
-        <a href="#method" className={A}>
-          Method changes
-        </a>
-        <Link to="/roadmap" className={A}>
-          What's next
-        </Link>
-        <a href="/feeds/changelog.xml" className={A}>
-          RSS: changelog
-        </a>
-        <a href="/feeds/calls.xml" className={A}>
-          RSS: calls
-        </a>
-      </nav>
-      <section
-        id="whats-new"
-        className="mt-12 scroll-mt-[calc(var(--header-h)+2rem)] border-t border-border pt-8"
-      >
-        <h2 className="font-display text-2xl font-bold">What's new</h2>
-        <Months items={PRODUCT_CHANGES} prefix="new" />
-      </section>
-      <section
-        id="method"
-        className="mt-12 scroll-mt-[calc(var(--header-h)+2rem)] border-t border-border pt-8"
-      >
-        <h2 className="font-display text-2xl font-bold">Method changes</h2>
-        <p className="mt-4 leading-relaxed text-muted-foreground">
-          Changes to scoring, labels, thresholds, filters and data sources. The current rules are on
-          the{" "}
-          <Link to="/docs" className={A}>
-            Method page
+    <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
+      <div className="max-w-3xl">
+        <PageHeader
+          crumbs={
+            <Breadcrumbs>
+              <Link to="/">Radar</Link>
+              <span>Changelog</span>
+            </Breadcrumbs>
+          }
+          label="Updates"
+          title="Changelog"
+          intro="What shipped, and every change to how Omnivarus measures. Rule changes are dated so you can tell which rules a number or a call was made under."
+        />
+        <nav
+          aria-label="Changelog sections"
+          className="label-mono mt-6 flex flex-wrap gap-x-5 gap-y-2"
+        >
+          <a href="#whats-new" className={A}>
+            What's new
+          </a>
+          <a href="#method" className={A}>
+            Method changes
+          </a>
+          <Link to="/roadmap" className={A}>
+            What's next
           </Link>
-          .
-        </p>
-        <Months items={METHOD_CHANGES} prefix="method" />
-      </section>
+          <a href="/feeds/changelog.xml" className={A}>
+            RSS: changelog
+          </a>
+          <a href="/feeds/calls.xml" className={A}>
+            RSS: calls
+          </a>
+        </nav>
+        <section
+          id="whats-new"
+          className="mt-12 scroll-mt-[calc(var(--header-h)+2rem)] border-t border-border pt-8"
+        >
+          <h2 className="font-display text-2xl font-bold">What's new</h2>
+          <Months items={PRODUCT_CHANGES} prefix="new" />
+        </section>
+        <section
+          id="method"
+          className="mt-12 scroll-mt-[calc(var(--header-h)+2rem)] border-t border-border pt-8"
+        >
+          <h2 className="font-display text-2xl font-bold">Method changes</h2>
+          <p className="mt-4 leading-relaxed text-muted-foreground">
+            Changes to scoring, labels, thresholds, filters and data sources. The current rules are
+            on the{" "}
+            <Link to="/docs" className={A}>
+              Method page
+            </Link>
+            .
+          </p>
+          <Months items={METHOD_CHANGES} prefix="method" />
+        </section>
+      </div>
     </div>
   );
 }
