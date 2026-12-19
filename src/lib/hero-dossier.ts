@@ -2,7 +2,7 @@ import { WARMUP_DAYS } from "@/lib/early";
 import { formatCompact, timeAgo } from "@/lib/signals";
 
 // Plain-words reasons for the home hero's dossier card. Built only from fields
-// FirstBlip has recorded for the repo, never from guesses. Pure, so it is tested.
+// Omnivarus has recorded for the repo, never from guesses. Pure, so it is tested.
 
 export type HeroFacts = {
   stars: number;

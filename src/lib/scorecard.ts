@@ -1,6 +1,6 @@
 // OpenSSF Scorecard: supply-chain grades from the free public API (api.securityscorecards.dev).
 // Pure helpers only; the fetch lives in scorecard.server.ts. Scorecard grades are shown beside
-// FirstBlip's own numbers and never feed momentum, Early Signal, Calls or the Q-Day score.
+// Omnivarus's own numbers and never feed momentum, Early Signal, Calls or the Q-Day score.
 
 export type ScorecardCheck = { name: string; score: number; reason: string };
 

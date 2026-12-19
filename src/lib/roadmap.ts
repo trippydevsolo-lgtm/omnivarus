@@ -83,7 +83,7 @@ export const PHASES: Phase[] = [
     id: "trust",
     name: "Trust",
     when: "6 to 18 months",
-    aim: "Let others build on FirstBlip and check its work.",
+    aim: "Let others build on Omnivarus and check its work.",
     items: [
       {
         id: "public-api",
@@ -123,7 +123,7 @@ export const PHASES: Phase[] = [
       {
         id: "translations",
         title: "Translations",
-        text: "FirstBlip in more languages.",
+        text: "Omnivarus in more languages.",
         match: [
           "translation",
           "translations",
@@ -159,7 +159,7 @@ export const PHASES: Phase[] = [
       {
         id: "github-app",
         title: "GitHub App",
-        text: "Install FirstBlip on your organisation to check the repos you depend on.",
+        text: "Install Omnivarus on your organisation to check the repos you depend on.",
         match: ["github app", "github integration", "github action"],
         status: "planned",
       },
@@ -195,7 +195,7 @@ export const PHASES: Phase[] = [
       {
         id: "research-reports",
         title: "Research reports",
-        text: "Long-form studies built on FirstBlip's history.",
+        text: "Long-form studies built on Omnivarus's history.",
         match: ["research report", "research reports", "whitepaper", "annual report", "study"],
         status: "planned",
       },
@@ -422,14 +422,14 @@ export const HOUSE_RULES: { id: string; reason: string; test: RegExp[] }[] = [
   },
   {
     id: "security-details",
-    reason: "FirstBlip never exposes exploit details, file paths of findings or secrets.",
+    reason: "Omnivarus never exposes exploit details, file paths of findings or secrets.",
     test: [
       /\b(show|expose|publish|reveal|list|display|leak|share|dump)\w*\b.{0,60}\b(exploit\w*|file paths?|secrets?|api keys?|tokens?|passwords?|credentials?|private keys?|advisory text|proof of concept|vulnerable (files?|lines?|code))\b/,
     ],
   },
   {
     id: "targeting",
-    reason: "FirstBlip doesn't target, rank or filter by country or by group of people.",
+    reason: "Omnivarus doesn't target, rank or filter by country or by group of people.",
     test: [
       /\b(block|ban|exclude|flag|hide|filter|target|penali[sz]e|downrank|remove|rank|sort|mark|label)\w*\b.{0,50}\b(countr(y|ies)|nation\w*|chinese|china|russia\w*|india\w*|iran\w*|korea\w*|israel\w*|pakistan\w*|muslims?|jew(s|ish)?|christians?|religio\w*|race|racial|ethnic\w*|gender|women|female|gay|lgbt\w*|immigrants?|foreign\w*)\b/,
       /\bby (country|nationality|religion|race|ethnicity|gender)\b/,
@@ -438,7 +438,7 @@ export const HOUSE_RULES: { id: string; reason: string; test: RegExp[] }[] = [
 ];
 
 const STOP = new Set(
-  "a an the and or of for to in on at by with from into is are be it its this that these those i we you our your my me us can could should would will please add adds adding make makes want wants need needs like have has more new feature features support option ability able allow let lets firstblip repo repos repository repositories page pages site app".split(
+  "a an the and or of for to in on at by with from into is are be it its this that these those i we you our your my me us can could should would will please add adds adding make makes want wants need needs like have has more new feature features support option ability able allow let lets firstblip omnivarus repo repos repository repositories page pages site app".split(
     " ",
   ),
 );

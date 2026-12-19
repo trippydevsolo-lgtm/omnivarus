@@ -30,7 +30,7 @@ export async function compareCard(
   };
   c.fillStyle = green;
   c.font = "500 20px 'JetBrains Mono', monospace";
-  c.fillText("// FIRSTBLIP · HEAD-TO-HEAD", 64, 84);
+  c.fillText("// OMNIVARUS · HEAD-TO-HEAD", 64, 84);
 
   const colW = (W - 128) / repos.length;
   repos.forEach((r, i) => {

@@ -45,7 +45,7 @@ export function RouteError({ children, reset }: { children: ReactNode; reset?: (
         </p>
         <p className="mt-3 max-w-prose text-sm text-muted-foreground">
           {offline
-            ? "Your device looks offline. FirstBlip will load again once you're back online."
+            ? "Your device looks offline. Omnivarus will load again once you're back online."
             : "Usually this is a brief hiccup reaching GitHub or our database. Your watchlist and settings are safe."}
         </p>
         <div className="mt-5 flex flex-wrap gap-2">

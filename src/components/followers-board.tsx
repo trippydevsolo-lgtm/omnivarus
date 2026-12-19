@@ -5,14 +5,14 @@ import { DocsLink, Panel, StateBox, Tile, TileGrid } from "@/components/kit";
 import { followTrend, type FollowTotal } from "@/lib/builders";
 import { useSessionUser } from "@/lib/session";
 
-/** Followers trending: builders ranked by follows made on FirstBlip. Totals only, never who follows whom. */
+/** Followers trending: builders ranked by follows made on Omnivarus. Totals only, never who follows whom. */
 export function FollowersBoard({ rows }: { rows: FollowTotal[] }) {
   const t = followTrend(rows);
   const user = useSessionUser();
   return (
     <div>
       <p className="max-w-3xl text-muted-foreground">
-        Builders ranked by how many FirstBlip members follow them. Only follows made while signed in
+        Builders ranked by how many Omnivarus members follow them. Only follows made while signed in
         are counted, and only the totals are shown, never who follows whom. GitHub follower counts
         are a separate number, shown on each builder's page.
       </p>
@@ -21,7 +21,7 @@ export function FollowersBoard({ rows }: { rows: FollowTotal[] }) {
       </DocsLink>
       <TileGrid className="mt-8 grid-cols-1 sm:grid-cols-3">
         <Tile label="Builders followed" value={t.ranked.length} />
-        <Tile label="Follows on FirstBlip" value={t.total} tone="signal" />
+        <Tile label="Follows on Omnivarus" value={t.total} tone="signal" />
         <Tile label="New in the last 7 days" value={t.recent} />
       </TileGrid>
       {user ? null : (
@@ -35,7 +35,7 @@ export function FollowersBoard({ rows }: { rows: FollowTotal[] }) {
       )}
       <Panel
         className="mt-10"
-        title="Most followed on FirstBlip"
+        title="Most followed on Omnivarus"
         note="Ranked by new follows in the last 7 days, then by total follows."
       >
         {t.ranked.length === 0 ? (

@@ -46,7 +46,7 @@ use the editor.
 - Pages show an Early Signal only through `earlyView` (`EarlyChip`, `EarlyPanel`); it stays "warming up" below `WARMUP_DAYS` of readings. Why: the owner's honesty rule.
 - Malware guard, README wording: `guardFlags()` plus `isEstablished()` in `src/lib/guard.ts` downgrade README-only matches to `"review"` on established repos, so the dossier says "Needs review" instead of flagging it. Why: one weak wording signal is not enough for a malware flag.
 - Malware guard, key tools: `textHits()` strips `KEY_TOOLS` (`ssh-keygen`, `openssl genrsa`, `gpg --gen-key`) from text before the wording checks. Why: real key-generation commands must not trigger the cracked-software keygen rule.
-- Private repos: `isPublicRepo()` in `src/lib/visibility.ts` rejects private repos in `runSweep()` and `loadRepo()`, and `removeRepos()` removes any that were stored before. Why: private repos are never stored or shown in FirstBlip.
+- Private repos: `isPublicRepo()` in `src/lib/visibility.ts` rejects private repos in `runSweep()` and `loadRepo()`, and `removeRepos()` removes any that were stored before. Why: private repos are never stored or shown in Omnivarus.
 - More rules sit beside the code: `src/components/AGENTS.md` (shared UI) and `src/lib/AGENTS.md` (data, scoring and jobs).
 
 ## Shared controls
@@ -60,3 +60,5 @@ Buttons, small links and status labels use the shared classes in `src/styles.css
 - Info pop-ups: every new term goes in `GLOSSARY` (`src/lib/glossary.ts`) with a Docs anchor and is shown with `InfoTip` or the `info` prop on `Tile`/`Panel`. Data tables carry an sr-only `<caption>`.
 
 - Licenses: hourly readings (`ingest_counts`) refresh counts only, so `loadRepo` rechecks `repos.license` against `/repos/{full_name}` on dossier open: daily, or hourly while it is null or `NOASSERTION` (`details.licenseCheckedAt`). Show `licenseLabel()` wording, never the raw `NOASSERTION`. Why: the owner's repo kept showing NOASSERTION after its LICENSE was fixed.
+
+- Rename (19 Dec 2026): FirstBlip is now Omnivarus, tagline "The intelligence behind what's next". Every visible name says Omnivarus; Docs keeps a "Formerly FirstBlip" section (#name) and the footer a one-line note. Internal ids stay `firstblip`: browser-storage keys and events (`firstblip:*`), the watchlist export format id `firstblip-watchlist`, and the database function `_firstblip_follow_totals`. Never rename them: users would lose device data and old export files would stop importing. The lovable.app address stays repo-radar-discovery until a custom domain is connected (changing it breaks old links with no redirect). Why: the owner chose the new name on 19 Dec 2026 and asked to keep shared links working.

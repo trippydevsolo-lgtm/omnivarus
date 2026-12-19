@@ -1,5 +1,5 @@
 // Translate control helpers: pure and tested. The browser does the work (language detection and
-// on-device translation where it has them); FirstBlip's servers never see or store the text.
+// on-device translation where it has them); Omnivarus's servers never see or store the text.
 // The only fallback is a link to Google Translate, which the visitor must choose to open.
 
 /** Longest text put in a Google Translate link; longer text is cut at a word. */

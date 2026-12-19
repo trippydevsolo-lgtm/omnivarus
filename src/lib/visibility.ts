@@ -1,4 +1,4 @@
-// Private-repo rule: FirstBlip tracks public repositories only.
+// Private-repo rule: Omnivarus tracks public repositories only.
 // The GitHub connection can see private repos its account has access to, so every repo GitHub returns
 // is checked here before it is stored or shown.
 

@@ -9,7 +9,7 @@ import { useSessionUser } from "@/lib/session";
 
 export const Route = createFileRoute("/profile")({
   head: () => ({
-    meta: [{ title: "Your profile — FirstBlip" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: "Your profile — Omnivarus" }, { name: "robots", content: "noindex" }],
   }),
   component: Profile,
 });
@@ -60,7 +60,7 @@ function Profile() {
         title="Profile"
         intro={
           user
-            ? "What FirstBlip keeps for your account."
+            ? "What Omnivarus keeps for your account."
             : "You are browsing without an account. Everything below is saved on this device."
         }
       />
@@ -154,7 +154,7 @@ function Profile() {
               ) : (
                 <StateBox>
                   Coming later: sign in with GitHub to prove you own a repository or builder page on
-                  FirstBlip.
+                  Omnivarus.
                 </StateBox>
               )}
             </Panel>

@@ -12,7 +12,7 @@ export const GLOSSARY = {
   },
   estimate: {
     title: "≈ Estimates",
-    body: "A ≈ in front of a number means FirstBlip has not watched this repo long enough to measure that window, so it shows an estimate from the repo's lifetime star rate. It is replaced by the measured value automatically.",
+    body: "A ≈ in front of a number means Omnivarus has not watched this repo long enough to measure that window, so it shows an estimate from the repo's lifetime star rate. It is replaced by the measured value automatically.",
     anchor: "velocity",
   },
   measured: {
@@ -32,7 +32,7 @@ export const GLOSSARY = {
   },
   confidence: {
     title: "Confidence",
-    body: "How much the Early Signal rests on. Half comes from how long FirstBlip has watched the repo (full at 14 days), half from how many of the six signals have evidence.",
+    body: "How much the Early Signal rests on. Half comes from how long Omnivarus has watched the repo (full at 14 days), half from how many of the six signals have evidence.",
     anchor: "early-signal",
   },
   trend: {
@@ -47,7 +47,7 @@ export const GLOSSARY = {
   },
   streak: {
     title: "Trending streak",
-    body: "How many days in a row the repo gained stars, counted only on days FirstBlip took a reading.",
+    body: "How many days in a row the repo gained stars, counted only on days Omnivarus took a reading.",
     anchor: "dossier",
   },
   integrity: {
@@ -87,7 +87,7 @@ export const GLOSSARY = {
   },
   call: {
     title: "Call",
-    body: "A dated prediction FirstBlip makes when a repo's Early Signal reaches 70 with confidence of 60 or more. Every call is kept, hits and misses alike, and is never edited afterwards.",
+    body: "A dated prediction Omnivarus makes when a repo's Early Signal reaches 70 with confidence of 60 or more. Every call is kept, hits and misses alike, and is never edited afterwards.",
     anchor: "called-it",
   },
   hitRate: {
@@ -112,7 +112,7 @@ export const GLOSSARY = {
   },
   evidence: {
     title: "Evidence level",
-    body: "How far the proof goes for post-quantum support. Mentioned: the names appear in the repo's files. Implemented: it depends on a post-quantum library. Verified (independently tested) and Adopted (measured ecosystem use) stay empty until FirstBlip has a real source for them.",
+    body: "How far the proof goes for post-quantum support. Mentioned: the names appear in the repo's files. Implemented: it depends on a post-quantum library. Verified (independently tested) and Adopted (measured ecosystem use) stay empty until Omnivarus has a real source for them.",
     anchor: "evidence-levels",
   },
   curveWatch: {
@@ -122,17 +122,17 @@ export const GLOSSARY = {
   },
   scorecard: {
     title: "OpenSSF Scorecard",
-    body: "A free, automated grade from the Open Source Security Foundation for how a project protects its supply chain: CI workflows, pinned dependencies, signed releases, branch protection and more, each scored 0 to 10. FirstBlip shows it as read and never folds it into its own scores.",
+    body: "A free, automated grade from the Open Source Security Foundation for how a project protects its supply chain: CI workflows, pinned dependencies, signed releases, branch protection and more, each scored 0 to 10. Omnivarus shows it as read and never folds it into its own scores.",
     anchor: "supply-chain",
   },
   agentSecurity: {
     title: "AI and agent security",
-    body: "For repos that build AI agents or MCP servers: six safeguards (tool permissions, sandboxing, prompt-injection defence, audit trail, agent identity, human approval), each Mentioned when the README names it or Implemented when a known library is a dependency. Nothing is marked Verified, because FirstBlip does not test agents. It never changes a score.",
+    body: "For repos that build AI agents or MCP servers: six safeguards (tool permissions, sandboxing, prompt-injection defence, audit trail, agent identity, human approval), each Mentioned when the README names it or Implemented when a known library is a dependency. Nothing is marked Verified, because Omnivarus does not test agents. It never changes a score.",
     anchor: "agent-security",
   },
   risingBuilder: {
     title: "Rising builder",
-    body: "A GitHub account whose tracked repos gained the most momentum recently. Only repos FirstBlip tracks count, so a builder's work elsewhere is not included.",
+    body: "A GitHub account whose tracked repos gained the most momentum recently. Only repos Omnivarus tracks count, so a builder's work elsewhere is not included.",
     anchor: "builders",
   },
   sharedBuilders: {
@@ -142,7 +142,7 @@ export const GLOSSARY = {
   },
   warming: {
     title: "Warming up",
-    body: "FirstBlip measures with its own hourly readings. Until a repo or a window has enough of them, the number stays hidden instead of showing a guess or a fake zero.",
+    body: "Omnivarus measures with its own hourly readings. Until a repo or a window has enough of them, the number stays hidden instead of showing a guess or a fake zero.",
     anchor: "warming",
   },
 } as const;

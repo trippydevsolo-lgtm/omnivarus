@@ -113,7 +113,7 @@ export function TranslateControl({ text, what }: { text: string; what: string })
             <p className="break-words text-sm leading-relaxed text-foreground">{state.text}</p>
             <p className="mt-1 text-xs text-muted-foreground">
               Machine translation from {name(state.from)} to {name(state.to)}, made on this device
-              by your browser. Nothing was sent to FirstBlip or anyone else. It can be wrong.
+              by your browser. Nothing was sent to Omnivarus or anyone else. It can be wrong.
             </p>
           </div>
         ) : null}

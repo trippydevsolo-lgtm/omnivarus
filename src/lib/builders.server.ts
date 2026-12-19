@@ -133,7 +133,7 @@ export async function loadGraph(): Promise<BuilderGraph> {
   return (data as unknown as BuilderGraph | null) ?? { builders: [], repos: [], links: [] };
 }
 
-/** Follows made on FirstBlip per builder: totals only, never who follows whom. */
+/** Follows made on Omnivarus per builder: totals only, never who follows whom. */
 export async function loadFollowTotals(): Promise<FollowTotal[]> {
   const { data, error } = await (await admin()).rpc("follow_totals", { max_rows: 100 });
   if (error) console.error("Follow totals failed", error.message);

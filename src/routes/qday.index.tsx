@@ -6,13 +6,13 @@ import { CHROME_P256_CUTOFF } from "@/lib/evidence";
 export const Route = createFileRoute("/qday/")({
   head: () => ({
     meta: [
-      { title: "Q-Day clock — FirstBlip" },
+      { title: "Q-Day clock — Omnivarus" },
       {
         name: "description",
         content:
           "Harvest now, decrypt later, and the new NIST standards ML-KEM and ML-DSA, explained in plain words, with the dates that are actually known.",
       },
-      { property: "og:title", content: "Q-Day clock — FirstBlip" },
+      { property: "og:title", content: "Q-Day clock — Omnivarus" },
       {
         property: "og:description",
         content: "What Q-Day is, why it matters today, and how ready open-source libraries are.",
@@ -127,7 +127,7 @@ function QDayClock() {
             </p>
             <p>
               What is not known: nothing public shows a 256-bit curve broken, and no attack has been
-              published. FirstBlip marks these curves "under watch", never "broken", and the label
+              published. Omnivarus marks these curves "under watch", never "broken", and the label
               does not change any score.
             </p>
           </div>
@@ -249,7 +249,7 @@ function QDayClock() {
           </Link>
         </div>
         <p className="mt-6 text-xs text-muted-foreground">
-          This page is a plain-words overview, not security advice. FirstBlip's scores are
+          This page is a plain-words overview, not security advice. Omnivarus's scores are
           first-pass readings, not a security audit.
         </p>
       </div>

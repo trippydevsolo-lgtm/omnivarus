@@ -72,13 +72,13 @@ export const Route = createFileRoute("/compare")({
   },
   head: () => ({
     meta: [
-      { title: "Compare repositories head-to-head — FirstBlip" },
+      { title: "Compare repositories head-to-head — Omnivarus" },
       {
         name: "description",
         content:
           "Put up to four public GitHub repositories side by side: star growth, momentum, Early Signal, maintainers, licence, post-quantum readiness and setup.",
       },
-      { property: "og:title", content: "Compare repositories head-to-head — FirstBlip" },
+      { property: "og:title", content: "Compare repositories head-to-head — Omnivarus" },
       {
         property: "og:description",
         content:
@@ -557,7 +557,7 @@ function Compare() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `firstblip-${current.map((n) => n.split("/")[1]).join("-vs-")}.png`;
+      a.download = `omnivarus-${current.map((n) => n.split("/")[1]).join("-vs-")}.png`;
       document.body.append(a);
       a.click();
       a.remove();

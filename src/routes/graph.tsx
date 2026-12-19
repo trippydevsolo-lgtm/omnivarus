@@ -12,13 +12,13 @@ export const Route = createFileRoute("/graph")({
   loader: ({ context }) => context.queryClient.ensureQueryData(graphQuery),
   head: () => ({
     meta: [
-      { title: "Builder graph — FirstBlip" },
+      { title: "Builder graph — Omnivarus" },
       {
         name: "description",
         content:
           "Who builds with whom: an interactive map of open-source builders and the repositories that share them.",
       },
-      { property: "og:title", content: "Builder graph — FirstBlip" },
+      { property: "og:title", content: "Builder graph — Omnivarus" },
       {
         property: "og:description",
         content: "An interactive map of builders and the repositories that share them.",
@@ -95,7 +95,7 @@ function GraphPage() {
 
       {data.builders.length === 0 ? (
         <StateBox kind="warming" className="mt-10">
-          Warming up. The graph fills in as FirstBlip reads each tracked repo's recent commits, a
+          Warming up. The graph fills in as Omnivarus reads each tracked repo's recent commits, a
           few repos every hour.
         </StateBox>
       ) : (
@@ -205,7 +205,7 @@ function GraphPage() {
               <span className="size-2.5 border border-ice" aria-hidden="true" /> Repository
             </span>
             <span>
-              Showing the {data.builders.length} most connected builders FirstBlip has read so far.
+              Showing the {data.builders.length} most connected builders Omnivarus has read so far.
             </span>
           </p>
 

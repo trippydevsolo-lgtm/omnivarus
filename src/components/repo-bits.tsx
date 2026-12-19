@@ -74,7 +74,7 @@ export function Velocity({
   if (!measured && (estimate === "hide" || value === 0)) {
     return (
       <span
-        title="Not measured yet: FirstBlip needs its own readings for this window"
+        title="Not measured yet: Omnivarus needs its own readings for this window"
         className="label-mono text-muted-foreground"
       >
         warming<span className="sr-only"> up, not measured yet</span>

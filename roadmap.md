@@ -1,6 +1,6 @@
 # Roadmap
 
-- [x] New original name (FirstBlip)
+- [x] New original name (Omnivarus)
 - [x] Live repo catalogue with stored snapshots, using the owner's GitHub connection
 - [x] Home with radar, screener, repo page, compare, watchlist (device + account), methodology, README badge
 - [x] Hero shows a real example breakout repo; no loading/error first impression
@@ -26,7 +26,7 @@
 - [x] Radar blips open a pop-up summary with Open full dossier, Compare, Scan, Watch and Previous/Next
 - [x] Info pop-ups for terms (momentum, estimates, signal labels, streak, integrity, anomaly radar, PQ score)
 - [x] Accessibility audit on every page at desktop and phone; fixes applied (only overlapping radar dots remain small targets)
-- [x] "Is FirstBlip itself post-quantum safe?" answer on the Method page
+- [x] "Is Omnivarus itself post-quantum safe?" answer on the Method page
 - [x] Back-to-top button, visible keyboard focus ring, reduced-motion support
 
 ## Phase 1: predict breakouts (14 Dec)
@@ -62,7 +62,7 @@
 - [ ] Followers trending shows growth only after builders are read on a second day
 
 ## Round 8: landing review polish (15 Dec 2026)
-- Done: one live indicator, one-line slogan, stats above Loudest blip, quieter radar with List view and hotspot chooser, quiet trend line beside momentum, sectors trimmed to the busiest 8, phone trimming, "What is FirstBlip" section near the top.
+- Done: one live indicator, one-line slogan, stats above Loudest blip, quieter radar with List view and hotspot chooser, quiet trend line beside momentum, sectors trimmed to the busiest 8, phone trimming, "What is Omnivarus" section near the top.
 
 ## Round 9: guard and disclosure (16 Dec 2026)
 - [x] Phone dossier no longer scrolls sideways (swipe rows now contain their hidden labels)

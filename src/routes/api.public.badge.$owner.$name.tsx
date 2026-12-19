@@ -25,11 +25,11 @@ export const Route = createFileRoute("/api/public/badge/$owner/$name")({
         }
         const left = 62;
         const right = Math.round(value.length * 6.6) + 16;
-        const label = `aria-label="FirstBlip: ${esc(value)}"`;
+        const label = `aria-label="Omnivarus: ${esc(value)}"`;
         // Two looks: the dark terminal badge, and a flat one that sits beside Shields.io badges.
         const svg = flat
-          ? `<svg xmlns="http://www.w3.org/2000/svg" width="${left + right}" height="20" role="img" ${label}><clipPath id="r"><rect width="${left + right}" height="20" rx="3"/></clipPath><g clip-path="url(#r)"><rect width="${left}" height="20" fill="#555"/><rect x="${left}" width="${right}" height="20" fill="#4c1"/></g><g font-family="Verdana,Geneva,sans-serif" font-size="11" fill="#fff"><text x="8" y="14">FirstBlip</text><text x="${left + 8}" y="14">${esc(value)}</text></g></svg>`
-          : `<svg xmlns="http://www.w3.org/2000/svg" width="${left + right}" height="20" role="img" ${label}><rect width="${left}" height="20" fill="#000000"/><rect x="${left}" width="${right}" height="20" fill="#3df58a"/><g font-family="Verdana,Geneva,sans-serif" font-size="11"><text x="8" y="14" fill="#3df58a">FirstBlip</text><text x="${left + 8}" y="14" fill="#000000">${esc(value)}</text></g></svg>`;
+          ? `<svg xmlns="http://www.w3.org/2000/svg" width="${left + right}" height="20" role="img" ${label}><clipPath id="r"><rect width="${left + right}" height="20" rx="3"/></clipPath><g clip-path="url(#r)"><rect width="${left}" height="20" fill="#555"/><rect x="${left}" width="${right}" height="20" fill="#4c1"/></g><g font-family="Verdana,Geneva,sans-serif" font-size="11" fill="#fff"><text x="8" y="14">Omnivarus</text><text x="${left + 8}" y="14">${esc(value)}</text></g></svg>`
+          : `<svg xmlns="http://www.w3.org/2000/svg" width="${left + right}" height="20" role="img" ${label}><rect width="${left}" height="20" fill="#000000"/><rect x="${left}" width="${right}" height="20" fill="#3df58a"/><g font-family="Verdana,Geneva,sans-serif" font-size="11"><text x="8" y="14" fill="#3df58a">Omnivarus</text><text x="${left + 8}" y="14" fill="#000000">${esc(value)}</text></g></svg>`;
         return new Response(svg, {
           headers: {
             "content-type": "image/svg+xml; charset=utf-8",

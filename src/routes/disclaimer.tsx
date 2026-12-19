@@ -6,7 +6,7 @@ export const Route = createFileRoute("/disclaimer")({
   head: () =>
     legalHead(
       "Disclaimer",
-      "FirstBlip's signals are not advice, its scans are not security audits, and it is not affiliated with GitHub.",
+      "Omnivarus's signals are not advice, its scans are not security audits, and it is not affiliated with GitHub.",
     ),
   component: Disclaimer,
 });
@@ -17,7 +17,7 @@ function Disclaimer() {
   return (
     <LegalPage
       title="Disclaimer"
-      intro="FirstBlip measures public activity around open-source code. Please read what that does and does not mean."
+      intro="Omnivarus measures public activity around open-source code. Please read what that does and does not mean."
       sections={[
         {
           heading: "Signals are not advice",
@@ -48,13 +48,13 @@ function Disclaimer() {
         {
           heading: "Not affiliated with GitHub",
           body: [
-            "FirstBlip is an independent project. It is not affiliated with, sponsored by or endorsed by GitHub, Hacker News, NIST, or any repository, builder or organisation it lists. Repository data comes from the public GitHub API. Names, logos and profile pictures belong to their owners.",
+            "Omnivarus is an independent project. It is not affiliated with, sponsored by or endorsed by GitHub, Hacker News, NIST, or any repository, builder or organisation it lists. Repository data comes from the public GitHub API. Names, logos and profile pictures belong to their owners.",
           ],
         },
         {
           heading: "Community content",
           body: [
-            "Discussion posts and community votes are the opinions of the people who made them, not of FirstBlip.",
+            "Discussion posts and community votes are the opinions of the people who made them, not of Omnivarus.",
           ],
         },
       ]}

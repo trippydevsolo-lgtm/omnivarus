@@ -172,7 +172,7 @@ export function SiteHeader() {
         <Link to="/" className="flex shrink-0 items-center gap-2.5 text-signal">
           <BrandMark className="size-8" />
           <span className="font-display text-base font-bold tracking-tight text-foreground">
-            FIRST<span className="text-signal">BLIP</span>
+            OMNI<span className="text-signal">VARUS</span>
           </span>
         </Link>
         <nav aria-label="Main" className="hidden items-center xl:flex 2xl:gap-1">
@@ -270,7 +270,7 @@ export function MobileTabBar() {
         <SheetContent side="bottom" className="border-border bg-background">
           <SheetHeader>
             <SheetTitle className="font-display uppercase">All pages</SheetTitle>
-            <SheetDescription className="sr-only">Every section of FirstBlip</SheetDescription>
+            <SheetDescription className="sr-only">Every section of Omnivarus</SheetDescription>
           </SheetHeader>
           <ul className="grid grid-cols-2 gap-px border border-border bg-border">
             {NAV.map((n) => (
@@ -325,11 +325,12 @@ export function SiteFooter() {
       <div className="mx-auto grid grid-cols-1 max-w-[100rem] gap-8 px-4 py-12 sm:px-6 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
         <div>
           <p className="font-display text-2xl font-bold">
-            FIRST<span className="text-signal">BLIP</span>
+            OMNI<span className="text-signal">VARUS</span>
           </p>
           <p className="mt-3 max-w-md text-sm text-muted-foreground">
-            Open-source signal, measured. Repository data comes from the public GitHub API.
-            FirstBlip is an independent project and is not affiliated with or endorsed by GitHub.
+            The intelligence behind what&apos;s next. Formerly FirstBlip: same site, same data, new name.
+            Repository data comes from the public GitHub API.
+            Omnivarus is an independent project and is not affiliated with or endorsed by GitHub.
             Signals are not advice and scans are not security audits.
           </p>
         </div>

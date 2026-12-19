@@ -66,12 +66,12 @@ export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(overviewQuery),
   head: () => ({
     meta: [
-      { title: "FirstBlip — see open-source breakouts before they trend" },
+      { title: "Omnivarus — the intelligence behind what's next" },
       {
         name: "description",
-        content: `A live radar for open source. FirstBlip sweeps ${SECTOR_COUNT} developer sectors on GitHub, measures star velocity and ranks the repos gaining momentum right now.`,
+        content: `A live radar for open source. Omnivarus sweeps ${SECTOR_COUNT} developer sectors on GitHub, measures star velocity and ranks the repos gaining momentum right now.`,
       },
-      { property: "og:title", content: "FirstBlip — see open-source breakouts before they trend" },
+      { property: "og:title", content: "Omnivarus — the intelligence behind what's next" },
       {
         property: "og:description",
         content: `A live radar for open source: ${SECTOR_COUNT} sectors, measured momentum, zero noise.`,
@@ -144,11 +144,11 @@ const SCAN_CHECKS = [
 const FAQ = [
   [
     "Is velocity always measured?",
-    "No. A ≈ prefix marks an estimate from the repo's lifetime star rate. It is replaced by a measured value once FirstBlip holds a snapshot old enough for that window.",
+    "No. A ≈ prefix marks an estimate from the repo's lifetime star rate. It is replaced by a measured value once Omnivarus holds a snapshot old enough for that window.",
   ],
   [
     'Why do some numbers say "warming up"?',
-    "FirstBlip only trusts growth it has recorded itself. A window shows as warming up until enough snapshots exist to measure it.",
+    "Omnivarus only trusts growth it has recorded itself. A window shows as warming up until enough snapshots exist to measure it.",
   ],
   [
     "Does a high builder ratio prove production use?",
@@ -160,7 +160,7 @@ const FAQ = [
   ],
   [
     "Is every GitHub repository tracked?",
-    `No. FirstBlip keeps a discovery catalogue across ${SECTOR_COUNT} sectors. Any other public repository can be pulled in on demand from search or Compare.`,
+    `No. Omnivarus keeps a discovery catalogue across ${SECTOR_COUNT} sectors. Any other public repository can be pulled in on demand from search or Compare.`,
   ],
   [
     "Is the post-quantum scanner an audit?",
@@ -349,7 +349,7 @@ function Index() {
           className={`relative ${WRAP} grid grid-cols-1 gap-x-10 gap-y-12 pb-14 pt-12 md:pb-16 md:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] xl:grid-cols-[14rem_minmax(0,1fr)_minmax(0,27rem)] 2xl:grid-cols-[17rem_minmax(0,1fr)_minmax(0,32rem)] 2xl:gap-x-14`}
         >
           <div className="min-w-0 xl:order-2">
-            <p className="label-mono text-signal">Open-source radar · free · no account needed</p>
+            <p className="label-mono text-signal">The intelligence behind what&apos;s next · free · no account needed</p>
             <h1 className="mt-4 max-w-4xl font-display text-[clamp(2.25rem,6vw,4.5rem)] font-black uppercase leading-[0.95] tracking-tight lg:text-[clamp(2.5rem,4.4vw,3.75rem)] xl:text-[clamp(2rem,3.1vw,3.5rem)]">
               See the next breakout repo <span className="text-signal">before everyone else.</span>
             </h1>
@@ -424,11 +424,11 @@ function Index() {
 
       <RecentStrip className={`${WRAP} pt-8`} />
 
-      {/* What FirstBlip is, in plain words */}
+      {/* What Omnivarus is, in plain words */}
       <section {...chapter("what")} className={`scroll-mt-20 ${WRAP} ${PAD}`}>
         <ChapterHead id="what" />
-        <Head label="What is FirstBlip" title="A radar for open-source code">
-          FirstBlip is a free website that watches{" "}
+        <Head label="What is Omnivarus" title="A radar for open-source code">
+          Omnivarus is a free website that watches{" "}
           {overview.repos > 0 ? overview.repos.toLocaleString("en-US") : "thousands of"} public code
           projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records
           their stars, forks and commits, so it can show which projects are really speeding up,
@@ -534,7 +534,7 @@ function Index() {
             <h2 className={H2}>Flagged before it trended</h2>
             <p className={LEAD}>
               Every tracked repo gets an Early Signal from 0 to 100, with a direction and a
-              confidence. When one crosses {CALL_THRESHOLD}, FirstBlip logs a dated call in public —
+              confidence. When one crosses {CALL_THRESHOLD}, Omnivarus logs a dated call in public —
               then shows what happened 7 and 30 days later, hits and misses alike.
             </p>
             <ol className="mt-8 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2">

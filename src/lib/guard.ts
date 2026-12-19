@@ -141,7 +141,7 @@ function rawFlags(input: GuardInput): GuardFlag[] {
         id: "root-binary",
         label: "Ships a program file with almost no source",
         detail:
-          "File check: a near-empty repo with an executable or installer at the top level. FirstBlip cannot verify who built or signed it.",
+          "File check: a near-empty repo with an executable or installer at the top level. Omnivarus cannot verify who built or signed it.",
       });
     else if (files.some((f) => SCRIPT.test(f)) && root.every((e) => e.type === "file"))
       flags.push({

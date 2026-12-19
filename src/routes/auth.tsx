@@ -10,12 +10,12 @@ import { useSessionUser } from "@/lib/session";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
-      { title: "Sign in — FirstBlip" },
+      { title: "Sign in — Omnivarus" },
       {
         name: "description",
-        content: "Sign in to FirstBlip to keep your watchlist across devices.",
+        content: "Sign in to Omnivarus to keep your watchlist across devices.",
       },
-      { property: "og:title", content: "Sign in — FirstBlip" },
+      { property: "og:title", content: "Sign in — Omnivarus" },
       { property: "og:description", content: "Keep your watchlist across devices." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

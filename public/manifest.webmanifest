@@ -1,6 +1,6 @@
 {
-  "name": "FirstBlip: open-source breakout radar",
-  "short_name": "FirstBlip",
+  "name": "Omnivarus: the intelligence behind what's next",
+  "short_name": "Omnivarus",
   "description": "Spot GitHub repos before they break out, with honest, measured signals.",
   "id": "/",
   "start_url": "/?source=pwa",

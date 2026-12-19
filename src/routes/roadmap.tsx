@@ -30,14 +30,14 @@ import { timeAgo } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
 const DESCRIPTION =
-  "What FirstBlip is building, phase by phase, the ideas that need funding, and the features the community has asked for.";
+  "What Omnivarus is building, phase by phase, the ideas that need funding, and the features the community has asked for.";
 
 export const Route = createFileRoute("/roadmap")({
   head: () => ({
     meta: [
-      { title: "Roadmap — FirstBlip" },
+      { title: "Roadmap — Omnivarus" },
       { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: "FirstBlip roadmap" },
+      { property: "og:title", content: "Omnivarus roadmap" },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -241,7 +241,7 @@ function Roadmap() {
               <span>Roadmap</span>
             </Breadcrumbs>
           }
-          label="Where FirstBlip is going"
+          label="Where Omnivarus is going"
           title="Roadmap"
           intro="What is being built now, what comes next over the years, the ideas that would need funding and a team, and what the community has asked for."
         />
@@ -321,7 +321,7 @@ function Roadmap() {
             Ideas, not promises
           </h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">
-            These are things FirstBlip may build with funding and a team. None has a date, and none
+            These are things Omnivarus may build with funding and a team. None has a date, and none
             is guaranteed to happen. Upvotes show which ones people want most.
           </p>
           <h3 className="sr-only">Idea list</h3>

@@ -1,5 +1,5 @@
 // Watchlist export and import. Runs only in the browser: the file is built and read on the device
-// and never sent to FirstBlip. Importing only adds; nothing already saved is removed.
+// and never sent to Omnivarus. Importing only adds; nothing already saved is removed.
 export const EXPORT_FORMAT = "firstblip-watchlist";
 export const EXPORT_VERSION = 1;
 export const MAX_IMPORT_BYTES = 200_000;
@@ -38,10 +38,10 @@ export function buildExport(
 }
 
 export function exportFileName(now = new Date()): string {
-  return `firstblip-watchlist-${now.toISOString().slice(0, 10)}.json`;
+  return `omnivarus-watchlist-${now.toISOString().slice(0, 10)}.json`;
 }
 
-/** owner/repo, a github.com URL, or a FirstBlip /repo/owner/name link. Returns null when it isn't one. */
+/** owner/repo, a github.com URL, or a Omnivarus /repo/owner/name link. Returns null when it isn't one. */
 export function normaliseRepo(input: string): string | null {
   let s = input.trim().replace(/^["']|["']$/g, "");
   s = s.replace(/^https?:\/\/(www\.)?github\.com\//i, "").replace(/^https?:\/\/[^/]+\/repo\//i, "");
@@ -85,7 +85,7 @@ function collect(raw: unknown[], norm: (s: string) => string | null) {
   return { list: dedupe(out), invalid };
 }
 
-/** Reads a FirstBlip export, a JSON list of repo names, or plain text / CSV with one repo per line. */
+/** Reads a Omnivarus export, a JSON list of repo names, or plain text / CSV with one repo per line. */
 export function parseImport(text: string): ParsedImport {
   const empty = { watchlist: [], follows: [], invalid: 0 };
   if (text.length > MAX_IMPORT_BYTES)
@@ -126,7 +126,7 @@ export function parseImport(text: string): ParsedImport {
   if (result.watchlist.length === 0 && result.follows.length === 0)
     return {
       ...result,
-      error: "No repository names found. Use owner/name, one per line, or a FirstBlip export.",
+      error: "No repository names found. Use owner/name, one per line, or a Omnivarus export.",
     };
   return result;
 }

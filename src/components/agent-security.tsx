@@ -42,7 +42,7 @@ export function AgentSecurityPanel({ owner, name }: { owner: string; name: strin
       info="agentSecurity"
       docs="agent-security"
       docsLabel="How this works / what it doesn't check"
-      note="Read live from the repo's dependency list, README, topics and SECURITY.md. Mentioned means the words appear; Implemented means a known library is a dependency. Nothing is Verified: FirstBlip does not test agents or read source code. Never changes any FirstBlip score."
+      note="Read live from the repo's dependency list, README, topics and SECURITY.md. Mentioned means the words appear; Implemented means a known library is a dependency. Nothing is Verified: Omnivarus does not test agents or read source code. Never changes any Omnivarus score."
     >
       {isPending ? (
         <StateBox kind="loading">Reading dependencies and README…</StateBox>
@@ -54,7 +54,7 @@ export function AgentSecurityPanel({ owner, name }: { owner: string; name: strin
         <div className="space-y-3">
           <StateBox>No AI agent framework or MCP SDK found.</StateBox>
           <p className="text-sm text-muted-foreground">
-            This panel applies to repos that build or run AI agents. FirstBlip looks for known agent
+            This panel applies to repos that build or run AI agents. Omnivarus looks for known agent
             frameworks in GitHub's dependency list (with a README about agents, MCP or LLMs) and for
             agent topics such as mcp-server
             {data.result.depsAvailable

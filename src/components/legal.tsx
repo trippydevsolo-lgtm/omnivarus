@@ -76,9 +76,9 @@ export function LegalPage({
 
 export const legalHead = (title: string, description: string) => ({
   meta: [
-    { title: `${title} — FirstBlip` },
+    { title: `${title} — Omnivarus` },
     { name: "description", content: description },
-    { property: "og:title", content: `${title} — FirstBlip` },
+    { property: "og:title", content: `${title} — Omnivarus` },
     { property: "og:description", content: description },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },

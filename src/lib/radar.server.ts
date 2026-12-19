@@ -86,7 +86,7 @@ export async function removeRepos(ids: number[]) {
       ids.map((id) => ({
         repo_id: id,
         action: "removed-private",
-        reason: "GitHub marks this repository private; FirstBlip tracks public repositories only.",
+        reason: "GitHub marks this repository private; Omnivarus tracks public repositories only.",
       })),
     );
 }
@@ -105,7 +105,7 @@ export async function gh<T>(path: string, post?: unknown): Promise<T | null> {
       headers: {
         ...(post === undefined ? {} : { "Content-Type": "application/json" }),
         Accept: "application/vnd.github+json",
-        "User-Agent": "firstblip-radar",
+        "User-Agent": "omnivarus-radar",
         ...(viaGateway
           ? { Authorization: `Bearer ${lovableKey}`, "X-Connection-Api-Key": connectionKey! }
           : {}),

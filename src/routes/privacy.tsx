@@ -6,7 +6,7 @@ export const Route = createFileRoute("/privacy")({
   head: () =>
     legalHead(
       "Privacy policy",
-      "What FirstBlip collects, what it stores on your device and who else receives data.",
+      "What Omnivarus collects, what it stores on your device and who else receives data.",
     ),
   component: Privacy,
 });
@@ -17,7 +17,7 @@ function Privacy() {
   return (
     <LegalPage
       title="Privacy policy"
-      intro="FirstBlip can be browsed without an account. This page says what is collected when you visit, and what is stored when you sign in."
+      intro="Omnivarus can be browsed without an account. This page says what is collected when you visit, and what is stored when you sign in."
       sections={[
         {
           heading: "If you only browse",
@@ -30,9 +30,9 @@ function Privacy() {
           body: [
             "You can sign in with Google or with Lovable. We receive your email address, display name and profile picture from the service you choose, and store them with your account. Your sign-in is kept in your browser's storage so you stay signed in.",
             "With an account we also store your watchlist, the builders you follow, your votes and your discussion posts. Posts are public and shown with your display name and picture. Your email address is never shown.",
-            "Public totals: FirstBlip may show how many signed-in members have a repository on their watchlist, and how many community signals it got in the last 7 days. These are totals only; nobody can see who watched or voted. A watchlist saved on your device while signed out is never counted.",
+            "Public totals: Omnivarus may show how many signed-in members have a repository on their watchlist, and how many community signals it got in the last 7 days. These are totals only; nobody can see who watched or voted. A watchlist saved on your device while signed out is never counted.",
             "Repositories you scan, and their scan results, are stored and shown publicly. They are not linked to your name.",
-            "FirstBlip tracks public GitHub repositories only. A repository GitHub marks private is never stored or shown, and one that turns private is removed with its readings at the next hourly check.",
+            "Omnivarus tracks public GitHub repositories only. A repository GitHub marks private is never stored or shown, and one that turns private is removed with its readings at the next hourly check.",
           ],
         },
         {
@@ -54,7 +54,7 @@ function Privacy() {
           heading: "Others who receive data",
           body: [
             "Hosting and database: the site, accounts and stored data run on Lovable's hosting and backend.",
-            "Google: if you sign in with Google, Google handles that sign-in. The site's fonts are served from FirstBlip itself, so no request goes to Google for them.",
+            "Google: if you sign in with Google, Google handles that sign-in. The site's fonts are served from Omnivarus itself, so no request goes to Google for them.",
             "GitHub: profile pictures of repositories and builders are loaded from GitHub, so your browser contacts GitHub, which sees your IP address and browser details. Links to GitHub, Gitpod and other sites take you to services with their own policies.",
             "Repository data, Hacker News mentions and vulnerability lookups are fetched by our servers, not by your browser.",
             "Translate on a dossier: where your browser supports it, the text is translated on your device and sent nowhere. Otherwise the button shows a link to Google Translate; if you open it, the description text in that link is sent to Google under Google's terms. Nothing is sent unless you open the link.",

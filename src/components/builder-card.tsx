@@ -146,7 +146,7 @@ export function ShareProfile({
           onClick={() =>
             navigator
               .share({
-                title: `${login} on FirstBlip`,
+                title: `${login} on Omnivarus`,
                 text: builderShareText(login, repos, topRepo),
                 url: url(),
               })

@@ -11,13 +11,13 @@ import { timeAgo } from "@/lib/signals";
 export const Route = createFileRoute("/community")({
   head: () => ({
     meta: [
-      { title: "Community — repo discussions and sector rooms · FirstBlip" },
+      { title: "Community — repo discussions and sector rooms · Omnivarus" },
       {
         name: "description",
         content:
           "Talk about what's breaking out in open source: a discussion on every repository and a room for every sector.",
       },
-      { property: "og:title", content: "Community — FirstBlip" },
+      { property: "og:title", content: "Community — Omnivarus" },
       {
         property: "og:description",
         content: "A discussion on every repository and a room for every sector.",

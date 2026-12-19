@@ -82,13 +82,13 @@ export const Route = createFileRoute("/screener")({
   },
   head: () => ({
     meta: [
-      { title: "Repository screener — FirstBlip" },
+      { title: "Repository screener — Omnivarus" },
       {
         name: "description",
         content:
           "Filter and rank monitored GitHub repositories by momentum, star velocity, sector and language.",
       },
-      { property: "og:title", content: "Repository screener — FirstBlip" },
+      { property: "og:title", content: "Repository screener — Omnivarus" },
       {
         property: "og:description",
         content: "Rank open-source repositories by measured momentum and velocity.",
@@ -747,7 +747,7 @@ function Screener() {
         </div>
       )}
       <p className="mt-3 text-xs text-muted-foreground">
-        Windows FirstBlip has not measured yet read “warming” here instead of an estimate, so rows
+        Windows Omnivarus has not measured yet read “warming” here instead of an estimate, so rows
         never repeat look-alike guesses. Sorting by such a window still orders by the lifetime-rate
         estimate until a measured value replaces it. A dashed trend line is still warming up.
       </p>

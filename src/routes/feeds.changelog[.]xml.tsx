@@ -31,9 +31,9 @@ export const Route = createFileRoute("/feeds/changelog.xml")({
           rss({
             origin,
             path: "/feeds/changelog.xml",
-            title: "FirstBlip changelog",
+            title: "Omnivarus changelog",
             description:
-              "What shipped on FirstBlip, and every dated change to its rules, thresholds and data sources.",
+              "What shipped on Omnivarus, and every dated change to its rules, thresholds and data sources.",
             items,
           }),
           "application/rss+xml",

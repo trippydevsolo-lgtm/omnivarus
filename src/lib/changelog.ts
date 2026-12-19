@@ -5,6 +5,11 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-19",
+    title: "FirstBlip is now Omnivarus",
+    body: "New name, same site: Omnivarus, the intelligence behind what's next. The address, data, calls, hit rates and your watchlists and follows all stay as they were. The open-source repo is now github.com/trippydevsolo-lgtm/omnivarus, and the old link forwards there.",
+  },
+  {
+    date: "2026-12-19",
     title: "Dossiers: a Translate button on descriptions",
     body: "A repo's description and its What it is summary now have a Translate button. Browsers with built-in on-device translation translate the text without it leaving your device. Other browsers get a link to Google Translate, with a note that opening it sends the text to Google. Translations are machine-made and are not saved.",
   },
@@ -36,7 +41,7 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-19",
     title: "Lighter look: fewer boxes, terminal-style readouts",
-    body: "Number tiles are now open readouts with a single rule instead of boxed grids, data tables lost their outer frame and filled header and use dashed row lines, and the four cards under What is FirstBlip are open columns. Colours are unchanged: true black, neon green, magenta only for breakouts.",
+    body: "Number tiles are now open readouts with a single rule instead of boxed grids, data tables lost their outer frame and filled header and use dashed row lines, and the four cards under What is Omnivarus are open columns. Colours are unchanged: true black, neon green, magenta only for breakouts.",
   },
   {
     date: "2026-12-19",
@@ -51,12 +56,12 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-19",
     title: "Faster first load",
-    body: "Fonts are now served from FirstBlip itself instead of Google Fonts, the home page background image is about a sixth of its old size, and the radar loads only when you scroll near it, with its space held so the page does not jump.",
+    body: "Fonts are now served from Omnivarus itself instead of Google Fonts, the home page background image is about a sixth of its old size, and the radar loads only when you scroll near it, with its space held so the page does not jump.",
   },
   {
     date: "2026-12-18",
     title: "A live dossier at the top of the home page",
-    body: "The home page now opens with a live mini-dossier of the loudest blip next to the search box: its momentum, 24-hour growth, stars, language, license and malware check, a star line from its recent readings, three plain reasons it is on top (built only from what FirstBlip has measured) and buttons to open the full dossier, watch it or add it to compare. The radar moved into its own chapter, Live radar, just below, with its sector filters, List and Freeze controls unchanged.",
+    body: "The home page now opens with a live mini-dossier of the loudest blip next to the search box: its momentum, 24-hour growth, stars, language, license and malware check, a star line from its recent readings, three plain reasons it is on top (built only from what Omnivarus has measured) and buttons to open the full dossier, watch it or add it to compare. The radar moved into its own chapter, Live radar, just below, with its sector filters, List and Freeze controls unchanged.",
   },
   {
     date: "2026-12-18",
@@ -121,12 +126,12 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-18",
     title: "Sitemap, RSS feeds and installable app",
-    body: "A sitemap for search engines, RSS feeds for the changelog and for calls, and FirstBlip can now be installed as an app on phones and desktops. The app keeps no data offline; numbers always load live.",
+    body: "A sitemap for search engines, RSS feeds for the changelog and for calls, and Omnivarus can now be installed as an app on phones and desktops. The app keeps no data offline; numbers always load live.",
   },
   {
     date: "2026-12-18",
     title: "Changelog and takedown page",
-    body: "This page, plus a takedown and corrections page for repo owners and anyone named in FirstBlip content.",
+    body: "This page, plus a takedown and corrections page for repo owners and anyone named in Omnivarus content.",
   },
   {
     date: "2026-12-18",
@@ -180,7 +185,7 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
   },
   {
     date: "2026-12-14",
-    title: "FirstBlip goes live",
+    title: "Omnivarus goes live",
     body: "The radar, Screener, dossiers, sectors, post-quantum scanner, community rooms and watchlists.",
   },
 ];
@@ -194,7 +199,7 @@ export const METHOD_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-19",
     title: "Watch counts and signal totals: what is counted",
-    body: "FirstBlip can now report two public totals per repo: how many signed-in members have it on their watchlist, and 7-day counts for each of the five community signals. Watchlists kept on a device while signed out are never counted. Only totals are returned, never who watched or voted, and these numbers never feed Early Signal, Called it or Breakout. The Screener does not show them yet.",
+    body: "Omnivarus can now report two public totals per repo: how many signed-in members have it on their watchlist, and 7-day counts for each of the five community signals. Watchlists kept on a device while signed out are never counted. Only totals are returned, never who watched or voted, and these numbers never feed Early Signal, Called it or Breakout. The Screener does not show them yet.",
   },
   {
     date: "2026-12-19",
@@ -204,12 +209,12 @@ export const METHOD_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-19",
     title: "New data source: OpenSSF Scorecard",
-    body: "Dossiers read OpenSSF Scorecard's free public API live and cache the answer for up to six hours; nothing is stored. Checks read Pass at 8+, Partial at 4-7, Missing at 0-3 and Not decided at -1; readings older than 30 days are marked. Scorecard grades are shown beside FirstBlip's numbers and do not change momentum, Early Signal, Called it or Q-Day scores.",
+    body: "Dossiers read OpenSSF Scorecard's free public API live and cache the answer for up to six hours; nothing is stored. Checks read Pass at 8+, Partial at 4-7, Missing at 0-3 and Not decided at -1; readings older than 30 days are marked. Scorecard grades are shown beside Omnivarus's numbers and do not change momentum, Early Signal, Called it or Q-Day scores.",
   },
   {
     date: "2026-12-19",
     title: "Post-quantum evidence levels",
-    body: "Post-quantum findings now carry an evidence level. Mentioned: ML-KEM, ML-DSA, Kyber or Dilithium appear in the repo's files. Implemented: the repo depends on a known post-quantum library. Verified and Adopted stay empty until FirstBlip has an independent test source and a measure of ecosystem use. The score formula is unchanged.",
+    body: "Post-quantum findings now carry an evidence level. Mentioned: ML-KEM, ML-DSA, Kyber or Dilithium appear in the repo's files. Implemented: the repo depends on a known post-quantum library. Verified and Adopted stay empty until Omnivarus has an independent test source and a measure of ecosystem use. The score formula is unchanged.",
   },
   {
     date: "2026-12-19",
@@ -224,7 +229,7 @@ export const METHOD_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-19",
     title: "Fonts no longer loaded from Google",
-    body: "The site's fonts are served from FirstBlip, so opening a page no longer sends a request to Google Fonts. The Privacy and Cookies pages say so.",
+    body: "The site's fonts are served from Omnivarus, so opening a page no longer sends a request to Google Fonts. The Privacy and Cookies pages say so.",
   },
   {
     date: "2026-12-18",
@@ -268,8 +273,8 @@ export const METHOD_CHANGES: ChangeEntry[] = [
   },
   {
     date: "2026-12-14",
-    title: "Followers trending counts FirstBlip follows",
-    body: "Ranking uses follows made on FirstBlip while signed in. GitHub follower counts are shown separately and labelled.",
+    title: "Followers trending counts Omnivarus follows",
+    body: "Ranking uses follows made on Omnivarus while signed in. GitHub follower counts are shown separately and labelled.",
   },
   {
     date: "2026-12-14",
@@ -279,6 +284,6 @@ export const METHOD_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-14",
     title: "Breakout needs measured growth",
-    body: "The Breakout label counts only windows FirstBlip measured itself. Estimates cap a repo at Climbing.",
+    body: "The Breakout label counts only windows Omnivarus measured itself. Estimates cap a repo at Climbing.",
   },
 ];

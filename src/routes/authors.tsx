@@ -31,13 +31,13 @@ export const Route = createFileRoute("/authors")({
   },
   head: () => ({
     meta: [
-      { title: "Builders — FirstBlip" },
+      { title: "Builders — Omnivarus" },
       {
         name: "description",
         content:
           "The people and organisations whose open-source repositories carry the most momentum right now.",
       },
-      { property: "og:title", content: "Builders — FirstBlip" },
+      { property: "og:title", content: "Builders — Omnivarus" },
       {
         property: "og:description",
         content: "Builders ranked by the combined momentum of their repositories.",
@@ -169,7 +169,7 @@ function Authors() {
             >
               {builders.moves.length === 0 ? (
                 <StateBox kind="warming">
-                  Warming up. Moves show here as FirstBlip reads each repo's recent commits, a few
+                  Warming up. Moves show here as Omnivarus reads each repo's recent commits, a few
                   repos every hour.
                 </StateBox>
               ) : (

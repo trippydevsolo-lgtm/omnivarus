@@ -124,7 +124,7 @@ export function layoutGraph(
 export type FollowTotal = { login: string; follows: number; recent: number };
 
 /**
- * Followers trending counts follows made on FirstBlip, never GitHub followers.
+ * Followers trending counts follows made on Omnivarus, never GitHub followers.
  * Ranked by follows gained in the last 7 days, then by total; builders nobody follows are left out.
  */
 export function followTrend(rows: FollowTotal[]) {
@@ -159,8 +159,8 @@ export function momentumShare(momentum: number, top: number): number | null {
 export function builderShareText(login: string, repos: number, topRepo: string | null): string {
   const count = `${repos} tracked ${repos === 1 ? "repo" : "repos"}`;
   return topRepo
-    ? `${login} on FirstBlip: ${count}, loudest is ${topRepo}.`
-    : `${login} on FirstBlip: ${count}.`;
+    ? `${login} on Omnivarus: ${count}, loudest is ${topRepo}.`
+    : `${login} on Omnivarus: ${count}.`;
 }
 
 /**
