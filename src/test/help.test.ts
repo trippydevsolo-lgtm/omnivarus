@@ -27,6 +27,8 @@ const ANCHORS = [
   "supply-chain",
   "agent-security",
   "identity-passkeys",
+  "build-integrity",
+  "secrets-hygiene",
   "translate",
   "community",
   "moved-repos",

@@ -125,6 +125,16 @@ export const GLOSSARY = {
     body: "A free, automated grade from the Open Source Security Foundation for how a project protects its supply chain: CI workflows, pinned dependencies, signed releases, branch protection and more, each scored 0 to 10. Omnivarus shows it as read and never folds it into its own scores.",
     anchor: "supply-chain",
   },
+  buildIntegrity: {
+    title: "CI/CD and build integrity",
+    body: "Evidence from a repo's public GitHub Actions workflows: token permissions, actions pinned to a commit, safe handling of fork pull requests and untrusted text, signed releases or build provenance, and short-lived cloud identity (OIDC) instead of stored keys. Pattern to review is a known risky pattern, not a confirmed vulnerability. It never changes a score.",
+    anchor: "build-integrity",
+  },
+  secretsHygiene: {
+    title: "Secrets hygiene",
+    body: "Thin public evidence of how a repo keeps secrets out of git: a secret scanner in CI or pre-commit, .env kept out by .gitignore, and whether files whose names often hold secrets are committed (names only, never opened, paths not shown). GitHub's own secret-scanning alerts are private, so this is not a leak check. It never changes a score.",
+    anchor: "secrets-hygiene",
+  },
   agentSecurity: {
     title: "AI and agent security",
     body: "For repos that build AI agents or MCP servers: six safeguards (tool permissions, sandboxing, prompt-injection defence, audit trail, agent identity, human approval), each Mentioned when the README names it or Implemented when a known library is a dependency. Nothing is marked Verified, because Omnivarus does not test agents. It never changes a score.",

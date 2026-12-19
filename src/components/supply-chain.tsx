@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { ArrowUpRight, Check, CircleHelp, Minus, X } from "lucide-react";
 
-import { Panel, StateBox, Tile, TileGrid } from "@/components/kit";
+import { NoEvidenceNote, Panel, StateBox, Tile, TileGrid } from "@/components/kit";
 import {
   daysOld,
   isStale,
@@ -13,7 +13,7 @@ import {
 import { getScorecard } from "@/lib/scorecard.functions";
 
 const ICON = { pass: Check, partial: Minus, fail: X, unknown: CircleHelp } as const;
-const WORD = { pass: "Pass", partial: "Partial", fail: "Missing", unknown: "Not decided" } as const;
+const WORD = { pass: "Pass", partial: "Partial", fail: "Not met", unknown: "Not decided" } as const;
 
 function Row({ c }: { c: CheckView }) {
   const Icon = ICON[c.state];
@@ -96,6 +96,12 @@ export function SupplyChainPanel({ owner, name }: { owner: string; name: string 
               <Row key={c.name} c={c} />
             ))}
           </ul>
+          {supplyChecks(data).some((c) => c.state === "fail") ? (
+            <NoEvidenceNote>
+              Not met means Scorecard's automated check didn't find the practice in public repo
+              settings and files. It is not a vulnerability finding.
+            </NoEvidenceNote>
+          ) : null}
           <a
             href={viewerUrl(data.filedUnder ?? full)}
             target="_blank"

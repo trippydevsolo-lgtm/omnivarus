@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Check, Minus, X } from "lucide-react";
 
-import { Panel, StateBox } from "@/components/kit";
+import { NoEvidenceNote, Panel, StateBox } from "@/components/kit";
 import { PASSKEY_STEPS, PASSKEY_WORD, type PasskeyView } from "@/lib/passkeys";
 import { getPasskeys } from "@/lib/passkeys.functions";
 
@@ -66,7 +66,7 @@ export function IdentityPasskeysPanel({ owner, name }: { owner: string; name: st
                   ? "No independent test yet"
                   : step.id === "adopted"
                     ? "Not measured yet"
-                    : "Not found";
+                    : "No evidence found";
               return (
                 <li key={step.id} className="bg-background p-3" title={step.rule}>
                   <p className="label-mono text-muted-foreground">
@@ -102,6 +102,7 @@ export function IdentityPasskeysPanel({ owner, name }: { owner: string; name: st
               No README found, so Mentioned could only be checked from topics.
             </p>
           ) : null}
+          {data.result.methods.some((m) => m.level === "none") ? <NoEvidenceNote /> : null}
         </>
       )}
     </Panel>

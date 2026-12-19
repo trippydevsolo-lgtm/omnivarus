@@ -210,6 +210,26 @@ export function Panel({
   );
 }
 
+/** The one line every evidence panel shows: absence of evidence is not a finding. */
+export const NO_EVIDENCE_LINE =
+  "No evidence found means Omnivarus didn't see it in the public sources it reads. It is not a vulnerability finding, and the safeguard may exist where Omnivarus doesn't look.";
+
+export function NoEvidenceNote({
+  className,
+  children,
+}: {
+  className?: string;
+  children?: ReactNode;
+}) {
+  return (
+    <p
+      className={cn("mt-3 border-l-2 border-border pl-3 text-xs text-muted-foreground", className)}
+    >
+      {children ?? NO_EVIDENCE_LINE}
+    </p>
+  );
+}
+
 /** Empty, loading, warming-up and error messages: one look everywhere. */
 export function StateBox({
   kind = "empty",

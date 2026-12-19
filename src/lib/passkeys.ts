@@ -182,7 +182,7 @@ export function passkeyEvidence(input: PasskeyInput): PasskeyEvidence {
 }
 
 export const PASSKEY_WORD: Record<PasskeyLevel, string> = {
-  none: "Not found",
+  none: "No evidence found",
   mentioned: "Mentioned",
   implemented: "Implemented",
 };

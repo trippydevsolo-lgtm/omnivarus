@@ -302,7 +302,7 @@ export function agentSecurity(input: AgentSecInput): AgentSec {
 }
 
 export const SAFEGUARD_WORD = {
-  none: "Not found",
+  none: "No evidence found",
   mentioned: "Mentioned",
   implemented: "Implemented",
 } as const;

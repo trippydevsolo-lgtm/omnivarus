@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Check, Minus, X } from "lucide-react";
 
-import { Panel, StateBox, Tile, TileGrid } from "@/components/kit";
+import { NoEvidenceNote, Panel, StateBox, Tile, TileGrid } from "@/components/kit";
 import { evidenceCount, SAFEGUARD_WORD, type SafeguardView } from "@/lib/agentsec";
 import { getAgentSecurity } from "@/lib/agentsec.functions";
 
@@ -108,6 +108,13 @@ export function AgentSecurityPanel({ owner, name }: { owner: string; name: strin
             <p className="label-mono mt-3 text-warn">
               No README found, so Mentioned could not be checked.
             </p>
+          ) : null}
+          {data.result.safeguards.some((s) => s.level === "none") ? (
+            <NoEvidenceNote>
+              No evidence found means Omnivarus didn't see it in the dependency list, README or
+              topics. It is not a vulnerability finding: the safeguard may be built by hand or
+              documented elsewhere. The count is evidence seen, not a risk score.
+            </NoEvidenceNote>
           ) : null}
         </>
       )}

@@ -135,13 +135,31 @@ export const FAQ: HelpEntry[] = [
   },
   {
     q: "What does the AI and agent security panel check?",
-    a: "If a repo uses an agent framework or MCP SDK (or has topics like mcp-server), Omnivarus lists six safeguards: tool permissions, sandboxing, prompt-injection defence, audit trail, agent identity and human approval. Mentioned means the README names it. Implemented means a known library for it is a dependency. It does not read source code or test the agent, so nothing is Verified, and a safeguard that is Not found may still exist.",
+    a: "If a repo uses an agent framework or MCP SDK (or has topics like mcp-server), Omnivarus lists six safeguards: tool permissions, sandboxing, prompt-injection defence, audit trail, agent identity and human approval. Mentioned means the README names it. Implemented means a known library for it is a dependency. It does not read source code or test the agent, so nothing is Verified, and No evidence found is not a vulnerability: the safeguard may still exist where Omnivarus does not look. 0 of 6 counts evidence, not risk.",
+    anchor: "agent-security",
+    pages: ["/repo"],
+  },
+  {
+    q: "What does the CI/CD and build integrity panel check?",
+    a: "It reads a repo's public GitHub Actions workflow files and recent release file names for five things: token permissions, third-party actions pinned to a commit, fork pull requests run with secrets, untrusted text pasted into scripts, and signed releases or provenance, plus whether deploys use short-lived cloud identity (OIDC) or stored keys. Pattern to review is a known risky pattern, not a confirmed vulnerability. It can't see repo settings or cloud accounts.",
+    anchor: "build-integrity",
+    pages: ["/repo"],
+  },
+  {
+    q: "Does the Secrets hygiene panel mean a repo leaked a secret?",
+    a: "No. GitHub's secret-scanning alerts are private, so Omnivarus only sees file names, workflow files, .gitignore and pre-commit config. It counts files whose names often hold secrets, such as .env, but never opens them or shows their paths, and the file may hold placeholders. No evidence found means it didn't see a scanner or rule, not that secrets leaked.",
+    anchor: "secrets-hygiene",
+    pages: ["/repo"],
+  },
+  {
+    q: "Does 0 of 6 or No evidence found mean a repo is vulnerable?",
+    a: "No. On every evidence panel, No evidence found means Omnivarus didn't see that safeguard in the public sources it reads. It may be built by hand or documented somewhere Omnivarus doesn't look. Counts like 0 of 6 count evidence seen, not risk, and none of these panels changes a score.",
     anchor: "agent-security",
     pages: ["/repo"],
   },
   {
     q: "What does the Identity and passkeys panel check?",
-    a: "Whether a repo shows evidence of passkeys, WebAuthn, hardware security keys or a phishing-resistant sign-in service. Mentioned means the README or topics name them. Implemented means a known library for it is a dependency. Omnivarus does not read source code or test sign-in, so Verified and Adopted stay empty, and Not found is not a fault: most repos have no sign-in of their own.",
+    a: "Whether a repo shows evidence of passkeys, WebAuthn, hardware security keys or a phishing-resistant sign-in service. Mentioned means the README or topics name them. Implemented means a known library for it is a dependency. Omnivarus does not read source code or test sign-in, so Verified and Adopted stay empty, and No evidence found is not a fault: most repos have no sign-in of their own.",
     anchor: "identity-passkeys",
     pages: ["/repo"],
   },

@@ -5,6 +5,11 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-19",
+    title: "Dossiers: CI/CD and build integrity, and Secrets hygiene panels",
+    body: "Two new panels under People & risk. CI/CD and build integrity reads a repo's public GitHub Actions workflows for token permissions, actions pinned to a commit, fork pull requests run with secrets, untrusted text in scripts, and signed releases or provenance, plus whether deploys use short-lived cloud identity (OIDC) or stored keys. Secrets hygiene shows whether a secret scanner runs, whether .env files are kept out, and how many files with secret-prone names are committed, without opening them or showing paths. Across all evidence panels, Not found now reads No evidence found, with a line saying it is not a vulnerability finding, and Scorecard's Missing now reads Not met.",
+  },
+  {
+    date: "2026-12-19",
     title: "Live updates, a Build with us chapter and a cookie notice",
     body: "Pages now update by themselves: when new readings land or someone votes, watches, posts or upvotes, open pages reload those numbers over a websocket, and the status strip says Updated just now. Nothing about anyone travels on it. The home page has a new Build with us chapter with the GitHub repo, its contributors and six ways to help. First-time visitors get a short notice that Omnivarus uses no tracking cookies, with links to the Cookie policy and Privacy policy.",
   },
@@ -226,6 +231,11 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 ];
 
 export const METHOD_CHANGES: ChangeEntry[] = [
+  {
+    date: "2026-12-19",
+    title: "CI/CD, cloud identity and secrets hygiene: evidence rules",
+    body: "New dossier readings from the default-branch file list, up to 25 workflow files, the file names on the three latest releases, .gitignore and .pre-commit-config.yaml, read live, cached up to six hours, never stored and never part of a score. Token permissions: every workflow declares them (top level or every job); write-all is a pattern to review. Pinned actions: third-party actions pinned to a 40-character commit. Fork pull requests: pull_request_target with a checkout of the pull request head is a pattern to review. Untrusted text: PR, issue, comment, commit-message or branch-name expressions inside run steps are a pattern to review. Provenance: signature or attestation files on releases, or a known signing step. Cloud identity: OIDC logins versus named long-lived key secrets. Secrets: a known scanner in CI or pre-commit, .env in .gitignore plus a .env.example, and counts of secret-prone file names outside test and example folders. Evidence wording: Not found is now No evidence found on the AI and agent security and Identity and passkeys panels, and Scorecard's Missing band is now Not met; the rules behind them are unchanged.",
+  },
   {
     date: "2026-12-19",
     title: "Post-quantum score: PQC-ready needs broad post-quantum use",
