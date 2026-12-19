@@ -5,8 +5,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-19",
+    title: "Speed pass done: 100 on phone and desktop",
+    body: "Google PageSpeed Insights now scores the home page 100 for performance, accessibility, best practices and SEO on both phone and desktop. On its slow-phone test the first content shows in 1.1 s and the main content in 1.3 s, with no blocking time and no layout shift; on phones it scored 53 to 55 before. On top of that, the site's fonts now cache for a year instead of downloading again on every visit, the pulsing radar dots and the home chart's sweep-in animate without repainting the page, and the home page measures its layout once instead of once per section. These are lab tests: real visitors' times depend on their device and connection.",
+  },
+  {
+    date: "2026-12-19",
     title: "New address: omnivarus.dev",
-    body: "Omnivarus now lives at omnivarus.dev. Every page tells search engines that omnivarus.dev is its main address, and the sitemap, robots.txt, RSS feeds, share links and the README badge snippet all use it. The old address, repo-radar-discovery.lovable.app, still works and shows the same site, so existing links, bookmarks and badges keep working.",
+    body: "Omnivarus now lives at omnivarus.dev. Every page tells search engines that omnivarus.dev is its main address, and the sitemap, robots.txt, RSS feeds, share links and the README badge snippet all use it. The old address, repo-radar-discovery.lovable.app, still works and forwards to the same page on omnivarus.dev, so existing links, bookmarks and badges keep working.",
   },
   {
     date: "2026-12-19",

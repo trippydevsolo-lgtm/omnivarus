@@ -35,12 +35,21 @@ export function CountUp({ value, duration = 900 }: { value: number; duration?: n
   useEffect(() => {
     const el = ref.current;
     if (!el || reduced() || !canObserve()) return;
-    const r = el.getBoundingClientRect();
-    if (r.top < window.innerHeight && r.bottom > 0) return;
-    setShown(0);
+    // The observer's first report says whether the number starts on screen, without measuring
+    // layout here: on screen it stays as is, below the fold it resets to 0 and counts up later.
+    let first = true;
     let raf = 0;
     const io = new IntersectionObserver(
       ([e]) => {
+        if (first) {
+          first = false;
+          if (e?.isIntersecting) {
+            io.disconnect();
+            return;
+          }
+          setShown(0);
+          return;
+        }
         if (!e?.isIntersecting) return;
         io.disconnect();
         const t0 = performance.now();

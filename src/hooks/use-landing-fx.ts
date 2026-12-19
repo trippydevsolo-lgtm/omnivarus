@@ -25,12 +25,17 @@ export function useLandingFx() {
       },
       { rootMargin: "0px 0px -12% 0px" },
     );
-    for (const el of els) {
+    // Read every position first, then write: mixing reads and writes in one loop makes the
+    // browser recalculate layout once per section (a "forced reflow").
+    const vh = window.innerHeight;
+    const onScreen = els.map((el) => {
       const r = el.getBoundingClientRect();
-      const onScreen = r.top < window.innerHeight && r.bottom > 0;
-      el.setAttribute("data-shown", onScreen ? "static" : "false");
-      if (!onScreen) io.observe(el);
-    }
+      return r.top < vh && r.bottom > 0;
+    });
+    els.forEach((el, i) => {
+      el.setAttribute("data-shown", onScreen[i] ? "static" : "false");
+      if (!onScreen[i]) io.observe(el);
+    });
 
     let offMove = () => {};
     if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {

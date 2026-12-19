@@ -27,6 +27,8 @@ import { uploadLocalFollows } from "@/hooks/use-follows";
 import { uploadLocalWatchlist } from "@/hooks/use-watchlist";
 import { supabase } from "@/integrations/supabase/client";
 import { setSessionUser } from "@/lib/session";
+import spaceGroteskFont from "@/assets/fonts/space-grotesk.woff2?url";
+import unboundedFont from "@/assets/fonts/unbounded.woff2?url";
 
 function NotFoundComponent() {
   return (
@@ -138,19 +140,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         title: "Omnivarus: Called it",
         href: "/feeds/calls.xml",
       },
-      // Fonts are self-hosted (public/fonts, declared in styles.css); preload the two used above the fold.
+      // Fonts are self-hosted (src/assets/fonts, declared in styles.css, hashed so they cache for a year); preload the two used above the fold.
       {
         rel: "preload",
         as: "font",
         type: "font/woff2",
-        href: "/fonts/unbounded.woff2",
+        href: unboundedFont,
         crossOrigin: "anonymous",
       },
       {
         rel: "preload",
         as: "font",
         type: "font/woff2",
-        href: "/fonts/space-grotesk.woff2",
+        href: spaceGroteskFont,
         crossOrigin: "anonymous",
       },
     ],

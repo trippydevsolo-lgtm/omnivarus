@@ -86,7 +86,7 @@ export function HeroDossier({ repo }: { repo: RepoRow }) {
           <svg
             viewBox="0 0 400 90"
             preserveAspectRatio="none"
-            className="mt-2 h-24 w-full"
+            className="hero-chart mt-2 h-24 w-full"
             role="img"
             aria-label={`Stars over recent readings: ${Math.min(...(repo.spark ?? [])).toLocaleString("en-US")} to ${Math.max(...(repo.spark ?? [])).toLocaleString("en-US")}`}
           >
@@ -97,7 +97,6 @@ export function HeroDossier({ repo }: { repo: RepoRow }) {
               fill="none"
               stroke={hot ? "var(--hot)" : "var(--signal)"}
               strokeWidth="2"
-              className="hero-line"
               pathLength={1}
             />
           </svg>

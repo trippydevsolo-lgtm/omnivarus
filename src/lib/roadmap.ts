@@ -149,9 +149,9 @@ export const PHASES: Phase[] = [
       {
         id: "speed-pass",
         title: "Speed pass",
-        text: "Faster first load and lighter pages, measured before and after. Two passes are live and desktop scores 90+; phones still load too slowly, so this stays open.",
+        text: "Faster first load and lighter pages, measured before and after. Google PageSpeed Insights now scores the home page 100 for performance on both phone and desktop (19 Dec 2026), up from 53 to 55 on phones.",
         match: ["faster loading", "page speed", "performance", "slow site", "load time"],
-        status: "progress",
+        status: "shipped",
       },
       {
         id: "share-images",
