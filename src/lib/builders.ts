@@ -1,3 +1,4 @@
+import { isAdult } from "./adult";
 // Builder rules: who counts as rising, what counts as a builder move, a builder's call record,
 // and the layout of the builder graph. Pure; the server feeds it stored rows.
 import { HIT_30D, HIT_7D, NOTABLE_FOLLOWERS, callOutcome } from "./early";
@@ -160,4 +161,17 @@ export function builderShareText(login: string, repos: number, topRepo: string |
   return topRepo
     ? `${login} on FirstBlip: ${count}, loudest is ${topRepo}.`
     : `${login} on FirstBlip: ${count}.`;
+}
+
+/**
+ * A repo the Builders lists may use: not flagged by the malware guard and not adult content.
+ * The same exclusion as the Screener; the SQL side is the `repos_listed` view.
+ */
+export function isListedRepo(repo: {
+  full_name: string;
+  description: string | null;
+  topics: string[] | null;
+  flagged: boolean;
+}): boolean {
+  return !repo.flagged && !isAdult(repo);
 }

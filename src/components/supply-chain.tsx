@@ -79,6 +79,13 @@ export function SupplyChainPanel({ owner, name }: { owner: string; name: string 
             />
             <Tile label={`Scanned ${data.date}`} value={`${daysOld(data.date)}d ago`} />
           </TileGrid>
+          {data.filedUnder ? (
+            <p className="mt-3 text-sm text-muted-foreground">
+              Scorecard reading filed under the previous name{" "}
+              <span className="font-mono text-foreground">{data.filedUnder}</span>. GitHub confirms
+              it is the same repository.
+            </p>
+          ) : null}
           {isStale(data.date) ? (
             <p className="label-mono mt-3 text-warn">
               Older than 30 days: the repo may have changed since.
@@ -90,7 +97,7 @@ export function SupplyChainPanel({ owner, name }: { owner: string; name: string 
             ))}
           </ul>
           <a
-            href={viewerUrl(full)}
+            href={viewerUrl(data.filedUnder ?? full)}
             target="_blank"
             rel="noreferrer"
             className="btn-ghost mt-4 gap-2"

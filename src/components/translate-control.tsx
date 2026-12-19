@@ -1,0 +1,134 @@
+import { Link } from "@tanstack/react-router";
+import { ArrowUpRight, Languages } from "lucide-react";
+import { useState } from "react";
+
+import {
+  googleTranslateUrl,
+  languageName,
+  pickDetected,
+  targetLanguage,
+  translatePlan,
+} from "@/lib/translate";
+
+// Browser built-ins that only some browsers have; checked at click time, never during render.
+type Detector = {
+  detect(text: string): Promise<{ detectedLanguage?: string; confidence?: number }[]>;
+};
+type Pair = { sourceLanguage: string; targetLanguage: string };
+type BrowserAI = {
+  LanguageDetector?: { create(): Promise<Detector> };
+  Translator?: {
+    availability(p: Pair): Promise<string>;
+    create(p: Pair): Promise<{ translate(text: string): Promise<string> }>;
+  };
+};
+
+type State =
+  | { kind: "idle" }
+  | { kind: "busy" }
+  | { kind: "same"; lang: string }
+  | { kind: "done"; text: string; from: string; to: string }
+  | { kind: "google"; url: string; to: string };
+
+/** Translate one piece of dossier text: on this device where the browser can, else a Google link. */
+export function TranslateControl({ text, what }: { text: string; what: string }) {
+  const [state, setState] = useState<State>({ kind: "idle" });
+
+  async function run() {
+    setState({ kind: "busy" });
+    const ai = globalThis as unknown as BrowserAI;
+    const target = targetLanguage(navigator.languages);
+    let source: string | null = null;
+    try {
+      if (ai.LanguageDetector)
+        source = pickDetected(await (await ai.LanguageDetector.create()).detect(text));
+    } catch {
+      source = null;
+    }
+    let canTranslate = false;
+    const pair = { sourceLanguage: source ?? "", targetLanguage: target };
+    try {
+      if (source && ai.Translator) {
+        canTranslate = (await ai.Translator.availability(pair)) !== "unavailable";
+      }
+    } catch {
+      canTranslate = false;
+    }
+    const plan = translatePlan({ source, target, canTranslate });
+    if (plan === "same") return setState({ kind: "same", lang: target });
+    if (plan === "device" && ai.Translator) {
+      try {
+        const out = await (await ai.Translator.create(pair)).translate(text);
+        if (out.trim()) return setState({ kind: "done", text: out, from: source!, to: target });
+      } catch {
+        // Fall through to the link.
+      }
+    }
+    setState({ kind: "google", url: googleTranslateUrl(text, target), to: target });
+  }
+
+  const name = (code: string) =>
+    languageName(code, typeof navigator === "undefined" ? "en" : navigator.language);
+
+  return (
+    <div className="mt-2">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        {state.kind === "done" ? (
+          <button type="button" className="chip" onClick={() => setState({ kind: "idle" })}>
+            Hide translation
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="chip gap-1.5"
+            onClick={() => void run()}
+            disabled={state.kind === "busy"}
+            aria-label={`Translate ${what}`}
+          >
+            <Languages className="size-3.5" aria-hidden="true" />
+            {state.kind === "busy" ? "Translating…" : "Translate"}
+          </button>
+        )}
+        <Link
+          to="/docs"
+          hash="translate"
+          className="label-mono text-muted-foreground underline underline-offset-4 hover:text-foreground"
+        >
+          How this works / where the text goes
+        </Link>
+      </div>
+      <div aria-live="polite">
+        {state.kind === "busy" ? (
+          <p className="mt-2 text-xs text-muted-foreground">
+            Working in your browser. The first time, the browser may download a language pack.
+          </p>
+        ) : null}
+        {state.kind === "same" ? (
+          <p className="mt-2 text-xs text-muted-foreground">
+            Your browser reads this as {name(state.lang)} already, so there is nothing to translate.
+          </p>
+        ) : null}
+        {state.kind === "done" ? (
+          <div className="mt-2 border-l-2 border-signal pl-3">
+            <p className="break-words text-sm leading-relaxed text-foreground">{state.text}</p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Machine translation from {name(state.from)} to {name(state.to)}, made on this device
+              by your browser. Nothing was sent to FirstBlip or anyone else. It can be wrong.
+            </p>
+          </div>
+        ) : null}
+        {state.kind === "google" ? (
+          <div className="mt-2 text-xs text-muted-foreground">
+            <p>This browser can't translate this text on the device.</p>
+            <a href={state.url} target="_blank" rel="noreferrer" className="btn-ghost mt-2 gap-2">
+              Open in Google Translate ({name(state.to)}) <ArrowUpRight className="size-3.5" />
+            </a>
+            <p className="mt-2">
+              Opening that link sends this text to Google. Nothing is sent unless you open it.
+            </p>
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
+}

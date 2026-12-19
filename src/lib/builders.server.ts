@@ -1,11 +1,12 @@
 // Server-only: reads for builder profiles, rising builders, builder moves and the builder graph.
 // `repo_builders` is not readable from the browser, so these go through the admin client and return plain rows.
-import { hitRate, risingRatio, type FollowTotal } from "./builders";
+import { hitRate, isListedRepo, risingRatio, type FollowTotal } from "./builders";
 import { loadAuthor } from "./radar.server";
 
 const admin = async () => (await import("@/integrations/supabase/client.server")).supabaseAdmin;
 const LOGIN_RE = /^[A-Za-z0-9-]{1,39}$/;
 
+type HiddenFields = { flagged: boolean; description: string | null; topics: string[] | null };
 type RepoRef = { full_name: string; owner: string; name: string; stars: number; sector: string };
 type Profile = {
   followers: number | null;
@@ -63,7 +64,7 @@ type MoveRow = {
   followers: number | null;
   move: "started" | "joined";
   moved_at: string;
-  repos: RepoRef | null;
+  repos: (RepoRef & HiddenFields) | null;
 };
 
 export async function loadBuilders() {
@@ -72,10 +73,12 @@ export async function loadBuilders() {
     db.rpc("rising_builders", { max_rows: 60 }),
     db
       .from("repo_builders")
-      .select("login, followers, move, moved_at, repos(full_name, owner, name, stars, sector)")
+      .select(
+        "login, followers, move, moved_at, repos(full_name, owner, name, stars, sector, flagged, description, topics)",
+      )
       .not("move", "is", null)
       .order("moved_at", { ascending: false })
-      .limit(24),
+      .limit(80),
   ]);
   if (rising.error) console.error("Rising builders failed", rising.error.message);
   if (moves.error) console.error("Builder moves failed", moves.error.message);
@@ -86,19 +89,28 @@ export async function loadBuilders() {
         return ratio === null ? [] : [{ ...r, ratio }];
       })
       .slice(0, 12),
-    moves: ((moves.data as unknown as MoveRow[] | null) ?? []).flatMap((m) =>
-      m.repos
-        ? [
-            {
-              login: m.login,
-              followers: m.followers,
-              move: m.move,
-              moved_at: m.moved_at,
-              repo: m.repos,
-            },
-          ]
-        : [],
-    ),
+    // Same exclusion as the Screener: no flagged or adult-content repos in builder moves.
+    moves: ((moves.data as unknown as MoveRow[] | null) ?? [])
+      .flatMap((m) =>
+        m.repos && isListedRepo(m.repos)
+          ? [
+              {
+                login: m.login,
+                followers: m.followers,
+                move: m.move,
+                moved_at: m.moved_at,
+                repo: {
+                  full_name: m.repos.full_name,
+                  owner: m.repos.owner,
+                  name: m.repos.name,
+                  stars: m.repos.stars,
+                  sector: m.repos.sector,
+                },
+              },
+            ]
+          : [],
+      )
+      .slice(0, 24),
   };
 }
 

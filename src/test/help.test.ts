@@ -22,6 +22,8 @@ const ANCHORS = [
   "december-2026",
   "supply-chain",
   "agent-security",
+  "translate",
+  "community",
 ];
 
 describe("quick answers", () => {

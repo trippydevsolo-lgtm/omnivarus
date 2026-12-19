@@ -14,6 +14,30 @@ export type HelpEntry = {
 
 export const FAQ: HelpEntry[] = [
   {
+    q: "How does Translate on a dossier work, and where does the text go?",
+    a: "Where your browser can translate on the device, the text never leaves it. Otherwise the button offers a link to Google Translate, and the text is sent to Google only if you open that link. Translations are machine-made and can be wrong.",
+    anchor: "translate",
+    pages: ["/repo"],
+  },
+  {
+    q: "Why is a builder missing from the Builders page?",
+    a: "Builders are ranked only on repos the Screener shows by default. Repos flagged by the malware guard or matched by the adult-content filter are not counted, and a builder with no remaining repos drops off.",
+    anchor: "builders",
+    pages: ["/authors", "/author"],
+  },
+  {
+    q: "What does a repo's watch count include?",
+    a: "Only signed-in members who added the repo to their watchlist. Watchlists saved on a device while signed out are never counted, and nobody can see who is watching. Community signal totals cover the last 7 days.",
+    anchor: "community",
+    pages: ["/screener", "/watchlist"],
+  },
+  {
+    q: "Why does the Supply chain panel mention a previous repo name?",
+    a: "OpenSSF Scorecard still files that repo under an earlier name. FirstBlip uses the earlier name only when GitHub redirects it to the same repository, and says so in the panel.",
+    anchor: "supply-chain",
+    pages: ["/repo"],
+  },
+  {
     q: "Does the malware guard scan the code?",
     a: "Not yet. It checks wording, top-level file names on near-empty repos, activity spikes on new accounts, and known malicious dependencies (OSV). It does not read or run the source code.",
     anchor: "malware-guard",

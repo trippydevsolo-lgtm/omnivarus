@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 import { Breadcrumbs, PageHeader } from "@/components/kit";
 
-export const LEGAL_UPDATED = "14 December 2026";
+export const LEGAL_UPDATED = "19 December 2026";
 export const LEGAL_EMAIL = "trippydevsolo@gmail.com";
 const A = "text-signal underline underline-offset-4";
 

@@ -16,6 +16,7 @@ import { EarlyPanel } from "@/components/early-panel";
 import { StarChart } from "@/components/star-chart";
 import { AgentSecurityPanel } from "@/components/agent-security";
 import { SupplyChainPanel } from "@/components/supply-chain";
+import { TranslateControl } from "@/components/translate-control";
 import { repoQuery } from "@/lib/radar.queries";
 import {
   anomalies,
@@ -417,6 +418,9 @@ function RepoPage() {
           <p className="mt-4 max-w-3xl break-words text-muted-foreground">
             {repo.description ?? "No description provided."}
           </p>
+          {repo.description ? (
+            <TranslateControl text={repo.description} what="the description" />
+          ) : null}
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
             <SignalBadge repo={repo} />
             <SectorChip sector={repo.sector} />
@@ -654,10 +658,13 @@ function RepoPage() {
               note="Written from the stored readings and the project's README — a reading aid, not an endorsement or advice."
             >
               {about ? (
-                <p className="border border-border bg-surface p-4 text-sm leading-relaxed">
-                  <span className="label-mono mb-1 block text-signal">What it is</span>
-                  {about}
-                </p>
+                <div className="border border-border bg-surface p-4 text-sm leading-relaxed">
+                  <p>
+                    <span className="label-mono mb-1 block text-signal">What it is</span>
+                    {about}
+                  </p>
+                  <TranslateControl text={about} what="the What it is summary" />
+                </div>
               ) : null}
               {why.length === 0 ? (
                 <StateBox className="mt-3">

@@ -4,6 +4,7 @@ import {
   daysOld,
   isStale,
   parseScorecard,
+  previousNameCandidates,
   scorecardBand,
   SUPPLY_CHECKS,
   supplyChecks,
@@ -77,5 +78,25 @@ describe("OpenSSF Scorecard", () => {
     expect(viewerUrl("facebook/react")).toBe(
       "https://scorecard.dev/viewer/?uri=github.com/facebook/react",
     );
+  });
+});
+
+describe("previous-name candidates for Scorecard", () => {
+  it("finds facebook/react in React's older README, same name first", () => {
+    const readme =
+      "[![CI](https://github.com/facebook/react/actions/workflows/ci.yml/badge.svg)](https://github.com/facebook/react/actions) " +
+      "See https://github.com/react/react-old.git and https://github.com/reactjs/react.dev and https://github.com/react/react.";
+    expect(previousNameCandidates(readme, "react", "react")).toEqual([
+      "facebook/react",
+      "react/react-old",
+    ]);
+  });
+
+  it("never offers the current name or unrelated repos, and caps the list", () => {
+    expect(
+      previousNameCandidates("github.com/React/React github.com/vercel/next.js", "react", "react"),
+    ).toEqual([]);
+    const many = ["a", "b", "c", "d", "e"].map((o) => `github.com/${o}/react`).join(" ");
+    expect(previousNameCandidates(many, "react", "react")).toHaveLength(3);
   });
 });

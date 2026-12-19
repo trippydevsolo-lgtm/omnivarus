@@ -5,6 +5,16 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-19",
+    title: "Dossiers: a Translate button on descriptions",
+    body: "A repo's description and its What it is summary now have a Translate button. Browsers with built-in on-device translation translate the text without it leaving your device. Other browsers get a link to Google Translate, with a note that opening it sends the text to Google. Translations are machine-made and are not saved.",
+  },
+  {
+    date: "2026-12-19",
+    title: "Supply chain: readings filed under a repo's previous name",
+    body: "When OpenSSF Scorecard has no reading under a repo's current name, the Supply chain panel now looks for an earlier name linked in the repo's README, checks with GitHub that it redirects to the same repository, and shows that reading with a note such as \"filed under the previous name facebook/react\". If no earlier name is found, the panel still says there is no reading.",
+  },
+  {
+    date: "2026-12-19",
     title: "Dossiers: an AI and agent security panel",
     body: "Repos that build AI agents or MCP servers now get an AI and agent security panel under People & risk. It names the agent framework found and lists six safeguards (tool permissions, sandboxing, prompt-injection defence, audit trail, agent identity, human approval), each marked Implemented, Mentioned or Not found, plus whether the repo has a SECURITY.md. Other repos say the panel doesn't apply.",
   },
@@ -176,6 +186,16 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 ];
 
 export const METHOD_CHANGES: ChangeEntry[] = [
+  {
+    date: "2026-12-19",
+    title: "Builders: flagged and adult-content repos no longer count",
+    body: "The Builders ranking, rising builders, builder moves, the builder graph, builder profiles and Followers trending now leave out the repos the Screener hides by default: repos flagged by the malware guard and repos matched by the adult-content filter. A builder's repos, stars, momentum, top repo and top sector are counted from what remains, and a builder with nothing left drops off. Before this, adult promo accounts could rank near the top of Builders.",
+  },
+  {
+    date: "2026-12-19",
+    title: "Watch counts and signal totals: what is counted",
+    body: "FirstBlip can now report two public totals per repo: how many signed-in members have it on their watchlist, and 7-day counts for each of the five community signals. Watchlists kept on a device while signed out are never counted. Only totals are returned, never who watched or voted, and these numbers never feed Early Signal, Called it or Breakout. The Screener does not show them yet.",
+  },
   {
     date: "2026-12-19",
     title: "New rules: AI and agent security evidence",

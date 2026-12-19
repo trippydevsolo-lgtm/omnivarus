@@ -136,6 +136,7 @@ const SECTIONS: {
     title: "Community",
     body: [
       "Every repository has a discussion and every sector has a room. Anyone can read; posting needs a sign-in, and you can delete your own posts. Community signals (Boost, Used in prod, Side project, Great docs, Setup friction) are self-reported by signed-in visitors — one per repository and kind per day, ten a day — and are shown as 7-day totals. They are opinions, never mixed into momentum.",
+      "Watch counts and signal totals: FirstBlip can report two public totals per repository. The watch count is the number of signed-in members who have that repo on their watchlist; watchlists saved on a device while signed out stay on that device and are never counted, so the real number of people watching is higher. Signal totals are 7-day counts for each of the five community signals. Both are totals only: nobody can see who watched or voted. They are display numbers and never feed Early Signal, Called it or the Breakout label. The Screener does not show them yet.",
       "The Community page shows a live pulse: posts, people posting and active rooms in the last 24 hours, the busiest rooms and when each sector room last had a post. These are counted in your browser from the latest 200 posts, so on a busy day they can undercount. A post can be up to 1,000 characters, and deleting your own post asks you to confirm first.",
     ],
   },
@@ -193,6 +194,16 @@ const SECTIONS: {
     ],
   },
   {
+    id: "translate",
+    title: "Translate on a dossier",
+    body: [
+      "A repository's description and its \"What it is\" summary each have a Translate button. It translates into your browser's first language.",
+      "Where the browser has built-in language detection and on-device translation (recent Chrome and Edge on desktop, at the time of writing), the text is translated inside your browser. FirstBlip's servers are not involved and nothing is sent anywhere, though the browser may download a language pack the first time. If the browser reads the text as already being in your language, it says so and does nothing.",
+      "In every other browser, or for a language pair the browser cannot handle, the button shows a link to Google Translate instead. Opening that link sends the text to Google, under Google's own terms; nothing is sent unless you open it. Text over 1,500 characters is cut for the link.",
+      "What it does not do: translations are machine-made and can be wrong, they are not saved, and only these two pieces of text are covered. Menus, labels, READMEs and discussions are not translated; a multilingual site is a separate idea on the Roadmap.",
+    ],
+  },
+  {
     id: "faq",
     title: "Quick answers",
     body: [],
@@ -232,6 +243,7 @@ const SECTIONS: {
       "The builder graph links builders to the repos they committed to in the last 90 days. FirstBlip reads commits for a few repos every hour, so the graph fills in over days.",
       "Followers trending is a tab on the Builders page. It ranks builders by follows made on FirstBlip while signed in: new follows in the last 7 days first, then total follows. Only totals are shown, never who follows whom. A builder's GitHub follower count is a separate number, shown on their page and labelled GitHub followers.",
       "The Builders page has a Table view and a Cards view (phones always show cards). A card's \"vs top 10%\" bar is that builder's combined momentum as a percent of the top-10% mark on the same list (the 90th percentile), capped at 100%, so the top 10% all show a full bar. FirstBlip uses that mark rather than #1 so one runaway repo can't shrink every other bar to nothing. It compares positions on this list only: it is not a quality score, and it moves every hour as readings change.",
+      "What the Builders lists leave out: the same repos the Screener hides by default. A repo flagged by the malware guard (#malware-guard) or matched by the adult-content filter (#adult-content) is not counted in a builder's repos, stars, momentum, top repo or top sector, and is left out of rising builders, builder moves, the builder graph and a builder's contributions and collaborators. A builder with no remaining repos drops off the ranking, and off Followers trending too. These are the same wording and topic rules as the Screener, so they can miss things and can be wrong; they are filters, not safety ratings.",
     ],
   },
   {
@@ -285,6 +297,7 @@ const SECTIONS: {
     title: "Supply chain: OpenSSF Scorecard",
     body: [
       "The People & risk part of every dossier has a Supply chain panel. It shows the repository's OpenSSF Scorecard reading, fetched live from Scorecard's free public API (api.securityscorecards.dev) when the dossier opens, and kept for up to six hours so busy pages don't call it on every view. Nothing is saved in FirstBlip's database.",
+      "Renamed or moved repos: Scorecard can keep a reading under a repo's earlier name for a while (React moved from facebook/react to react/react, and Scorecard still files it under the old name). When Scorecard has nothing under the current name, FirstBlip looks for an earlier name in the github.com links in the repo's README, as it is now and, for repos over a year old, as it was a year ago. It tries up to three names, and uses one only when GitHub itself redirects that name to this same repository. The panel then says which name the reading is filed under. What this does not do: GitHub publishes no list of a repo's past names, so an earlier name the README never linked to is not found, and the panel says there is no reading.",
       "The panel shows the overall score out of 10, the date Scorecard last scanned the repo, and ten supply-chain checks: safe CI workflows, least-privilege tokens, pinned dependencies, signed releases, branch protection, code review, no checked-in binaries, no open known vulnerabilities, SBOM and publishing from CI. Each check reads Pass at 8 or more, Partial at 4 to 7 and Missing at 0 to 3; Not decided means Scorecard could not tell or did not run that check. The overall band is Strong at 8 or more, Fair at 6, Weak at 4 and Poor below. A reading older than 30 days is marked as possibly out of date.",
       "What it does not check: the grades are Scorecard's, made by automated heuristics on public repository settings and files, not by FirstBlip and not by a person. They are not a security audit, they say nothing about whether the code itself is safe, and a high score does not mean a project is free of malware. Scorecard scans about a million widely used projects each week, so many new or small repos have no reading; no reading is not a bad grade. The grades never change momentum, Early Signal, Called it or the Q-Day score. The AI and agent security panel (#agent-security) is the second part of this chapter; checks for SCITT transparency statements (RFC 9943) and signed build provenance are not built yet.",
     ],

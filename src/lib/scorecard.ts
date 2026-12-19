@@ -12,6 +12,8 @@ export type Scorecard =
       version: string | null;
       commit: string | null;
       checks: ScorecardCheck[];
+      /** Set when Scorecard has no reading under the current name and files it under an earlier one. */
+      filedUnder?: string;
     }
   | { status: "not-scanned" }
   | { status: "error" };
@@ -146,3 +148,30 @@ export const isStale = (date: string, now = Date.now()) => daysOld(date, now) > 
 /** The public Scorecard viewer for a repo, for the full report. */
 export const viewerUrl = (fullName: string) =>
   `https://scorecard.dev/viewer/?uri=github.com/${fullName}`;
+
+/** Most previous-name candidates tried for one repo. */
+export const MAX_PREVIOUS_NAMES = 3;
+
+/**
+ * Possible earlier names of a repo, read from github.com links in its README text: links to a repo
+ * with the same name under another owner (a transfer) come first, then other names under the same
+ * owner (a rename). Candidates only: each must still be confirmed through GitHub's redirect.
+ */
+export function previousNameCandidates(text: string, owner: string, name: string): string[] {
+  const o = owner.toLowerCase();
+  const n = name.toLowerCase();
+  const moved = new Map<string, string>();
+  const renamed = new Map<string, string>();
+  for (const m of text.matchAll(/github\.com\/([A-Za-z0-9-]{1,39})\/([A-Za-z0-9._-]{1,100})/gi)) {
+    const co = m[1]!;
+    const cn = m[2]!.replace(/\.git$/i, "").replace(/\.+$/, "");
+    if (!cn) continue;
+    const key = `${co}/${cn}`.toLowerCase();
+    const sameOwner = co.toLowerCase() === o;
+    const sameName = cn.toLowerCase() === n;
+    if (sameOwner && sameName) continue;
+    if (sameName) moved.set(key, `${co}/${cn}`);
+    else if (sameOwner) renamed.set(key, `${co}/${cn}`);
+  }
+  return [...moved.values(), ...renamed.values()].slice(0, MAX_PREVIOUS_NAMES);
+}
