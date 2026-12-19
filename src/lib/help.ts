@@ -32,6 +32,12 @@ export const FAQ: HelpEntry[] = [
     pages: ["/repo"],
   },
   {
+    q: "Why does my shared link show old numbers?",
+    a: "Discord, X, WhatsApp and other apps keep their own copy of a link's preview picture, often for days. The page itself always shows the latest readings. Pictures only use stored, measured numbers, so a new repo reads Warming up.",
+    anchor: "share-images",
+    pages: ["/repo", "/calls"],
+  },
+  {
     q: "Why is a builder missing from the Builders page?",
     a: "Builders are ranked only on repos the Screener shows by default. Repos flagged by the malware guard or matched by the adult-content filter are not counted, and a builder with no remaining repos drops off.",
     anchor: "builders",

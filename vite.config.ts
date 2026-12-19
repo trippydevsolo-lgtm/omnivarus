@@ -15,4 +15,22 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  vite: {
+    plugins: [
+      {
+        // Share images (og-image.server.ts) import resvg's WebAssembly as `…wasm?module`.
+        // Vite's SSR pass leaves that one import alone; nitro's own WebAssembly support
+        // (unwasm) then bundles it into the Worker, which only runs WebAssembly shipped with it.
+        name: "omnivarus:wasm-module-passthrough",
+        enforce: "pre",
+        async resolveId(id, importer) {
+          if (!id.endsWith(".wasm?module") || this.environment?.name === "client") return;
+          const file = await this.resolve(id.slice(0, -"?module".length), importer, {
+            skipSelf: true,
+          });
+          return file ? { id: `${file.id}?module`, external: true } : undefined;
+        },
+      },
+    ],
+  },
 });

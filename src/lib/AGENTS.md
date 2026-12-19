@@ -56,3 +56,9 @@
 - `people.ts`: GitHub's `invalid-email-address` login is a placeholder for commits with an unlinked email (Lovable's first template commit). Show it as "Unlinked email"; never count it as a builder.
 - `SwipeRow` no longer swipes: phones stack, `sm+` uses two CSS columns.
 - Ingestion keeps up to 20 topics (GitHub's limit).
+
+## Share images (og-card.ts, og-image.server.ts)
+- Dossiers and Called it set their own og:image with `shareImage()` from feeds.ts; the root and home never do (hosting injects the home preview).
+- Pictures are PNG, drawn by resvg WebAssembly imported as `@resvg/resvg-wasm/index_bg.wasm?module`. vite.config.ts passes that import through to nitro, which bundles it; Workers can't compile WebAssembly from bytes at request time. Tests stub it (vitest.config.ts).
+- og-fonts.server.ts holds small TTF subsets (printable ASCII plus a few symbols). Text outside them is dropped by `drawable()`; widen the subset there if a new symbol is needed.
+- Only stored, measured numbers: no growth evidence reads Warming up, an ungraded hit rate reads Pending, hidden repos get the plain card. Never start a GitHub lookup from an image route.

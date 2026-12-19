@@ -1,0 +1,22 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+import { hitRecord } from "@/lib/early";
+import { callsCardSvg } from "@/lib/og-card";
+import { pngResponse, svgToPng } from "@/lib/og-image.server";
+import { publicDb } from "@/lib/radar.server";
+
+// Link-preview picture for the Calls page, with the same hit counts the page shows.
+export const Route = createFileRoute("/api/public/og/calls")({
+  server: {
+    handlers: {
+      GET: async () => {
+        const { data } = await publicDb()
+          .from("calls")
+          .select("stars_at_call, stars_7d, stars_30d")
+          .order("called_at", { ascending: false })
+          .limit(1000);
+        return pngResponse(await svgToPng(callsCardSvg(hitRecord(data ?? []))));
+      },
+    },
+  },
+});

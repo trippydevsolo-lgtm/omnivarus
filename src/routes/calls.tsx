@@ -23,6 +23,7 @@ import {
   WARMUP_DAYS,
   callOutcome,
 } from "@/lib/early";
+import { shareImage } from "@/lib/feeds";
 import { callsQuery } from "@/lib/radar.queries";
 import { formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
@@ -44,7 +45,7 @@ export const Route = createFileRoute("/calls")({
           "Dated calls on open-source repos, with the outcome 7 and 30 days later. Hits and misses both.",
       },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      ...shareImage("/api/public/og/calls", "Omnivarus Calls: public track record"),
     ],
   }),
   component: Calls,

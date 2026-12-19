@@ -11,6 +11,13 @@ export default defineConfig({
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
   },
   resolve: {
-    alias: { "@": path.resolve(__dirname, "./src") },
+    alias: [
+      { find: "@", replacement: path.resolve(__dirname, "./src") },
+      // Tests never draw share images; the Worker bundles the real resvg WebAssembly.
+      {
+        find: /^.*\.wasm\?module$/,
+        replacement: path.resolve(__dirname, "./src/test/wasm-stub.ts"),
+      },
+    ],
   },
 });

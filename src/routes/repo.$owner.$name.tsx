@@ -3,6 +3,7 @@ import { RouteError } from "@/components/route-states";
 import { CompareButton } from "@/components/compare-tray";
 import { recordRecent } from "@/hooks/use-recent";
 import { useSuspenseQuery } from "@tanstack/react-query";
+import { shareImage } from "@/lib/feeds";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { ArrowUpRight, Check, Copy, Minus, ShieldCheck, Swords } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -87,7 +88,10 @@ export const Route = createFileRoute("/repo/$owner/$name")({
               content: (loaderData.description ?? "Repository signal dossier").slice(0, 158),
             },
             { property: "og:type", content: "article" },
-            { name: "twitter:card", content: "summary" },
+            ...shareImage(
+              `/api/public/og/repo/${loaderData.owner}/${loaderData.name}`,
+              `${loaderData.full_name} on Omnivarus`,
+            ),
           ],
         }
       : { meta: [{ title: "Repository — Omnivarus" }, { name: "robots", content: "noindex" }] },

@@ -228,6 +228,14 @@ const SECTIONS: {
     ],
   },
   {
+    id: "share-images",
+    title: "Link previews when you share",
+    body: [
+      "When you paste a dossier or the Called it page into Discord, X, WhatsApp, Slack or a similar app, it shows a picture of the page. A dossier picture shows the repository name, its description and four stored numbers: momentum, stars, 24-hour star growth and language. Called it shows the number of calls logged and the 7-day and 30-day hit rates. Compare has its own Download image button.",
+      "The pictures are drawn from the readings Omnivarus already has; making one never starts a new GitHub lookup. A repo with no measured growth reads Warming up instead of an estimate, a 24-hour figure that is not measured yet reads Not yet, and a hit rate reads Pending until a call has been graded. A repo that isn't tracked, or is hidden by the malware guard or the adult filter, gets a plain card with only its name. Apps keep their own copy of a preview, so a picture you shared earlier can show older numbers than the page does now. Characters outside basic Latin (such as emoji or Chinese text in a description) are left out of the picture.",
+    ],
+  },
+  {
     id: "translate",
     title: "Translate on a dossier",
     body: [

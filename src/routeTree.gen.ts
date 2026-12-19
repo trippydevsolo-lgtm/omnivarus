@@ -40,7 +40,9 @@ import { Route as QdayLeaderboardRouteImport } from './routes/qday.leaderboard'
 import { Route as SectorNameRouteImport } from './routes/sector.$name'
 import { Route as RepoOwnerNameRouteImport } from './routes/repo.$owner.$name'
 import { Route as ApiPublicJobsTickRouteImport } from './routes/api.public.jobs.tick'
+import { Route as ApiPublicOgCallsRouteImport } from './routes/api.public.og.calls'
 import { Route as ApiPublicBadgeOwnerNameRouteImport } from './routes/api.public.badge.$owner.$name'
+import { Route as ApiPublicOgRepoOwnerNameRouteImport } from './routes/api.public.og.repo.$owner.$name'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -198,11 +200,22 @@ const ApiPublicJobsTickRoute = ApiPublicJobsTickRouteImport.update({
   path: '/api/public/jobs/tick',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicOgCallsRoute = ApiPublicOgCallsRouteImport.update({
+  id: '/api/public/og/calls',
+  path: '/api/public/og/calls',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicBadgeOwnerNameRoute = ApiPublicBadgeOwnerNameRouteImport.update({
   id: '/api/public/badge/$owner/$name',
   path: '/api/public/badge/$owner/$name',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicOgRepoOwnerNameRoute =
+  ApiPublicOgRepoOwnerNameRouteImport.update({
+    id: '/api/public/og/repo/$owner/$name',
+    path: '/api/public/og/repo/$owner/$name',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -236,7 +249,9 @@ export interface FileRoutesByFullPath {
   '/qday/': typeof QdayIndexRoute
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
   '/api/public/jobs/tick': typeof ApiPublicJobsTickRoute
+  '/api/public/og/calls': typeof ApiPublicOgCallsRoute
   '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
+  '/api/public/og/repo/$owner/$name': typeof ApiPublicOgRepoOwnerNameRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -270,7 +285,9 @@ export interface FileRoutesByTo {
   '/qday': typeof QdayIndexRoute
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
   '/api/public/jobs/tick': typeof ApiPublicJobsTickRoute
+  '/api/public/og/calls': typeof ApiPublicOgCallsRoute
   '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
+  '/api/public/og/repo/$owner/$name': typeof ApiPublicOgRepoOwnerNameRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -305,7 +322,9 @@ export interface FileRoutesById {
   '/qday/': typeof QdayIndexRoute
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
   '/api/public/jobs/tick': typeof ApiPublicJobsTickRoute
+  '/api/public/og/calls': typeof ApiPublicOgCallsRoute
   '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
+  '/api/public/og/repo/$owner/$name': typeof ApiPublicOgRepoOwnerNameRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -341,7 +360,9 @@ export interface FileRouteTypes {
     | '/qday/'
     | '/repo/$owner/$name'
     | '/api/public/jobs/tick'
+    | '/api/public/og/calls'
     | '/api/public/badge/$owner/$name'
+    | '/api/public/og/repo/$owner/$name'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -375,7 +396,9 @@ export interface FileRouteTypes {
     | '/qday'
     | '/repo/$owner/$name'
     | '/api/public/jobs/tick'
+    | '/api/public/og/calls'
     | '/api/public/badge/$owner/$name'
+    | '/api/public/og/repo/$owner/$name'
   id:
     | '__root__'
     | '/'
@@ -409,7 +432,9 @@ export interface FileRouteTypes {
     | '/qday/'
     | '/repo/$owner/$name'
     | '/api/public/jobs/tick'
+    | '/api/public/og/calls'
     | '/api/public/badge/$owner/$name'
+    | '/api/public/og/repo/$owner/$name'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -444,7 +469,9 @@ export interface RootRouteChildren {
   QdayIndexRoute: typeof QdayIndexRoute
   RepoOwnerNameRoute: typeof RepoOwnerNameRoute
   ApiPublicJobsTickRoute: typeof ApiPublicJobsTickRoute
+  ApiPublicOgCallsRoute: typeof ApiPublicOgCallsRoute
   ApiPublicBadgeOwnerNameRoute: typeof ApiPublicBadgeOwnerNameRoute
+  ApiPublicOgRepoOwnerNameRoute: typeof ApiPublicOgRepoOwnerNameRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -666,11 +693,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicJobsTickRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/og/calls': {
+      id: '/api/public/og/calls'
+      path: '/api/public/og/calls'
+      fullPath: '/api/public/og/calls'
+      preLoaderRoute: typeof ApiPublicOgCallsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/badge/$owner/$name': {
       id: '/api/public/badge/$owner/$name'
       path: '/api/public/badge/$owner/$name'
       fullPath: '/api/public/badge/$owner/$name'
       preLoaderRoute: typeof ApiPublicBadgeOwnerNameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/og/repo/$owner/$name': {
+      id: '/api/public/og/repo/$owner/$name'
+      path: '/api/public/og/repo/$owner/$name'
+      fullPath: '/api/public/og/repo/$owner/$name'
+      preLoaderRoute: typeof ApiPublicOgRepoOwnerNameRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -708,7 +749,9 @@ const rootRouteChildren: RootRouteChildren = {
   QdayIndexRoute: QdayIndexRoute,
   RepoOwnerNameRoute: RepoOwnerNameRoute,
   ApiPublicJobsTickRoute: ApiPublicJobsTickRoute,
+  ApiPublicOgCallsRoute: ApiPublicOgCallsRoute,
   ApiPublicBadgeOwnerNameRoute: ApiPublicBadgeOwnerNameRoute,
+  ApiPublicOgRepoOwnerNameRoute: ApiPublicOgRepoOwnerNameRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

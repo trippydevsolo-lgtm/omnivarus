@@ -16,6 +16,23 @@ export const canonicalUrl = (pathname: string) => {
   return `${SITE_ORIGIN}${p || "/"}`;
 };
 
+/**
+ * Meta tags for a page's own link-preview picture (1200×630 PNG). `path` is an
+ * /api/public/og/… route. Only pages with their own picture call this; the root never does.
+ */
+export function shareImage(path: string, alt: string) {
+  const url = `${SITE_ORIGIN}${path}`;
+  return [
+    { property: "og:image", content: url },
+    { property: "og:image:type", content: "image/png" },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
+    { property: "og:image:alt", content: alt },
+    { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:image", content: url },
+  ];
+}
+
 export const originOf = (_request: Request) => SITE_ORIGIN;
 
 export const repoPath = (fullName: string) =>

@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { FAQ, matchesPage, pageSuggestions, searchHelp, tokens } from "@/lib/help";
 
 const ANCHORS = [
+  "share-images",
   "page-layout",
   "live-updates",
   "open-source",

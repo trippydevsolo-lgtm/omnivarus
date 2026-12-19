@@ -156,9 +156,16 @@ export const PHASES: Phase[] = [
       {
         id: "share-images",
         title: "Share images",
-        text: "A picture for every page you share. Compare has one today; dossiers and calls are planned.",
-        match: ["share image", "share card", "social image", "preview image", "og image"],
-        status: "planned",
+        text: "A link preview picture for every dossier and the Called it page, drawn from stored readings, plus Compare's download image.",
+        match: [
+          "share image",
+          "share card",
+          "social image",
+          "preview image",
+          "og image",
+          "link preview",
+        ],
+        status: "shipped",
       },
       {
         id: "legal-details",
