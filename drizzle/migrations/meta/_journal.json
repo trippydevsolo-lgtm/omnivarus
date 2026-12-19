@@ -169,6 +169,13 @@
       "when": 1797710000000,
       "tag": "0023_discussion_author_and_rate_limit",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1797710000001,
+      "tag": "0024_apply_pending_discussion_author_and_rate_limit",
+      "breakpoints": true
     }
   ]
 }
