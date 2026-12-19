@@ -1,5 +1,13 @@
 import { DocsLink, InfoTip, StateBox, T } from "@/components/kit";
 import { SectionLabel } from "@/components/repo-bits";
+import {
+  CHROME_P256_CUTOFF,
+  CURVE_WATCH_LABEL,
+  CURVE_WATCH_NOTE,
+  EVIDENCE_STEPS,
+  curveWatch,
+  pqcEvidence,
+} from "@/lib/evidence";
 import { migrationGuide, pqGrade, type ScanResult } from "@/lib/pq";
 
 const gradeColour = (score: number | null) =>
@@ -50,6 +58,8 @@ export function PqReport({
   const pqcDeps = result.deps.crypto.filter((d) => d.kind === "pqc");
   const advisories = result.advisories;
   const affected = result.vulnerablePackages;
+  const evidence = pqcEvidence({ pqc: result.pqc, crypto: result.deps.crypto });
+  const curve = curveWatch({ families: result.families, crypto: result.deps.crypto });
 
   return (
     <div className="space-y-12">
@@ -82,6 +92,68 @@ export function PqReport({
           )}
         </dl>
       </div>
+
+      <section aria-labelledby="pq-evidence">
+        <SectionLabel>
+          <span id="pq-evidence">Post-quantum evidence</span>
+        </SectionLabel>
+        <ol className="mt-4 grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+          {EVIDENCE_STEPS.map((step, i) => {
+            const reached =
+              step.id === "mentioned"
+                ? evidence.mentioned
+                : step.id === "implemented"
+                  ? evidence.implemented
+                  : false;
+            const status = reached
+              ? "Reached"
+              : step.id === "verified"
+                ? "No independent test yet"
+                : step.id === "adopted"
+                  ? "Not measured yet"
+                  : "Not found";
+            return (
+              <li key={step.id} className="bg-background p-4">
+                <p className="label-mono text-muted-foreground">
+                  {String(i + 1).padStart(2, "0")} · {step.label}
+                </p>
+                <p
+                  className={`label-mono mt-2 ${reached ? "text-signal" : "text-muted-foreground"}`}
+                >
+                  <span aria-hidden="true">{reached ? "● " : "○ "}</span>
+                  {status}
+                </p>
+                <p className="mt-2 text-xs text-muted-foreground">{step.rule}</p>
+              </li>
+            );
+          })}
+        </ol>
+        <p className="mt-3 text-xs text-muted-foreground">
+          A README or doc mentioning a standard is never treated as proof the code uses it.{" "}
+          <DocsLink to="evidence-levels" />
+        </p>
+      </section>
+
+      {curve ? (
+        <section aria-labelledby="pq-curve" className="border border-warn/50 p-4">
+          <p id="pq-curve" className="label-mono text-warn">
+            {CURVE_WATCH_LABEL[curve]}
+          </p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {curve === "256"
+              ? "This scan found Ed25519 / X25519 or a library built on a 256-bit curve."
+              : "This scan found ECDSA / ECDH or a multi-curve library; the curve size could not be told from names."}{" "}
+            {CURVE_WATCH_NOTE} Chrome stops trusting certificate chains with a P-256 CA key on{" "}
+            <time dateTime={new Date(CHROME_P256_CUTOFF).toISOString().slice(0, 10)}>
+              15 March 2027
+            </time>
+            .
+          </p>
+          <p className="mt-2">
+            <DocsLink to="december-2026">What changed in December 2026</DocsLink>
+          </p>
+        </section>
+      ) : null}
 
       <section>
         <SectionLabel>Crypto libraries in dependencies</SectionLabel>

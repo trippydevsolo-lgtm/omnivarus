@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { Breadcrumbs, PageHeader, Panel, Tile, TileGrid } from "@/components/kit";
+import { Breadcrumbs, DocsLink, PageHeader, Panel, Tile, TileGrid } from "@/components/kit";
+import { CHROME_P256_CUTOFF } from "@/lib/evidence";
 
 export const Route = createFileRoute("/qday/")({
   head: () => ({
@@ -100,6 +101,50 @@ function QDayClock() {
         deadlines, not a forecast of Q-Day.
       </p>
 
+      <section
+        aria-labelledby="second-clock"
+        className="mt-14 grid grid-cols-1 gap-8 border border-warn/50 p-6 md:grid-cols-[minmax(0,1fr)_16rem]"
+      >
+        <div>
+          <p className="label-mono text-warn">December 2026 · a second clock</p>
+          <h2 id="second-clock" className="mt-2 font-display text-2xl font-bold">
+            256-bit elliptic curves are now under watch
+          </h2>
+          <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
+            <p>
+              On 2 December the NSA told national security systems to speed up their move to
+              post-quantum cryptography, citing discoveries that AI labs had disclosed privately,
+              and asked for an inventory of every elliptic curve other than P-384 and P-521.
+              Anthropic and OpenAI said the new standards ML-KEM and ML-DSA are not affected.
+            </p>
+            <p>
+              <span className="text-foreground">
+                Chrome stops trusting certificate chains that include a P-256 CA key on 15 March
+                2027.
+              </span>{" "}
+              Germany's BSI advised on 18 December moving 256-bit curves to at least 384 bits as a
+              precaution.
+            </p>
+            <p>
+              What is not known: nothing public shows a 256-bit curve broken, and no attack has been
+              published. FirstBlip marks these curves "under watch", never "broken", and the label
+              does not change any score.
+            </p>
+          </div>
+          <div className="mt-4">
+            <DocsLink to="december-2026">What changed in December 2026, with sources</DocsLink>
+          </div>
+        </div>
+        <TileGrid className="grid-cols-1 self-start">
+          <Tile
+            label="Days to Chrome's P-256 cut-off"
+            value={<span suppressHydrationWarning>{days(CHROME_P256_CUTOFF - now)}</span>}
+            tone="signal"
+            hint="15 Mar 2027, 00:00 UTC. Chrome Root Program announcement, 3 Dec 2026."
+          />
+        </TileGrid>
+      </section>
+
       <h2 className="sr-only">Why it matters</h2>
       <div className="mt-14 grid grid-cols-1 gap-12 md:grid-cols-2">
         <Panel title="Harvest now, decrypt later" info="hndl">
@@ -126,7 +171,8 @@ function QDayClock() {
             <li>
               <span className="text-warn">Breaks:</span> RSA, Diffie-Hellman and elliptic-curve
               cryptography (ECDSA, ECDH, Ed25519, X25519). A large quantum computer solves the maths
-              they rest on.
+              they rest on. 256-bit curves are also under a separate, unconfirmed watch since
+              December 2026 (above).
             </li>
             <li>
               <span className="text-signal">Holds, with bigger sizes:</span> symmetric encryption

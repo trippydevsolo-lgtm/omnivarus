@@ -110,6 +110,16 @@ export const GLOSSARY = {
     body: "A library whose scan found post-quantum algorithms (ML-KEM or ML-DSA) in its code. It is name-based triage of public code, not an audit of how they are used.",
     anchor: "post-quantum",
   },
+  evidence: {
+    title: "Evidence level",
+    body: "How far the proof goes for post-quantum support. Mentioned: the names appear in the repo's files. Implemented: it depends on a post-quantum library. Verified (independently tested) and Adopted (measured ecosystem use) stay empty until FirstBlip has a real source for them.",
+    anchor: "evidence-levels",
+  },
+  curveWatch: {
+    title: "256-bit curve: under watch",
+    body: "Since December 2026 the NSA, Chrome and Germany's BSI have advised moving off 256-bit elliptic curves such as P-256, Ed25519 and X25519 as a precaution. Nothing public shows them broken. The label never changes a score.",
+    anchor: "december-2026",
+  },
   risingBuilder: {
     title: "Rising builder",
     body: "A GitHub account whose tracked repos gained the most momentum recently. Only repos FirstBlip tracks count, so a builder's work elsewhere is not included.",

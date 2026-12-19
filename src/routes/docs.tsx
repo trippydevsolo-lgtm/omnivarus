@@ -31,6 +31,7 @@ const SECTIONS: {
   body: string[];
   formula?: string;
   faq?: [string, string][];
+  sources?: { label: string; url: string }[];
 }[] = [
   {
     id: "data-source",
@@ -126,7 +127,7 @@ const SECTIONS: {
     title: "Is FirstBlip itself post-quantum safe?",
     body: [
       "Partly — and that is the honest answer for almost every site today. The connection between your browser and FirstBlip was checked on 14 December 2026 and negotiates TLS 1.3 with the hybrid X25519 + ML-KEM-768 key exchange when your browser supports it (current Chrome, Edge, Firefox and Safari do). That protects what you send and read here against the “record now, decrypt later” risk.",
-      "What is not post-quantum yet: the certificate that proves the site is really FirstBlip is still signed with elliptic-curve keys, as public certificate authorities do not issue ML-DSA certificates yet. That matters only once a quantum computer exists, because a forged signature cannot be applied to the past.",
+      "What is not post-quantum yet: the certificate that proves the site is really FirstBlip is still signed with elliptic-curve keys, as public certificate authorities do not issue ML-DSA certificates yet. Checked on 19 December 2026, both the site certificate and the Google Trust Services intermediate above it (WE1) use P-256 keys. Chrome's rule for 15 March 2027 (see What changed in December 2026) covers P-256 CA keys like that intermediate. Certificates are issued and renewed by the hosting provider, not by FirstBlip, and FirstBlip plans to recheck the chain in February 2027.",
       "FirstBlip stores no secrets worth harvesting: no payment data, no private repository contents. A watchlist and public discussion posts are the most personal things kept.",
     ],
   },
@@ -243,6 +244,43 @@ const SECTIONS: {
     ],
   },
   {
+    id: "evidence-levels",
+    title: "Evidence levels: Mentioned, Implemented, Verified, Adopted",
+    body: [
+      "Every post-quantum scan and every leaderboard row now says how far the proof goes, on a four-step ladder. Mentioned: ML-KEM, ML-DSA, Kyber or Dilithium appear in the repository's files. Docs, comments and tests count as hits, so a mention alone proves nothing about use. Implemented: the repository depends on a known post-quantum library, read from GitHub's dependency list.",
+      "Verified means independently tested, and nothing reaches it yet: FirstBlip has no independent test source, so the step stays empty rather than being filled with a guess. Adopted means measurable use across the ecosystem and is not measured yet.",
+      "What it does not check: FirstBlip does not read source code, so a library that writes its own ML-KEM (rather than depending on one) stays at Mentioned. The levels are labels beside the score; the score formula above is unchanged. A README naming a standard is never treated as proof that a project is secure or uses it.",
+    ],
+  },
+  {
+    id: "december-2026",
+    title: "What changed in December 2026",
+    body: [
+      "On 2 December 2026 the US NSA told owners of national security systems to speed up their move to post-quantum cryptography, citing recent discoveries that frontier AI companies had disclosed to the US government, and asked for an inventory of elliptic curves other than P-384 and P-521. On 5 December Anthropic and OpenAI said the findings came from their research and that NIST's post-quantum standards (ML-KEM, ML-DSA) are not affected.",
+      "On 3 December the Chrome Root Program announced that from 15 March 2027, 00:00 UTC, Chrome will block TLS certificates whose chain includes a CA certificate with an ECDSA P-256 key. On 18 December Germany's BSI advised organisations that cannot move to post-quantum cryptography quickly to replace 256-bit curves with curves of at least 384 bits, as a precaution. On 17 December W3C described its own work: adding ML-KEM and ML-DSA to Web Crypto, letting WebAuthn passkeys move to new algorithms, post-quantum support in WebRTC, and faster review of quantum-resistant Verifiable Credentials.",
+      'What is not known: no agency or company has said publicly which algorithm the discoveries affect, nothing public shows a 256-bit curve broken, and no attack has been published. So FirstBlip labels 256-bit curves "under watch", never "broken". A scan gets "256-bit curve: under watch" when it finds Ed25519 / X25519 or a dependency built on a 256-bit curve, and "Possible 256-bit curve: under watch" when it finds ECDSA / ECDH or a library that supports several curve sizes, because names alone cannot tell the size. The label never changes a score.',
+      "Also worth knowing for supply-chain watching: RFC 9943 (June 2026, IETF Standards Track) defines the SCITT architecture, a way to publish signed statements about software in transparency logs anyone can audit. FirstBlip does not check for it yet.",
+    ],
+    sources: [
+      {
+        label: "W3C: What W3C is doing on cryptographic agility and PQC transition (17 Dec 2026)",
+        url: "https://www.w3.org/news/2026/what-w3c-is-doing-on-cryptographic-agility-and-pqc-transition/",
+      },
+      {
+        label: "Cloud Security Alliance: Chrome's P-256 CA distrust (5 Dec 2026)",
+        url: "https://labs.cloudsecurityalliance.org/research/csa-research-note-chrome-p256-ca-distrust-pki-dependency-202/",
+      },
+      {
+        label: "PQC Ready: post-quantum situation briefing (16 Dec 2026)",
+        url: "https://pqcready.eu/en/briefing",
+      },
+      {
+        label: "RFC 9943: An Architecture for Trustworthy and Transparent Digital Supply Chains",
+        url: "https://www.rfc-editor.org/info/rfc9943/",
+      },
+    ],
+  },
+  {
     id: "changes",
     title: "Rule changes",
     body: [
@@ -341,6 +379,22 @@ function Docs() {
                   </div>
                 ))}
               </dl>
+            ) : null}
+            {s.sources ? (
+              <ul className="mt-4 space-y-2 text-sm">
+                {s.sources.map((src) => (
+                  <li key={src.url}>
+                    <a
+                      href={src.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-signal underline underline-offset-4"
+                    >
+                      {src.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             ) : null}
             {s.formula ? (
               <code className="mt-4 block overflow-x-auto border border-signal bg-surface p-4 font-mono text-sm text-signal">

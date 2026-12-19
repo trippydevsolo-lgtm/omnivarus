@@ -18,6 +18,8 @@ const ANCHORS = [
   "qday",
   "watchlist-export",
   "watchlist-changes",
+  "evidence-levels",
+  "december-2026",
 ];
 
 describe("quick answers", () => {

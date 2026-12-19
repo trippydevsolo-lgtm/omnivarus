@@ -12,6 +12,12 @@ import {
   Tile,
   TileGrid,
 } from "@/components/kit";
+import {
+  CURVE_WATCH_LABEL,
+  EVIDENCE_LABEL,
+  type CurveWatch,
+  type EvidenceLevel,
+} from "@/lib/evidence";
 import { pqGrade } from "@/lib/pq";
 import { boardQuery } from "@/lib/pq.queries";
 import { KIND_LABEL, MIN_GROUP, groupReadiness } from "@/lib/qday";
@@ -85,13 +91,34 @@ function Groups({ rows }: { rows: { key: string; scored: number; average: number
   );
 }
 
-function Pqc({ mlkem, mldsa }: { mlkem: boolean; mldsa: boolean }) {
-  if (!mlkem && !mldsa) return <span className="text-muted-foreground">None found</span>;
+function Pqc({
+  mlkem,
+  mldsa,
+  evidence,
+}: {
+  mlkem: boolean;
+  mldsa: boolean;
+  evidence: EvidenceLevel | null;
+}) {
+  if (!mlkem && !mldsa && evidence !== "implemented")
+    return <span className="text-muted-foreground">None found</span>;
+  const names = [mlkem ? "ML-KEM" : null, mldsa ? "ML-DSA" : null].filter(Boolean).join(" + ");
   return (
-    <span className="text-signal">
-      {[mlkem ? "ML-KEM" : null, mldsa ? "ML-DSA" : null].filter(Boolean).join(" + ")}
+    <span>
+      {names ? <span className="text-signal">{names}</span> : null}
+      {evidence && evidence !== "none" ? (
+        <span className="label-mono ml-2 text-muted-foreground">
+          {names ? "· " : ""}
+          {EVIDENCE_LABEL[evidence]}
+        </span>
+      ) : null}
     </span>
   );
+}
+
+function Curve({ curve }: { curve: CurveWatch }) {
+  if (!curve) return null;
+  return <span className="label-mono mt-1 block text-warn">{CURVE_WATCH_LABEL[curve]}</span>;
 }
 
 function Leaderboard() {
@@ -189,7 +216,8 @@ function Leaderboard() {
             </p>
             {r.scannedAt ? (
               <p className="mt-2 text-xs">
-                {pqGrade(r.score)} · <Pqc mlkem={r.mlkem} mldsa={r.mldsa} />
+                {pqGrade(r.score)} · <Pqc mlkem={r.mlkem} mldsa={r.mldsa} evidence={r.evidence} />
+                <Curve curve={r.curve} />
               </p>
             ) : null}
           </li>
@@ -215,7 +243,7 @@ function Leaderboard() {
                 Category
               </th>
               <th scope="col" className={T.th}>
-                New standards found
+                New standards · evidence
               </th>
               <th scope="col" className={T.th}>
                 Reading
@@ -244,7 +272,10 @@ function Leaderboard() {
                 </td>
                 <td className={T.td}>
                   {r.scannedAt ? (
-                    <Pqc mlkem={r.mlkem} mldsa={r.mldsa} />
+                    <>
+                      <Pqc mlkem={r.mlkem} mldsa={r.mldsa} evidence={r.evidence} />
+                      <Curve curve={r.curve} />
+                    </>
                   ) : (
                     <span className="text-muted-foreground">—</span>
                   )}
@@ -262,7 +293,10 @@ function Leaderboard() {
       </div>
       <p className="mt-3 text-xs text-muted-foreground">
         Open a library to see its full scan and migration guide. "—" as a score means the scan found
-        no public-key cryptography to grade.
+        no public-key cryptography to grade. Evidence says how far the proof goes: Mentioned (the
+        names appear in its files) or Implemented (it depends on a post-quantum library). Nothing is
+        Verified yet, because FirstBlip has no independent test source. The 256-bit curve label is a
+        precaution and does not change the score. <DocsLink to="evidence-levels" />
       </p>
     </div>
   );

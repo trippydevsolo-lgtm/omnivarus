@@ -80,6 +80,18 @@ export const FAQ: HelpEntry[] = [
     pages: ["/qday", "/scanner"],
   },
   {
+    q: 'Is P-256 broken? What does "256-bit curve: under watch" mean?',
+    a: "Nothing public shows P-256 or other 256-bit curves broken. Since December 2026 the NSA, Chrome and Germany's BSI have advised moving off them as a precaution, and Chrome stops trusting P-256 CA keys on 15 March 2027. The label marks repos using these curves and never changes the score.",
+    anchor: "december-2026",
+    pages: ["/qday", "/scanner"],
+  },
+  {
+    q: "A library says it supports ML-KEM. Why is it only Mentioned?",
+    a: "Mentioned means the names appear in its files, which includes docs and comments. Implemented needs a dependency on a known post-quantum library. FirstBlip does not read source code, so a library that writes its own ML-KEM stays at Mentioned, and nothing is Verified until there is an independent test source.",
+    anchor: "evidence-levels",
+    pages: ["/qday", "/scanner"],
+  },
+  {
     q: "Does the post-quantum scanner show where the problems are?",
     a: "No. Public pages show a grade and counts only, never file paths, package names or advisory text. Full findings are planned for verified repo owners.",
     anchor: "post-quantum",
@@ -181,6 +193,9 @@ const SYNONYMS: Record<string, string[]> = {
   quantum: ["q-day", "post-quantum"],
   qday: ["q-day"],
   pqc: ["post-quantum", "q-day"],
+  p256: ["256-bit", "curve"],
+  ecdsa: ["256-bit", "curve"],
+  evidence: ["mentioned", "implemented"],
   crypto: ["post-quantum"],
   backup: ["export", "watchlist"],
   save: ["watchlist", "export"],

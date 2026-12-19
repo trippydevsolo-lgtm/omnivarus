@@ -5,6 +5,11 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-19",
+    title: "Q-Day: a second clock for 256-bit curves",
+    body: 'The Q-Day page now has a December 2026 panel: what the NSA, Chrome, Germany\'s BSI and W3C announced, what is still unconfirmed, and a countdown to 15 March 2027, when Chrome stops trusting certificate chains with a P-256 CA key. Scan reports and the leaderboard show an evidence ladder and a "256-bit curve: under watch" label where it applies. The Method page has two new sections with sources.',
+  },
+  {
+    date: "2026-12-19",
     title: "A three-column home page top on wide screens",
     body: "On wide desktop screens the top of the home page now has three columns: a live feed on the left (top movers, new launches and the Called it status as plain terminal lines), the headline and search in the middle, and the live dossier of the loudest blip with the Called it hit rate on the right. Tablets and phones keep the earlier layout.",
   },
@@ -161,6 +166,16 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 ];
 
 export const METHOD_CHANGES: ChangeEntry[] = [
+  {
+    date: "2026-12-19",
+    title: "Post-quantum evidence levels",
+    body: "Post-quantum findings now carry an evidence level. Mentioned: ML-KEM, ML-DSA, Kyber or Dilithium appear in the repo's files. Implemented: the repo depends on a known post-quantum library. Verified and Adopted stay empty until FirstBlip has an independent test source and a measure of ecosystem use. The score formula is unchanged.",
+  },
+  {
+    date: "2026-12-19",
+    title: "256-bit curve watch",
+    body: 'Scans now mark "256-bit curve: under watch" when they find Ed25519 / X25519 or a dependency built on a 256-bit curve, and "Possible 256-bit curve: under watch" for ECDSA / ECDH or multi-curve libraries, where names cannot tell the size. This follows the December 2026 advice from the NSA, Chrome and Germany\'s BSI. Nothing public shows these curves broken, so the label is a precaution and does not change any score.',
+  },
   {
     date: "2026-12-19",
     title: "Fewer Uncatalogued repos",

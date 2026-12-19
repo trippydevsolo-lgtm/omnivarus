@@ -1,5 +1,6 @@
 // Server-only: the gradual Q-Day scan queue and the leaderboard read.
 import { runScan } from "./pq.server";
+import { curveWatch, pqcEvidence } from "./evidence";
 import { QDAY_LIBRARIES, nextToScan, rankBoard } from "./qday";
 import { publicDb } from "./radar.server";
 
@@ -19,11 +20,15 @@ export async function runQday() {
 }
 
 type PqcSignal = { id: string; hits: number };
+type StoredItem = { id: string; hits: number; kind: string; name: string };
+const asList = (v: unknown): StoredItem[] => (Array.isArray(v) ? (v as StoredItem[]) : []);
 
 export async function loadBoard() {
   const { data, error } = await publicDb()
     .from("pq_scans")
-    .select("full_name, score, scanned_at, pqc:result->pqc")
+    .select(
+      "full_name, score, scanned_at, pqc:result->pqc, families:result->families, crypto:result->deps->crypto",
+    )
     .limit(2000);
   if (error) console.error("Leaderboard read failed", error.message);
   const scans = new Map((data ?? []).map((s) => [s.full_name.toLowerCase(), s]));
@@ -38,6 +43,8 @@ export async function loadBoard() {
         scannedAt: s?.scanned_at ?? null,
         mlkem: has(s?.pqc, "mlkem"),
         mldsa: has(s?.pqc, "mldsa"),
+        evidence: s ? pqcEvidence({ pqc: asList(s.pqc), crypto: asList(s.crypto) }).level : null,
+        curve: s ? curveWatch({ families: asList(s.families), crypto: asList(s.crypto) }) : null,
       };
     }),
   );
