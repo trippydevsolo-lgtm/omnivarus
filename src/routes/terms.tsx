@@ -58,7 +58,7 @@ function Terms() {
         {
           heading: "Other people's data and names",
           body: [
-            "Repository data comes from the public GitHub API; mentions come from Hacker News; known vulnerabilities come from the OSV database. Repository names, avatars and trademarks belong to their owners. FirstBlip is not affiliated with or endorsed by GitHub or any project it lists.",
+            "Repository data comes from the public GitHub API; mentions come from Hacker News; known vulnerabilities come from the OSV database; supply-chain grades come from OpenSSF Scorecard. Repository names, avatars and trademarks belong to their owners. FirstBlip is not affiliated with or endorsed by GitHub or any project it lists.",
           ],
         },
         {

@@ -120,6 +120,11 @@ export const GLOSSARY = {
     body: "Since December 2026 the NSA, Chrome and Germany's BSI have advised moving off 256-bit elliptic curves such as P-256, Ed25519 and X25519 as a precaution. Nothing public shows them broken. The label never changes a score.",
     anchor: "december-2026",
   },
+  scorecard: {
+    title: "OpenSSF Scorecard",
+    body: "A free, automated grade from the Open Source Security Foundation for how a project protects its supply chain: CI workflows, pinned dependencies, signed releases, branch protection and more, each scored 0 to 10. FirstBlip shows it as read and never folds it into its own scores.",
+    anchor: "supply-chain",
+  },
   risingBuilder: {
     title: "Rising builder",
     body: "A GitHub account whose tracked repos gained the most momentum recently. Only repos FirstBlip tracks count, so a builder's work elsewhere is not included.",

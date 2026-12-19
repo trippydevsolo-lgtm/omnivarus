@@ -80,6 +80,18 @@ export const FAQ: HelpEntry[] = [
     pages: ["/qday", "/scanner"],
   },
   {
+    q: "What is the Supply chain grade on a dossier?",
+    a: "It's the repo's OpenSSF Scorecard reading: an automated 0 to 10 grade for things like pinned dependencies, signed releases, safe CI workflows and branch protection, read live from Scorecard's free API. FirstBlip shows it as read and never folds it into its own scores. It is not a security audit.",
+    anchor: "supply-chain",
+    pages: ["/repo"],
+  },
+  {
+    q: "Why does a repo say it's not in OpenSSF Scorecard?",
+    a: "Scorecard scans about a million widely used projects each week, so many new or small repos have no reading yet. No reading is not a bad grade. Owners can add the Scorecard GitHub Action to get one.",
+    anchor: "supply-chain",
+    pages: ["/repo"],
+  },
+  {
     q: 'Is P-256 broken? What does "256-bit curve: under watch" mean?',
     a: "Nothing public shows P-256 or other 256-bit curves broken. Since December 2026 the NSA, Chrome and Germany's BSI have advised moving off them as a precaution, and Chrome stops trusting P-256 CA keys on 15 March 2027. The label marks repos using these curves and never changes the score.",
     anchor: "december-2026",

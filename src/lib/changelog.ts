@@ -5,6 +5,11 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-19",
+    title: "Dossiers: a Supply chain panel from OpenSSF Scorecard",
+    body: "Every dossier now has a Supply chain panel under People & risk. It shows the repo's OpenSSF Scorecard grade out of 10, when it was scanned, and ten checks in plain words (safe CI workflows, pinned dependencies, signed releases, branch protection and more), each with Pass, Partial, Missing or Not decided, plus a link to the full Scorecard report. Repos Scorecard hasn't scanned say so instead of showing a zero.",
+  },
+  {
+    date: "2026-12-19",
     title: "Q-Day: a second clock for 256-bit curves",
     body: 'The Q-Day page now has a December 2026 panel: what the NSA, Chrome, Germany\'s BSI and W3C announced, what is still unconfirmed, and a countdown to 15 March 2027, when Chrome stops trusting certificate chains with a P-256 CA key. Scan reports and the leaderboard show an evidence ladder and a "256-bit curve: under watch" label where it applies. The Method page has two new sections with sources.',
   },
@@ -166,6 +171,11 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 ];
 
 export const METHOD_CHANGES: ChangeEntry[] = [
+  {
+    date: "2026-12-19",
+    title: "New data source: OpenSSF Scorecard",
+    body: "Dossiers read OpenSSF Scorecard's free public API live and cache the answer for up to six hours; nothing is stored. Checks read Pass at 8+, Partial at 4-7, Missing at 0-3 and Not decided at -1; readings older than 30 days are marked. Scorecard grades are shown beside FirstBlip's numbers and do not change momentum, Early Signal, Called it or Q-Day scores.",
+  },
   {
     date: "2026-12-19",
     title: "Post-quantum evidence levels",
