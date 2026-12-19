@@ -129,7 +129,7 @@ export function SharePanel({
             onClick={() =>
               void navigator
                 .share({
-                  title: `${fullName} · FirstBlip scanner`,
+                  title: `${fullName} · Omnivarus scanner`,
                   text: shareText(fullName, grade, score),
                   url: url(),
                 })

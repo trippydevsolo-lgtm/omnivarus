@@ -20,7 +20,7 @@ describe("scanner flow", () => {
     expect(shareText("a/b", "No public-key crypto detected", null)).not.toMatch(/\/100/);
     expect(shareText("a/b", "Not ready", 40)).toContain("40/100");
     expect(shareMarkdown("a/b", "Not ready", "https://x/scanner?repo=a%2Fb")).toBe(
-      "[a/b: Not ready on the FirstBlip post-quantum scanner](https://x/scanner?repo=a%2Fb)",
+      "[a/b: Not ready on the Omnivarus post-quantum scanner](https://x/scanner?repo=a%2Fb)",
     );
   });
 });

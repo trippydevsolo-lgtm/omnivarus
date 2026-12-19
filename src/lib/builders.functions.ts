@@ -8,7 +8,7 @@ export const getBuilders = createServerFn({ method: "GET" }).handler(async () =>
 /** Who commits where, for the builder graph. Public. */
 export const getGraph = createServerFn({ method: "GET" }).handler(async () => loadGraph());
 
-/** Follows made on FirstBlip per builder (totals only), for the Followers trending tab. Public. */
+/** Follows made on Omnivarus per builder (totals only), for the Followers trending tab. Public. */
 export const getFollowTotals = createServerFn({ method: "GET" }).handler(async () =>
   loadFollowTotals(),
 );

@@ -35,11 +35,11 @@ export const SCAN_EXAMPLES = [
 
 /** A Markdown line for READMEs, issues and chats. */
 export function shareMarkdown(fullName: string, grade: string, url: string) {
-  return `[${fullName}: ${grade} on the FirstBlip post-quantum scanner](${url})`;
+  return `[${fullName}: ${grade} on the Omnivarus post-quantum scanner](${url})`;
 }
 
 export function shareText(fullName: string, grade: string, score: number | null) {
   return score === null
-    ? `${fullName} on the FirstBlip post-quantum scanner: ${grade}.`
-    : `${fullName} scores ${score}/100 (${grade}) on the FirstBlip post-quantum scanner.`;
+    ? `${fullName} on the Omnivarus post-quantum scanner: ${grade}.`
+    : `${fullName} scores ${score}/100 (${grade}) on the Omnivarus post-quantum scanner.`;
 }

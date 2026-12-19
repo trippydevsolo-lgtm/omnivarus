@@ -28,12 +28,12 @@ export const Route = createFileRoute("/author/$login")({
     loaderData
       ? {
           meta: [
-            { title: `${loaderData.owner} — tracked repositories · FirstBlip` },
+            { title: `${loaderData.owner} — tracked repositories · Omnivarus` },
             {
               name: "description",
-              content: `${loaderData.owner} has ${loaderData.repos.length} repositories on the FirstBlip radar. Momentum, velocity and trend for each.`,
+              content: `${loaderData.owner} has ${loaderData.repos.length} repositories on the Omnivarus radar. Momentum, velocity and trend for each.`,
             },
-            { property: "og:title", content: `${loaderData.owner} on FirstBlip` },
+            { property: "og:title", content: `${loaderData.owner} on Omnivarus` },
             {
               property: "og:description",
               content: `Every tracked repository by ${loaderData.owner}, ranked by momentum.`,
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/author/$login")({
           ],
         }
       : {
-          meta: [{ title: `${params.login} — FirstBlip` }, { name: "robots", content: "noindex" }],
+          meta: [{ title: `${params.login} — Omnivarus` }, { name: "robots", content: "noindex" }],
         },
   component: AuthorPage,
   errorComponent: ({ reset }) => (
@@ -157,10 +157,10 @@ function AuthorPage() {
       </TileGrid>
       <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="border border-border bg-surface p-4">
-          <dt className="label-mono text-signal">Follows on FirstBlip</dt>
+          <dt className="label-mono text-signal">Follows on Omnivarus</dt>
           <dd className="num mt-1 text-2xl">{author.follows}</dd>
           <dd className="mt-1 text-xs text-muted-foreground">
-            Signed-in FirstBlip members following this builder. Totals only.
+            Signed-in Omnivarus members following this builder. Totals only.
           </dd>
         </div>
         <div className="border border-border bg-surface p-4">
@@ -208,14 +208,14 @@ function AuthorPage() {
           </div>
         )}
         <p className="mt-3 text-xs text-muted-foreground">
-          Only repositories FirstBlip tracks are listed, not the builder's full GitHub profile.
+          Only repositories Omnivarus tracks are listed, not the builder's full GitHub profile.
         </p>
       </div>
 
       <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-2">
         <Panel
           title="Also commits to"
-          note="Tracked repos they don't own, from the last 90 days of commits FirstBlip has read."
+          note="Tracked repos they don't own, from the last 90 days of commits Omnivarus has read."
         >
           {author.contributes.length === 0 ? (
             <StateBox>No commits to other tracked repos seen yet.</StateBox>

@@ -47,7 +47,7 @@ export const Route = createFileRoute("/repo/$owner/$name")({
     loaderData
       ? {
           meta: [
-            { title: `${loaderData.full_name} — momentum & velocity · FirstBlip` },
+            { title: `${loaderData.full_name} — momentum & velocity · Omnivarus` },
             {
               name: "description",
               content:
@@ -56,7 +56,7 @@ export const Route = createFileRoute("/repo/$owner/$name")({
                   158,
                 ),
             },
-            { property: "og:title", content: `${loaderData.full_name} — FirstBlip dossier` },
+            { property: "og:title", content: `${loaderData.full_name} — Omnivarus dossier` },
             {
               property: "og:description",
               content: (loaderData.description ?? "Repository signal dossier").slice(0, 158),
@@ -65,7 +65,7 @@ export const Route = createFileRoute("/repo/$owner/$name")({
             { name: "twitter:card", content: "summary" },
           ],
         }
-      : { meta: [{ title: "Repository — FirstBlip" }, { name: "robots", content: "noindex" }] },
+      : { meta: [{ title: "Repository — Omnivarus" }, { name: "robots", content: "noindex" }] },
   component: RepoPage,
   errorComponent: ({ reset }) => (
     <RouteError reset={reset}>This dossier could not load. Try again shortly.</RouteError>
@@ -277,7 +277,7 @@ function RepoPage() {
   const [flat, setFlat] = useState(false);
   useEffect(() => recordRecent(repo.full_name), [repo.full_name]);
   const badgeSrc = flat ? `${badgePath}?style=flat` : badgePath;
-  const markdown = `[![FirstBlip momentum](${origin}${badgeSrc})](${origin}/repo/${repo.owner}/${repo.name})`;
+  const markdown = `[![Omnivarus momentum](${origin}${badgeSrc})](${origin}/repo/${repo.owner}/${repo.name})`;
   const flags = anomalies({
     stars: repo.stars,
     forks: repo.forks,
@@ -827,7 +827,7 @@ function RepoPage() {
             docs="builders"
             docsLabel="How builder counts work"
             title="Author"
-            note="Other tracked repos are the ones FirstBlip follows, not the owner's full GitHub profile."
+            note="Other tracked repos are the ones Omnivarus follows, not the owner's full GitHub profile."
           >
             <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 border border-border bg-background p-4">
               {repo.avatar_url ? (
@@ -917,7 +917,7 @@ function RepoPage() {
               {repo.license === "NOASSERTION" && (
                 <p className="mt-2 text-sm text-muted-foreground">
                   GitHub found a license file but couldn't match it to a standard license, often
-                  because extra text was added. Read the file before reusing the code. FirstBlip
+                  because extra text was added. Read the file before reusing the code. Omnivarus
                   rechecks it at most once an hour when this page is opened.
                 </p>
               )}
@@ -1094,7 +1094,7 @@ function RepoPage() {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <img
                   src={badgeSrc}
-                  alt={`FirstBlip momentum badge for ${repo.full_name}`}
+                  alt={`Omnivarus momentum badge for ${repo.full_name}`}
                   height={20}
                   className="h-5"
                 />

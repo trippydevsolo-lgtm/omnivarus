@@ -1,5 +1,5 @@
 name: Bug report
-description: Something on FirstBlip is broken or shows the wrong thing.
+description: Something on Omnivarus is broken or shows the wrong thing.
 labels: [bug]
 body:
   - type: markdown

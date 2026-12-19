@@ -1,7 +1,7 @@
 // AI and agent security: chapter 2 of the technology-watch plan, after supply chain.
 // Client-safe pure rules. Inputs are read live (dependency list, README, topics, SECURITY.md) and never stored.
 // Evidence ladder as on Q-Day: Mentioned (words in the README or topics) and Implemented (a known
-// dependency). Verified stays empty: FirstBlip has no independent test source. Nothing here feeds any score.
+// dependency). Verified stays empty: Omnivarus has no independent test source. Nothing here feeds any score.
 import { parsePurl } from "./pq";
 
 type Dep = { eco: string; names: string[] };

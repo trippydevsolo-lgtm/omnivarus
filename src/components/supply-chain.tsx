@@ -53,7 +53,7 @@ export function SupplyChainPanel({ owner, name }: { owner: string; name: string 
       info="scorecard"
       docs="supply-chain"
       docsLabel="How this works / what it doesn't check"
-      note="Grades by OpenSSF Scorecard, read live from its free public API. Shown beside FirstBlip's numbers; they never change momentum, Early Signal, Called it or Q-Day scores. Not a security audit."
+      note="Grades by OpenSSF Scorecard, read live from its free public API. Shown beside Omnivarus's numbers; they never change momentum, Early Signal, Called it or Q-Day scores. Not a security audit."
     >
       {isPending ? (
         <StateBox kind="loading">Reading OpenSSF Scorecard…</StateBox>

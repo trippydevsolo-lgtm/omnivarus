@@ -6,13 +6,13 @@ import { FAQ } from "@/lib/help";
 export const Route = createFileRoute("/docs")({
   head: () => ({
     meta: [
-      { title: "Methodology — how FirstBlip measures momentum" },
+      { title: "Methodology — how Omnivarus measures momentum" },
       {
         name: "description",
         content:
-          "Data sources, snapshots, velocity and momentum formulas, signal labels and the limits of every FirstBlip metric.",
+          "Data sources, snapshots, velocity and momentum formulas, signal labels and the limits of every Omnivarus metric.",
       },
-      { property: "og:title", content: "Methodology — how FirstBlip measures momentum" },
+      { property: "og:title", content: "Methodology — how Omnivarus measures momentum" },
       {
         property: "og:description",
         content: "Formulas, windows and honest uncertainty behind the radar.",
@@ -34,6 +34,14 @@ const SECTIONS: {
   sources?: { label: string; url: string }[];
 }[] = [
   {
+    id: "name",
+    title: "Formerly FirstBlip",
+    body: [
+      "Omnivarus, the intelligence behind what's next, was called FirstBlip until 19 December 2026. Only the name changed: the same site, the same data, the same rules and the same address (repo-radar-discovery.lovable.app). Calls, hit rates, watchlists and follows made under the old name all carry over, and nothing was reset.",
+      "The open-source repository moved to github.com/trippydevsolo-lgtm/omnivarus. GitHub forwards the old repo-radar-discovery link. The name has had only quick searches, not a formal trademark clearance; that check is planned before launch.",
+    ],
+  },
+  {
     id: "data-source",
     title: "Data source",
     body: [
@@ -47,7 +55,7 @@ const SECTIONS: {
     id: "snapshots",
     title: "Snapshots",
     body: [
-      "GitHub only reports a repository's current star count, not when each star happened. FirstBlip therefore records its own snapshot of stars and forks every time a repository is refreshed, at most once per 10 minutes, and keeps 30 days of history.",
+      "GitHub only reports a repository's current star count, not when each star happened. Omnivarus therefore records its own snapshot of stars and forks every time a repository is refreshed, at most once per 10 minutes, and keeps 30 days of history.",
       "The star chart on each dossier draws only these stored snapshots. Hover, tap or use the arrow keys to read one: its time, star count, change since the window began and change since the previous reading. Ranges longer than the readings so far are marked with a dot and the untracked stretch is hatched, never filled in.",
     ],
   },
@@ -81,7 +89,7 @@ const SECTIONS: {
     body: [
       "The Early Signal is a 0–100 score for how likely a repository is to break out next. It blends six signals: star acceleration (30 points: the last day's gain against a usual day, plus growth over the week), fork jumps (15), new contributors (15: authors whose first commit is under two weeks old), commit heartbeat (15), notable stargazers (15: recent stargazers with 1,000 or more followers) and Hacker News (10: points on stories linking to the repo, counted for less after two weeks).",
       "A signal with no evidence yet is left out rather than counted as zero, and the score is taken over the signals that do have evidence. Confidence says how much it rests on: half from how long the repo has been watched (full at 14 days), half from how many signals have evidence. The score stays “warming up” until a repository has 7 days of readings.",
-      "When a repository reaches a score of 70 with confidence of 60 or more, FirstBlip logs a dated call on the Called it page and records the star count. Seven and thirty days later it records the star count again. A call is a hit when stars grew at least 10% in 7 days, or at least 25% in 30 days; otherwise it is a miss. Misses stay on the page. A repository is not called again within 30 days. Until the first call exists, the page counts down to the earliest possible call date and shows an example receipt, clearly marked as not a real call.",
+      "When a repository reaches a score of 70 with confidence of 60 or more, Omnivarus logs a dated call on the Called it page and records the star count. Seven and thirty days later it records the star count again. A call is a hit when stars grew at least 10% in 7 days, or at least 25% in 30 days; otherwise it is a miss. Misses stay on the page. A repository is not called again within 30 days. Until the first call exists, the page counts down to the earliest possible call date and shows an example receipt, clearly marked as not a real call.",
       "Every tracked repository is re-read from GitHub about once an hour. Once a day a discovery sweep looks for newly created repositories already picking up stars, whatever their sector. Outside evidence (Hacker News, contributors, stargazers) is gathered for about ten repositories an hour, the most promising first, and refreshed every three days. The score is a signal, not advice.",
     ],
   },
@@ -124,11 +132,11 @@ const SECTIONS: {
   },
   {
     id: "our-own-encryption",
-    title: "Is FirstBlip itself post-quantum safe?",
+    title: "Is Omnivarus itself post-quantum safe?",
     body: [
-      "Partly — and that is the honest answer for almost every site today. The connection between your browser and FirstBlip was checked on 14 December 2026 and negotiates TLS 1.3 with the hybrid X25519 + ML-KEM-768 key exchange when your browser supports it (current Chrome, Edge, Firefox and Safari do). That protects what you send and read here against the “record now, decrypt later” risk.",
-      "What is not post-quantum yet: the certificate that proves the site is really FirstBlip is still signed with elliptic-curve keys, as public certificate authorities do not issue ML-DSA certificates yet. Checked on 19 December 2026, both the site certificate and the Google Trust Services intermediate above it (WE1) use P-256 keys. Chrome's rule for 15 March 2027 (see What changed in December 2026) covers P-256 CA keys like that intermediate. Certificates are issued and renewed by the hosting provider, not by FirstBlip, and FirstBlip plans to recheck the chain in February 2027.",
-      "FirstBlip stores no secrets worth harvesting: no payment data, no private repository contents. A watchlist and public discussion posts are the most personal things kept.",
+      "Partly — and that is the honest answer for almost every site today. The connection between your browser and Omnivarus was checked on 14 December 2026 and negotiates TLS 1.3 with the hybrid X25519 + ML-KEM-768 key exchange when your browser supports it (current Chrome, Edge, Firefox and Safari do). That protects what you send and read here against the “record now, decrypt later” risk.",
+      "What is not post-quantum yet: the certificate that proves the site is really Omnivarus is still signed with elliptic-curve keys, as public certificate authorities do not issue ML-DSA certificates yet. Checked on 19 December 2026, both the site certificate and the Google Trust Services intermediate above it (WE1) use P-256 keys. Chrome's rule for 15 March 2027 (see What changed in December 2026) covers P-256 CA keys like that intermediate. Certificates are issued and renewed by the hosting provider, not by Omnivarus, and Omnivarus plans to recheck the chain in February 2027.",
+      "Omnivarus stores no secrets worth harvesting: no payment data, no private repository contents. A watchlist and public discussion posts are the most personal things kept.",
     ],
   },
   {
@@ -143,7 +151,7 @@ const SECTIONS: {
     id: "disclosure",
     title: "Security disclosure rule and malware guard",
     body: [
-      'Disclosure rule: public pages show only a grade or a category for security findings, for example "Q-Day readiness 45" or "2 known-vulnerable dependencies". They never show file paths, exploit details, advisory text, affected package names or secrets, and FirstBlip does not store them. Full findings will later be visible only to verified repo owners. Secrets are never shown to anyone. Malware flags stay public, because they protect the people about to download something.',
+      'Disclosure rule: public pages show only a grade or a category for security findings, for example "Q-Day readiness 45" or "2 known-vulnerable dependencies". They never show file paths, exploit details, advisory text, affected package names or secrets, and Omnivarus does not store them. Full findings will later be visible only to verified repo owners. Secrets are never shown to anyone. Malware flags stay public, because they protect the people about to download something.',
       "The malware guard is described in its own section below.",
     ],
   },
@@ -152,7 +160,7 @@ const SECTIONS: {
     title: "Malware guard: what it checks and what it doesn't",
     body: [
       'The malware guard checks content and activity, never the country, language or name of a repo or its owner. It does not read or run the source code. Wording checks read the description, topics and README for offers of cracked software and key generators, game cheats, paid features for free, stealer or remote-access malware, and password-protected archive downloads; text that is clearly about detecting or analysing malware is left alone. Standard key-generation commands are exempt from the "keygen" wording: ssh-keygen, openssl genrsa / genpkey / ecparam / req, gpg --gen-key and --full-generate-key, age-keygen, wg genkey, keytool -genkeypair, puttygen and similarly named key tools (for example jwt-keygen or step-keygen).',
-      "File checks look at the top level of near-empty repos (8 entries or fewer) for program files and installers (.exe, .scr, .msi), launcher scripts with no source (.bat, .cmd, .ps1, .vbs), archives, and pre-minified or obfuscated-looking scripts; FirstBlip cannot verify signatures and does not open the files. The activity check fires on 50 or more stars in a day on an owner account under 30 days old with 3 or fewer commits. The list check fires when a scan finds a dependency in the OSV malicious-packages list.",
+      "File checks look at the top level of near-empty repos (8 entries or fewer) for program files and installers (.exe, .scr, .msi), launcher scripts with no source (.bat, .cmd, .ps1, .vbs), archives, and pre-minified or obfuscated-looking scripts; Omnivarus cannot verify signatures and does not open the files. The activity check fires on 50 or more stars in a day on an owner account under 30 days old with 3 or fewer commits. The list check fires when a scan finds a dependency in the OSV malicious-packages list.",
       'Needs review: when README wording is the only check that fired and the repo is established, the repo is not flagged or hidden. It stays in every list and its dossier shows a "Needs review" notice instead. Established means all three: the owner account is at least a year old; there is a real history (more than 3 commits in the last 90 days, or the repo itself is at least a year old); and there is no program file or archive at the top level. Wording in the description or topics, a file check, the activity check or a malicious dependency always flags, established or not.',
       'A flagged repo is left out of the home page, the radar, sector tops and sector counts, builder pages and builder rankings, the builder graph, Compare suggestions, Called it and Early Signal, and the screener hides it unless you untick "Hide flagged repos". Its dossier shows a warning naming each check that fired. Wording in descriptions and topics is checked hourly for every repo; files, README and activity are checked when a dossier is opened, at most once a day. Every time a flag is set, cleared or changed to Needs review, the change and its reason are logged for admins.',
       "Anyone signed in can report a repo; reports are reviewed by hand by an admin and do not flag a repo on their own. This is a warning system, not a guarantee: a flag is not proof of malware, checks can be wrong in both directions, and a repo with no flag is not proven safe.",
@@ -171,7 +179,7 @@ const SECTIONS: {
     id: "warming",
     title: "Warming up and ≈ estimates",
     body: [
-      'FirstBlip only calls a number measured when it took the readings itself. "Warming up" means there are not enough readings yet: a 24-hour window needs a reading at least a day old, the Early Signal needs 7 days, and hit rates need calls that are 7 or 30 days old. A warming number is never shown as 0 or 0%.',
+      'Omnivarus only calls a number measured when it took the readings itself. "Warming up" means there are not enough readings yet: a 24-hour window needs a reading at least a day old, the Early Signal needs 7 days, and hit rates need calls that are 7 or 30 days old. A warming number is never shown as 0 or 0%.',
       "A ≈ prefix marks an estimate worked out from a repo's lifetime star rate. It is not observed growth. Estimates never earn a Breakout label, never count as Cooling and are replaced by the measured value as soon as one exists. In the screener, in both list and grid view, windows that are not measured yet read “warming” instead of showing the estimate.",
     ],
   },
@@ -179,7 +187,7 @@ const SECTIONS: {
     id: "roadmap",
     title: "Roadmap and community requests",
     body: [
-      "The Roadmap page has three parts. The main roadmap lists what FirstBlip is building by phase, each item marked Shipped, In progress or Planned. The future roadmap lists ideas that would need funding and a team; they are ideas, not promises, and none has a date. Community requested lists features suggested by signed-in visitors. Anyone signed in can upvote a roadmap item or a request; pages show vote totals only, never who voted or who suggested something.",
+      "The Roadmap page has three parts. The main roadmap lists what Omnivarus is building by phase, each item marked Shipped, In progress or Planned. The future roadmap lists ideas that would need funding and a team; they are ideas, not promises, and none has a date. Community requested lists features suggested by signed-in visitors. Anyone signed in can upvote a roadmap item or a request; pages show vote totals only, never who voted or who suggested something.",
       "Every suggestion is checked automatically before it is saved. The check is plain rule-based matching on keywords and shared words; no AI reads it. If it matches something already on a roadmap, you are shown that item and can upvote it instead. If it shares 60% or more of its words with an existing request, your suggestion becomes an upvote on that one. It is blocked, with the reason shown, if it is empty, too short, only links, has more than 2 links, repeats something you already sent that day, is your fourth suggestion in a day, or breaks a house rule: no paid rankings or paid call placement, no removing or hiding malware flags, no exposing security details or secrets, nothing that targets a country or a group of people.",
       "A suggestion that passes is shown publicly at once only if your account is at least 7 days old and has had no rejected posts. Otherwise it waits for an admin, and until then only you can see it. Admins can approve, reject, remove or mark any request Planned or Shipped, and every automatic decision and admin change is logged with its reason for admins. What the check does not do: it cannot understand meaning, so it can miss a duplicate worded very differently or wrongly match one that only shares words, which is why admins can always overrule it. A request being listed, upvoted or marked Planned is not a promise that it will be built.",
     ],
@@ -189,7 +197,7 @@ const SECTIONS: {
     title: "Keyboard shortcuts and hover previews",
     body: [
       "On a keyboard, / opens search and ? opens quick answers. Press g, then a letter, to jump to a page: h Home, s Screener, c Called it, b Builders, w Watchlist, x Compare, q Q-Day, r Roadmap, m Method. Shortcuts pause while you type in a box or while a pop-up is open.",
-      "With a mouse, resting on a repository name in a list shows a preview with its description, stars, forks, 24-hour growth, momentum, language, license, last push and topics. The preview only repeats what FirstBlip has already stored for the list; it makes no new request, a 24-hour figure that is not measured yet reads warming, and it does not appear on touch screens, where tapping opens the dossier.",
+      "With a mouse, resting on a repository name in a list shows a preview with its description, stars, forks, 24-hour growth, momentum, language, license, last push and topics. The preview only repeats what Omnivarus has already stored for the list; it makes no new request, a 24-hour figure that is not measured yet reads warming, and it does not appear on touch screens, where tapping opens the dossier.",
     ],
   },
   {
@@ -203,14 +211,14 @@ const SECTIONS: {
     title: "Limitations",
     body: [
       "Stars can be bought or botted; the malware guard catches only the narrow spike pattern described above. A repository is refreshed when its sector comes around, so short windows can lag by up to an hour. Sector assignment follows the search that first found the repository. A missing license declaration is not permission to reuse code, and dependencies may carry separate terms.",
-      "FirstBlip is independent and not affiliated with or endorsed by GitHub.",
+      "Omnivarus is independent and not affiliated with or endorsed by GitHub.",
     ],
   },
   {
     id: "called-it",
     title: "Called it: the track record",
     body: [
-      "When a repo reaches an Early Signal score of 70 with confidence 60 or more, and has 7 days of readings, FirstBlip logs a dated call. Seven and thirty days later it records what happened.",
+      "When a repo reaches an Early Signal score of 70 with confidence 60 or more, and has 7 days of readings, Omnivarus logs a dated call. Seven and thirty days later it records what happened.",
       "A call is a hit when stars grew at least 10% in 7 days or 25% in 30 days. Calls are never edited or removed, so misses stay visible next to hits.",
     ],
   },
@@ -229,9 +237,9 @@ const SECTIONS: {
       "A builder profile shows their tracked repos, tracked stars, sectors, launches in the last 90 days, the other tracked repos they commit to, who they build with, and the hit rate of calls made on their repos.",
       "A builder is rising when their newest repo gains stars at least 2× faster than the middle of their older tracked repos, at 3 or more stars a day, with at least two older repos to compare.",
       "A builder move is flagged when someone with 1,000+ followers starts a repo under 30 days old, or makes their first commits to an existing repo within the last 14 days. Moves count toward that repo's Early Signal, in the notable-builders part.",
-      "The builder graph links builders to the repos they committed to in the last 90 days. FirstBlip reads commits for a few repos every hour, so the graph fills in over days.",
-      "Followers trending is a tab on the Builders page. It ranks builders by follows made on FirstBlip while signed in: new follows in the last 7 days first, then total follows. Only totals are shown, never who follows whom. A builder's GitHub follower count is a separate number, shown on their page and labelled GitHub followers.",
-      "The Builders page has a Table view and a Cards view (phones always show cards). A card's \"vs top 10%\" bar is that builder's combined momentum as a percent of the top-10% mark on the same list (the 90th percentile), capped at 100%, so the top 10% all show a full bar. FirstBlip uses that mark rather than #1 so one runaway repo can't shrink every other bar to nothing. It compares positions on this list only: it is not a quality score, and it moves every hour as readings change.",
+      "The builder graph links builders to the repos they committed to in the last 90 days. Omnivarus reads commits for a few repos every hour, so the graph fills in over days.",
+      "Followers trending is a tab on the Builders page. It ranks builders by follows made on Omnivarus while signed in: new follows in the last 7 days first, then total follows. Only totals are shown, never who follows whom. A builder's GitHub follower count is a separate number, shown on their page and labelled GitHub followers.",
+      "The Builders page has a Table view and a Cards view (phones always show cards). A card's \"vs top 10%\" bar is that builder's combined momentum as a percent of the top-10% mark on the same list (the 90th percentile), capped at 100%, so the top 10% all show a full bar. Omnivarus uses that mark rather than #1 so one runaway repo can't shrink every other bar to nothing. It compares positions on this list only: it is not a quality score, and it moves every hour as readings change.",
     ],
   },
   {
@@ -248,8 +256,8 @@ const SECTIONS: {
     title: "Evidence levels: Mentioned, Implemented, Verified, Adopted",
     body: [
       "Every post-quantum scan and every leaderboard row now says how far the proof goes, on a four-step ladder. Mentioned: ML-KEM, ML-DSA, Kyber or Dilithium appear in the repository's files. Docs, comments and tests count as hits, so a mention alone proves nothing about use. Implemented: the repository depends on a known post-quantum library, read from GitHub's dependency list.",
-      "Verified means independently tested, and nothing reaches it yet: FirstBlip has no independent test source, so the step stays empty rather than being filled with a guess. Adopted means measurable use across the ecosystem and is not measured yet.",
-      "What it does not check: FirstBlip does not read source code, so a library that writes its own ML-KEM (rather than depending on one) stays at Mentioned. The levels are labels beside the score; the score formula above is unchanged. A README naming a standard is never treated as proof that a project is secure or uses it.",
+      "Verified means independently tested, and nothing reaches it yet: Omnivarus has no independent test source, so the step stays empty rather than being filled with a guess. Adopted means measurable use across the ecosystem and is not measured yet.",
+      "What it does not check: Omnivarus does not read source code, so a library that writes its own ML-KEM (rather than depending on one) stays at Mentioned. The levels are labels beside the score; the score formula above is unchanged. A README naming a standard is never treated as proof that a project is secure or uses it.",
     ],
   },
   {
@@ -258,8 +266,8 @@ const SECTIONS: {
     body: [
       "On 2 December 2026 the US NSA told owners of national security systems to speed up their move to post-quantum cryptography, citing recent discoveries that frontier AI companies had disclosed to the US government, and asked for an inventory of elliptic curves other than P-384 and P-521. On 5 December Anthropic and OpenAI said the findings came from their research and that NIST's post-quantum standards (ML-KEM, ML-DSA) are not affected.",
       "On 3 December the Chrome Root Program announced that from 15 March 2027, 00:00 UTC, Chrome will block TLS certificates whose chain includes a CA certificate with an ECDSA P-256 key. On 18 December Germany's BSI advised organisations that cannot move to post-quantum cryptography quickly to replace 256-bit curves with curves of at least 384 bits, as a precaution. On 17 December W3C described its own work: adding ML-KEM and ML-DSA to Web Crypto, letting WebAuthn passkeys move to new algorithms, post-quantum support in WebRTC, and faster review of quantum-resistant Verifiable Credentials.",
-      'What is not known: no agency or company has said publicly which algorithm the discoveries affect, nothing public shows a 256-bit curve broken, and no attack has been published. So FirstBlip labels 256-bit curves "under watch", never "broken". A scan gets "256-bit curve: under watch" when it finds Ed25519 / X25519 or a dependency built on a 256-bit curve, and "Possible 256-bit curve: under watch" when it finds ECDSA / ECDH or a library that supports several curve sizes, because names alone cannot tell the size. The label never changes a score.',
-      "Also worth knowing for supply-chain watching: RFC 9943 (June 2026, IETF Standards Track) defines the SCITT architecture, a way to publish signed statements about software in transparency logs anyone can audit. FirstBlip does not check for it yet.",
+      'What is not known: no agency or company has said publicly which algorithm the discoveries affect, nothing public shows a 256-bit curve broken, and no attack has been published. So Omnivarus labels 256-bit curves "under watch", never "broken". A scan gets "256-bit curve: under watch" when it finds Ed25519 / X25519 or a dependency built on a 256-bit curve, and "Possible 256-bit curve: under watch" when it finds ECDSA / ECDH or a library that supports several curve sizes, because names alone cannot tell the size. The label never changes a score.',
+      "Also worth knowing for supply-chain watching: RFC 9943 (June 2026, IETF Standards Track) defines the SCITT architecture, a way to publish signed statements about software in transparency logs anyone can audit. Omnivarus does not check for it yet.",
     ],
     sources: [
       {
@@ -284,9 +292,9 @@ const SECTIONS: {
     id: "supply-chain",
     title: "Supply chain: OpenSSF Scorecard",
     body: [
-      "The People & risk part of every dossier has a Supply chain panel. It shows the repository's OpenSSF Scorecard reading, fetched live from Scorecard's free public API (api.securityscorecards.dev) when the dossier opens, and kept for up to six hours so busy pages don't call it on every view. Nothing is saved in FirstBlip's database.",
+      "The People & risk part of every dossier has a Supply chain panel. It shows the repository's OpenSSF Scorecard reading, fetched live from Scorecard's free public API (api.securityscorecards.dev) when the dossier opens, and kept for up to six hours so busy pages don't call it on every view. Nothing is saved in Omnivarus's database.",
       "The panel shows the overall score out of 10, the date Scorecard last scanned the repo, and ten supply-chain checks: safe CI workflows, least-privilege tokens, pinned dependencies, signed releases, branch protection, code review, no checked-in binaries, no open known vulnerabilities, SBOM and publishing from CI. Each check reads Pass at 8 or more, Partial at 4 to 7 and Missing at 0 to 3; Not decided means Scorecard could not tell or did not run that check. The overall band is Strong at 8 or more, Fair at 6, Weak at 4 and Poor below. A reading older than 30 days is marked as possibly out of date.",
-      "What it does not check: the grades are Scorecard's, made by automated heuristics on public repository settings and files, not by FirstBlip and not by a person. They are not a security audit, they say nothing about whether the code itself is safe, and a high score does not mean a project is free of malware. Scorecard scans about a million widely used projects each week, so many new or small repos have no reading; no reading is not a bad grade. The grades never change momentum, Early Signal, Called it or the Q-Day score. The AI and agent security panel (#agent-security) is the second part of this chapter; checks for SCITT transparency statements (RFC 9943) and signed build provenance are not built yet.",
+      "What it does not check: the grades are Scorecard's, made by automated heuristics on public repository settings and files, not by Omnivarus and not by a person. They are not a security audit, they say nothing about whether the code itself is safe, and a high score does not mean a project is free of malware. Scorecard scans about a million widely used projects each week, so many new or small repos have no reading; no reading is not a bad grade. The grades never change momentum, Early Signal, Called it or the Q-Day score. The AI and agent security panel (#agent-security) is the second part of this chapter; checks for SCITT transparency statements (RFC 9943) and signed build provenance are not built yet.",
     ],
     sources: [
       { label: "OpenSSF Scorecard", url: "https://scorecard.dev/" },
@@ -300,10 +308,10 @@ const SECTIONS: {
     id: "agent-security",
     title: "AI and agent security",
     body: [
-      "The People & risk part of a dossier has an AI and agent security panel. When the dossier opens, FirstBlip reads the repo's dependency list (GitHub's dependency graph), README, topics and whether a SECURITY.md exists at the root, in .github or in docs. The answer is kept in memory for up to six hours and never saved in the database.",
+      "The People & risk part of a dossier has an AI and agent security panel. When the dossier opens, Omnivarus reads the repo's dependency list (GitHub's dependency graph), README, topics and whether a SECURITY.md exists at the root, in .github or in docs. The answer is kept in memory for up to six hours and never saved in the database.",
       "The panel applies only to agent repos: a known agent framework or MCP SDK is a dependency (for example the MCP SDKs, LangChain and LangGraph, LlamaIndex, CrewAI, AutoGen, the OpenAI and Claude agent SDKs, the Vercel AI SDK, Mastra, Semantic Kernel, Pydantic AI, smolagents, Agno, Google ADK, Haystack or DSPy), and its README talks about agents, MCP or LLMs (so a big project that ships one small MCP tool is not counted), or the repo has a topic such as ai-agents, mcp-server or model-context-protocol. Other repos show that the panel does not apply.",
       "It lists six safeguards: tool permissions, sandboxing, prompt-injection defence, audit trail, agent identity and auth, and human approval. Each uses the same evidence ladder as Q-Day. Implemented: a known library for it is a dependency, such as E2B or Daytona for sandboxing, Guardrails, NeMo Guardrails, LLM Guard or LlamaFirewall for prompt injection, or Langfuse or OpenTelemetry for audit trails. Mentioned: its words appear in the README prose or topics; code blocks, HTML and images are skipped. Not found: neither.",
-      "What it does not check: FirstBlip does not read source code, run the agent or test its defences, so nothing is ever marked Verified. Mentioned only means the README talks about it. Implemented means a library is installed, not that it is switched on or configured well. Not found does not mean the safeguard is missing, because it may be built by hand. Tool permissions, agent identity and human approval have no library list yet, so they can only reach Mentioned. Repos without a dependency graph on GitHub can only be detected by topics. The panel never changes momentum, Early Signal, Called it or the Q-Day score, and it is not a security audit.",
+      "What it does not check: Omnivarus does not read source code, run the agent or test its defences, so nothing is ever marked Verified. Mentioned only means the README talks about it. Implemented means a library is installed, not that it is switched on or configured well. Not found does not mean the safeguard is missing, because it may be built by hand. Tool permissions, agent identity and human approval have no library list yet, so they can only reach Mentioned. Repos without a dependency graph on GitHub can only be detected by topics. The panel never changes momentum, Early Signal, Called it or the Q-Day score, and it is not a security audit.",
     ],
     sources: [
       { label: "OWASP Top 10 for LLM Applications", url: "https://genai.owasp.org/llm-top-10/" },
@@ -325,8 +333,8 @@ const SECTIONS: {
     id: "watchlist-export",
     title: "Watchlist export and import",
     body: [
-      "Export saves your watchlist and the builders you follow to a JSON file named firstblip-watchlist-YYYY-MM-DD.json. It holds only repository names (owner/name), builder logins and the export date: no email, no account id, no votes or posts. The file is made in your browser and never uploaded to FirstBlip.",
-      "Import reads a FirstBlip export, a JSON list of names, or a plain text or CSV file with one repository per line; github.com links and FirstBlip dossier links work too. Import only adds: nothing already saved is removed, duplicates are skipped, and lines that are not a repository name are skipped and counted. A file can be up to 200 KB with up to 500 entries.",
+      "Export saves your watchlist and the builders you follow to a JSON file named firstblip-watchlist-YYYY-MM-DD.json. It holds only repository names (owner/name), builder logins and the export date: no email, no account id, no votes or posts. The file is made in your browser and never uploaded to Omnivarus.",
+      "Import reads a Omnivarus export, a JSON list of names, or a plain text or CSV file with one repository per line; github.com links and Omnivarus dossier links work too. Import only adds: nothing already saved is removed, duplicates are skipped, and lines that are not a repository name are skipped and counted. A file can be up to 200 KB with up to 500 entries.",
       "Signed out, the list is saved on this device, which keeps up to 60 repos and 60 builders; anything over that is left out and counted. Signed in, imported items go to your account and show on every device.",
     ],
   },
@@ -334,8 +342,8 @@ const SECTIONS: {
     id: "watchlist-changes",
     title: "Watchlist: since your last visit",
     body: [
-      "The watchlist compares each repo's stars, momentum, signal label and Early Signal with the numbers this browser saw when you last pressed Mark all seen. On your first visit it quietly saves a starting point. The comparison runs in your browser; nothing about it is sent to FirstBlip.",
-      "Small moves are left out: momentum changes under 1 point and Early Signal changes under 5 points. A repo added since then shows as new on your list. Label changes come first, then the biggest movers. Repos FirstBlip does not track yet have no numbers to compare.",
+      "The watchlist compares each repo's stars, momentum, signal label and Early Signal with the numbers this browser saw when you last pressed Mark all seen. On your first visit it quietly saves a starting point. The comparison runs in your browser; nothing about it is sent to Omnivarus.",
+      "Small moves are left out: momentum changes under 1 point and Early Signal changes under 5 points. A repo added since then shows as new on your list. Label changes come first, then the biggest movers. Repos Omnivarus does not track yet have no numbers to compare.",
       "The starting point belongs to this browser, so a signed-in watchlist can show different changes on your phone and your laptop.",
     ],
   },
@@ -344,23 +352,23 @@ const SECTIONS: {
     title: "Compare tray and recently viewed",
     body: [
       "Add to compare on a dossier, a screener row or a repo card puts the repo in a tray at the bottom of the screen. It holds up to 4 repos; Compare now opens them side by side. Recently viewed keeps the last 10 dossiers you opened, on the home page and in the search palette (Ctrl+K or /).",
-      "Both are kept in this browser only, are never sent to FirstBlip, and can be cleared with their Clear button.",
+      "Both are kept in this browser only, are never sent to Omnivarus, and can be cleared with their Clear button.",
     ],
   },
   {
     id: "feeds",
     title: "Feeds, sitemap and the app",
     body: [
-      "Two RSS feeds follow FirstBlip without an account: the changelog (/feeds/changelog.xml) and calls (/feeds/calls.xml). The calls feed lists the 50 newest calls with their 7-day and 30-day results once they are in, and leaves out repos flagged since their call.",
+      "Two RSS feeds follow Omnivarus without an account: the changelog (/feeds/changelog.xml) and calls (/feeds/calls.xml). The calls feed lists the 50 newest calls with their 7-day and 30-day results once they are in, and leaves out repos flagged since their call.",
       "The sitemap (/sitemap.xml) lists public pages, sectors and up to 2,000 tracked repos by momentum, without flagged or likely adult-content repos. Sign-in, profile, watchlist and admin pages are left out.",
-      "FirstBlip can be installed as an app from your browser menu (Install app, or Add to Home Screen on iPhone). The app stores no repository data offline: without a connection it shows an offline page, and every number loads live when you are back.",
+      "Omnivarus can be installed as an app from your browser menu (Install app, or Add to Home Screen on iPhone). The app stores no repository data offline: without a connection it shows an offline page, and every number loads live when you are back.",
     ],
   },
   {
     id: "legal",
     title: "Not advice, not an audit",
     body: [
-      "Signals are not investment, hiring or technical advice, and scans are not security audits. FirstBlip is not affiliated with GitHub. The Terms, Privacy policy, Cookie policy and Disclaimer are linked in the footer of every page.",
+      "Signals are not investment, hiring or technical advice, and scans are not security audits. Omnivarus is not affiliated with GitHub. The Terms, Privacy policy, Cookie policy and Disclaimer are linked in the footer of every page.",
     ],
   },
 ];
@@ -389,7 +397,7 @@ function Docs() {
           }
           label="Docs"
           title="Method"
-          intro="How FirstBlip turns raw GitHub activity into signals — and where those signals stop being reliable."
+          intro="How Omnivarus turns raw GitHub activity into signals — and where those signals stop being reliable."
         />
         {SECTIONS.map((s) => (
           <section

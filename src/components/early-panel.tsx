@@ -34,7 +34,7 @@ export function EarlyPanel({
     >
       {view.state === "warming" ? (
         <StateBox kind="warming">
-          Warming up — day {view.day + 1} of {WARMUP_DAYS}. The score appears once FirstBlip has a
+          Warming up — day {view.day + 1} of {WARMUP_DAYS}. The score appears once Omnivarus has a
           week of readings for this repo.
         </StateBox>
       ) : (

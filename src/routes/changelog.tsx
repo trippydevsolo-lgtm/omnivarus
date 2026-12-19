@@ -4,14 +4,14 @@ import { Breadcrumbs, PageHeader } from "@/components/kit";
 import { METHOD_CHANGES, PRODUCT_CHANGES, type ChangeEntry } from "@/lib/changelog";
 
 const DESCRIPTION =
-  "What's new on FirstBlip, and every dated change to its rules, thresholds and data sources.";
+  "What's new on Omnivarus, and every dated change to its rules, thresholds and data sources.";
 
 export const Route = createFileRoute("/changelog")({
   head: () => ({
     meta: [
-      { title: "Changelog — FirstBlip" },
+      { title: "Changelog — Omnivarus" },
       { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: "Changelog — FirstBlip" },
+      { property: "og:title", content: "Changelog — Omnivarus" },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -62,7 +62,7 @@ function Changelog() {
         }
         label="Updates"
         title="Changelog"
-        intro="What shipped, and every change to how FirstBlip measures. Rule changes are dated so you can tell which rules a number or a call was made under."
+        intro="What shipped, and every change to how Omnivarus measures. Rule changes are dated so you can tell which rules a number or a call was made under."
       />
       <nav
         aria-label="Changelog sections"

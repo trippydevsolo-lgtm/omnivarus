@@ -20,7 +20,7 @@ describe("watchlist export", () => {
       follows: ["amy", "zed"],
     });
     expect(exportFileName(new Date("2026-12-18T09:00:00Z"))).toBe(
-      "firstblip-watchlist-2026-12-18.json",
+      "omnivarus-watchlist-2026-12-18.json",
     );
   });
 
@@ -35,7 +35,7 @@ describe("watchlist export", () => {
 });
 
 describe("watchlist import", () => {
-  it("accepts URLs, FirstBlip links and .git suffixes", () => {
+  it("accepts URLs, Omnivarus links and .git suffixes", () => {
     expect(normaliseRepo("https://github.com/vercel/next.js/tree/canary")).toBe("vercel/next.js");
     expect(normaliseRepo("https://repo-radar-discovery.lovable.app/repo/denoland/deno")).toBe(
       "denoland/deno",

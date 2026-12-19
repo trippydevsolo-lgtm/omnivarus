@@ -27,13 +27,13 @@ export const Route = createFileRoute("/qday/leaderboard")({
   loader: ({ context }) => context.queryClient.ensureQueryData(boardQuery),
   head: () => ({
     meta: [
-      { title: "Q-Day readiness leaderboard — FirstBlip" },
+      { title: "Q-Day readiness leaderboard — Omnivarus" },
       {
         name: "description",
         content:
           "Widely used crypto, auth and infrastructure libraries ranked by a first-pass post-quantum readiness reading.",
       },
-      { property: "og:title", content: "Q-Day readiness leaderboard — FirstBlip" },
+      { property: "og:title", content: "Q-Day readiness leaderboard — Omnivarus" },
       {
         property: "og:description",
         content:
@@ -145,7 +145,7 @@ function Leaderboard() {
         }
         label="Who is ready for Q-Day"
         title="Readiness leaderboard"
-        intro={`${data.length} widely used crypto, auth and infrastructure libraries, picked by hand across languages and ranked by FirstBlip's post-quantum scanner. One library is scanned every ten minutes and each is read again weekly.`}
+        intro={`${data.length} widely used crypto, auth and infrastructure libraries, picked by hand across languages and ranked by Omnivarus's post-quantum scanner. One library is scanned every ten minutes and each is read again weekly.`}
       />
       <p className="mt-6 border border-warn/50 p-4 text-sm text-muted-foreground">
         <span className="label-mono text-warn">First-pass reading, not a security audit. </span>
@@ -295,7 +295,7 @@ function Leaderboard() {
         Open a library to see its full scan and migration guide. "—" as a score means the scan found
         no public-key cryptography to grade. Evidence says how far the proof goes: Mentioned (the
         names appear in its files) or Implemented (it depends on a post-quantum library). Nothing is
-        Verified yet, because FirstBlip has no independent test source. The 256-bit curve label is a
+        Verified yet, because Omnivarus has no independent test source. The 256-bit curve label is a
         precaution and does not change the score. <DocsLink to="evidence-levels" />
       </p>
     </div>

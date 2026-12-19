@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/admin/reports")({
   head: () => ({
-    meta: [{ title: "Repo reports — FirstBlip admin" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: "Repo reports — Omnivarus admin" }, { name: "robots", content: "noindex" }],
   }),
   component: AdminReports,
 });
@@ -64,7 +64,7 @@ function AdminReports() {
           Checking access
         </StateBox>
       ) : admin.data !== true ? (
-        <StateBox className="mt-8">This page is for FirstBlip admins.</StateBox>
+        <StateBox className="mt-8">This page is for Omnivarus admins.</StateBox>
       ) : (
         <Review />
       )}

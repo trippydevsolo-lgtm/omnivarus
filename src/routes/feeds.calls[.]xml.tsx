@@ -50,9 +50,9 @@ export const Route = createFileRoute("/feeds/calls.xml")({
           rss({
             origin,
             path: "/feeds/calls.xml",
-            title: "FirstBlip: Called it",
+            title: "Omnivarus: Called it",
             description:
-              "Every dated FirstBlip call, with its 7-day and 30-day results once they are in.",
+              "Every dated Omnivarus call, with its 7-day and 30-day results once they are in.",
             items,
           }),
           "application/rss+xml",

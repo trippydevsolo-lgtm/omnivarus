@@ -80,7 +80,7 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-/* FirstBlip is dark-only: a true black scope with neon-green signal and hot-magenta breakouts. */
+/* Omnivarus is dark-only: a true black scope with neon-green signal and hot-magenta breakouts. */
 :root {
   color-scheme: dark;
   --radius: 0rem;
@@ -230,7 +230,7 @@
   animation: blip-pulse 2.4s ease-out infinite;
 }
 
-/* Shared FirstBlip controls. Use these instead of one-off class lists:
+/* Shared Omnivarus controls. Use these instead of one-off class lists:
    btn-solid (main action), btn-line (signal outline), btn-ghost (quiet),
    btn-danger (sign out, remove), chip / chip-signal (small links), tag (status labels). */
 @layer components {

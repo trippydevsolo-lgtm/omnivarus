@@ -91,23 +91,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "FirstBlip — open-source breakout radar" },
+      { title: "Omnivarus — the intelligence behind what's next" },
       {
         name: "description",
         content:
-          "FirstBlip sweeps 23 developer sectors on GitHub, measures star velocity and momentum, and surfaces breakout open-source repos early.",
+          "Omnivarus, the intelligence behind what's next (formerly FirstBlip): it sweeps 23 developer sectors on GitHub, measures star velocity and momentum, and surfaces breakout open-source repos early.",
       },
-      { name: "author", content: "FirstBlip" },
-      { property: "og:title", content: "FirstBlip — open-source breakout radar" },
+      { name: "author", content: "Omnivarus" },
+      { property: "og:title", content: "Omnivarus — the intelligence behind what's next" },
       {
         property: "og:description",
         content:
-          "FirstBlip sweeps 23 developer sectors on GitHub, measures star velocity and momentum, and surfaces breakout open-source repos early.",
+          "Omnivarus, the intelligence behind what's next (formerly FirstBlip): it sweeps 23 developer sectors on GitHub, measures star velocity and momentum, and surfaces breakout open-source repos early.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#000000" },
-      { name: "apple-mobile-web-app-title", content: "FirstBlip" },
+      { name: "apple-mobile-web-app-title", content: "Omnivarus" },
     ],
     links: [
       {
@@ -120,13 +120,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         rel: "alternate",
         type: "application/rss+xml",
-        title: "FirstBlip changelog",
+        title: "Omnivarus changelog",
         href: "/feeds/changelog.xml",
       },
       {
         rel: "alternate",
         type: "application/rss+xml",
-        title: "FirstBlip: Called it",
+        title: "Omnivarus: Called it",
         href: "/feeds/calls.xml",
       },
       // Fonts are self-hosted (public/fonts, declared in styles.css); preload the two used above the fold.

@@ -14,12 +14,12 @@ export const EVIDENCE_STEPS = [
   {
     id: "implemented",
     label: "Implemented",
-    rule: "The repo depends on a known post-quantum library, read from GitHub's dependency list. A library that writes its own ML-KEM stays at Mentioned here, because FirstBlip does not read source code.",
+    rule: "The repo depends on a known post-quantum library, read from GitHub's dependency list. A library that writes its own ML-KEM stays at Mentioned here, because Omnivarus does not read source code.",
   },
   {
     id: "verified",
     label: "Verified",
-    rule: "Independently tested. FirstBlip has no independent test source yet, so nothing reaches this step.",
+    rule: "Independently tested. Omnivarus has no independent test source yet, so nothing reaches this step.",
   },
   {
     id: "adopted",

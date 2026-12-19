@@ -1,4 +1,4 @@
-// FirstBlip service worker. Kept minimal on purpose: it never caches data or API answers, so
+// Omnivarus service worker. Kept minimal on purpose: it never caches data or API answers, so
 // numbers are always live. It only shows a small offline page when a page can't load at all.
 const CACHE = "fb-offline-v1";
 const OFFLINE = "/offline.html";

@@ -21,7 +21,7 @@ export const PARTS = [
   { key: "hn", label: "Hacker News", weight: 10 },
 ] as const;
 export type PartKey = (typeof PARTS)[number]["key"];
-/** Each part is 0–1, or null when FirstBlip has no evidence for it yet. */
+/** Each part is 0–1, or null when Omnivarus has no evidence for it yet. */
 export type Parts = Record<PartKey, number | null>;
 
 /** Evidence gathered outside the star snapshots. */

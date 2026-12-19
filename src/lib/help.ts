@@ -14,6 +14,12 @@ export type HelpEntry = {
 
 export const FAQ: HelpEntry[] = [
   {
+    q: "Is this the same site as FirstBlip?",
+    a: "Yes. FirstBlip was renamed Omnivarus on 19 December 2026. Same address, same data and rules; your calls, watchlists and follows carry over.",
+    anchor: "name",
+    pages: ["/"],
+  },
+  {
     q: "Does the malware guard scan the code?",
     a: "Not yet. It checks wording, top-level file names on near-empty repos, activity spikes on new accounts, and known malicious dependencies (OSV). It does not read or run the source code.",
     anchor: "malware-guard",
@@ -63,7 +69,7 @@ export const FAQ: HelpEntry[] = [
   },
   {
     q: 'What does "Warming up" or ≈ mean next to a number?',
-    a: "Warming up means FirstBlip does not have enough of its own readings yet. ≈ marks an estimate from the lifetime star rate, not observed growth. Neither is ever shown as a velocity of 0. A repo with zero stars and no readings has a momentum of 0, because there is no growth to estimate.",
+    a: "Warming up means Omnivarus does not have enough of its own readings yet. ≈ marks an estimate from the lifetime star rate, not observed growth. Neither is ever shown as a velocity of 0. A repo with zero stars and no readings has a momentum of 0, because there is no growth to estimate.",
     anchor: "warming",
     pages: ["/", "/repo", "/screener", "/calls"],
   },
@@ -81,13 +87,13 @@ export const FAQ: HelpEntry[] = [
   },
   {
     q: "What is the Supply chain grade on a dossier?",
-    a: "It's the repo's OpenSSF Scorecard reading: an automated 0 to 10 grade for things like pinned dependencies, signed releases, safe CI workflows and branch protection, read live from Scorecard's free API. FirstBlip shows it as read and never folds it into its own scores. It is not a security audit.",
+    a: "It's the repo's OpenSSF Scorecard reading: an automated 0 to 10 grade for things like pinned dependencies, signed releases, safe CI workflows and branch protection, read live from Scorecard's free API. Omnivarus shows it as read and never folds it into its own scores. It is not a security audit.",
     anchor: "supply-chain",
     pages: ["/repo"],
   },
   {
     q: "What does the AI and agent security panel check?",
-    a: "If a repo uses an agent framework or MCP SDK (or has topics like mcp-server), FirstBlip lists six safeguards: tool permissions, sandboxing, prompt-injection defence, audit trail, agent identity and human approval. Mentioned means the README names it. Implemented means a known library for it is a dependency. It does not read source code or test the agent, so nothing is Verified, and a safeguard that is Not found may still exist.",
+    a: "If a repo uses an agent framework or MCP SDK (or has topics like mcp-server), Omnivarus lists six safeguards: tool permissions, sandboxing, prompt-injection defence, audit trail, agent identity and human approval. Mentioned means the README names it. Implemented means a known library for it is a dependency. It does not read source code or test the agent, so nothing is Verified, and a safeguard that is Not found may still exist.",
     anchor: "agent-security",
     pages: ["/repo"],
   },
@@ -105,7 +111,7 @@ export const FAQ: HelpEntry[] = [
   },
   {
     q: "A library says it supports ML-KEM. Why is it only Mentioned?",
-    a: "Mentioned means the names appear in its files, which includes docs and comments. Implemented needs a dependency on a known post-quantum library. FirstBlip does not read source code, so a library that writes its own ML-KEM stays at Mentioned, and nothing is Verified until there is an independent test source.",
+    a: "Mentioned means the names appear in its files, which includes docs and comments. Implemented needs a dependency on a known post-quantum library. Omnivarus does not read source code, so a library that writes its own ML-KEM stays at Mentioned, and nothing is Verified until there is an independent test source.",
     anchor: "evidence-levels",
     pages: ["/qday", "/scanner"],
   },
@@ -117,7 +123,7 @@ export const FAQ: HelpEntry[] = [
   },
   {
     q: "Why does a builder have two follower numbers?",
-    a: '"Follows on FirstBlip" counts signed-in FirstBlip members who follow the builder here. "GitHub followers" is read from GitHub. Followers trending uses only the first; follows saved on a device while signed out are not counted.',
+    a: '"Follows on Omnivarus" counts signed-in Omnivarus members who follow the builder here. "GitHub followers" is read from GitHub. Followers trending uses only the first; follows saved on a device while signed out are not counted.',
     anchor: "builders",
     pages: ["/authors", "/followers", "/author", "/graph"],
   },
@@ -135,12 +141,12 @@ export const FAQ: HelpEntry[] = [
   },
   {
     q: "Is my compare tray or recently viewed list saved to my account?",
-    a: "No. Both stay in this browser only and are never sent to FirstBlip. Use Clear to empty them.",
+    a: "No. Both stay in this browser only and are never sent to Omnivarus. Use Clear to empty them.",
     anchor: "compare-tray",
     pages: ["/compare"],
   },
   {
-    q: "Can FirstBlip show my private repository?",
+    q: "Can Omnivarus show my private repository?",
     a: "No. Only repositories GitHub marks public are stored or shown, and a tracked repo that turns private is removed at the next hourly check.",
     anchor: "data-source",
     pages: ["/repo", "/screener"],

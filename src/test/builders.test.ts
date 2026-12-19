@@ -111,7 +111,7 @@ describe("graph layout", () => {
 });
 
 describe("followers trending", () => {
-  it("ranks by FirstBlip follows: newest follows first, then total, and skips builders nobody follows", async () => {
+  it("ranks by Omnivarus follows: newest follows first, then total, and skips builders nobody follows", async () => {
     const { followTrend } = await import("@/lib/builders");
     const t = followTrend([
       { login: "old-favourite", follows: 40, recent: 0 },
@@ -146,8 +146,8 @@ describe("builder cards", () => {
   });
   it("writes share text with the right plural", () => {
     expect(builderShareText("octo", 1, "octo/a")).toBe(
-      "octo on FirstBlip: 1 tracked repo, loudest is octo/a.",
+      "octo on Omnivarus: 1 tracked repo, loudest is octo/a.",
     );
-    expect(builderShareText("octo", 3, null)).toBe("octo on FirstBlip: 3 tracked repos.");
+    expect(builderShareText("octo", 3, null)).toBe("octo on Omnivarus: 3 tracked repos.");
   });
 });

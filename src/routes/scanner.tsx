@@ -41,13 +41,13 @@ export const Route = createFileRoute("/scanner")({
   },
   head: () => ({
     meta: [
-      { title: "Post-quantum scanner — is this repo ready for quantum-safe crypto? · FirstBlip" },
+      { title: "Post-quantum scanner — is this repo ready for quantum-safe crypto? · Omnivarus" },
       {
         name: "description",
         content:
           "Scan any public GitHub repository for RSA and elliptic-curve cryptography, check ML-KEM and ML-DSA support, and get a migration guide. Free.",
       },
-      { property: "og:title", content: "Post-quantum scanner — FirstBlip" },
+      { property: "og:title", content: "Post-quantum scanner — Omnivarus" },
       {
         property: "og:description",
         content:

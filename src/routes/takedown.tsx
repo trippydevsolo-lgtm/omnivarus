@@ -6,7 +6,7 @@ export const Route = createFileRoute("/takedown")({
   head: () =>
     legalHead(
       "Takedown and corrections",
-      "How repo owners and anyone named on FirstBlip can ask for a correction, a removal or a copyright takedown.",
+      "How repo owners and anyone named on Omnivarus can ask for a correction, a removal or a copyright takedown.",
     ),
   component: Takedown,
 });
@@ -18,12 +18,12 @@ function Takedown() {
     <LegalPage
       title="Takedown and corrections"
       updated="18 December 2026"
-      intro="FirstBlip shows public GitHub metadata and its own readings. If something about you or your project is wrong, or should not be here, this is how to ask."
+      intro="Omnivarus shows public GitHub metadata and its own readings. If something about you or your project is wrong, or should not be here, this is how to ask."
       sections={[
         {
-          heading: "What FirstBlip holds",
+          heading: "What Omnivarus holds",
           body: [
-            "FirstBlip does not host anyone's source code. For each public repository it stores metadata from the GitHub API (name, description, topics, stars, forks, language, license, contributors), its own star and fork readings, scan grades and calls. Community posts are written by signed-in members.",
+            "Omnivarus does not host anyone's source code. For each public repository it stores metadata from the GitHub API (name, description, topics, stars, forks, language, license, contributors), its own star and fork readings, scan grades and calls. Community posts are written by signed-in members.",
           ],
         },
         {
@@ -57,7 +57,7 @@ function Takedown() {
         {
           heading: "Copyright (DMCA) notices",
           body: [
-            "If you believe content on FirstBlip infringes your copyright, send a notice that includes: the work you own, the exact page on FirstBlip, your contact details, a statement that you believe in good faith the use is not authorised, and a statement that your notice is accurate and that you own the rights or act for the owner, with your physical or electronic signature.",
+            "If you believe content on Omnivarus infringes your copyright, send a notice that includes: the work you own, the exact page on Omnivarus, your contact details, a statement that you believe in good faith the use is not authorised, and a statement that your notice is accurate and that you own the rights or act for the owner, with your physical or electronic signature.",
             <>
               Code hosted on GitHub has to be taken down at GitHub; see{" "}
               <a
@@ -68,7 +68,7 @@ function Takedown() {
               >
                 GitHub's DMCA policy
               </a>
-              . Once GitHub removes a repository, FirstBlip drops it at the next check.
+              . Once GitHub removes a repository, Omnivarus drops it at the next check.
             </>,
           ],
         },
@@ -78,7 +78,7 @@ function Takedown() {
             <>
               Email{" "}
               <a
-                href={`mailto:${LEGAL_EMAIL}?subject=FirstBlip%20takedown%20or%20correction`}
+                href={`mailto:${LEGAL_EMAIL}?subject=Omnivarus%20takedown%20or%20correction`}
                 className={A}
               >
                 {LEGAL_EMAIL}

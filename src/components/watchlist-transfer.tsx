@@ -1,5 +1,5 @@
 // Export the watchlist and followed builders to a file, or import one. Everything happens in the browser:
-// the file is never uploaded to FirstBlip. Importing only adds; nothing already saved is removed.
+// the file is never uploaded to Omnivarus. Importing only adds; nothing already saved is removed.
 import { Download, Upload } from "lucide-react";
 import { useRef, useState, type ChangeEvent } from "react";
 

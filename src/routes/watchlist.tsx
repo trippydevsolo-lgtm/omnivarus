@@ -13,13 +13,13 @@ import { namesQuery } from "@/lib/radar.queries";
 export const Route = createFileRoute("/watchlist")({
   head: () => ({
     meta: [
-      { title: "Watchlist — FirstBlip" },
+      { title: "Watchlist — Omnivarus" },
       {
         name: "description",
         content:
           "Track the open-source repositories you care about and watch their momentum change.",
       },
-      { property: "og:title", content: "Watchlist — FirstBlip" },
+      { property: "og:title", content: "Watchlist — Omnivarus" },
       { property: "og:description", content: "Your tracked repositories, ranked by momentum." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -121,7 +121,7 @@ function Watchlist() {
                       {n}
                     </a>
                     <p className="label-mono mt-1 text-muted-foreground">
-                      Saved, not tracked by FirstBlip yet, so no momentum reading
+                      Saved, not tracked by Omnivarus yet, so no momentum reading
                     </p>
                   </div>
                   <div className="px-3">

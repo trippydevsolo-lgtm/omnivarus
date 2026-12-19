@@ -31,13 +31,13 @@ export const Route = createFileRoute("/calls")({
   loader: ({ context }) => context.queryClient.ensureQueryData(callsQuery),
   head: () => ({
     meta: [
-      { title: "Called it — FirstBlip's public track record" },
+      { title: "Called it — Omnivarus's public track record" },
       {
         name: "description",
         content:
-          "Every time a repo's Early Signal crosses the line, FirstBlip logs a dated call and shows what happened 7 and 30 days later. Hits and misses both.",
+          "Every time a repo's Early Signal crosses the line, Omnivarus logs a dated call and shows what happened 7 and 30 days later. Hits and misses both.",
       },
-      { property: "og:title", content: "Called it — FirstBlip's public track record" },
+      { property: "og:title", content: "Called it — Omnivarus's public track record" },
       {
         property: "og:description",
         content:
@@ -225,7 +225,7 @@ function Calls() {
         }
         label="Track record"
         title="Called it"
-        intro="Every time a repo's Early Signal crosses the line, FirstBlip logs a dated call here and records what happened 7 and 30 days later. Hits and misses both stay on the page."
+        intro="Every time a repo's Early Signal crosses the line, Omnivarus logs a dated call here and records what happened 7 and 30 days later. Hits and misses both stay on the page."
       />
       <DocsLink to="called-it" className="mt-4">
         How calls and hit rates work / what they don't prove

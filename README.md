@@ -1,10 +1,10 @@
-# FirstBlip
+# Omnivarus
 
-[![FirstBlip momentum](https://repo-radar-discovery.lovable.app/api/public/badge/trippydevsolo-lgtm/repo-radar-discovery)](https://repo-radar-discovery.lovable.app/repo/trippydevsolo-lgtm/repo-radar-discovery)
+[![Omnivarus momentum](https://repo-radar-discovery.lovable.app/api/public/badge/trippydevsolo-lgtm/omnivarus)](https://repo-radar-discovery.lovable.app/repo/trippydevsolo-lgtm/omnivarus)
 [![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-3df58a?labelColor=000000)](LICENSE)
 [![Live app](https://img.shields.io/badge/live-repo--radar--discovery.lovable.app-3df58a?labelColor=000000)](https://repo-radar-discovery.lovable.app)
 
-**Open-source signal, measured.** FirstBlip watches public GitHub repositories, takes its own star and fork readings every hour, and shows which projects are really picking up speed, with its limits stated next to every number.
+**The intelligence behind what's next.** Omnivarus (formerly FirstBlip) watches public GitHub repositories, takes its own star and fork readings every hour, and shows which projects are really picking up speed, with its limits stated next to every number.
 
 **Live app:** https://repo-radar-discovery.lovable.app
 
@@ -12,9 +12,9 @@
 
 - **Discovery radar and screener.** A catalogue of public repos across 23 sectors, plus a daily sweep for new repos already gaining stars. Filter and sort by sector, language, stars and growth.
 - **Repo dossiers.** One page per repo: star history, velocity windows, maintainers and commit sample, license tier, setup readiness, anomaly indicators, alternatives and a README badge.
-- **Early Signal and measured-only Breakout.** A 0–100 score for what may break out next, shown with its confidence. The Breakout label is given only from growth FirstBlip measured itself, never from estimates.
-- **Called it receipts.** When a repo crosses the Early Signal threshold, FirstBlip logs a dated call and records what happened 7 and 30 days later. Misses stay on the page.
-- **Builders.** Builder profiles, rising builders, builder moves, a graph of who builds with whom, and Followers trending (follows made on FirstBlip).
+- **Early Signal and measured-only Breakout.** A 0–100 score for what may break out next, shown with its confidence. The Breakout label is given only from growth Omnivarus measured itself, never from estimates.
+- **Called it receipts.** When a repo crosses the Early Signal threshold, Omnivarus logs a dated call and records what happened 7 and 30 days later. Misses stay on the page.
+- **Builders.** Builder profiles, rising builders, builder moves, a graph of who builds with whom, and Followers trending (follows made on Omnivarus).
 - **Malware guard.** Warns about repos that look like malware bait and keeps them out of rankings and calls.
 - **Q-Day tools.** A post-quantum scanner, a Q-Day clock page in plain words, and a readiness leaderboard of widely used crypto, auth and infrastructure libraries.
 - **Compare.** Up to four repos side by side with rule-based verdicts and a shareable image.
@@ -24,7 +24,7 @@
 
 ## How the signals work
 
-- GitHub reports only a repo's current star count, so FirstBlip stores its own readings and measures growth between them. A window with no reading yet is shown as an estimate (≈) or as "warming up", never as 0.
+- GitHub reports only a repo's current star count, so Omnivarus stores its own readings and measures growth between them. A window with no reading yet is shown as an estimate (≈) or as "warming up", never as 0.
 - Momentum weights short windows more: `3 × 1h + 1.5 × 24h + 0.5 × 7d` velocity.
 - Early Signal blends star acceleration, fork jumps, new contributors, commit heartbeat, notable stargazers and Hacker News mentions. It stays "warming up" until a repo has 7 days of readings.
 - The full method, formulas and thresholds are on the [Method page](https://repo-radar-discovery.lovable.app/docs).
@@ -36,7 +36,7 @@
 - **Scans are not security audits.** The post-quantum scanner matches algorithm names in public code and dependency lists; it cannot judge how they are used.
 - **Public repositories only.** Private repositories are never stored or shown.
 - Stars can be bought or botted, and the catalogue is a broad sample, not all of GitHub.
-- FirstBlip is independent and not affiliated with or endorsed by GitHub.
+- Omnivarus is independent and not affiliated with or endorsed by GitHub.
 
 ## Reporting security issues
 
@@ -71,11 +71,11 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions are accepted under the pro
 
 ## License
 
-FirstBlip
+Omnivarus
 Copyright (C) 2026 Trippy / trippydevsolo-lgtm
 
 This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License, version 3 only, as published by the Free Software Foundation (AGPL-3.0-only). The full license text is in [LICENSE](LICENSE).
 
-If you run a modified version of FirstBlip as a network service, the AGPL requires you to offer its source code to your users.
+If you run a modified version of Omnivarus as a network service, the AGPL requires you to offer its source code to your users.
 
 Built with [Lovable](https://lovable.dev).

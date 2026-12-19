@@ -17,12 +17,12 @@ export const Route = createFileRoute("/sector/$name")({
   },
   head: ({ params }) => ({
     meta: [
-      { title: `${params.name} — sector breakdown · FirstBlip` },
+      { title: `${params.name} — sector breakdown · Omnivarus` },
       {
         name: "description",
         content: `Momentum, languages, licenses and the loudest repositories in the ${params.name} sector of open source.`,
       },
-      { property: "og:title", content: `${params.name} sector — FirstBlip` },
+      { property: "og:title", content: `${params.name} sector — Omnivarus` },
       { property: "og:description", content: `What is accelerating in ${params.name} right now.` },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-// Recently viewed dossiers. Kept in this browser only, never sent to FirstBlip.
+// Recently viewed dossiers. Kept in this browser only, never sent to Omnivarus.
 export const RECENT_KEY = "firstblip:recent";
 export const RECENT_MAX = 10;
 const EVENT = "firstblip:recent";
