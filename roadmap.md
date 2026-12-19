@@ -89,4 +89,4 @@
 
 ## Search setup (19 Dec)
 - [x] SEO fixes: fuller Screener and Compare headings, repository analytics explainer page, sitemap on the public address
-- [ ] Google Search Console: verify the published site and submit its sitemap (needs a publish the owner approves)
+- [x] Google Search Console: published site verified and sitemap submitted
