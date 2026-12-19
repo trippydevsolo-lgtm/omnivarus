@@ -286,10 +286,14 @@ function CommunityPage() {
                       to="/sector/$name"
                       params={{ name }}
                       hash="discussion"
-                      aria-label={`${name} room${r ? `, last post ${timeAgo(r.last, now)}` : ", quiet"}`}
                       className="group flex items-center justify-between gap-3 p-4 hover:bg-accent focus-visible:bg-accent"
                     >
-                      <span className="hue-text label-mono truncate">{name}</span>
+                      <span className="hue-text label-mono truncate">
+                        {name}
+                        <span className="sr-only">
+                          {r && r.day === 0 ? " room, last post" : " room,"}
+                        </span>
+                      </span>
                       <span className="label-mono shrink-0 text-muted-foreground group-hover:text-foreground">
                         {r ? (
                           r.day > 0 ? (

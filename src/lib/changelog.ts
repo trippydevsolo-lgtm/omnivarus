@@ -5,6 +5,11 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-19",
+    title: "Roadmap brought up to date",
+    body: "The Roadmap now lists what is already live: the Screener, dossiers and Compare, Builders and the Builder graph, the Q-Day clock, scanner and leaderboard, the security evidence panels, the watchlist, community rooms, the adult-content filter, live updates and the installable app, the contributor kit and the clearer page layout. The malware guard and hourly readings are marked Shipped now that both are confirmed running on real data. The speed pass and translations are In progress. Screen readers now hear names that match the visible text on the compare, sort, page and room buttons.",
+  },
+  {
+    date: "2026-12-19",
     title: "Polish pass: bigger tap targets and tidier edges",
     body: "Rows on Builders, Called it, the Builder graph and the Q-Day leaderboard can now be tapped anywhere, not just on the name. The Screener's tick boxes, its 1H/24H/7D column headers and the home page chapter markers are bigger. The phone tab bar labels went from 10px to 12px. Section headings follow the right order for screen readers, and the List/Grid switches announce the current view properly. Dossiers no longer repeat a tag like Rust Rust. On phones the cookie notice is a single slim line. The Q-Day clock, changelog, watchlist, profile, builder profiles and legal pages now line up with the same edges as the rest of the site.",
   },

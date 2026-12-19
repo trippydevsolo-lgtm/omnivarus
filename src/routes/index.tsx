@@ -251,7 +251,6 @@ function Index() {
     <>
       <Link
         to="/calls"
-        aria-label="Called it track record"
         className="flex flex-wrap items-baseline gap-x-5 gap-y-1 border-l-2 border-signal px-4 py-2 hover:bg-accent/40"
       >
         <span className="label-mono text-signal">Called it hit rate</span>

@@ -69,7 +69,7 @@ export function Pager({ page, pages, onPage, label, className, compact }: Props)
           "Previous page",
           <>
             <ChevronLeft className="size-4" aria-hidden="true" />
-            <span className="ml-1 hidden sm:inline">Prev</span>
+            <span className="ml-1 hidden sm:inline">Previous</span>
           </>,
         )}
         <ol className="hidden items-center gap-1.5 md:flex">

@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { ALL_ITEMS, autoApprove, checkRequest, matchRoadmap, similarity } from "@/lib/roadmap";
+import {
+  ALL_ITEMS,
+  PHASES,
+  autoApprove,
+  checkRequest,
+  matchRoadmap,
+  similarity,
+} from "@/lib/roadmap";
 
 const kind = (
   title: string,
@@ -119,5 +126,13 @@ describe("roadmap request check", () => {
   it("scores word overlap between 0 and 1", () => {
     expect(similarity("dark theme", "dark theme")).toBe(1);
     expect(similarity("dark theme", "keyboard shortcuts")).toBe(0);
+  });
+});
+
+describe("roadmap shipped items", () => {
+  it("matches suggestions for things already live to their shipped item", () => {
+    expect(matchRoadmap("Hide adult content by default")?.id).toBe("adult-filter");
+    expect(matchRoadmap("Export watchlist to a file")?.id).toBe("watchlist-tools");
+    expect(PHASES[0]?.items.find((i) => i.id === "malware-guard")?.status).toBe("shipped");
   });
 });

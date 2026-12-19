@@ -19,7 +19,13 @@ export function CompareButton({ fullName, withLabel }: { fullName: string; withL
     <button
       type="button"
       aria-pressed={inTray}
-      aria-label={inTray ? `Remove ${fullName} from compare` : `Add ${fullName} to compare`}
+      aria-label={
+        withLabel
+          ? undefined
+          : inTray
+            ? `Remove ${fullName} from compare`
+            : `Add ${fullName} to compare`
+      }
       onClick={() => {
         const r = toggleTray(fullName);
         if (r === "full") toast(`The compare tray holds ${TRAY_MAX} repos. Remove one first.`);
@@ -34,7 +40,10 @@ export function CompareButton({ fullName, withLabel }: { fullName: string; withL
     >
       <GitCompareArrows className="size-4" aria-hidden="true" />
       {withLabel ? (
-        <span className="label-mono">{inTray ? "In compare" : "Add to compare"}</span>
+        <span className="label-mono">
+          {inTray ? "In compare" : "Add to compare"}
+          <span className="sr-only"> {fullName}</span>
+        </span>
       ) : null}
     </button>
   );

@@ -469,8 +469,8 @@ function Screener() {
           }
           aria-label={
             search.asc
-              ? "Sorted lowest first. Switch to highest first"
-              : "Sorted highest first. Switch to lowest first"
+              ? "Low: sorted lowest first. Switch to highest first"
+              : "High: sorted highest first. Switch to lowest first"
           }
           className="btn-ghost gap-1.5 md:hidden"
         >
@@ -572,8 +572,8 @@ function Screener() {
             }
             aria-label={
               search.asc
-                ? "Sorted lowest first. Switch to highest first"
-                : "Sorted highest first. Switch to lowest first"
+                ? "Lowest first. Switch to highest first"
+                : "Highest first. Switch to lowest first"
             }
             className="label-mono inline-flex min-h-9 items-center gap-1.5 border border-border/60 px-3 text-muted-foreground transition-colors hover:text-foreground"
           >
