@@ -5,6 +5,11 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-19",
+    title: "Dossiers: an AI and agent security panel",
+    body: "Repos that build AI agents or MCP servers now get an AI and agent security panel under People & risk. It names the agent framework found and lists six safeguards (tool permissions, sandboxing, prompt-injection defence, audit trail, agent identity, human approval), each marked Implemented, Mentioned or Not found, plus whether the repo has a SECURITY.md. Other repos say the panel doesn't apply.",
+  },
+  {
+    date: "2026-12-19",
     title: "Dossiers: a Supply chain panel from OpenSSF Scorecard",
     body: "Every dossier now has a Supply chain panel under People & risk. It shows the repo's OpenSSF Scorecard grade out of 10, when it was scanned, and ten checks in plain words (safe CI workflows, pinned dependencies, signed releases, branch protection and more), each with Pass, Partial, Missing or Not decided, plus a link to the full Scorecard report. Repos Scorecard hasn't scanned say so instead of showing a zero.",
   },
@@ -171,6 +176,11 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 ];
 
 export const METHOD_CHANGES: ChangeEntry[] = [
+  {
+    date: "2026-12-19",
+    title: "New rules: AI and agent security evidence",
+    body: "A repo counts as an agent repo when GitHub's dependency list has a known agent framework or MCP SDK (16 families, listed in src/lib/agentsec.ts) and its README mentions agents, MCP or LLMs, or it has an agent topic. Each of six safeguards is Implemented when a known library for it is a dependency, Mentioned when its words appear in the README prose (code blocks, HTML and images are skipped) or topics, and Not found otherwise. Verified is never given. Read live from GitHub, cached up to six hours, not stored, and never part of any score.",
+  },
   {
     date: "2026-12-19",
     title: "New data source: OpenSSF Scorecard",

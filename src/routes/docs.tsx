@@ -286,13 +286,30 @@ const SECTIONS: {
     body: [
       "The People & risk part of every dossier has a Supply chain panel. It shows the repository's OpenSSF Scorecard reading, fetched live from Scorecard's free public API (api.securityscorecards.dev) when the dossier opens, and kept for up to six hours so busy pages don't call it on every view. Nothing is saved in FirstBlip's database.",
       "The panel shows the overall score out of 10, the date Scorecard last scanned the repo, and ten supply-chain checks: safe CI workflows, least-privilege tokens, pinned dependencies, signed releases, branch protection, code review, no checked-in binaries, no open known vulnerabilities, SBOM and publishing from CI. Each check reads Pass at 8 or more, Partial at 4 to 7 and Missing at 0 to 3; Not decided means Scorecard could not tell or did not run that check. The overall band is Strong at 8 or more, Fair at 6, Weak at 4 and Poor below. A reading older than 30 days is marked as possibly out of date.",
-      "What it does not check: the grades are Scorecard's, made by automated heuristics on public repository settings and files, not by FirstBlip and not by a person. They are not a security audit, they say nothing about whether the code itself is safe, and a high score does not mean a project is free of malware. Scorecard scans about a million widely used projects each week, so many new or small repos have no reading; no reading is not a bad grade. The grades never change momentum, Early Signal, Called it or the Q-Day score. This is the first step of the supply-chain chapter; checks for SCITT transparency statements (RFC 9943) and signed build provenance are not built yet.",
+      "What it does not check: the grades are Scorecard's, made by automated heuristics on public repository settings and files, not by FirstBlip and not by a person. They are not a security audit, they say nothing about whether the code itself is safe, and a high score does not mean a project is free of malware. Scorecard scans about a million widely used projects each week, so many new or small repos have no reading; no reading is not a bad grade. The grades never change momentum, Early Signal, Called it or the Q-Day score. The AI and agent security panel (#agent-security) is the second part of this chapter; checks for SCITT transparency statements (RFC 9943) and signed build provenance are not built yet.",
     ],
     sources: [
       { label: "OpenSSF Scorecard", url: "https://scorecard.dev/" },
       {
         label: "Scorecard checks explained",
         url: "https://github.com/ossf/scorecard/blob/main/docs/checks.md",
+      },
+    ],
+  },
+  {
+    id: "agent-security",
+    title: "AI and agent security",
+    body: [
+      "The People & risk part of a dossier has an AI and agent security panel. When the dossier opens, FirstBlip reads the repo's dependency list (GitHub's dependency graph), README, topics and whether a SECURITY.md exists at the root, in .github or in docs. The answer is kept in memory for up to six hours and never saved in the database.",
+      "The panel applies only to agent repos: a known agent framework or MCP SDK is a dependency (for example the MCP SDKs, LangChain and LangGraph, LlamaIndex, CrewAI, AutoGen, the OpenAI and Claude agent SDKs, the Vercel AI SDK, Mastra, Semantic Kernel, Pydantic AI, smolagents, Agno, Google ADK, Haystack or DSPy), and its README talks about agents, MCP or LLMs (so a big project that ships one small MCP tool is not counted), or the repo has a topic such as ai-agents, mcp-server or model-context-protocol. Other repos show that the panel does not apply.",
+      "It lists six safeguards: tool permissions, sandboxing, prompt-injection defence, audit trail, agent identity and auth, and human approval. Each uses the same evidence ladder as Q-Day. Implemented: a known library for it is a dependency, such as E2B or Daytona for sandboxing, Guardrails, NeMo Guardrails, LLM Guard or LlamaFirewall for prompt injection, or Langfuse or OpenTelemetry for audit trails. Mentioned: its words appear in the README prose or topics; code blocks, HTML and images are skipped. Not found: neither.",
+      "What it does not check: FirstBlip does not read source code, run the agent or test its defences, so nothing is ever marked Verified. Mentioned only means the README talks about it. Implemented means a library is installed, not that it is switched on or configured well. Not found does not mean the safeguard is missing, because it may be built by hand. Tool permissions, agent identity and human approval have no library list yet, so they can only reach Mentioned. Repos without a dependency graph on GitHub can only be detected by topics. The panel never changes momentum, Early Signal, Called it or the Q-Day score, and it is not a security audit.",
+    ],
+    sources: [
+      { label: "OWASP Top 10 for LLM Applications", url: "https://genai.owasp.org/llm-top-10/" },
+      {
+        label: "Model Context Protocol: security best practices",
+        url: "https://modelcontextprotocol.io/specification/draft/basic/security_best_practices",
       },
     ],
   },

@@ -86,6 +86,12 @@ export const FAQ: HelpEntry[] = [
     pages: ["/repo"],
   },
   {
+    q: "What does the AI and agent security panel check?",
+    a: "If a repo uses an agent framework or MCP SDK (or has topics like mcp-server), FirstBlip lists six safeguards: tool permissions, sandboxing, prompt-injection defence, audit trail, agent identity and human approval. Mentioned means the README names it. Implemented means a known library for it is a dependency. It does not read source code or test the agent, so nothing is Verified, and a safeguard that is Not found may still exist.",
+    anchor: "agent-security",
+    pages: ["/repo"],
+  },
+  {
     q: "Why does a repo say it's not in OpenSSF Scorecard?",
     a: "Scorecard scans about a million widely used projects each week, so many new or small repos have no reading yet. No reading is not a bad grade. Owners can add the Scorecard GitHub Action to get one.",
     anchor: "supply-chain",

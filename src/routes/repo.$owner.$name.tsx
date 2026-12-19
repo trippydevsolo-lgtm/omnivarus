@@ -14,6 +14,7 @@ import { Bars, Breadcrumbs, Panel, StateBox, SwipeRow, T, Tile, TileGrid } from 
 import { RepoLine, SectorChip, SignalBadge, Velocity, WatchButton } from "@/components/repo-bits";
 import { EarlyPanel } from "@/components/early-panel";
 import { StarChart } from "@/components/star-chart";
+import { AgentSecurityPanel } from "@/components/agent-security";
 import { SupplyChainPanel } from "@/components/supply-chain";
 import { repoQuery } from "@/lib/radar.queries";
 import {
@@ -969,6 +970,7 @@ function RepoPage() {
           </Panel>
 
           <SupplyChainPanel owner={repo.owner} name={repo.name} />
+          <AgentSecurityPanel owner={repo.owner} name={repo.name} />
         </SwipeRow>
       </Group>
 

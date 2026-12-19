@@ -125,6 +125,11 @@ export const GLOSSARY = {
     body: "A free, automated grade from the Open Source Security Foundation for how a project protects its supply chain: CI workflows, pinned dependencies, signed releases, branch protection and more, each scored 0 to 10. FirstBlip shows it as read and never folds it into its own scores.",
     anchor: "supply-chain",
   },
+  agentSecurity: {
+    title: "AI and agent security",
+    body: "For repos that build AI agents or MCP servers: six safeguards (tool permissions, sandboxing, prompt-injection defence, audit trail, agent identity, human approval), each Mentioned when the README names it or Implemented when a known library is a dependency. Nothing is marked Verified, because FirstBlip does not test agents. It never changes a score.",
+    anchor: "agent-security",
+  },
   risingBuilder: {
     title: "Rising builder",
     body: "A GitHub account whose tracked repos gained the most momentum recently. Only repos FirstBlip tracks count, so a builder's work elsewhere is not included.",

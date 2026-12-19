@@ -1,0 +1,111 @@
+import { useQuery } from "@tanstack/react-query";
+import { Check, Minus, X } from "lucide-react";
+
+import { Panel, StateBox, Tile, TileGrid } from "@/components/kit";
+import { evidenceCount, SAFEGUARD_WORD, type SafeguardView } from "@/lib/agentsec";
+import { getAgentSecurity } from "@/lib/agentsec.functions";
+
+const ICON = { implemented: Check, mentioned: Minus, none: X } as const;
+
+function Row({ s }: { s: SafeguardView }) {
+  const Icon = ICON[s.level];
+  return (
+    <li className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 bg-background p-3">
+      <Icon
+        className={`mt-0.5 size-4 ${s.level === "implemented" ? "text-signal" : "text-muted-foreground"}`}
+        aria-hidden="true"
+      />
+      <span className="min-w-0">
+        <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <span className="label-mono text-foreground">{s.label}</span>
+          <span className="label-mono text-muted-foreground">{SAFEGUARD_WORD[s.level]}</span>
+        </span>
+        <span className="mt-1 block text-xs text-muted-foreground">{s.what}</span>
+      </span>
+    </li>
+  );
+}
+
+/** Dossier panel: AI and agent security evidence, read live from GitHub, never stored or scored. */
+export function AgentSecurityPanel({ owner, name }: { owner: string; name: string }) {
+  const full = `${owner}/${name}`;
+  const { data, isPending, refetch } = useQuery({
+    queryKey: ["agentsec", full.toLowerCase()],
+    queryFn: () => getAgentSecurity({ data: { owner, name } }),
+    staleTime: 60 * 60 * 1000,
+    retry: 1,
+  });
+
+  return (
+    <Panel
+      title="AI and agent security"
+      info="agentSecurity"
+      docs="agent-security"
+      docsLabel="How this works / what it doesn't check"
+      note="Read live from the repo's dependency list, README, topics and SECURITY.md. Mentioned means the words appear; Implemented means a known library is a dependency. Nothing is Verified: FirstBlip does not test agents or read source code. Never changes any FirstBlip score."
+    >
+      {isPending ? (
+        <StateBox kind="loading">Reading dependencies and README…</StateBox>
+      ) : !data || data.status === "error" ? (
+        <StateBox kind="error" onRetry={() => void refetch()}>
+          Couldn't read this repo from GitHub just now.
+        </StateBox>
+      ) : !data.result.isAgent ? (
+        <div className="space-y-3">
+          <StateBox>No AI agent framework or MCP SDK found.</StateBox>
+          <p className="text-sm text-muted-foreground">
+            This panel applies to repos that build or run AI agents. FirstBlip looks for known agent
+            frameworks in GitHub's dependency list (with a README about agents, MCP or LLMs) and for
+            agent topics such as mcp-server
+            {data.result.depsAvailable
+              ? ""
+              : ". GitHub has no dependency list for this repo, so only topics were checked"}
+            .
+          </p>
+        </div>
+      ) : (
+        <>
+          <TileGrid className="grid-cols-2">
+            <Tile
+              label="Built on"
+              value={data.result.frameworks[0] ?? "Agent topics"}
+              hint={
+                data.result.frameworks.length > 1
+                  ? `+${data.result.frameworks.length - 1} more`
+                  : data.result.frameworks.length === 0
+                    ? data.result.agentTopics.slice(0, 3).join(", ")
+                    : undefined
+              }
+            />
+            <Tile
+              label="Safeguards with evidence"
+              value={`${(() => {
+                const c = evidenceCount(data.result);
+                return c.mentioned + c.implemented;
+              })()} of 6`}
+              hint={`${evidenceCount(data.result).implemented} implemented · 0 verified`}
+            />
+          </TileGrid>
+          <p className="label-mono mt-3 text-muted-foreground">
+            Security policy (SECURITY.md): {data.result.securityPolicy ? "Present" : "Not found"}
+          </p>
+          {data.result.frameworks.length > 1 ? (
+            <p className="mt-1 text-xs text-muted-foreground">
+              Frameworks: {data.result.frameworks.join(", ")}
+            </p>
+          ) : null}
+          <ul className="mt-4 divide-y divide-border border border-border">
+            {data.result.safeguards.map((s) => (
+              <Row key={s.id} s={s} />
+            ))}
+          </ul>
+          {!data.result.readmeRead ? (
+            <p className="label-mono mt-3 text-warn">
+              No README found, so Mentioned could not be checked.
+            </p>
+          ) : null}
+        </>
+      )}
+    </Panel>
+  );
+}
