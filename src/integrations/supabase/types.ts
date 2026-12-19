@@ -1,1063 +1,1075 @@
-export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[]
 
 export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "17.1";
-  };
+    PostgrestVersion: "17.1"
+  }
   public: {
     Tables: {
       builder_followers: {
         Row: {
-          day: string;
-          followers: number;
-          login: string;
-        };
-        ComputedFields: never;
+          day: string
+          followers: number
+          login: string
+        }
+        ComputedFields: never
         Insert: {
-          day?: string;
-          followers: number;
-          login: string;
-        };
+          day?: string
+          followers: number
+          login: string
+        }
         Update: {
-          day?: string;
-          followers?: number;
-          login?: string;
-        };
-        Relationships: [];
-      };
+          day?: string
+          followers?: number
+          login?: string
+        }
+        Relationships: []
+      }
       calls: {
         Row: {
-          called_at: string;
-          checked_30d_at: string | null;
-          checked_7d_at: string | null;
-          confidence: number;
-          forks_at_call: number;
-          full_name: string;
-          id: number;
-          reasons: Json | null;
-          repo_id: number;
-          score: number;
-          stars_30d: number | null;
-          stars_7d: number | null;
-          stars_at_call: number;
-        };
-        ComputedFields: never;
+          called_at: string
+          checked_30d_at: string | null
+          checked_7d_at: string | null
+          confidence: number
+          forks_at_call: number
+          full_name: string
+          id: number
+          reasons: Json | null
+          repo_id: number
+          score: number
+          stars_30d: number | null
+          stars_7d: number | null
+          stars_at_call: number
+        }
+        ComputedFields: never
         Insert: {
-          called_at?: string;
-          checked_30d_at?: string | null;
-          checked_7d_at?: string | null;
-          confidence: number;
-          forks_at_call: number;
-          full_name: string;
-          id?: never;
-          reasons?: Json | null;
-          repo_id: number;
-          score: number;
-          stars_30d?: number | null;
-          stars_7d?: number | null;
-          stars_at_call: number;
-        };
+          called_at?: string
+          checked_30d_at?: string | null
+          checked_7d_at?: string | null
+          confidence: number
+          forks_at_call: number
+          full_name: string
+          id?: never
+          reasons?: Json | null
+          repo_id: number
+          score: number
+          stars_30d?: number | null
+          stars_7d?: number | null
+          stars_at_call: number
+        }
         Update: {
-          called_at?: string;
-          checked_30d_at?: string | null;
-          checked_7d_at?: string | null;
-          confidence?: number;
-          forks_at_call?: number;
-          full_name?: string;
-          id?: never;
-          reasons?: Json | null;
-          repo_id?: number;
-          score?: number;
-          stars_30d?: number | null;
-          stars_7d?: number | null;
-          stars_at_call?: number;
-        };
-        Relationships: [];
-      };
+          called_at?: string
+          checked_30d_at?: string | null
+          checked_7d_at?: string | null
+          confidence?: number
+          forks_at_call?: number
+          full_name?: string
+          id?: never
+          reasons?: Json | null
+          repo_id?: number
+          score?: number
+          stars_30d?: number | null
+          stars_7d?: number | null
+          stars_at_call?: number
+        }
+        Relationships: []
+      }
       early_history: {
         Row: {
-          day: string;
-          repo_id: number;
-          score: number;
-        };
-        ComputedFields: never;
+          day: string
+          repo_id: number
+          score: number
+        }
+        ComputedFields: never
         Insert: {
-          day: string;
-          repo_id: number;
-          score: number;
-        };
+          day: string
+          repo_id: number
+          score: number
+        }
         Update: {
-          day?: string;
-          repo_id?: number;
-          score?: number;
-        };
+          day?: string
+          repo_id?: number
+          score?: number
+        }
         Relationships: [
           {
-            foreignKeyName: "early_history_repo_id_fkey";
-            columns: ["repo_id"];
-            isOneToOne: false;
-            referencedRelation: "repos";
-            referencedColumns: ["id"];
+            foreignKeyName: "early_history_repo_id_fkey"
+            columns: ["repo_id"]
+            isOneToOne: false
+            referencedRelation: "repos"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "early_history_repo_id_fkey";
-            columns: ["repo_id"];
-            isOneToOne: false;
-            referencedRelation: "repos_visible";
-            referencedColumns: ["id"];
+            foreignKeyName: "early_history_repo_id_fkey"
+            columns: ["repo_id"]
+            isOneToOne: false
+            referencedRelation: "repos_visible"
+            referencedColumns: ["id"]
           },
-        ];
-      };
+        ]
+      }
       feature_requests: {
         Row: {
-          auto: boolean;
-          body: string;
-          created_at: string;
-          decided_at: string | null;
-          id: string;
-          reason: string | null;
-          status: string;
-          title: string;
-          user_id: string;
-        };
-        ComputedFields: never;
+          auto: boolean
+          body: string
+          created_at: string
+          decided_at: string | null
+          id: string
+          reason: string | null
+          status: string
+          title: string
+          user_id: string
+        }
+        ComputedFields: never
         Insert: {
-          auto?: boolean;
-          body?: string;
-          created_at?: string;
-          decided_at?: string | null;
-          id?: string;
-          reason?: string | null;
-          status?: string;
-          title: string;
-          user_id: string;
-        };
+          auto?: boolean
+          body?: string
+          created_at?: string
+          decided_at?: string | null
+          id?: string
+          reason?: string | null
+          status?: string
+          title: string
+          user_id: string
+        }
         Update: {
-          auto?: boolean;
-          body?: string;
-          created_at?: string;
-          decided_at?: string | null;
-          id?: string;
-          reason?: string | null;
-          status?: string;
-          title?: string;
-          user_id?: string;
-        };
-        Relationships: [];
-      };
+          auto?: boolean
+          body?: string
+          created_at?: string
+          decided_at?: string | null
+          id?: string
+          reason?: string | null
+          status?: string
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       followed_builders: {
         Row: {
-          created_at: string;
-          login: string;
-          user_id: string;
-        };
-        ComputedFields: never;
+          created_at: string
+          login: string
+          user_id: string
+        }
+        ComputedFields: never
         Insert: {
-          created_at?: string;
-          login: string;
-          user_id?: string;
-        };
+          created_at?: string
+          login: string
+          user_id?: string
+        }
         Update: {
-          created_at?: string;
-          login?: string;
-          user_id?: string;
-        };
-        Relationships: [];
-      };
+          created_at?: string
+          login?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       guard_log: {
         Row: {
-          action: string;
-          created_at: string;
-          full_name: string | null;
-          id: number;
-          reason: string;
-          repo_id: number | null;
-        };
-        ComputedFields: never;
+          action: string
+          created_at: string
+          full_name: string | null
+          id: number
+          reason: string
+          repo_id: number | null
+        }
+        ComputedFields: never
         Insert: {
-          action: string;
-          created_at?: string;
-          full_name?: string | null;
-          id?: never;
-          reason: string;
-          repo_id?: number | null;
-        };
+          action: string
+          created_at?: string
+          full_name?: string | null
+          id?: never
+          reason: string
+          repo_id?: number | null
+        }
         Update: {
-          action?: string;
-          created_at?: string;
-          full_name?: string | null;
-          id?: never;
-          reason?: string;
-          repo_id?: number | null;
-        };
-        Relationships: [];
-      };
+          action?: string
+          created_at?: string
+          full_name?: string | null
+          id?: never
+          reason?: string
+          repo_id?: number | null
+        }
+        Relationships: []
+      }
       job_state: {
         Row: {
-          last_run_at: string;
-          name: string;
-        };
-        ComputedFields: never;
+          last_run_at: string
+          name: string
+        }
+        ComputedFields: never
         Insert: {
-          last_run_at?: string;
-          name: string;
-        };
+          last_run_at?: string
+          name: string
+        }
         Update: {
-          last_run_at?: string;
-          name?: string;
-        };
-        Relationships: [];
-      };
+          last_run_at?: string
+          name?: string
+        }
+        Relationships: []
+      }
       messages: {
         Row: {
-          author_avatar: string | null;
-          author_name: string;
-          body: string;
-          created_at: string;
-          id: string;
-          room: string;
-          user_id: string;
-        };
-        ComputedFields: never;
+          author_avatar: string | null
+          author_name: string
+          body: string
+          created_at: string
+          id: string
+          room: string
+          user_id: string
+        }
+        ComputedFields: never
         Insert: {
-          author_avatar?: string | null;
-          author_name?: string;
-          body: string;
-          created_at?: string;
-          id?: string;
-          room: string;
-          user_id?: string;
-        };
+          author_avatar?: string | null
+          author_name?: string
+          body: string
+          created_at?: string
+          id?: string
+          room: string
+          user_id?: string
+        }
         Update: {
-          author_avatar?: string | null;
-          author_name?: string;
-          body?: string;
-          created_at?: string;
-          id?: string;
-          room?: string;
-          user_id?: string;
-        };
-        Relationships: [];
-      };
+          author_avatar?: string | null
+          author_name?: string
+          body?: string
+          created_at?: string
+          id?: string
+          room?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       pq_scans: {
         Row: {
-          full_name: string;
-          repo_id: number;
-          result: NonNullable<Json>;
-          scanned_at: string;
-          score: number | null;
-        };
-        ComputedFields: never;
+          full_name: string
+          repo_id: number
+          result: NonNullable<Json>
+          scanned_at: string
+          score: number | null
+        }
+        ComputedFields: never
         Insert: {
-          full_name: string;
-          repo_id: number;
-          result: NonNullable<Json>;
-          scanned_at?: string;
-          score?: number | null;
-        };
+          full_name: string
+          repo_id: number
+          result: NonNullable<Json>
+          scanned_at?: string
+          score?: number | null
+        }
         Update: {
-          full_name?: string;
-          repo_id?: number;
-          result?: NonNullable<Json>;
-          scanned_at?: string;
-          score?: number | null;
-        };
+          full_name?: string
+          repo_id?: number
+          result?: NonNullable<Json>
+          scanned_at?: string
+          score?: number | null
+        }
         Relationships: [
           {
-            foreignKeyName: "pq_scans_repo_id_fkey";
-            columns: ["repo_id"];
-            isOneToOne: true;
-            referencedRelation: "repos";
-            referencedColumns: ["id"];
+            foreignKeyName: "pq_scans_repo_id_fkey"
+            columns: ["repo_id"]
+            isOneToOne: true
+            referencedRelation: "repos"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "pq_scans_repo_id_fkey";
-            columns: ["repo_id"];
-            isOneToOne: true;
-            referencedRelation: "repos_visible";
-            referencedColumns: ["id"];
+            foreignKeyName: "pq_scans_repo_id_fkey"
+            columns: ["repo_id"]
+            isOneToOne: true
+            referencedRelation: "repos_visible"
+            referencedColumns: ["id"]
           },
-        ];
-      };
+        ]
+      }
       radar_state: {
         Row: {
-          attempted_at: string;
-          github_calls: number;
-          id: number;
-          lease_until: string;
-          refreshed_at: string | null;
-          status: string;
-          step: number;
-        };
-        ComputedFields: never;
+          attempted_at: string
+          github_calls: number
+          id: number
+          lease_until: string
+          refreshed_at: string | null
+          status: string
+          step: number
+        }
+        ComputedFields: never
         Insert: {
-          attempted_at?: string;
-          github_calls?: number;
-          id: number;
-          lease_until?: string;
-          refreshed_at?: string | null;
-          status?: string;
-          step?: number;
-        };
+          attempted_at?: string
+          github_calls?: number
+          id: number
+          lease_until?: string
+          refreshed_at?: string | null
+          status?: string
+          step?: number
+        }
         Update: {
-          attempted_at?: string;
-          github_calls?: number;
-          id?: number;
-          lease_until?: string;
-          refreshed_at?: string | null;
-          status?: string;
-          step?: number;
-        };
-        Relationships: [];
-      };
+          attempted_at?: string
+          github_calls?: number
+          id?: number
+          lease_until?: string
+          refreshed_at?: string | null
+          status?: string
+          step?: number
+        }
+        Relationships: []
+      }
       repo_builders: {
         Row: {
-          commits: number;
-          first_commit_at: string | null;
-          followers: number | null;
-          is_owner: boolean;
-          login: string;
-          move: string | null;
-          moved_at: string | null;
-          repo_id: number;
-          seen_at: string;
-        };
-        ComputedFields: never;
+          commits: number
+          first_commit_at: string | null
+          followers: number | null
+          is_owner: boolean
+          login: string
+          move: string | null
+          moved_at: string | null
+          repo_id: number
+          seen_at: string
+        }
+        ComputedFields: never
         Insert: {
-          commits?: number;
-          first_commit_at?: string | null;
-          followers?: number | null;
-          is_owner?: boolean;
-          login: string;
-          move?: string | null;
-          moved_at?: string | null;
-          repo_id: number;
-          seen_at?: string;
-        };
+          commits?: number
+          first_commit_at?: string | null
+          followers?: number | null
+          is_owner?: boolean
+          login: string
+          move?: string | null
+          moved_at?: string | null
+          repo_id: number
+          seen_at?: string
+        }
         Update: {
-          commits?: number;
-          first_commit_at?: string | null;
-          followers?: number | null;
-          is_owner?: boolean;
-          login?: string;
-          move?: string | null;
-          moved_at?: string | null;
-          repo_id?: number;
-          seen_at?: string;
-        };
+          commits?: number
+          first_commit_at?: string | null
+          followers?: number | null
+          is_owner?: boolean
+          login?: string
+          move?: string | null
+          moved_at?: string | null
+          repo_id?: number
+          seen_at?: string
+        }
         Relationships: [
           {
-            foreignKeyName: "repo_builders_repo_id_fkey";
-            columns: ["repo_id"];
-            isOneToOne: false;
-            referencedRelation: "repos";
-            referencedColumns: ["id"];
+            foreignKeyName: "repo_builders_repo_id_fkey"
+            columns: ["repo_id"]
+            isOneToOne: false
+            referencedRelation: "repos"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "repo_builders_repo_id_fkey";
-            columns: ["repo_id"];
-            isOneToOne: false;
-            referencedRelation: "repos_visible";
-            referencedColumns: ["id"];
+            foreignKeyName: "repo_builders_repo_id_fkey"
+            columns: ["repo_id"]
+            isOneToOne: false
+            referencedRelation: "repos_visible"
+            referencedColumns: ["id"]
           },
-        ];
-      };
+        ]
+      }
       repo_reports: {
         Row: {
-          admin_note: string | null;
-          created_at: string;
-          full_name: string;
-          id: string;
-          reason: string;
-          repo_id: number;
-          reviewed_at: string | null;
-          status: string;
-          user_id: string;
-        };
-        ComputedFields: never;
+          admin_note: string | null
+          created_at: string
+          full_name: string
+          id: string
+          reason: string
+          repo_id: number
+          reviewed_at: string | null
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
         Insert: {
-          admin_note?: string | null;
-          created_at?: string;
-          full_name: string;
-          id?: string;
-          reason: string;
-          repo_id: number;
-          reviewed_at?: string | null;
-          status?: string;
-          user_id?: string;
-        };
+          admin_note?: string | null
+          created_at?: string
+          full_name: string
+          id?: string
+          reason: string
+          repo_id: number
+          reviewed_at?: string | null
+          status?: string
+          user_id?: string
+        }
         Update: {
-          admin_note?: string | null;
-          created_at?: string;
-          full_name?: string;
-          id?: string;
-          reason?: string;
-          repo_id?: number;
-          reviewed_at?: string | null;
-          status?: string;
-          user_id?: string;
-        };
+          admin_note?: string | null
+          created_at?: string
+          full_name?: string
+          id?: string
+          reason?: string
+          repo_id?: number
+          reviewed_at?: string | null
+          status?: string
+          user_id?: string
+        }
         Relationships: [
           {
-            foreignKeyName: "repo_reports_repo_id_fkey";
-            columns: ["repo_id"];
-            isOneToOne: false;
-            referencedRelation: "repos";
-            referencedColumns: ["id"];
+            foreignKeyName: "repo_reports_repo_id_fkey"
+            columns: ["repo_id"]
+            isOneToOne: false
+            referencedRelation: "repos"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "repo_reports_repo_id_fkey";
-            columns: ["repo_id"];
-            isOneToOne: false;
-            referencedRelation: "repos_visible";
-            referencedColumns: ["id"];
+            foreignKeyName: "repo_reports_repo_id_fkey"
+            columns: ["repo_id"]
+            isOneToOne: false
+            referencedRelation: "repos_visible"
+            referencedColumns: ["id"]
           },
-        ];
-      };
+        ]
+      }
       repo_snapshots: {
         Row: {
-          forks: number;
-          repo_id: number;
-          stars: number;
-          taken_at: string;
-        };
-        ComputedFields: never;
+          forks: number
+          repo_id: number
+          stars: number
+          taken_at: string
+        }
+        ComputedFields: never
         Insert: {
-          forks: number;
-          repo_id: number;
-          stars: number;
-          taken_at?: string;
-        };
+          forks: number
+          repo_id: number
+          stars: number
+          taken_at?: string
+        }
         Update: {
-          forks?: number;
-          repo_id?: number;
-          stars?: number;
-          taken_at?: string;
-        };
+          forks?: number
+          repo_id?: number
+          stars?: number
+          taken_at?: string
+        }
         Relationships: [
           {
-            foreignKeyName: "repo_snapshots_repo_id_fkey";
-            columns: ["repo_id"];
-            isOneToOne: false;
-            referencedRelation: "repos";
-            referencedColumns: ["id"];
+            foreignKeyName: "repo_snapshots_repo_id_fkey"
+            columns: ["repo_id"]
+            isOneToOne: false
+            referencedRelation: "repos"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "repo_snapshots_repo_id_fkey";
-            columns: ["repo_id"];
-            isOneToOne: false;
-            referencedRelation: "repos_visible";
-            referencedColumns: ["id"];
+            foreignKeyName: "repo_snapshots_repo_id_fkey"
+            columns: ["repo_id"]
+            isOneToOne: false
+            referencedRelation: "repos_visible"
+            referencedColumns: ["id"]
           },
-        ];
-      };
+        ]
+      }
       repo_votes: {
         Row: {
-          created_at: string;
-          day: string;
-          full_name: string;
-          id: string;
-          kind: string;
-          user_id: string;
-        };
-        ComputedFields: never;
+          created_at: string
+          day: string
+          full_name: string
+          id: string
+          kind: string
+          user_id: string
+        }
+        ComputedFields: never
         Insert: {
-          created_at?: string;
-          day?: string;
-          full_name: string;
-          id?: string;
-          kind: string;
-          user_id?: string;
-        };
+          created_at?: string
+          day?: string
+          full_name: string
+          id?: string
+          kind: string
+          user_id?: string
+        }
         Update: {
-          created_at?: string;
-          day?: string;
-          full_name?: string;
-          id?: string;
-          kind?: string;
-          user_id?: string;
-        };
-        Relationships: [];
-      };
+          created_at?: string
+          day?: string
+          full_name?: string
+          id?: string
+          kind?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       repos: {
         Row: {
-          archived: boolean;
-          avatar_url: string | null;
-          description: string | null;
-          details: Json | null;
-          details_fetched_at: string | null;
-          early_at: string | null;
-          early_conf: number | null;
-          early_days: number;
-          early_parts: Json | null;
-          early_prev: number | null;
-          early_score: number | null;
-          ext: Json | null;
-          ext_at: string | null;
-          fetched_at: string;
-          flag_reasons: NonNullable<Json>;
-          flagged: boolean;
-          forks: number;
-          found_by: string;
-          full_name: string;
-          gain_24h: number | null;
-          homepage: string | null;
-          id: number;
-          language: string | null;
-          license: string | null;
-          momentum: number;
-          name: string;
-          open_issues: number;
-          owner: string;
-          pushed_at: string | null;
-          repo_created_at: string;
-          sector: string;
-          stars: number;
-          stars_per_day: number;
-          topics: string[];
-          v1h: number;
-          v1h_measured: boolean;
-          v24h: number;
-          v24h_measured: boolean;
-          v7d: number;
-          v7d_measured: boolean;
-        };
-        ComputedFields: never;
+          archived: boolean
+          avatar_url: string | null
+          description: string | null
+          details: Json | null
+          details_fetched_at: string | null
+          early_at: string | null
+          early_conf: number | null
+          early_days: number
+          early_parts: Json | null
+          early_prev: number | null
+          early_score: number | null
+          ext: Json | null
+          ext_at: string | null
+          fetched_at: string
+          flag_reasons: NonNullable<Json>
+          flagged: boolean
+          forks: number
+          found_by: string
+          full_name: string
+          gain_24h: number | null
+          homepage: string | null
+          id: number
+          language: string | null
+          license: string | null
+          momentum: number
+          name: string
+          open_issues: number
+          owner: string
+          pushed_at: string | null
+          repo_created_at: string
+          sector: string
+          stars: number
+          stars_per_day: number
+          topics: string[]
+          v1h: number
+          v1h_measured: boolean
+          v24h: number
+          v24h_measured: boolean
+          v7d: number
+          v7d_measured: boolean
+        }
+        ComputedFields: never
         Insert: {
-          archived?: boolean;
-          avatar_url?: string | null;
-          description?: string | null;
-          details?: Json | null;
-          details_fetched_at?: string | null;
-          early_at?: string | null;
-          early_conf?: number | null;
-          early_days?: number;
-          early_parts?: Json | null;
-          early_prev?: number | null;
-          early_score?: number | null;
-          ext?: Json | null;
-          ext_at?: string | null;
-          fetched_at?: string;
-          flag_reasons?: NonNullable<Json>;
-          flagged?: boolean;
-          forks?: number;
-          found_by?: string;
-          full_name: string;
-          gain_24h?: number | null;
-          homepage?: string | null;
-          id: number;
-          language?: string | null;
-          license?: string | null;
-          momentum?: number;
-          name: string;
-          open_issues?: number;
-          owner: string;
-          pushed_at?: string | null;
-          repo_created_at: string;
-          sector?: string;
-          stars?: number;
-          stars_per_day?: number;
-          topics?: string[];
-          v1h?: number;
-          v1h_measured?: boolean;
-          v24h?: number;
-          v24h_measured?: boolean;
-          v7d?: number;
-          v7d_measured?: boolean;
-        };
+          archived?: boolean
+          avatar_url?: string | null
+          description?: string | null
+          details?: Json | null
+          details_fetched_at?: string | null
+          early_at?: string | null
+          early_conf?: number | null
+          early_days?: number
+          early_parts?: Json | null
+          early_prev?: number | null
+          early_score?: number | null
+          ext?: Json | null
+          ext_at?: string | null
+          fetched_at?: string
+          flag_reasons?: NonNullable<Json>
+          flagged?: boolean
+          forks?: number
+          found_by?: string
+          full_name: string
+          gain_24h?: number | null
+          homepage?: string | null
+          id: number
+          language?: string | null
+          license?: string | null
+          momentum?: number
+          name: string
+          open_issues?: number
+          owner: string
+          pushed_at?: string | null
+          repo_created_at: string
+          sector?: string
+          stars?: number
+          stars_per_day?: number
+          topics?: string[]
+          v1h?: number
+          v1h_measured?: boolean
+          v24h?: number
+          v24h_measured?: boolean
+          v7d?: number
+          v7d_measured?: boolean
+        }
         Update: {
-          archived?: boolean;
-          avatar_url?: string | null;
-          description?: string | null;
-          details?: Json | null;
-          details_fetched_at?: string | null;
-          early_at?: string | null;
-          early_conf?: number | null;
-          early_days?: number;
-          early_parts?: Json | null;
-          early_prev?: number | null;
-          early_score?: number | null;
-          ext?: Json | null;
-          ext_at?: string | null;
-          fetched_at?: string;
-          flag_reasons?: NonNullable<Json>;
-          flagged?: boolean;
-          forks?: number;
-          found_by?: string;
-          full_name?: string;
-          gain_24h?: number | null;
-          homepage?: string | null;
-          id?: number;
-          language?: string | null;
-          license?: string | null;
-          momentum?: number;
-          name?: string;
-          open_issues?: number;
-          owner?: string;
-          pushed_at?: string | null;
-          repo_created_at?: string;
-          sector?: string;
-          stars?: number;
-          stars_per_day?: number;
-          topics?: string[];
-          v1h?: number;
-          v1h_measured?: boolean;
-          v24h?: number;
-          v24h_measured?: boolean;
-          v7d?: number;
-          v7d_measured?: boolean;
-        };
-        Relationships: [];
-      };
+          archived?: boolean
+          avatar_url?: string | null
+          description?: string | null
+          details?: Json | null
+          details_fetched_at?: string | null
+          early_at?: string | null
+          early_conf?: number | null
+          early_days?: number
+          early_parts?: Json | null
+          early_prev?: number | null
+          early_score?: number | null
+          ext?: Json | null
+          ext_at?: string | null
+          fetched_at?: string
+          flag_reasons?: NonNullable<Json>
+          flagged?: boolean
+          forks?: number
+          found_by?: string
+          full_name?: string
+          gain_24h?: number | null
+          homepage?: string | null
+          id?: number
+          language?: string | null
+          license?: string | null
+          momentum?: number
+          name?: string
+          open_issues?: number
+          owner?: string
+          pushed_at?: string | null
+          repo_created_at?: string
+          sector?: string
+          stars?: number
+          stars_per_day?: number
+          topics?: string[]
+          v1h?: number
+          v1h_measured?: boolean
+          v24h?: number
+          v24h_measured?: boolean
+          v7d?: number
+          v7d_measured?: boolean
+        }
+        Relationships: []
+      }
       request_log: {
         Row: {
-          created_at: string;
-          decision: string;
-          id: number;
-          reason: string;
-          request_id: string | null;
-          title: string;
-          user_id: string | null;
-        };
-        ComputedFields: never;
+          created_at: string
+          decision: string
+          id: number
+          reason: string
+          request_id: string | null
+          title: string
+          user_id: string | null
+        }
+        ComputedFields: never
         Insert: {
-          created_at?: string;
-          decision: string;
-          id?: never;
-          reason?: string;
-          request_id?: string | null;
-          title: string;
-          user_id?: string | null;
-        };
+          created_at?: string
+          decision: string
+          id?: never
+          reason?: string
+          request_id?: string | null
+          title: string
+          user_id?: string | null
+        }
         Update: {
-          created_at?: string;
-          decision?: string;
-          id?: never;
-          reason?: string;
-          request_id?: string | null;
-          title?: string;
-          user_id?: string | null;
-        };
-        Relationships: [];
-      };
+          created_at?: string
+          decision?: string
+          id?: never
+          reason?: string
+          request_id?: string | null
+          title?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       roadmap_votes: {
         Row: {
-          created_at: string;
-          target: string;
-          user_id: string;
-        };
-        ComputedFields: never;
+          created_at: string
+          target: string
+          user_id: string
+        }
+        ComputedFields: never
         Insert: {
-          created_at?: string;
-          target: string;
-          user_id?: string;
-        };
+          created_at?: string
+          target: string
+          user_id?: string
+        }
         Update: {
-          created_at?: string;
-          target?: string;
-          user_id?: string;
-        };
-        Relationships: [];
-      };
+          created_at?: string
+          target?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       scan_state: {
         Row: {
-          id: number;
-          last_scan_at: string;
-        };
-        ComputedFields: never;
+          id: number
+          last_scan_at: string
+        }
+        ComputedFields: never
         Insert: {
-          id: number;
-          last_scan_at?: string;
-        };
+          id: number
+          last_scan_at?: string
+        }
         Update: {
-          id?: number;
-          last_scan_at?: string;
-        };
-        Relationships: [];
-      };
+          id?: number
+          last_scan_at?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
-          id: string;
-          role: Database["public"]["Enums"]["app_role"];
-          user_id: string;
-        };
-        ComputedFields: never;
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
         Insert: {
-          id?: string;
-          role: Database["public"]["Enums"]["app_role"];
-          user_id: string;
-        };
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
         Update: {
-          id?: string;
-          role?: Database["public"]["Enums"]["app_role"];
-          user_id?: string;
-        };
-        Relationships: [];
-      };
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
       watchlist_items: {
         Row: {
-          created_at: string;
-          full_name: string;
-          user_id: string;
-        };
-        ComputedFields: never;
+          created_at: string
+          full_name: string
+          user_id: string
+        }
+        ComputedFields: never
         Insert: {
-          created_at?: string;
-          full_name: string;
-          user_id?: string;
-        };
+          created_at?: string
+          full_name: string
+          user_id?: string
+        }
         Update: {
-          created_at?: string;
-          full_name?: string;
-          user_id?: string;
-        };
-        Relationships: [];
-      };
-    };
+          created_at?: string
+          full_name?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+    }
     Views: {
       repos_visible: {
         Row: {
-          archived: boolean | null;
-          avatar_url: string | null;
-          description: string | null;
-          details: Json | null;
-          details_fetched_at: string | null;
-          early_at: string | null;
-          early_conf: number | null;
-          early_days: number | null;
-          early_parts: Json | null;
-          early_prev: number | null;
-          early_score: number | null;
-          ext: Json | null;
-          ext_at: string | null;
-          fetched_at: string | null;
-          flag_reasons: Json | null;
-          flagged: boolean | null;
-          forks: number | null;
-          found_by: string | null;
-          full_name: string | null;
-          gain_24h: number | null;
-          homepage: string | null;
-          id: number | null;
-          language: string | null;
-          license: string | null;
-          momentum: number | null;
-          name: string | null;
-          open_issues: number | null;
-          owner: string | null;
-          pushed_at: string | null;
-          repo_created_at: string | null;
-          sector: string | null;
-          stars: number | null;
-          stars_per_day: number | null;
-          topics: string[] | null;
-          v1h: number | null;
-          v1h_measured: boolean | null;
-          v24h: number | null;
-          v24h_measured: boolean | null;
-          v7d: number | null;
-          v7d_measured: boolean | null;
-        };
-        ComputedFields: never;
+          archived: boolean | null
+          avatar_url: string | null
+          description: string | null
+          details: Json | null
+          details_fetched_at: string | null
+          early_at: string | null
+          early_conf: number | null
+          early_days: number | null
+          early_parts: Json | null
+          early_prev: number | null
+          early_score: number | null
+          ext: Json | null
+          ext_at: string | null
+          fetched_at: string | null
+          flag_reasons: Json | null
+          flagged: boolean | null
+          forks: number | null
+          found_by: string | null
+          full_name: string | null
+          gain_24h: number | null
+          homepage: string | null
+          id: number | null
+          language: string | null
+          license: string | null
+          momentum: number | null
+          name: string | null
+          open_issues: number | null
+          owner: string | null
+          pushed_at: string | null
+          repo_created_at: string | null
+          sector: string | null
+          stars: number | null
+          stars_per_day: number | null
+          topics: string[] | null
+          v1h: number | null
+          v1h_measured: boolean | null
+          v24h: number | null
+          v24h_measured: boolean | null
+          v7d: number | null
+          v7d_measured: boolean | null
+        }
+        ComputedFields: never
         Insert: {
-          archived?: boolean | null;
-          avatar_url?: string | null;
-          description?: string | null;
-          details?: Json | null;
-          details_fetched_at?: string | null;
-          early_at?: string | null;
-          early_conf?: number | null;
-          early_days?: number | null;
-          early_parts?: Json | null;
-          early_prev?: number | null;
-          early_score?: number | null;
-          ext?: Json | null;
-          ext_at?: string | null;
-          fetched_at?: string | null;
-          flag_reasons?: Json | null;
-          flagged?: boolean | null;
-          forks?: number | null;
-          found_by?: string | null;
-          full_name?: string | null;
-          gain_24h?: number | null;
-          homepage?: string | null;
-          id?: number | null;
-          language?: string | null;
-          license?: string | null;
-          momentum?: number | null;
-          name?: string | null;
-          open_issues?: number | null;
-          owner?: string | null;
-          pushed_at?: string | null;
-          repo_created_at?: string | null;
-          sector?: string | null;
-          stars?: number | null;
-          stars_per_day?: number | null;
-          topics?: string[] | null;
-          v1h?: number | null;
-          v1h_measured?: boolean | null;
-          v24h?: number | null;
-          v24h_measured?: boolean | null;
-          v7d?: number | null;
-          v7d_measured?: boolean | null;
-        };
+          archived?: boolean | null
+          avatar_url?: string | null
+          description?: string | null
+          details?: Json | null
+          details_fetched_at?: string | null
+          early_at?: string | null
+          early_conf?: number | null
+          early_days?: number | null
+          early_parts?: Json | null
+          early_prev?: number | null
+          early_score?: number | null
+          ext?: Json | null
+          ext_at?: string | null
+          fetched_at?: string | null
+          flag_reasons?: Json | null
+          flagged?: boolean | null
+          forks?: number | null
+          found_by?: string | null
+          full_name?: string | null
+          gain_24h?: number | null
+          homepage?: string | null
+          id?: number | null
+          language?: string | null
+          license?: string | null
+          momentum?: number | null
+          name?: string | null
+          open_issues?: number | null
+          owner?: string | null
+          pushed_at?: string | null
+          repo_created_at?: string | null
+          sector?: string | null
+          stars?: number | null
+          stars_per_day?: number | null
+          topics?: string[] | null
+          v1h?: number | null
+          v1h_measured?: boolean | null
+          v24h?: number | null
+          v24h_measured?: boolean | null
+          v7d?: number | null
+          v7d_measured?: boolean | null
+        }
         Update: {
-          archived?: boolean | null;
-          avatar_url?: string | null;
-          description?: string | null;
-          details?: Json | null;
-          details_fetched_at?: string | null;
-          early_at?: string | null;
-          early_conf?: number | null;
-          early_days?: number | null;
-          early_parts?: Json | null;
-          early_prev?: number | null;
-          early_score?: number | null;
-          ext?: Json | null;
-          ext_at?: string | null;
-          fetched_at?: string | null;
-          flag_reasons?: Json | null;
-          flagged?: boolean | null;
-          forks?: number | null;
-          found_by?: string | null;
-          full_name?: string | null;
-          gain_24h?: number | null;
-          homepage?: string | null;
-          id?: number | null;
-          language?: string | null;
-          license?: string | null;
-          momentum?: number | null;
-          name?: string | null;
-          open_issues?: number | null;
-          owner?: string | null;
-          pushed_at?: string | null;
-          repo_created_at?: string | null;
-          sector?: string | null;
-          stars?: number | null;
-          stars_per_day?: number | null;
-          topics?: string[] | null;
-          v1h?: number | null;
-          v1h_measured?: boolean | null;
-          v24h?: number | null;
-          v24h_measured?: boolean | null;
-          v7d?: number | null;
-          v7d_measured?: boolean | null;
-        };
-        Relationships: [];
-      };
-    };
+          archived?: boolean | null
+          avatar_url?: string | null
+          description?: string | null
+          details?: Json | null
+          details_fetched_at?: string | null
+          early_at?: string | null
+          early_conf?: number | null
+          early_days?: number | null
+          early_parts?: Json | null
+          early_prev?: number | null
+          early_score?: number | null
+          ext?: Json | null
+          ext_at?: string | null
+          fetched_at?: string | null
+          flag_reasons?: Json | null
+          flagged?: boolean | null
+          forks?: number | null
+          found_by?: string | null
+          full_name?: string | null
+          gain_24h?: number | null
+          homepage?: string | null
+          id?: number | null
+          language?: string | null
+          license?: string | null
+          momentum?: number | null
+          name?: string | null
+          open_issues?: number | null
+          owner?: string | null
+          pushed_at?: string | null
+          repo_created_at?: string | null
+          sector?: string | null
+          stars?: number | null
+          stars_per_day?: number | null
+          topics?: string[] | null
+          v1h?: number | null
+          v1h_measured?: boolean | null
+          v24h?: number | null
+          v24h_measured?: boolean | null
+          v7d?: number | null
+          v7d_measured?: boolean | null
+        }
+        Relationships: []
+      }
+    }
     Functions: {
-      builder_graph: { Args: { max_builders?: number }; Returns: Json };
-      builder_profile: { Args: { who: string }; Returns: Json };
+      builder_graph: { Args: { max_builders?: number }; Returns: Json }
+      builder_profile: { Args: { who: string }; Returns: Json }
       claim_job: {
-        Args: { job: string; min_gap_seconds: number };
-        Returns: boolean;
-      };
-      claim_refresh: { Args: { min_age_seconds: number }; Returns: number };
-      claim_scan: { Args: { min_gap_seconds: number }; Returns: boolean };
-      early_inputs: { Args: Record<PropertyKey, never>; Returns: Json };
+        Args: { job: string; min_gap_seconds: number }
+        Returns: boolean
+      }
+      claim_refresh: { Args: { min_age_seconds: number }; Returns: number }
+      claim_scan: { Args: { min_gap_seconds: number }; Returns: boolean }
+      early_inputs: { Args: Record<PropertyKey, never>; Returns: Json }
       finish_refresh: {
-        Args: { calls: number; ok: boolean };
-        Returns: undefined;
-      };
+        Args: { calls: number; ok: boolean }
+        Returns: undefined
+      }
       follow_totals: {
-        Args: { max_rows?: number };
+        Args: { max_rows?: number }
         Returns: {
-          follows: number;
-          login: string;
-          recent: number;
-        }[];
-      };
-      follower_trends: { Args: { max_rows?: number }; Returns: Json };
+          follows: number
+          login: string
+          recent: number
+        }[]
+      }
+      follower_trends: { Args: { max_rows?: number }; Returns: Json }
       has_role: {
         Args: {
-          _role: Database["public"]["Enums"]["app_role"];
-          _user_id: string;
-        };
-        Returns: boolean;
-      };
-      ingest_counts: { Args: { payload: Json }; Returns: number };
-      ingest_repos: { Args: { payload: Json }; Returns: number };
-      radar_overview: { Args: Record<PropertyKey, never>; Returns: Json };
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      ingest_counts: { Args: { payload: Json }; Returns: number }
+      ingest_repos: { Args: { payload: Json }; Returns: number }
+      radar_overview: { Args: Record<PropertyKey, never>; Returns: Json }
       repo_sparks: {
-        Args: { ids: number[] };
+        Args: { ids: number[] }
         Returns: {
-          points: number[];
-          repo_id: number;
-        }[];
-      };
+          points: number[]
+          repo_id: number
+        }[]
+      }
       repo_vote_counts: {
-        Args: { repo: string };
+        Args: { repo: string }
         Returns: {
-          kind: string;
-          votes: number;
-        }[];
-      };
-      rising_builders: { Args: { max_rows?: number }; Returns: Json };
+          kind: string
+          votes: number
+        }[]
+      }
+      rising_builders: { Args: { max_rows?: number }; Returns: Json }
       roadmap_requests: {
-        Args: Record<PropertyKey, never>;
+        Args: Record<PropertyKey, never>
         Returns: {
-          body: string;
-          created_at: string;
-          id: string;
-          mine: boolean;
-          status: string;
-          title: string;
-        }[];
-      };
+          body: string
+          created_at: string
+          id: string
+          mine: boolean
+          status: string
+          title: string
+        }[]
+      }
       roadmap_vote_totals: {
-        Args: Record<PropertyKey, never>;
+        Args: Record<PropertyKey, never>
         Returns: {
-          target: string;
-          voted: boolean;
-          votes: number;
-        }[];
-      };
+          target: string
+          voted: boolean
+          votes: number
+        }[]
+      }
       room_messages: {
-        Args: { max_rows?: number; room_name?: string };
+        Args: { max_rows?: number; room_name?: string }
         Returns: {
-          author_avatar: string;
-          author_name: string;
-          body: string;
-          created_at: string;
-          id: string;
-          mine: boolean;
-          room: string;
-        }[];
-      };
-      sector_breakdown: { Args: { sector_name: string }; Returns: Json };
-      signal_counts: { Args: Record<PropertyKey, never>; Returns: Json };
+          author_avatar: string
+          author_name: string
+          body: string
+          created_at: string
+          id: string
+          mine: boolean
+          room: string
+        }[]
+      }
+      sector_breakdown: { Args: { sector_name: string }; Returns: Json }
+      signal_counts: { Args: Record<PropertyKey, never>; Returns: Json }
       store_builders: {
-        Args: { payload: Json; repo: number };
-        Returns: undefined;
-      };
+        Args: { payload: Json; repo: number }
+        Returns: undefined
+      }
       store_early: {
-        Args: { min_conf: number; payload: Json; threshold: number };
-        Returns: Json;
-      };
-      trending_authors: { Args: { max_rows?: number }; Returns: Json };
-    };
+        Args: { min_conf: number; payload: Json; threshold: number }
+        Returns: Json
+      }
+      trending_authors: { Args: { max_rows?: number }; Returns: Json }
+    }
     Enums: {
-      app_role: "admin" | "moderator" | "user";
-    };
+      app_role: "admin" | "moderator" | "user"
+    }
     CompositeTypes: {
-      [_ in never]: never;
-    };
-  };
-};
+      [_ in never]: never
+    }
+  }
+}
 
-type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">;
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
 
-type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">];
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
 
 export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
   TableName extends (DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+    schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
     : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
+  schema: keyof DatabaseWithoutInternals
 }
   ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
       DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
-      Row: infer R;
+      Row: infer R
     }
     ? R
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
-    ? (DefaultSchema["Tables"] & DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
-        Row: infer R;
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R
       }
       ? R
       : never
-    : never;
+    : never
 
 export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
-    keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
   TableName extends (DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+    schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
     : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
+  schema: keyof DatabaseWithoutInternals
 }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
-      Insert: infer I;
+      Insert: infer I
     }
     ? I
     : never
   : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
     ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
-        Insert: infer I;
+        Insert: infer I
       }
       ? I
       : never
-    : never;
+    : never
 
 export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
-    keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
   TableName extends (DefaultSchemaTableNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+    schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
     : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
+  schema: keyof DatabaseWithoutInternals
 }
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
-      Update: infer U;
+      Update: infer U
     }
     ? U
     : never
   : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
     ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
-        Update: infer U;
+        Update: infer U
       }
       ? U
       : never
-    : never;
+    : never
 
 export type Enums<
   DefaultSchemaEnumNameOrOptions extends
-    keyof DefaultSchema["Enums"] | { schema: keyof DatabaseWithoutInternals },
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
   EnumName extends (DefaultSchemaEnumNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+    schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
     : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
+  schema: keyof DatabaseWithoutInternals
 }
   ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
   : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
     ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
-    : never;
+    : never
 
 export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
-    keyof DefaultSchema["CompositeTypes"] | { schema: keyof DatabaseWithoutInternals },
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
   CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
-    schema: keyof DatabaseWithoutInternals;
+    schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
     : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
-  schema: keyof DatabaseWithoutInternals;
+  schema: keyof DatabaseWithoutInternals
 }
   ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
   : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
     ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
-    : never;
+    : never
 
 export const Constants = {
   public: {
@@ -1065,4 +1077,4 @@ export const Constants = {
       app_role: ["admin", "moderator", "user"],
     },
   },
-} as const;
+} as const
