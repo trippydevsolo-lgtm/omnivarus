@@ -45,6 +45,7 @@ import {
   classifySignal,
   formatCompact,
   formatVelocity,
+  creativeCommonsNote,
   licenseLabel,
   licenseTier,
 } from "@/lib/signals";
@@ -250,7 +251,10 @@ function RepoPage() {
     : null;
   const d = repo.details;
   const root = d?.root ?? [];
-  const tier = licenseTier(repo.license);
+  // GitHub's own answer wins; a name read from the file only fills in for NOASSERTION.
+  const detected = repo.license === "NOASSERTION" ? (d?.licenseDetected ?? []) : [];
+  const tier = detected.length === 1 ? licenseTier(detected[0]) : licenseTier(repo.license);
+  const ccNote = creativeCommonsNote(detected.length === 1 ? detected[0] : repo.license);
   const glanceEarly = earlyView(repo);
   const ratio = builderRatio(repo.stars, repo.forks);
   const langs = d?.languages ?? [];
@@ -947,8 +951,22 @@ function RepoPage() {
           >
             <div className="border border-border bg-background p-4">
               <p className="num text-2xl">{tier}</p>
-              <p className="label-mono mt-1 text-muted-foreground">{licenseLabel(repo.license)}</p>
-              {repo.license === "NOASSERTION" && (
+              <p className="label-mono mt-1 text-muted-foreground">
+                {detected.length === 1
+                  ? `License file matches the wording of ${detected[0]}`
+                  : detected.length > 1
+                    ? `License file holds the wording of several licenses: ${detected.join(", ")}`
+                    : licenseLabel(repo.license)}
+              </p>
+              {ccNote && <p className="mt-2 text-sm text-muted-foreground">{ccNote}</p>}
+              {repo.license === "NOASSERTION" && detected.length > 0 && (
+                <p className="mt-2 text-sm text-muted-foreground">
+                  GitHub couldn't name this file, so Omnivarus read it and found the standard
+                  wording above. The file can still add terms of its own, so read it before reusing
+                  the code. Not legal advice.
+                </p>
+              )}
+              {repo.license === "NOASSERTION" && detected.length === 0 && (
                 <p className="mt-2 text-sm text-muted-foreground">
                   This repo has a license file, but GitHub can't match it to a standard license: it
                   is the project's own terms, several licenses in one file, or a standard license

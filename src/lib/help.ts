@@ -237,7 +237,7 @@ export const FAQ: HelpEntry[] = [
   },
   {
     q: 'What does "Custom" license mean?',
-    a: "The repo has a license file, but GitHub cannot match it to a standard license. It may be the project's own terms, several licenses in one file, or a standard license with extra text. Omnivarus cannot tell which, so read the file. Unspecified is different: no license file was found.",
+    a: "The repo has a license file, but GitHub cannot match it to a standard license. It may be the project's own terms, several licenses in one file, or a standard license with extra text. The dossier reads the file and names a standard license when it finds its wording (for example CC-BY-4.0), but it cannot see added terms, so read the file. Unspecified is different: no license file was found.",
     anchor: "licenses",
     pages: ["/repo", "/compare"],
   },

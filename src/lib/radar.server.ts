@@ -217,6 +217,11 @@ export type RepoDetails = {
   v: 4;
   /** When the declared license was last rechecked against GitHub (ISO time). */
   licenseCheckedAt?: string;
+  /**
+   * When GitHub answers NOASSERTION: SPDX ids whose standard wording was found in the license
+   * file (license-detect.ts). Empty when none matched. Absent until the file has been read.
+   */
+  licenseDetected?: string[];
   /** First real paragraph of the README, when it has one. */
   readme: string | null;
   languages: { name: string; bytes: number }[];
@@ -484,6 +489,20 @@ export async function loadRepo(owner: string, name: string) {
       if (meta && isPublicRepo(meta) && meta.id === repo.id) {
         const license = meta.license?.spdx_id ?? null;
         details = { ...details, licenseCheckedAt: new Date().toISOString() };
+        // GitHub couldn't name the file: read it and look for a standard license's wording.
+        if (license === "NOASSERTION") {
+          const file = await gh<{ content?: string; encoding?: string }>(
+            `/repos/${repo.full_name}/license`,
+          );
+          if (file?.content && file.encoding === "base64") {
+            const { detectLicense } = await import("@/lib/license-detect");
+            const text = Buffer.from(file.content, "base64").toString("utf8");
+            details = { ...details, licenseDetected: detectLicense(text).matches };
+          }
+        } else if (details.licenseDetected) {
+          const { licenseDetected: _drop, ...rest } = details;
+          details = rest;
+        }
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         await supabaseAdmin
           .from("repos")

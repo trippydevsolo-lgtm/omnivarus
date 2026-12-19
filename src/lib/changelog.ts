@@ -5,6 +5,11 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-19",
+    title: "Licenses GitHub can't name are read and named",
+    body: "When GitHub reports a license as Other, the dossier now reads the license file and names a standard license when it finds that license's wording, such as CC-BY-4.0, GPL-3.0 or MIT, and says when a file holds several. Creative Commons licenses get their own tier with a note on what each variant allows, and real licenses outside the main groups now show as Other standard instead of Unspecified. Unspecified now only means no license file. Not legal advice: a file can still add its own terms.",
+  },
+  {
+    date: "2026-12-19",
     title: "Moved and renamed repos are followed",
     body: "When a repo is renamed or moved on GitHub, Omnivarus now picks up the new name at the next hourly reading. The old dossier address forwards to the new one, the dossier says what the repo was formerly called, scanner links with the old name open the same report, and watchlist entries saved under the old name are updated. facebook/react now leads to react/react, and the Omnivarus repo's old name leads to trippydevsolo-lgtm/omnivarus.",
   },
@@ -216,6 +221,11 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 ];
 
 export const METHOD_CHANGES: ChangeEntry[] = [
+  {
+    date: "2026-12-19",
+    title: "License tiers: Creative Commons and Other standard",
+    body: "Two new license tiers. Creative Commons holds the CC Attribution family (CC0 stays Permissive). Other standard holds real SPDX licenses outside the main groups, which used to count as Unspecified; Unspecified now means no license file. For licenses GitHub reports as NOASSERTION, dossiers read the license file and use the tier of a standard license whose wording it contains. A few more ids joined existing groups: Artistic-2.0, PostgreSQL, NCSA, UPL-1.0, PSF-2.0, Unicode and X11 as Permissive, OFL as Weak copyleft.",
+  },
   {
     date: "2026-12-19",
     title: "Post-quantum score: no ready grade without post-quantum evidence",

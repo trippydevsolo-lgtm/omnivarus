@@ -5,6 +5,8 @@ export type LicenseTier =
   | "Weak copyleft"
   | "Strong copyleft"
   | "Source-available"
+  | "Creative Commons"
+  | "Other standard"
   | "Custom"
   | "Unspecified";
 
@@ -13,20 +15,25 @@ export const LICENSE_TIERS: readonly LicenseTier[] = [
   "Weak copyleft",
   "Strong copyleft",
   "Source-available",
+  "Creative Commons",
+  "Other standard",
   "Custom",
   "Unspecified",
 ];
 
 const PERMISSIVE =
-  /^(MIT|MIT-0|Apache-2\.0|BSD-.*|ISC|Unlicense|0BSD|CC0-1\.0|Zlib|BSL-1\.0|WTFPL)$/i;
-const WEAK = /^(LGPL-.*|MPL-.*|EPL-.*|CDDL-.*)$/i;
+  /^(MIT|MIT-0|Apache-2\.0|BSD-.*|ISC|Unlicense|0BSD|CC0-1\.0|Zlib|BSL-1\.0|WTFPL|Artistic-2\.0|PostgreSQL|NCSA|UPL-1\.0|PSF-2\.0|Python-2\.0|Unicode-.*|X11|libpng-2\.0)$/i;
+const WEAK = /^(LGPL-.*|MPL-.*|EPL-.*|CDDL-.*|OFL-.*|MS-RL|CECILL-C)$/i;
+// Made for content (docs, data, art), not code. CC0 is a public-domain dedication and stays Permissive.
+const CREATIVE_COMMONS = /^CC-BY(-[A-Z]+)*-\d\.\d(-[A-Z]+)?$/i;
 const STRONG = /^(GPL-.*|AGPL-.*|OSL-.*|EUPL-.*)$/i;
 const SOURCE_AVAILABLE = /^(BUSL-.*|SSPL-.*|Elastic-.*|PolyForm-.*)$/i;
 
 /**
  * First-pass grouping of a declared SPDX identifier. Not legal advice.
  * Custom: a license file exists but GitHub cannot match it to a standard license (it answers
- * NOASSERTION). Unspecified: no license file, or a standard license outside the groups here.
+ * NOASSERTION). Creative Commons: a CC Attribution family license (CC0 is Permissive).
+ * Other standard: a real SPDX id outside the groups here. Unspecified: no license file.
  */
 export function licenseTier(spdx: string | null | undefined): LicenseTier {
   if (!spdx) return "Unspecified";
@@ -35,7 +42,8 @@ export function licenseTier(spdx: string | null | undefined): LicenseTier {
   if (WEAK.test(spdx)) return "Weak copyleft";
   if (STRONG.test(spdx)) return "Strong copyleft";
   if (SOURCE_AVAILABLE.test(spdx)) return "Source-available";
-  return "Unspecified";
+  if (CREATIVE_COMMONS.test(spdx)) return "Creative Commons";
+  return "Other standard";
 }
 
 /** Plain words for a declared license. NOASSERTION is GitHub's answer when a license file exists but matches no standard license. */
@@ -43,6 +51,19 @@ export function licenseLabel(spdx: string | null | undefined): string {
   if (!spdx) return "No license file found";
   if (spdx === "NOASSERTION") return "Custom license: not a standard one GitHub can name";
   return `Declared license: ${spdx}`;
+}
+
+/** NC and ND Creative Commons variants forbid commercial use or changes; say so beside the tier. */
+export function creativeCommonsNote(spdx: string | null | undefined): string | null {
+  if (!spdx || !CREATIVE_COMMONS.test(spdx)) return null;
+  const parts: string[] = [];
+  if (/-NC/i.test(spdx)) parts.push("no commercial use");
+  if (/-ND/i.test(spdx)) parts.push("no changed versions");
+  if (/-SA/i.test(spdx)) parts.push("changes must use the same license");
+  const base = "Creative Commons licenses are written for content, not code";
+  return parts.length
+    ? `${base}. This one: ${parts.join(", ")}.`
+    : `${base}. This one only asks for credit.`;
 }
 
 /** The short form for tables and tiles: the SPDX id, "Custom", or "None found". Never the raw NOASSERTION. */

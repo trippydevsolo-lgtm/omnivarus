@@ -105,9 +105,10 @@ const SECTIONS: {
     id: "licenses",
     title: "License tiers",
     body: [
-      "Each repository's declared SPDX identifier is grouped into Permissive, Weak copyleft, Strong copyleft, Source-available, Custom or Unspecified. This is a first pass, not legal advice.",
-      "Custom means the repo has a license file that GitHub could not match to a standard license (GitHub reports this as NOASSERTION, with the name Other). Bun and Node.js read this way. It can be the project's own terms, several licenses in one file, or a standard license with extra text. Omnivarus does not read the file, so it cannot say which, or whether the terms are permissive: read the file itself before reusing the code.",
-      "Unspecified means no license file was found, or the repo declares a standard license that is not in one of the groups above.",
+      "Each repository's declared SPDX identifier is grouped into Permissive, Weak copyleft, Strong copyleft, Source-available, Creative Commons, Other standard, Custom or Unspecified. This is a first pass, not legal advice.",
+      "Creative Commons covers the CC Attribution family (CC-BY-4.0, CC-BY-SA-4.0, CC-BY-NC-4.0 and so on). These are written for content such as docs, data and art, not code; the dossier says what each variant adds (no commercial use, no changed versions, or share alike). CC0-1.0 is a public-domain dedication and counts as Permissive. Other standard means a real SPDX license that is not in one of the groups.",
+      "Custom means the repo has a license file that GitHub could not match to a standard license (GitHub reports this as NOASSERTION, with the name Other). Bun and Node.js read this way. It can be the project's own terms, several licenses in one file, or a standard license with extra text. When a dossier is opened, Omnivarus reads that file and looks for the title or fixed sentences of about 30 standard licenses (Creative Commons, GPL family, Apache, MIT, BSD, MPL, BUSL and others). If it finds one, the dossier says the file matches that license's wording and uses its tier; if it finds several, it lists them. What this does not check: whether extra terms were added, whether the wording was edited, or licenses it has no pattern for. Screener, Compare and the home page keep showing GitHub's own answer (Custom). Read the file itself before reusing the code.",
+      "Unspecified means no license file was found.",
       "Hourly readings refresh stars and forks only. The license is rechecked against GitHub when a dossier is opened: once a day, or at most once an hour while it reads as missing or unrecognised.",
     ],
   },
