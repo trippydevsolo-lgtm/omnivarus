@@ -162,6 +162,13 @@
       "when": 1797695541824,
       "tag": "0022_apply_pending_adult_filter_v3",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1797710000000,
+      "tag": "0023_discussion_author_and_rate_limit",
+      "breakpoints": true
     }
   ]
 }

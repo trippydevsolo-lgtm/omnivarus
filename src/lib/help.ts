@@ -50,6 +50,12 @@ export const FAQ: HelpEntry[] = [
     pages: ["/"],
   },
   {
+    q: "Which name shows on my discussion posts?",
+    a: "The name and picture from your Google or Lovable sign-in. If it has no name you show as Member plus a short code; your email is never used. You can post 5 times a minute and 30 times a day.",
+    anchor: "community",
+    pages: ["/community", "/profile"],
+  },
+  {
     q: "What does a repo's watch count include?",
     a: "Only signed-in members who added the repo to their watchlist. Watchlists saved on a device while signed out are never counted, and nobody can see who is watching. Community signal totals cover the last 7 days.",
     anchor: "community",

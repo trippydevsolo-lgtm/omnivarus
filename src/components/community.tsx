@@ -9,6 +9,7 @@ import { StateBox } from "@/components/kit";
 import { SectionLabel } from "@/components/repo-bits";
 import { supabase } from "@/integrations/supabase/client";
 import { SIGNAL_KINDS } from "@/lib/pulse";
+import { postErrorText } from "@/lib/posting";
 import { useSessionUser } from "@/lib/session";
 import { timeAgo } from "@/lib/signals";
 
@@ -60,7 +61,7 @@ export function Discussion({ room, title, intro }: { room: string; title: string
       done();
       toast("Posted.");
     },
-    onError: () => toast("Your post didn't send. Please try again."),
+    onError: (e) => toast(postErrorText(e)),
   });
   const remove = useMutation({
     mutationFn: async (id: string) => {

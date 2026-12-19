@@ -5,6 +5,11 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-19",
+    title: "Safer discussion rooms",
+    body: "Discussion posts now show the name and picture from your sign-in record, which can't be changed from inside Omnivarus, so nobody can post under someone else's name. If your sign-in has no name you show as Member plus a short code; the start of your email address is never used. Pictures only come from Google's and GitHub's image hosts. Each member can post 5 times a minute and 30 times a day.",
+  },
+  {
+    date: "2026-12-19",
     title: "Builders lists every builder, with an adult toggle; tidier dossiers on phones",
     body: "The Builders momentum ranking now covers every tracked builder instead of the top 60, 25 a page with numbered pages and a page jump, and has its own Hide adult content toggle. On dossiers, commits whose email isn't tied to a GitHub account read Unlinked email instead of invalid-email-address. On phones, People & risk panels stack instead of swiping sideways, which removes the big empty gaps; on wider screens they flow into two balanced columns.",
   },

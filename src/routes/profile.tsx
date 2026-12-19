@@ -161,7 +161,14 @@ function Profile() {
             <Panel title="Your data">
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>Your posts can be deleted from any discussion you posted in.</li>
-                <li>Your email address is never shown to other visitors.</li>
+                <li>
+                  Your email address is never shown to other visitors, and never used as your name
+                  on posts.
+                </li>
+                <li>
+                  Posts show the name and picture from your sign-in provider. You can post 5 times a
+                  minute and 30 times a day.
+                </li>
                 <li>
                   <Link to="/privacy" className="text-signal underline underline-offset-4">
                     Privacy policy
