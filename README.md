@@ -47,8 +47,8 @@ Email **trippydevsolo@gmail.com**. Please do not open a public issue for anythin
 You need [Bun](https://bun.sh).
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
+git clone https://github.com/trippydevsolo-lgtm/omnivarus.git
+cd omnivarus
 bun install
 bun run dev        # http://localhost:8080
 ```
@@ -67,7 +67,7 @@ Project rules for contributors and coding agents are in `AGENTS.md`, `src/lib/AG
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions are accepted under the project license, and contributors agree that the project owner may relicense their contributions.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions are accepted under the project license and the [Contributor License Agreement](CLA.md): you keep your copyright, and the project owner may relicense contributions as part of Omnivarus.
 
 ## License
 

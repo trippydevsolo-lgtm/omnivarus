@@ -8,4 +8,8 @@
 - [ ] A rule or threshold change updates its test, the Method page and `src/lib/changelog.ts`
 - [ ] No database changes (tables, policies and functions are changed by the maintainer)
 - [ ] No secrets, keys or private data
-- [ ] I agree to the contribution terms in `CONTRIBUTING.md`, including the relicensing clause
+- [ ] I have read the [Omnivarus CLA](https://github.com/trippydevsolo-lgtm/omnivarus/blob/main/CLA.md) (version 1.0) and I agree to it
+
+## Docs
+
+<!-- "Docs updated" and the list, or "No docs affected" and why. -->
