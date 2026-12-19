@@ -1,6 +1,10 @@
 import { RouteError } from "@/components/route-states";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useRef } from "react";
+import { z } from "zod";
+
+import { Pager } from "@/components/pager";
 
 import {
   DocsLink,
@@ -23,7 +27,12 @@ import { boardQuery } from "@/lib/pq.queries";
 import { KIND_LABEL, MIN_GROUP, groupReadiness } from "@/lib/qday";
 import { cn } from "@/lib/utils";
 
+const PAGE_SIZE = 25;
+
 export const Route = createFileRoute("/qday/leaderboard")({
+  validateSearch: z.object({
+    page: z.number().int().min(1).optional().catch(undefined),
+  }),
   loader: ({ context }) => context.queryClient.ensureQueryData(boardQuery),
   head: () => ({
     meta: [
@@ -132,6 +141,20 @@ function Leaderboard() {
   const ready = scored.filter((r) => (r.score ?? 0) >= 80).length;
   const byLanguage = groupReadiness(data.map((r) => ({ key: r.language, score: r.score })));
   const byKind = groupReadiness(data.map((r) => ({ key: KIND_LABEL[r.kind], score: r.score })));
+  const search = Route.useSearch();
+  const navigate = useNavigate({ from: Route.fullPath });
+  const pages = Math.max(1, Math.ceil(data.length / PAGE_SIZE));
+  const page = Math.min(search.page ?? 1, pages);
+  const offset = (page - 1) * PAGE_SIZE;
+  const shown = data.slice(offset, offset + PAGE_SIZE);
+  const listTop = useRef<HTMLHeadingElement>(null);
+  const goPage = (p: number) => {
+    void navigate({ search: { page: p === 1 ? undefined : p }, resetScroll: false });
+    listTop.current?.scrollIntoView({
+      block: "start",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
+  };
 
   return (
     <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
@@ -192,16 +215,35 @@ function Leaderboard() {
         </Panel>
       </div>
 
-      <h2 className="label-mono mt-12 text-signal">// Ranked by first-pass reading</h2>
+      <h2
+        ref={listTop}
+        className="label-mono mt-12 scroll-mt-[calc(var(--header-h)+1.5rem)] text-signal"
+      >
+        // Ranked by first-pass reading
+        {pages > 1 ? (
+          <span className="text-muted-foreground">
+            {" "}
+            · {offset + 1}–{offset + shown.length} of {data.length}
+          </span>
+        ) : null}
+      </h2>
+      <Pager
+        page={page}
+        pages={pages}
+        onPage={goPage}
+        label="Leaderboard pages, top"
+        className="mt-4"
+        compact
+      />
 
       {/* Phone: cards */}
       <ol className="mt-4 grid grid-cols-1 gap-3 md:hidden">
-        {data.map((r, i) => (
+        {shown.map((r, i) => (
           <li key={r.repo} className="border border-border p-4">
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
               <Link to="/scanner" search={{ repo: r.repo }} className="min-w-0 hover:text-signal">
                 <span className="num mr-2 text-sm text-muted-foreground">
-                  {String(i + 1).padStart(2, "0")}
+                  {String(offset + i + 1).padStart(2, "0")}
                 </span>
                 <span className="break-words font-mono text-sm">{r.repo}</span>
               </Link>
@@ -254,9 +296,11 @@ function Leaderboard() {
             </tr>
           </thead>
           <tbody>
-            {data.map((r, i) => (
+            {shown.map((r, i) => (
               <tr key={r.repo} className={T.row}>
-                <td className={`${T.td} font-mono tabular-nums text-muted-foreground`}>{i + 1}</td>
+                <td className={`${T.td} font-mono tabular-nums text-muted-foreground`}>
+                  {offset + i + 1}
+                </td>
                 <td className={`${T.td} max-w-[16rem]`}>
                   <Link
                     to="/scanner"
@@ -291,6 +335,7 @@ function Leaderboard() {
           </tbody>
         </table>
       </div>
+      <Pager page={page} pages={pages} onPage={goPage} label="Leaderboard pages" className="mt-6" />
       <p className="mt-3 text-xs text-muted-foreground">
         Open a library to see its full scan and migration guide. "—" as a score means the scan found
         no public-key cryptography to grade. Evidence says how far the proof goes: Mentioned (the

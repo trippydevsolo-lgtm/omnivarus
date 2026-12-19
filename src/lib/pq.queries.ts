@@ -9,11 +9,15 @@ export const scanQuery = (owner: string, name: string) =>
     staleTime: 60_000,
   });
 
-export const recentScansQuery = queryOptions({
-  queryKey: ["pq", "recent"],
-  queryFn: () => getRecentScans(),
-  staleTime: 30_000,
-});
+/** Prefix shared by every page of the latest-reports list, for invalidation. */
+export const RECENT_SCANS_KEY = ["pq", "recent"] as const;
+
+export const recentScansQuery = (page: number) =>
+  queryOptions({
+    queryKey: [...RECENT_SCANS_KEY, page],
+    queryFn: () => getRecentScans({ data: { page } }),
+    staleTime: 30_000,
+  });
 
 export const boardQuery = queryOptions({
   queryKey: ["pq", "board"],

@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { storedScore } from "./pq";
+import { REPORTS_PAGE_SIZE, storedScore } from "./pq";
 import { readScan, runScan } from "./pq.server";
 import { loadBoard } from "./qday.server";
 import { publicDb } from "./radar.server";
@@ -20,20 +20,31 @@ export const startScan = createServerFn({ method: "POST" })
   .inputValidator((d) => input.parse(d))
   .handler(async ({ data }) => runScan(data.owner, data.name));
 
-export const getRecentScans = createServerFn({ method: "GET" }).handler(async () => {
-  const { data } = await publicDb()
-    .from("pq_scans")
-    .select(
-      "full_name, score, scanned_at, pqc:result->pqc, families:result->families, crypto:result->deps->crypto",
-    )
-    .order("scanned_at", { ascending: false })
-    .limit(24);
-  return (data ?? []).map((s) => ({
-    full_name: s.full_name,
-    scanned_at: s.scanned_at,
-    score: storedScore({ families: s.families, pqc: s.pqc, deps: { crypto: s.crypto } }, s.score),
-  }));
-});
+/** One page of the latest scan reports, newest first, with the total for the pager. Public. */
+export const getRecentScans = createServerFn({ method: "GET" })
+  .inputValidator((d) => z.object({ page: z.number().int().min(1).max(10_000) }).parse(d))
+  .handler(async ({ data: input }) => {
+    const from = (input.page - 1) * REPORTS_PAGE_SIZE;
+    const { data, count } = await publicDb()
+      .from("pq_scans")
+      .select(
+        "full_name, score, scanned_at, pqc:result->pqc, families:result->families, crypto:result->deps->crypto",
+        { count: "exact" },
+      )
+      .order("scanned_at", { ascending: false })
+      .range(from, from + REPORTS_PAGE_SIZE - 1);
+    return {
+      total: count ?? 0,
+      rows: (data ?? []).map((s) => ({
+        full_name: s.full_name,
+        scanned_at: s.scanned_at,
+        score: storedScore(
+          { families: s.families, pqc: s.pqc, deps: { crypto: s.crypto } },
+          s.score,
+        ),
+      })),
+    };
+  });
 
 /** The Q-Day leaderboard: every listed library with its latest reading, ranked. Public. */
 export const getBoard = createServerFn({ method: "GET" }).handler(async () => loadBoard());

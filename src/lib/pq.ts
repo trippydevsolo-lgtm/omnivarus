@@ -476,3 +476,6 @@ export function migrationGuide(r: Pick<ScanResult, "families" | "deps">): GuideS
   }
   return steps;
 }
+
+/** Reports per page in the scanner's "Latest reports" list. */
+export const REPORTS_PAGE_SIZE = 12;

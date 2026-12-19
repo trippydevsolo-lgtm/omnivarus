@@ -16,6 +16,7 @@ describe("landing chapters", () => {
     expect(chapterNumber("radar")).toBe("02");
     expect(chapterNumber("early")).toBe("03");
     expect(chapterNumber("method")).toBe(String(CHAPTERS.length).padStart(2, "0"));
+    expect(CHAPTERS.length).toBeLessThanOrEqual(8);
   });
 
   it("has unique ids and anchors", () => {
@@ -26,12 +27,12 @@ describe("landing chapters", () => {
   });
 
   it("spreads id, chapter and reveal kind onto a section", () => {
-    expect(chapter("fight", "fight")).toEqual({
-      id: "ch-fight",
-      "data-chapter": "fight",
-      "data-reveal": "fight",
+    expect(chapter("dossier", "unfold")).toEqual({
+      id: "ch-dossier",
+      "data-chapter": "dossier",
+      "data-reveal": "unfold",
     });
-    expect(chapter("labels")["data-reveal"]).toBe("rise");
+    expect(chapter("what")["data-reveal"]).toBe("rise");
   });
 });
 

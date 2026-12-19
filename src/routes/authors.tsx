@@ -6,7 +6,7 @@ import { LayoutGrid, List } from "lucide-react";
 import { useRef } from "react";
 import { z } from "zod";
 
-import { BuilderCard } from "@/components/builder-card";
+import { BuilderCard, BuilderRow } from "@/components/builder-card";
 
 import { FollowButton } from "@/components/follow-button";
 import { FollowersBoard } from "@/components/followers-board";
@@ -312,7 +312,7 @@ function Authors() {
           ) : (
             <>
               {page === 1 && (
-                <ol className="mt-10 grid grid-cols-1 border-l border-t border-border md:grid-cols-3">
+                <ol className="mt-10 hidden grid-cols-1 border-l border-t border-border md:grid md:grid-cols-3">
                   {podium.map((a, i) => (
                     <li key={a.owner} className="border-b border-r border-border bg-surface p-6">
                       <p className="font-display text-5xl font-black text-outline">
@@ -348,12 +348,24 @@ function Authors() {
                 </ol>
               )}
 
-              {/* Phone always, and every screen in cards view: builder cards */}
+              {/* Phone in list view: compact rows */}
+              {!cards ? (
+                <ol
+                  aria-label="Builders ranked by combined momentum"
+                  className="list-fade mt-6 border-t border-border md:hidden"
+                >
+                  {shown.map((a, i) => (
+                    <BuilderRow key={a.owner} author={a} rank={offset + i + 1} />
+                  ))}
+                </ol>
+              ) : null}
+
+              {/* Cards view, every screen: builder cards */}
               <ol
                 aria-label="Builders ranked by combined momentum"
                 className={cn(
-                  "list-fade mt-6 grid grid-cols-1 gap-3",
-                  cards ? "md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" : "md:hidden",
+                  "list-fade mt-6 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4",
+                  !cards && "hidden",
                 )}
               >
                 {shown.map((a, i) => (

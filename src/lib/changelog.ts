@@ -5,6 +5,11 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-19",
+    title: "Shorter, clearer pages",
+    body: "Pages now share one outline and fold what most people don't need first. The Method page has a contents menu by topic and folding sections. The changelog is grouped by month. A dossier puts its summary first and folds Trust, People & risk, Code, Rivals and Community until you open them. The Q-Day leaderboard and the scanner's latest reports come in pages. Builders shows compact rows on phones. The Builder graph lists start with the top 10 and have bigger tap targets. The Roadmap shows one phase at a time as tabs. The home page is down from 15 chapters to 8, with the live label counts moved into the radar chapter. On phones the footer folds into Explore, Learn and Legal.",
+  },
+  {
+    date: "2026-12-19",
     title: "Safer discussion rooms",
     body: "Discussion posts now show the name and picture from your sign-in record, which can't be changed from inside Omnivarus, so nobody can post under someone else's name. If your sign-in has no name you show as Member plus a short code; the start of your email address is never used. Pictures only come from Google's and GitHub's image hosts. Each member can post 5 times a minute and 30 times a day.",
   },

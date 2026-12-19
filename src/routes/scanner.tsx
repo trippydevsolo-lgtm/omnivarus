@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from "@tansta
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { ShieldCheck } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
 
@@ -13,8 +13,9 @@ import { SCAN_EXAMPLES, currentStep } from "@/lib/scan-flow";
 import { Breadcrumbs, DocsLink, StateBox } from "@/components/kit";
 import { SectionLabel } from "@/components/repo-bits";
 import { startScan } from "@/lib/pq.functions";
-import { pqGrade } from "@/lib/pq";
-import { recentScansQuery, scanQuery } from "@/lib/pq.queries";
+import { pqGrade, REPORTS_PAGE_SIZE } from "@/lib/pq";
+import { RECENT_SCANS_KEY, recentScansQuery, scanQuery } from "@/lib/pq.queries";
+import { Pager } from "@/components/pager";
 import { useSessionUser } from "@/lib/session";
 
 const REPO_RE = /^([A-Za-z0-9_.-]{1,100})\/([A-Za-z0-9_.-]{1,100})$/;
@@ -29,12 +30,16 @@ const parseRepo = (value: string | undefined) => {
 };
 
 export const Route = createFileRoute("/scanner")({
-  validateSearch: z.object({ repo: z.string().optional() }),
-  loaderDeps: ({ search }) => ({ repo: search.repo }),
+  validateSearch: z.object({
+    repo: z.string().optional(),
+    /** Page of the "Latest reports" list. */
+    reports: z.number().int().min(1).optional().catch(undefined),
+  }),
+  loaderDeps: ({ search }) => ({ repo: search.repo, reports: search.reports ?? 1 }),
   loader: async ({ context, deps }) => {
     const target = parseRepo(deps.repo);
     const [recent, scan] = await Promise.all([
-      context.queryClient.ensureQueryData(recentScansQuery),
+      context.queryClient.ensureQueryData(recentScansQuery(deps.reports)),
       target ? context.queryClient.ensureQueryData(scanQuery(target.owner, target.name)) : null,
     ]);
     return { recent, scan };
@@ -83,7 +88,7 @@ const CHECKS = [
 ] as const;
 
 function ScannerPage() {
-  const { repo } = Route.useSearch();
+  const { repo, reports } = Route.useSearch();
   const loaded = Route.useLoaderData();
   const navigate = Route.useNavigate();
   const user = useSessionUser();
@@ -93,7 +98,21 @@ function ScannerPage() {
   const [formError, setFormError] = useState<string | null>(null);
   const [scanError, setScanError] = useState<string | null>(null);
 
-  const { data: recent } = useSuspenseQuery({ ...recentScansQuery, initialData: loaded.recent });
+  const reportsPage = reports ?? 1;
+  const { data: recentPage } = useSuspenseQuery({
+    ...recentScansQuery(reportsPage),
+    initialData: loaded.recent,
+  });
+  const recent = recentPage.rows;
+  const reportPages = Math.max(1, Math.ceil(recentPage.total / REPORTS_PAGE_SIZE));
+  const reportsTop = useRef<HTMLElement>(null);
+  const goReports = (p: number) => {
+    void navigate({
+      search: (prev) => ({ ...prev, reports: p === 1 ? undefined : p }),
+      resetScroll: false,
+    });
+    reportsTop.current?.scrollIntoView({ block: "start" });
+  };
   const { data: scan } = useQuery({
     ...scanQuery(target?.owner ?? "", target?.name ?? ""),
     enabled: target !== null,
@@ -113,7 +132,7 @@ function ScannerPage() {
       } else {
         setScanError(null);
         void qc.invalidateQueries({ queryKey: scanQuery(t.owner, t.name).queryKey });
-        void qc.invalidateQueries({ queryKey: recentScansQuery.queryKey });
+        void qc.invalidateQueries({ queryKey: RECENT_SCANS_KEY });
       }
     },
     onMutate: () => setScanError(null),
@@ -307,8 +326,15 @@ function ScannerPage() {
         </ul>
       )}
 
-      <section className="mt-16">
-        <SectionLabel>Latest reports</SectionLabel>
+      <section
+        ref={reportsTop}
+        id="latest-reports"
+        className="mt-16 scroll-mt-[calc(var(--header-h)+1.5rem)]"
+      >
+        <SectionLabel>
+          Latest reports
+          {recentPage.total > 0 ? ` · ${recentPage.total.toLocaleString("en-US")} in all` : ""}
+        </SectionLabel>
         {recent.length === 0 ? (
           <StateBox className="mt-4">No reports yet. Yours could be the first.</StateBox>
         ) : (
@@ -336,6 +362,13 @@ function ScannerPage() {
             ))}
           </ul>
         )}
+        <Pager
+          page={Math.min(reportsPage, reportPages)}
+          pages={reportPages}
+          onPage={goReports}
+          label="Latest reports pages"
+          className="mt-6"
+        />
       </section>
     </div>
   );

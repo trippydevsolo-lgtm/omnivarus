@@ -3,7 +3,7 @@ import { sendLivePing } from "@/hooks/use-live";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { ChevronUp } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { Breadcrumbs, PageHeader, Panel, StateBox, Tile, TileGrid } from "@/components/kit";
@@ -285,36 +285,7 @@ function Roadmap() {
           Time spans are aims, not deadlines. A status is changed only when the work is live and
           checked.
         </p>
-        <ol className="mt-8 space-y-8">
-          {PHASES.map((phase, i) => (
-            <li
-              key={phase.id}
-              id={phase.id}
-              className={cn(
-                ANCHOR,
-                "grid grid-cols-1 gap-4 border-t border-border pt-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-8",
-              )}
-            >
-              <div className="min-w-0">
-                <p className="num text-sm text-signal">Phase {i + 1}</p>
-                <h3 className="mt-1 font-display text-2xl font-bold uppercase">{phase.name}</h3>
-                <p className="label-mono mt-2 text-foreground/80">{phase.when}</p>
-                <p className="mt-3 text-sm text-muted-foreground">{phase.aim}</p>
-              </div>
-              <ul className="grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 xl:grid-cols-3">
-                {phase.items.map((item) => (
-                  <ItemCard
-                    key={item.id}
-                    item={item}
-                    chip={item.status ?? "planned"}
-                    chipLabel={STATUS_LABEL[item.status ?? "planned"]}
-                    totals={totals}
-                  />
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
+        <PhaseTabs totals={totals} />
       </section>
 
       {/* Future ideas */}
@@ -393,6 +364,116 @@ function Roadmap() {
         </p>
       ) : null}
       {admin.data === true ? <AdminPanel /> : null}
+    </div>
+  );
+}
+
+/** The phase to open first: the earliest one with work not yet shipped. */
+const currentPhase = () =>
+  Math.max(
+    0,
+    PHASES.findIndex((p) => p.items.some((it) => (it.status ?? "planned") !== "shipped")),
+  );
+
+/** The five phases as tabs, one shown at a time. A link to a phase id (#phase-…) opens its tab. */
+function PhaseTabs({ totals }: { totals: Totals }) {
+  const [selected, setSelected] = useState(currentPhase);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  useEffect(() => {
+    const open = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      const i = PHASES.findIndex((p) => p.id === id || p.items.some((it) => it.id === id));
+      if (i < 0) return;
+      setSelected(i);
+      requestAnimationFrame(() =>
+        document.getElementById("phase-tabs")?.scrollIntoView({ block: "start" }),
+      );
+    };
+    open();
+    window.addEventListener("hashchange", open);
+    return () => window.removeEventListener("hashchange", open);
+  }, []);
+  const choose = (i: number, focus = false) => {
+    const n = (i + PHASES.length) % PHASES.length;
+    setSelected(n);
+    if (focus) tabs.current[n]?.focus();
+  };
+  return (
+    <div id="phase-tabs" className={cn(ANCHOR, "mt-8")}>
+      <div
+        role="tablist"
+        aria-label="Roadmap phases"
+        className="no-scrollbar flex gap-1 overflow-x-auto border-b border-border"
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") choose(selected + 1, true);
+          else if (e.key === "ArrowLeft") choose(selected - 1, true);
+          else if (e.key === "Home") choose(0, true);
+          else if (e.key === "End") choose(PHASES.length - 1, true);
+          else return;
+          e.preventDefault();
+        }}
+      >
+        {PHASES.map((phase, i) => {
+          const on = i === selected;
+          const done = phase.items.filter((it) => it.status === "shipped").length;
+          return (
+            <button
+              key={phase.id}
+              ref={(el) => {
+                tabs.current[i] = el;
+              }}
+              type="button"
+              role="tab"
+              id={`tab-${phase.id}`}
+              aria-selected={on}
+              aria-controls={`panel-${phase.id}`}
+              tabIndex={on ? 0 : -1}
+              onClick={() => choose(i)}
+              className={cn(
+                "-mb-px min-h-11 shrink-0 border-b-2 px-4 py-2 text-left",
+                on
+                  ? "border-signal text-signal"
+                  : "border-transparent text-foreground/80 hover:text-signal",
+              )}
+            >
+              <span className="num block text-xs">Phase {i + 1}</span>
+              <span className="label-mono block">{phase.name}</span>
+              <span className="label-mono block text-muted-foreground">
+                {done}/{phase.items.length} shipped
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      {PHASES.map((phase, i) => (
+        <div
+          key={phase.id}
+          role="tabpanel"
+          id={`panel-${phase.id}`}
+          aria-labelledby={`tab-${phase.id}`}
+          hidden={i !== selected}
+          className="grid grid-cols-1 gap-4 pt-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-8"
+        >
+          {/* Keeps the old #phase links working: the id sits on the panel heading. */}
+          <div id={phase.id} className={cn(ANCHOR, "min-w-0")}>
+            <p className="num text-sm text-signal">Phase {i + 1}</p>
+            <h3 className="mt-1 font-display text-2xl font-bold uppercase">{phase.name}</h3>
+            <p className="label-mono mt-2 text-foreground/80">{phase.when}</p>
+            <p className="mt-3 text-sm text-muted-foreground">{phase.aim}</p>
+          </div>
+          <ul className="grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 xl:grid-cols-3">
+            {phase.items.map((item) => (
+              <ItemCard
+                key={item.id}
+                item={item}
+                chip={item.status ?? "planned"}
+                chipLabel={STATUS_LABEL[item.status ?? "planned"]}
+                totals={totals}
+              />
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
   );
 }

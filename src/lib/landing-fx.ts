@@ -6,16 +6,9 @@ export const CHAPTERS = [
   { id: "what", label: "What it is" },
   { id: "radar", label: "Live radar" },
   { id: "early", label: "Early Signal" },
-  { id: "labels", label: "Labels" },
-  { id: "read", label: "Read a blip" },
-  { id: "fresh", label: "Fresh launches" },
   { id: "sectors", label: "Sectors" },
   { id: "dossier", label: "Dossier" },
   { id: "qday", label: "Q-Day" },
-  { id: "builders", label: "Builders" },
-  { id: "flow", label: "Telemetry" },
-  { id: "mix", label: "Languages" },
-  { id: "fight", label: "Fight card" },
   { id: "open", label: "Build with us" },
   { id: "method", label: "Method & FAQ" },
 ] as const;
@@ -26,7 +19,7 @@ export type ChapterId = (typeof CHAPTERS)[number]["id"];
 export type RevealKind =
   "rise" | "early" | "ping" | "feed" | "unfold" | "scan" | "graph" | "steps" | "fight";
 
-/** "01" to "15", in page order. */
+/** "01" to "08", in page order. */
 export function chapterNumber(id: ChapterId): string {
   const i = CHAPTERS.findIndex((c) => c.id === id);
   return String(i + 1).padStart(2, "0");

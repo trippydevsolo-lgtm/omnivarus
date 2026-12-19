@@ -69,6 +69,8 @@ function GraphPage() {
     return { pos: layoutGraph(ids, links, W, H), links, near, byBuilder, shared };
   }, [data]);
 
+  const [allShared, setAllShared] = useState(false);
+  const [allBuilders, setAllBuilders] = useState(false);
   const lit = active ? (model.near.get(active) ?? new Set([active])) : null;
   const dim = (id: string) => (lit && !lit.has(id) ? "opacity-20" : "opacity-100");
   const hover = (id: string) => ({
@@ -146,7 +148,7 @@ function GraphPage() {
                     className={cn("transition-opacity", dim(id))}
                     {...hover(id)}
                   >
-                    <rect x={p.x - 14} y={p.y - 14} width={28} height={28} fill="transparent" />
+                    <rect x={p.x - 20} y={p.y - 20} width={40} height={40} fill="transparent" />
                     <rect
                       x={p.x - 5}
                       y={p.y - 5}
@@ -181,7 +183,7 @@ function GraphPage() {
                     className={cn("transition-opacity", dim(id))}
                     {...hover(id)}
                   >
-                    <circle cx={p.x} cy={p.y} r={16} fill="transparent" />
+                    <circle cx={p.x} cy={p.y} r={22} fill="transparent" />
                     <circle cx={p.x} cy={p.y} r={radius} className="fill-signal" />
                     <text
                       x={p.x}
@@ -221,7 +223,7 @@ function GraphPage() {
                 </StateBox>
               ) : (
                 <ul className="border border-border">
-                  {model.shared.slice(0, 20).map((s) => (
+                  {(allShared ? model.shared : model.shared.slice(0, TOP)).map((s) => (
                     <li key={s.repo.id} className="border-b border-border p-3 last:border-b-0">
                       <Link
                         to="/repo/$owner/$name"
@@ -230,56 +232,126 @@ function GraphPage() {
                       >
                         {s.repo.full_name}
                       </Link>
-                      <p className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
-                        {s.people.map((login) => (
-                          <Link
-                            key={login}
-                            to="/author/$login"
-                            params={{ login }}
-                            className="underline underline-offset-4 hover:text-signal"
-                          >
-                            {login}
-                          </Link>
-                        ))}
-                      </p>
+                      <Chips
+                        items={s.people.map((login) => ({
+                          key: login,
+                          label: login,
+                          link: { to: "/author/$login", params: { login } },
+                        }))}
+                      />
                     </li>
                   ))}
                 </ul>
               )}
+              <ShowAll
+                total={model.shared.length}
+                open={allShared}
+                onToggle={() => setAllShared((v) => !v)}
+                what="repos"
+              />
             </Panel>
             <Panel
               title="Builders and where they commit"
               note="The same connections as a list, for phones and screen readers."
             >
               <ul className="border border-border">
-                {model.byBuilder.map((b) => (
+                {(allBuilders ? model.byBuilder : model.byBuilder.slice(0, TOP)).map((b) => (
                   <li key={b.login} className="border-b border-border p-3 last:border-b-0">
                     <Link
                       to="/author/$login"
                       params={{ login: b.login }}
-                      className="font-mono text-sm text-signal hover:underline"
+                      className="inline-flex min-h-11 items-center font-mono text-sm text-signal hover:underline md:min-h-0"
                     >
                       {b.login}
                     </Link>
-                    <p className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
-                      {b.list.map((r) => (
-                        <Link
-                          key={r.id}
-                          to="/repo/$owner/$name"
-                          params={{ owner: r.owner, name: r.name }}
-                          className="underline underline-offset-4 hover:text-signal"
-                        >
-                          {r.full_name}
-                        </Link>
-                      ))}
-                    </p>
+                    <Chips
+                      items={b.list.map((r) => ({
+                        key: String(r.id),
+                        label: r.full_name,
+                        link: {
+                          to: "/repo/$owner/$name",
+                          params: { owner: r.owner, name: r.name },
+                        },
+                      }))}
+                    />
                   </li>
                 ))}
               </ul>
+              <ShowAll
+                total={model.byBuilder.length}
+                open={allBuilders}
+                onToggle={() => setAllBuilders((v) => !v)}
+                what="builders"
+              />
             </Panel>
           </div>
         </>
       )}
     </div>
+  );
+}
+
+/** Lists on this page show the top 10 first. */
+const TOP = 10;
+/** Links per row before "+N more". */
+const CHIPS = 6;
+
+type ChipLink =
+  | { to: "/author/$login"; params: { login: string } }
+  | { to: "/repo/$owner/$name"; params: { owner: string; name: string } };
+
+/** A row's builder or repo links as tap-sized chips, the first few shown and the rest behind "+N more". */
+function Chips({ items }: { items: { key: string; label: string; link: ChipLink }[] }) {
+  const [all, setAll] = useState(false);
+  const shown = all ? items : items.slice(0, CHIPS);
+  const chip =
+    "inline-flex min-h-11 max-w-full items-center border border-border px-2.5 font-mono text-xs text-muted-foreground hover:border-signal hover:text-signal md:min-h-8";
+  return (
+    <ul className="mt-2 flex flex-wrap gap-2">
+      {shown.map((it) => (
+        <li key={it.key} className="min-w-0 max-w-full">
+          {it.link.to === "/author/$login" ? (
+            <Link to={it.link.to} params={it.link.params} className={chip}>
+              <span className="truncate">{it.label}</span>
+            </Link>
+          ) : (
+            <Link to={it.link.to} params={it.link.params} className={chip}>
+              <span className="truncate">{it.label}</span>
+            </Link>
+          )}
+        </li>
+      ))}
+      {items.length > CHIPS ? (
+        <li>
+          <button
+            type="button"
+            onClick={() => setAll((v) => !v)}
+            className={cn(chip, "text-signal")}
+            aria-expanded={all}
+          >
+            {all ? "Show fewer" : `+${items.length - CHIPS} more`}
+          </button>
+        </li>
+      ) : null}
+    </ul>
+  );
+}
+
+function ShowAll({
+  total,
+  open,
+  onToggle,
+  what,
+}: {
+  total: number;
+  open: boolean;
+  onToggle: () => void;
+  what: string;
+}) {
+  if (total <= TOP) return null;
+  return (
+    <button type="button" className="btn-ghost mt-3" aria-expanded={open} onClick={onToggle}>
+      {open ? `Show the top ${TOP} only` : `Show all ${total} ${what}`}
+    </button>
   );
 }

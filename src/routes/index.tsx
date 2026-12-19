@@ -1,39 +1,21 @@
 import { RouteError } from "@/components/route-states";
 import { RecentStrip } from "@/components/recent-strip";
-import { ChapterHead, ChapterRail, CountUp, GraphSketch } from "@/components/landing-fx";
+import { ChapterHead, ChapterRail, CountUp } from "@/components/landing-fx";
 import { useLandingFx } from "@/hooks/use-landing-fx";
 import { chapter, stagger } from "@/lib/landing-fx";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  MessagesSquare,
-  Search,
-  ShieldCheck,
-  Swords,
-  Users,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Search, ShieldCheck } from "lucide-react";
 import { lazy, useState, type ReactNode } from "react";
 
 import heroImage from "@/assets/hero-monolith.webp";
-import { openPalette } from "@/components/command-palette";
 import { firstCallDay } from "@/lib/early";
-import { DocsLink, Bars, StateBox, Tile, TileGrid } from "@/components/kit";
+import { DocsLink, StateBox, Tile, TileGrid } from "@/components/kit";
 import { HeroFeed } from "@/components/hero-feed";
 import { LazyInView } from "@/components/lazy-in-view";
 import { HeroDossier } from "@/components/hero-dossier";
 import { OpenSource } from "@/components/open-source";
-import {
-  hueStyle,
-  RepoCard,
-  RepoLine,
-  SectionLabel,
-  SignalBadge,
-  Spark,
-  Velocity,
-} from "@/components/repo-bits";
+import { hueStyle, RepoLine, SectionLabel } from "@/components/repo-bits";
 import {
   Accordion,
   AccordionContent,
@@ -43,7 +25,7 @@ import {
 import { overviewQuery, signalCountsQuery } from "@/lib/radar.queries";
 import { CALL_THRESHOLD, PARTS, WARMUP_DAYS, type PartKey } from "@/lib/early";
 import { SECTOR_NAMES } from "@/lib/sectors";
-import { classifySignal, formatCompact, LICENSE_TIERS, licenseTier } from "@/lib/signals";
+import { formatCompact } from "@/lib/signals";
 
 const SECTOR_COUNT = SECTOR_NAMES.length;
 
@@ -93,23 +75,6 @@ const H2 = "mt-2 font-display text-4xl font-black uppercase leading-[0.95] sm:te
 const H2_SPLIT = "mt-2 font-display text-3xl font-black uppercase leading-[0.95] sm:text-4xl";
 const PAD = "py-24 sm:py-28";
 const LEAD = "mt-4 max-w-2xl text-muted-foreground";
-
-const PIPELINE = [
-  [
-    "Discover",
-    "Find candidates",
-    `Sweep ${SECTOR_COUNT} sectors for fresh launches and established giants.`,
-  ],
-  ["Ingest", "Fetch live data", "Pull stars, forks, topics and licenses straight from GitHub."],
-  ["Snapshot", "Record metrics", "Store timestamped counts so growth is measured, not guessed."],
-  ["Analyse", "Compute signals", "Velocity over 1h, 24h and 7d windows, blended into momentum."],
-  [
-    "Classify",
-    "Label movement",
-    "Breakout, climbing, steady or cooling — with honest ≈ estimates.",
-  ],
-  ["Publish", "Update the radar", "Refresh the scope, the screener and every repo dossier."],
-] as const;
 
 const SIGNALS = [
   [
@@ -276,12 +241,6 @@ function Index() {
       : undefined;
     return n === undefined ? "—" : n.toLocaleString("en-US");
   };
-  const tiers = LICENSE_TIERS.map((tier) => ({
-    tier,
-    count: overview.licenses
-      .filter((l) => licenseTier(l.license === "NONE" ? null : l.license) === tier)
-      .reduce((sum, l) => sum + l.count, 0),
-  }));
   const [allSectors, setAllSectors] = useState(false);
   const rankedSectors = [...SECTOR_NAMES].sort(
     (a, b) => (sectorMap.get(b)?.count ?? 0) - (sectorMap.get(a)?.count ?? 0),
@@ -497,8 +456,33 @@ function Index() {
               more momentum it has. Filter by sector, switch to a list, or freeze the sweep to read
               it.
             </p>
+            {/* The four signal labels, counted live across every tracked repo */}
+            <ol
+              aria-label="Signal labels across every tracked repo"
+              className="mt-8 grid grid-cols-2 border-l border-t border-border"
+            >
+              {SIGNALS.map(([label, rule]) => (
+                <li
+                  key={label}
+                  className={`border-b border-r border-border bg-background p-4 ${label === "BREAKOUT" ? "hot-row" : ""}`}
+                >
+                  <p
+                    className={`num text-3xl ${label === "BREAKOUT" ? "text-hot" : label === "CLIMBING" ? "text-signal" : "text-foreground"}`}
+                  >
+                    {signalCount(label)}
+                  </p>
+                  <h3 className="mt-2 font-display text-sm font-bold">{label}</h3>
+                  <p className="label-mono mt-1 text-muted-foreground">{rule}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-3 text-xs text-muted-foreground">
+              {counts
+                ? `Counted across all ${counts.total.toLocaleString("en-US")} tracked repos, updated as readings come in.`
+                : "Counted across every tracked repo, updated as readings come in."}
+            </p>
             <DocsLink to="labels" className="mt-4">
-              How to read the radar
+              How labels work / why Breakout can be 0
             </DocsLink>
           </div>
           <div className="mx-auto w-full min-w-0 max-w-[44rem]">
@@ -587,145 +571,6 @@ function Index() {
             </Link>
           </div>
         </div>
-      </section>
-
-      {/* Signal labels */}
-      <section {...chapter("labels")} className={`scroll-mt-20 ${WRAP} ${PAD}`}>
-        <ChapterHead id="labels" />
-        <Head label="Four labels, plain rules" title="What the radar is saying">
-          Every repository carries one label.{" "}
-          {counts ? (
-            <>
-              The counts cover all {counts.total.toLocaleString("en-US")} tracked repos and update
-              as new readings come in.
-            </>
-          ) : (
-            "The counts cover every tracked repo and update as new readings come in."
-          )}{" "}
-          <DocsLink to="labels">How labels work / why Breakout can be 0</DocsLink>
-        </Head>
-        <ol className="mt-10 grid grid-cols-2 border-l border-t border-border lg:grid-cols-4">
-          {SIGNALS.map(([label, rule, text]) => (
-            <li
-              key={label}
-              className={`fx-spot border-b border-r border-border bg-background p-4 sm:p-6 ${label === "BREAKOUT" ? "hot-row" : ""}`}
-            >
-              <p
-                className={`num text-4xl sm:text-5xl ${label === "BREAKOUT" ? "text-hot" : label === "CLIMBING" ? "text-signal" : "text-foreground"}`}
-              >
-                {signalCount(label)}
-              </p>
-              <h3 className="mt-4 font-display text-base font-bold sm:text-lg">{label}</h3>
-              <p className="label-mono mt-1 text-muted-foreground">{rule}</p>
-              <p className="mt-3 hidden text-sm text-muted-foreground sm:block">{text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* Anatomy of a row */}
-      {leader ? (
-        <section
-          {...chapter("read", "ping")}
-          className="scroll-mt-20 border-y border-border bg-surface"
-        >
-          <div className={`${WRAP} grid grid-cols-1 gap-10 ${PAD} lg:grid-cols-2 lg:items-center`}>
-            <ChapterHead id="read" />
-            <div className="min-w-0">
-              <SectionLabel>How to read a blip</SectionLabel>
-              <h2 className={H2}>One row, five facts</h2>
-              <ol className="mt-8 space-y-5">
-                {[
-                  ["Who and what", "Owner and repository, with its sector's colour."],
-                  [
-                    "Trend line",
-                    "The last recorded star counts. Dashed means the history is still warming up.",
-                  ],
-                  ["Momentum", "One number blending the 1h, 24h and 7d velocities."],
-                  ["Signal label", "Breakout, climbing, steady or cooling."],
-                  ["≈ honesty mark", "Anything estimated rather than measured wears a ≈."],
-                ].map(([title, text], i) => (
-                  <li key={title} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3">
-                    <span
-                      className="fx-dot num flex size-9 items-center justify-center border border-signal text-sm text-signal"
-                      style={stagger(i)}
-                    >
-                      {i + 1}
-                    </span>
-                    <span>
-                      <span className="block font-display font-bold">{title}</span>
-                      <span className="block text-sm text-muted-foreground">{text}</span>
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <div className="min-w-0">
-              <div className="border border-signal glow-signal">
-                <RepoLine repo={leader} rank={1} />
-              </div>
-              <dl className="mt-px grid grid-cols-3 border-x border-b border-border bg-background">
-                {(
-                  [
-                    ["1h", leader.v1h, leader.v1h_measured],
-                    ["24h", leader.v24h, leader.v24h_measured],
-                    ["7d", leader.v7d, leader.v7d_measured],
-                  ] as const
-                ).map(([label, v, m]) => (
-                  <div key={label} className="border-r border-border p-4 last:border-r-0">
-                    <dt className="label-mono text-muted-foreground">{label} velocity</dt>
-                    <dd className="mt-1 text-lg">
-                      <Velocity value={v} measured={m} />
-                    </dd>
-                    <dd className="label-mono mt-1 text-muted-foreground">
-                      {m ? "Measured" : "≈ Estimate"}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="mt-3 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-                <SignalBadge repo={leader} />
-                <span>This is the live #1 row, not a mock-up.</span>
-              </p>
-            </div>
-          </div>
-        </section>
-      ) : null}
-
-      {/* Fresh launches */}
-      <section
-        {...chapter("fresh", "feed")}
-        className={`scroll-mt-20 overflow-x-clip ${WRAP} ${PAD}`}
-      >
-        <ChapterHead id="fresh" />
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <SectionLabel>Fresh launches · under 30 days old</SectionLabel>
-            <h2 className={H2}>New on the scope</h2>
-          </div>
-          <Link
-            to="/screener"
-            search={{ sort: "repo_created_at" }}
-            className="label-mono inline-flex items-center gap-2 text-signal hover:text-foreground"
-          >
-            Newest first <ArrowUpRight className="size-3.5" />
-          </Link>
-        </div>
-        {fresh.length === 0 ? (
-          <StateBox className="mt-8">No launches catalogued yet.</StateBox>
-        ) : (
-          <div className="fx-feed mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {fresh.slice(0, 6).map((repo, i) => (
-              <div
-                key={repo.id}
-                style={stagger(i)}
-                className={`fx-spot min-w-0 ${i >= 3 ? "max-sm:hidden" : ""}`}
-              >
-                <RepoCard repo={repo} />
-              </div>
-            ))}
-          </div>
-        )}
       </section>
 
       {/* Sectors */}
@@ -882,167 +727,6 @@ function Index() {
           >
             <ShieldCheck className="size-4" /> Open the scanner
           </Link>
-        </div>
-      </section>
-
-      {/* Authors + community */}
-      <section {...chapter("builders", "graph")} className="relative scroll-mt-20 overflow-hidden">
-        <div className="fx-bg fx-nodes" aria-hidden="true" />
-        <div className={`relative ${WRAP} grid grid-cols-1 gap-6 ${PAD} md:grid-cols-2`}>
-          <ChapterHead id="builders" />
-          <Link
-            to="/authors"
-            className="fx-spot group relative overflow-hidden border border-border bg-background p-6 transition-colors hover:border-signal sm:p-10"
-          >
-            <GraphSketch className="absolute right-4 top-4 w-40 sm:right-8 sm:top-8 sm:w-56" />
-            <Users className="relative size-8 text-signal" aria-hidden="true" />
-            <h2 className="relative mt-6 font-display text-3xl font-black uppercase sm:text-4xl">
-              Builders
-            </h2>
-            <p className="mt-3 text-muted-foreground">
-              The people and organisations whose repositories carry the most combined momentum.
-              Follow the builders, not just the builds.
-            </p>
-            <span className="label-mono mt-6 inline-flex items-center gap-2 text-signal">
-              See the board <ArrowUpRight className="size-3.5" />
-            </span>
-          </Link>
-          <Link
-            to="/community"
-            className="fx-spot group border border-border bg-background p-6 transition-colors hover:border-signal sm:p-10"
-          >
-            <MessagesSquare className="size-8 text-signal" aria-hidden="true" />
-            <h2 className="mt-6 font-display text-3xl font-black uppercase sm:text-4xl">
-              Open channel
-            </h2>
-            <p className="mt-3 text-muted-foreground">
-              A discussion on every repository and a room for every sector. Compare notes on what is
-              breaking out and why.
-            </p>
-            <span className="label-mono mt-6 inline-flex items-center gap-2 text-signal">
-              Join the conversation <ArrowUpRight className="size-3.5" />
-            </span>
-          </Link>
-        </div>
-      </section>
-
-      {/* Pipeline */}
-      <section
-        {...chapter("flow", "steps")}
-        className="scroll-mt-20 border-y border-border bg-surface"
-      >
-        <div className={`${WRAP} ${PAD}`}>
-          <ChapterHead id="flow" />
-          <SectionLabel>Six-step telemetry flow</SectionLabel>
-          <h2 className={H2}>How a blip gets here</h2>
-          <ol className="fx-steps mt-10 grid grid-cols-2 border-l border-t border-border lg:grid-cols-3">
-            {PIPELINE.map(([step, title, body], i) => (
-              <li
-                key={step}
-                style={stagger(i)}
-                className="fx-spot border-b border-r border-border bg-background p-4 sm:p-6"
-              >
-                <p className="font-display text-3xl font-black text-outline sm:text-5xl">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
-                <p className="label-mono mt-4 text-signal">{step}</p>
-                <h3 className="mt-1 font-display text-base font-bold sm:text-lg">{title}</h3>
-                <p className="mt-2 hidden text-sm text-muted-foreground sm:block">{body}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Language mix + license triage */}
-      <section
-        {...chapter("mix")}
-        className={`scroll-mt-20 ${WRAP} grid grid-cols-1 gap-12 ${PAD} md:grid-cols-2`}
-      >
-        <ChapterHead id="mix" />
-        <div className="min-w-0">
-          <SectionLabel>Language mix</SectionLabel>
-          <h2 className={H2_SPLIT}>What the catalogue is written in</h2>
-          <div className="mt-6">
-            <Bars rows={overview.languages.map((l) => ({ label: l.language, count: l.count }))} />
-          </div>
-          <Link
-            to="/screener"
-            className="label-mono mt-4 inline-flex items-center gap-2 text-signal hover:text-foreground"
-          >
-            Filter by language <ArrowUpRight className="size-3.5" />
-          </Link>
-        </div>
-        <div className="min-w-0">
-          <SectionLabel>License triage</SectionLabel>
-          <h2 className={H2_SPLIT}>Declared licenses, grouped</h2>
-          <TileGrid className="mt-6 grid-cols-2 lg:grid-cols-3">
-            {tiers.map((t) => (
-              <Tile key={t.tier} label={t.tier} value={t.count.toLocaleString("en-US")} />
-            ))}
-          </TileGrid>
-          <p className="mt-4 text-sm text-muted-foreground">
-            A first-pass grouping, not legal advice. A missing declaration is not permission to
-            reuse code, and dependencies can carry their own terms.{" "}
-            <Link
-              to="/docs"
-              hash="limitations"
-              className="text-signal underline underline-offset-4"
-            >
-              Read limitations
-            </Link>
-          </p>
-        </div>
-      </section>
-
-      {/* Fight card + search */}
-      <section
-        {...chapter("fight", "fight")}
-        className="scroll-mt-20 overflow-x-clip border-y border-border bg-surface"
-      >
-        <div className={`${WRAP} grid grid-cols-1 gap-12 ${PAD} md:grid-cols-2`}>
-          <ChapterHead id="fight" />
-          <div className="min-w-0">
-            <SectionLabel>Fight card</SectionLabel>
-            <h2 className={H2_SPLIT}>Head-to-head, one click away</h2>
-            <Link
-              to="/compare"
-              search={{ a: "oven-sh/bun", b: "nodejs/node" }}
-              className="fx-spot group mt-6 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 border border-border bg-background p-6 transition-colors hover:border-hot"
-            >
-              <span className="fx-side-a min-w-0">
-                <span className="label-mono text-muted-foreground">Side A</span>
-                <span className="block truncate font-display text-lg font-bold">oven-sh/bun</span>
-              </span>
-              <Swords className="fx-vs size-8 text-hot" />
-              <span className="fx-side-b min-w-0 text-right">
-                <span className="label-mono text-muted-foreground">Side B</span>
-                <span className="block truncate font-display text-lg font-bold">nodejs/node</span>
-              </span>
-            </Link>
-            <p className="mt-3 text-sm text-muted-foreground">
-              Any two public repositories work — type owner/name on the Compare page.
-            </p>
-          </div>
-          <div className="min-w-0">
-            <SectionLabel>Command palette</SectionLabel>
-            <h2 className={H2_SPLIT}>Jump to any repository</h2>
-            <button
-              type="button"
-              onClick={openPalette}
-              className="fx-spot mt-6 flex w-full items-center gap-3 border border-border bg-background p-6 text-left transition-colors hover:border-signal"
-            >
-              <Search className="size-6 shrink-0 text-signal" />
-              <span className="min-w-0 flex-1 truncate font-mono text-muted-foreground">
-                Search repos, or type owner/name…
-              </span>
-              <kbd className="label-mono shrink-0 border border-border px-2 py-1">/</kbd>
-            </button>
-            <p className="mt-3 text-sm text-muted-foreground">
-              Press <kbd className="font-mono">/</kbd> or <kbd className="font-mono">⌘K</kbd>{" "}
-              anywhere.
-            </p>
-          </div>
         </div>
       </section>
 

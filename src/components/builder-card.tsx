@@ -105,6 +105,50 @@ export function BuilderCard({
   );
 }
 
+/** One builder as a compact phone row: rank, avatar, name with loudest repo, momentum and Follow. */
+export function BuilderRow({ author, rank }: { author: Author; rank: number }) {
+  const nameId = `builder-row-${author.owner}`;
+  return (
+    <li
+      aria-labelledby={nameId}
+      className="grid grid-cols-[2rem_2rem_minmax(0,1fr)_auto_auto] items-center gap-x-3 border-b border-border py-2.5 last:border-b-0"
+    >
+      <span className="num text-xs text-muted-foreground">#{String(rank).padStart(2, "0")}</span>
+      {author.avatar_url ? (
+        <img
+          src={`${author.avatar_url}&s=64`}
+          alt=""
+          width={32}
+          height={32}
+          loading="lazy"
+          className="size-8 border border-border"
+        />
+      ) : (
+        <span aria-hidden="true" className="size-8 border border-border bg-surface" />
+      )}
+      <span className="min-w-0">
+        <Link
+          id={nameId}
+          to="/author/$login"
+          params={{ login: author.owner }}
+          className="block truncate font-mono text-sm hover:text-signal"
+        >
+          {author.owner}
+        </Link>
+        <span className="label-mono block truncate text-muted-foreground">
+          {author.repos} {author.repos === 1 ? "repo" : "repos"} · {formatCompact(author.stars)}★ ·{" "}
+          {author.top_repo}
+        </span>
+      </span>
+      <span className="text-right">
+        <span className="num block text-sm text-signal">{author.momentum.toFixed(1)}</span>
+        <span className="label-mono block text-muted-foreground">mom.</span>
+      </span>
+      <FollowButton login={author.owner} />
+    </li>
+  );
+}
+
 /** Copy a builder's profile link, or open the device's share sheet where there is one. */
 export function ShareProfile({
   login,

@@ -14,6 +14,12 @@ export type HelpEntry = {
 
 export const FAQ: HelpEntry[] = [
   {
+    q: "Where did the rest of the page go?",
+    a: "Long pages are folded and paged, not cut. Tap a section heading to open it, or use Open all sections. Lists come 25 to a page (12 for scanner reports) with Prev, Next and a page box, and Show all opens the full Builder graph lists.",
+    anchor: "page-layout",
+    pages: ["/docs", "/repo", "/changelog", "/roadmap", "/graph", "/qday", "/scanner", "/authors"],
+  },
+  {
     q: "Is this the same site as FirstBlip?",
     a: "Yes. FirstBlip was renamed Omnivarus on 19 December 2026. Same address, same data and rules; your calls, watchlists and follows carry over.",
     anchor: "name",

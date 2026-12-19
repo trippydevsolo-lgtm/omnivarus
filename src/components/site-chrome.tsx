@@ -1,4 +1,4 @@
-import { UserRound } from "lucide-react";
+import { ChevronDown, UserRound } from "lucide-react";
 import { useLiveStatus } from "@/hooks/use-live";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useHydrated } from "@tanstack/react-router";
@@ -333,10 +333,73 @@ export function BackToTop() {
   );
 }
 
+type FooterLink = { label: string; to: string; hash?: string; search?: Record<string, string> };
+
+// Three groups: the same links on every screen. Phones fold each group; wider screens show columns.
+const FOOTER: { title: string; links: FooterLink[] }[] = [
+  {
+    title: "Explore",
+    links: [
+      { label: "Screener", to: "/screener" },
+      { label: "Called it: track record", to: "/calls" },
+      { label: "Builders", to: "/authors" },
+      { label: "Builder graph", to: "/graph" },
+      { label: "Followers trending", to: "/authors", search: { tab: "followers" } },
+      { label: "Post-quantum scanner", to: "/scanner" },
+      { label: "Q-Day clock", to: "/qday" },
+      { label: "Q-Day leaderboard", to: "/qday/leaderboard" },
+      { label: "Community", to: "/community" },
+      { label: "Compare", to: "/compare" },
+      { label: "Watchlist", to: "/watchlist" },
+    ],
+  },
+  {
+    title: "Learn",
+    links: [
+      { label: "Methodology", to: "/docs" },
+      { label: "Roadmap", to: "/roadmap" },
+      { label: "Changelog", to: "/changelog" },
+      { label: "Suggest a feature", to: "/roadmap", hash: "community" },
+      { label: "Limitations", to: "/docs", hash: "limitations" },
+      { label: "Your profile", to: "/profile" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { label: "Terms of use", to: "/terms" },
+      { label: "Privacy policy", to: "/privacy" },
+      { label: "Cookie policy", to: "/cookies" },
+      { label: "Disclaimer", to: "/disclaimer" },
+      { label: "Takedown and corrections", to: "/takedown" },
+    ],
+  },
+];
+
+function FooterLinks({ links }: { links: FooterLink[] }) {
+  return (
+    <ul className="mt-3 space-y-1 text-sm text-muted-foreground md:space-y-2">
+      {links.map((l) => (
+        <li key={`${l.to}${l.hash ?? ""}${l.search ? JSON.stringify(l.search) : ""}`}>
+          <Link
+            // Footer targets are fixed app routes; the router checks them at build time elsewhere.
+            to={l.to as "/"}
+            {...(l.hash ? { hash: l.hash } : {})}
+            {...(l.search ? { search: l.search as never } : {})}
+            className="inline-flex min-h-10 items-center hover:text-foreground md:min-h-0"
+          >
+            {l.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function SiteFooter() {
   return (
-    <footer className="mt-24 border-t border-border bg-surface pb-16 md:pb-0">
-      <div className="mx-auto grid grid-cols-1 max-w-[100rem] gap-8 px-4 py-12 sm:px-6 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)]">
+    <footer className="mt-16 border-t border-border bg-surface pb-16 md:mt-24 md:pb-0">
+      <div className="mx-auto grid max-w-[100rem] grid-cols-1 gap-6 px-4 py-8 sm:px-6 md:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))] md:gap-8 md:py-12">
         <div>
           <p className="font-display text-2xl font-bold">
             OMNI<span className="text-signal">VARUS</span>
@@ -348,129 +411,30 @@ export function SiteFooter() {
             scans are not security audits.
           </p>
         </div>
-        <div>
-          <p className="label-mono text-signal">Terminal</p>
-          <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-            <li>
-              <Link to="/screener" className="hover:text-foreground">
-                Screener
-              </Link>
-            </li>
-            <li>
-              <Link to="/calls" className="hover:text-foreground">
-                Called it: track record
-              </Link>
-            </li>
-            <li>
-              <Link to="/authors" className="hover:text-foreground">
-                Builders
-              </Link>
-            </li>
-            <li>
-              <Link to="/graph" className="hover:text-foreground">
-                Builder graph
-              </Link>
-            </li>
-            <li>
-              <Link to="/authors" search={{ tab: "followers" }} className="hover:text-foreground">
-                Followers trending
-              </Link>
-            </li>
-            <li>
-              <Link to="/scanner" className="hover:text-foreground">
-                Post-quantum scanner
-              </Link>
-            </li>
-            <li>
-              <Link to="/qday" className="hover:text-foreground">
-                Q-Day clock
-              </Link>
-            </li>
-            <li>
-              <Link to="/qday/leaderboard" className="hover:text-foreground">
-                Q-Day leaderboard
-              </Link>
-            </li>
-            <li>
-              <Link to="/community" className="hover:text-foreground">
-                Community
-              </Link>
-            </li>
-            <li>
-              <Link to="/compare" className="hover:text-foreground">
-                Compare
-              </Link>
-            </li>
-            <li>
-              <Link to="/watchlist" className="hover:text-foreground">
-                Watchlist
-              </Link>
-            </li>
-          </ul>
+        {/* Phones: each group folds */}
+        <div className="border-t border-border md:hidden">
+          {FOOTER.map((g) => (
+            <details key={g.title} className="group border-b border-border">
+              <summary className="label-mono flex min-h-11 cursor-pointer list-none items-center justify-between text-signal [&::-webkit-details-marker]:hidden">
+                {g.title}
+                <ChevronDown
+                  className="size-4 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                  aria-hidden="true"
+                />
+              </summary>
+              <div className="pb-4">
+                <FooterLinks links={g.links} />
+              </div>
+            </details>
+          ))}
         </div>
-        <div>
-          <p className="label-mono text-signal">Signal</p>
-          <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-            <li>
-              <Link to="/docs" className="hover:text-foreground">
-                Methodology
-              </Link>
-            </li>
-            <li>
-              <Link to="/roadmap" className="hover:text-foreground">
-                Roadmap
-              </Link>
-            </li>
-            <li>
-              <Link to="/changelog" className="hover:text-foreground">
-                Changelog
-              </Link>
-            </li>
-            <li>
-              <Link to="/roadmap" hash="community" className="hover:text-foreground">
-                Suggest a feature
-              </Link>
-            </li>
-            <li>
-              <Link to="/docs" hash="limitations" className="hover:text-foreground">
-                Limitations
-              </Link>
-            </li>
-            <li>
-              <Link to="/profile" className="hover:text-foreground">
-                Your profile
-              </Link>
-            </li>
-          </ul>
-          <p className="label-mono mt-6 text-signal">Legal</p>
-          <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-            <li>
-              <Link to="/terms" className="hover:text-foreground">
-                Terms of use
-              </Link>
-            </li>
-            <li>
-              <Link to="/privacy" className="hover:text-foreground">
-                Privacy policy
-              </Link>
-            </li>
-            <li>
-              <Link to="/cookies" className="hover:text-foreground">
-                Cookie policy
-              </Link>
-            </li>
-            <li>
-              <Link to="/disclaimer" className="hover:text-foreground">
-                Disclaimer
-              </Link>
-            </li>
-            <li>
-              <Link to="/takedown" className="hover:text-foreground">
-                Takedown and corrections
-              </Link>
-            </li>
-          </ul>
-        </div>
+        {/* Tablet and up: three columns */}
+        {FOOTER.map((g) => (
+          <div key={g.title} className="hidden md:block">
+            <p className="label-mono text-signal">{g.title}</p>
+            <FooterLinks links={g.links} />
+          </div>
+        ))}
       </div>
     </footer>
   );

@@ -25,6 +25,7 @@ import {
 import { RepoLine, SectorChip, SignalBadge, Velocity, WatchButton } from "@/components/repo-bits";
 import { EarlyPanel } from "@/components/early-panel";
 import { StarChart } from "@/components/star-chart";
+import { Fold, OpenAll } from "@/components/fold";
 import { AgentSecurityPanel } from "@/components/agent-security";
 import { BuildIntegrityPanel, SecretsHygienePanel } from "@/components/build-security";
 import { IdentityPasskeysPanel } from "@/components/identity-passkeys";
@@ -169,25 +170,38 @@ function useActiveSection() {
   return active;
 }
 
+/** A dossier section. Signal starts open; the rest fold shut so the summary comes first on
+ * phones. The sticky menu, the glance strip and any #link open the section they point at. */
 function Group({
   id,
   title,
   hint,
+  open = false,
   children,
 }: {
   id: string;
   title: string;
   hint: string;
+  open?: boolean;
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="scroll-mt-[calc(var(--header-h)+4rem)] pt-14">
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-1 border-b border-border pb-3">
-        <h2 className="font-display text-2xl font-bold uppercase sm:text-3xl">{title}</h2>
-        <p className="label-mono text-muted-foreground">{hint}</p>
-      </div>
+    <Fold
+      id={id}
+      group="dossier"
+      defaultOpen={open}
+      lazy={!open}
+      className="mt-10 scroll-mt-[calc(var(--header-h)+4rem)] border-b border-border"
+      bodyClassName="pb-10 pt-6"
+      summary={
+        <span className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
+          <h2 className="font-display text-2xl font-bold uppercase sm:text-3xl">{title}</h2>
+          <span className="label-mono text-muted-foreground">{hint}</span>
+        </span>
+      }
+    >
       {children}
-    </section>
+    </Fold>
   );
 }
 
@@ -592,10 +606,13 @@ function RepoPage() {
               </a>
             </li>
           ))}
+          <li className="ml-auto shrink-0 self-center py-1 pl-2">
+            <OpenAll group="dossier" className="min-h-9" />
+          </li>
         </ul>
       </nav>
 
-      <Group id="signal" title="Signal" hint="How fast, and for how long">
+      <Group id="signal" title="Signal" hint="How fast, and for how long" open>
         <div className="grid grid-cols-1 border-l border-t border-border lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           <div
             className={`border-b border-r border-border bg-surface p-6 ${signal === "BREAKOUT" ? "hot-row" : ""}`}

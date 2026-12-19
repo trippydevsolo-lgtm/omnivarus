@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
+import { Fold, OpenAll } from "@/components/fold";
 import { Breadcrumbs, PageHeader } from "@/components/kit";
 import { FAQ } from "@/lib/help";
 
@@ -39,6 +40,16 @@ const SECTIONS: {
     body: [
       "Omnivarus, the intelligence behind what's next, was called FirstBlip until 19 December 2026. Only the name changed: the same site, the same data, the same rules and the same address (repo-radar-discovery.lovable.app). Calls, hit rates, watchlists and follows made under the old name all carry over, and nothing was reset.",
       "The open-source repository moved to github.com/trippydevsolo-lgtm/omnivarus. GitHub forwards the old repo-radar-discovery link. The name has had only quick searches, not a formal trademark clearance; that check is planned before launch.",
+    ],
+  },
+  {
+    id: "page-layout",
+    title: "How pages are laid out",
+    body: [
+      "Pages follow one outline: what the page is for and a How this works link, then the main action or filters, then the main list, with extra detail folded below. Folded sections open with a tap, and a link to one (from a pop-up, the dossier menu or a quick answer) opens it for you. Open all sections opens every fold on the page at once.",
+      "Long lists come in pages instead of one endless scroll: the Screener and Builders show 25 per page, the Q-Day leaderboard 25 per page, and the scanner's latest reports 12 per page. Each page has its own address, so a shared link opens the same page. The Builder graph lists show the top 10 first with Show all, and each row shows its first six links with +N more.",
+      "On a dossier the summary comes first (verdict and the at-a-glance strip), Signal is open and the other sections are folded; they load when you open them, which keeps the page fast on phones. The Roadmap shows one phase at a time as tabs, opening on the current phase. The changelog is grouped by month, newest open, with the latest 8 entries of a month shown first. On phones the footer folds into Explore, Learn and Legal. Nothing was removed from any list: folding and pages only change how much shows at once.",
+      "What this does not do: your browser's find only searches folded text in Chrome and Edge, and not at all in dossier sections that have not been opened yet. Use Open all sections first if find misses something.",
     ],
   },
   {
@@ -471,21 +482,164 @@ const SECTIONS: {
   },
 ];
 
-function Docs() {
+// Topics for the contents menu and the page order. A section left out of every topic still shows, under "More".
+const TOPICS: { title: string; ids: string[] }[] = [
+  { title: "Start here", ids: ["name", "page-layout", "faq", "warming", "limitations", "legal"] },
+  {
+    title: "Signals and calls",
+    ids: [
+      "data-source",
+      "snapshots",
+      "velocity",
+      "momentum",
+      "labels",
+      "early-signal",
+      "called-it",
+      "builder-ratio",
+      "changes",
+      "december-2026",
+    ],
+  },
+  {
+    title: "Dossier checks",
+    ids: [
+      "dossier",
+      "licenses",
+      "moved-repos",
+      "evidence-levels",
+      "supply-chain",
+      "agent-security",
+      "build-integrity",
+      "secrets-hygiene",
+      "identity-passkeys",
+    ],
+  },
+  {
+    title: "Safety and Q-Day",
+    ids: [
+      "post-quantum",
+      "qday",
+      "our-own-encryption",
+      "disclosure",
+      "malware-guard",
+      "adult-content",
+    ],
+  },
+  {
+    title: "Pages and tools",
+    ids: [
+      "compare",
+      "compare-tray",
+      "builders",
+      "community",
+      "roadmap",
+      "watchlist-export",
+      "watchlist-changes",
+      "shortcuts",
+      "translate",
+      "feeds",
+      "live-updates",
+      "open-source",
+    ],
+  },
+];
+
+type Section = (typeof SECTIONS)[number];
+
+const byId = new Map(SECTIONS.map((s) => [s.id, s]));
+const listed = new Set(TOPICS.flatMap((t) => t.ids));
+const GROUPS: { title: string; sections: Section[] }[] = [
+  ...TOPICS.map((t) => ({
+    title: t.title,
+    sections: t.ids.flatMap((id) => byId.get(id) ?? []),
+  })),
+  { title: "More", sections: SECTIONS.filter((s) => !listed.has(s.id)) },
+].filter((g) => g.sections.length > 0);
+
+/** First sentence of a section, shown under its heading while it is folded. */
+const teaser = (s: Section) => {
+  const first = s.body[0] ?? "";
+  const cut = first.search(/[.:](\s|$)/);
+  const line = cut > 0 ? first.slice(0, cut + 1) : first;
+  return line.length > 160 ? `${line.slice(0, 157)}…` : line;
+};
+
+function Contents() {
   return (
-    <div className="mx-auto grid grid-cols-1 max-w-[100rem] gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[14rem_minmax(0,1fr)]">
-      <nav aria-label="Sections" className="hidden lg:block">
-        <ul className="sticky top-[calc(var(--header-h)+2rem)] space-y-2">
-          {SECTIONS.map((s) => (
-            <li key={s.id}>
-              <a href={`#${s.id}`} className="label-mono text-foreground/80 hover:text-signal">
-                {s.title}
+    <div className="space-y-6">
+      {GROUPS.map((g) => (
+        <div key={g.title}>
+          <p className="label-mono text-signal">{g.title}</p>
+          <ul className="mt-2 space-y-1">
+            {g.sections.map((s) => (
+              <li key={s.id}>
+                <a
+                  href={`#${s.id}`}
+                  className="block py-1 text-sm text-foreground/80 hover:text-signal lg:py-0.5"
+                >
+                  {s.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Body({ s }: { s: Section }) {
+  return (
+    <div className="pb-4">
+      {s.body.map((p) => (
+        <p key={p.slice(0, 24)} className="mt-3 leading-relaxed text-muted-foreground">
+          {p}
+        </p>
+      ))}
+      {s.faq ? (
+        <dl className="mt-2">
+          {s.faq.map(([q, a]) => (
+            <div key={q} className="mt-5">
+              <dt className="font-bold text-foreground">{q}</dt>
+              <dd className="mt-1 leading-relaxed text-muted-foreground">{a}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
+      {s.sources ? (
+        <ul className="mt-4 space-y-2 text-sm">
+          {s.sources.map((src) => (
+            <li key={src.url}>
+              <a
+                href={src.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-signal underline underline-offset-4"
+              >
+                {src.label}
               </a>
             </li>
           ))}
         </ul>
+      ) : null}
+      {s.formula ? (
+        <code className="mt-4 block overflow-x-auto border border-signal bg-surface p-4 font-mono text-sm text-signal">
+          {s.formula}
+        </code>
+      ) : null}
+    </div>
+  );
+}
+
+function Docs() {
+  return (
+    <div className="mx-auto grid grid-cols-1 max-w-[100rem] gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[16rem_minmax(0,1fr)]">
+      <nav aria-label="Docs contents" className="hidden lg:block">
+        <div className="sticky top-[calc(var(--header-h)+2rem)] max-h-[calc(100vh-var(--header-h)-4rem)] overflow-y-auto pr-2">
+          <Contents />
+        </div>
       </nav>
-      <article className="max-w-3xl">
+      <article className="min-w-0 max-w-3xl">
         <PageHeader
           crumbs={
             <Breadcrumbs>
@@ -497,49 +651,41 @@ function Docs() {
           title="Method"
           intro="How Omnivarus turns raw GitHub activity into signals — and where those signals stop being reliable."
         />
-        {SECTIONS.map((s) => (
-          <section
-            key={s.id}
-            id={s.id}
-            className="mt-12 scroll-mt-[calc(var(--header-h)+2rem)] border-t border-border pt-8"
-          >
-            <h2 className="font-display text-2xl font-bold">{s.title}</h2>
-            {s.body.map((p) => (
-              <p key={p.slice(0, 24)} className="mt-4 leading-relaxed text-muted-foreground">
-                {p}
-              </p>
-            ))}
-            {s.faq ? (
-              <dl className="mt-2">
-                {s.faq.map(([q, a]) => (
-                  <div key={q} className="mt-5">
-                    <dt className="font-bold text-foreground">{q}</dt>
-                    <dd className="mt-1 leading-relaxed text-muted-foreground">{a}</dd>
-                  </div>
-                ))}
-              </dl>
-            ) : null}
-            {s.sources ? (
-              <ul className="mt-4 space-y-2 text-sm">
-                {s.sources.map((src) => (
-                  <li key={src.url}>
-                    <a
-                      href={src.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-signal underline underline-offset-4"
-                    >
-                      {src.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-            {s.formula ? (
-              <code className="mt-4 block overflow-x-auto border border-signal bg-surface p-4 font-mono text-sm text-signal">
-                {s.formula}
-              </code>
-            ) : null}
+        <p className="mt-4 text-sm text-muted-foreground">
+          {SECTIONS.length} short sections in {GROUPS.length} topics. Each one is folded: open the
+          ones you need, use Open all sections, or search the page with your browser's find (Chrome
+          and Edge open the matching section).
+        </p>
+        <div className="mt-6 flex flex-wrap items-center gap-2">
+          <OpenAll group="docs" />
+        </div>
+        <Fold
+          summary={<span className="label-mono text-signal">Contents</span>}
+          hint="Jump to any section"
+          className="mt-6 border-y border-border lg:hidden"
+          bodyClassName="pb-6 pt-2"
+        >
+          <nav aria-label="Docs contents">
+            <Contents />
+          </nav>
+        </Fold>
+        {GROUPS.map((g) => (
+          <section key={g.title} aria-label={g.title} className="mt-12">
+            <h2 className="label-mono text-signal">// {g.title}</h2>
+            <div className="mt-3 border-t border-border">
+              {g.sections.map((s) => (
+                <Fold
+                  key={s.id}
+                  id={s.id}
+                  group="docs"
+                  className="border-b border-border"
+                  summary={<h3 className="font-display text-xl font-bold">{s.title}</h3>}
+                  hint={teaser(s)}
+                >
+                  <Body s={s} />
+                </Fold>
+              ))}
+            </div>
           </section>
         ))}
       </article>

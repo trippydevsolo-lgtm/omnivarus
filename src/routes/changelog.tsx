@@ -1,7 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+
+import { Fold } from "@/components/fold";
 
 import { Breadcrumbs, PageHeader } from "@/components/kit";
 import { METHOD_CHANGES, PRODUCT_CHANGES, type ChangeEntry } from "@/lib/changelog";
+import { byMonth, MONTH_PREVIEW } from "@/lib/changelog-groups";
 
 const DESCRIPTION =
   "What's new on Omnivarus, and every dated change to its rules, thresholds and data sources.";
@@ -50,6 +54,48 @@ function Entries({ items }: { items: ChangeEntry[] }) {
   );
 }
 
+/** One fold per month, newest open; a long month shows its latest entries first. */
+function Months({ items, prefix }: { items: ChangeEntry[]; prefix: string }) {
+  return (
+    <div className="mt-6 border-t border-border">
+      {byMonth(items).map((m, i) => (
+        <Fold
+          key={m.key}
+          id={`${prefix}-${m.key}`}
+          defaultOpen={i === 0}
+          className="border-b border-border"
+          bodyClassName="pb-8"
+          summary={
+            <h3 className="font-display text-xl font-bold">
+              {m.label}{" "}
+              <span className="label-mono font-normal text-muted-foreground">
+                · {m.entries.length} {m.entries.length === 1 ? "entry" : "entries"}
+              </span>
+            </h3>
+          }
+        >
+          <MonthEntries items={m.entries} label={m.label} />
+        </Fold>
+      ))}
+    </div>
+  );
+}
+
+function MonthEntries({ items, label }: { items: ChangeEntry[]; label: string }) {
+  const [all, setAll] = useState(false);
+  const hidden = items.length - MONTH_PREVIEW;
+  return (
+    <>
+      <Entries items={all ? items : items.slice(0, MONTH_PREVIEW)} />
+      {hidden > 0 ? (
+        <button type="button" className="btn-ghost mt-6" onClick={() => setAll((v) => !v)}>
+          {all ? `Show the latest ${MONTH_PREVIEW} only` : `Show ${hidden} more from ${label}`}
+        </button>
+      ) : null}
+    </>
+  );
+}
+
 function Changelog() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
@@ -89,7 +135,7 @@ function Changelog() {
         className="mt-12 scroll-mt-[calc(var(--header-h)+2rem)] border-t border-border pt-8"
       >
         <h2 className="font-display text-2xl font-bold">What's new</h2>
-        <Entries items={PRODUCT_CHANGES} />
+        <Months items={PRODUCT_CHANGES} prefix="new" />
       </section>
       <section
         id="method"
@@ -104,7 +150,7 @@ function Changelog() {
           </Link>
           .
         </p>
-        <Entries items={METHOD_CHANGES} />
+        <Months items={METHOD_CHANGES} prefix="method" />
       </section>
     </div>
   );
