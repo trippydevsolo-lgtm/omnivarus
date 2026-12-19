@@ -5,6 +5,11 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-19",
+    title: "Earlier home-page image and data loading",
+    body: "Omnivarus preloads the opening image. The home page gets both lists' trend lines in one bulk read instead of two successive reads, and its 20-second public cache reuses only completed results, never another visitor's unfinished request. The look, reduced-motion support, rankings and signals are unchanged. Real-visitor load times still depend on the connection and will need checking after publication.",
+  },
+  {
+    date: "2026-12-19",
     title: "Clearer page titles, a repository analytics explainer and a tidier sitemap",
     body: "The Screener and Compare pages now carry fuller headings: GitHub Repository Screener and Compare GitHub Repositories. A new page, GitHub repository analytics, explains in plain words what Omnivarus measures on a public repository, how growth is worked out and what the numbers do not tell you; it is linked from the footer. The sitemap and the RSS feeds now always list the public address, never a preview one.",
   },

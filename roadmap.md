@@ -90,3 +90,10 @@
 ## Search setup (19 Dec)
 - [x] SEO fixes: fuller Screener and Compare headings, repository analytics explainer page, sitemap on the public address
 - [x] Google Search Console: published site verified and sitemap submitted
+
+## LCP pass (19 Dec)
+- [x] Measure real visitors' p75 and identify the opening image and initial-data dependency chain
+- [x] Preload the opening image; combine home trend-line reads; cache completed results only
+- [x] Build/typecheck passed; 266 tests passed; lint 0 errors (14 existing warnings); full landing and Screener fit at 390/820/1280/1920 with reduced-motion checked
+- [x] Cold throttled phone comparison showed no reliable LCP improvement in the development server; removed the extra font preload that slowed the trial
+- [ ] Confirm the new real-visitor LCP after an owner-approved publish (not published in this pass)

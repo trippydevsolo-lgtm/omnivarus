@@ -70,35 +70,35 @@ async function loadOverview() {
     db.from("repo_snapshots").select("taken_at").order("taken_at", { ascending: true }).limit(1),
   ]);
   if (overview.error) throw new Error("Catalogue unavailable");
+  // One bulk spark read for both lists, rather than two successive round trips before SSR.
+  const topRows = top.data ?? [];
+  const sparked = await withSparks([...topRows, ...(fresh.data ?? [])]);
   return {
     overview: {
       ...(overview.data as unknown as Omit<Overview, "seedSteps">),
       seedSteps: SEED_STEPS,
     },
-    top: await withSparks(top.data ?? []),
-    fresh: await withSparks(fresh.data ?? []),
+    top: sparked.slice(0, topRows.length),
+    fresh: sparked.slice(topRows.length),
     signals: signals.error ? null : (signals.data as unknown as SignalCounts),
     record: hitRecord(calls.data ?? []),
     since: first.data?.[0]?.taken_at ?? null,
   };
 }
 
-// The home page reads this on every visit; one worker reuses a result for 20 seconds so most
-// first paints skip eight database round trips. Readings change hourly, so nothing goes stale.
+// Reuse only a completed public result for 20 seconds. A pending promise must never cross
+// requests: Workers cannot perform another request's I/O if its original request has ended.
 const OVERVIEW_TTL_MS = 20_000;
-let overviewCache: { at: number; value: Promise<Awaited<ReturnType<typeof loadOverview>>> } | null =
-  null;
+let overviewCache: { at: number; value: Awaited<ReturnType<typeof loadOverview>> } | null = null;
 
 export const getOverview = createServerFn({ method: "GET" }).handler(async () => {
   const now = Date.now();
-  if (!overviewCache || now - overviewCache.at > OVERVIEW_TTL_MS) {
-    const value = loadOverview();
-    overviewCache = { at: now, value };
-    value.catch(() => {
-      if (overviewCache?.value === value) overviewCache = null;
-    });
+  if (overviewCache && now - overviewCache.at <= OVERVIEW_TTL_MS) {
+    return overviewCache.value;
   }
-  return overviewCache.value;
+  const value = await loadOverview();
+  overviewCache = { at: Date.now(), value };
+  return value;
 });
 
 const SORTS = [

@@ -48,6 +48,7 @@ const EARLY_COPY: Record<PartKey, string> = {
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(overviewQuery),
   head: () => ({
+    links: [{ rel: "preload", as: "image", href: heroImage, fetchPriority: "high" }],
     meta: [
       { title: "Omnivarus — the intelligence behind what's next" },
       {
