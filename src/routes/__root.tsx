@@ -170,6 +170,11 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        {/* Keep this separate: route metadata deduplicates names, but both Google ownership tags must survive. */}
+        <meta
+          name="google-site-verification"
+          content="bslBaRlnwzS7r7eB4Oiuvk3rV9y288sIG88h-0-2We8"
+        />
         <link rel="canonical" href={canonical} />
         <meta property="og:url" content={canonical} />
       </head>
