@@ -8,6 +8,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { z } from "zod";
 
 import { Pager } from "@/components/pager";
+import { RepoPulse, usePublicCounts } from "@/components/repo-pulse";
 import { DocsLink, InfoTip, PageHeader, StateBox, T } from "@/components/kit";
 import {
   EarlyChip,
@@ -122,6 +123,7 @@ const SORT_LABELS: Record<string, string> = {
   forks: "Forks",
   stars_per_day: "Stars per day",
   repo_created_at: "Newest",
+  watched: "Most watched",
 };
 
 function Screener() {
@@ -135,6 +137,15 @@ function Screener() {
     ...overviewQuery,
     initialData: loaded.overview,
   });
+  // Watch and community signal totals for this page, read in the browser so they work signed out.
+  const pulse = usePublicCounts(data.rows.map((r) => r.full_name));
+  const pulseFor = (fullName: string) => (
+    <RepoPulse
+      fullName={fullName}
+      counts={pulse.data?.[fullName.toLowerCase()]}
+      loading={pulse.isPending}
+    />
+  );
   const [drawer, setDrawer] = useState(false);
   // Phones get a bottom sheet with sort and the hide toggles too; tablets keep the side drawer.
   const phone = useIsMobile();
@@ -535,29 +546,68 @@ function Screener() {
             </span>
           ) : null}
         </p>
-        <div role="group" aria-label="Layout" className="hidden items-center md:inline-flex">
-          {(
-            [
-              ["list", "List", List],
-              ["grid", "Grid", LayoutGrid],
-            ] as const
-          ).map(([v, label, Icon]) => (
-            <Link
-              key={v}
-              from="/screener"
-              to="/screener"
-              search={(prev) => ({ ...prev, view: v })}
-              aria-pressed={view === v}
-              className={cn(
-                "label-mono inline-flex min-h-9 items-center gap-1.5 border px-3 transition-colors",
-                view === v
-                  ? "border-signal text-signal"
-                  : "border-border/60 text-muted-foreground hover:text-foreground",
-              )}
+        <div className="hidden items-center gap-3 md:inline-flex">
+          <label className="inline-flex items-center gap-2">
+            <span className="label-mono text-muted-foreground">Sort</span>
+            <select
+              value={search.sort in SORT_LABELS ? search.sort : "momentum"}
+              onChange={(e) =>
+                void navigate({
+                  search: (prev) => ({ ...prev, sort: e.target.value, asc: false, page: 1 }),
+                })
+              }
+              className="label-mono h-9 border border-border bg-background px-2 text-foreground"
             >
-              <Icon className="size-3.5" aria-hidden="true" /> {label}
-            </Link>
-          ))}
+              {Object.entries(SORT_LABELS).map(([key, label]) => (
+                <option key={key} value={key}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button
+            type="button"
+            onClick={() =>
+              void navigate({ search: (prev) => ({ ...prev, asc: !prev.asc, page: 1 }) })
+            }
+            aria-label={
+              search.asc
+                ? "Sorted lowest first. Switch to highest first"
+                : "Sorted highest first. Switch to lowest first"
+            }
+            className="label-mono inline-flex min-h-9 items-center gap-1.5 border border-border/60 px-3 text-muted-foreground transition-colors hover:text-foreground"
+          >
+            {search.asc ? (
+              <ArrowUp className="size-3.5" aria-hidden="true" />
+            ) : (
+              <ArrowDown className="size-3.5" aria-hidden="true" />
+            )}
+            {search.asc ? "Lowest first" : "Highest first"}
+          </button>
+          <div role="group" aria-label="Layout" className="inline-flex items-center">
+            {(
+              [
+                ["list", "List", List],
+                ["grid", "Grid", LayoutGrid],
+              ] as const
+            ).map(([v, label, Icon]) => (
+              <Link
+                key={v}
+                from="/screener"
+                to="/screener"
+                search={(prev) => ({ ...prev, view: v })}
+                aria-pressed={view === v}
+                className={cn(
+                  "label-mono inline-flex min-h-9 items-center gap-1.5 border px-3 transition-colors",
+                  view === v
+                    ? "border-signal text-signal"
+                    : "border-border/60 text-muted-foreground hover:text-foreground",
+                )}
+              >
+                <Icon className="size-3.5" aria-hidden="true" /> {label}
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -588,6 +638,7 @@ function Screener() {
                 rank={(data.page - 1) * data.size + i + 1}
                 description={grid}
                 hideEstimates
+                footer={pulseFor(r.full_name)}
               />
             ))}
           </div>
@@ -675,42 +726,45 @@ function Screener() {
                           "max-w-[13rem] py-4 lg:max-w-[18rem] xl:max-w-[26rem] 2xl:max-w-[38rem]",
                         )}
                       >
-                       <RepoHover repo={r}>
-                        <Link
-                          to="/repo/$owner/$name"
-                          params={{ owner: r.owner, name: r.name }}
-                          className="group block min-w-0"
-                        >
-                          <span className="flex min-w-0 items-center gap-2">
-                            {r.avatar_url ? (
-                              <img
-                                src={`${r.avatar_url}&s=48`}
-                                alt=""
-                                width={20}
-                                height={20}
-                                loading="lazy"
-                                className="size-5 shrink-0"
-                              />
-                            ) : null}
-                            <span className="truncate font-mono text-[0.95rem] group-hover:text-signal">
-                              <span className="text-muted-foreground">{r.owner}/</span>
-                              {r.name}
+                        <RepoHover repo={r}>
+                          <Link
+                            to="/repo/$owner/$name"
+                            params={{ owner: r.owner, name: r.name }}
+                            className="group block min-w-0"
+                          >
+                            <span className="flex min-w-0 items-center gap-2">
+                              {r.avatar_url ? (
+                                <img
+                                  src={`${r.avatar_url}&s=48`}
+                                  alt=""
+                                  width={20}
+                                  height={20}
+                                  loading="lazy"
+                                  className="size-5 shrink-0"
+                                />
+                              ) : null}
+                              <span className="truncate font-mono text-[0.95rem] group-hover:text-signal">
+                                <span className="text-muted-foreground">{r.owner}/</span>
+                                {r.name}
+                              </span>
                             </span>
-                          </span>
-                          <span className="mt-1 flex items-center gap-3">
-                            <SectorChip sector={r.sector} />
-                            {r.language && !sameAsSector(r.language, r.sector) ? (
-                              <span className="label-mono text-muted-foreground">{r.language}</span>
-                            ) : null}
-                            <EarlyChip repo={r} />
-                          </span>
-                          {r.description ? (
-                            <span className="mt-1.5 hidden truncate text-xs text-muted-foreground xl:block">
-                              {r.description}
+                            <span className="mt-1 flex items-center gap-3">
+                              <SectorChip sector={r.sector} />
+                              {r.language && !sameAsSector(r.language, r.sector) ? (
+                                <span className="label-mono text-muted-foreground">
+                                  {r.language}
+                                </span>
+                              ) : null}
+                              <EarlyChip repo={r} />
                             </span>
-                          ) : null}
-                        </Link>
-                       </RepoHover>
+                            {r.description ? (
+                              <span className="mt-1.5 hidden truncate text-xs text-muted-foreground xl:block">
+                                {r.description}
+                              </span>
+                            ) : null}
+                          </Link>
+                        </RepoHover>
+                        <div className="mt-2">{pulseFor(r.full_name)}</div>
                       </td>
                       <td className={T.td}>
                         <Spark points={r.spark} hot={hot} />
@@ -750,6 +804,13 @@ function Screener() {
         Windows Omnivarus has not measured yet read “warming” here instead of an estimate, so rows
         never repeat look-alike guesses. Sorting by such a window still orders by the lifetime-rate
         estimate until a measured value replaces it. A dashed trend line is still warming up.
+      </p>
+
+      <p className="mt-2 text-xs text-muted-foreground">
+        “Watched by” counts signed-in members only; watchlists kept on a device are never counted,
+        and nobody can see who watched or voted. Signal chips are 7-day totals of visitor opinions.
+        Neither feeds Early Signal, Called it or any label.{" "}
+        <DocsLink to="community">How these counts work / what they leave out</DocsLink>
       </p>
 
       <Pager page={data.page} pages={pages} onPage={goPage} label="Pagination" className="mt-6" />

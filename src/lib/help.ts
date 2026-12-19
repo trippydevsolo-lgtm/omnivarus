@@ -122,6 +122,18 @@ export const FAQ: HelpEntry[] = [
     pages: ["/repo"],
   },
   {
+    q: "What does the Identity and passkeys panel check?",
+    a: "Whether a repo shows evidence of passkeys, WebAuthn, hardware security keys or a phishing-resistant sign-in service. Mentioned means the README or topics name them. Implemented means a known library for it is a dependency. Omnivarus does not read source code or test sign-in, so Verified and Adopted stay empty, and Not found is not a fault: most repos have no sign-in of their own.",
+    anchor: "identity-passkeys",
+    pages: ["/repo"],
+  },
+  {
+    q: "What do Watched by and the signal chips on the Screener mean?",
+    a: "Watched by counts signed-in members with the repo on their watchlist; device-only watchlists are never counted. The chips are 7-day totals of visitor opinions (Boost, Used in prod, Side project, Great docs, Setup friction), and Vote lets signed-in visitors add theirs. Nobody can see who watched or voted, and neither number feeds Early Signal, Called it or any label. Most watched is only a sort order.",
+    anchor: "community",
+    pages: ["/screener"],
+  },
+  {
     q: "Why does a repo say it's not in OpenSSF Scorecard?",
     a: "Scorecard scans about a million widely used projects each week, so many new or small repos have no reading yet. No reading is not a bad grade. Owners can add the Scorecard GitHub Action to get one.",
     anchor: "supply-chain",

@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { StateBox } from "@/components/kit";
 import { SectionLabel } from "@/components/repo-bits";
 import { supabase } from "@/integrations/supabase/client";
+import { SIGNAL_KINDS } from "@/lib/pulse";
 import { useSessionUser } from "@/lib/session";
 import { timeAgo } from "@/lib/signals";
 
@@ -234,13 +235,7 @@ export function Discussion({ room, title, intro }: { room: string; title: string
   );
 }
 
-const KINDS = [
-  ["boost", "Boost"],
-  ["prod", "Used in prod"],
-  ["side", "Side project"],
-  ["docs", "Great docs"],
-  ["friction", "Setup friction"],
-] as const;
+const KINDS = SIGNAL_KINDS;
 
 /** Self-reported signals from signed-in visitors. Shown as 7-day totals. */
 export function CommunitySignals({ fullName }: { fullName: string }) {
@@ -285,7 +280,10 @@ export function CommunitySignals({ fullName }: { fullName: string }) {
         : await supabase.from("repo_votes").insert({ full_name: name, kind });
       if (res.error) throw res.error;
     },
-    onSuccess: () => void qc.invalidateQueries({ queryKey: countsKey }),
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: countsKey });
+      void qc.invalidateQueries({ queryKey: ["community", "public-counts"] });
+    },
     onError: (error) =>
       toast(
         error.message.includes("Daily vote cap")

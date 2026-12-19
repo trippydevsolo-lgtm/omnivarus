@@ -117,14 +117,7 @@ export function DocsLink({
 /** Grid of tiles with hairline dividers. Empty trailing cells stay blank. */
 export function TileGrid({ className, children }: { className?: string; children: ReactNode }) {
   return (
-    <dl
-      className={cn(
-        "grid gap-y-5 [&>*]:border-l [&>*]:border-border",
-        className,
-      )}
-    >
-      {children}
-    </dl>
+    <dl className={cn("grid gap-y-5 [&>*]:border-l [&>*]:border-border", className)}>{children}</dl>
   );
 }
 

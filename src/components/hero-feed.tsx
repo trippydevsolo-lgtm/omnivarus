@@ -37,7 +37,10 @@ export function HeroFeed({
 }) {
   const block = "label-mono text-muted-foreground";
   return (
-    <aside aria-label="Live feed" className="hidden min-w-0 self-start border-l border-border pl-5 xl:block">
+    <aside
+      aria-label="Live feed"
+      className="hidden min-w-0 self-start border-l border-border pl-5 xl:block"
+    >
       <p className="label-mono text-signal">// live feed</p>
       <p className={`${block} mt-5`}>Top movers · momentum</p>
       <ol className="mt-1">

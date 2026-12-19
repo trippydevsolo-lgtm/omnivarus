@@ -35,7 +35,7 @@ export const getSignalCounts = createServerFn({ method: "GET" }).handler(
   },
 );
 
-export const getOverview = createServerFn({ method: "GET" }).handler(async () => {
+async function loadOverview() {
   const db = publicDb();
   const monthAgo = new Date(Date.now() - 30 * 86_400_000).toISOString();
   const [overview, signals, top, fresh, calls, first] = await Promise.all([
@@ -80,6 +80,24 @@ export const getOverview = createServerFn({ method: "GET" }).handler(async () =>
     record: hitRecord(calls.data ?? []),
     since: first.data?.[0]?.taken_at ?? null,
   };
+}
+
+// The home page reads this on every visit; one worker reuses a result for 20 seconds so most
+// first paints skip eight database round trips. Readings change hourly, so nothing goes stale.
+const OVERVIEW_TTL_MS = 20_000;
+let overviewCache: { at: number; value: Promise<Awaited<ReturnType<typeof loadOverview>>> } | null =
+  null;
+
+export const getOverview = createServerFn({ method: "GET" }).handler(async () => {
+  const now = Date.now();
+  if (!overviewCache || now - overviewCache.at > OVERVIEW_TTL_MS) {
+    const value = loadOverview();
+    overviewCache = { at: now, value };
+    value.catch(() => {
+      if (overviewCache?.value === value) overviewCache = null;
+    });
+  }
+  return overviewCache.value;
 });
 
 const SORTS = [
@@ -92,6 +110,9 @@ const SORTS = [
   "stars_per_day",
   "repo_created_at",
 ] as const;
+
+/** Screener sort by signed-in watch total. Display ordering only: never an input to any signal. */
+const WATCHED_SORT = "watched";
 
 const listInput = z.object({
   q: z.string().max(80).default(""),
@@ -115,8 +136,40 @@ export const listRepos = createServerFn({ method: "GET" })
     const sort = SORTS.find((s) => s === data.sort) ?? "momentum";
     let query = publicDb().from("repos").select(LIST_COLS, { count: "exact" });
     const q = data.q.replace(/[^\p{L}\p{N} ./_-]/gu, "").trim();
+    const like = q ? `%${q.replace(/[\\%_]/g, (c) => `\\${c}`)}%` : "";
+    if (data.sort === WATCHED_SORT) {
+      // Most watched: the database orders by the signed-in watch total and returns ids and totals only.
+      const db = publicDb();
+      const ranked = await db.rpc("screener_most_watched", {
+        p_like: like,
+        p_sector: data.sector,
+        p_lang: data.lang,
+        p_flagged: data.flagged,
+        p_adult: data.adult,
+        p_asc: data.asc,
+        p_limit: size,
+        p_offset: (page - 1) * size,
+      });
+      if (ranked.error) {
+        console.error(ranked.error);
+        return { rows: [], total: 0, page, size };
+      }
+      const ids = ranked.data.map((r) => r.id);
+      const found = ids.length
+        ? await db.from("repos").select(LIST_COLS).in("id", ids)
+        : { data: [] };
+      const order = new Map(ids.map((id, i) => [id, i]));
+      const rows = [...(found.data ?? [])].sort(
+        (a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0),
+      );
+      return {
+        rows: await withSparks(rows),
+        total: Number(ranked.data[0]?.total ?? 0),
+        page,
+        size,
+      };
+    }
     if (q) {
-      const like = `%${q.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
       query = query.or(`full_name.ilike."${like}",description.ilike."${like}"`);
     }
     if (data.sector) query = query.eq("sector", data.sector);

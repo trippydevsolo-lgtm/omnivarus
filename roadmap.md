@@ -77,3 +77,12 @@
 - [x] Public Roadmap page (main phases with statuses, future ideas, community requests), linked in nav, footer and search
 - [x] Community requests: automatic rule-based check, upvotes, admin review and decision log (admin-only by access rules)
 - [x] Landing label counts cover every tracked repo and refresh each minute
+
+## 19 Dec build
+- [x] A. Screener: "Watched by N", top-signal chips, Vote menu, Most watched sort, desktop Sort menu
+- [x] B. Phone speed pass on the home page (changes made; phone Lighthouse on the published site can only be re-measured after the next publish)
+- [x] C. Formatting cleanup: lint reports 0 errors (generated database types file is excluded from lint)
+- [x] D. Identity and passkeys dossier panel
+- [x] E. Landing: header made the page scroll sideways in windows narrower than about 383px; fixed and checked from 280px to 1920px
+- [ ] Voting from the Screener menu while signed in was not exercised in a browser (signed-out state was)
+- [ ] At 240px wide one small number still pokes 6px past the edge on the landing page

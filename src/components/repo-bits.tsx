@@ -275,33 +275,33 @@ export function RepoLine({ repo, rank }: { repo: RepoLike; rank?: number }) {
         <span />
       )}
       <RepoHover repo={repo}>
-      <Link
-        to="/repo/$owner/$name"
-        params={{ owner: repo.owner, name: repo.name }}
-        className="group min-w-0"
-      >
-        <span className="flex min-w-0 items-center gap-2">
-          {repo.avatar_url ? (
-            <img
-              src={`${repo.avatar_url}&s=48`}
-              alt=""
-              width={20}
-              height={20}
-              loading="lazy"
-              className="size-5 shrink-0"
-            />
-          ) : null}
-          <span className="truncate font-mono text-sm group-hover:text-signal">
-            <span className="text-muted-foreground max-sm:sr-only">{repo.owner}/</span>
-            {repo.name}
+        <Link
+          to="/repo/$owner/$name"
+          params={{ owner: repo.owner, name: repo.name }}
+          className="group min-w-0"
+        >
+          <span className="flex min-w-0 items-center gap-2">
+            {repo.avatar_url ? (
+              <img
+                src={`${repo.avatar_url}&s=48`}
+                alt=""
+                width={20}
+                height={20}
+                loading="lazy"
+                className="size-5 shrink-0"
+              />
+            ) : null}
+            <span className="truncate font-mono text-sm group-hover:text-signal">
+              <span className="text-muted-foreground max-sm:sr-only">{repo.owner}/</span>
+              {repo.name}
+            </span>
           </span>
-        </span>
-        <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-          <SectorChip sector={repo.sector} />
-          <span className="label-mono text-muted-foreground">★ {formatCompact(repo.stars)}</span>
-          <EarlyChip repo={repo} />
-        </span>
-      </Link>
+          <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <SectorChip sector={repo.sector} />
+            <span className="label-mono text-muted-foreground">★ {formatCompact(repo.stars)}</span>
+            <EarlyChip repo={repo} />
+          </span>
+        </Link>
       </RepoHover>
       <span className="hidden min-[26rem]:block">
         <Spark points={repo.spark} hot={hot} />
@@ -324,11 +324,14 @@ export function RepoCard({
   rank,
   description,
   hideEstimates,
+  footer,
 }: {
   repo: RepoLike;
   rank?: number;
   description?: boolean;
   hideEstimates?: boolean;
+  /** Extra line under the description, such as the Screener's watch and signal totals. */
+  footer?: React.ReactNode;
 }) {
   const hot = classifySignal(repo) === "BREAKOUT";
   return (
@@ -340,41 +343,41 @@ export function RepoCard({
     >
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
         <RepoHover repo={repo}>
-        <Link
-          to="/repo/$owner/$name"
-          params={{ owner: repo.owner, name: repo.name }}
-          className="group min-w-0"
-        >
-          <span className="flex min-w-0 items-center gap-2">
-            {rank !== undefined ? (
-              <span className="num text-sm text-muted-foreground">
-                {String(rank).padStart(2, "0")}
+          <Link
+            to="/repo/$owner/$name"
+            params={{ owner: repo.owner, name: repo.name }}
+            className="group min-w-0"
+          >
+            <span className="flex min-w-0 items-center gap-2">
+              {rank !== undefined ? (
+                <span className="num text-sm text-muted-foreground">
+                  {String(rank).padStart(2, "0")}
+                </span>
+              ) : null}
+              {repo.avatar_url ? (
+                <img
+                  src={`${repo.avatar_url}&s=48`}
+                  alt=""
+                  width={20}
+                  height={20}
+                  loading="lazy"
+                  className="size-5 shrink-0"
+                />
+              ) : null}
+              <span className="truncate font-mono text-sm group-hover:text-signal">
+                <span className="text-muted-foreground max-sm:sr-only">{repo.owner}/</span>
+                {repo.name}
               </span>
-            ) : null}
-            {repo.avatar_url ? (
-              <img
-                src={`${repo.avatar_url}&s=48`}
-                alt=""
-                width={20}
-                height={20}
-                loading="lazy"
-                className="size-5 shrink-0"
-              />
-            ) : null}
-            <span className="truncate font-mono text-sm group-hover:text-signal">
-              <span className="text-muted-foreground max-sm:sr-only">{repo.owner}/</span>
-              {repo.name}
             </span>
-          </span>
-          <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
-            <SectorChip sector={repo.sector} />
-            {repo.language && !sameAsSector(repo.language, repo.sector) ? (
-              <span className="label-mono text-muted-foreground">{repo.language}</span>
-            ) : null}
-            <SignalBadge repo={repo} />
-            <EarlyChip repo={repo} />
-          </span>
-        </Link>
+            <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+              <SectorChip sector={repo.sector} />
+              {repo.language && !sameAsSector(repo.language, repo.sector) ? (
+                <span className="label-mono text-muted-foreground">{repo.language}</span>
+              ) : null}
+              <SignalBadge repo={repo} />
+              <EarlyChip repo={repo} />
+            </span>
+          </Link>
         </RepoHover>
         <span className="flex shrink-0 flex-col gap-1.5">
           <WatchButton fullName={repo.full_name} />
@@ -384,6 +387,7 @@ export function RepoCard({
       {description && repo.description ? (
         <p className="mt-3 line-clamp-2 text-sm text-muted-foreground">{repo.description}</p>
       ) : null}
+      {footer ? <div className="mt-3">{footer}</div> : null}
       <div className="mt-auto pt-3" />
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3 border-t border-border/60 pt-3">
         <dl className="grid grid-cols-3 gap-3">

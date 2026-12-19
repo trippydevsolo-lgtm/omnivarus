@@ -15,6 +15,7 @@ import { RepoLine, SectorChip, SignalBadge, Velocity, WatchButton } from "@/comp
 import { EarlyPanel } from "@/components/early-panel";
 import { StarChart } from "@/components/star-chart";
 import { AgentSecurityPanel } from "@/components/agent-security";
+import { IdentityPasskeysPanel } from "@/components/identity-passkeys";
 import { SupplyChainPanel } from "@/components/supply-chain";
 import { TranslateControl } from "@/components/translate-control";
 import { repoQuery } from "@/lib/radar.queries";
@@ -978,6 +979,7 @@ function RepoPage() {
 
           <SupplyChainPanel owner={repo.owner} name={repo.name} />
           <AgentSecurityPanel owner={repo.owner} name={repo.name} />
+          <IdentityPasskeysPanel owner={repo.owner} name={repo.name} />
         </SwipeRow>
       </Group>
 

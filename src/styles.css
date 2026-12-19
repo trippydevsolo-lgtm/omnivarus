@@ -366,6 +366,19 @@
    data-shown="false" and play their entrance once when they scroll in; "static" means it
    was on screen at load and never animates. Without JavaScript, or with reduced motion,
    data-shown is never "false", so nothing is hidden. */
+/* Chapters well below the screen skip layout and paint until they come near, which cuts the
+   first-load work on phones. The reserved height keeps the scrollbar steady; "auto" remembers the
+   real height once a chapter has been drawn. */
+main section[data-chapter] {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 70rem;
+}
+@media (min-width: 48rem) {
+  main section[data-chapter] {
+    contain-intrinsic-size: auto 52rem;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal] {
     transition:

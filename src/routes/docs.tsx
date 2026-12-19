@@ -144,7 +144,8 @@ const SECTIONS: {
     title: "Community",
     body: [
       "Every repository has a discussion and every sector has a room. Anyone can read; posting needs a sign-in, and you can delete your own posts. Community signals (Boost, Used in prod, Side project, Great docs, Setup friction) are self-reported by signed-in visitors — one per repository and kind per day, ten a day — and are shown as 7-day totals. They are opinions, never mixed into momentum.",
-      "Watch counts and signal totals: Omnivarus can report two public totals per repository. The watch count is the number of signed-in members who have that repo on their watchlist; watchlists saved on a device while signed out stay on that device and are never counted, so the real number of people watching is higher. Signal totals are 7-day counts for each of the five community signals. Both are totals only: nobody can see who watched or voted. They are display numbers and never feed Early Signal, Called it or the Breakout label. The Screener does not show them yet.",
+      "Watch counts and signal totals: Omnivarus reports two public totals per repository. The watch count is the number of signed-in members who have that repo on their watchlist; watchlists saved on a device while signed out stay on that device and are never counted, so the real number of people watching is higher. Signal totals are 7-day counts for each of the five community signals. Both are totals only: nobody can see who watched or voted. They are display numbers and never feed Early Signal, Called it or the Breakout label.",
+      "On the Screener, every row and card shows Watched by N, up to two signal chips (the signals with the most votes in the last 7 days; signals with no votes are left out) and a Vote button that opens the five signals with their totals. Voting needs a sign-in; reading the totals does not. The Most watched sort orders the list by the watch count, then by momentum, and works with every filter. It is only a sort order: it does not move a repo in any other list. What it leaves out: a low or zero count does not mean nobody is watching, because signed-out watchlists are never counted, and a few votes can put a chip on a repo, so read the number beside it.",
       "The Community page shows a live pulse: posts, people posting and active rooms in the last 24 hours, the busiest rooms and when each sector room last had a post. These are counted in your browser from the latest 200 posts, so on a busy day they can undercount. A post can be up to 1,000 characters, and deleting your own post asks you to confirm first.",
     ],
   },
@@ -332,6 +333,20 @@ const SECTIONS: {
         label: "Model Context Protocol: security best practices",
         url: "https://modelcontextprotocol.io/specification/draft/basic/security_best_practices",
       },
+    ],
+  },
+  {
+    id: "identity-passkeys",
+    title: "Identity and passkeys",
+    body: [
+      "The People & risk part of a dossier has an Identity and passkeys panel. When the dossier opens, Omnivarus reads the repo's dependency list (GitHub's dependency graph), README and topics, the same read the AI and agent security panel uses. The answer is kept in memory for up to six hours and never saved in the database.",
+      "It uses the same four-step evidence ladder as Q-Day. Mentioned: the README prose or the topics name passkeys, WebAuthn, FIDO2, hardware security keys (YubiKey, U2F, CTAP) or phishing-resistant or passwordless sign-in; code blocks, HTML and images are skipped. Implemented: a known library is a dependency, for example SimpleWebAuthn, fido2-lib or @github/webauthn-json on npm, webauthn or fido2 on PyPI, go-webauthn, webauthn-rs, Yubico's java-webauthn-server, WebAuthn4J, the webauthn gem, web-auth/webauthn-lib or Fido2 for .NET, hardware-key libraries such as libfido2 bindings, or a passkey sign-in kit such as Hanko, Corbado, Passage or Bitwarden Passwordless. Verified and Adopted are always empty: Omnivarus has no independent test source (such as FIDO conformance results) and does not measure real-world use.",
+      "The panel lists three things separately: passkeys and WebAuthn, hardware security keys, and phishing-resistant sign-in services, each marked Implemented, Mentioned or Not found.",
+      "What it does not check: Omnivarus does not read source code, try to sign in, or test that a passkey flow is safe or even switched on. Mentioned only means the words appear. Implemented means a library is installed, not that it is used well or that passwords are turned off. Not found is not a fault: most repositories are libraries or tools with no sign-in of their own, and a project that writes its own WebAuthn code will stay at Mentioned or Not found. Repos without a dependency graph on GitHub can only reach Mentioned. The panel never changes momentum, Early Signal, Called it or the Q-Day score, and it is not a security audit.",
+    ],
+    sources: [
+      { label: "W3C Web Authentication (WebAuthn)", url: "https://www.w3.org/TR/webauthn-3/" },
+      { label: "FIDO Alliance: passkeys", url: "https://fidoalliance.org/passkeys/" },
     ],
   },
   {

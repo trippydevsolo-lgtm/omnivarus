@@ -1,0 +1,182 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
+import { Eye } from "lucide-react";
+import { useState } from "react";
+import { toast } from "sonner";
+
+import { DocsLink } from "@/components/kit";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { supabase } from "@/integrations/supabase/client";
+import {
+  EMPTY_COUNTS,
+  SIGNAL_KINDS,
+  topSignals,
+  watchedLabel,
+  type PublicCounts,
+} from "@/lib/pulse";
+import { useSessionUser } from "@/lib/session";
+import { cn } from "@/lib/utils";
+
+const COUNTS_KEY = ["community", "public-counts"] as const;
+
+/** Watch totals and 7-day signal totals for one page of repos (up to 100). Works signed out. */
+export function usePublicCounts(names: string[]) {
+  const keys = names.map((n) => n.toLowerCase());
+  return useQuery({
+    queryKey: [...COUNTS_KEY, keys],
+    enabled: keys.length > 0,
+    staleTime: 60_000,
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc("repo_public_counts", { names: keys });
+      if (error) throw error;
+      const map: Record<string, PublicCounts> = {};
+      for (const { full_name, ...counts } of data) map[full_name.toLowerCase()] = counts;
+      return map;
+    },
+  });
+}
+
+/**
+ * One repo's public pulse on a list row: "Watched by N", its top community signals and a Vote menu.
+ * Totals only; it never shows who watched or voted.
+ */
+export function RepoPulse({
+  fullName,
+  counts,
+  loading,
+  className,
+}: {
+  fullName: string;
+  counts: PublicCounts | undefined;
+  loading?: boolean;
+  className?: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const c = counts ?? EMPTY_COUNTS;
+  const top = topSignals(c);
+  return (
+    <div className={cn("flex min-h-8 flex-wrap items-center gap-x-3 gap-y-1.5", className)}>
+      <span className="label-mono inline-flex items-center gap-1.5 text-muted-foreground">
+        <Eye className="size-3.5" aria-hidden="true" />
+        {loading ? "Watched by …" : watchedLabel(c.watchers)}
+      </span>
+      {top.map((s) => (
+        <span key={s.kind} className="tag" title={`${s.label}: ${s.votes} in the last 7 days`}>
+          {s.label} · {s.votes}
+        </span>
+      ))}
+      <Popover open={open} onOpenChange={setOpen}>
+        <PopoverTrigger
+          className="label-mono inline-flex min-h-8 items-center border border-border px-2.5 text-foreground/85 transition-colors hover:border-signal hover:text-signal"
+          aria-label={`Community signals for ${fullName}: view and vote`}
+        >
+          Vote
+        </PopoverTrigger>
+        <PopoverContent
+          align="start"
+          className="w-[min(20rem,calc(100vw-2rem))] rounded-none border-border bg-background p-4"
+        >
+          {open ? <VoteMenu fullName={fullName} counts={c} /> : null}
+        </PopoverContent>
+      </Popover>
+    </div>
+  );
+}
+
+function VoteMenu({ fullName, counts }: { fullName: string; counts: PublicCounts }) {
+  const user = useSessionUser();
+  const qc = useQueryClient();
+  const name = fullName.toLowerCase();
+  const today = new Date().toISOString().slice(0, 10);
+  const mineKey = ["community", "votes", name, "mine", user?.id ?? null, today];
+  const { data: mine } = useQuery({
+    queryKey: mineKey,
+    enabled: user !== null,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("repo_votes")
+        .select("kind")
+        .eq("full_name", name)
+        .eq("day", today);
+      if (error) throw error;
+      return data.map((v) => v.kind);
+    },
+  });
+  const toggle = useMutation({
+    mutationFn: async (kind: string) => {
+      const res = mine?.includes(kind)
+        ? await supabase
+            .from("repo_votes")
+            .delete()
+            .eq("full_name", name)
+            .eq("kind", kind)
+            .eq("day", today)
+        : await supabase.from("repo_votes").insert({ full_name: name, kind });
+      if (res.error) throw res.error;
+    },
+    onSuccess: () => void qc.invalidateQueries({ queryKey: ["community"] }),
+    onError: (error) =>
+      toast(
+        error.message.includes("Daily vote cap")
+          ? "You've used today's 10 votes."
+          : "That vote didn't register. Try again.",
+      ),
+  });
+
+  return (
+    <div>
+      <p className="label-mono text-signal">Community signals · last 7 days</p>
+      <p className="mt-1 truncate font-mono text-xs text-muted-foreground">{fullName}</p>
+      <ul className="mt-3 grid gap-1.5">
+        {SIGNAL_KINDS.map(([kind, label]) => {
+          const on = mine?.includes(kind) ?? false;
+          return (
+            <li key={kind}>
+              <button
+                type="button"
+                disabled={!user || toggle.isPending}
+                aria-pressed={on}
+                aria-label={
+                  !user
+                    ? `${label}: ${counts[kind]} votes. Sign in to vote`
+                    : on
+                      ? `${label}: ${counts[kind]} votes. You voted today; press to take it back`
+                      : `Vote ${label}: ${counts[kind]} votes`
+                }
+                onClick={() => toggle.mutate(kind)}
+                className={cn(
+                  "grid min-h-11 w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-3 border px-3 text-left transition-colors disabled:cursor-not-allowed",
+                  on
+                    ? "border-signal bg-signal/10 text-signal"
+                    : "border-border hover:border-signal enabled:hover:text-signal",
+                )}
+              >
+                <span className="label-mono truncate">{label}</span>
+                <span className="num text-base">{counts[kind]}</span>
+                <span className="label-mono w-[5.5rem] text-right text-[0.65rem] text-muted-foreground">
+                  {!user ? "Sign in" : on ? "✓ Your vote" : "+ Vote"}
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-3 text-xs text-muted-foreground">
+        Totals only: nobody can see who watched or voted. Self-reported opinions, never part of
+        Early Signal, Called it or any label.
+        {user ? null : (
+          <>
+            {" "}
+            <Link to="/auth" className="text-signal underline underline-offset-4">
+              Sign in
+            </Link>{" "}
+            to vote.
+          </>
+        )}
+      </p>
+      <DocsLink to="community" className="mt-2">
+        How these counts work / what they leave out
+      </DocsLink>
+    </div>
+  );
+}

@@ -24,37 +24,67 @@ function decode(r: Readme | null): string | null {
   }
 }
 
-export async function readAgentSecurity(owner: string, name: string): Promise<AgentSecReading> {
-  if (!SAFE.test(owner) || !SAFE.test(name)) return { status: "error" };
-  const k = `${owner}/${name}`.toLowerCase();
-  const hit = cache.get(k);
-  if (hit && Date.now() - hit.at < TTL_MS) return hit.value;
+export type RepoEvidence = {
+  purls: string[] | null;
+  readme: string | null;
+  topics: string[];
+  securityPolicy: boolean;
+};
 
-  const base = `/repos/${owner}/${name}`;
-  const repo = await gh<Repo>(base);
-  if (!repo) return { status: "error" };
-  const [sbom, readme, root, dotGithub, docs] = await Promise.all([
-    gh<Sbom>(`${base}/dependency-graph/sbom`),
-    gh<Readme>(`${base}/readme`),
-    gh<unknown>(`${base}/contents/SECURITY.md`),
-    gh<unknown>(`${base}/contents/.github/SECURITY.md`),
-    gh<unknown>(`${base}/contents/docs/SECURITY.md`),
-  ]);
-  const purls = sbom
-    ? sbom.sbom.packages
-        .flatMap((p) => p.externalRefs ?? [])
-        .filter((r) => r.referenceType === "purl")
-        .map((r) => r.referenceLocator)
-    : null;
-  const value: AgentSecReading = {
-    status: "ok",
-    result: agentSecurity({
-      purls,
+const inputs = new Map<string, { at: number; value: Promise<RepoEvidence | null> }>();
+
+/**
+ * The live GitHub reads the evidence panels share (dependency list, README, topics, SECURITY.md),
+ * so a dossier with several panels reads each repo once. Six-hour memory cache; failures are not kept.
+ */
+export function readRepoEvidence(owner: string, name: string): Promise<RepoEvidence | null> {
+  if (!SAFE.test(owner) || !SAFE.test(name)) return Promise.resolve(null);
+  const k = `${owner}/${name}`.toLowerCase();
+  const hit = inputs.get(k);
+  if (hit && Date.now() - hit.at < TTL_MS) return hit.value;
+  const value = (async (): Promise<RepoEvidence | null> => {
+    const base = `/repos/${owner}/${name}`;
+    const repo = await gh<Repo>(base);
+    if (!repo) return null;
+    const [sbom, readme, root, dotGithub, docs] = await Promise.all([
+      gh<Sbom>(`${base}/dependency-graph/sbom`),
+      gh<Readme>(`${base}/readme`),
+      gh<unknown>(`${base}/contents/SECURITY.md`),
+      gh<unknown>(`${base}/contents/.github/SECURITY.md`),
+      gh<unknown>(`${base}/contents/docs/SECURITY.md`),
+    ]);
+    return {
+      purls: sbom
+        ? sbom.sbom.packages
+            .flatMap((p) => p.externalRefs ?? [])
+            .filter((r) => r.referenceType === "purl")
+            .map((r) => r.referenceLocator)
+        : null,
       readme: decode(readme),
       topics: repo.topics ?? [],
       securityPolicy: Boolean(root || dotGithub || docs),
-    }),
-  };
+    };
+  })();
+  if (inputs.size >= MAX) inputs.delete(inputs.keys().next().value as string);
+  inputs.set(k, { at: Date.now(), value });
+  void value.then(
+    (v) => {
+      if (!v && inputs.get(k)?.value === value) inputs.delete(k);
+    },
+    () => {
+      if (inputs.get(k)?.value === value) inputs.delete(k);
+    },
+  );
+  return value;
+}
+
+export async function readAgentSecurity(owner: string, name: string): Promise<AgentSecReading> {
+  const k = `${owner}/${name}`.toLowerCase();
+  const hit = cache.get(k);
+  if (hit && Date.now() - hit.at < TTL_MS) return hit.value;
+  const input = await readRepoEvidence(owner, name).catch(() => null);
+  if (!input) return { status: "error" };
+  const value: AgentSecReading = { status: "ok", result: agentSecurity(input) };
   if (cache.size >= MAX) cache.delete(cache.keys().next().value as string);
   cache.set(k, { at: Date.now(), value });
   return value;

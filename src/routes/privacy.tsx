@@ -30,7 +30,7 @@ function Privacy() {
           body: [
             "You can sign in with Google or with Lovable. We receive your email address, display name and profile picture from the service you choose, and store them with your account. Your sign-in is kept in your browser's storage so you stay signed in.",
             "With an account we also store your watchlist, the builders you follow, your votes and your discussion posts. Posts are public and shown with your display name and picture. Your email address is never shown.",
-            "Public totals: Omnivarus may show how many signed-in members have a repository on their watchlist, and how many community signals it got in the last 7 days. These are totals only; nobody can see who watched or voted. A watchlist saved on your device while signed out is never counted.",
+            "Public totals: the Screener shows how many signed-in members have a repository on their watchlist, and how many community signals it got in the last 7 days. These are totals only; nobody can see who watched or voted. A watchlist saved on your device while signed out is never counted.",
             "Repositories you scan, and their scan results, are stored and shown publicly. They are not linked to your name.",
             "Omnivarus tracks public GitHub repositories only. A repository GitHub marks private is never stored or shown, and one that turns private is removed with its readings at the next hourly check.",
           ],

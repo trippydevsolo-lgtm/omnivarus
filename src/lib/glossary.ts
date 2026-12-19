@@ -130,6 +130,16 @@ export const GLOSSARY = {
     body: "For repos that build AI agents or MCP servers: six safeguards (tool permissions, sandboxing, prompt-injection defence, audit trail, agent identity, human approval), each Mentioned when the README names it or Implemented when a known library is a dependency. Nothing is marked Verified, because Omnivarus does not test agents. It never changes a score.",
     anchor: "agent-security",
   },
+  passkeys: {
+    title: "Identity and passkeys",
+    body: "Evidence that a repo supports passkeys, WebAuthn or hardware security keys. Mentioned: the README or topics name them. Implemented: a known passkey or WebAuthn library is a dependency. Verified and Adopted stay empty, because Omnivarus does not test sign-in or measure use. It never changes a score.",
+    anchor: "identity-passkeys",
+  },
+  watchCount: {
+    title: "Watched by",
+    body: "How many signed-in members have this repo on their watchlist. Watchlists kept on a device while signed out are never counted, so the real audience is larger. Totals only: nobody can see who is watching. It never feeds Early Signal, Called it or a label.",
+    anchor: "community",
+  },
   risingBuilder: {
     title: "Rising builder",
     body: "A GitHub account whose tracked repos gained the most momentum recently. Only repos Omnivarus tracks count, so a builder's work elsewhere is not included.",

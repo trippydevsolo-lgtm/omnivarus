@@ -289,44 +289,42 @@ function Index() {
   useLandingFx();
   const hitRate = (
     <>
-            <Link
-              to="/calls"
-              aria-label="Called it track record"
-              className="flex flex-wrap items-baseline gap-x-5 gap-y-1 border-l-2 border-signal px-4 py-2 hover:bg-accent/40"
-            >
-              <span className="label-mono text-signal">Called it hit rate</span>
-              {record.calls === 0 ? (
-                <span className="text-sm text-foreground/85">
-                  {firstCall
-                    ? `First call possible ${firstCall}`
-                    : "First call possible after 7 days of readings"}
-                </span>
-              ) : (
-                <>
-                  <span className="text-sm">
-                    <span className="num text-base text-foreground">
-                      {record.checked7 > 0 ? pct(record.hits7, record.checked7) : "Warming up"}
-                    </span>{" "}
-                    <span className="text-muted-foreground">7-day · {record.checked7} checked</span>
-                  </span>
-                  <span className="text-sm">
-                    <span className="num text-base text-foreground">
-                      {record.checked30 > 0 ? pct(record.hits30, record.checked30) : "Warming up"}
-                    </span>{" "}
-                    <span className="text-muted-foreground">
-                      30-day · {record.checked30} checked
-                    </span>
-                  </span>
-                  <span className="text-sm text-muted-foreground">
-                    {record.calls} {record.calls === 1 ? "call" : "calls"} logged
-                  </span>
-                </>
-              )}
-              <span className="label-mono ml-auto text-muted-foreground">Track record →</span>
-            </Link>
-            <DocsLink to="called-it" className="mt-1">
-              How calls and hit rates work
-            </DocsLink>
+      <Link
+        to="/calls"
+        aria-label="Called it track record"
+        className="flex flex-wrap items-baseline gap-x-5 gap-y-1 border-l-2 border-signal px-4 py-2 hover:bg-accent/40"
+      >
+        <span className="label-mono text-signal">Called it hit rate</span>
+        {record.calls === 0 ? (
+          <span className="text-sm text-foreground/85">
+            {firstCall
+              ? `First call possible ${firstCall}`
+              : "First call possible after 7 days of readings"}
+          </span>
+        ) : (
+          <>
+            <span className="text-sm">
+              <span className="num text-base text-foreground">
+                {record.checked7 > 0 ? pct(record.hits7, record.checked7) : "Warming up"}
+              </span>{" "}
+              <span className="text-muted-foreground">7-day · {record.checked7} checked</span>
+            </span>
+            <span className="text-sm">
+              <span className="num text-base text-foreground">
+                {record.checked30 > 0 ? pct(record.hits30, record.checked30) : "Warming up"}
+              </span>{" "}
+              <span className="text-muted-foreground">30-day · {record.checked30} checked</span>
+            </span>
+            <span className="text-sm text-muted-foreground">
+              {record.calls} {record.calls === 1 ? "call" : "calls"} logged
+            </span>
+          </>
+        )}
+        <span className="label-mono ml-auto text-muted-foreground">Track record →</span>
+      </Link>
+      <DocsLink to="called-it" className="mt-1">
+        How calls and hit rates work
+      </DocsLink>
     </>
   );
 
@@ -341,7 +339,7 @@ function Index() {
           width={1280}
           height={720}
           fetchPriority="high"
-          className="absolute inset-0 size-full object-cover object-right opacity-15 grayscale"
+          className="absolute inset-0 size-full object-cover object-right opacity-15"
         />
         <div className="absolute inset-0 bg-linear-to-r from-background via-background/95 to-background/80" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-background to-transparent" />
@@ -349,8 +347,10 @@ function Index() {
           className={`relative ${WRAP} grid grid-cols-1 gap-x-10 gap-y-12 pb-14 pt-12 md:pb-16 md:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] xl:grid-cols-[14rem_minmax(0,1fr)_minmax(0,27rem)] 2xl:grid-cols-[17rem_minmax(0,1fr)_minmax(0,32rem)] 2xl:gap-x-14`}
         >
           <div className="min-w-0 xl:order-2">
-            <p className="label-mono text-signal">The intelligence behind what&apos;s next · free · no account needed</p>
-            <h1 className="mt-4 max-w-4xl font-display text-[clamp(2.25rem,6vw,4.5rem)] font-black uppercase leading-[0.95] tracking-tight lg:text-[clamp(2.5rem,4.4vw,3.75rem)] xl:text-[clamp(2rem,3.1vw,3.5rem)]">
+            <p className="label-mono text-signal">
+              The intelligence behind what&apos;s next · free · no account needed
+            </p>
+            <h1 className="mt-4 max-w-4xl font-display text-[clamp(1.5rem,9.2vw,2.25rem)] font-black sm:text-[clamp(2.25rem,6vw,4.5rem)] uppercase leading-[0.95] tracking-tight lg:text-[clamp(2.5rem,4.4vw,3.75rem)] xl:text-[clamp(2rem,3.1vw,3.5rem)]">
               See the next breakout repo <span className="text-signal">before everyone else.</span>
             </h1>
             <p className="mt-5 text-base text-foreground/85 sm:text-lg">
@@ -437,10 +437,7 @@ function Index() {
         </Head>
         <ol className="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {OFFERS.map((o, i) => (
-            <li
-              key={o.title}
-              className="fx-spot flex flex-col border-t border-signal/40 pt-5"
-            >
+            <li key={o.title} className="fx-spot flex flex-col border-t border-signal/40 pt-5">
               <p className="num text-sm text-signal">{String(i + 1).padStart(2, "0")}</p>
               <h3 className="mt-3 font-display text-lg font-bold">{o.title}</h3>
               <p className="mt-2 flex-1 text-sm text-muted-foreground">{o.text}</p>
@@ -509,9 +506,7 @@ function Index() {
                 First sweep in progress — contacts appear within a minute.
               </StateBox>
             ) : (
-              <LazyInView
-                fallback={<div className="aspect-square w-full" aria-hidden="true" />}
-              >
+              <LazyInView fallback={<div className="aspect-square w-full" aria-hidden="true" />}>
                 <RadarScope repos={top} />
               </LazyInView>
             )}

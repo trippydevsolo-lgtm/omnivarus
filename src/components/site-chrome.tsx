@@ -129,7 +129,7 @@ function AccountControl() {
     return (
       <Link
         to="/auth"
-        className="label-mono shrink-0 border border-signal px-3 py-2 text-signal transition-colors hover:bg-signal hover:text-primary-foreground"
+        className="label-mono shrink-0 whitespace-nowrap border border-signal px-2 py-2 text-signal transition-colors hover:bg-signal hover:text-primary-foreground min-[24rem]:px-3"
       >
         Sign in
       </Link>
@@ -168,10 +168,10 @@ function AccountControl() {
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[100rem] items-center gap-4 px-4 py-3 sm:px-6">
+      <div className="mx-auto flex max-w-[100rem] items-center gap-2 px-3 py-3 min-[24rem]:gap-4 min-[24rem]:px-4 sm:px-6">
         <Link to="/" className="flex shrink-0 items-center gap-2.5 text-signal">
           <BrandMark className="size-8" />
-          <span className="font-display text-base font-bold tracking-tight text-foreground">
+          <span className="font-display text-base font-bold tracking-tight text-foreground max-[24rem]:sr-only">
             OMNI<span className="text-signal">VARUS</span>
           </span>
         </Link>
@@ -189,7 +189,7 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <div className="ml-auto flex shrink-0 items-center gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-1.5 min-[24rem]:gap-2">
           <HelpButton />
           <button
             type="button"
@@ -259,7 +259,7 @@ export function MobileTabBar() {
           className={tab}
         >
           <t.icon className="size-5" aria-hidden="true" />
-          <span className="truncate">{t.label}</span>
+          <span className="max-w-full truncate">{t.label}</span>
         </Link>
       ))}
       <Sheet open={open} onOpenChange={setOpen}>
@@ -328,10 +328,10 @@ export function SiteFooter() {
             OMNI<span className="text-signal">VARUS</span>
           </p>
           <p className="mt-3 max-w-md text-sm text-muted-foreground">
-            The intelligence behind what&apos;s next. Formerly FirstBlip: same site, same data, new name.
-            Repository data comes from the public GitHub API.
-            Omnivarus is an independent project and is not affiliated with or endorsed by GitHub.
-            Signals are not advice and scans are not security audits.
+            The intelligence behind what&apos;s next. Formerly FirstBlip: same site, same data, new
+            name. Repository data comes from the public GitHub API. Omnivarus is an independent
+            project and is not affiliated with or endorsed by GitHub. Signals are not advice and
+            scans are not security audits.
           </p>
         </div>
         <div>

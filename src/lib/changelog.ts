@@ -5,6 +5,21 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-19",
+    title: "Screener: watch counts, signal chips and a Most watched sort",
+    body: "Every Screener row and card now shows Watched by N (signed-in members with the repo on their watchlist), its top community signals from the last 7 days, and a Vote button that opens all five signals. A new Most watched sort orders the list by that count, and desktop now has a Sort menu with a direction button in both list and grid view. Totals only: nobody can see who watched or voted. It all works signed out, except voting.",
+  },
+  {
+    date: "2026-12-19",
+    title: "Dossiers: an Identity and passkeys panel",
+    body: "Dossiers now have an Identity and passkeys panel under People & risk. It shows whether a repo's README or topics mention passkeys, WebAuthn, hardware security keys or phishing-resistant sign-in, and whether a known library for them is a dependency, on the same four-step ladder as Q-Day. Verified and Adopted stay empty. Read live from GitHub, kept six hours, never stored and never part of a score.",
+  },
+  {
+    date: "2026-12-19",
+    title: "Faster first load on phones, and a header that fits small windows",
+    body: "The home page now does less work before it first appears on a phone: sections far down the page are laid out only as you approach them, the background image no longer needs a colour filter, and the page's opening numbers are reused for 20 seconds between visits. The look is unchanged. The header also fits windows narrower than a phone, such as a browser pop-up, where it used to make the page scroll sideways.",
+  },
+  {
+    date: "2026-12-19",
     title: "FirstBlip is now Omnivarus",
     body: "New name, same site: Omnivarus, the intelligence behind what's next. The address, data, calls, hit rates and your watchlists and follows all stay as they were. The open-source repo is now github.com/trippydevsolo-lgtm/omnivarus, and the old link forwards there.",
   },
@@ -191,6 +206,16 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 ];
 
 export const METHOD_CHANGES: ChangeEntry[] = [
+  {
+    date: "2026-12-19",
+    title: "Identity and passkeys: evidence rules",
+    body: "New dossier reading. Mentioned: the README prose or topics name passkeys, WebAuthn, FIDO2, security keys (YubiKey, U2F, CTAP) or phishing-resistant or passwordless sign-in; code blocks are skipped. Implemented: a listed passkey, WebAuthn, hardware-key or passkey sign-in library appears in GitHub's dependency list. Verified and Adopted are never set, because there is no independent test source and no adoption measure. Source: live GitHub reads shared with the AI and agent security panel, six-hour memory cache, no database, no effect on any score.",
+  },
+  {
+    date: "2026-12-19",
+    title: "Screener: watch counts shown and sortable, still outside every signal",
+    body: "The Screener now displays the signed-in watch total and 7-day community signal totals, and can sort by the watch total (ties by momentum). Signed-out watchlists are not counted. These numbers remain display-only: they are not inputs to momentum, Early Signal, Called it or any label, and Most watched changes no other ranking.",
+  },
   {
     date: "2026-12-19",
     title: "Builders: flagged and adult-content repos no longer count",
