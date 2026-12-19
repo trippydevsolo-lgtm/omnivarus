@@ -13,6 +13,8 @@ import {
   daysAgoLabel,
   migrationGuide,
   NO_PQC_CAP,
+  THIN_PQC_CAP,
+  pqCap,
   pqGrade,
   pqScore,
   scanAge,
@@ -59,7 +61,7 @@ describe("PQC readiness score", () => {
     expect(
       pqScore({
         families: [sig("rsa", 3), sig("ecc", 1), sig("curve25519", 0)],
-        pqc: [sig("mlkem", 1)],
+        pqc: [sig("mlkem", 4)],
         deps: noDeps,
       }),
     ).toBe(85);
@@ -67,7 +69,7 @@ describe("PQC readiness score", () => {
     expect(
       pqScore({
         families: [sig("rsa", 1)],
-        pqc: [sig("mlkem", 1)],
+        pqc: [sig("mlkem", 3)],
         deps: { total: 5, available: true, crypto: five },
       }),
     ).toBe(85);
@@ -208,9 +210,38 @@ describe("no ready grade without post-quantum evidence", () => {
     expect(pqGrade(score)).toBe("Not ready");
   });
 
-  it("leaves scores with post-quantum evidence as they were", () => {
-    expect(pqScore({ families: fam(5, 5, 5), pqc: pqc(4, 4), deps: none })).toBe(90);
+  it("caps at In transition while classical files outnumber post-quantum ones", () => {
+    const score = pqScore({ families: fam(5, 5, 5), pqc: pqc(4, 4), deps: none });
+    expect(score).toBe(THIN_PQC_CAP);
+    expect(pqGrade(score)).toBe("In transition");
     expect(pqScore({ families: fam(5, 5, 5), pqc: pqc(0, 0), deps: none })).toBe(40);
+  });
+
+  it("one file naming ML-KEM is not PQC-ready", () => {
+    const score = pqScore({ families: fam(0), pqc: pqc(1, 0), deps: none });
+    expect(score).toBe(THIN_PQC_CAP);
+    expect(pqGrade(score)).toBe("In transition");
+    expect(pqCap({ families: fam(0), pqc: pqc(1, 0), deps: none })).toBe("thin-pqc");
+  });
+
+  it("broad post-quantum use that outweighs classical crypto can be PQC-ready", () => {
+    const score = pqScore({ families: fam(2), pqc: pqc(4, 3), deps: none });
+    expect(pqCap({ families: fam(2), pqc: pqc(4, 3), deps: none })).toBe("none");
+    expect(pqGrade(score)).toBe("PQC-ready");
+  });
+
+  it("a post-quantum library counts as broad use even with few files", () => {
+    const pq = {
+      name: "liboqs",
+      ecosystem: "pypi",
+      version: "1",
+      kind: "pqc" as const,
+      note: "",
+      replacement: "",
+    };
+    const r = { families: fam(0), pqc: pqc(1, 0), deps: { ...none, crypto: [pq] } };
+    expect(pqCap(r)).toBe("none");
+    expect(pqGrade(pqScore(r))).toBe("PQC-ready");
   });
 
   it("regrades a stored report and keeps the saved number when findings are unreadable", () => {

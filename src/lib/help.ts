@@ -224,6 +224,12 @@ export const FAQ: HelpEntry[] = [
     pages: ["/scanner", "/qday"],
   },
   {
+    q: "Why is a repo that uses ML-KEM only In transition, not PQC-ready?",
+    a: "PQC-ready needs broad post-quantum use. If ML-KEM or ML-DSA is named in fewer than 3 files and no post-quantum library is a dependency, or more files still name RSA or elliptic curves than post-quantum algorithms, the score stops at 79, which reads In transition. Before 19 Dec 2026 a single file naming ML-KEM could make a repo read ready.",
+    anchor: "post-quantum",
+    pages: ["/scanner", "/qday"],
+  },
+  {
     q: "How old can a scanner report be?",
     a: "A report stays on file until the repo is scanned again, so it can be days old; its date and age are shown on it. A signed-in visitor can rescan once it is 24 hours old. Only the libraries on the Q-Day leaderboard are rescanned automatically.",
     anchor: "post-quantum",

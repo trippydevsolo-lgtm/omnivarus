@@ -223,6 +223,11 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 export const METHOD_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-19",
+    title: "Post-quantum score: PQC-ready needs broad post-quantum use",
+    body: "A scan now reads PQC-ready only when post-quantum use is broad: ML-KEM or ML-DSA named in at least 3 files, or a post-quantum library among the dependencies, and no more files naming classical algorithms (RSA, elliptic curves) than post-quantum ones. Otherwise a scan with some post-quantum evidence is capped at 79 (In transition). Before, one file naming ML-KEM could lift a repo to PQC-ready. Stored reports are graded with the current rule whenever they are shown. The points, the 50 cap without post-quantum evidence and the 80 and 55 grade lines are unchanged.",
+  },
+  {
+    date: "2026-12-19",
     title: "License tiers: Creative Commons and Other standard",
     body: "Two new license tiers. Creative Commons holds the CC Attribution family (CC0 stays Permissive). Other standard holds real SPDX licenses outside the main groups, which used to count as Unspecified; Unspecified now means no license file. For licenses GitHub reports as NOASSERTION, dossiers read the license file and use the tier of a standard license whose wording it contains. A few more ids joined existing groups: Artistic-2.0, PostgreSQL, NCSA, UPL-1.0, PSF-2.0, Unicode and X11 as Permissive, OFL as Weak copyleft.",
   },

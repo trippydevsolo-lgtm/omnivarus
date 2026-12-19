@@ -58,7 +58,7 @@ describe("labels never move the score", () => {
   it("pqScore ignores the curve watch", () => {
     const r = {
       families: [fam("curve25519", 3), fam("rsa", 2)],
-      pqc: [{ id: "mlkem", label: "ML-KEM", hits: 1 }],
+      pqc: [{ id: "mlkem", label: "ML-KEM", hits: 5 }],
       deps: { total: 1, available: true, crypto: [] },
     };
     // 100 − 20 − 20 + 25: the same with or without a curve watch label.

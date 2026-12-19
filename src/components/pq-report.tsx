@@ -13,8 +13,11 @@ import {
 import {
   daysAgoLabel,
   migrationGuide,
+  MIN_PQC_FILES,
   NO_PQC_CAP,
+  pqCap,
   pqGrade,
+  THIN_PQC_CAP,
   RESCAN_AFTER_HOURS,
   scanAge,
   type ScanResult,
@@ -70,10 +73,7 @@ export function PqReport({
   const affected = result.vulnerablePackages;
   const evidence = pqcEvidence({ pqc: result.pqc, crypto: result.deps.crypto });
   const curve = curveWatch({ families: result.families, crypto: result.deps.crypto });
-  const capped =
-    score !== null &&
-    !result.pqc.some((f) => f.hits > 0) &&
-    !result.deps.crypto.some((d) => d.kind === "pqc");
+  const cap = score === null ? "none" : pqCap(result);
   // The age depends on the clock, so it is added after the page has loaded in the browser.
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => setNow(Date.now()), []);
@@ -89,10 +89,22 @@ export function PqReport({
           </p>
           <p className={`num mt-2 text-6xl sm:text-7xl ${gradeColour(score)}`}>{score ?? "—"}</p>
           <p className={`label-mono mt-2 ${gradeColour(score)}`}>{pqGrade(score)}</p>
-          {capped ? (
+          {cap === "no-pqc" ? (
             <p className="mt-3 text-xs text-muted-foreground">
               No post-quantum algorithm or library was found, so the score is capped at {NO_PQC_CAP}
               : classical crypto alone never reads as ready.
+            </p>
+          ) : cap === "thin-pqc" ? (
+            <p className="mt-3 text-xs text-muted-foreground">
+              Post-quantum names were found in fewer than {MIN_PQC_FILES} files and no post-quantum
+              library is a dependency, so the score is capped at {THIN_PQC_CAP}: a mention in one or
+              two files is not broad use.
+            </p>
+          ) : cap === "classical-dominant" ? (
+            <p className="mt-3 text-xs text-muted-foreground">
+              More files name classical algorithms (RSA, elliptic curves) than post-quantum ones, so
+              the score is capped at {THIN_PQC_CAP}: most of the code still uses quantum-vulnerable
+              crypto.
             </p>
           ) : null}
           <p className="mt-3 text-xs text-muted-foreground">

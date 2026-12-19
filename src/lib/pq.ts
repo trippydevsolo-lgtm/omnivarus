@@ -336,12 +336,39 @@ export type PqGrade = "PQC-ready" | "In transition" | "Not ready" | "No public-k
 /** With no post-quantum algorithm in code and no post-quantum dependency, a score cannot go above this ("Not ready"). */
 export const NO_PQC_CAP = 50;
 
+/** With post-quantum evidence that is thin or outweighed by classical crypto, a score cannot go above this ("In transition"). */
+export const THIN_PQC_CAP = 79;
+
+/** Fewest files naming ML-KEM / ML-DSA that count as broad use when no post-quantum library is a dependency. */
+export const MIN_PQC_FILES = 3;
+
+/** Which cap applied to a scan, for the report to explain it. */
+export type PqCap = "none" | "no-pqc" | "thin-pqc" | "classical-dominant";
+
+/**
+ * Why a scan's score is held down, if it is. "no-pqc": nothing post-quantum at all. "thin-pqc":
+ * post-quantum names in fewer than MIN_PQC_FILES files and no post-quantum library. "classical-dominant":
+ * more files name classical algorithms than post-quantum ones, so most of the code still uses
+ * quantum-vulnerable crypto. Only "none" allows the PQC-ready grade.
+ */
+export function pqCap(r: Pick<ScanResult, "families" | "pqc" | "deps">): PqCap {
+  const pqcFamilies = r.pqc.filter((f) => f.hits > 0).length;
+  const pqcDeps = r.deps.crypto.filter((d) => d.kind === "pqc").length;
+  if (pqcFamilies + pqcDeps === 0) return "no-pqc";
+  const pqcHits = r.pqc.reduce((n, f) => n + Math.max(0, f.hits), 0);
+  const classicalHits = r.families.reduce((n, f) => n + Math.max(0, f.hits), 0);
+  if (pqcDeps === 0 && pqcHits < MIN_PQC_FILES) return "thin-pqc";
+  if (classicalHits > pqcHits) return "classical-dominant";
+  return "none";
+}
+
 /**
  * Readiness score, 0-100, or null when no public-key cryptography was found.
  * Starts at 100; −20 per quantum-vulnerable family seen in code; −5 per classical-only crypto
  * dependency (max −20); +25 for ML-KEM in code; +25 for ML-DSA / SLH-DSA in code; +10 per
- * post-quantum dependency (max +20). Without any post-quantum evidence the result is capped at
- * NO_PQC_CAP, so classical crypto alone never reads as ready.
+ * post-quantum dependency (max +20). Then capped (see pqCap): NO_PQC_CAP without any post-quantum
+ * evidence, THIN_PQC_CAP when that evidence is thin or classical crypto still outweighs it, so
+ * PQC-ready needs broad post-quantum use, not one file naming ML-KEM.
  */
 export function pqScore(r: Pick<ScanResult, "families" | "pqc" | "deps">): number | null {
   const vulnerableFamilies = r.families.filter((f) => f.hits > 0).length;
@@ -355,7 +382,8 @@ export function pqScore(r: Pick<ScanResult, "families" | "pqc" | "deps">): numbe
     Math.min(20, 5 * classicalDeps) +
     25 * pqcFamilies +
     Math.min(20, 10 * pqcDeps);
-  const cap = pqcFamilies + pqcDeps === 0 ? NO_PQC_CAP : 100;
+  const which = pqCap(r);
+  const cap = which === "no-pqc" ? NO_PQC_CAP : which === "none" ? 100 : THIN_PQC_CAP;
   return Math.max(0, Math.min(cap, score));
 }
 
