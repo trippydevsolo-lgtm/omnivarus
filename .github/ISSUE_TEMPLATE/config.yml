@@ -4,8 +4,8 @@ contact_links:
     url: https://github.com/trippydevsolo-lgtm/omnivarus/blob/main/SECURITY.md
     about: Please report security issues privately, never as a public issue.
   - name: Method and docs
-    url: https://repo-radar-discovery.lovable.app/docs
+    url: https://omnivarus.dev/docs
     about: How signals, Calls, the malware guard and Q-Day scores work, and what they don't check.
   - name: Wrong flag, correction or takedown
-    url: https://repo-radar-discovery.lovable.app/takedown
+    url: https://omnivarus.dev/takedown
     about: Ask for a recheck, a correction or a removal.

@@ -2,9 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
 import { Breadcrumbs, PageHeader } from "@/components/kit";
-import { SITE_ORIGIN } from "@/lib/feeds";
-
-const URL = `${SITE_ORIGIN}/github-repository-analytics`;
 const TITLE = "GitHub repository analytics, explained — Omnivarus";
 const DESCRIPTION =
   "How Omnivarus measures public GitHub repositories: stored star and fork readings, velocity, momentum, signal labels and side-by-side comparison, with the limits stated.";
@@ -17,10 +14,8 @@ export const Route = createFileRoute("/github-repository-analytics")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "article" },
-      { property: "og:url", content: URL },
       { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "canonical", href: URL }],
   }),
   component: Analytics,
 });

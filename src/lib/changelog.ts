@@ -5,6 +5,11 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-19",
+    title: "New address: omnivarus.dev",
+    body: "Omnivarus now lives at omnivarus.dev. Every page tells search engines that omnivarus.dev is its main address, and the sitemap, robots.txt, RSS feeds, share links and the README badge snippet all use it. The old address, repo-radar-discovery.lovable.app, still works and shows the same site, so existing links, bookmarks and badges keep working.",
+  },
+  {
+    date: "2026-12-19",
     title: "Earlier home-page image and data loading",
     body: "Omnivarus preloads the opening image. The home page gets both lists' trend lines in one bulk read instead of two successive reads, and its 20-second public cache reuses only completed results, never another visitor's unfinished request. The look, reduced-motion support, rankings and signals are unchanged. Real-visitor load times still depend on the connection and will need checking after publication.",
   },

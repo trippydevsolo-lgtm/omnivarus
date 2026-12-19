@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 
 import { SCAN_STEPS, shareMarkdown, shareText, stepStates, type ScanStep } from "@/lib/scan-flow";
+import { SITE_ORIGIN } from "@/lib/feeds";
 
 /** The four steps of a scan, shown as a numbered trail. Purely a guide: every step stays reachable. */
 export function StepTrail({ now }: { now: ScanStep }) {
@@ -87,7 +88,7 @@ export function SharePanel({
   const [copied, setCopied] = useState<"link" | "md" | null>(null);
   const [canShare, setCanShare] = useState(false);
   useEffect(() => setCanShare(typeof navigator !== "undefined" && "share" in navigator), []);
-  const url = () => `${window.location.origin}/scanner?repo=${encodeURIComponent(fullName)}`;
+  const url = () => `${SITE_ORIGIN}/scanner?repo=${encodeURIComponent(fullName)}`;
   const copy = async (what: "link" | "md") => {
     try {
       await navigator.clipboard.writeText(

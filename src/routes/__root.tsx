@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -12,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { canonicalUrl } from "@/lib/feeds";
 import { CompareTray } from "@/components/compare-tray";
 import { CommandPalette } from "@/components/command-palette";
 import { HelpHelper } from "@/components/help-helper";
@@ -160,10 +162,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  // Every page names omnivarus.dev as its main address, so search engines index the custom domain
+  // and not the old lovable.app address or a preview. Query strings (filters, pages) are dropped.
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const canonical = canonicalUrl(pathname);
   return (
     <html lang="en">
       <head>
         <HeadContent />
+        <link rel="canonical" href={canonical} />
+        <meta property="og:url" content={canonical} />
       </head>
       <body>
         {children}

@@ -5,9 +5,16 @@ export const xmlEsc = (s: string) =>
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]!,
   );
 
-// The public address. Sitemap and feed links always use it, whichever host served the request,
-// so a preview or draft address never ends up in front of a search engine.
-export const SITE_ORIGIN = "https://repo-radar-discovery.lovable.app";
+// The public address (custom domain since 19 Dec 2026). Sitemap, feed, canonical and share links
+// always use it, whichever host served the request, so the old lovable.app address or a preview
+// address never ends up in front of a search engine. The old address still serves the site.
+export const SITE_ORIGIN = "https://omnivarus.dev";
+
+// The main address of a page, without query string or trailing slash (the home page keeps "/").
+export const canonicalUrl = (pathname: string) => {
+  const p = pathname.length > 1 ? pathname.replace(/\/+$/, "") : "/";
+  return `${SITE_ORIGIN}${p || "/"}`;
+};
 
 export const originOf = (_request: Request) => SITE_ORIGIN;
 

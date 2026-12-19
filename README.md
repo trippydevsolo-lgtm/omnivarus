@@ -1,12 +1,12 @@
 # Omnivarus
 
-[![Omnivarus momentum](https://repo-radar-discovery.lovable.app/api/public/badge/trippydevsolo-lgtm/omnivarus)](https://repo-radar-discovery.lovable.app/repo/trippydevsolo-lgtm/omnivarus)
+[![Omnivarus momentum](https://omnivarus.dev/api/public/badge/trippydevsolo-lgtm/omnivarus)](https://omnivarus.dev/repo/trippydevsolo-lgtm/omnivarus)
 [![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-3df58a?labelColor=000000)](LICENSE)
-[![Live app](https://img.shields.io/badge/live-repo--radar--discovery.lovable.app-3df58a?labelColor=000000)](https://repo-radar-discovery.lovable.app)
+[![Live app](https://img.shields.io/badge/live-omnivarus.dev-3df58a?labelColor=000000)](https://omnivarus.dev)
 
 **The intelligence behind what's next.** Omnivarus (formerly FirstBlip) watches public GitHub repositories, takes its own star and fork readings every hour, and shows which projects are really picking up speed, with its limits stated next to every number.
 
-**Live app:** https://repo-radar-discovery.lovable.app
+**Live app:** https://omnivarus.dev
 
 ## What it does
 
@@ -27,7 +27,7 @@
 - GitHub reports only a repo's current star count, so Omnivarus stores its own readings and measures growth between them. A window with no reading yet is shown as an estimate (≈) or as "warming up", never as 0.
 - Momentum weights short windows more: `3 × 1h + 1.5 × 24h + 0.5 × 7d` velocity.
 - Early Signal blends star acceleration, fork jumps, new contributors, commit heartbeat, notable stargazers and Hacker News mentions. It stays "warming up" until a repo has 7 days of readings.
-- The full method, formulas and thresholds are on the [Method page](https://repo-radar-discovery.lovable.app/docs).
+- The full method, formulas and thresholds are on the [Method page](https://omnivarus.dev/docs).
 
 ## Honest limits
 

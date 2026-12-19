@@ -3,7 +3,7 @@ import { RouteError } from "@/components/route-states";
 import { CompareButton } from "@/components/compare-tray";
 import { recordRecent } from "@/hooks/use-recent";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute, Link, notFound, redirect, useHydrated } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { ArrowUpRight, Check, Copy, Minus, ShieldCheck, Swords } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -53,6 +53,7 @@ import {
   licenseLabel,
   licenseTier,
 } from "@/lib/signals";
+import { SITE_ORIGIN } from "@/lib/feeds";
 
 export const Route = createFileRoute("/repo/$owner/$name")({
   loader: async ({ context, params }) => {
@@ -253,7 +254,6 @@ function RepoPage() {
   const { owner, name } = Route.useParams();
   const { data } = useSuspenseQuery({ ...repoQuery(owner, name), initialData: initial });
   const repo = data ?? initial;
-  const hydrated = useHydrated();
   // "Now" is the last reading, so the page renders the same on the server and in the browser.
   const now = new Date(repo.fetched_at).getTime();
   const ageDays = Math.max(
@@ -310,7 +310,7 @@ function RepoPage() {
         86_400_000
       : 0;
   const badgePath = `/api/public/badge/${repo.owner}/${repo.name}`;
-  const origin = hydrated ? window.location.origin : "";
+  const origin = SITE_ORIGIN;
   const [flat, setFlat] = useState(false);
   useEffect(() => recordRecent(repo.full_name), [repo.full_name]);
   const badgeSrc = flat ? `${badgePath}?style=flat` : badgePath;

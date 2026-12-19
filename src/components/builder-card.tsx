@@ -8,6 +8,7 @@ import { SectorChip } from "@/components/repo-bits";
 import { builderShareText, momentumShare } from "@/lib/builders";
 import type { Author } from "@/lib/radar.functions";
 import { formatCompact } from "@/lib/signals";
+import { SITE_ORIGIN } from "@/lib/feeds";
 
 /** One builder as a card: who, their main sector, totals, loudest repo, how they compare with the top 10%, and Follow. */
 export function BuilderCard({
@@ -164,7 +165,7 @@ export function ShareProfile({
   const [canShare, setCanShare] = useState(false);
   const [copied, setCopied] = useState(false);
   useEffect(() => setCanShare(typeof navigator !== "undefined" && "share" in navigator), []);
-  const url = () => `${window.location.origin}/author/${encodeURIComponent(login)}`;
+  const url = () => `${SITE_ORIGIN}/author/${encodeURIComponent(login)}`;
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(url());

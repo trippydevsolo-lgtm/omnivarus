@@ -38,7 +38,7 @@ const SECTIONS: {
     id: "name",
     title: "Formerly FirstBlip",
     body: [
-      "Omnivarus, the intelligence behind what's next, was called FirstBlip until 19 December 2026. Only the name changed: the same site, the same data, the same rules and the same address (repo-radar-discovery.lovable.app). Calls, hit rates, watchlists and follows made under the old name all carry over, and nothing was reset.",
+      "Omnivarus, the intelligence behind what's next, was called FirstBlip until 19 December 2026. Only the name changed: the same site, the same data, the same rules. Since 19 December 2026 the site's main address is omnivarus.dev; the old address, repo-radar-discovery.lovable.app, still works and shows the same site, so old links and badges keep working. Calls, hit rates, watchlists and follows made under the old name all carry over, and nothing was reset.",
       "The open-source repository moved to github.com/trippydevsolo-lgtm/omnivarus. GitHub forwards the old repo-radar-discovery link. The name has had only quick searches, not a formal trademark clearance; that check is planned before launch.",
     ],
   },

@@ -4,7 +4,7 @@ labels: [idea]
 body:
   - type: markdown
     attributes:
-      value: "You can also suggest and upvote ideas on the Roadmap page: https://repo-radar-discovery.lovable.app/roadmap. Paid rankings, paid call placement and removing malware flags are never accepted."
+      value: "You can also suggest and upvote ideas on the Roadmap page: https://omnivarus.dev/roadmap. Paid rankings, paid call placement and removing malware flags are never accepted."
   - type: textarea
     id: idea
     attributes:
