@@ -1,3 +1,4 @@
+import { authorLabel, isRealLogin } from "@/lib/people";
 import { RouteError } from "@/components/route-states";
 import { CompareButton } from "@/components/compare-tray";
 import { recordRecent } from "@/hooks/use-recent";
@@ -183,10 +184,7 @@ function Group({
     <section id={id} className="scroll-mt-[calc(var(--header-h)+4rem)] pt-14">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-1 border-b border-border pb-3">
         <h2 className="font-display text-2xl font-bold uppercase sm:text-3xl">{title}</h2>
-        <p className="label-mono text-muted-foreground">
-          {hint}
-          <span className="sm:hidden"> · swipe →</span>
-        </p>
+        <p className="label-mono text-muted-foreground">{hint}</p>
       </div>
       {children}
     </section>
@@ -917,7 +915,7 @@ function RepoPage() {
             info="concentration"
             note={
               d
-                ? `${sampled} sampled commits (the latest 100 at most), bots included. Concentration isn't proof of ownership or fragility.`
+                ? `${sampled} sampled commits (the latest 100 at most), bots included. Concentration isn't proof of ownership or fragility.${authors.some((a) => !isRealLogin(a.login)) ? " Unlinked email: commits whose email isn't tied to any GitHub account, not a person we know." : ""}`
                 : undefined
             }
           >
@@ -934,7 +932,7 @@ function RepoPage() {
                 <div className="mt-4">
                   <Bars
                     rows={authors.slice(0, 6).map((a) => ({
-                      label: a.login,
+                      label: authorLabel(a.login),
                       count: a.count,
                       suffix: `${pct(a.count, sampled)}%`,
                     }))}

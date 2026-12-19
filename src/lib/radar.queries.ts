@@ -65,11 +65,12 @@ export type RepoRow = Awaited<ReturnType<typeof listRepos>>["rows"][number];
 export type RepoLike = Omit<RepoRow, "spark"> & { spark?: number[] };
 export type RepoFull = NonNullable<Awaited<ReturnType<typeof getRepo>>>;
 
-export const authorsQuery = queryOptions({
-  queryKey: ["radar", "authors"],
-  queryFn: () => getAuthors(),
-  staleTime: 60_000,
-});
+export const authorsQuery = (adult = false) =>
+  queryOptions({
+    queryKey: ["radar", "authors", adult],
+    queryFn: () => getAuthors({ data: { adult } }),
+    staleTime: 60_000,
+  });
 
 export const sectorQuery = (name: string) =>
   queryOptions({

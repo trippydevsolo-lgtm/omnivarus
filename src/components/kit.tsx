@@ -314,10 +314,14 @@ export function Bars({
   );
 }
 
-/** On phones the children become a swipeable row; from tablets up, a two-column grid. */
+/**
+ * Dossier panels. Phones stack them in one column; tablets and up flow them into two balanced
+ * columns, so a short panel never leaves an empty block beside or below a tall one. (Phones used
+ * to swipe sideways, which made the row as tall as its tallest panel and left big gaps.)
+ */
 export function SwipeRow({ children }: { children: ReactNode }) {
   return (
-    <div className="no-scrollbar relative -mx-4 flex snap-x snap-mandatory scroll-px-4 items-start gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-10 sm:gap-y-12 sm:overflow-visible sm:px-0 sm:pb-0 [&>*]:w-[86%] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-auto">
+    <div className="flex flex-col gap-10 sm:block sm:columns-2 sm:gap-x-10 [&>*]:min-w-0 sm:[&>*]:mb-12 sm:[&>*]:break-inside-avoid sm:[&>*:last-child]:mb-0">
       {children}
     </div>
   );

@@ -5,6 +5,11 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-19",
+    title: "Builders lists every builder, with an adult toggle; tidier dossiers on phones",
+    body: "The Builders momentum ranking now covers every tracked builder instead of the top 60, 25 a page with numbered pages and a page jump, and has its own Hide adult content toggle. On dossiers, commits whose email isn't tied to a GitHub account read Unlinked email instead of invalid-email-address. On phones, People & risk panels stack instead of swiping sideways, which removes the big empty gaps; on wider screens they flow into two balanced columns.",
+  },
+  {
+    date: "2026-12-19",
     title: "Dossiers: CI/CD and build integrity, and Secrets hygiene panels",
     body: "Two new panels under People & risk. CI/CD and build integrity reads a repo's public GitHub Actions workflows for token permissions, actions pinned to a commit, fork pull requests run with secrets, untrusted text in scripts, and signed releases or provenance, plus whether deploys use short-lived cloud identity (OIDC) or stored keys. Secrets hygiene shows whether a secret scanner runs, whether .env files are kept out, and how many files with secret-prone names are committed, without opening them or showing paths. Across all evidence panels, Not found now reads No evidence found, with a line saying it is not a vulnerability finding, and Scorecard's Missing now reads Not met.",
   },
@@ -231,6 +236,11 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 ];
 
 export const METHOD_CHANGES: ChangeEntry[] = [
+  {
+    date: "2026-12-19",
+    title: "Adult-content filter: age gates, promo links and more terms",
+    body: 'The filter now also matches age gates written as a promise ("18+ only", "for 18+", "18+. Try it"), doujinshi, hanime, ecchi and lewd, a known adult promo link, and more adult GitHub topics. Version numbers like "Node 18+" still don\'t count. Topics are now read up to GitHub\'s limit of 20, not 12.',
+  },
   {
     date: "2026-12-19",
     title: "CI/CD, cloud identity and secrets hygiene: evidence rules",

@@ -3,29 +3,44 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { LayoutGrid, List } from "lucide-react";
+import { useRef } from "react";
 import { z } from "zod";
 
 import { BuilderCard } from "@/components/builder-card";
 
 import { FollowButton } from "@/components/follow-button";
 import { FollowersBoard } from "@/components/followers-board";
-import { Breadcrumbs, PageHeader, Panel, StateBox, T } from "@/components/kit";
+import { Breadcrumbs, DocsLink, PageHeader, Panel, StateBox, T } from "@/components/kit";
+import { Pager } from "@/components/pager";
 import { SectorChip } from "@/components/repo-bits";
 import { RISING_RATIO, momentumYardstick } from "@/lib/builders";
 import { authorsQuery, buildersQuery, followersQuery } from "@/lib/radar.queries";
 import { formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
+const PAGE_SIZE = 25;
+
+const reduceMotion = () =>
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 export const Route = createFileRoute("/authors")({
   validateSearch: z.object({
     tab: z.string().optional(),
     view: z.enum(["list", "cards"]).optional().catch(undefined),
+    page: z.number().int().min(1).optional().catch(undefined),
+    /** True brings back builders whose repos are all adult content; hidden by default. */
+    adult: z.boolean().optional().catch(undefined),
   }),
-  loader: async ({ context }) => {
+  loaderDeps: ({ search }) => ({ adult: search.adult ?? false }),
+  loader: async ({ context, deps }) => {
     const [authors, builders, follows] = await Promise.all([
-      context.queryClient.ensureQueryData(authorsQuery),
+      context.queryClient.ensureQueryData(authorsQuery(deps.adult)),
       context.queryClient.ensureQueryData(buildersQuery),
-      context.queryClient.ensureQueryData(followersQuery),
+      // Followers trending is its own tab: if it fails, the momentum list still loads.
+      context.queryClient.ensureQueryData(followersQuery).catch(() => {
+        context.queryClient.setQueryData(followersQuery.queryKey, []);
+        return [];
+      }),
     ]);
     return { authors, builders, follows };
   },
@@ -55,14 +70,31 @@ export const Route = createFileRoute("/authors")({
 
 function Authors() {
   const loaded = Route.useLoaderData();
-  const { data } = useSuspenseQuery({ ...authorsQuery, initialData: loaded.authors });
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const adult = search.adult ?? false;
+  const { data } = useSuspenseQuery({ ...authorsQuery(adult), initialData: loaded.authors });
   const { data: builders } = useSuspenseQuery({ ...buildersQuery, initialData: loaded.builders });
   const { data: follows } = useSuspenseQuery({ ...followersQuery, initialData: loaded.follows });
-  const search = Route.useSearch();
   const tab = search.tab === "followers" ? "followers" : "momentum";
   const cards = search.view === "cards";
   const yardstick = momentumYardstick(data.map((a) => a.momentum));
   const podium = data.slice(0, 3);
+  const pages = Math.max(1, Math.ceil(data.length / PAGE_SIZE));
+  const page = Math.min(search.page ?? 1, pages);
+  const offset = (page - 1) * PAGE_SIZE;
+  const shown = data.slice(offset, offset + PAGE_SIZE);
+  const listTop = useRef<HTMLDivElement>(null);
+  const goPage = (p: number) => {
+    void navigate({
+      search: (prev) => ({ ...prev, page: p === 1 ? undefined : p }),
+      resetScroll: false,
+    });
+    listTop.current?.scrollIntoView({
+      block: "start",
+      behavior: reduceMotion() ? "auto" : "smooth",
+    });
+  };
   const tabClass = (on: boolean) =>
     `label-mono -mb-px inline-flex min-h-11 items-center border-b-2 px-4 ${on ? "border-signal text-signal" : "border-transparent text-foreground/80 hover:text-signal"}`;
   return (
@@ -207,72 +239,114 @@ function Authors() {
             </Panel>
           </div>
 
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-3">
-            <h2 className="label-mono text-signal">// Ranked by combined momentum</h2>
-            <div role="group" aria-label="Layout" className="hidden items-center md:inline-flex">
-              {(
-                [
-                  [undefined, "Table", List],
-                  ["cards", "Cards", LayoutGrid],
-                ] as const
-              ).map(([v, label, Icon]) => (
-                <Link
-                  key={label}
-                  to="/authors"
-                  search={(prev) => ({ ...prev, view: v })}
-                  resetScroll={false}
-                  aria-pressed={search.view === v}
-                  className={cn(
-                    "label-mono inline-flex min-h-9 items-center gap-1.5 border px-3 transition-colors",
-                    search.view === v
-                      ? "border-signal text-signal"
-                      : "border-border/60 text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  <Icon className="size-3.5" aria-hidden="true" /> {label}
-                </Link>
-              ))}
+          <div
+            ref={listTop}
+            className="mt-12 flex scroll-mt-28 flex-wrap items-center justify-between gap-3"
+          >
+            <div>
+              <h2 className="label-mono text-signal">// Ranked by combined momentum</h2>
+              <p className="label-mono mt-1 text-muted-foreground">
+                {data.length.toLocaleString("en-US")} builders
+                {pages > 1
+                  ? ` · ${(offset + 1).toLocaleString("en-US")}–${(offset + shown.length).toLocaleString("en-US")}`
+                  : ""}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              <label className="label-mono inline-flex min-h-11 items-center gap-2 text-muted-foreground md:min-h-9">
+                <input
+                  type="checkbox"
+                  checked={!adult}
+                  onChange={(e) =>
+                    void navigate({
+                      search: (prev) => ({
+                        ...prev,
+                        adult: e.target.checked ? undefined : true,
+                        page: undefined,
+                      }),
+                      resetScroll: false,
+                    })
+                  }
+                  className="size-4 accent-(--color-signal)"
+                />
+                Hide adult content
+              </label>
+              <DocsLink to="adult-content">How the adult filter works</DocsLink>
+              <div role="group" aria-label="Layout" className="hidden items-center md:inline-flex">
+                {(
+                  [
+                    [undefined, "Table", List],
+                    ["cards", "Cards", LayoutGrid],
+                  ] as const
+                ).map(([v, label, Icon]) => (
+                  <Link
+                    key={label}
+                    to="/authors"
+                    search={(prev) => ({ ...prev, view: v })}
+                    resetScroll={false}
+                    aria-pressed={search.view === v}
+                    className={cn(
+                      "label-mono inline-flex min-h-9 items-center gap-1.5 border px-3 transition-colors",
+                      search.view === v
+                        ? "border-signal text-signal"
+                        : "border-border/60 text-muted-foreground hover:text-foreground",
+                    )}
+                  >
+                    <Icon className="size-3.5" aria-hidden="true" /> {label}
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
+          <Pager
+            page={page}
+            pages={pages}
+            onPage={goPage}
+            label="Builders pages, top"
+            className="mt-6"
+            compact
+          />
 
           {data.length === 0 ? (
             <StateBox className="mt-10">No authors catalogued yet.</StateBox>
           ) : (
             <>
-              <ol className="mt-10 grid grid-cols-1 border-l border-t border-border md:grid-cols-3">
-                {podium.map((a, i) => (
-                  <li key={a.owner} className="border-b border-r border-border bg-surface p-6">
-                    <p className="font-display text-5xl font-black text-outline">
-                      {String(i + 1).padStart(2, "0")}
-                    </p>
-                    <div className="mt-4 flex min-w-0 items-center gap-3">
-                      {a.avatar_url ? (
-                        <img
-                          src={`${a.avatar_url}&s=128`}
-                          alt=""
-                          width={56}
-                          height={56}
-                          className="size-14 shrink-0 border border-border"
-                        />
-                      ) : null}
-                      <div className="min-w-0">
-                        <Link
-                          to="/author/$login"
-                          params={{ login: a.owner }}
-                          className="block truncate font-display text-xl font-bold hover:text-signal"
-                        >
-                          {a.owner}
-                        </Link>
-                        <SectorChip sector={a.top_sector} />
+              {page === 1 && (
+                <ol className="mt-10 grid grid-cols-1 border-l border-t border-border md:grid-cols-3">
+                  {podium.map((a, i) => (
+                    <li key={a.owner} className="border-b border-r border-border bg-surface p-6">
+                      <p className="font-display text-5xl font-black text-outline">
+                        {String(i + 1).padStart(2, "0")}
+                      </p>
+                      <div className="mt-4 flex min-w-0 items-center gap-3">
+                        {a.avatar_url ? (
+                          <img
+                            src={`${a.avatar_url}&s=128`}
+                            alt=""
+                            width={56}
+                            height={56}
+                            className="size-14 shrink-0 border border-border"
+                          />
+                        ) : null}
+                        <div className="min-w-0">
+                          <Link
+                            to="/author/$login"
+                            params={{ login: a.owner }}
+                            className="block truncate font-display text-xl font-bold hover:text-signal"
+                          >
+                            {a.owner}
+                          </Link>
+                          <SectorChip sector={a.top_sector} />
+                        </div>
                       </div>
-                    </div>
-                    <p className="num mt-4 text-3xl text-signal">{a.momentum.toFixed(1)}</p>
-                    <p className="label-mono text-muted-foreground">
-                      combined momentum · {a.repos} {a.repos === 1 ? "repo" : "repos"}
-                    </p>
-                  </li>
-                ))}
-              </ol>
+                      <p className="num mt-4 text-3xl text-signal">{a.momentum.toFixed(1)}</p>
+                      <p className="label-mono text-muted-foreground">
+                        combined momentum · {a.repos} {a.repos === 1 ? "repo" : "repos"}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              )}
 
               {/* Phone always, and every screen in cards view: builder cards */}
               <ol
@@ -282,8 +356,13 @@ function Authors() {
                   cards ? "md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" : "md:hidden",
                 )}
               >
-                {data.map((a, i) => (
-                  <BuilderCard key={a.owner} author={a} rank={i + 1} yardstick={yardstick} />
+                {shown.map((a, i) => (
+                  <BuilderCard
+                    key={a.owner}
+                    author={a}
+                    rank={offset + i + 1}
+                    yardstick={yardstick}
+                  />
                 ))}
               </ol>
 
@@ -316,10 +395,10 @@ function Authors() {
                     </tr>
                   </thead>
                   <tbody className="list-fade">
-                    {data.map((a, i) => (
+                    {shown.map((a, i) => (
                       <tr key={a.owner} className={T.row}>
                         <td className={`${T.td} font-mono tabular-nums text-muted-foreground`}>
-                          {i + 1}
+                          {offset + i + 1}
                         </td>
                         <td className={`${T.td} max-w-[14rem]`}>
                           <Link
@@ -357,6 +436,13 @@ function Authors() {
                   </tbody>
                 </table>
               </div>
+              <Pager
+                page={page}
+                pages={pages}
+                onPage={goPage}
+                label="Builders pages"
+                className="mt-6"
+              />
             </>
           )}
         </>

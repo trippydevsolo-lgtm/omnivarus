@@ -141,7 +141,7 @@ export function toRow(r: GhRepo, sector: string | null) {
     description: r.description ? r.description.slice(0, 400) : null,
     homepage: r.homepage || null,
     language: r.language,
-    topics: (r.topics ?? []).slice(0, 12),
+    topics: (r.topics ?? []).slice(0, 20),
     license: r.license?.spdx_id ?? null,
     sector,
     stars: r.stargazers_count,

@@ -48,3 +48,11 @@
 - Security policy: own files first, then the owner's public `.github` repo (`orgSecurityPolicy` in `radar.server.ts`, memory cache); results carry `securityPolicyOrg` / `policySource: "org"` and pages name it as the owner-wide default.
 - Live updates (`src/lib/live.ts` pure + tested, `live.server.ts`, `hooks/use-live.ts`): one public Realtime broadcast channel `omnivarus-live`, event `ping`, payload `{ kind, room? }` only. `LiveSync` (root) connects 4 s after load, drops after 2 min hidden, and on a ping invalidates `keysFor(ping)` throttled by `minGap` with jitter. Never put data in a ping or render a ping's contents: the channel is public, so pings are hints to refetch, nothing more. The cron tick broadcasts after each job; client writes call `sendLivePing` after a successful write. Why: the owner wants the app to feel alive without a database change (19 Dec 2026).
 - Home "Build with us" chapter (`components/open-source.tsx`, `lib/open-source.ts` pure + tested) reads the repo's stats and contributors from api.github.com in the visitor's browser, cached 1 h, bots dropped. The first-visit `PrivacyNotice` is a notice, not consent: the site sets no tracking cookies; keep it that way or it must become a real opt-in.
+
+## 19 Dec 2026: Builders full list, adult filter v3, unlinked authors
+
+- Builders momentum ranking (`getAuthors`) aggregates every listed repo with `rankAuthors` in `builders.ts` (one-minute cache, paged 1,000-row reads), not the `trending_authors` RPC capped at 60/100. `adult: true` includes adult repos; flagged repos are always out.
+- Adult filter v3 (`adult.ts`): AGE (promise-style age gates, `dchai.in`) sits outside the word-boundary group. Keep "Node 18+", "(18+)", waifu2x and companion-chat cases unflagged. Mirror changes in a new `is_adult_repo` migration (0021 is v3; it is applied only with the user's approval).
+- `people.ts`: GitHub's `invalid-email-address` login is a placeholder for commits with an unlinked email (Lovable's first template commit). Show it as "Unlinked email"; never count it as a builder.
+- `SwipeRow` no longer swipes: phones stack, `sm+` uses two CSS columns.
+- Ingestion keeps up to 20 topics (GitHub's limit).

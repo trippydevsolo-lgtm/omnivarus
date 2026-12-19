@@ -9,6 +9,7 @@ import {
   type Ext,
 } from "./early";
 import { builderMove } from "./builders";
+import { isRealLogin } from "./people";
 import { runQday } from "./qday.server";
 import {
   LIST_COLS,
@@ -230,7 +231,7 @@ async function evidenceFor(repo: {
     gh<GhCommitLite[]>(`/repos/${fullName}/commits?since=${since}&per_page=100`),
     hackerNews(fullName),
   ]);
-  const valid = (login: string) => /^[A-Za-z0-9-]+$/.test(login);
+  const valid = (login: string) => /^[A-Za-z0-9-]+$/.test(login) && isRealLogin(login);
   const now = Date.now();
 
   // Recent stargazers come from the repo's public activity feed.

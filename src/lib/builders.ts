@@ -175,3 +175,60 @@ export function isListedRepo(repo: {
 }): boolean {
   return !repo.flagged && !isAdult(repo);
 }
+
+export type AuthorRepoRow = {
+  owner: string;
+  name: string;
+  avatar_url: string | null;
+  sector: string | null;
+  stars: number;
+  momentum: number | null;
+};
+
+/** Builders ranked by combined momentum, ties by stars then name: the Builders page's full list. */
+export function rankAuthors(rows: AuthorRepoRow[]) {
+  const by = new Map<
+    string,
+    {
+      owner: string;
+      avatar_url: string | null;
+      repos: number;
+      stars: number;
+      momentum: number;
+      top: AuthorRepoRow;
+    }
+  >();
+  for (const r of rows) {
+    const m = r.momentum ?? 0;
+    const a = by.get(r.owner);
+    if (!a) {
+      by.set(r.owner, {
+        owner: r.owner,
+        avatar_url: r.avatar_url,
+        repos: 1,
+        stars: r.stars,
+        momentum: m,
+        top: r,
+      });
+      continue;
+    }
+    a.repos += 1;
+    a.stars += r.stars;
+    a.momentum += m;
+    if (m > (a.top.momentum ?? 0)) {
+      a.top = r;
+      a.avatar_url = r.avatar_url ?? a.avatar_url;
+    }
+  }
+  return [...by.values()]
+    .map((a) => ({
+      owner: a.owner,
+      avatar_url: a.avatar_url,
+      repos: a.repos,
+      stars: a.stars,
+      momentum: Math.round(a.momentum * 10) / 10,
+      top_repo: a.top.name,
+      top_sector: a.top.sector ?? "Uncatalogued",
+    }))
+    .sort((x, y) => y.momentum - x.momentum || y.stars - x.stars || x.owner.localeCompare(y.owner));
+}

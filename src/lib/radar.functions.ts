@@ -4,6 +4,7 @@ import { z } from "zod";
 import { hitRecord } from "./early";
 import { loadCalls, runSignals } from "./early.server";
 import { loadBuilder } from "./builders.server";
+import { rankAuthors, type AuthorRepoRow } from "./builders";
 import { LIST_COLS, SEED_STEPS, loadRepo, publicDb, runSweep, withSparks } from "./radar.server";
 import { ADULT_FILTER } from "./adult";
 
@@ -262,11 +263,40 @@ export type Author = {
   top_sector: string;
 };
 
-export const getAuthors = createServerFn({ method: "GET" }).handler(async () => {
-  const { data, error } = await publicDb().rpc("trending_authors", { max_rows: 60 });
-  if (error) throw new Error("Authors unavailable");
-  return data as unknown as Author[];
-});
+const authorsCache = new Map<string, { at: number; rows: Author[] }>();
+
+/**
+ * Every builder with a listed repo, ranked by combined momentum. Read straight from the repos
+ * table (not the 100-row `trending_authors` RPC) so the page can list all of them, and so the
+ * adult toggle can bring adult-content builders back. Flagged repos never count. Cached a minute.
+ */
+export const getAuthors = createServerFn({ method: "GET" })
+  .inputValidator((d) => z.object({ adult: z.boolean().default(false) }).parse(d ?? {}))
+  .handler(async ({ data }) => {
+    const key = data.adult ? "adult" : "listed";
+    const hit = authorsCache.get(key);
+    if (hit && Date.now() - hit.at < 60_000) return hit.rows;
+    const db = publicDb();
+    const rows: AuthorRepoRow[] = [];
+    for (let from = 0; from < 20_000; from += 1000) {
+      let q = db
+        .from("repos")
+        .select("owner, name, avatar_url, sector, stars, momentum, full_name, description, topics")
+        .eq("flagged", false);
+      if (!data.adult)
+        q = q
+          .not("full_name", "imatch", ADULT_FILTER.name)
+          .or(ADULT_FILTER.description)
+          .not("topics", "ov", ADULT_FILTER.topics);
+      const page = await q.order("id").range(from, from + 999);
+      if (page.error) throw new Error("Authors unavailable");
+      rows.push(...((page.data ?? []) as AuthorRepoRow[]));
+      if ((page.data ?? []).length < 1000) break;
+    }
+    const ranked = rankAuthors(rows);
+    authorsCache.set(key, { at: Date.now(), rows: ranked });
+    return ranked;
+  });
 
 export type SectorBreakdown = {
   repos: number;
