@@ -5,6 +5,11 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-19",
+    title: "Clearer page titles, a repository analytics explainer and a tidier sitemap",
+    body: "The Screener and Compare pages now carry fuller headings: GitHub Repository Screener and Compare GitHub Repositories. A new page, GitHub repository analytics, explains in plain words what Omnivarus measures on a public repository, how growth is worked out and what the numbers do not tell you; it is linked from the footer. The sitemap and the RSS feeds now always list the public address, never a preview one.",
+  },
+  {
+    date: "2026-12-19",
     title: "Roadmap brought up to date",
     body: "The Roadmap now lists what is already live: the Screener, dossiers and Compare, Builders and the Builder graph, the Q-Day clock, scanner and leaderboard, the security evidence panels, the watchlist, community rooms, the adult-content filter, live updates and the installable app, the contributor kit and the clearer page layout. The malware guard and hourly readings are marked Shipped now that both are confirmed running on real data. The speed pass and translations are In progress. Screen readers now hear names that match the visible text on the compare, sort, page and room buttons.",
   },

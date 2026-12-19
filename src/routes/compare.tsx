@@ -583,7 +583,7 @@ function Compare() {
           </Breadcrumbs>
         }
         label="Head-to-head"
-        title="Compare"
+        title="Compare GitHub Repositories"
         intro="Put up to four public repositories side by side. The single best measured value wins each row; ties and estimates win nothing."
       />
 

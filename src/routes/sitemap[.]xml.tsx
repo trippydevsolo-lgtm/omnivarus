@@ -21,6 +21,7 @@ const PAGES = [
   "/roadmap",
   "/changelog",
   "/docs",
+  "/github-repository-analytics",
   "/terms",
   "/privacy",
   "/cookies",

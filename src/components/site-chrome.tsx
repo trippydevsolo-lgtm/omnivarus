@@ -357,6 +357,7 @@ const FOOTER: { title: string; links: FooterLink[] }[] = [
     title: "Learn",
     links: [
       { label: "Methodology", to: "/docs" },
+      { label: "Repository analytics explained", to: "/github-repository-analytics" },
       { label: "Roadmap", to: "/roadmap" },
       { label: "Changelog", to: "/changelog" },
       { label: "Suggest a feature", to: "/roadmap", hash: "community" },

@@ -229,7 +229,7 @@ function Screener() {
     <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
       <PageHeader
         label="Every repo on the radar"
-        title="Screener"
+        title="GitHub Repository Screener"
         intro="Search, filter and rank the whole catalogue by momentum, velocity, stars or age."
       />
 

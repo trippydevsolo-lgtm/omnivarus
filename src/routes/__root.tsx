@@ -93,6 +93,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      // Proves ownership of the site to Google Search Console. Keep it: removing it unverifies the site.
+      {
+        name: "google-site-verification",
+        content: "ANlr8DWA9UZ4EJkKSjjnwsIGS2L4gxiwvMBOLtj2DkQ",
+      },
       { title: "Omnivarus — the intelligence behind what's next" },
       {
         name: "description",

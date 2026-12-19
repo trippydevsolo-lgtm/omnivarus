@@ -5,7 +5,11 @@ export const xmlEsc = (s: string) =>
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[c]!,
   );
 
-export const originOf = (request: Request) => new URL(request.url).origin;
+// The public address. Sitemap and feed links always use it, whichever host served the request,
+// so a preview or draft address never ends up in front of a search engine.
+export const SITE_ORIGIN = "https://repo-radar-discovery.lovable.app";
+
+export const originOf = (_request: Request) => SITE_ORIGIN;
 
 export const repoPath = (fullName: string) =>
   `/repo/${fullName.split("/").map(encodeURIComponent).join("/")}`;

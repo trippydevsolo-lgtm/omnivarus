@@ -86,3 +86,7 @@
 - [x] E. Landing: header made the page scroll sideways in windows narrower than about 383px; fixed and checked from 280px to 1920px
 - [ ] Voting from the Screener menu while signed in was not exercised in a browser (signed-out state was)
 - [ ] At 240px wide one small number still pokes 6px past the edge on the landing page
+
+## Search setup (19 Dec)
+- [x] SEO fixes: fuller Screener and Compare headings, repository analytics explainer page, sitemap on the public address
+- [ ] Google Search Console: verify the published site and submit its sitemap (needs a publish the owner approves)
