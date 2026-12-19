@@ -204,6 +204,13 @@ export const PHASES: Phase[] = [
         status: "planned",
       },
       {
+        id: "github-sign-in",
+        title: "GitHub sign-in",
+        text: "Sign in with your GitHub account as well as Google. Today sign-in is Google only.",
+        match: ["github sign in", "github sign-in", "github login", "sign in with github", "login with github"],
+        status: "planned",
+      },
+      {
         id: "owner-verification",
         title: "Owner verification",
         text: "Repo owners prove ownership with GitHub sign-in and see their full findings.",
@@ -211,8 +218,6 @@ export const PHASES: Phase[] = [
           "owner verification",
           "verify owner",
           "verified owner",
-          "github sign in",
-          "github login",
           "claim repo",
         ],
         status: "planned",
