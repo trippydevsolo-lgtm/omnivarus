@@ -5,6 +5,11 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-19",
+    title: "Legal pages name who runs Omnivarus",
+    body: "Every legal page now says Omnivarus is run by MA AMOD, in South Africa. The Terms say they are governed by South African law, while keeping any rights your own country's law gives you, and the Privacy policy names MA AMOD as the responsible party under POPIA. That finishes Phase 1 of the Roadmap.",
+  },
+  {
+    date: "2026-12-19",
     title: "Link preview pictures for dossiers and Called it",
     body: "Share a dossier or the Called it page in Discord, X, WhatsApp or Slack and it now shows a picture: a dossier shows the repo, its description, momentum, stars, 24-hour growth and language, and Called it shows the calls logged and the 7-day and 30-day hit rates. The pictures use only stored, measured readings: no measured growth reads Warming up, and an ungraded hit rate reads Pending. Apps keep their own copy, so an older share can show older numbers.",
   },

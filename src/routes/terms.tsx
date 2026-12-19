@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { LegalPage, legalHead } from "@/components/legal";
+import { LEGAL_COUNTRY, LEGAL_OPERATOR, LegalPage, legalHead } from "@/components/legal";
 
 export const Route = createFileRoute("/terms")({
   head: () =>
@@ -65,6 +65,12 @@ function Terms() {
           heading: "No warranty",
           body: [
             "Omnivarus is provided as it is, without any promise that it is accurate, complete, available or fit for a particular purpose. To the extent the law allows, Omnivarus is not liable for losses that come from using the site or relying on what it shows.",
+          ],
+        },
+        {
+          heading: "Who runs Omnivarus and which law applies",
+          body: [
+            `Omnivarus is run by ${LEGAL_OPERATOR}, in ${LEGAL_COUNTRY}. These terms are governed by the laws of the Republic of South Africa, and the South African courts deal with any dispute about them. If the law where you live gives you rights that an agreement can't take away, you keep those rights.`,
           ],
         },
         {

@@ -5,6 +5,9 @@ import { Breadcrumbs, PageHeader } from "@/components/kit";
 
 export const LEGAL_UPDATED = "19 December 2026";
 export const LEGAL_EMAIL = "trippydevsolo@gmail.com";
+/** Who runs Omnivarus, exactly as the operator gave it. Change both with the Terms and changelog. */
+export const LEGAL_OPERATOR = "MA AMOD";
+export const LEGAL_COUNTRY = "South Africa";
 const A = "text-signal underline underline-offset-4";
 
 /** One layout for Terms, Privacy, Cookies and the Disclaimer. */
@@ -63,6 +66,9 @@ export function LegalPage({
           ))}
           <section>
             <h2 className="font-display text-xl font-bold">Contact</h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Omnivarus is run by {LEGAL_OPERATOR}, in {LEGAL_COUNTRY}.
+            </p>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               Questions, data requests and reports:{" "}
               <a href={`mailto:${LEGAL_EMAIL}`} className={A}>

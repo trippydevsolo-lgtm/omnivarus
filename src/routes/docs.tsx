@@ -487,7 +487,7 @@ const SECTIONS: {
     id: "legal",
     title: "Not advice, not an audit",
     body: [
-      "Signals are not investment, hiring or technical advice, and scans are not security audits. Omnivarus is not affiliated with GitHub. The Terms, Privacy policy, Cookie policy and Disclaimer are linked in the footer of every page.",
+      "Signals are not investment, hiring or technical advice, and scans are not security audits. Omnivarus is not affiliated with GitHub. The Terms, Privacy policy, Cookie policy and Disclaimer are linked in the footer of every page. Omnivarus is run by MA AMOD in South Africa, and the Terms are governed by South African law.",
     ],
   },
 ];

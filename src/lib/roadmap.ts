@@ -170,9 +170,9 @@ export const PHASES: Phase[] = [
       {
         id: "legal-details",
         title: "Legal details",
-        text: "Terms, Privacy, Cookies and Disclaimer are live; the operator name and governing law are planned.",
+        text: "Terms, Privacy, Cookies and Disclaimer are live, naming the operator (MA AMOD) and South African law.",
         match: ["legal pages", "terms privacy", "governing law", "imprint"],
-        status: "planned",
+        status: "shipped",
       },
     ],
   },

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { LegalPage, legalHead } from "@/components/legal";
+import { LEGAL_COUNTRY, LEGAL_OPERATOR, LegalPage, legalHead } from "@/components/legal";
 
 export const Route = createFileRoute("/privacy")({
   head: () =>
@@ -19,6 +19,12 @@ function Privacy() {
       title="Privacy policy"
       intro="Omnivarus can be browsed without an account. This page says what is collected when you visit, and what is stored when you sign in."
       sections={[
+        {
+          heading: "Who is responsible for your data",
+          body: [
+            `Omnivarus is run by ${LEGAL_OPERATOR}, in ${LEGAL_COUNTRY}, who decides how the personal information described here is used. That makes ${LEGAL_OPERATOR} the responsible party under South Africa's Protection of Personal Information Act (POPIA).`,
+          ],
+        },
         {
           heading: "If you only browse",
           body: [
