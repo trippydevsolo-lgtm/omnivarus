@@ -21,9 +21,10 @@ export function RecentStrip({ className }: { className?: string }) {
               key={n}
               to="/repo/$owner/$name"
               params={{ owner, name }}
-              className="chip max-w-[16rem] truncate font-mono normal-case"
+              title={n}
+              className="chip max-w-[16rem] justify-start font-mono normal-case"
             >
-              {n}
+              <span className="min-w-0 truncate">{n}</span>
             </Link>
           );
         })}

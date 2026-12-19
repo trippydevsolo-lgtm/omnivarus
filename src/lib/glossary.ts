@@ -67,7 +67,7 @@ export const GLOSSARY = {
   },
   pqScore: {
     title: "Post-quantum readiness",
-    body: "A 0–100 score. Points come off for RSA and elliptic-curve use that a future quantum computer could break, and go on for ML-KEM and ML-DSA support. It is name-based triage, not an audit.",
+    body: "A 0–100 score. Points come off for RSA and elliptic-curve use that a future quantum computer could break, and go on for ML-KEM and ML-DSA support. With no post-quantum algorithm or library found, the score cannot go above 50 (Not ready). It is name-based triage, not an audit.",
     anchor: "post-quantum",
   },
   avgMomentum: {

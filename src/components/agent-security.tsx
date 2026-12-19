@@ -87,7 +87,12 @@ export function AgentSecurityPanel({ owner, name }: { owner: string; name: strin
             />
           </TileGrid>
           <p className="label-mono mt-3 text-muted-foreground">
-            Security policy (SECURITY.md): {data.result.securityPolicy ? "Present" : "Not found"}
+            Security policy (SECURITY.md):{" "}
+            {data.result.policySource === "org"
+              ? `Present, as the owner-wide default in ${owner}/.github`
+              : data.result.securityPolicy
+                ? "Present"
+                : "Not found"}
           </p>
           {data.result.frameworks.length > 1 ? (
             <p className="mt-1 text-xs text-muted-foreground">

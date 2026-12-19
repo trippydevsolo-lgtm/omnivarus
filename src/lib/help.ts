@@ -217,6 +217,30 @@ export const FAQ: HelpEntry[] = [
     anchor: "faq",
     pages: [],
   },
+  {
+    q: "Why does a repo with RSA and no post-quantum crypto score 50, not higher?",
+    a: "A scan that finds no ML-KEM or ML-DSA in the code and no post-quantum library in the dependencies is capped at 50, which reads Not ready. Before 19 Dec 2026 a repo with only one classical family could score 80 and read PQC-ready; that was wrong and older reports were corrected.",
+    anchor: "post-quantum",
+    pages: ["/scanner", "/qday"],
+  },
+  {
+    q: "How old can a scanner report be?",
+    a: "A report stays on file until the repo is scanned again, so it can be days old; its date and age are shown on it. A signed-in visitor can rescan once it is 24 hours old. Only the libraries on the Q-Day leaderboard are rescanned automatically.",
+    anchor: "post-quantum",
+    pages: ["/scanner"],
+  },
+  {
+    q: "What happens when a repo is moved or renamed on GitHub?",
+    a: "Omnivarus follows it. The hourly reading picks up the new name, the old address forwards to the dossier under the new name, and a watchlist entry saved under the old name is updated. A rename is only noticed once GitHub reports it, so it can take up to an hour.",
+    anchor: "moved-repos",
+    pages: ["/repo", "/watchlist"],
+  },
+  {
+    q: 'What does "Custom" license mean?',
+    a: "The repo has a license file, but GitHub cannot match it to a standard license. It may be the project's own terms, several licenses in one file, or a standard license with extra text. Omnivarus cannot tell which, so read the file. Unspecified is different: no license file was found.",
+    anchor: "licenses",
+    pages: ["/repo", "/compare"],
+  },
 ];
 
 export type HelpResult = {
@@ -271,6 +295,11 @@ const SYNONYMS: Record<string, string[]> = {
   request: ["suggestion", "roadmap"],
   follower: ["followers", "follows"],
   private: ["private"],
+  renamed: ["moved"],
+  rename: ["moved"],
+  transferred: ["moved"],
+  licence: ["license"],
+  noassertion: ["custom", "license"],
   ai: ["ai", "chatbot"],
   bot: ["chatbot", "ai"],
 };
@@ -321,12 +350,25 @@ const ANSWERS: HelpResult[] = FAQ.map((e) => ({
   anchor: e.anchor,
 }));
 
+const ALL: HelpResult[] = [...ANSWERS, ...TERMS];
+
+/**
+ * Words found in more than a quarter of all entries ("repo", "score") say little about what was
+ * asked, so they are dropped from the question whenever a rarer word is left. This keeps
+ * "why is my repo not breakout" on the Breakout rule instead of on any answer about repos.
+ */
+function specific(query: string[]): string[] {
+  const rare = query.filter(
+    (t) => ALL.filter((r) => scoreText([t], r.title, r.body) > 0).length <= ALL.length / 4,
+  );
+  return rare.length > 0 ? rare : query;
+}
+
 /** Best matches first; empty when nothing shares a word with the question. */
 export function searchHelp(query: string, limit = 6): HelpResult[] {
-  const q = expand(query);
+  const q = specific(expand(query));
   if (q.length === 0) return [];
-  return [...ANSWERS, ...TERMS]
-    .map((r, i) => ({ r, i, s: scoreText(q, r.title, r.body) }))
+  return ALL.map((r, i) => ({ r, i, s: scoreText(q, r.title, r.body) }))
     .filter((x) => x.s > 0)
     .sort((a, b) => b.s - a.s || a.i - b.i)
     .slice(0, limit)

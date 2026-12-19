@@ -49,6 +49,7 @@ type GqlRepo = {
   pushedAt: string | null;
   isArchived: boolean;
   isPrivate: boolean;
+  nameWithOwner?: string;
 };
 
 /** The hourly readings are split into this many parts, one scheduled call each, so every call finishes in seconds. */
@@ -72,12 +73,14 @@ export async function refreshReadings(part: number, minGapSeconds = 50 * 60): Pr
   const chunks: (typeof repos)[] = [];
   for (let i = 0; i < repos.length; i += 100) chunks.push(repos.slice(i, i + 100));
   const wentPrivate: number[] = [];
+  // GitHub answers under the current name when a repo moved or was renamed.
+  const renamed: { id: number; full_name: string }[] = [];
   const counts = (
     await pooled(chunks, 10, async (chunk) => {
       const query = `{ ${chunk
         .map(
           (r, i) =>
-            `r${i}: repository(owner: ${JSON.stringify(r.owner)}, name: ${JSON.stringify(r.name)}) { databaseId stargazerCount forkCount pushedAt isArchived isPrivate }`,
+            `r${i}: repository(owner: ${JSON.stringify(r.owner)}, name: ${JSON.stringify(r.name)}) { databaseId nameWithOwner stargazerCount forkCount pushedAt isArchived isPrivate }`,
         )
         .join(" ")} }`;
       const res = await gh<{ data: Record<string, GqlRepo | null> | null }>("/graphql", { query });
@@ -88,6 +91,13 @@ export async function refreshReadings(part: number, minGapSeconds = 50 * 60): Pr
           wentPrivate.push(r.id);
           return [];
         }
+        if (
+          g &&
+          g.databaseId === r.id &&
+          g.nameWithOwner &&
+          g.nameWithOwner !== `${r.owner}/${r.name}`
+        )
+          renamed.push({ id: r.id, full_name: g.nameWithOwner });
         // A different id under the same name is a recreated repo; the next sector sweep sorts that out.
         return g && g.databaseId === r.id
           ? [
@@ -104,6 +114,12 @@ export async function refreshReadings(part: number, minGapSeconds = 50 * 60): Pr
     })
   ).flat();
   await removeRepos(wentPrivate);
+  if (renamed.length > 0) {
+    const { error: renameError } = await db.rpc("rename_repos", {
+      payload: renamed as unknown as Json,
+    });
+    if (renameError) console.error("Renaming moved repos failed", renameError.message);
+  }
   if (counts.length === 0) return 0;
   const { data, error } = await db.rpc("ingest_counts", { payload: counts as unknown as Json });
   if (error) console.error("Readings refresh failed", error.message);

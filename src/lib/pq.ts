@@ -333,11 +333,15 @@ export type ScanResult = {
 
 export type PqGrade = "PQC-ready" | "In transition" | "Not ready" | "No public-key crypto detected";
 
+/** With no post-quantum algorithm in code and no post-quantum dependency, a score cannot go above this ("Not ready"). */
+export const NO_PQC_CAP = 50;
+
 /**
  * Readiness score, 0-100, or null when no public-key cryptography was found.
  * Starts at 100; −20 per quantum-vulnerable family seen in code; −5 per classical-only crypto
  * dependency (max −20); +25 for ML-KEM in code; +25 for ML-DSA / SLH-DSA in code; +10 per
- * post-quantum dependency (max +20).
+ * post-quantum dependency (max +20). Without any post-quantum evidence the result is capped at
+ * NO_PQC_CAP, so classical crypto alone never reads as ready.
  */
 export function pqScore(r: Pick<ScanResult, "families" | "pqc" | "deps">): number | null {
   const vulnerableFamilies = r.families.filter((f) => f.hits > 0).length;
@@ -351,7 +355,40 @@ export function pqScore(r: Pick<ScanResult, "families" | "pqc" | "deps">): numbe
     Math.min(20, 5 * classicalDeps) +
     25 * pqcFamilies +
     Math.min(20, 10 * pqcDeps);
-  return Math.max(0, Math.min(100, score));
+  const cap = pqcFamilies + pqcDeps === 0 ? NO_PQC_CAP : 100;
+  return Math.max(0, Math.min(cap, score));
+}
+
+/**
+ * The score for a stored report, worked out again from its findings so a report saved under an
+ * older rule reads the same as a new one. Falls back to the saved number if the findings are unreadable.
+ */
+export function storedScore(result: unknown, saved: number | null): number | null {
+  const r = result as Partial<ScanResult> | null | undefined;
+  if (!r || !Array.isArray(r.families) || !Array.isArray(r.pqc) || !Array.isArray(r.deps?.crypto))
+    return saved;
+  return pqScore({ families: r.families, pqc: r.pqc, deps: r.deps });
+}
+
+/** Signed-in visitors can replace a report once it is this old. Reports are not deleted. */
+export const RESCAN_AFTER_HOURS = 24;
+
+/** How old a report is, in plain words, and whether it is past the rescan age. */
+export function scanAge(scannedAt: string, now: number): { label: string; stale: boolean } {
+  const hours = Math.max(0, Math.floor((now - new Date(scannedAt).getTime()) / 3_600_000));
+  const days = Math.floor(hours / 24);
+  const label =
+    hours < 1
+      ? "under an hour ago"
+      : hours < 24
+        ? `${hours} ${hours === 1 ? "hour" : "hours"} ago`
+        : `${days} ${days === 1 ? "day" : "days"} ago`;
+  return { label, stale: hours >= RESCAN_AFTER_HOURS };
+}
+
+/** "today", "1 day ago", "12 days ago". */
+export function daysAgoLabel(days: number): string {
+  return days <= 0 ? "today" : `${days} ${days === 1 ? "day" : "days"} ago`;
 }
 
 export function pqGrade(score: number | null): PqGrade {

@@ -1,5 +1,5 @@
 import { agentSecurity, type AgentSec } from "./agentsec";
-import { gh } from "./radar.server";
+import { gh, orgSecurityPolicy } from "./radar.server";
 
 // Read live from GitHub when a dossier opens; kept in memory for six hours, never stored in the database.
 const TTL_MS = 6 * 60 * 60 * 1000;
@@ -29,6 +29,8 @@ export type RepoEvidence = {
   readme: string | null;
   topics: string[];
   securityPolicy: boolean;
+  /** "repo": a file in this repo. "org": the owner's default in their public `.github` repo. */
+  policySource: "repo" | "org" | null;
 };
 
 const inputs = new Map<string, { at: number; value: Promise<RepoEvidence | null> }>();
@@ -53,6 +55,8 @@ export function readRepoEvidence(owner: string, name: string): Promise<RepoEvide
       gh<unknown>(`${base}/contents/.github/SECURITY.md`),
       gh<unknown>(`${base}/contents/docs/SECURITY.md`),
     ]);
+    const own = Boolean(root || dotGithub || docs);
+    const org = own ? false : await orgSecurityPolicy(owner);
     return {
       purls: sbom
         ? sbom.sbom.packages
@@ -62,7 +66,8 @@ export function readRepoEvidence(owner: string, name: string): Promise<RepoEvide
         : null,
       readme: decode(readme),
       topics: repo.topics ?? [],
-      securityPolicy: Boolean(root || dotGithub || docs),
+      securityPolicy: own || org,
+      policySource: own ? "repo" : org ? "org" : null,
     };
   })();
   if (inputs.size >= MAX) inputs.delete(inputs.keys().next().value as string);

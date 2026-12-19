@@ -332,6 +332,47 @@ export type Database = {
         }
         Relationships: []
       }
+      repo_aliases: {
+        Row: {
+          created_at: string
+          old_name: string
+          repo_id: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          old_name: string
+          repo_id: number
+        }
+        Update: {
+          created_at?: string
+          old_name?: string
+          repo_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "repo_aliases_repo_id_fkey"
+            columns: ["repo_id"]
+            isOneToOne: false
+            referencedRelation: "repos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "repo_aliases_repo_id_fkey"
+            columns: ["repo_id"]
+            isOneToOne: false
+            referencedRelation: "repos_listed"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "repo_aliases_repo_id_fkey"
+            columns: ["repo_id"]
+            isOneToOne: false
+            referencedRelation: "repos_visible"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       repo_builders: {
         Row: {
           commits: number
@@ -1056,6 +1097,7 @@ export type Database = {
         Returns: boolean
       }
       radar_overview: { Args: Record<PropertyKey, never>; Returns: Json }
+      rename_repos: { Args: { payload: Json }; Returns: number }
       repo_public_counts: {
         Args: { names: string[] }
         Returns: {

@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 import { DocsLink, InfoTip, StateBox, T } from "@/components/kit";
 import { SectionLabel } from "@/components/repo-bits";
 import {
@@ -8,7 +10,15 @@ import {
   curveWatch,
   pqcEvidence,
 } from "@/lib/evidence";
-import { migrationGuide, pqGrade, type ScanResult } from "@/lib/pq";
+import {
+  daysAgoLabel,
+  migrationGuide,
+  NO_PQC_CAP,
+  pqGrade,
+  RESCAN_AFTER_HOURS,
+  scanAge,
+  type ScanResult,
+} from "@/lib/pq";
 
 const gradeColour = (score: number | null) =>
   score === null
@@ -60,6 +70,14 @@ export function PqReport({
   const affected = result.vulnerablePackages;
   const evidence = pqcEvidence({ pqc: result.pqc, crypto: result.deps.crypto });
   const curve = curveWatch({ families: result.families, crypto: result.deps.crypto });
+  const capped =
+    score !== null &&
+    !result.pqc.some((f) => f.hits > 0) &&
+    !result.deps.crypto.some((d) => d.kind === "pqc");
+  // The age depends on the clock, so it is added after the page has loaded in the browser.
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => setNow(Date.now()), []);
+  const age = now === null ? null : scanAge(scannedAt, now);
 
   return (
     <div className="space-y-12">
@@ -71,9 +89,22 @@ export function PqReport({
           </p>
           <p className={`num mt-2 text-6xl sm:text-7xl ${gradeColour(score)}`}>{score ?? "—"}</p>
           <p className={`label-mono mt-2 ${gradeColour(score)}`}>{pqGrade(score)}</p>
+          {capped ? (
+            <p className="mt-3 text-xs text-muted-foreground">
+              No post-quantum algorithm or library was found, so the score is capped at {NO_PQC_CAP}
+              : classical crypto alone never reads as ready.
+            </p>
+          ) : null}
           <p className="mt-3 text-xs text-muted-foreground">
-            Scanned {scannedAt.slice(0, 16).replace("T", " ")} UTC. Results are kept for 24 hours.
+            Scanned {scannedAt.slice(0, 16).replace("T", " ")} UTC{age ? ` (${age.label})` : ""}.
+            This report stays on file until the repo is scanned again; a signed-in visitor can
+            rescan once it is {RESCAN_AFTER_HOURS} hours old.
           </p>
+          {age?.stale ? (
+            <p className="label-mono mt-2 text-warn">
+              Older than {RESCAN_AFTER_HOURS} hours: the code may have changed since
+            </p>
+          ) : null}
         </div>
         <dl className="grid grid-cols-1 gap-px bg-border sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2">
           {[...result.families, ...result.pqc].map((f) => {
@@ -305,7 +336,7 @@ export function PqReport({
                 ? "Archived"
                 : result.lastPushDays === null
                   ? "Unknown"
-                  : `${result.lastPushDays} days ago`
+                  : daysAgoLabel(result.lastPushDays)
             }
             tone={
               result.archived || (result.lastPushDays ?? 0) > 365

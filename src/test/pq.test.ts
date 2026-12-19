@@ -10,9 +10,13 @@ import {
 } from "@/lib/dossier";
 import {
   classifyDependency,
+  daysAgoLabel,
   migrationGuide,
+  NO_PQC_CAP,
   pqGrade,
   pqScore,
+  scanAge,
+  storedScore,
   type CodeSignal,
   type CryptoDep,
 } from "@/lib/pq";
@@ -55,18 +59,18 @@ describe("PQC readiness score", () => {
     expect(
       pqScore({
         families: [sig("rsa", 3), sig("ecc", 1), sig("curve25519", 0)],
-        pqc: [],
+        pqc: [sig("mlkem", 1)],
         deps: noDeps,
       }),
-    ).toBe(60);
+    ).toBe(85);
     const five = ["a", "b", "c", "d", "e"].map((n) => dep(n, "vulnerable"));
     expect(
       pqScore({
         families: [sig("rsa", 1)],
-        pqc: [],
+        pqc: [sig("mlkem", 1)],
         deps: { total: 5, available: true, crypto: five },
       }),
-    ).toBe(60);
+    ).toBe(85);
   });
   it("adds 25 each for ML-KEM and ML-DSA support and 10 per PQC dependency, capped at 100", () => {
     expect(
@@ -177,5 +181,61 @@ describe("dossier readings", () => {
     ]);
     expect(anomalies({ ...quiet, forkGain24h: 300 }).map((a) => a.id)).toEqual(["forks-lead"]);
     expect(anomalies({ ...quiet, ageDays: 9 }).map((a) => a.id)).toEqual(["fast-start"]);
+  });
+});
+
+describe("no ready grade without post-quantum evidence", () => {
+  const none = { total: 0, available: true, crypto: [] };
+  const fam = (rsa: number, ecc = 0, c25519 = 0) => [
+    { id: "rsa", label: "RSA", hits: rsa },
+    { id: "ecc", label: "ECC", hits: ecc },
+    { id: "curve25519", label: "Curve25519", hits: c25519 },
+  ];
+  const pqc = (mlkem: number, mldsa: number) => [
+    { id: "mlkem", label: "ML-KEM", hits: mlkem },
+    { id: "mldsa", label: "ML-DSA", hits: mldsa },
+  ];
+
+  it("RSA in 3 files and no ML-KEM or ML-DSA is Not ready (IdentityCop/car-negotiation-skill)", () => {
+    const score = pqScore({ families: fam(3), pqc: pqc(0, 0), deps: none });
+    expect(score).toBe(NO_PQC_CAP);
+    expect(pqGrade(score)).toBe("Not ready");
+  });
+
+  it("a classical-by-default library alone never reads as ready", () => {
+    const dep = classifyDependency("pkg:pypi/cryptography@42.0.0");
+    const score = pqScore({ families: fam(0), pqc: pqc(0, 0), deps: { ...none, crypto: [dep!] } });
+    expect(pqGrade(score)).toBe("Not ready");
+  });
+
+  it("leaves scores with post-quantum evidence as they were", () => {
+    expect(pqScore({ families: fam(5, 5, 5), pqc: pqc(4, 4), deps: none })).toBe(90);
+    expect(pqScore({ families: fam(5, 5, 5), pqc: pqc(0, 0), deps: none })).toBe(40);
+  });
+
+  it("regrades a stored report and keeps the saved number when findings are unreadable", () => {
+    expect(storedScore({ families: fam(3), pqc: pqc(0, 0), deps: none }, 80)).toBe(50);
+    expect(storedScore(null, 80)).toBe(80);
+    expect(storedScore({ families: "x" }, 70)).toBe(70);
+  });
+});
+
+describe("report age wording", () => {
+  const at = "2026-12-16T10:00:00.000Z";
+  const t = (iso: string) => new Date(iso).getTime();
+  it("says how old a report is and marks it after 24 hours", () => {
+    expect(scanAge(at, t("2026-12-16T10:20:00Z"))).toEqual({
+      label: "under an hour ago",
+      stale: false,
+    });
+    expect(scanAge(at, t("2026-12-16T11:30:00Z"))).toEqual({ label: "1 hour ago", stale: false });
+    expect(scanAge(at, t("2026-12-17T09:59:00Z"))).toEqual({ label: "23 hours ago", stale: false });
+    expect(scanAge(at, t("2026-12-17T10:00:00Z"))).toEqual({ label: "1 day ago", stale: true });
+    expect(scanAge(at, t("2026-12-19T13:00:00Z"))).toEqual({ label: "3 days ago", stale: true });
+  });
+  it("never says 1 days ago", () => {
+    expect(daysAgoLabel(0)).toBe("today");
+    expect(daysAgoLabel(1)).toBe("1 day ago");
+    expect(daysAgoLabel(2)).toBe("2 days ago");
   });
 });

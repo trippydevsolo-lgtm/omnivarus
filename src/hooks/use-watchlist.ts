@@ -97,6 +97,28 @@ export function useWatchlist() {
     [user, queryClient],
   );
 
+  /** A saved repo moved or was renamed on GitHub: keep it under its current name. */
+  const rename = useCallback(
+    async (from: string, to: string) => {
+      if (!user) {
+        const current = readLocalWatchlist();
+        if (!current.includes(from)) return;
+        const next = current.includes(to)
+          ? current.filter((n) => n !== from)
+          : current.map((n) => (n === from ? to : n));
+        writeLocal(next);
+        return;
+      }
+      const { error } = await supabase
+        .from("watchlist_items")
+        .upsert({ user_id: user.id, full_name: to }, { ignoreDuplicates: true });
+      if (error) return;
+      await supabase.from("watchlist_items").delete().eq("user_id", user.id).eq("full_name", from);
+      await queryClient.invalidateQueries({ queryKey: watchlistKey(user.id) });
+    },
+    [user, queryClient],
+  );
+
   /** Import: adds names not saved yet, never removes. On a device, keeps at most 60. */
   const addMany = useCallback(
     async (names: string[]) => {
@@ -126,6 +148,7 @@ export function useWatchlist() {
     list,
     toggle,
     addMany,
+    rename,
     synced: user !== null,
     loading: user !== null && remote.isPending,
   };

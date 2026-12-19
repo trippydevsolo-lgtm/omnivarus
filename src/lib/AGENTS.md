@@ -28,6 +28,7 @@
 - Scorecard previous names (`previousNameCandidates` + `previousNames` in `scorecard.server.ts`): tried only after a 404 for the current name, at most three, each confirmed by GitHub redirecting to the same repo id; the result carries `filedUnder` and the panel must show it.
 
 ## Motion
+
 - Use the tokens in `src/styles.css`: `--ease-out`, `--dur-fast` (150ms), `--dur-base` (240ms).
 - Motion explains a change (opened, moved, arrived). Loops only for live things (radar sweep, top-5 blips, live dots).
 - Every animation must stop under `prefers-reduced-motion: reduce`; JS smooth scrolling must check it too (see BackToTop).
@@ -39,3 +40,7 @@
 - Identity and passkeys evidence (`src/lib/passkeys.ts` pure + tested, `passkeys.server.ts`, `passkeys.functions.ts`, panel `src/components/identity-passkeys.tsx` beside AI and agent security). It shares `readRepoEvidence` in `agentsec.server.ts` (one GitHub read per repo for both panels, 6-hour memory cache). No database table, never feeds a score; Verified and Adopted are never set. Changing `PASSKEY_METHODS` is a METHOD change.
 - Screener pulse (`src/lib/pulse.ts`, `components/repo-pulse.tsx`): reads `repo_public_counts` from the browser for the page's rows; the `watched` sort goes through the `screener_most_watched` SQL function (ids and totals only). Display and ordering only, never an input to signals (`src/test/pulse.test.ts`).
 - `getOverview` reuses its result for 20 seconds per worker (`OVERVIEW_TTL_MS`). Landing chapters use `content-visibility: auto` (styles.css); keep `section[data-chapter]` free of content that must paint outside its box.
+- Moved repos: `repo_aliases` (old lowercase name -> repo id) is filled by the `repos_renamed` trigger whenever `repos.full_name` changes (it also moves the scan name, watchlist rows, votes and the discussion room) and by `loadRepo` when GitHub redirects a requested name. `refreshReadings` asks GraphQL for `nameWithOwner` and calls `rename_repos`. `loadRepo`, `readScan` and `getReposByNames` (`savedAs`) resolve old names through it; the dossier route redirects to the current name. `calls` rows keep the name at call time. Docs anchor `moved-repos`.
+- `pqScore` caps at `NO_PQC_CAP` (50) when no PQC family and no `kind: "pqc"` dependency is found; every read of a stored scan goes through `storedScore` so old rows follow the current rule. Reports are never deleted: `RESCAN_AFTER_HOURS` is only when a rescan is allowed, and pages must say so (`scanAge`).
+- License tiers: `NOASSERTION` is `Custom` (file exists, not a standard license), null is `Unspecified`; show `licenseLabel` / `licenseShort`, never the raw value.
+- Security policy: own files first, then the owner's public `.github` repo (`orgSecurityPolicy` in `radar.server.ts`, memory cache); results carry `securityPolicyOrg` / `policySource: "org"` and pages name it as the owner-wide default.

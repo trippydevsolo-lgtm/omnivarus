@@ -220,6 +220,8 @@ export type AgentSecInput = {
   readme: string | null;
   topics: string[];
   securityPolicy: boolean;
+  /** Where the policy was found: this repo, or the owner's default in their `.github` repo. */
+  policySource?: "repo" | "org" | null;
 };
 
 export type SafeguardView = {
@@ -237,6 +239,7 @@ export type AgentSec = {
   depsAvailable: boolean;
   readmeRead: boolean;
   securityPolicy: boolean;
+  policySource: "repo" | "org" | null;
   safeguards: SafeguardView[];
   /** Always false until an independent test source exists. */
   verified: false;
@@ -292,6 +295,7 @@ export function agentSecurity(input: AgentSecInput): AgentSec {
     depsAvailable: input.purls !== null,
     readmeRead: input.readme !== null,
     securityPolicy: input.securityPolicy,
+    policySource: input.securityPolicy ? (input.policySource ?? "repo") : null,
     safeguards,
     verified: false,
   };

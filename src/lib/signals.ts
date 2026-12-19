@@ -1,13 +1,19 @@
 // Pure rules shared by pages and tests: license tiers, signal labels and number formatting.
 
 export type LicenseTier =
-  "Permissive" | "Weak copyleft" | "Strong copyleft" | "Source-available" | "Unspecified";
+  | "Permissive"
+  | "Weak copyleft"
+  | "Strong copyleft"
+  | "Source-available"
+  | "Custom"
+  | "Unspecified";
 
 export const LICENSE_TIERS: readonly LicenseTier[] = [
   "Permissive",
   "Weak copyleft",
   "Strong copyleft",
   "Source-available",
+  "Custom",
   "Unspecified",
 ];
 
@@ -17,9 +23,14 @@ const WEAK = /^(LGPL-.*|MPL-.*|EPL-.*|CDDL-.*)$/i;
 const STRONG = /^(GPL-.*|AGPL-.*|OSL-.*|EUPL-.*)$/i;
 const SOURCE_AVAILABLE = /^(BUSL-.*|SSPL-.*|Elastic-.*|PolyForm-.*)$/i;
 
-/** First-pass grouping of a declared SPDX identifier. Not legal advice. */
+/**
+ * First-pass grouping of a declared SPDX identifier. Not legal advice.
+ * Custom: a license file exists but GitHub cannot match it to a standard license (it answers
+ * NOASSERTION). Unspecified: no license file, or a standard license outside the groups here.
+ */
 export function licenseTier(spdx: string | null | undefined): LicenseTier {
   if (!spdx) return "Unspecified";
+  if (spdx === "NOASSERTION") return "Custom";
   if (PERMISSIVE.test(spdx)) return "Permissive";
   if (WEAK.test(spdx)) return "Weak copyleft";
   if (STRONG.test(spdx)) return "Strong copyleft";
@@ -30,8 +41,14 @@ export function licenseTier(spdx: string | null | undefined): LicenseTier {
 /** Plain words for a declared license. NOASSERTION is GitHub's answer when a license file exists but matches no standard license. */
 export function licenseLabel(spdx: string | null | undefined): string {
   if (!spdx) return "No license file found";
-  if (spdx === "NOASSERTION") return "License file not recognised by GitHub";
+  if (spdx === "NOASSERTION") return "Custom license: not a standard one GitHub can name";
   return `Declared license: ${spdx}`;
+}
+
+/** The short form for tables and tiles: the SPDX id, "Custom", or "None found". Never the raw NOASSERTION. */
+export function licenseShort(spdx: string | null | undefined): string {
+  if (!spdx) return "None found";
+  return spdx === "NOASSERTION" ? "Custom" : spdx;
 }
 
 /** momentum = 3·v_1h + 1.5·v_24h + 0.5·v_7d (the database computes the stored value the same way). */

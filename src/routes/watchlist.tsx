@@ -1,4 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
+import { useEffect } from "react";
+import { toast } from "sonner";
 import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
 
 import { FollowButton } from "@/components/follow-button";
@@ -30,13 +32,23 @@ export const Route = createFileRoute("/watchlist")({
 
 function Watchlist() {
   const hydrated = useHydrated();
-  const { list, synced, loading } = useWatchlist();
+  const { list, synced, loading, rename } = useWatchlist();
   const follows = useFollows();
   const sorted = [...list].sort();
   const { data, isPending } = useQuery({
     ...namesQuery(sorted),
     enabled: hydrated && sorted.length > 0,
   });
+  // A saved repo that moved or was renamed on GitHub is kept under its current name.
+  const moved = (data ?? []).flatMap((r) => r.savedAs.map((from) => ({ from, to: r.full_name })));
+  const movedKey = moved.map((m) => `${m.from}>${m.to}`).join("|");
+  useEffect(() => {
+    for (const m of moved) {
+      void rename(m.from, m.to);
+      toast(`${m.from} moved on GitHub and is now ${m.to}. Your watchlist was updated.`);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once per set of moved names
+  }, [movedKey]);
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
@@ -104,7 +116,12 @@ function Watchlist() {
             ))}
             {sorted
               .filter(
-                (n) => !(data ?? []).some((r) => r.full_name.toLowerCase() === n.toLowerCase()),
+                (n) =>
+                  !(data ?? []).some(
+                    (r) =>
+                      r.full_name.toLowerCase() === n.toLowerCase() ||
+                      r.savedAs.some((s) => s.toLowerCase() === n.toLowerCase()),
+                  ),
               )
               .map((n) => (
                 <div

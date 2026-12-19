@@ -219,6 +219,13 @@ function ScannerPage() {
         <div className="mt-12">
           {scan ? (
             <>
+              {scan.fullName.toLowerCase() !== `${target.owner}/${target.name}`.toLowerCase() ? (
+                <p className="mb-4 text-sm text-muted-foreground">
+                  {target.owner}/{target.name} moved on GitHub and is now{" "}
+                  <span className="font-mono text-foreground">{scan.fullName}</span>. This is its
+                  report. <DocsLink to="moved-repos" />
+                </p>
+              ) : null}
               <PqReport
                 fullName={scan.fullName}
                 score={scan.score}
@@ -238,7 +245,11 @@ function ScannerPage() {
                   >
                     {start.isPending ? "Scanning…" : "Scan again"}
                   </button>
-                ) : null}
+                ) : (
+                  <Link to="/auth" className="btn-ghost">
+                    Sign in to scan again
+                  </Link>
+                )}
               </div>
               <ScanTimer running={start.isPending} />
               {scanError ? (
@@ -311,7 +322,9 @@ function ScannerPage() {
                 >
                   <span className="min-w-0">
                     <span className="block truncate font-mono text-sm">{r.full_name}</span>
-                    <span className="label-mono text-muted-foreground">{pqGrade(r.score)}</span>
+                    <span className="label-mono text-muted-foreground">
+                      {pqGrade(r.score)} · scanned {r.scanned_at.slice(0, 10)}
+                    </span>
                   </span>
                   <span
                     className={`num text-2xl ${r.score === null ? "text-muted-foreground" : r.score >= 80 ? "text-signal" : r.score >= 55 ? "text-warn" : "text-hot"}`}

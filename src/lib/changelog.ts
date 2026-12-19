@@ -5,6 +5,16 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-19",
+    title: "Moved and renamed repos are followed",
+    body: "When a repo is renamed or moved on GitHub, Omnivarus now picks up the new name at the next hourly reading. The old dossier address forwards to the new one, the dossier says what the repo was formerly called, scanner links with the old name open the same report, and watchlist entries saved under the old name are updated. facebook/react now leads to react/react, and the Omnivarus repo's old name leads to trippydevsolo-lgtm/omnivarus.",
+  },
+  {
+    date: "2026-12-19",
+    title: "Scanner reports show their age",
+    body: "A scanner report used to say it was kept for 24 hours, which was wrong: a report stays on file until the repo is scanned again. Reports now show how old they are, are marked once they are older than 24 hours, and the Latest reports list shows each scan date. Small fixes: the Recently viewed chips no longer cut off the start of a name, Quick answers puts the Breakout rule first when you ask why a repo is not Breakout, and the scanner says 1 day ago, not 1 days ago.",
+  },
+  {
+    date: "2026-12-19",
     title: "Screener: watch counts, signal chips and a Most watched sort",
     body: "Every Screener row and card now shows Watched by N (signed-in members with the repo on their watchlist), its top community signals from the last 7 days, and a Vote button that opens all five signals. A new Most watched sort orders the list by that count, and desktop now has a Sort menu with a direction button in both list and grid view. Totals only: nobody can see who watched or voted. It all works signed out, except voting.",
   },
@@ -206,6 +216,21 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 ];
 
 export const METHOD_CHANGES: ChangeEntry[] = [
+  {
+    date: "2026-12-19",
+    title: "Post-quantum score: no ready grade without post-quantum evidence",
+    body: "A scan that finds no ML-KEM or ML-DSA in the code and no post-quantum library among the dependencies is now capped at 50 (Not ready). Before, a repo with RSA only and nothing post-quantum scored 80 and read PQC-ready. 25 stored reports were lowered to 50, and stored reports are graded with the current rule whenever they are shown. The other points and the 80 and 55 grade lines are unchanged.",
+  },
+  {
+    date: "2026-12-19",
+    title: "License tiers: Custom is separate from Unspecified",
+    body: "A repo with a license file GitHub cannot match to a standard license (reported as Other / NOASSERTION, as for Bun and Node.js) now reads Custom instead of Unspecified. Unspecified is kept for repos with no license file found. Omnivarus does not read the file, so Custom says nothing about how permissive the terms are.",
+  },
+  {
+    date: "2026-12-19",
+    title: "Security policy: owner-wide defaults count",
+    body: "When a repo has no SECURITY.md of its own, Omnivarus now also checks the owner's public .github repository, where GitHub keeps one default policy for all of an owner's repos. The dossier, the AI and agent security panel and scanner reports say Present for these and name it as the owner-wide default. Only the file's existence is checked.",
+  },
   {
     date: "2026-12-19",
     title: "Identity and passkeys: evidence rules",

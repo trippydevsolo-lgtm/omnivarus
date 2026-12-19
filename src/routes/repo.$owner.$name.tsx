@@ -2,7 +2,7 @@ import { RouteError } from "@/components/route-states";
 import { CompareButton } from "@/components/compare-tray";
 import { recordRecent } from "@/hooks/use-recent";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute, Link, notFound, useHydrated } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect, useHydrated } from "@tanstack/react-router";
 import { ArrowUpRight, Check, Copy, Minus, ShieldCheck, Swords } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -10,7 +10,17 @@ import { toast } from "sonner";
 import { CommunitySignals, Discussion, repoRoom } from "@/components/community";
 import { GuardBanner, ReportRepo } from "@/components/guard-banner";
 import { publicFindings } from "@/lib/guard";
-import { Bars, Breadcrumbs, Panel, StateBox, SwipeRow, T, Tile, TileGrid } from "@/components/kit";
+import {
+  Bars,
+  Breadcrumbs,
+  DocsLink,
+  Panel,
+  StateBox,
+  SwipeRow,
+  T,
+  Tile,
+  TileGrid,
+} from "@/components/kit";
 import { RepoLine, SectorChip, SignalBadge, Velocity, WatchButton } from "@/components/repo-bits";
 import { EarlyPanel } from "@/components/early-panel";
 import { StarChart } from "@/components/star-chart";
@@ -43,6 +53,13 @@ export const Route = createFileRoute("/repo/$owner/$name")({
   loader: async ({ context, params }) => {
     const repo = await context.queryClient.ensureQueryData(repoQuery(params.owner, params.name));
     if (!repo) throw notFound();
+    // A repo that moved or was renamed on GitHub lives at its current name; old links forward there.
+    if (repo.full_name.toLowerCase() !== `${params.owner}/${params.name}`.toLowerCase())
+      throw redirect({
+        to: "/repo/$owner/$name",
+        params: { owner: repo.owner, name: repo.name },
+        statusCode: 301,
+      });
     return repo;
   },
   head: ({ loaderData }) =>
@@ -438,6 +455,15 @@ function RepoPage() {
           <p className="label-mono mt-4 text-muted-foreground">
             Last reading {stamp(repo.fetched_at)} · kept on file if GitHub is unreachable
           </p>
+          {repo.formerNames.length > 0 ? (
+            <p className="mt-2 text-sm text-muted-foreground">
+              Moved on GitHub. Formerly{" "}
+              <span className="break-all font-mono text-foreground">
+                {repo.formerNames.join(", ")}
+              </span>
+              ; old links and saved names lead here. <DocsLink to="moved-repos" />
+            </p>
+          ) : null}
         </div>
         <div className="flex flex-wrap gap-2">
           <WatchButton fullName={repo.full_name} withLabel />
@@ -924,9 +950,10 @@ function RepoPage() {
               <p className="label-mono mt-1 text-muted-foreground">{licenseLabel(repo.license)}</p>
               {repo.license === "NOASSERTION" && (
                 <p className="mt-2 text-sm text-muted-foreground">
-                  GitHub found a license file but couldn't match it to a standard license, often
-                  because extra text was added. Read the file before reusing the code. Omnivarus
-                  rechecks it at most once an hour when this page is opened.
+                  This repo has a license file, but GitHub can't match it to a standard license: it
+                  is the project's own terms, several licenses in one file, or a standard license
+                  with extra text. Omnivarus can't tell which, so read the file before reusing the
+                  code. It is rechecked at most once an hour when this page is opened.
                 </p>
               )}
             </div>
@@ -939,7 +966,13 @@ function RepoPage() {
               <Flag
                 ok={d?.securityPolicy ?? false}
                 label="Security policy"
-                value={d?.securityPolicy ? "Present" : "No signal"}
+                value={
+                  d?.securityPolicy
+                    ? d.securityPolicyOrg
+                      ? "Present (owner-wide default)"
+                      : "Present"
+                    : "No signal"
+                }
               />
               <Flag
                 ok={d?.dependabot ?? false}

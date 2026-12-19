@@ -73,3 +73,15 @@ describe("AI and agent security", () => {
     expect(r.securityPolicy).toBe(true);
   });
 });
+
+describe("owner-wide security policy", () => {
+  it("counts a default policy in the owner's .github repo and says where it is (langchain-ai/langchain)", () => {
+    const r = agentSecurity({ ...base, securityPolicy: true, policySource: "org" });
+    expect(r.securityPolicy).toBe(true);
+    expect(r.policySource).toBe("org");
+  });
+  it("names no source when there is no policy", () => {
+    expect(agentSecurity(base).policySource).toBeNull();
+    expect(agentSecurity({ ...base, securityPolicy: true }).policySource).toBe("repo");
+  });
+});

@@ -4,6 +4,8 @@ import {
   classifyDependency,
   PQC_FAMILIES,
   pqScore,
+  RESCAN_AFTER_HOURS,
+  storedScore,
   VULNERABLE_FAMILIES,
   type CodeSignal,
   type CryptoDep,
@@ -12,7 +14,7 @@ import {
 import { flagsFor, gh, loadRepo, publicDb, saveFlags } from "./radar.server";
 
 const SCAN_GAP_SECONDS = 65; // nine code searches per scan against GitHub's 10-per-minute limit
-const RESCAN_AFTER_MS = 86_400_000;
+const RESCAN_AFTER_MS = RESCAN_AFTER_HOURS * 3_600_000;
 
 type Sbom = {
   sbom: { packages: { externalRefs?: { referenceType: string; referenceLocator: string }[] }[] };
@@ -31,16 +33,28 @@ export type ScanOutcome =
   | { status: "busy" | "not_found" };
 
 export async function readScan(owner: string, name: string) {
+  const db = publicDb();
+  const cols = "full_name, score, result, scanned_at";
   const full = `${owner}/${name}`.replace(/[\\%_]/g, (c) => `\\${c}`);
-  const { data } = await publicDb()
-    .from("pq_scans")
-    .select("full_name, score, result, scanned_at")
-    .ilike("full_name", full)
-    .maybeSingle();
+  let { data } = await db.from("pq_scans").select(cols).ilike("full_name", full).maybeSingle();
+  if (!data) {
+    // A repo that moved or was renamed keeps its report: look the old name up.
+    const { data: alias } = await db
+      .from("repo_aliases")
+      .select("repo_id")
+      .eq("old_name", `${owner}/${name}`.toLowerCase())
+      .maybeSingle();
+    if (alias)
+      ({ data } = await db
+        .from("pq_scans")
+        .select(cols)
+        .eq("repo_id", alias.repo_id)
+        .maybeSingle());
+  }
   if (!data) return null;
   return {
     fullName: data.full_name,
-    score: data.score,
+    score: storedScore(data.result, data.score),
     result: data.result as unknown as ScanResult,
     scannedAt: data.scanned_at,
   };

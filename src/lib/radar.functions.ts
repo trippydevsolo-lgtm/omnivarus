@@ -206,12 +206,39 @@ export const getReposByNames = createServerFn({ method: "GET" })
   .inputValidator((d) => z.object({ names: z.array(z.string().max(210)).max(60) }).parse(d))
   .handler(async ({ data }) => {
     if (data.names.length === 0) return [];
-    const { data: rows } = await publicDb()
+    const db = publicDb();
+    const { data: found } = await db
       .from("repos")
       .select(LIST_COLS)
       .in("full_name", data.names)
       .order("momentum", { ascending: false });
-    return withSparks(rows ?? []);
+    const rows = found ?? [];
+    // Names saved before a repo moved or was renamed on GitHub still lead to it.
+    const have = new Set(rows.map((r) => r.full_name.toLowerCase()));
+    const missing = data.names.filter((n) => !have.has(n.toLowerCase()));
+    const savedAs = new Map<number, string[]>();
+    if (missing.length > 0) {
+      const { data: aliases } = await db
+        .from("repo_aliases")
+        .select("old_name, repo_id")
+        .in(
+          "old_name",
+          missing.map((n) => n.toLowerCase()),
+        );
+      for (const a of aliases ?? []) {
+        const original = missing.find((n) => n.toLowerCase() === a.old_name);
+        if (original) savedAs.set(a.repo_id, [...(savedAs.get(a.repo_id) ?? []), original]);
+      }
+      const extra = [...savedAs.keys()].filter((id) => !rows.some((r) => r.id === id));
+      if (extra.length > 0) {
+        const { data: moved } = await db.from("repos").select(LIST_COLS).in("id", extra);
+        rows.push(...(moved ?? []));
+        rows.sort((a, b) => b.momentum - a.momentum);
+      }
+    }
+    const sparked = await withSparks(rows);
+    /** `savedAs`: earlier names from the request that now point at this repo. */
+    return sparked.map((r) => ({ ...r, savedAs: savedAs.get(r.id) ?? [] }));
   });
 
 /** Runs one sweep when the stored data is stale. Safe to call often: a lease lets one caller through. */

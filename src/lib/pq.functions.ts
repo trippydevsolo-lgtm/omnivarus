@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { storedScore } from "./pq";
 import { readScan, runScan } from "./pq.server";
 import { loadBoard } from "./qday.server";
 import { publicDb } from "./radar.server";
@@ -22,10 +23,16 @@ export const startScan = createServerFn({ method: "POST" })
 export const getRecentScans = createServerFn({ method: "GET" }).handler(async () => {
   const { data } = await publicDb()
     .from("pq_scans")
-    .select("full_name, score, scanned_at")
+    .select(
+      "full_name, score, scanned_at, pqc:result->pqc, families:result->families, crypto:result->deps->crypto",
+    )
     .order("scanned_at", { ascending: false })
     .limit(24);
-  return data ?? [];
+  return (data ?? []).map((s) => ({
+    full_name: s.full_name,
+    scanned_at: s.scanned_at,
+    score: storedScore({ families: s.families, pqc: s.pqc, deps: { crypto: s.crypto } }, s.score),
+  }));
 });
 
 /** The Q-Day leaderboard: every listed library with its latest reading, ranked. Public. */

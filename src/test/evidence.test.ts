@@ -57,11 +57,12 @@ describe("curveWatch", () => {
 describe("labels never move the score", () => {
   it("pqScore ignores the curve watch", () => {
     const r = {
-      families: [fam("curve25519", 3)],
-      pqc: [],
+      families: [fam("curve25519", 3), fam("rsa", 2)],
+      pqc: [{ id: "mlkem", label: "ML-KEM", hits: 1 }],
       deps: { total: 1, available: true, crypto: [] },
     };
-    expect(pqScore(r)).toBe(80);
+    // 100 − 20 − 20 + 25: the same with or without a curve watch label.
+    expect(pqScore(r)).toBe(85);
   });
   it("Chrome cut-off is 15 March 2027 00:00 UTC", () => {
     expect(new Date(CHROME_P256_CUTOFF).toISOString()).toBe("2027-03-15T00:00:00.000Z");

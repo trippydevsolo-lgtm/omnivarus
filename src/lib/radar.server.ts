@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 
 import type { Database, Json } from "@/integrations/supabase/types";
 import { readmeExcerpt } from "./early";
+import { storedScore } from "./pq";
 import { guardFlags, isHidden, textHits, type GuardFlag } from "./guard";
 import { isPublicRepo } from "./visibility";
 import { ADULT_FILTER } from "./adult";
@@ -231,6 +232,8 @@ export type RepoDetails = {
   workflows: number;
   dependabot: boolean;
   securityPolicy: boolean;
+  /** True when the policy is the owner's default in their public `.github` repo, not a file in this repo. */
+  securityPolicyOrg?: boolean;
   owner: { type: string; since: string | null } | null;
   /** Malware-guard wording patterns found in the full README (ids only). */
   readmeHits?: string[];
@@ -241,6 +244,34 @@ type GhCommit = {
   author: { login: string; avatar_url: string } | null;
 };
 type GhEntry = { name: string; type: string };
+
+const POLICY_PATHS = ["SECURITY.md", ".github/SECURITY.md", "docs/SECURITY.md"] as const;
+const orgPolicies = new Map<string, { at: number; found: boolean }>();
+
+/**
+ * GitHub shows an owner's default SECURITY.md (kept in their public `.github` repo) on every repo
+ * of theirs that has none of its own. True when that default exists. Found is remembered for six
+ * hours, not found for one, in memory only.
+ */
+export async function orgSecurityPolicy(owner: string): Promise<boolean> {
+  if (!NAME_RE.test(owner)) return false;
+  const k = owner.toLowerCase();
+  const hit = orgPolicies.get(k);
+  if (hit && Date.now() - hit.at < (hit.found ? 6 : 1) * 3_600_000) return hit.found;
+  const home = await gh<GhRepo>(`/repos/${owner}/.github`);
+  // Only a public `.github` repo counts: the connection may be able to see a private one.
+  const found =
+    home !== null && isPublicRepo(home)
+      ? (
+          await Promise.all(
+            POLICY_PATHS.map((p) => gh<unknown>(`/repos/${owner}/.github/contents/${p}`)),
+          )
+        ).some(Boolean)
+      : false;
+  if (orgPolicies.size >= 500) orgPolicies.delete(orgPolicies.keys().next().value as string);
+  orgPolicies.set(k, { at: Date.now(), found });
+  return found;
+}
 
 async function fetchDetails(fullName: string, owner: string): Promise<RepoDetails | null> {
   const since = new Date(Date.now() - 90 * 86_400_000).toISOString();
@@ -288,6 +319,11 @@ async function fetchDetails(fullName: string, owner: string): Promise<RepoDetail
       excerpt = null;
     }
   }
+  const ownPolicy =
+    gitHubDir.includes("security.md") ||
+    root.some((e) => e.path.toLowerCase() === "security.md") ||
+    Boolean(await gh<unknown>(`/repos/${fullName}/contents/docs/SECURITY.md`));
+  const orgPolicy = ownPolicy ? false : await orgSecurityPolicy(owner);
   return {
     v: 4,
     readme: excerpt,
@@ -305,8 +341,8 @@ async function fetchDetails(fullName: string, owner: string): Promise<RepoDetail
     dependabot: gitHubDir.some(
       (n) => n === "dependabot.yml" || n === "dependabot.yaml" || n === "renovate.json",
     ),
-    securityPolicy:
-      gitHubDir.includes("security.md") || root.some((e) => e.path.toLowerCase() === "security.md"),
+    securityPolicy: ownPolicy || orgPolicy,
+    ...(orgPolicy ? { securityPolicyOrg: true } : {}),
     owner: user ? { type: user.type, since: user.created_at } : null,
     readmeHits,
   };
@@ -381,16 +417,26 @@ export async function saveFlags(
 export async function loadRepo(owner: string, name: string) {
   if (!NAME_RE.test(owner) || !NAME_RE.test(name)) return null;
   const db = publicDb();
-  const find = (fullName = `${owner}/${name}`) =>
+  const rows = () =>
     db
       .from("repos")
       .select(
         `${LIST_COLS}, homepage, archived, details, details_fetched_at, early_parts, ext, found_by, flag_reasons`,
-      )
-      .ilike("full_name", escapeLike(fullName))
-      .maybeSingle();
+      );
+  const find = (fullName = `${owner}/${name}`) =>
+    rows().ilike("full_name", escapeLike(fullName)).maybeSingle();
+  const asked = `${owner}/${name}`.toLowerCase();
 
   let { data: repo } = await find();
+  if (!repo) {
+    // Moved or renamed on GitHub: an earlier name on file leads to the same repo without asking GitHub.
+    const { data: alias } = await db
+      .from("repo_aliases")
+      .select("repo_id")
+      .eq("old_name", asked)
+      .maybeSingle();
+    if (alias) ({ data: repo } = await rows().eq("id", alias.repo_id).maybeSingle());
+  }
   if (!repo) {
     const fresh = await gh<GhRepo>(`/repos/${owner}/${name}`);
     // Private repos the GitHub connection happens to see are never stored or shown.
@@ -400,6 +446,11 @@ export async function loadRepo(owner: string, name: string) {
     // GitHub answers with the current name, which differs when the repo was renamed.
     ({ data: repo } = await find(fresh.full_name));
     if (!repo) return null;
+    // Remember the name that was asked for, so old links and saved names keep working.
+    if (fresh.full_name.toLowerCase() !== asked)
+      await supabaseAdmin
+        .from("repo_aliases")
+        .upsert({ old_name: asked, repo_id: repo.id }, { onConflict: "old_name" });
   }
 
   const cached = repo.details as { v?: number } | null;
@@ -443,7 +494,7 @@ export async function loadRepo(owner: string, name: string) {
     }
   }
 
-  const [snapshots, siblings, alternatives, scan] = await Promise.all([
+  const [snapshots, siblings, alternatives, scan, aliases] = await Promise.all([
     db
       .from("repo_snapshots")
       .select("taken_at, stars, forks")
@@ -464,6 +515,7 @@ export async function loadRepo(owner: string, name: string) {
       .order("stars_per_day", { ascending: false })
       .limit(5),
     db.from("pq_scans").select("score, scanned_at, result").eq("repo_id", repo.id).maybeSingle(),
+    db.from("repo_aliases").select("old_name").eq("repo_id", repo.id).limit(5),
   ]);
 
   const points = snapshots.data ?? [];
@@ -487,6 +539,8 @@ export async function loadRepo(owner: string, name: string) {
     flagged: isHidden(flags),
     flag_reasons: flags,
     details,
+    /** Earlier GitHub names of this repo (lowercase), when it moved or was renamed. */
+    formerNames: (aliases.data ?? []).map((a) => a.old_name),
     snapshots: points,
     forkGain24h: base ? repo.forks - base.forks : null,
     ownerRepos: {
@@ -497,7 +551,7 @@ export async function loadRepo(owner: string, name: string) {
     // Disclosure rule: the dossier gets the grade and counts, nothing more.
     scan: scan.data
       ? {
-          score: scan.data.score,
+          score: storedScore(scan.data.result, scan.data.score),
           scanned_at: scan.data.scanned_at,
           affected:
             typeof scanResult?.vulnerablePackages?.affected === "number"

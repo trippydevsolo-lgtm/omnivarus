@@ -19,6 +19,7 @@ import {
   builderRatio,
   formatCompact,
   formatVelocity,
+  licenseShort,
   licenseTier,
   measuredMomentum,
 } from "@/lib/signals";
@@ -298,7 +299,10 @@ function buildRows(items: Derived[], votes: (number | null)[]): { title: string;
         {
           label: "Licence",
           cells: each(({ tier, repo }) => ({
-            text: `${tier} · ${repo.license ?? "none"}`,
+            text:
+              tier === "Custom"
+                ? "Custom license · read the file"
+                : `${tier} · ${licenseShort(repo.license)}`,
             score: null,
           })),
         },

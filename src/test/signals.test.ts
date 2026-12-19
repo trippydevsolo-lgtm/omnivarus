@@ -5,6 +5,7 @@ import {
   formatVelocity,
   hasGrowthEvidence,
   licenseLabel,
+  licenseShort,
   licenseTier,
   momentumScore,
   withoutStarlessEstimates,
@@ -84,14 +85,19 @@ describe("license tiers", () => {
   });
   it("treats missing or unknown declarations as unspecified, never as permission", () => {
     expect(licenseTier(null)).toBe("Unspecified");
-    expect(licenseTier("NOASSERTION")).toBe("Unspecified");
+    expect(licenseTier("NOASSERTION")).toBe("Custom");
+    expect(licenseTier("MIT")).toBe("Permissive");
   });
 });
 
 describe("licenseLabel", () => {
   it("explains missing and unrecognised licenses in plain words", () => {
     expect(licenseLabel(null)).toBe("No license file found");
-    expect(licenseLabel("NOASSERTION")).toBe("License file not recognised by GitHub");
+    expect(licenseLabel("NOASSERTION")).toBe("Custom license: not a standard one GitHub can name");
+    // Bun and Node.js: GitHub answers key "other", spdx NOASSERTION.
+    expect(licenseShort("NOASSERTION")).toBe("Custom");
+    expect(licenseShort(null)).toBe("None found");
+    expect(licenseShort("MIT")).toBe("MIT");
     expect(licenseLabel("AGPL-3.0")).toBe("Declared license: AGPL-3.0");
   });
 });

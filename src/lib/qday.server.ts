@@ -1,4 +1,5 @@
 // Server-only: the gradual Q-Day scan queue and the leaderboard read.
+import { storedScore } from "./pq";
 import { runScan } from "./pq.server";
 import { curveWatch, pqcEvidence } from "./evidence";
 import { QDAY_LIBRARIES, nextToScan, rankBoard } from "./qday";
@@ -39,7 +40,9 @@ export async function loadBoard() {
       const s = scans.get(l.repo.toLowerCase());
       return {
         ...l,
-        score: s?.score ?? null,
+        score: s
+          ? storedScore({ families: s.families, pqc: s.pqc, deps: { crypto: s.crypto } }, s.score)
+          : null,
         scannedAt: s?.scanned_at ?? null,
         mlkem: has(s?.pqc, "mlkem"),
         mldsa: has(s?.pqc, "mldsa"),

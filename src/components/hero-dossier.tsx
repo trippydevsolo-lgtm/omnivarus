@@ -1,3 +1,4 @@
+import { licenseShort } from "@/lib/signals";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -28,7 +29,7 @@ export function HeroDossier({ repo }: { repo: RepoRow }) {
     ["24h", <Velocity value={repo.v24h} measured={repo.v24h_measured} />],
     ["Stars", <span className="num">{formatCompact(repo.stars)}</span>],
     ["Language", repo.language ?? "Not stated"],
-    ["License", repo.license && repo.license !== "NOASSERTION" ? repo.license : "Unclear"],
+    ["License", licenseShort(repo.license)],
     ["Malware check", repo.flagged ? <span className="text-warn">Flagged</span> : "No flags"],
   ];
 

@@ -26,6 +26,8 @@ const ANCHORS = [
   "identity-passkeys",
   "translate",
   "community",
+  "moved-repos",
+  "licenses",
 ];
 
 describe("quick answers", () => {
@@ -39,6 +41,13 @@ describe("quick answers", () => {
     expect(searchHelp("move my bookmarks to my phone")[0]?.title).toMatch(/watchlist/i);
     expect(searchHelp("what does ≈ mean")[0]?.title).toMatch(/≈|estimate/i);
     expect(searchHelp("is the hit rate cherry picked")[0]?.title).toMatch(/Called it/);
+  });
+
+  it("puts the Breakout rule first when asked why a repo is not Breakout", () => {
+    expect(searchHelp("why is my repo not breakout")[0]?.title).toBe(
+      "Why is nothing labelled Breakout?",
+    );
+    expect(searchHelp("my repo was renamed")[0]?.title).toMatch(/moved or renamed/);
   });
 
   it("includes glossary terms", () => {
