@@ -15,13 +15,14 @@ import {
   Swords,
   Users,
 } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { lazy, useState, type ReactNode } from "react";
 
-import heroImage from "@/assets/hero-monolith.jpg";
+import heroImage from "@/assets/hero-monolith.webp";
 import { openPalette } from "@/components/command-palette";
 import { firstCallDay } from "@/lib/early";
 import { DocsLink, Bars, StateBox, Tile, TileGrid } from "@/components/kit";
-import { RadarScope } from "@/components/radar-scope";
+import { HeroFeed } from "@/components/hero-feed";
+import { LazyInView } from "@/components/lazy-in-view";
 import { HeroDossier } from "@/components/hero-dossier";
 import {
   hueStyle,
@@ -44,6 +45,11 @@ import { SECTOR_NAMES } from "@/lib/sectors";
 import { classifySignal, formatCompact, LICENSE_TIERS, licenseTier } from "@/lib/signals";
 
 const SECTOR_COUNT = SECTOR_NAMES.length;
+
+// The radar sits below the fold, so its code loads only when the visitor scrolls near it.
+const RadarScope = lazy(() =>
+  import("@/components/radar-scope").then((m) => ({ default: m.RadarScope })),
+);
 
 const EARLY_COPY: Record<PartKey, string> = {
   accel: "Today's star gain against a usual day, and growth over the week.",
@@ -281,80 +287,12 @@ function Index() {
   );
   const shownSectors = allSectors ? rankedSectors : rankedSectors.slice(0, 8);
   useLandingFx();
-
-  return (
+  const hitRate = (
     <>
-      <ChapterRail />
-      {/* Hero: the promise, one search box and the numbers, beside a live dossier of the loudest blip */}
-      <section className="relative overflow-hidden border-b border-border">
-        <img
-          src={heroImage}
-          alt=""
-          width={1672}
-          height={941}
-          fetchPriority="high"
-          className="absolute inset-0 size-full object-cover object-right opacity-15 grayscale"
-        />
-        <div className="absolute inset-0 bg-linear-to-r from-background via-background/95 to-background/80" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-background to-transparent" />
-        <div
-          className={`relative ${WRAP} grid grid-cols-1 gap-x-12 gap-y-12 pb-14 pt-12 md:pb-16 md:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] xl:grid-cols-[minmax(0,11fr)_minmax(0,9fr)]`}
-        >
-          <div className="min-w-0">
-            <p className="label-mono text-signal">Open-source radar · free · no account needed</p>
-            <h1 className="mt-4 max-w-4xl font-display text-[clamp(2.25rem,6vw,4.5rem)] font-black uppercase leading-[0.95] tracking-tight lg:text-[clamp(2.5rem,4.4vw,3.75rem)]">
-              See the next breakout repo <span className="text-signal">before everyone else.</span>
-            </h1>
-            <p className="mt-5 text-base text-foreground/85 sm:text-lg">
-              Rising GitHub projects, measured every hour.
-            </p>
-            <HeroSearch />
-            <p className="label-mono mt-3 hidden flex-wrap items-center gap-x-4 gap-y-2 text-muted-foreground sm:flex">
-              <span>Or jump in:</span>
-              <Link to="/screener" className="text-foreground/85 hover:text-signal">
-                Full screener
-              </Link>
-              <Link
-                to="/sector/$name"
-                params={{ name: "AI & Agents" }}
-                className="text-foreground/85 hover:text-signal"
-              >
-                AI & Agents
-              </Link>
-              <Link
-                to="/sector/$name"
-                params={{ name: "Rust" }}
-                className="text-foreground/85 hover:text-signal"
-              >
-                Rust
-              </Link>
-              <Link to="/calls" className="text-foreground/85 hover:text-signal">
-                Track record
-              </Link>
-              <Link to="/scanner" className="text-foreground/85 hover:text-signal">
-                Post-quantum scanner
-              </Link>
-            </p>
-            <TileGrid className="mt-8 grid-cols-2 bg-background/80 backdrop-blur-sm md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 [&>*]:bg-transparent">
-              <Tile
-                label="Repos on the radar"
-                value={overview.repos.toLocaleString("en-US")}
-                pending={empty}
-              />
-              <Tile label="Stars monitored" value={formatCompact(overview.stars)} pending={empty} />
-              <Tile label="Signal sectors" value={SECTOR_COUNT} />
-              <Tile
-                label="24h velocity measured"
-                info="measured"
-                value={`${Math.round(measuredShare * 100)}%`}
-                pending={measuredShare < 0.5}
-                hint={measuredShare < 0.5 ? "Needs a full day of snapshots" : "Of tracked repos"}
-              />
-            </TileGrid>
             <Link
               to="/calls"
               aria-label="Called it track record"
-              className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-1 border border-border bg-background/80 px-4 py-3 hover:border-signal"
+              className="flex flex-wrap items-baseline gap-x-5 gap-y-1 border-l-2 border-signal px-4 py-2 hover:bg-accent/40"
             >
               <span className="label-mono text-signal">Called it hit rate</span>
               {record.calls === 0 ? (
@@ -389,9 +327,89 @@ function Index() {
             <DocsLink to="called-it" className="mt-1">
               How calls and hit rates work
             </DocsLink>
+    </>
+  );
+
+  return (
+    <>
+      <ChapterRail />
+      {/* Hero: the promise, one search box and the numbers, beside a live dossier of the loudest blip */}
+      <section className="relative overflow-hidden border-b border-border">
+        <img
+          src={heroImage}
+          alt=""
+          width={1280}
+          height={720}
+          fetchPriority="high"
+          className="absolute inset-0 size-full object-cover object-right opacity-15 grayscale"
+        />
+        <div className="absolute inset-0 bg-linear-to-r from-background via-background/95 to-background/80" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-background to-transparent" />
+        <div
+          className={`relative ${WRAP} grid grid-cols-1 gap-x-10 gap-y-12 pb-14 pt-12 md:pb-16 md:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] xl:grid-cols-[14rem_minmax(0,1fr)_minmax(0,27rem)] 2xl:grid-cols-[17rem_minmax(0,1fr)_minmax(0,32rem)] 2xl:gap-x-14`}
+        >
+          <div className="min-w-0 xl:order-2">
+            <p className="label-mono text-signal">Open-source radar · free · no account needed</p>
+            <h1 className="mt-4 max-w-4xl font-display text-[clamp(2.25rem,6vw,4.5rem)] font-black uppercase leading-[0.95] tracking-tight lg:text-[clamp(2.5rem,4.4vw,3.75rem)] xl:text-[clamp(2rem,3.1vw,3.5rem)]">
+              See the next breakout repo <span className="text-signal">before everyone else.</span>
+            </h1>
+            <p className="mt-5 text-base text-foreground/85 sm:text-lg">
+              Rising GitHub projects, measured every hour.
+            </p>
+            <HeroSearch />
+            <p className="label-mono mt-3 hidden flex-wrap items-center gap-x-4 gap-y-2 text-muted-foreground sm:flex">
+              <span>Or jump in:</span>
+              <Link to="/screener" className="text-foreground/85 hover:text-signal">
+                Full screener
+              </Link>
+              <Link
+                to="/sector/$name"
+                params={{ name: "AI & Agents" }}
+                className="text-foreground/85 hover:text-signal"
+              >
+                AI & Agents
+              </Link>
+              <Link
+                to="/sector/$name"
+                params={{ name: "Rust" }}
+                className="text-foreground/85 hover:text-signal"
+              >
+                Rust
+              </Link>
+              <Link to="/calls" className="text-foreground/85 hover:text-signal">
+                Track record
+              </Link>
+              <Link to="/scanner" className="text-foreground/85 hover:text-signal">
+                Post-quantum scanner
+              </Link>
+            </p>
+            <TileGrid className="mt-10 grid-cols-2 md:grid-cols-4 lg:grid-cols-2 2xl:grid-cols-4">
+              <Tile
+                label="Repos on the radar"
+                value={overview.repos.toLocaleString("en-US")}
+                pending={empty}
+              />
+              <Tile label="Stars monitored" value={formatCompact(overview.stars)} pending={empty} />
+              <Tile label="Signal sectors" value={SECTOR_COUNT} />
+              <Tile
+                label="24h velocity measured"
+                info="measured"
+                value={`${Math.round(measuredShare * 100)}%`}
+                pending={measuredShare < 0.5}
+                hint={measuredShare < 0.5 ? "Needs a full day of snapshots" : "Of tracked repos"}
+              />
+            </TileGrid>
+            <div className="mt-6 xl:hidden">{hitRate}</div>
           </div>
 
-          <div className="min-w-0 lg:self-start lg:pt-2">
+          <HeroFeed
+            top={top}
+            fresh={fresh}
+            calls={record.calls}
+            callsNote={firstCall ? `First call possible ${firstCall}` : "First call after 7 days"}
+          />
+
+          <div className="min-w-0 lg:self-start xl:order-3">
             {leader ? (
               <HeroDossier repo={leader} />
             ) : (
@@ -399,6 +417,7 @@ function Index() {
                 First sweep in progress — the loudest blip appears here within a minute.
               </StateBox>
             )}
+            <div className="mt-6 hidden xl:block">{hitRate}</div>
           </div>
         </div>
       </section>
@@ -416,11 +435,11 @@ function Index() {
           before they reach the trending lists. It is made for developers, investors and writers who
           want to know what is rising while it is still small.
         </Head>
-        <ol className="mt-10 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {OFFERS.map((o, i) => (
             <li
               key={o.title}
-              className="fx-spot flex flex-col border-b border-r border-border bg-background p-5 sm:p-6"
+              className="fx-spot flex flex-col border-t border-signal/40 pt-5"
             >
               <p className="num text-sm text-signal">{String(i + 1).padStart(2, "0")}</p>
               <h3 className="mt-3 font-display text-lg font-bold">{o.title}</h3>
@@ -490,7 +509,11 @@ function Index() {
                 First sweep in progress — contacts appear within a minute.
               </StateBox>
             ) : (
-              <RadarScope repos={top} />
+              <LazyInView
+                fallback={<div className="aspect-square w-full" aria-hidden="true" />}
+              >
+                <RadarScope repos={top} />
+              </LazyInView>
             )}
           </div>
         </div>

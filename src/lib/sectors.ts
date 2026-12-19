@@ -65,6 +65,65 @@ const TOPIC_ALIASES: Record<string, string> = {
   nextjs: "Frontend",
   ios: "Mobile",
   gamedev: "GameDev",
+  "claude-code": "AI & Agents",
+  codex: "AI & Agents",
+  chatbot: "LLMs",
+  "machine-learning": "Data & Analytics",
+  "deep-learning": "Data & Analytics",
+  jwt: "Identity & Crypto",
+  jwk: "Identity & Crypto",
+  jws: "Identity & Crypto",
+  jwe: "Identity & Crypto",
+  oauth: "Identity & Crypto",
+  oauth2: "Identity & Crypto",
+  oidc: "Identity & Crypto",
+  tls: "Identity & Crypto",
+  crypto: "Identity & Crypto",
+  encryption: "Identity & Crypto",
+  ecdsa: "Identity & Crypto",
+  "elliptic-curves": "Identity & Crypto",
+  bitcoin: "Web3",
+  ethereum: "Web3",
+  solidity: "Web3",
+  unity: "GameDev",
+  godot: "GameDev",
+  "game-development": "GameDev",
+  flutter: "Mobile",
+  "react-native": "Mobile",
+  swift: "Mobile",
+  kotlin: "Mobile",
+  vue: "Frontend",
+  svelte: "Frontend",
+  tailwindcss: "Frontend",
+  css: "Frontend",
+  postgresql: "Databases",
+  sql: "Databases",
+  redis: "Databases",
+  "github-actions": "DevOps",
+  "ci-cd": "DevOps",
+  aws: "Cloud & Infra",
+};
+
+/** Languages that place a repo when no topic does. Only languages with one clear home; JavaScript, Java and C# stay unplaced. */
+const LANGUAGE_ALIASES: Record<string, string> = {
+  "C++": "Systems",
+  Assembly: "Systems",
+  Zig: "Systems",
+  Swift: "Mobile",
+  Kotlin: "Mobile",
+  Dart: "Mobile",
+  "Objective-C": "Mobile",
+  Vue: "Frontend",
+  Svelte: "Frontend",
+  CSS: "Frontend",
+  HTML: "Frontend",
+  Shell: "DevOps",
+  Dockerfile: "DevOps",
+  HCL: "Cloud & Infra",
+  Solidity: "Web3",
+  "Jupyter Notebook": "Data & Analytics",
+  R: "Data & Analytics",
+  GDScript: "GameDev",
 };
 
 /** Best-fit sector for a repo found outside the sector sweeps: topics first, then language. Null when nothing fits. */
@@ -80,6 +139,7 @@ export function guessSector(topics: readonly string[], language: string | null):
     for (const s of SECTORS) {
       if (s.queries.some((q) => q === `language:${language}`)) return s.name;
     }
+    return LANGUAGE_ALIASES[language] ?? null;
   }
   return null;
 }

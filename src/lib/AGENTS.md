@@ -1,5 +1,7 @@
 # Data, scoring and job rules
 
+- `guessSector` (topics, then `TOPIC_ALIASES`, then the sector language, then `LANGUAGE_ALIASES`) places repos found outside the sweeps; add a language only when it has one clear home, otherwise leave it Uncatalogued. Why: the owner wants fewer Uncatalogued repos without guesses.
+- Keyboard shortcuts are listed once in `src/lib/shortcuts.ts` (listener in `components/shortcuts.tsx`, list in the Help panel and Docs `#shortcuts`).
 - Sectors live in `src/lib/sectors.ts`; a sector may have several GitHub queries and the sweep walks `SWEEP_TARGETS`. Why: adding a sector is one line and sweep rounds size themselves.
 - Repo details (`repos.details`) are versioned (`v`); `loadRepo` refetches when the version is old or the data is over a day old. Why: changing the shape must not break stored rows.
 - Dossier heuristics live in `src/lib/dossier.ts`, post-quantum rules (library list, score, grades, guide) in `src/lib/pq.ts`; both are pure and tested. Why: rules the owner cares about stay testable and out of components.

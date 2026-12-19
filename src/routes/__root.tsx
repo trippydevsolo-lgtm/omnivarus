@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { CompareTray } from "@/components/compare-tray";
 import { CommandPalette } from "@/components/command-palette";
 import { HelpHelper } from "@/components/help-helper";
+import { Shortcuts } from "@/components/shortcuts";
 import { NavProgress } from "@/components/route-states";
 import { BackToTop, MobileTabBar, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { Toaster } from "@/components/ui/sonner";
@@ -128,11 +129,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         title: "FirstBlip: Called it",
         href: "/feeds/calls.xml",
       },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      // Fonts are self-hosted (public/fonts, declared in styles.css); preload the two used above the fold.
       {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&family=Unbounded:wght@500;700;900&display=swap",
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: "/fonts/unbounded.woff2",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: "/fonts/space-grotesk.woff2",
+        crossOrigin: "anonymous",
       },
     ],
   }),
@@ -225,6 +235,7 @@ function RootComponent() {
       <MobileTabBar />
       <CommandPalette />
       <HelpHelper />
+      <Shortcuts />
       <Toaster theme="dark" position="bottom-right" />
     </QueryClientProvider>
   );

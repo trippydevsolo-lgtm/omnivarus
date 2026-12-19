@@ -4,6 +4,31 @@ export type ChangeEntry = { date: string; title: string; body: string };
 
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
+    date: "2026-12-19",
+    title: "A three-column home page top on wide screens",
+    body: "On wide desktop screens the top of the home page now has three columns: a live feed on the left (top movers, new launches and the Called it status as plain terminal lines), the headline and search in the middle, and the live dossier of the loudest blip with the Called it hit rate on the right. Tablets and phones keep the earlier layout.",
+  },
+  {
+    date: "2026-12-19",
+    title: "Lighter look: fewer boxes, terminal-style readouts",
+    body: "Number tiles are now open readouts with a single rule instead of boxed grids, data tables lost their outer frame and filled header and use dashed row lines, and the four cards under What is FirstBlip are open columns. Colours are unchanged: true black, neon green, magenta only for breakouts.",
+  },
+  {
+    date: "2026-12-19",
+    title: "Keyboard shortcuts and hover previews",
+    body: "Press g, then a letter, to jump between pages: h Home, s Screener, c Called it, b Builders, w Watchlist, x Compare, q Q-Day, r Roadmap, m Method. The full list is at the bottom of the Help panel (? key). With a mouse, resting on a repo name in a list shows a small preview: description, stars, forks, 24-hour growth, momentum, language, license, last push and topics. Previews use data already on the page and do not appear on touch screens.",
+  },
+  {
+    date: "2026-12-19",
+    title: "Screener: roomier list rows",
+    body: "List rows are taller with padded rank numbers, a one-line description on wide screens and more room for the repo name.",
+  },
+  {
+    date: "2026-12-19",
+    title: "Faster first load",
+    body: "Fonts are now served from FirstBlip itself instead of Google Fonts, the home page background image is about a sixth of its old size, and the radar loads only when you scroll near it, with its space held so the page does not jump.",
+  },
+  {
     date: "2026-12-18",
     title: "A live dossier at the top of the home page",
     body: "The home page now opens with a live mini-dossier of the loudest blip next to the search box: its momentum, 24-hour growth, stars, language, license and malware check, a star line from its recent readings, three plain reasons it is on top (built only from what FirstBlip has measured) and buttons to open the full dossier, watch it or add it to compare. The radar moved into its own chapter, Live radar, just below, with its sector filters, List and Freeze controls unchanged.",
@@ -136,6 +161,16 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 ];
 
 export const METHOD_CHANGES: ChangeEntry[] = [
+  {
+    date: "2026-12-19",
+    title: "Fewer Uncatalogued repos",
+    body: "A repo found outside the sector sweeps is placed by its topics first, now with more recognised topics (for example jwt, oauth and tls go to Identity & Crypto, bitcoin to Web3). If no topic fits, a language with one clear home places it (C++ to Systems, Swift and Kotlin to Mobile, HTML and CSS to Frontend, Shell to DevOps). JavaScript, Java and C# repos with no matching topic stay Uncatalogued rather than being guessed. Repos already stored as Uncatalogued were re-placed with the same rules.",
+  },
+  {
+    date: "2026-12-19",
+    title: "Fonts no longer loaded from Google",
+    body: "The site's fonts are served from FirstBlip, so opening a page no longer sends a request to Google Fonts. The Privacy and Cookies pages say so.",
+  },
   {
     date: "2026-12-18",
     title: "Licenses are rechecked, and NOASSERTION is explained",

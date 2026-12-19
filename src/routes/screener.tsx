@@ -12,6 +12,7 @@ import { DocsLink, InfoTip, PageHeader, StateBox, T } from "@/components/kit";
 import {
   EarlyChip,
   RepoCard,
+  RepoHover,
   sameAsSector,
   SectorChip,
   SignalBadge,
@@ -666,9 +667,15 @@ function Screener() {
                   return (
                     <tr key={r.id} className={cn(T.row, hot && "hot-row")}>
                       <td className={cn(T.td, "font-mono tabular-nums text-muted-foreground")}>
-                        {(data.page - 1) * data.size + i + 1}
+                        {String((data.page - 1) * data.size + i + 1).padStart(2, "0")}
                       </td>
-                      <td className={cn(T.td, "max-w-[13rem] lg:max-w-[16rem]")}>
+                      <td
+                        className={cn(
+                          T.td,
+                          "max-w-[13rem] py-4 lg:max-w-[18rem] xl:max-w-[26rem] 2xl:max-w-[38rem]",
+                        )}
+                      >
+                       <RepoHover repo={r}>
                         <Link
                           to="/repo/$owner/$name"
                           params={{ owner: r.owner, name: r.name }}
@@ -685,7 +692,7 @@ function Screener() {
                                 className="size-5 shrink-0"
                               />
                             ) : null}
-                            <span className="truncate font-mono group-hover:text-signal">
+                            <span className="truncate font-mono text-[0.95rem] group-hover:text-signal">
                               <span className="text-muted-foreground">{r.owner}/</span>
                               {r.name}
                             </span>
@@ -697,7 +704,13 @@ function Screener() {
                             ) : null}
                             <EarlyChip repo={r} />
                           </span>
+                          {r.description ? (
+                            <span className="mt-1.5 hidden truncate text-xs text-muted-foreground xl:block">
+                              {r.description}
+                            </span>
+                          ) : null}
                         </Link>
+                       </RepoHover>
                       </td>
                       <td className={T.td}>
                         <Spark points={r.spark} hot={hot} />

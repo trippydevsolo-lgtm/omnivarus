@@ -53,7 +53,7 @@ function Privacy() {
           heading: "Others who receive data",
           body: [
             "Hosting and database: the site, accounts and stored data run on Lovable's hosting and backend.",
-            "Google: if you sign in with Google, Google handles that sign-in. The site's fonts are loaded from Google Fonts, so your browser contacts Google, which sees your IP address and browser details.",
+            "Google: if you sign in with Google, Google handles that sign-in. The site's fonts are served from FirstBlip itself, so no request goes to Google for them.",
             "GitHub: profile pictures of repositories and builders are loaded from GitHub, so your browser contacts GitHub, which sees your IP address and browser details. Links to GitHub, Gitpod and other sites take you to services with their own policies.",
             "Repository data, Hacker News mentions and vulnerability lookups are fetched by our servers, not by your browser.",
             "We do not sell your data and we show no advertising.",

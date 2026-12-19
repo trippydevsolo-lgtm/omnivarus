@@ -1,3 +1,4 @@
+import { SHORTCUT_LIST } from "@/lib/shortcuts";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronDown, CircleHelp } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
@@ -197,6 +198,26 @@ export function HelpHelper() {
                 />
               ))}
             </ul>
+          )}
+          {phone ? null : (
+            <section aria-labelledby="help-shortcuts" className="mt-6 border-t border-border pt-4">
+              <h3 id="help-shortcuts" className="label-mono text-signal">
+                // keyboard shortcuts
+              </h3>
+              <dl className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-sm">
+                {SHORTCUT_LIST.map(([keys, does]) => (
+                  <div key={keys} className="contents">
+                    <dt>
+                      <kbd className="font-mono text-xs text-signal">{keys}</kbd>
+                    </dt>
+                    <dd className="text-muted-foreground">{does}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-3 text-xs text-muted-foreground">
+                Press g, then the letter. Shortcuts pause while you type or a pop-up is open.
+              </p>
+            </section>
           )}
         </div>
       </SheetContent>

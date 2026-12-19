@@ -119,7 +119,7 @@ export function TileGrid({ className, children }: { className?: string; children
   return (
     <dl
       className={cn(
-        "grid border-l border-t border-border [&>*]:border-b [&>*]:border-r [&>*]:border-border",
+        "grid gap-y-5 [&>*]:border-l [&>*]:border-border",
         className,
       )}
     >
@@ -147,7 +147,7 @@ export function Tile({
   className?: string;
 }) {
   return (
-    <div className={cn("min-w-0 bg-background p-4", className)}>
+    <div className={cn("min-w-0 px-4 py-1", className)}>
       <dt className="label-mono flex items-center gap-1 text-muted-foreground">
         <span className="min-w-0">{label}</span>
         {info ? <InfoTip term={info} className="-my-1" /> : null}
@@ -257,13 +257,13 @@ export function StateBox({
 
 /** Table styles shared by every data table. */
 export const T = {
-  wrap: "relative overflow-x-auto border border-border",
+  wrap: "relative overflow-x-auto border-t border-border",
   table: "w-full text-sm",
-  head: "bg-surface",
+  head: "",
   headRow: "border-b border-border",
   th: "label-mono px-3 py-3 text-left font-normal text-muted-foreground",
   thNum: "label-mono px-3 py-3 text-right font-normal text-muted-foreground",
-  row: "border-b border-border bg-background last:border-b-0 hover:bg-accent/50",
+  row: "border-b border-dashed border-border/70 transition-colors hover:bg-accent/40",
   td: "px-3 py-3",
   tdNum: "px-3 py-3 text-right font-mono tabular-nums",
 } as const;

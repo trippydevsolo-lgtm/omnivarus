@@ -37,6 +37,7 @@ const SECTIONS: {
     title: "Data source",
     body: [
       "All repository data comes from the official GitHub API. Each sweep searches a batch of the 23 sectors, alternating between fresh launches (created within the last year, over 250 stars) and established projects (over 2,000 stars, pushed within 30 days).",
+      "A repository found outside the sector sweeps is placed in a sector by its topics first, then by its language when that language has one clear home (C++ to Systems, Swift and Kotlin to Mobile, HTML and CSS to Frontend, Shell to DevOps). JavaScript, Java and C# repositories with no matching topic stay Uncatalogued rather than being guessed.",
       "This is a broad discovery catalogue, not every repository on GitHub. Any other public repository is fetched on demand when you open or compare it. Stored data stays available if GitHub is slow or unreachable.",
       "Only public repositories are tracked. A repository GitHub marks private is skipped by every sweep, by discovery and when a page is opened by name, and a tracked repository that turns private is removed with its readings, snapshots, scans and calls at the next hourly check.",
     ],
@@ -180,6 +181,14 @@ const SECTIONS: {
       "The Roadmap page has three parts. The main roadmap lists what FirstBlip is building by phase, each item marked Shipped, In progress or Planned. The future roadmap lists ideas that would need funding and a team; they are ideas, not promises, and none has a date. Community requested lists features suggested by signed-in visitors. Anyone signed in can upvote a roadmap item or a request; pages show vote totals only, never who voted or who suggested something.",
       "Every suggestion is checked automatically before it is saved. The check is plain rule-based matching on keywords and shared words; no AI reads it. If it matches something already on a roadmap, you are shown that item and can upvote it instead. If it shares 60% or more of its words with an existing request, your suggestion becomes an upvote on that one. It is blocked, with the reason shown, if it is empty, too short, only links, has more than 2 links, repeats something you already sent that day, is your fourth suggestion in a day, or breaks a house rule: no paid rankings or paid call placement, no removing or hiding malware flags, no exposing security details or secrets, nothing that targets a country or a group of people.",
       "A suggestion that passes is shown publicly at once only if your account is at least 7 days old and has had no rejected posts. Otherwise it waits for an admin, and until then only you can see it. Admins can approve, reject, remove or mark any request Planned or Shipped, and every automatic decision and admin change is logged with its reason for admins. What the check does not do: it cannot understand meaning, so it can miss a duplicate worded very differently or wrongly match one that only shares words, which is why admins can always overrule it. A request being listed, upvoted or marked Planned is not a promise that it will be built.",
+    ],
+  },
+  {
+    id: "shortcuts",
+    title: "Keyboard shortcuts and hover previews",
+    body: [
+      "On a keyboard, / opens search and ? opens quick answers. Press g, then a letter, to jump to a page: h Home, s Screener, c Called it, b Builders, w Watchlist, x Compare, q Q-Day, r Roadmap, m Method. Shortcuts pause while you type in a box or while a pop-up is open.",
+      "With a mouse, resting on a repository name in a list shows a preview with its description, stars, forks, 24-hour growth, momentum, language, license, last push and topics. The preview only repeats what FirstBlip has already stored for the list; it makes no new request, a 24-hour figure that is not measured yet reads warming, and it does not appear on touch screens, where tapping opens the dossier.",
     ],
   },
   {

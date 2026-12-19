@@ -1,3 +1,4 @@
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 import { CompareButton } from "@/components/compare-tray";
 import { Link } from "@tanstack/react-router";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Bookmark, BookmarkCheck } from "lucide-react";
@@ -8,7 +9,7 @@ import { useWatchlist } from "@/hooks/use-watchlist";
 import type { RepoLike } from "@/lib/radar.queries";
 import { sectorHue } from "@/lib/sectors";
 import { earlyView } from "@/lib/early";
-import { classifySignal, formatCompact, formatVelocity } from "@/lib/signals";
+import { classifySignal, formatCompact, formatVelocity, licenseLabel } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
 export const hueStyle = (sector: string) => ({ "--hue": sectorHue(sector) }) as CSSProperties;
@@ -203,6 +204,59 @@ export function Spark({
   );
 }
 
+/**
+ * Desktop hover (or keyboard focus) preview for a repo link: the stored list fields as a terminal
+ * readout, no extra request. Hidden on touch screens, where the link simply opens the dossier.
+ */
+export function RepoHover({ repo, children }: { repo: RepoLike; children: React.ReactElement }) {
+  const rows: [string, React.ReactNode][] = [
+    ["stars", formatCompact(repo.stars)],
+    ["forks", formatCompact(repo.forks)],
+    ["24h", <Velocity value={repo.v24h} measured={repo.v24h_measured} estimate="hide" />],
+    ["momentum", repo.momentum.toFixed(1)],
+    ["language", repo.language ?? "not stated"],
+    ["license", licenseLabel(repo.license)],
+    ["last push", repo.pushed_at ? repo.pushed_at.slice(0, 10) : "unknown"],
+  ];
+  return (
+    <HoverCard openDelay={350} closeDelay={60}>
+      <HoverCardTrigger asChild>{children}</HoverCardTrigger>
+      <HoverCardContent
+        align="start"
+        className="w-80 rounded-none border-signal/60 bg-background p-0 pointer-coarse:hidden"
+      >
+        <p className="truncate border-b border-border px-4 py-2 font-mono text-xs text-signal">
+          $ peek {repo.owner}/{repo.name}
+        </p>
+        <div className="px-4 py-3">
+          <p className="line-clamp-3 text-sm text-foreground/85">
+            {repo.description ?? "No description on GitHub."}
+          </p>
+          <dl className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 font-mono text-xs">
+            {rows.map(([k, v]) => (
+              <div key={k} className="contents">
+                <dt className="text-muted-foreground">{k}</dt>
+                <dd className="truncate text-right tabular-nums">{v}</dd>
+              </div>
+            ))}
+          </dl>
+          {repo.topics && repo.topics.length > 0 ? (
+            <p className="mt-3 truncate font-mono text-xs text-muted-foreground">
+              {repo.topics
+                .slice(0, 4)
+                .map((t) => `#${t}`)
+                .join(" ")}
+            </p>
+          ) : null}
+        </div>
+        <p className="label-mono border-t border-border px-4 py-2 text-muted-foreground">
+          Click to open the dossier
+        </p>
+      </HoverCardContent>
+    </HoverCard>
+  );
+}
+
 /** One ranked repository line: used for top lists everywhere. Breakouts glow. */
 export function RepoLine({ repo, rank }: { repo: RepoLike; rank?: number }) {
   const hot = classifySignal(repo) === "BREAKOUT";
@@ -220,6 +274,7 @@ export function RepoLine({ repo, rank }: { repo: RepoLike; rank?: number }) {
       ) : (
         <span />
       )}
+      <RepoHover repo={repo}>
       <Link
         to="/repo/$owner/$name"
         params={{ owner: repo.owner, name: repo.name }}
@@ -247,6 +302,7 @@ export function RepoLine({ repo, rank }: { repo: RepoLike; rank?: number }) {
           <EarlyChip repo={repo} />
         </span>
       </Link>
+      </RepoHover>
       <span className="hidden min-[26rem]:block">
         <Spark points={repo.spark} hot={hot} />
       </span>
@@ -283,6 +339,7 @@ export function RepoCard({
       )}
     >
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
+        <RepoHover repo={repo}>
         <Link
           to="/repo/$owner/$name"
           params={{ owner: repo.owner, name: repo.name }}
@@ -318,6 +375,7 @@ export function RepoCard({
             <EarlyChip repo={repo} />
           </span>
         </Link>
+        </RepoHover>
         <span className="flex shrink-0 flex-col gap-1.5">
           <WatchButton fullName={repo.full_name} />
           <CompareButton fullName={repo.full_name} />

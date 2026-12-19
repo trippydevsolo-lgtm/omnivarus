@@ -38,7 +38,7 @@ function Cookies() {
         {
           heading: "Other services",
           body: [
-            "If you sign in with Google, Google's own sign-in pages may set Google's cookies. Fonts are loaded from Google Fonts and profile pictures from GitHub; those requests are made by your browser to those services.",
+            "If you sign in with Google, Google's own sign-in pages may set Google's cookies. Fonts are served from FirstBlip itself. Profile pictures are loaded from GitHub; that request is made by your browser to GitHub.",
             <>
               More detail is in the{" "}
               <Link to="/privacy" className="text-signal underline underline-offset-4">
