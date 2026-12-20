@@ -498,8 +498,8 @@ export function SiteFooter() {
             <img
               src="https://worthatap.com/assets/badges/listed-worthatap.svg"
               alt="Listed on Worth a Tap"
-              width="228"
-              height="56"
+              width="144"
+              height="35"
               loading="lazy"
               decoding="async"
             />

@@ -115,6 +115,13 @@ const SORTS = [
 /** Screener sort by signed-in watch total. Display ordering only: never an input to any signal. */
 const WATCHED_SORT = "watched";
 
+/** Screener sorts by 7-day community vote totals. Display ordering only: never an input to any score. */
+const SIGNAL_SORTS: Record<string, "boost" | "prod" | "docs"> = {
+  sig_boost: "boost",
+  sig_prod: "prod",
+  sig_docs: "docs",
+};
+
 const listInput = z.object({
   q: z.string().max(80).default(""),
   sector: z.string().max(40).default(""),
@@ -138,10 +145,14 @@ export const listRepos = createServerFn({ method: "GET" })
     let query = publicDb().from("repos").select(LIST_COLS, { count: "exact" });
     const q = data.q.replace(/[^\p{L}\p{N} ./_-]/gu, "").trim();
     const like = q ? `%${q.replace(/[\\%_]/g, (c) => `\\${c}`)}%` : "";
-    if (data.sort === WATCHED_SORT) {
-      // Most watched: the database orders by the signed-in watch total and returns ids and totals only.
+    const signalKind = SIGNAL_SORTS[data.sort];
+    let ids: number[] | null = null;
+    let rankedTotal = 0;
+    if (data.sort === WATCHED_SORT || signalKind) {
+      // Most watched and the community sorts: the database orders by the public total and returns
+      // ids and totals only. Who watched or voted never leaves it.
       const db = publicDb();
-      const ranked = await db.rpc("screener_most_watched", {
+      const args = {
         p_like: like,
         p_sector: data.sector,
         p_lang: data.lang,
@@ -150,22 +161,31 @@ export const listRepos = createServerFn({ method: "GET" })
         p_asc: data.asc,
         p_limit: size,
         p_offset: (page - 1) * size,
-      });
+      };
+      const ranked = signalKind
+        ? await db.rpc("screener_signal_sort", { ...args, p_kind: signalKind })
+        : await db.rpc("screener_most_watched", args);
       if (ranked.error) {
         console.error(ranked.error);
-        return { rows: [], total: 0, page, size };
+        // A community sort the database can't run yet falls back to momentum below, not an empty list.
+        if (!signalKind) return { rows: [], total: 0, page, size };
+      } else {
+        ids = ranked.data.map((r) => r.id);
+        rankedTotal = Number(ranked.data[0]?.total ?? 0);
       }
-      const ids = ranked.data.map((r) => r.id);
+    }
+    if (ids) {
+      const db = publicDb();
       const found = ids.length
         ? await db.from("repos").select(LIST_COLS).in("id", ids)
         : { data: [] };
-      const order = new Map(ids.map((id, i) => [id, i]));
+      const order = new Map(ids.map((id, i) => [id, i] as const));
       const rows = [...(found.data ?? [])].sort(
         (a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0),
       );
       return {
         rows: await withSparks(rows),
-        total: Number(ranked.data[0]?.total ?? 0),
+        total: rankedTotal,
         page,
         size,
       };

@@ -36,6 +36,13 @@ export const GLOSSARY = {
     ),
     anchor: "labels",
   },
+  community: {
+    title: msg("Community signals"),
+    body: msg(
+      "Watched by counts signed-in members watching the repo. The chips are 7-day totals of visitor opinions such as Boost, Used in prod and Great docs. They are opinions only: they never change momentum, Early Signal, Called it or any label. The Community sorts only change the order of the list.",
+    ),
+    anchor: "community",
+  },
   early: {
     title: msg("Early Signal"),
     body: msg(

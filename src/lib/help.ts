@@ -273,7 +273,7 @@ export const FAQ: HelpEntry[] = [
   {
     q: msg("What do Watched by and the signal chips on the Screener mean?"),
     a: msg(
-      "Watched by counts signed-in members with the repo on their watchlist; device-only watchlists are never counted. The chips are 7-day totals of visitor opinions (Boost, Used in prod, Side project, Great docs, Setup friction), and Vote lets signed-in visitors add theirs. Nobody can see who watched or voted, and neither number feeds Early Signal, Called it or any label. Most watched is only a sort order.",
+      "Watched by counts signed-in members with the repo on their watchlist; device-only watchlists are never counted. The chips are 7-day totals of visitor opinions (Boost, Used in prod, Side project, Great docs, Setup friction), and Vote lets signed-in visitors add theirs. On wider screens they have their own Community column. Nobody can see who watched or voted, and neither number feeds momentum, Early Signal, Called it or any label. Most watched, Most boosted, Most used in prod and Best docs are only sort orders.",
     ),
     anchor: "community",
     pages: ["/screener"],

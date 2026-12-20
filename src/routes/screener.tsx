@@ -127,6 +127,15 @@ const SORT_LABELS: Record<string, string> = {
   watched: msg("Most watched"),
 };
 
+/** Community sorts: 7-day visitor opinion totals. Display order only, never an input to any score. */
+const COMMUNITY_SORT_LABELS: Record<string, string> = {
+  sig_boost: msg("Most boosted"),
+  sig_prod: msg("Most used in prod"),
+  sig_docs: msg("Best docs"),
+};
+
+const ALL_SORT_LABELS: Record<string, string> = { ...SORT_LABELS, ...COMMUNITY_SORT_LABELS };
+
 function Screener() {
   const tr = useT();
   const search = Route.useSearch();
@@ -349,6 +358,31 @@ function Screener() {
                       </button>
                     ))}
                   </div>
+                  <p className="label-mono mb-2 mt-4 text-muted-foreground">
+                    {tr("Community signals")}
+                  </p>
+                  <div className="flex flex-wrap gap-1">
+                    {Object.entries(COMMUNITY_SORT_LABELS).map(([key, label]) => (
+                      <button
+                        key={key}
+                        type="button"
+                        aria-pressed={search.sort === key}
+                        onClick={() =>
+                          void navigate({
+                            search: (prev) => ({ ...prev, sort: key, asc: false, page: 1 }),
+                          })
+                        }
+                        className={cn(
+                          "label-mono min-h-10 border px-2.5 py-1.5 transition-colors",
+                          search.sort === key
+                            ? "border-signal bg-signal text-primary-foreground"
+                            : "border-border text-foreground/80 hover:border-signal hover:text-signal",
+                        )}
+                      >
+                        {tr(label)}
+                      </button>
+                    ))}
+                  </div>
                   <div className="mt-2 inline-flex" role="group" aria-label={tr("Order")}>
                     {([false, true] as const).map((asc) => (
                       <button
@@ -468,6 +502,13 @@ function Screener() {
                 {tr("Sort:")} {tr(label)}
               </option>
             ))}
+            <optgroup label={tr("Community signals")}>
+              {Object.entries(COMMUNITY_SORT_LABELS).map(([key, label]) => (
+                <option key={key} value={key}>
+                  {tr("Sort:")} {tr(label)}
+                </option>
+              ))}
+            </optgroup>
           </select>
         </label>
         <button
@@ -559,7 +600,7 @@ function Screener() {
           <label className="inline-flex items-center gap-2">
             <span className="label-mono text-muted-foreground">{tr("Sort")}</span>
             <select
-              value={search.sort in SORT_LABELS ? search.sort : "momentum"}
+              value={search.sort in ALL_SORT_LABELS ? search.sort : "momentum"}
               onChange={(e) =>
                 void navigate({
                   search: (prev) => ({ ...prev, sort: e.target.value, asc: false, page: 1 }),
@@ -572,6 +613,13 @@ function Screener() {
                   {tr(label)}
                 </option>
               ))}
+              <optgroup label={tr("Community signals")}>
+                {Object.entries(COMMUNITY_SORT_LABELS).map(([key, label]) => (
+                  <option key={key} value={key}>
+                    {tr(label)}
+                  </option>
+                ))}
+              </optgroup>
             </select>
           </label>
           <button
@@ -716,6 +764,11 @@ function Screener() {
                       {tr("Signal")} <InfoTip term="signal" />
                     </span>
                   </th>
+                  <th scope="col" className={cn(T.th, "hidden xl:table-cell")}>
+                    <span className="inline-flex items-center gap-1">
+                      {tr("Community")} <InfoTip term="community" />
+                    </span>
+                  </th>
                   <th scope="col" className="px-3 py-3">
                     <span className="sr-only">{tr("Watch")}</span>
                   </th>
@@ -732,7 +785,7 @@ function Screener() {
                       <td
                         className={cn(
                           T.td,
-                          "max-w-[13rem] py-4 lg:max-w-[18rem] xl:max-w-[26rem] 2xl:max-w-[38rem]",
+                          "max-w-[13rem] py-4 lg:max-w-[18rem] xl:max-w-[15rem] 2xl:max-w-[30rem]",
                         )}
                       >
                         <RepoHover repo={r}>
@@ -773,7 +826,8 @@ function Screener() {
                             ) : null}
                           </Link>
                         </RepoHover>
-                        <div className="mt-2">{pulseFor(r.full_name)}</div>
+                        {/* Up to 1279px signals stay under the name; wider screens give them their own column. */}
+                        <div className="mt-2 xl:hidden">{pulseFor(r.full_name)}</div>
                       </td>
                       <td className={T.td}>
                         <Spark points={r.spark} hot={hot} />
@@ -794,6 +848,9 @@ function Screener() {
                       <td className={cn(T.td, "num text-right")}>{r.momentum.toFixed(1)}</td>
                       <td className={cn(T.td, "hidden lg:table-cell")}>
                         <SignalBadge repo={r} />
+                      </td>
+                      <td className={cn(T.td, "hidden min-w-[10rem] max-w-[13rem] xl:table-cell")}>
+                        {pulseFor(r.full_name)}
                       </td>
                       <td className={cn(T.td, "text-right")}>
                         <span className="inline-flex gap-1.5">

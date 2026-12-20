@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-21",
+    title: msg("Community signals get their own space on the Screener"),
+    body: msg(
+      "On wider screens, Watched by, the signal chips and Vote now sit in their own Community column instead of under the repo name. The Sort menu has a new Community signals group: Most boosted, Most used in prod and Best docs, counted over the last 7 days. These sorts only change the order of the list. Boost and the other signals are opinions and still never change momentum, Early Signal, Called it or any label. The Worth a Tap badge in the footer is smaller too.",
+    ),
+  },
+  {
+    date: "2026-12-21",
     title: msg("New Omnivarus logo"),
     body: msg(
       "The radar icon is gone. The header, sign-in page, app icons and share images now use the new Omnivarus logo: a metallic O around a green globe with an orbit ring. Browser tabs show a simpler version of it, because the full logo is too detailed at that size.",
