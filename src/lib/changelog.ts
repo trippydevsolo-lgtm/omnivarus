@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-20",
+    title: msg("Sign in with GitHub"),
+    body: msg(
+      "The sign-in page now has Continue with GitHub, next to Google and Lovable. GitHub sign-in runs through WorkOS, which passes on your email address, name and profile picture; the Privacy policy says so. Proving you own a repo with GitHub comes later.",
+    ),
+  },
+  {
+    date: "2026-12-20",
     title: msg("Watchlist alerts"),
     body: msg(
       "When a repo on your watchlist changes signal label, for example it reaches Breakout or gets malware-flagged, the Watchlist link now shows a small number on every page, and the repo is marked Alert and listed first. Mark all seen clears it. Worked out in your browser only, like Since your last visit. See Docs, Watchlist: since your last visit.",
