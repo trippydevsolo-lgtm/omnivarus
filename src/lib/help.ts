@@ -105,7 +105,7 @@ export const FAQ: HelpEntry[] = [
   {
     q: msg("Which name shows on my discussion posts?"),
     a: msg(
-      "The name and picture from your Google, GitHub or Lovable sign-in. If it has no name you show as Member plus a short code; your email is never used. You can post 5 times a minute and 30 times a day.",
+      "The name and picture from your Google or GitHub sign-in. If it has no name you show as Member plus a short code; your email is never used. You can post 5 times a minute and 30 times a day.",
     ),
     anchor: "community",
     pages: ["/community", "/profile"],

@@ -271,7 +271,7 @@ export const PHASES: Phase[] = [
       {
         id: "github-sign-in",
         title: msg("GitHub sign-in"),
-        text: msg("Sign in with your GitHub account as well as Google or Lovable."),
+        text: msg("Sign in with your GitHub account as well as Google."),
         match: [
           "github sign in",
           "github sign-in",

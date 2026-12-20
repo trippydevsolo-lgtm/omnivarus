@@ -45,7 +45,7 @@ function Privacy() {
           heading: msg("If you sign in"),
           body: [
             msg(
-              "You can sign in with Google, GitHub or Lovable. We receive your email address, and from Google or Lovable also your display name and profile picture, and store them with your account. Your sign-in is kept in your browser's storage so you stay signed in.",
+              "You can sign in with Google or GitHub. We receive your email address, and from Google also your display name and profile picture, and store them with your account. Your sign-in is kept in your browser's storage so you stay signed in.",
             ),
             'With an account we also store your watchlist, the builders you follow, your votes and your discussion posts. Posts are public and shown with the name and picture from your sign-in provider (or "Member" plus a short code if it has no name). Your email address is never shown or used as a name.',
             msg(

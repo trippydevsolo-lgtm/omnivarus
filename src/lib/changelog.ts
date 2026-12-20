@@ -8,7 +8,7 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
     date: "2026-12-20",
     title: msg("Sign in with GitHub"),
     body: msg(
-      "The sign-in page now has Continue with GitHub, next to Google and Lovable. GitHub sign-in runs through WorkOS, which passes on your email address only; the Privacy policy says so. If you already signed in with Google using the same email, GitHub signs you into that same account. Proving you own a repo with GitHub comes later.",
+      "The sign-in page now has Continue with GitHub, next to Google. The Continue with Lovable option is gone; nobody had used it. GitHub sign-in runs through WorkOS, which passes on your email address only; the Privacy policy says so. If you already signed in with Google using the same email, GitHub signs you into that same account. Proving you own a repo with GitHub comes later.",
     ),
   },
   {
