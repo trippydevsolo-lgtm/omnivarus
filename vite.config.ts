@@ -8,6 +8,7 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { workflowsPlugin } from "@lovable.dev/workflows-sdk/vite";
 
 export default defineConfig({
   tanstackStart: {
@@ -17,6 +18,8 @@ export default defineConfig({
   },
   vite: {
     plugins: [
+      // Scheduled work in src/lib/workflows (the daily Calls fingerprint).
+      workflowsPlugin(),
       {
         // Share images (og-image.server.ts) import resvg's WebAssembly as `…wasm?module`.
         // Vite's SSR pass leaves that one import alone; nitro's own WebAssembly support

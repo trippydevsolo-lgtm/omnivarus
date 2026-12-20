@@ -140,6 +140,18 @@ export const FAQ: HelpEntry[] = [
     pages: ["/calls"],
   },
   {
+    q: "How do I know calls weren't edited afterwards?",
+    a: "Once a day Omnivarus publishes a SHA-256 fingerprint of every call to the calls-ledger branch of its public GitHub repository. Press Check it now on the Called it page, or recompute the fingerprints yourself from the public calls download. It proves a call hasn't changed since its first daily fingerprint; it doesn't cover the hours before that, and it says nothing about whether the call was right.",
+    anchor: "calls-proof",
+    pages: ["/calls"],
+  },
+  {
+    q: "What does the maintenance banner mean?",
+    a: "An admin has switched on a notice that the site is being worked on. Pages keep working while it shows, but some numbers may be out of date for a short while. It is switched off by hand when the work is done.",
+    anchor: "maintenance",
+    pages: ["/"],
+  },
+  {
     q: "Is a Q-Day readiness score a security audit?",
     a: "No. It is a first-pass reading: the scanner matches algorithm names in public code and dependency lists. It cannot tell how an algorithm is used, and tests, comments and documentation count as matches.",
     anchor: "qday",

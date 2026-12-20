@@ -361,6 +361,12 @@ function Roadmap() {
           <Link to="/admin/reports" className="label-mono text-signal underline underline-offset-4">
             Admin: repo reports and malware guard log
           </Link>
+          <Link
+            to="/admin/site"
+            className="label-mono ml-6 text-signal underline underline-offset-4"
+          >
+            Admin: maintenance banner
+          </Link>
         </p>
       ) : null}
       {admin.data === true ? <AdminPanel /> : null}

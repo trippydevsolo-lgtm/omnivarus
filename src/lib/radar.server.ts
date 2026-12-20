@@ -131,6 +131,41 @@ export async function gh<T>(path: string, post?: unknown): Promise<T | null> {
   }
 }
 
+/**
+ * A GitHub write (or a read whose status matters). Unlike `gh`, it returns the status with the body,
+ * so the caller can tell "already exists" from a failure. Only the Calls fingerprint job writes.
+ */
+export async function ghSend<T>(
+  method: "GET" | "POST" | "PUT",
+  path: string,
+  body?: unknown,
+): Promise<{ status: number; data: T | null }> {
+  const lovableKey = process.env["LOVABLE_API_KEY"];
+  const connectionKey = process.env["GITHUB_API_KEY"];
+  if (!lovableKey || !connectionKey) throw new Error("The GitHub connection is not configured");
+  const res = await fetch(`https://connector-gateway.lovable.dev/github${path}`, {
+    method,
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+    headers: {
+      ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+      Accept: "application/vnd.github+json",
+      "User-Agent": "omnivarus-radar",
+      Authorization: `Bearer ${lovableKey}`,
+      "X-Connection-Api-Key": connectionKey,
+    },
+  });
+  const text = await res.text();
+  if (!res.ok && res.status !== 404 && res.status !== 422)
+    console.error(`GitHub ${method} failed [${res.status}] for ${path}: ${text.slice(0, 300)}`);
+  let data: T | null = null;
+  try {
+    data = text ? (JSON.parse(text) as T) : null;
+  } catch {
+    data = null;
+  }
+  return { status: res.status, data };
+}
+
 export function toRow(r: GhRepo, sector: string | null) {
   return {
     id: r.id,

@@ -176,6 +176,13 @@
       "when": 1797710000001,
       "tag": "0024_apply_pending_discussion_author_and_rate_limit",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1797725587557,
+      "tag": "0025_site_settings_and_calls_ledger",
+      "breakpoints": true
     }
   ]
 }

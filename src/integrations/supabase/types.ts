@@ -82,6 +82,37 @@ export type Database = {
         }
         Relationships: []
       }
+      calls_ledger: {
+        Row: {
+          call_count: number
+          commit_sha: string | null
+          day: string
+          file_url: string
+          prev_root: string | null
+          published_at: string
+          root: string
+        }
+        ComputedFields: never
+        Insert: {
+          call_count: number
+          commit_sha?: string | null
+          day: string
+          file_url: string
+          prev_root?: string | null
+          published_at?: string
+          root: string
+        }
+        Update: {
+          call_count?: number
+          commit_sha?: string | null
+          day?: string
+          file_url?: string
+          prev_root?: string | null
+          published_at?: string
+          root?: string
+        }
+        Relationships: []
+      }
       early_history: {
         Row: {
           day: string
@@ -756,6 +787,25 @@ export type Database = {
         Update: {
           id?: number
           last_scan_at?: string
+        }
+        Relationships: []
+      }
+      site_settings: {
+        Row: {
+          key: string
+          updated_at: string
+          value: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          key: string
+          updated_at?: string
+          value?: NonNullable<Json>
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          value?: NonNullable<Json>
         }
         Relationships: []
       }

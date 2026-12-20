@@ -14,6 +14,7 @@ import {
   Tile,
   TileGrid,
 } from "@/components/kit";
+import { CallsProof } from "@/components/calls-proof";
 import { RepoLine } from "@/components/repo-bits";
 import {
   CALL_MIN_CONFIDENCE,
@@ -231,6 +232,12 @@ function Calls() {
       <DocsLink to="called-it" className="mt-4">
         How calls and hit rates work / what they don't prove
       </DocsLink>
+      <a
+        href="#proof"
+        className="label-mono ml-4 mt-4 inline-flex min-h-6 items-center text-muted-foreground underline underline-offset-4 hover:text-signal"
+      >
+        Check that calls weren't edited
+      </a>
 
       <TileGrid className="mt-10 grid-cols-2 md:grid-cols-4">
         <Tile
@@ -396,6 +403,8 @@ function Calls() {
           </>
         )}
       </section>
+
+      <CallsProof rows={data.ledger} />
 
       <div className="mt-16 grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2">
         <Panel

@@ -22,6 +22,9 @@ import { NavProgress } from "@/components/route-states";
 import { BackToTop, MobileTabBar, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { Toaster } from "@/components/ui/sonner";
 import { LiveSync } from "@/hooks/use-live";
+import { MaintenanceBanner } from "@/components/maintenance-banner";
+import { SITE_STATUS_OFF } from "@/lib/site-status";
+import { siteStatusQuery } from "@/lib/site-status.queries";
 import { PrivacyNotice } from "@/components/privacy-notice";
 import { uploadLocalFollows } from "@/hooks/use-follows";
 import { uploadLocalWatchlist } from "@/hooks/use-watchlist";
@@ -91,6 +94,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  // The maintenance banner is part of the first paint. A failed read must never take a page down.
+  loader: ({ context }) =>
+    context.queryClient.ensureQueryData(siteStatusQuery).catch(() => SITE_STATUS_OFF),
   head: () => ({
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
@@ -190,6 +196,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const siteStatus = Route.useLoaderData();
   const router = useRouter();
 
   // The one auth listener: keeps the session store current and refreshes data on identity changes.
@@ -249,6 +256,7 @@ function RootComponent() {
       <NavProgress />
       <LiveSync />
       <SiteHeader />
+      <MaintenanceBanner initial={siteStatus} />
       <main id="main-content" tabIndex={-1} className="outline-hidden">
         <Outlet />
       </main>

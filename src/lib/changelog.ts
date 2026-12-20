@@ -4,6 +4,16 @@ export type ChangeEntry = { date: string; title: string; body: string };
 
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
+    date: "2026-12-20",
+    title: "Tamper-proof calls: a daily fingerprint on GitHub",
+    body: "Once a day Omnivarus now publishes a SHA-256 fingerprint of every call to the calls-ledger branch of its public GitHub repository, one new file per day. The Called it page shows the latest fingerprint with a Check it now button that compares the published file with the live calls in your browser, and three steps to check by hand. The calls can be downloaded as stored from /api/public/calls.json. It shows calls were not changed after their first daily fingerprint; it does not cover the hours before that or say a call was right. The daily job starts with the next publish of the site.",
+  },
+  {
+    date: "2026-12-20",
+    title: "Maintenance banner",
+    body: "Admins can switch on a one-line notice under the header on every page while the site is being worked on, with an optional message. It is only a notice: pages, readings and calls keep working. Visitors see a change within about five minutes.",
+  },
+  {
     date: "2026-12-19",
     title: "Legal pages name who runs Omnivarus",
     body: "Every legal page now says Omnivarus is run by MA AMOD, in South Africa. The Terms say they are governed by South African law, while keeping any rights your own country's law gives you, and the Privacy policy names MA AMOD as the responsible party under POPIA. That finishes Phase 1 of the Roadmap.",
@@ -286,6 +296,11 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 ];
 
 export const METHOD_CHANGES: ChangeEntry[] = [
+  {
+    date: "2026-12-20",
+    title: "Calls fingerprint: what is hashed (format v1)",
+    body: "Each call's fingerprint is the SHA-256 of v1, call id, repo id, repo name, call time in Unix milliseconds, score, confidence, stars at call, forks at call and the reasons as key-sorted JSON, joined with |. The 7-day and 30-day results get their own fingerprints (v1, call id, 7d or 30d, stars recorded, time recorded) once they exist. A daily file lists these per call, one fingerprint for the whole list and the previous day's fingerprint. A published call fingerprint or result fingerprint must never change; an empty result may be filled in later. The call rules, thresholds and hit rules are unchanged.",
+  },
   {
     date: "2026-12-19",
     title: "Adult-content filter: age gates, promo links and more terms",

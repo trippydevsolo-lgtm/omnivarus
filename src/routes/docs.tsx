@@ -268,6 +268,24 @@ const SECTIONS: {
     ],
   },
   {
+    id: "calls-proof",
+    title: "Tamper-proof calls: the daily fingerprint",
+    body: [
+      "Once a day, between 01:00 and 02:00 UTC, Omnivarus publishes a fingerprint of every call to the calls-ledger branch of its public GitHub repository, trippydevsolo-lgtm/omnivarus. Each day gets one new file, ledger/YYYY-MM-DD.json, and earlier files are never edited or replaced. GitHub's commit history shows when each file was added, so the record sits outside this site.",
+      "A fingerprint is a SHA-256 hash. Each call gets up to three. The call fingerprint covers everything fixed when the call is made: join with | the text v1, the call id, the repo id, the repo name, the call time as Unix milliseconds, the score, the confidence, stars at call, forks at call, and the reasons as JSON with keys sorted and no spaces. The 7-day and 30-day result fingerprints cover v1, the call id, 7d or 30d, the star count recorded and the time it was recorded as Unix milliseconds; they are empty until that result exists. The file also carries one fingerprint for the whole list (each line is id:call:7-day:30-day, with - for an empty result, joined by line breaks) and the previous day's fingerprint, so the files form a chain.",
+      "To check: download the calls as they are now from omnivarus.dev/api/public/calls.json, recompute the fingerprints, and compare them with any earlier daily file. Every call in a file must still exist with the same call fingerprint, and a result that was published must not have changed; a result that was empty may be filled in later. The Check it now button on the Called it page does exactly this in your browser against the latest file, and contacts GitHub only when you press it.",
+      "What it does not prove. A call is first fingerprinted at the next daily run, so up to about a day passes in which a change would not show. It shows that calls were not changed after publication, not that a call was a good prediction or that the score behind it was right. It relies on GitHub's history: the repository owner could rewrite that branch, which anyone who kept a copy of an earlier file, or of the chain, would detect. A call disappears only when its repo turns private and is removed; the check then reports it as no longer listed.",
+    ],
+  },
+  {
+    id: "maintenance",
+    title: "Maintenance banner",
+    body: [
+      "An admin can switch on a one-line notice that shows under the header on every page while the site is being worked on, with an optional message of up to 200 characters. Only admins can change it; the database enforces that, not the page.",
+      "The banner is only a notice. It does not close the site, pause readings, calls or the daily fingerprint, or change any number. Visitors see a change within about five minutes, and it stays on until an admin switches it off.",
+    ],
+  },
+  {
     id: "compare",
     title: "Compare",
     body: [

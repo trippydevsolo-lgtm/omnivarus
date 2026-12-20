@@ -23,6 +23,7 @@ import {
   type GhRepo,
 } from "./radar.server";
 import { isPublicRepo } from "./visibility";
+import { loadLedgerRows } from "./calls-ledger.server";
 import { ADULT_FILTER } from "./adult";
 import { guessSector } from "./sectors";
 import { guardFlags, isListFlag, type GuardFlag } from "./guard";
@@ -524,7 +525,7 @@ const CALL_COLS =
 /** The public track record, plus what there is to show while scores warm up. */
 export async function loadCalls() {
   const db = publicDb();
-  const [calls, first, close, evidence, discovered, scored] = await Promise.all([
+  const [calls, first, close, evidence, discovered, scored, ledger] = await Promise.all([
     db.from("calls").select(CALL_COLS).order("called_at", { ascending: false }).limit(200),
     db.from("repo_snapshots").select("taken_at").order("taken_at", { ascending: true }).limit(1),
     db
@@ -562,6 +563,7 @@ export async function loadCalls() {
       .select("id", { count: "exact", head: true })
       .gte("early_days", 7)
       .not("early_score", "is", null),
+    loadLedgerRows(),
   ]);
   const withEvidence = (evidence.data ?? [])
     .map(({ ext, ...repo }) => ({ repo, ext: ext as Ext | null }))
@@ -580,5 +582,6 @@ export async function loadCalls() {
     close: await withSparks(close.data ?? []),
     evidence: withEvidence,
     discovered: await withSparks(discovered.data ?? []),
+    ledger,
   };
 }

@@ -32,15 +32,18 @@ import { Route as TakedownRouteImport } from './routes/takedown'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WatchlistRouteImport } from './routes/watchlist'
 import { Route as AdminReportsRouteImport } from './routes/admin.reports'
+import { Route as AdminSiteRouteImport } from './routes/admin.site'
 import { Route as AuthorLoginRouteImport } from './routes/author.$login'
 import { Route as FeedsCallsDotxmlRouteImport } from './routes/feeds.calls[.]xml'
 import { Route as FeedsChangelogDotxmlRouteImport } from './routes/feeds.changelog[.]xml'
 import { Route as QdayIndexRouteImport } from './routes/qday.index'
 import { Route as QdayLeaderboardRouteImport } from './routes/qday.leaderboard'
 import { Route as SectorNameRouteImport } from './routes/sector.$name'
+import { Route as ApiPublicCallsDotjsonRouteImport } from './routes/api.public.calls[.]json'
 import { Route as RepoOwnerNameRouteImport } from './routes/repo.$owner.$name'
 import { Route as ApiPublicJobsTickRouteImport } from './routes/api.public.jobs.tick'
 import { Route as ApiPublicOgCallsRouteImport } from './routes/api.public.og.calls'
+import { Route as ApiWorkflowsWorkflowIdStepsRouteImport } from './routes/api/workflows/$workflowId/steps'
 import { Route as ApiPublicBadgeOwnerNameRouteImport } from './routes/api.public.badge.$owner.$name'
 import { Route as ApiPublicOgRepoOwnerNameRouteImport } from './routes/api.public.og.repo.$owner.$name'
 
@@ -160,6 +163,11 @@ const AdminReportsRoute = AdminReportsRouteImport.update({
   path: '/admin/reports',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminSiteRoute = AdminSiteRouteImport.update({
+  id: '/admin/site',
+  path: '/admin/site',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthorLoginRoute = AuthorLoginRouteImport.update({
   id: '/author/$login',
   path: '/author/$login',
@@ -190,6 +198,11 @@ const SectorNameRoute = SectorNameRouteImport.update({
   path: '/sector/$name',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCallsDotjsonRoute = ApiPublicCallsDotjsonRouteImport.update({
+  id: '/api/public/calls.json',
+  path: '/api/public/calls.json',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RepoOwnerNameRoute = RepoOwnerNameRouteImport.update({
   id: '/repo/$owner/$name',
   path: '/repo/$owner/$name',
@@ -205,6 +218,12 @@ const ApiPublicOgCallsRoute = ApiPublicOgCallsRouteImport.update({
   path: '/api/public/og/calls',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiWorkflowsWorkflowIdStepsRoute =
+  ApiWorkflowsWorkflowIdStepsRouteImport.update({
+    id: '/api/workflows/$workflowId/steps',
+    path: '/api/workflows/$workflowId/steps',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicBadgeOwnerNameRoute = ApiPublicBadgeOwnerNameRouteImport.update({
   id: '/api/public/badge/$owner/$name',
   path: '/api/public/badge/$owner/$name',
@@ -241,15 +260,18 @@ export interface FileRoutesByFullPath {
   '/terms': typeof TermsRoute
   '/watchlist': typeof WatchlistRoute
   '/admin/reports': typeof AdminReportsRoute
+  '/admin/site': typeof AdminSiteRoute
   '/author/$login': typeof AuthorLoginRoute
   '/feeds/calls.xml': typeof FeedsCallsDotxmlRoute
   '/feeds/changelog.xml': typeof FeedsChangelogDotxmlRoute
   '/qday/leaderboard': typeof QdayLeaderboardRoute
   '/sector/$name': typeof SectorNameRoute
   '/qday/': typeof QdayIndexRoute
+  '/api/public/calls.json': typeof ApiPublicCallsDotjsonRoute
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
   '/api/public/jobs/tick': typeof ApiPublicJobsTickRoute
   '/api/public/og/calls': typeof ApiPublicOgCallsRoute
+  '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
   '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
   '/api/public/og/repo/$owner/$name': typeof ApiPublicOgRepoOwnerNameRoute
 }
@@ -277,15 +299,18 @@ export interface FileRoutesByTo {
   '/terms': typeof TermsRoute
   '/watchlist': typeof WatchlistRoute
   '/admin/reports': typeof AdminReportsRoute
+  '/admin/site': typeof AdminSiteRoute
   '/author/$login': typeof AuthorLoginRoute
   '/feeds/calls.xml': typeof FeedsCallsDotxmlRoute
   '/feeds/changelog.xml': typeof FeedsChangelogDotxmlRoute
   '/qday/leaderboard': typeof QdayLeaderboardRoute
   '/sector/$name': typeof SectorNameRoute
   '/qday': typeof QdayIndexRoute
+  '/api/public/calls.json': typeof ApiPublicCallsDotjsonRoute
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
   '/api/public/jobs/tick': typeof ApiPublicJobsTickRoute
   '/api/public/og/calls': typeof ApiPublicOgCallsRoute
+  '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
   '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
   '/api/public/og/repo/$owner/$name': typeof ApiPublicOgRepoOwnerNameRoute
 }
@@ -314,15 +339,18 @@ export interface FileRoutesById {
   '/terms': typeof TermsRoute
   '/watchlist': typeof WatchlistRoute
   '/admin/reports': typeof AdminReportsRoute
+  '/admin/site': typeof AdminSiteRoute
   '/author/$login': typeof AuthorLoginRoute
   '/feeds/calls.xml': typeof FeedsCallsDotxmlRoute
   '/feeds/changelog.xml': typeof FeedsChangelogDotxmlRoute
   '/qday/leaderboard': typeof QdayLeaderboardRoute
   '/sector/$name': typeof SectorNameRoute
   '/qday/': typeof QdayIndexRoute
+  '/api/public/calls.json': typeof ApiPublicCallsDotjsonRoute
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
   '/api/public/jobs/tick': typeof ApiPublicJobsTickRoute
   '/api/public/og/calls': typeof ApiPublicOgCallsRoute
+  '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
   '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
   '/api/public/og/repo/$owner/$name': typeof ApiPublicOgRepoOwnerNameRoute
 }
@@ -352,15 +380,18 @@ export interface FileRouteTypes {
     | '/terms'
     | '/watchlist'
     | '/admin/reports'
+    | '/admin/site'
     | '/author/$login'
     | '/feeds/calls.xml'
     | '/feeds/changelog.xml'
     | '/qday/leaderboard'
     | '/sector/$name'
     | '/qday/'
+    | '/api/public/calls.json'
     | '/repo/$owner/$name'
     | '/api/public/jobs/tick'
     | '/api/public/og/calls'
+    | '/api/workflows/$workflowId/steps'
     | '/api/public/badge/$owner/$name'
     | '/api/public/og/repo/$owner/$name'
   fileRoutesByTo: FileRoutesByTo
@@ -388,15 +419,18 @@ export interface FileRouteTypes {
     | '/terms'
     | '/watchlist'
     | '/admin/reports'
+    | '/admin/site'
     | '/author/$login'
     | '/feeds/calls.xml'
     | '/feeds/changelog.xml'
     | '/qday/leaderboard'
     | '/sector/$name'
     | '/qday'
+    | '/api/public/calls.json'
     | '/repo/$owner/$name'
     | '/api/public/jobs/tick'
     | '/api/public/og/calls'
+    | '/api/workflows/$workflowId/steps'
     | '/api/public/badge/$owner/$name'
     | '/api/public/og/repo/$owner/$name'
   id:
@@ -424,15 +458,18 @@ export interface FileRouteTypes {
     | '/terms'
     | '/watchlist'
     | '/admin/reports'
+    | '/admin/site'
     | '/author/$login'
     | '/feeds/calls.xml'
     | '/feeds/changelog.xml'
     | '/qday/leaderboard'
     | '/sector/$name'
     | '/qday/'
+    | '/api/public/calls.json'
     | '/repo/$owner/$name'
     | '/api/public/jobs/tick'
     | '/api/public/og/calls'
+    | '/api/workflows/$workflowId/steps'
     | '/api/public/badge/$owner/$name'
     | '/api/public/og/repo/$owner/$name'
   fileRoutesById: FileRoutesById
@@ -461,15 +498,18 @@ export interface RootRouteChildren {
   TermsRoute: typeof TermsRoute
   WatchlistRoute: typeof WatchlistRoute
   AdminReportsRoute: typeof AdminReportsRoute
+  AdminSiteRoute: typeof AdminSiteRoute
   AuthorLoginRoute: typeof AuthorLoginRoute
   FeedsCallsDotxmlRoute: typeof FeedsCallsDotxmlRoute
   FeedsChangelogDotxmlRoute: typeof FeedsChangelogDotxmlRoute
   QdayLeaderboardRoute: typeof QdayLeaderboardRoute
   SectorNameRoute: typeof SectorNameRoute
   QdayIndexRoute: typeof QdayIndexRoute
+  ApiPublicCallsDotjsonRoute: typeof ApiPublicCallsDotjsonRoute
   RepoOwnerNameRoute: typeof RepoOwnerNameRoute
   ApiPublicJobsTickRoute: typeof ApiPublicJobsTickRoute
   ApiPublicOgCallsRoute: typeof ApiPublicOgCallsRoute
+  ApiWorkflowsWorkflowIdStepsRoute: typeof ApiWorkflowsWorkflowIdStepsRoute
   ApiPublicBadgeOwnerNameRoute: typeof ApiPublicBadgeOwnerNameRoute
   ApiPublicOgRepoOwnerNameRoute: typeof ApiPublicOgRepoOwnerNameRoute
 }
@@ -637,6 +677,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminReportsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/site': {
+      id: '/admin/site'
+      path: '/admin/site'
+      fullPath: '/admin/site'
+      preLoaderRoute: typeof AdminSiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/author/$login': {
       id: '/author/$login'
       path: '/author/$login'
@@ -679,6 +726,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SectorNameRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/calls.json': {
+      id: '/api/public/calls.json'
+      path: '/api/public/calls.json'
+      fullPath: '/api/public/calls.json'
+      preLoaderRoute: typeof ApiPublicCallsDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/repo/$owner/$name': {
       id: '/repo/$owner/$name'
       path: '/repo/$owner/$name'
@@ -698,6 +752,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/og/calls'
       fullPath: '/api/public/og/calls'
       preLoaderRoute: typeof ApiPublicOgCallsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/workflows/$workflowId/steps': {
+      id: '/api/workflows/$workflowId/steps'
+      path: '/api/workflows/$workflowId/steps'
+      fullPath: '/api/workflows/$workflowId/steps'
+      preLoaderRoute: typeof ApiWorkflowsWorkflowIdStepsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/badge/$owner/$name': {
@@ -741,15 +802,18 @@ const rootRouteChildren: RootRouteChildren = {
   TermsRoute: TermsRoute,
   WatchlistRoute: WatchlistRoute,
   AdminReportsRoute: AdminReportsRoute,
+  AdminSiteRoute: AdminSiteRoute,
   AuthorLoginRoute: AuthorLoginRoute,
   FeedsCallsDotxmlRoute: FeedsCallsDotxmlRoute,
   FeedsChangelogDotxmlRoute: FeedsChangelogDotxmlRoute,
   QdayLeaderboardRoute: QdayLeaderboardRoute,
   SectorNameRoute: SectorNameRoute,
   QdayIndexRoute: QdayIndexRoute,
+  ApiPublicCallsDotjsonRoute: ApiPublicCallsDotjsonRoute,
   RepoOwnerNameRoute: RepoOwnerNameRoute,
   ApiPublicJobsTickRoute: ApiPublicJobsTickRoute,
   ApiPublicOgCallsRoute: ApiPublicOgCallsRoute,
+  ApiWorkflowsWorkflowIdStepsRoute: ApiWorkflowsWorkflowIdStepsRoute,
   ApiPublicBadgeOwnerNameRoute: ApiPublicBadgeOwnerNameRoute,
   ApiPublicOgRepoOwnerNameRoute: ApiPublicOgRepoOwnerNameRoute,
 }

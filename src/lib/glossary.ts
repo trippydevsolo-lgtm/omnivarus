@@ -90,6 +90,11 @@ export const GLOSSARY = {
     body: "A dated prediction Omnivarus makes when a repo's Early Signal reaches 70 with confidence of 60 or more. Every call is kept, hits and misses alike, and is never edited afterwards.",
     anchor: "called-it",
   },
+  fingerprint: {
+    title: "Fingerprint",
+    body: "A SHA-256 hash: a short code worked out from data, which changes completely if the data changes at all. Omnivarus publishes one for every call to GitHub once a day, so a later edit would show. It proves calls weren't changed after publication, not that a call was a good prediction.",
+    anchor: "calls-proof",
+  },
   hitRate: {
     title: "Hit rate",
     body: 'The share of checked calls that came true: +10% stars within 7 days, or +25% within 30 days. The two are graded separately and always shown with how many calls were checked. It says "Warming up" until calls are old enough.',
