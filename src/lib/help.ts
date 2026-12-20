@@ -49,7 +49,7 @@ export const FAQ: HelpEntry[] = [
   {
     q: msg("Can I get alerts in Discord?"),
     a: msg(
-      "Yes: join the Omnivarus Discord and follow #call-alerts. It posts new Calls, their 7-day and 30-day grades, and repos that newly reach Breakout on measured growth, at most hourly. Alerts for your own watchlist are not built yet. See Docs, Discord alerts.",
+      "Yes: join the Omnivarus Discord and follow #call-alerts. It posts new Calls, their 7-day and 30-day grades, and repos that newly reach Breakout on measured growth, at most hourly. Alerts for your own watchlist show as a number on the Watchlist link instead. See Docs, Discord alerts.",
     ),
     anchor: "discord-alerts",
     pages: ["/calls", "/screener"],
@@ -315,6 +315,14 @@ export const FAQ: HelpEntry[] = [
     a: 'msg("Follows on Omnivarus") counts signed-in Omnivarus members who follow the builder here. msg("GitHub followers") is read from GitHub. Followers trending uses only the first; follows saved on a device while signed out are not counted.',
     anchor: "builders",
     pages: ["/authors", "/followers", "/author", "/graph"],
+  },
+  {
+    q: msg("Can Omnivarus tell me when a repo on my watchlist changes?"),
+    a: msg(
+      "Yes, inside the site. When a watched repo's signal label changes, for example it reaches Breakout or gets flagged, the Watchlist link shows a small number and the repo is marked Alert on your Watchlist. Press Mark all seen to clear it. It is worked out in your browser, so there are no emails or push notifications yet, and each device keeps its own starting point.",
+    ),
+    anchor: "watchlist-changes",
+    pages: ["/watchlist"],
   },
   {
     q: msg("How do I move my watchlist to another device?"),

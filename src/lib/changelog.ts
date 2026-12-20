@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-20",
+    title: msg("Watchlist alerts"),
+    body: msg(
+      "When a repo on your watchlist changes signal label, for example it reaches Breakout or gets malware-flagged, the Watchlist link now shows a small number on every page, and the repo is marked Alert and listed first. Mark all seen clears it. Worked out in your browser only, like Since your last visit. See Docs, Watchlist: since your last visit.",
+    ),
+  },
+  {
+    date: "2026-12-20",
     title: msg("Discord alerts"),
     body: msg(
       "The #call-alerts channel in the Omnivarus Discord now gets a post when a new Call is made, when a Call is graded at 7 or 30 days, and when a repo newly reaches Breakout on measured growth. At most five posts an hour, each event once, no pings, and never malware-flagged or adult repos. See Docs, Discord alerts.",

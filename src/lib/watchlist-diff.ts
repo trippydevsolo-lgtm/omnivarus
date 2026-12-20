@@ -138,6 +138,24 @@ export function diffSnapshot(prev: Snapshot, repos: DiffInput[]): RepoChange[] {
   return changes.sort((a, b) => weight(b) - weight(a));
 }
 
+/** Fired on this window when the snapshot is saved, so the header alert dot can update. */
+export const SNAPSHOT_EVENT = "firstblip:watchlist-seen";
+
+/**
+ * Watchlist alerts: the changes worth a dot in the header. Only signal label changes count
+ * (reached Breakout, malware-flagged, cooled down...), never plain star or momentum moves,
+ * and never a repo that is simply new on the list. Breakout and Flagged come first.
+ */
+export function alertsOf(changes: RepoChange[]): RepoChange[] {
+  const rank = (c: RepoChange) => (c.labelTo === "FLAGGED" ? 0 : c.labelTo === "BREAKOUT" ? 1 : 2);
+  return changes
+    .filter((c) => !c.isNew && c.labelFrom !== null && c.labelFrom !== c.labelTo)
+    .sort((a, b) => rank(a) - rank(b));
+}
+
+export const isAlert = (c: RepoChange) =>
+  !c.isNew && c.labelFrom !== null && c.labelFrom !== c.labelTo;
+
 export function readSnapshot(): Snapshot | null {
   try {
     return parseSnapshot(window.localStorage.getItem(SNAPSHOT_KEY));
@@ -149,6 +167,7 @@ export function readSnapshot(): Snapshot | null {
 export function writeSnapshot(s: Snapshot) {
   try {
     window.localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(s));
+    window.dispatchEvent(new Event(SNAPSHOT_EVENT));
   } catch {
     // Storage full or blocked: the panel simply starts fresh next time.
   }

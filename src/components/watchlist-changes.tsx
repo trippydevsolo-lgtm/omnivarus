@@ -7,7 +7,9 @@ import { Panel } from "@/components/kit";
 import type { RepoRow } from "@/lib/radar.queries";
 import { formatCompact } from "@/lib/signals";
 import {
+  alertsOf,
   diffSnapshot,
+  isAlert,
   readSnapshot,
   takeSnapshot,
   writeSnapshot,
@@ -52,6 +54,7 @@ function ChangeRow({ c }: { c: RepoChange }) {
       >
         {c.full_name}
       </Link>
+      {isAlert(c) ? <span className="tag">{tr("Alert")}</span> : null}
       {c.isNew ? (
         <span className="label-mono text-muted-foreground">{tr("new on your list")}</span>
       ) : (
@@ -99,7 +102,14 @@ export function WatchlistChanges({ repos }: { repos: RepoRow[] }) {
     }
   }, [prev, repos]);
 
-  const changes = useMemo(() => (prev ? diffSnapshot(prev, repos) : []), [prev, repos]);
+  // Alerts (signal label changes) first, then the biggest movers.
+  const changes = useMemo(() => {
+    if (!prev) return [];
+    const all = diffSnapshot(prev, repos);
+    const alerts = alertsOf(all);
+    return [...alerts, ...all.filter((c) => !alerts.includes(c))];
+  }, [prev, repos]);
+  const alertCount = changes.filter(isAlert).length;
   if (!prev || repos.length === 0) return null;
 
   const markSeen = () => {
@@ -126,6 +136,14 @@ export function WatchlistChanges({ repos }: { repos: RepoRow[] }) {
         <>
           <p className="text-sm" aria-live="polite">
             {changes.length} {changes.length === 1 ? "repo" : "repos"} {tr("changed.")}
+            {alertCount > 0 ? (
+              <>
+                {" "}
+                {alertCount === 1
+                  ? tr("1 alert: a signal label changed.")
+                  : tr("{count} alerts: signal labels changed.", { count: alertCount })}
+              </>
+            ) : null}
           </p>
           <ul className="mt-3 border border-border">
             {changes.slice(0, 12).map((c) => (

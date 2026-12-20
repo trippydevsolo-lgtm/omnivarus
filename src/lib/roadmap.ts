@@ -52,7 +52,7 @@ export const PHASES: Phase[] = [
         id: "discord-alerts",
         title: msg("Discord alerts"),
         text: msg(
-          "New Calls, their 7-day and 30-day grades, and new Breakouts post to #call-alerts in the Omnivarus Discord. Built 20 Dec 2026; alerts for your own watchlist come later.",
+          "New Calls, their 7-day and 30-day grades, and new Breakouts post to #call-alerts in the Omnivarus Discord. Built 20 Dec 2026. Alerts for your own watchlist show inside the site.",
         ),
         match: [
           "discord alerts",
@@ -61,6 +61,15 @@ export const PHASES: Phase[] = [
           "discord channel alerts",
           "alerts",
         ],
+        status: "shipped",
+      },
+      {
+        id: "watchlist-alerts",
+        title: msg("Watchlist alerts in the site"),
+        text: msg(
+          "A number on the Watchlist link when a repo you watch changes signal label, such as reaching Breakout or getting flagged. Worked out on your device. Shipped 20 Dec 2026; email alerts come later.",
+        ),
+        match: ["watchlist alerts", "repo alerts", "notify me", "notifications", "alert badge"],
         status: "shipped",
       },
       {
@@ -332,7 +341,7 @@ export const PHASES: Phase[] = [
         text: msg(
           "A message in your own Slack or Discord when a repo on your watchlist breaks out or gets flagged.",
         ),
-        match: ["slack", "chat alerts", "slack alerts", "discord bot", "watchlist alerts"],
+        match: ["slack", "chat alerts", "slack alerts", "discord bot", "watchlist chat alerts"],
         status: "planned",
       },
     ],

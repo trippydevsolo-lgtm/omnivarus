@@ -33,6 +33,7 @@ import { useSessionUser } from "@/lib/session";
 import { formatCompact, timeAgo } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 import { LanguagePicker } from "@/components/language-picker";
+import { useWatchlistAlerts } from "@/hooks/use-watchlist-alerts";
 import { useI18n, useT, type MessageKey, useTimeAgo } from "@/i18n";
 
 const NAV = [
@@ -47,6 +48,26 @@ const NAV = [
   { to: "/roadmap", label: "nav.roadmap" },
   { to: "/docs", label: "nav.method" },
 ] as const satisfies readonly { to: string; label: MessageKey }[];
+
+/** Small count on the Watchlist link when watched repos changed signal label (Docs #watchlist-alerts). */
+function WatchlistAlertDot({ className }: { className?: string }) {
+  const t = useT();
+  const count = useWatchlistAlerts();
+  if (count === 0) return null;
+  return (
+    <span
+      className={cn(
+        "inline-flex min-w-4 items-center justify-center rounded-full bg-signal px-1 font-mono text-[0.625rem] font-bold leading-4 text-primary-foreground ring-1 ring-background",
+        className,
+      )}
+    >
+      <span aria-hidden="true">{count > 9 ? "9+" : count}</span>
+      <span className="sr-only">
+        {count === 1 ? t("1 watchlist alert") : t("{count} watchlist alerts", { count })}
+      </span>
+    </span>
+  );
+}
 
 /** Keeps the catalogue fresh: on a fixed timer, asks the server for a sweep when the stored data is stale. */
 function useAutoSweep() {
@@ -207,9 +228,10 @@ export function SiteHeader() {
               activeOptions={{ exact: n.to === "/" }}
               activeProps={{ className: "bg-signal text-primary-foreground" }}
               inactiveProps={{ className: "text-foreground/85 hover:text-signal" }}
-              className="whitespace-nowrap px-1.5 py-2 font-mono text-xs font-medium uppercase tracking-wider transition-colors 2xl:px-2.5"
+              className="inline-flex items-center gap-1 whitespace-nowrap px-1.5 py-2 font-mono text-xs font-medium uppercase tracking-wider transition-colors 2xl:px-2.5"
             >
               {t(n.label)}
+              {n.to === "/watchlist" ? <WatchlistAlertDot /> : null}
             </Link>
           ))}
         </nav>
@@ -243,9 +265,10 @@ export function SiteHeader() {
             activeOptions={{ exact: n.to === "/" }}
             activeProps={{ className: "text-signal" }}
             inactiveProps={{ className: "text-foreground/85 hover:text-signal" }}
-            className="shrink-0 px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-widest"
+            className="inline-flex shrink-0 items-center gap-1 px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-widest"
           >
             {t(n.label)}
+            {n.to === "/watchlist" ? <WatchlistAlertDot /> : null}
           </Link>
         ))}
       </nav>
@@ -285,7 +308,12 @@ export function MobileTabBar() {
           inactiveProps={{ className: "text-foreground/80" }}
           className={tab}
         >
-          <tb.icon className="size-5" aria-hidden="true" />
+          <span className="relative">
+            <tb.icon className="size-5" aria-hidden="true" />
+            {tb.to === "/watchlist" ? (
+              <WatchlistAlertDot className="absolute -right-2.5 -top-1.5" />
+            ) : null}
+          </span>
           <span className="max-w-full truncate">{t(tb.label)}</span>
         </Link>
       ))}
@@ -307,9 +335,10 @@ export function MobileTabBar() {
                   onClick={() => setOpen(false)}
                   activeOptions={{ exact: n.to === "/" }}
                   activeProps={{ className: "text-signal" }}
-                  className="block p-4 font-mono text-sm uppercase tracking-widest"
+                  className="flex items-center gap-1.5 p-4 font-mono text-sm uppercase tracking-widest"
                 >
                   {t(n.label)}
+                  {n.to === "/watchlist" ? <WatchlistAlertDot /> : null}
                 </Link>
               </li>
             ))}

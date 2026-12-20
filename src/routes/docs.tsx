@@ -477,7 +477,7 @@ const SECTIONS: {
         "The #call-alerts channel in the Omnivarus Discord gets a short post when a new Call is made, when a Call is graded at 7 or 30 days (hit or miss, with the star change since the call), and when a repo newly reaches Breakout. Breakout here means the same as on the site: measured growth only, never an estimate. Each post links to the repo's dossier or to Called it.",
       ),
       msg(
-        "Posts go out after the hourly scoring run, at most five an hour plus one line for the rest. Each Call and grade is posted once. A repo that stays in Breakout is posted once, and again only if it drops out for a week and comes back. Malware-flagged and adult repos are never posted, and posts never ping anyone. The posts carry only public repo data, nothing about visitors. Alerts are best effort: if Discord is down, that hour's posts are skipped, and the site's own pages stay the record. Alerts for your own watchlist are not built yet.",
+        "Posts go out after the hourly scoring run, at most five an hour plus one line for the rest. Each Call and grade is posted once. A repo that stays in Breakout is posted once, and again only if it drops out for a week and comes back. Malware-flagged and adult repos are never posted, and posts never ping anyone. The posts carry only public repo data, nothing about visitors. Alerts are best effort: if Discord is down, that hour's posts are skipped, and the site's own pages stay the record. Alerts for your own watchlist show inside the site instead (see Watchlist alerts); they are not posted to Discord.",
       ),
     ],
   },
@@ -762,6 +762,9 @@ const SECTIONS: {
       ),
       msg(
         "The starting point belongs to this browser, so a signed-in watchlist can show different changes on your phone and your laptop.",
+      ),
+      msg(
+        "Watchlist alerts: when a watched repo's signal label changes (it reaches Breakout, gets malware-flagged, starts Climbing or Cooling), the Watchlist link in the menu shows a small number on every page, and the row is marked Alert and listed first. Star and momentum moves alone never raise an alert, and a repo you just added is not one. Mark all seen clears the number. Like the rest of this panel, alerts are worked out in your browser and kept there; there are no emails or push notifications yet, and the number only updates while Omnivarus is open.",
       ),
     ],
   },
