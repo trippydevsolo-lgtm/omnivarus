@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-20",
+    title: msg("Contact form"),
+    body: msg(
+      "There is now a Contact page, linked in the footer under Legal. Questions, bug reports, corrections and privacy requests go straight to our inbox from contact@omnivarus.dev, and we reply to the email you give. The message is not stored on our servers. The Privacy policy names Resend, which delivers it.",
+    ),
+  },
+  {
+    date: "2026-12-20",
     title: msg("Sign in with GitHub"),
     body: msg(
       "The sign-in page now has Continue with GitHub, next to Google. The Continue with Lovable option is gone; nobody had used it. GitHub sign-in runs through WorkOS, which passes on your email address only; the Privacy policy says so. If you already signed in with Google using the same email, GitHub signs you into that same account. Proving you own a repo with GitHub comes later.",

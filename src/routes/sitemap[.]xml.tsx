@@ -27,6 +27,7 @@ const PAGES = [
   "/cookies",
   "/disclaimer",
   "/takedown",
+  "/contact",
 ];
 
 // Reads stored data only; never starts a GitHub lookup. Flagged and likely adult repos are left out,

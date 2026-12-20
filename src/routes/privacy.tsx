@@ -108,6 +108,9 @@ function Privacy() {
               "Sentry: when a page or our server hits an error, a report goes to Sentry (Functional Software, Inc., United States) so we can fix it. It holds the error message, where in our code it happened, the page path without any query string, and your browser type. We tell Sentry not to store your IP address, and we send no account id, email, cookies, form contents or recordings of your visit. Email addresses and access tokens are blanked out of error text before it leaves. Sentry also checks every five minutes that omnivarus.dev is up; that check involves no visitor data.",
             ),
             msg(
+              "Resend: when you use the Contact form, your name, email address, topic and message are sent by email through Resend (Resend, Inc., United States) to our inbox, so we can reply. We do not store the message on our servers; it stays in that inbox until we delete it. Ask us any time to delete a message you sent.",
+            ),
+            msg(
               "Discord: our server posts Calls, Call grades and new Breakouts to the #call-alerts channel of the Omnivarus Discord. These posts hold public repository data only, never anything about visitors. Joining or reading our Discord happens on Discord, under its own policy.",
             ),
             msg(

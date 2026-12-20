@@ -73,6 +73,7 @@ export const en = {
   "footer.cookies": "Cookie policy",
   "footer.disclaimer": "Disclaimer",
   "footer.takedown": "Takedown and corrections",
+  "footer.contact": "Contact",
   "footer.englishOfficial": "Translated by machine. The English pages are the official version.",
   // Cookie notice
   "notice.label": "Cookies and privacy",

@@ -16,6 +16,7 @@ import { Route as CallsRouteImport } from './routes/calls'
 import { Route as ChangelogRouteImport } from './routes/changelog'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as CompareRouteImport } from './routes/compare'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as DocsRouteImport } from './routes/docs'
@@ -86,6 +87,11 @@ const CommunityRoute = CommunityRouteImport.update({
 const CompareRoute = CompareRouteImport.update({
   id: '/compare',
   path: '/compare',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CookiesRoute = CookiesRouteImport.update({
@@ -281,6 +287,7 @@ export interface FileRoutesByFullPath {
   '/changelog': typeof ChangelogRoute
   '/community': typeof CommunityRoute
   '/compare': typeof CompareRoute
+  '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/disclaimer': typeof DisclaimerRoute
   '/docs': typeof DocsRoute
@@ -326,6 +333,7 @@ export interface FileRoutesByTo {
   '/changelog': typeof ChangelogRoute
   '/community': typeof CommunityRoute
   '/compare': typeof CompareRoute
+  '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/disclaimer': typeof DisclaimerRoute
   '/docs': typeof DocsRoute
@@ -372,6 +380,7 @@ export interface FileRoutesById {
   '/changelog': typeof ChangelogRoute
   '/community': typeof CommunityRoute
   '/compare': typeof CompareRoute
+  '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
   '/disclaimer': typeof DisclaimerRoute
   '/docs': typeof DocsRoute
@@ -419,6 +428,7 @@ export interface FileRouteTypes {
     | '/changelog'
     | '/community'
     | '/compare'
+    | '/contact'
     | '/cookies'
     | '/disclaimer'
     | '/docs'
@@ -464,6 +474,7 @@ export interface FileRouteTypes {
     | '/changelog'
     | '/community'
     | '/compare'
+    | '/contact'
     | '/cookies'
     | '/disclaimer'
     | '/docs'
@@ -509,6 +520,7 @@ export interface FileRouteTypes {
     | '/changelog'
     | '/community'
     | '/compare'
+    | '/contact'
     | '/cookies'
     | '/disclaimer'
     | '/docs'
@@ -555,6 +567,7 @@ export interface RootRouteChildren {
   ChangelogRoute: typeof ChangelogRoute
   CommunityRoute: typeof CommunityRoute
   CompareRoute: typeof CompareRoute
+  ContactRoute: typeof ContactRoute
   CookiesRoute: typeof CookiesRoute
   DisclaimerRoute: typeof DisclaimerRoute
   DocsRoute: typeof DocsRoute
@@ -642,6 +655,13 @@ declare module '@tanstack/react-router' {
       path: '/compare'
       fullPath: '/compare'
       preLoaderRoute: typeof CompareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cookies': {
@@ -907,6 +927,7 @@ const rootRouteChildren: RootRouteChildren = {
   ChangelogRoute: ChangelogRoute,
   CommunityRoute: CommunityRoute,
   CompareRoute: CompareRoute,
+  ContactRoute: ContactRoute,
   CookiesRoute: CookiesRoute,
   DisclaimerRoute: DisclaimerRoute,
   DocsRoute: DocsRoute,

@@ -416,6 +416,7 @@ const FOOTER: { title: MessageKey; links: FooterLink[] }[] = [
       { label: "footer.cookies", to: "/cookies" },
       { label: "footer.disclaimer", to: "/disclaimer" },
       { label: "footer.takedown", to: "/takedown" },
+      { label: "footer.contact", to: "/contact" },
     ],
   },
 ];

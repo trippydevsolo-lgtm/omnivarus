@@ -88,7 +88,11 @@ export function LegalPage({
               {tr("Questions, data requests and reports:")}{" "}
               <a href={`mailto:${LEGAL_EMAIL}`} className={A}>
                 {LEGAL_EMAIL}
-              </a>
+              </a>{" "}
+              {tr("or the")}{" "}
+              <Link to="/contact" className={A}>
+                {tr("Contact form")}
+              </Link>
             </p>
           </section>
         </div>
