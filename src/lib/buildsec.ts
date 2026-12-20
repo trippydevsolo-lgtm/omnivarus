@@ -3,6 +3,8 @@
 // Client-safe pure rules. Inputs are public GitHub files read live (workflow YAML, file names in the
 // repo tree, release asset names, .gitignore, pre-commit config) and never stored. Nothing here feeds
 // any score. "No evidence found" means Omnivarus did not see it; it is never a vulnerability finding.
+import { interpolate } from "@/i18n/format";
+import { msg } from "@/i18n/messages";
 
 export type CheckState = "good" | "partial" | "review" | "none" | "na";
 
@@ -18,15 +20,15 @@ export type BuildCheck = {
 };
 
 export const STATE_WORD: Record<CheckState, string> = {
-  good: "Evidence found",
+  good: msg("Evidence found"),
   partial: "Partly",
-  review: "Pattern to review",
-  none: "No evidence found",
+  review: msg("Pattern to review"),
+  none: msg("No evidence found"),
   na: "Doesn't apply",
 };
 
 export function stateWord(c: Pick<BuildCheck, "state" | "risk">): string {
-  if (c.risk && c.state === "good") return "Not seen";
+  if (c.risk && c.state === "good") return msg("Not seen");
   return STATE_WORD[c.state];
 }
 
@@ -136,41 +138,44 @@ const PR_HEAD_CHECKOUT =
 
 const SIGNING_TOOLS: { label: string; re: RegExp }[] = [
   {
-    label: "GitHub artifact attestations",
+    label: msg("GitHub artifact attestations"),
     re: /uses:\s*["']?actions\/attest(?:-build-provenance|-sbom)?@/i,
   },
-  { label: "SLSA generator", re: /slsa-framework\/slsa-github-generator/i },
-  { label: "Sigstore cosign", re: /sigstore\/cosign-installer|\bcosign\s+sign/i },
+  { label: msg("SLSA generator"), re: /slsa-framework\/slsa-github-generator/i },
+  { label: msg("Sigstore cosign"), re: /sigstore\/cosign-installer|\bcosign\s+sign/i },
   { label: "Sigstore (Python)", re: /sigstore\/gh-action-sigstore-python/i },
   {
-    label: "npm provenance",
+    label: msg("npm provenance"),
     re: /npm\s+publish[^\n]*--provenance|NPM_CONFIG_PROVENANCE\s*:\s*["']?true/i,
   },
   {
-    label: "PyPI attestations",
+    label: msg("PyPI attestations"),
     re: /pypa\/gh-action-pypi-publish[\s\S]{0,400}attestations\s*:\s*true/i,
   },
-  { label: "GPG-signed artifacts", re: /\bgpg\b[^\n]*--(?:detach-sign|armor)/i },
+  { label: msg("GPG-signed artifacts"), re: /\bgpg\b[^\n]*--(?:detach-sign|armor)/i },
 ];
 
 export const SIGNATURE_ASSET = /\.(?:sig|asc|intoto\.jsonl|sigstore(?:\.json)?|bundle|minisig)$/i;
 
 const OIDC_CLOUD: { label: string; re: RegExp }[] = [
   {
-    label: "AWS role",
+    label: msg("AWS role"),
     re: /aws-actions\/configure-aws-credentials[\s\S]{0,600}role-to-assume\s*:/i,
   },
   {
-    label: "Google workload identity",
+    label: msg("Google workload identity"),
     re: /google-github-actions\/auth[\s\S]{0,600}workload_identity_provider\s*:/i,
   },
   {
-    label: "Azure federated login",
+    label: msg("Azure federated login"),
     re: /azure\/login@[^\n]*\n(?:(?!\s*-\s)[^\n]*\n){0,8}?\s*client-id\s*:/i,
   },
-  { label: "PyPI trusted publishing", re: /pypa\/gh-action-pypi-publish/i },
-  { label: "npm trusted publishing", re: /npm\s+publish[^\n]*--provenance/i },
-  { label: "HashiCorp Vault JWT", re: /hashicorp\/vault-action[\s\S]{0,400}method\s*:\s*jwt/i },
+  { label: msg("PyPI trusted publishing"), re: /pypa\/gh-action-pypi-publish/i },
+  { label: msg("npm trusted publishing"), re: /npm\s+publish[^\n]*--provenance/i },
+  {
+    label: msg("HashiCorp Vault JWT"),
+    re: /hashicorp\/vault-action[\s\S]{0,400}method\s*:\s*jwt/i,
+  },
 ];
 
 const STORED_KEYS =
@@ -207,8 +212,10 @@ export function buildIntegrity(input: BuildInput): BuildIntegrity {
   const declared = perms.filter((p) => p.top !== "missing" || p.jobs).length;
   checks.push({
     id: "permissions",
-    label: "Token permissions",
-    what: "Workflows say what the GitHub token may do, so a hijacked step can't push code or publish.",
+    label: msg("Token permissions"),
+    what: msg(
+      "Workflows say what the GitHub token may do, so a hijacked step can't push code or publish.",
+    ),
     state:
       n === 0
         ? "na"
@@ -221,10 +228,12 @@ export function buildIntegrity(input: BuildInput): BuildIntegrity {
               : "none",
     detail:
       n === 0
-        ? "No workflows"
+        ? msg("No workflows")
         : writeAll > 0
-          ? `${plural(writeAll, "workflow")} grant write-all`
-          : `${declared} of ${n} workflows declare permissions`,
+          ? interpolate(msg("{workflow} grant write-all"), {
+              workflow: plural(writeAll, "workflow"),
+            })
+          : interpolate(msg("{declared} of {n} workflows declare permissions"), { declared, n }),
   });
 
   // 2. Pinned actions
@@ -234,8 +243,8 @@ export function buildIntegrity(input: BuildInput): BuildIntegrity {
   const allPinned = refs.filter(isPinned).length;
   checks.push({
     id: "pinned",
-    label: "Pinned actions",
-    what: "Third-party actions are pinned to a commit, so a moved tag can't swap in new code.",
+    label: msg("Pinned actions"),
+    what: msg("Third-party actions are pinned to a commit, so a moved tag can't swap in new code."),
     state:
       refs.length === 0
         ? "na"
@@ -250,10 +259,16 @@ export function buildIntegrity(input: BuildInput): BuildIntegrity {
               : "none",
     detail:
       refs.length === 0
-        ? "No actions used"
+        ? msg("No actions used")
         : third.length === 0
-          ? `Only GitHub's own actions (${allPinned} of ${refs.length} pinned)`
-          : `${thirdPinned} of ${third.length} third-party actions pinned to a commit`,
+          ? interpolate(msg("Only GitHub's own actions ({allPinned} of {refs} pinned)"), {
+              allPinned,
+              refs: refs.length,
+            })
+          : interpolate(msg("{thirdPinned} of {third} third-party actions pinned to a commit"), {
+              thirdPinned,
+              third: third.length,
+            }),
   });
 
   // 3. pull_request_target with PR code
@@ -262,17 +277,23 @@ export function buildIntegrity(input: BuildInput): BuildIntegrity {
   checks.push({
     id: "prt",
     risk: true,
-    label: "Fork pull requests",
-    what: "pull_request_target runs with the repo's secrets; checking out the pull request's own code there lets a fork run it.",
+    label: msg("Fork pull requests"),
+    what: msg(
+      "pull_request_target runs with the repo's secrets; checking out the pull request's own code there lets a fork run it.",
+    ),
     state: n === 0 ? "na" : risky.length > 0 ? "review" : "good",
     detail:
       n === 0
-        ? "No workflows"
+        ? msg("No workflows")
         : risky.length > 0
-          ? `${plural(risky.length, "workflow")} check out PR code under pull_request_target`
+          ? interpolate(msg("{workflow} check out PR code under pull_request_target"), {
+              workflow: plural(risky.length, "workflow"),
+            })
           : prt.length > 0
-            ? `pull_request_target in ${plural(prt.length, "workflow")}, without checking out PR code`
-            : "pull_request_target not used",
+            ? interpolate(msg("pull_request_target in {workflow}, without checking out PR code"), {
+                workflow: plural(prt.length, "workflow"),
+              })
+            : msg("pull_request_target not used"),
   });
 
   // 4. Script injection
@@ -280,15 +301,19 @@ export function buildIntegrity(input: BuildInput): BuildIntegrity {
   checks.push({
     id: "injection",
     risk: true,
-    label: "Untrusted text in scripts",
-    what: "Shell steps don't paste text anyone can write (PR titles, issue bodies, branch names) straight into a command.",
+    label: msg("Untrusted text in scripts"),
+    what: msg(
+      "Shell steps don't paste text anyone can write (PR titles, issue bodies, branch names) straight into a command.",
+    ),
     state: n === 0 ? "na" : inj > 0 ? "review" : "good",
     detail:
       n === 0
-        ? "No workflows"
+        ? msg("No workflows")
         : inj > 0
-          ? `${plural(inj, "line")} paste such text into a run step`
-          : "No such text pasted into run steps",
+          ? interpolate(msg("{line} paste such text into a run step"), {
+              line: plural(inj, "line"),
+            })
+          : msg("No such text pasted into run steps"),
   });
 
   // 5. Signed releases and provenance
@@ -296,19 +321,26 @@ export function buildIntegrity(input: BuildInput): BuildIntegrity {
   const sigAssets = (input.releaseAssets ?? []).filter((a) => SIGNATURE_ASSET.test(a)).length;
   checks.push({
     id: "provenance",
-    label: "Signed releases and provenance",
-    what: "Releases come with signatures or build provenance, so users can check where a download was built.",
+    label: msg("Signed releases and provenance"),
+    what: msg(
+      "Releases come with signatures or build provenance, so users can check where a download was built.",
+    ),
     state: sigAssets > 0 || tools.length > 0 ? "good" : "none",
     detail:
       sigAssets > 0 && tools.length > 0
-        ? `${plural(sigAssets, "signature file")} on recent releases · ${tools.join(", ")}`
+        ? interpolate(msg("{file} on recent releases · {join}"), {
+            file: plural(sigAssets, "signature file"),
+            join: tools.join(", "),
+          })
         : sigAssets > 0
-          ? `${plural(sigAssets, "signature file")} on recent releases`
+          ? interpolate(msg("{file} on recent releases"), {
+              file: plural(sigAssets, "signature file"),
+            })
           : tools.length > 0
             ? tools.join(", ")
             : input.releaseAssets === null
-              ? "No releases with files, and no signing step in workflows"
-              : "No signature files on recent releases, and no signing step in workflows",
+              ? msg("No releases with files, and no signing step in workflows")
+              : msg("No signature files on recent releases, and no signing step in workflows"),
   });
 
   // Cloud identity: short-lived OIDC versus long-lived stored keys
@@ -316,8 +348,10 @@ export function buildIntegrity(input: BuildInput): BuildIntegrity {
   const keys = wf.filter((w) => STORED_KEYS.test(w.text)).length;
   const cloud: BuildCheck = {
     id: "cloud",
-    label: "Cloud and publishing identity",
-    what: "Deploy and publish steps use short-lived identity (OIDC) instead of long-lived keys stored as secrets.",
+    label: msg("Cloud and publishing identity"),
+    what: msg(
+      "Deploy and publish steps use short-lived identity (OIDC) instead of long-lived keys stored as secrets.",
+    ),
     state:
       oidc.length > 0 && keys === 0
         ? "good"
@@ -328,12 +362,17 @@ export function buildIntegrity(input: BuildInput): BuildIntegrity {
             : "na",
     detail:
       oidc.length > 0 && keys > 0
-        ? `${oidc.join(", ")}, plus long-lived keys in ${plural(keys, "workflow")}`
+        ? interpolate(msg("{join}, plus long-lived keys in {workflow}"), {
+            join: oidc.join(", "),
+            workflow: plural(keys, "workflow"),
+          })
         : oidc.length > 0
           ? oidc.join(", ")
           : keys > 0
-            ? `Long-lived cloud or registry keys in ${plural(keys, "workflow")}`
-            : "No cloud deploy or package publish step found",
+            ? interpolate(msg("Long-lived cloud or registry keys in {workflow}"), {
+                workflow: plural(keys, "workflow"),
+              })
+            : msg("No cloud deploy or package publish step found"),
   };
 
   return {
@@ -372,17 +411,17 @@ const SCANNER_FILES =
 /** Kinds of file that often hold secrets. Names only: Omnivarus never opens them. */
 export const SECRET_FILE_KINDS: { kind: string; re: RegExp }[] = [
   {
-    kind: "environment file (.env)",
+    kind: msg("environment file (.env)"),
     re: /(?:^|\/)\.env(?:\.(?:local|prod|production|staging|secret|secrets)|\.[\w-]+\.local)?$/i,
   },
-  { kind: "private SSH key", re: /(?:^|\/)id_(?:rsa|dsa|ecdsa|ed25519)$/i },
-  { kind: "key or certificate bundle", re: /\.(?:p12|pfx|jks|keystore)$/i },
+  { kind: msg("private SSH key"), re: /(?:^|\/)id_(?:rsa|dsa|ecdsa|ed25519)$/i },
+  { kind: msg("key or certificate bundle"), re: /\.(?:p12|pfx|jks|keystore)$/i },
   {
-    kind: "cloud credentials file",
+    kind: msg("cloud credentials file"),
     re: /(?:^|\/)(?:credentials\.json|service[-_]?account[\w.-]*\.json|gcloud[\w.-]*key[\w.-]*\.json)$/i,
   },
-  { kind: "package registry credentials", re: /(?:^|\/)(?:\.pypirc|\.netrc|\.htpasswd)$/i },
-  { kind: "Terraform state", re: /(?:^|\/)terraform\.tfstate(?:\.backup)?$/i },
+  { kind: msg("package registry credentials"), re: /(?:^|\/)(?:\.pypirc|\.netrc|\.htpasswd)$/i },
+  { kind: msg("Terraform state"), re: /(?:^|\/)terraform\.tfstate(?:\.backup)?$/i },
 ];
 
 /** Paths for tests, fixtures and examples, which often hold fake secrets on purpose. */
@@ -406,10 +445,12 @@ export function secretsHygiene(input: SecretsInput): SecretsHygiene {
   );
   checks.push({
     id: "ci-scan",
-    label: "Secret scanning in CI",
-    what: "A workflow runs a secret scanner (Gitleaks, TruffleHog, detect-secrets, GitGuardian) on new commits.",
+    label: msg("Secret scanning in CI"),
+    what: msg(
+      "A workflow runs a secret scanner (Gitleaks, TruffleHog, detect-secrets, GitGuardian) on new commits.",
+    ),
     state: inCi.length > 0 ? "good" : "none",
-    detail: inCi.length > 0 ? inCi.join(", ") : "No scanner step in workflows",
+    detail: inCi.length > 0 ? inCi.join(", ") : msg("No scanner step in workflows"),
   });
 
   const hookTools = input.precommit
@@ -418,15 +459,15 @@ export function secretsHygiene(input: SecretsInput): SecretsHygiene {
   const configs = paths.filter((p) => SCANNER_FILES.test(p)).length;
   checks.push({
     id: "hook",
-    label: "Scanner before commit",
-    what: "A pre-commit hook or scanner config catches secrets before they're pushed.",
+    label: msg("Scanner before commit"),
+    what: msg("A pre-commit hook or scanner config catches secrets before they're pushed."),
     state: hookTools.length > 0 || configs > 0 ? "good" : "none",
     detail:
       hookTools.length > 0
         ? `pre-commit: ${hookTools.join(", ")}`
         : configs > 0
-          ? "Scanner config file in the repo"
-          : "No pre-commit scanner or scanner config",
+          ? msg("Scanner config file in the repo")
+          : msg("No pre-commit scanner or scanner config"),
   });
 
   const ignores = input.gitignore
@@ -437,11 +478,13 @@ export function secretsHygiene(input: SecretsInput): SecretsHygiene {
   );
   checks.push({
     id: "gitignore",
-    label: "Environment files kept out",
-    what: ".gitignore keeps .env files out of git; a .env.example shows settings without real values.",
+    label: msg("Environment files kept out"),
+    what: msg(
+      ".gitignore keeps .env files out of git; a .env.example shows settings without real values.",
+    ),
     state: ignores && example ? "good" : ignores || example ? "partial" : "none",
     detail:
-      [ignores ? ".gitignore lists .env" : null, example ? ".env.example present" : null]
+      [ignores ? msg(".gitignore lists .env") : null, example ? msg(".env.example present") : null]
         .filter(Boolean)
         .join(" · ") || "No .env rule in .gitignore, no .env.example",
   });
@@ -457,17 +500,19 @@ export function secretsHygiene(input: SecretsInput): SecretsHygiene {
   checks.push({
     id: "committed",
     risk: true,
-    label: "Secret-prone files committed",
-    what: "Files whose names often hold secrets (.env, private keys, credentials, Terraform state). Names only: Omnivarus never opens them.",
+    label: msg("Secret-prone files committed"),
+    what: msg(
+      "Files whose names often hold secrets (.env, private keys, credentials, Terraform state). Names only: Omnivarus never opens them.",
+    ),
     state: input.paths === null ? "na" : total > 0 ? "review" : "good",
     detail:
       input.paths === null
-        ? "Couldn't read the file list"
+        ? msg("Couldn't read the file list")
         : total > 0
           ? riskyKinds.map((k) => `${k.count} ${k.kind}`).join(" · ")
           : input.truncated
-            ? "None in the part of the file list GitHub returned"
-            : "None outside tests and examples",
+            ? msg("None in the part of the file list GitHub returned")
+            : msg("None outside tests and examples"),
   });
 
   return { checked: input.paths !== null, truncated: input.truncated, checks, riskyKinds };

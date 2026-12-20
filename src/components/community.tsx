@@ -13,6 +13,7 @@ import { postErrorText } from "@/lib/posting";
 import { useSessionUser } from "@/lib/session";
 import { timeAgo } from "@/lib/signals";
 
+import { useT, useTimeAgo } from "@/i18n";
 export const repoRoom = (fullName: string) => `repo:${fullName.toLowerCase()}`;
 export const sectorRoom = (sector: string) => `sector:${sector}`;
 
@@ -20,6 +21,8 @@ const MAX = 1000;
 
 /** A discussion room. Anyone can read; signed-in visitors can post and delete their own posts. */
 export function Discussion({ room, title, intro }: { room: string; title: string; intro: string }) {
+  const ago = useTimeAgo();
+  const tr = useT();
   const user = useSessionUser();
   const qc = useQueryClient();
   const [body, setBody] = useState("");
@@ -98,8 +101,14 @@ export function Discussion({ room, title, intro }: { room: string; title: string
             className="size-1.5 animate-pulse bg-signal motion-reduce:animate-none"
           />
           {isPending
-            ? "Tuning in"
-            : `${messages?.length ?? 0} ${messages?.length === 1 ? "post" : "posts"} · ${people} ${people === 1 ? "person" : "people"}${last ? ` · last ${timeAgo(last, now)}` : ""}`}
+            ? tr("Tuning in")
+            : [
+                (messages?.length ?? 0) === 1
+                  ? tr("1 post")
+                  : tr("{count} posts", { count: messages?.length ?? 0 }),
+                people === 1 ? tr("1 person") : tr("{count} people", { count: people }),
+                ...(last ? [tr("last {when}", { when: ago(last, now) })] : []),
+              ].join(" · ")}
         </p>
       </div>
 
@@ -112,7 +121,7 @@ export function Discussion({ room, title, intro }: { room: string; title: string
           }}
         >
           <label htmlFor={`post-${room}`} className="sr-only">
-            Your message
+            {tr("Your message")}
           </label>
           <textarea
             id={`post-${room}`}
@@ -127,41 +136,45 @@ export function Discussion({ room, title, intro }: { room: string; title: string
             maxLength={MAX}
             rows={3}
             aria-describedby={`post-hint-${room}`}
-            placeholder="What are you seeing? Setup notes, benchmarks, why it's rising…"
+            placeholder={tr("What are you seeing? Setup notes, benchmarks, why it's rising…")}
             className="block w-full resize-y bg-background p-3 text-sm outline-hidden"
           />
           <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
             <span id={`post-hint-${room}`} className="label-mono text-muted-foreground">
-              <span className={left < 100 ? "text-warn" : undefined}>{left} left</span>
-              <span className="hidden sm:inline"> · Ctrl + Enter to post</span>
+              <span className={left < 100 ? "text-warn" : undefined}>
+                {tr("{left} left", { left })}
+              </span>
+              <span className="hidden sm:inline"> {tr("· Ctrl + Enter to post")}</span>
             </span>
             <button
               type="submit"
               disabled={!text || post.isPending}
               className="label-mono min-h-11 bg-signal px-5 py-2 font-bold text-primary-foreground transition-opacity disabled:opacity-50"
             >
-              {post.isPending ? "Posting…" : "Post"}
+              {post.isPending ? tr("Posting…") : tr("Post")}
             </button>
           </div>
         </form>
       ) : (
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border border-dashed border-border p-4 text-sm text-muted-foreground">
-          <span>Reading is open to everyone. Sign in to join the conversation.</span>
+          <span>{tr("Reading is open to everyone. Sign in to join the conversation.")}</span>
           <Link to="/auth" className="btn-line">
-            Sign in to post
+            {tr("Sign in to post")}
           </Link>
         </div>
       )}
 
       <div className="mt-4">
         {isPending ? (
-          <StateBox kind="loading">Tuning in…</StateBox>
+          <StateBox kind="loading">{tr("Tuning in…")}</StateBox>
         ) : isError ? (
           <StateBox kind="error" onRetry={() => void refetch()}>
-            The discussion couldn't load.
+            {tr("The discussion couldn't load.")}
           </StateBox>
         ) : messages.length === 0 ? (
-          <StateBox>Quiet channel. Be the first blip: what made you open this page?</StateBox>
+          <StateBox>
+            {tr("Quiet channel. Be the first blip: what made you open this page?")}
+          </StateBox>
         ) : (
           <ol className="divide-y divide-border border-y border-border">
             {messages.map((m) => (
@@ -190,9 +203,9 @@ export function Discussion({ room, title, intro }: { room: string; title: string
                 <div className="min-w-0">
                   <p className="label-mono truncate text-muted-foreground">
                     <span className="text-foreground">{m.author_name}</span>
-                    {m.mine ? <span className="text-signal"> · you</span> : null} ·{" "}
+                    {m.mine ? <span className="text-signal"> {tr("· you")}</span> : null} ·{" "}
                     <time dateTime={m.created_at} title={new Date(m.created_at).toUTCString()}>
-                      {timeAgo(m.created_at, now)}
+                      {ago(m.created_at, now)}
                     </time>
                   </p>
                   <p className="mt-1 whitespace-pre-wrap break-words text-sm leading-relaxed">
@@ -208,20 +221,20 @@ export function Discussion({ room, title, intro }: { room: string; title: string
                         disabled={remove.isPending}
                         className="label-mono border border-hot px-2 py-1 text-hot hover:bg-hot hover:text-background"
                       >
-                        {remove.isPending ? "Deleting…" : "Delete"}
+                        {remove.isPending ? tr("Deleting…") : tr("Delete")}
                       </button>
                       <button
                         type="button"
                         onClick={() => setConfirming(null)}
                         className="label-mono px-2 py-1 text-muted-foreground hover:text-foreground"
                       >
-                        Keep
+                        {tr("Keep")}
                       </button>
                     </span>
                   ) : (
                     <button
                       type="button"
-                      aria-label="Delete your post"
+                      aria-label={tr("Delete your post")}
                       onClick={() => setConfirming(m.id)}
                       className="self-start p-2 text-muted-foreground hover:text-hot"
                     >
@@ -242,6 +255,7 @@ const KINDS = SIGNAL_KINDS;
 
 /** Self-reported signals from signed-in visitors. Shown as 7-day totals. */
 export function CommunitySignals({ fullName }: { fullName: string }) {
+  const tr = useT();
   const user = useSessionUser();
   const qc = useQueryClient();
   const name = fullName.toLowerCase();
@@ -298,7 +312,7 @@ export function CommunitySignals({ fullName }: { fullName: string }) {
 
   return (
     <section>
-      <SectionLabel>Community signals · last 7 days</SectionLabel>
+      <SectionLabel>{tr("Community signals · last 7 days")}</SectionLabel>
       <ul className="mt-4 grid grid-cols-2 border-l border-t border-border sm:grid-cols-5">
         {KINDS.map(([kind, label]) => {
           const votes = counts?.find((c) => c.kind === kind)?.votes ?? 0;
@@ -313,9 +327,9 @@ export function CommunitySignals({ fullName }: { fullName: string }) {
                 title={
                   user
                     ? on
-                      ? `You voted ${label} today. Press to take it back.`
-                      : `Vote ${label}`
-                    : "Sign in to vote"
+                      ? tr("You voted {label} today. Press to take it back.", { label })
+                      : tr("Vote {label}", { label })
+                    : tr("Sign in to vote")
                 }
                 className={`block h-full w-full p-4 text-left transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:hover:bg-background ${on ? "bg-signal/10 text-signal shadow-[inset_0_-2px_0_var(--color-signal)]" : ""}`}
               >
@@ -324,7 +338,7 @@ export function CommunitySignals({ fullName }: { fullName: string }) {
                 <span
                   className={`label-mono mt-1 block text-[0.65rem] ${on ? "text-signal" : "text-muted-foreground/70"}`}
                 >
-                  {!user ? "Sign in" : on ? "✓ Your vote" : "+ Vote"}
+                  {!user ? tr("Sign in") : on ? tr("✓ Your vote") : tr("+ Vote")}
                 </span>
               </button>
             </li>
@@ -332,15 +346,16 @@ export function CommunitySignals({ fullName }: { fullName: string }) {
         })}
       </ul>
       <p className="mt-2 text-xs text-muted-foreground">
-        Self-reported by signed-in visitors, not measured data. One vote per repo and kind per day,
-        10 votes a day.
+        {tr(
+          "Self-reported by signed-in visitors, not measured data. One vote per repo and kind per day, 10 votes a day.",
+        )}
         {user ? null : (
           <>
             {" "}
             <Link to="/auth" className="text-signal underline underline-offset-4">
-              Sign in
+              {tr("Sign in")}
             </Link>{" "}
-            to vote.
+            {tr("to vote.")}
           </>
         )}
       </p>

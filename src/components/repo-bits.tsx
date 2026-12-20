@@ -12,6 +12,7 @@ import { earlyView } from "@/lib/early";
 import { classifySignal, formatCompact, formatVelocity, licenseLabel } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
+import { useT } from "@/i18n";
 export const hueStyle = (sector: string) => ({ "--hue": sectorHue(sector) }) as CSSProperties;
 
 export function BrandMark({ className }: { className?: string }) {
@@ -53,9 +54,10 @@ const SIGNAL_STYLES = {
 } as const;
 
 export function SignalBadge({ repo, className }: { repo: RepoLike; className?: string }) {
+  const tr = useT();
   // A flagged repo never carries a growth label.
   if (repo.flagged)
-    return <span className={cn("tag border-warn text-warn", className)}>FLAGGED</span>;
+    return <span className={cn("tag border-warn text-warn", className)}>{tr("FLAGGED")}</span>;
   const label = classifySignal(repo);
   return <span className={cn("tag", SIGNAL_STYLES[label], className)}>{label}</span>;
 }
@@ -70,20 +72,24 @@ export function Velocity({
   measured: boolean;
   estimate?: "show" | "hide";
 }) {
+  const tr = useT();
   // An estimate of exactly zero only comes from a repo with no growth evidence yet.
   if (!measured && (estimate === "hide" || value === 0)) {
     return (
       <span
-        title="Not measured yet: Omnivarus needs its own readings for this window"
+        title={tr("Not measured yet: Omnivarus needs its own readings for this window")}
         className="label-mono text-muted-foreground"
       >
-        warming<span className="sr-only"> up, not measured yet</span>
+        {tr("warming")}
+        <span className="sr-only"> {tr("up, not measured yet")}</span>
       </span>
     );
   }
   return (
     <span
-      title={measured ? "Measured from stored snapshots" : "Estimate from lifetime star rate"}
+      title={
+        measured ? tr("Measured from stored snapshots") : tr("Estimate from lifetime star rate")
+      }
       className={cn(
         "font-mono tabular-nums",
         !measured
@@ -96,7 +102,7 @@ export function Velocity({
       )}
     >
       {formatVelocity(value, measured)}
-      {measured ? null : <span className="sr-only"> (estimate)</span>}
+      {measured ? null : <span className="sr-only"> {tr("(estimate)")}</span>}
     </span>
   );
 }
@@ -114,6 +120,7 @@ export function SectorChip({ sector }: { sector: string }) {
 }
 
 export function WatchButton({ fullName, withLabel }: { fullName: string; withLabel?: boolean }) {
+  const tr = useT();
   const { list, toggle } = useWatchlist();
   const watched = list.includes(fullName);
   const Icon = watched ? BookmarkCheck : Bookmark;
@@ -121,10 +128,16 @@ export function WatchButton({ fullName, withLabel }: { fullName: string; withLab
     <button
       type="button"
       aria-pressed={watched}
-      aria-label={watched ? `Stop watching ${fullName}` : `Watch ${fullName}`}
+      aria-label={
+        watched
+          ? tr("Stop watching {fullName}", { fullName })
+          : tr("Watch {fullName}", { fullName })
+      }
       onClick={() => {
         const added = toggle(fullName);
-        toast(added ? `Watching ${fullName}` : `Removed ${fullName}`);
+        toast(
+          added ? tr("Watching {fullName}", { fullName }) : tr("Removed {fullName}", { fullName }),
+        );
       }}
       className={cn(
         "inline-flex shrink-0 items-center justify-center gap-2 border px-2 py-1.5 transition-colors hover:border-signal hover:text-signal",
@@ -133,7 +146,9 @@ export function WatchButton({ fullName, withLabel }: { fullName: string; withLab
       )}
     >
       <Icon className="size-4" aria-hidden="true" />
-      {withLabel ? <span className="label-mono">{watched ? "Watching" : "Watch"}</span> : null}
+      {withLabel ? (
+        <span className="label-mono">{watched ? tr("Watching") : tr("Watch")}</span>
+      ) : null}
     </button>
   );
 }
@@ -147,6 +162,7 @@ const DIRECTION = {
 
 /** Early Signal score with its direction. Renders nothing while the repo is still warming up. */
 export function EarlyChip({ repo, className }: { repo: RepoLike; className?: string }) {
+  const tr = useT();
   const view = earlyView(repo);
   if (view.state === "warming") return null;
   const d = DIRECTION[view.direction];
@@ -158,7 +174,7 @@ export function EarlyChip({ repo, className }: { repo: RepoLike; className?: str
         className,
       )}
     >
-      <span className="text-muted-foreground">Early</span> {view.score}
+      <span className="text-muted-foreground">{tr("Early")}</span> {view.score}
       {d.icon ? <d.icon className="size-3" aria-hidden="true" /> : null}
       <span className="sr-only">, {d.text}</span>
     </span>
@@ -175,6 +191,7 @@ export function Spark({
   hot?: boolean;
   className?: string;
 }) {
+  const tr = useT();
   const pts = points ?? [];
   const min = Math.min(...pts);
   const max = Math.max(...pts);
@@ -191,7 +208,10 @@ export function Spark({
       viewBox={`0 0 ${w} ${h}`}
       className={cn("h-5 w-16 shrink-0", className)}
       role="img"
-      aria-label={`Recent stars: ${min.toLocaleString("en-US")} to ${max.toLocaleString("en-US")}`}
+      aria-label={tr("Recent stars: {us} to {us2}", {
+        us: min.toLocaleString("en-US"),
+        us2: max.toLocaleString("en-US"),
+      })}
     >
       <polyline
         points={coords.join(" ")}
@@ -209,6 +229,7 @@ export function Spark({
  * readout, no extra request. Hidden on touch screens, where the link simply opens the dossier.
  */
 export function RepoHover({ repo, children }: { repo: RepoLike; children: React.ReactElement }) {
+  const tr = useT();
   const rows: [string, React.ReactNode][] = [
     ["stars", formatCompact(repo.stars)],
     ["forks", formatCompact(repo.forks)],
@@ -230,7 +251,7 @@ export function RepoHover({ repo, children }: { repo: RepoLike; children: React.
         </p>
         <div className="px-4 py-3">
           <p className="line-clamp-3 text-sm text-foreground/85">
-            {repo.description ?? "No description on GitHub."}
+            {repo.description ?? tr("No description on GitHub.")}
           </p>
           <dl className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 font-mono text-xs">
             {rows.map(([k, v]) => (
@@ -250,7 +271,7 @@ export function RepoHover({ repo, children }: { repo: RepoLike; children: React.
           ) : null}
         </div>
         <p className="label-mono border-t border-border px-4 py-2 text-muted-foreground">
-          Click to open the dossier
+          {tr("Click to open the dossier")}
         </p>
       </HoverCardContent>
     </HoverCard>
@@ -333,6 +354,7 @@ export function RepoCard({
   /** Extra line under the description, such as the Screener's watch and signal totals. */
   footer?: React.ReactNode;
 }) {
+  const tr = useT();
   const hot = classifySignal(repo) === "BREAKOUT";
   return (
     <article
@@ -392,7 +414,7 @@ export function RepoCard({
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3 border-t border-border/60 pt-3">
         <dl className="grid grid-cols-3 gap-3">
           <div>
-            <dt className="label-mono text-muted-foreground">Stars</dt>
+            <dt className="label-mono text-muted-foreground">{tr("Stars")}</dt>
             <dd className="font-mono text-sm tabular-nums">{formatCompact(repo.stars)}</dd>
           </div>
           <div>
@@ -406,7 +428,7 @@ export function RepoCard({
             </dd>
           </div>
           <div>
-            <dt className="label-mono text-muted-foreground">Momentum</dt>
+            <dt className="label-mono text-muted-foreground">{tr("Momentum")}</dt>
             <dd className="num text-sm">{repo.momentum.toFixed(1)}</dd>
           </div>
         </dl>

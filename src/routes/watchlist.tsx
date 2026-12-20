@@ -12,6 +12,7 @@ import { WatchlistTransfer } from "@/components/watchlist-transfer";
 import { useWatchlist } from "@/hooks/use-watchlist";
 import { namesQuery } from "@/lib/radar.queries";
 
+import { useT } from "@/i18n";
 export const Route = createFileRoute("/watchlist")({
   head: () => ({
     meta: [
@@ -31,6 +32,7 @@ export const Route = createFileRoute("/watchlist")({
 });
 
 function Watchlist() {
+  const tr = useT();
   const hydrated = useHydrated();
   const { list, synced, loading, rename } = useWatchlist();
   const follows = useFollows();
@@ -45,7 +47,12 @@ function Watchlist() {
   useEffect(() => {
     for (const m of moved) {
       void rename(m.from, m.to);
-      toast(`${m.from} moved on GitHub and is now ${m.to}. Your watchlist was updated.`);
+      toast(
+        tr("{from} moved on GitHub and is now {to}. Your watchlist was updated.", {
+          from: m.from,
+          to: m.to,
+        }),
+      );
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- runs once per set of moved names
   }, [movedKey]);
@@ -56,24 +63,24 @@ function Watchlist() {
         <PageHeader
           crumbs={
             <Breadcrumbs>
-              <Link to="/">Radar</Link>
-              <span>Watchlist</span>
+              <Link to="/">{tr("Radar")}</Link>
+              <span>{tr("Watchlist")}</span>
             </Breadcrumbs>
           }
-          label="Tracked contacts"
-          title="Watchlist"
+          label={tr("Tracked contacts")}
+          title={tr("Watchlist")}
           intro={
             synced
-              ? "Synced to your account. Ranked by momentum."
-              : "Saved on this device. Ranked by momentum."
+              ? tr("Synced to your account. Ranked by momentum.")
+              : tr("Saved on this device. Ranked by momentum.")
           }
         />
         {hydrated && !synced ? (
           <p className="mt-2 text-sm text-muted-foreground">
             <Link to="/auth" className="text-signal underline underline-offset-4">
-              Sign in
+              {tr("Sign in")}
             </Link>{" "}
-            to keep it on every device.
+            {tr("to keep it on every device.")}
           </p>
         ) : null}
 
@@ -81,24 +88,24 @@ function Watchlist() {
 
         {!hydrated || loading ? (
           <StateBox kind="loading" className="mt-10">
-            Loading watchlist…
+            {tr("Loading watchlist…")}
           </StateBox>
         ) : sorted.length === 0 ? (
           <div className="mt-10 border border-dashed border-border p-10 text-center">
-            <p className="font-display text-xl font-bold">Nothing on watch yet</p>
+            <p className="font-display text-xl font-bold">{tr("Nothing on watch yet")}</p>
             <p className="mt-2 text-sm text-muted-foreground">
-              Tap the bookmark on any repository to track it here.
+              {tr("Tap the bookmark on any repository to track it here.")}
             </p>
             <Link
               to="/screener"
               className="label-mono mt-6 inline-block bg-signal px-5 py-3 font-bold text-primary-foreground"
             >
-              Open the screener
+              {tr("Open the screener")}
             </Link>
           </div>
         ) : isPending ? (
           <StateBox kind="loading" className="mt-10">
-            Scanning {sorted.length} contacts…
+            {tr("Scanning {length} contacts…", { length: sorted.length })}
           </StateBox>
         ) : (
           <>
@@ -139,7 +146,7 @@ function Watchlist() {
                         {n}
                       </a>
                       <p className="label-mono mt-1 text-muted-foreground">
-                        Saved, not tracked by Omnivarus yet, so no momentum reading
+                        {tr("Saved, not tracked by Omnivarus yet, so no momentum reading")}
                       </p>
                     </div>
                     <div className="px-3">
@@ -152,18 +159,18 @@ function Watchlist() {
         )}
 
         <div className="mt-14">
-          <SectionLabel>Builders you follow</SectionLabel>
+          <SectionLabel>{tr("Builders you follow")}</SectionLabel>
           {!hydrated || follows.loading ? (
             <StateBox kind="loading" className="mt-4">
-              Loading builders…
+              {tr("Loading builders…")}
             </StateBox>
           ) : follows.list.length === 0 ? (
             <StateBox className="mt-4">
-              Nobody followed yet. Tap Follow on any{" "}
+              {tr("Nobody followed yet. Tap Follow on any")}{" "}
               <Link to="/authors" className="text-signal underline underline-offset-4">
-                builder
+                {tr("builder")}
               </Link>{" "}
-              to keep them here.
+              {tr("to keep them here.")}
             </StateBox>
           ) : (
             <ul className="mt-4 border border-border">

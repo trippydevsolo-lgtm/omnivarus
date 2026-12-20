@@ -18,6 +18,7 @@ import { authorsQuery, buildersQuery, followersQuery } from "@/lib/radar.queries
 import { formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
+import { msg, useT } from "@/i18n";
 const PAGE_SIZE = 25;
 
 const reduceMotion = () =>
@@ -63,12 +64,13 @@ export const Route = createFileRoute("/authors")({
   }),
   component: Authors,
   errorComponent: ({ reset }) => (
-    <RouteError reset={reset}>Authors could not load. Try again shortly.</RouteError>
+    <RouteError reset={reset}>{msg("Authors could not load. Try again shortly.")}</RouteError>
   ),
   notFoundComponent: () => null,
 });
 
 function Authors() {
+  const tr = useT();
   const loaded = Route.useLoaderData();
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
@@ -102,20 +104,22 @@ function Authors() {
       <PageHeader
         crumbs={
           <Breadcrumbs>
-            <Link to="/">Radar</Link>
-            <span>Builders</span>
+            <Link to="/">{tr("Radar")}</Link>
+            <span>{tr("Builders")}</span>
           </Breadcrumbs>
         }
-        label="The builders behind the code"
-        title="Builders"
-        intro="People and organisations ranked by the combined momentum of their tracked repositories. One runaway repo can put an author on top; several steady ones can too."
+        label={tr("The builders behind the code")}
+        title={tr("Builders")}
+        intro={tr(
+          "People and organisations ranked by the combined momentum of their tracked repositories. One runaway repo can put an author on top; several steady ones can too.",
+        )}
       >
         <Link to="/graph" className="btn-line mt-6">
-          Open the builder graph
+          {tr("Open the builder graph")}
         </Link>
       </PageHeader>
 
-      <nav aria-label="Builders views" className="mt-8 flex border-b border-border">
+      <nav aria-label={tr("Builders views")} className="mt-8 flex border-b border-border">
         <Link
           to="/authors"
           search={{}}
@@ -123,7 +127,7 @@ function Authors() {
           aria-current={tab === "momentum" ? "page" : undefined}
           className={tabClass(tab === "momentum")}
         >
-          Momentum
+          {tr("Momentum")}
         </Link>
         <Link
           to="/authors"
@@ -132,7 +136,7 @@ function Authors() {
           aria-current={tab === "followers" ? "page" : undefined}
           className={tabClass(tab === "followers")}
         >
-          Followers trending
+          {tr("Followers trending")}
         </Link>
       </nav>
 
@@ -145,13 +149,16 @@ function Authors() {
           <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-2">
             <Panel
               level={2}
-              title="Rising builders"
+              title={tr("Rising builders")}
               info="risingBuilder"
-              note={`A builder is rising when their newest repo gains stars at least ${RISING_RATIO}× faster than the middle of their older tracked repos.`}
+              note={tr(
+                "A builder is rising when their newest repo gains stars at least {risingRatio}× faster than the middle of their older tracked repos.",
+                { risingRatio: RISING_RATIO },
+              )}
             >
               {builders.rising.length === 0 ? (
                 <StateBox>
-                  No builder's newest repo is outrunning their own history right now.
+                  {tr("No builder's newest repo is outrunning their own history right now.")}
                 </StateBox>
               ) : (
                 <ul className="border border-border">
@@ -183,8 +190,8 @@ function Authors() {
                           params={{ owner: r.owner, name: r.name }}
                           className="row-above mt-0.5 block truncate py-1 text-xs text-muted-foreground hover:text-signal"
                         >
-                          Newest: {r.name} · {r.rate.toFixed(1)} stars/day vs {r.median.toFixed(1)}{" "}
-                          usual
+                          {tr("Newest: {name}", { name: r.name })} · {r.rate.toFixed(1)}{" "}
+                          {tr("stars/day vs")} {r.median.toFixed(1)} {tr("usual")}
                         </Link>
                       </div>
                       <div className="row-above flex items-center gap-3">
@@ -198,13 +205,16 @@ function Authors() {
             </Panel>
             <Panel
               level={2}
-              title="Builder moves"
-              note="A builder with 1,000+ followers starting a repo under 30 days old, or making their first commits to an existing one. Moves count toward that repo's Early Signal."
+              title={tr("Builder moves")}
+              note={tr(
+                "A builder with 1,000+ followers starting a repo under 30 days old, or making their first commits to an existing one. Moves count toward that repo's Early Signal.",
+              )}
             >
               {builders.moves.length === 0 ? (
                 <StateBox kind="warming">
-                  Warming up. Moves show here as Omnivarus reads each repo's recent commits, a few
-                  repos every hour.
+                  {tr(
+                    "Warming up. Moves show here as Omnivarus reads each repo's recent commits, a few repos every hour.",
+                  )}
                 </StateBox>
               ) : (
                 <ul className="border border-border">
@@ -232,7 +242,7 @@ function Authors() {
                       </p>
                       <p className="label-mono mt-1 text-muted-foreground">
                         {m.followers !== null ? `${formatCompact(m.followers)} followers · ` : ""}
-                        seen {m.moved_at.slice(0, 10)}
+                        {tr("seen")} {m.moved_at.slice(0, 10)}
                       </p>
                     </li>
                   ))}
@@ -246,9 +256,9 @@ function Authors() {
             className="mt-12 flex scroll-mt-28 flex-wrap items-center justify-between gap-3"
           >
             <div>
-              <h2 className="label-mono text-signal">// Ranked by combined momentum</h2>
+              <h2 className="label-mono text-signal">{tr("// Ranked by combined momentum")}</h2>
               <p className="label-mono mt-1 text-muted-foreground">
-                {data.length.toLocaleString("en-US")} builders
+                {data.length.toLocaleString("en-US")} {tr("builders")}
                 {pages > 1
                   ? ` · ${(offset + 1).toLocaleString("en-US")}–${(offset + shown.length).toLocaleString("en-US")}`
                   : ""}
@@ -271,10 +281,14 @@ function Authors() {
                   }
                   className="size-4 accent-(--color-signal)"
                 />
-                Hide adult content
+                {tr("Hide adult content")}
               </label>
-              <DocsLink to="adult-content">How the adult filter works</DocsLink>
-              <div role="group" aria-label="Layout" className="hidden items-center md:inline-flex">
+              <DocsLink to="adult-content">{tr("How the adult filter works")}</DocsLink>
+              <div
+                role="group"
+                aria-label={tr("Layout")}
+                className="hidden items-center md:inline-flex"
+              >
                 {(
                   [
                     [undefined, "Table", List],
@@ -304,13 +318,13 @@ function Authors() {
             page={page}
             pages={pages}
             onPage={goPage}
-            label="Builders pages, top"
+            label={tr("Builders pages, top")}
             className="mt-6"
             compact
           />
 
           {data.length === 0 ? (
-            <StateBox className="mt-10">No authors catalogued yet.</StateBox>
+            <StateBox className="mt-10">{tr("No authors catalogued yet.")}</StateBox>
           ) : (
             <>
               {page === 1 && (
@@ -343,7 +357,8 @@ function Authors() {
                       </div>
                       <p className="num mt-4 text-3xl text-signal">{a.momentum.toFixed(1)}</p>
                       <p className="label-mono text-muted-foreground">
-                        combined momentum · {a.repos} {a.repos === 1 ? "repo" : "repos"}
+                        {tr("combined momentum · {repos}", { repos: a.repos })}{" "}
+                        {a.repos === 1 ? "repo" : "repos"}
                       </p>
                     </li>
                   ))}
@@ -353,7 +368,7 @@ function Authors() {
               {/* Phone in list view: compact rows */}
               {!cards ? (
                 <ol
-                  aria-label="Builders ranked by combined momentum"
+                  aria-label={tr("Builders ranked by combined momentum")}
                   className="list-fade mt-6 border-t border-border md:hidden"
                 >
                   {shown.map((a, i) => (
@@ -364,7 +379,7 @@ function Authors() {
 
               {/* Cards view, every screen: builder cards */}
               <ol
-                aria-label="Builders ranked by combined momentum"
+                aria-label={tr("Builders ranked by combined momentum")}
                 className={cn(
                   "list-fade mt-6 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4",
                   !cards && "hidden",
@@ -384,7 +399,7 @@ function Authors() {
               <div className={cn(T.wrap, "mt-6 hidden", !cards && "md:block")}>
                 <table className={T.table}>
                   <caption className="sr-only">
-                    Builders with their loudest repo, repo count, stars and momentum
+                    {tr("Builders with their loudest repo, repo count, stars and momentum")}
                   </caption>
                   <thead className={T.head}>
                     <tr className={T.headRow}>
@@ -392,19 +407,19 @@ function Authors() {
                         #
                       </th>
                       <th scope="col" className={T.th}>
-                        Author
+                        {tr("Author")}
                       </th>
                       <th scope="col" className={T.th}>
-                        Loudest repo
+                        {tr("Loudest repo")}
                       </th>
                       <th scope="col" className={T.thNum}>
-                        Repos
+                        {tr("Repos")}
                       </th>
                       <th scope="col" className={T.thNum}>
-                        Stars
+                        {tr("Stars")}
                       </th>
                       <th scope="col" className={T.thNum}>
-                        Momentum
+                        {tr("Momentum")}
                       </th>
                     </tr>
                   </thead>
@@ -454,7 +469,7 @@ function Authors() {
                 page={page}
                 pages={pages}
                 onPage={goPage}
-                label="Builders pages"
+                label={tr("Builders pages")}
                 className="mt-6"
               />
             </>

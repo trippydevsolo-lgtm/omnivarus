@@ -23,9 +23,13 @@ import { BackToTop, MobileTabBar, SiteFooter, SiteHeader } from "@/components/si
 import { Toaster } from "@/components/ui/sonner";
 import { LiveSync } from "@/hooks/use-live";
 import { MaintenanceBanner } from "@/components/maintenance-banner";
-import { SITE_STATUS_OFF } from "@/lib/site-status";
+import { SITE_STATUS_OFF, type SiteStatus } from "@/lib/site-status";
 import { siteStatusQuery } from "@/lib/site-status.queries";
 import { PrivacyNotice } from "@/components/privacy-notice";
+import { I18nProvider, useT } from "@/i18n";
+import { localeDir, type Locale } from "@/i18n/locales";
+import { loadMessages } from "@/i18n/messages";
+import { readLocale } from "@/i18n/read-locale";
 import { uploadLocalFollows } from "@/hooks/use-follows";
 import { uploadLocalWatchlist } from "@/hooks/use-watchlist";
 import { supabase } from "@/integrations/supabase/client";
@@ -34,20 +38,19 @@ import spaceGroteskFont from "@/assets/fonts/space-grotesk.woff2?url";
 import unboundedFont from "@/assets/fonts/unbounded.woff2?url";
 
 function NotFoundComponent() {
+  const t = useT();
   return (
     <div className="flex min-h-dvh items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">{t("notFound.title")}</h2>
+        <p className="mt-2 text-sm text-muted-foreground">{t("notFound.body")}</p>
         <div className="mt-6">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Go home
+            {t("notFound.home")}
           </Link>
         </div>
       </div>
@@ -58,6 +61,7 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
+  const t = useT();
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
@@ -65,12 +69,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-dvh items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
-        </p>
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">{t("error.title")}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">{t("error.body")}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {
@@ -79,13 +79,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Try again
+            {t("error.retry")}
           </button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            Go home
+            {t("notFound.home")}
           </a>
         </div>
       </div>
@@ -95,8 +95,15 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   // The maintenance banner is part of the first paint. A failed read must never take a page down.
-  loader: ({ context }) =>
-    context.queryClient.ensureQueryData(siteStatusQuery).catch(() => SITE_STATUS_OFF),
+  // The language comes from the visitor's saved cookie, so the server renders the page in it.
+  loader: async ({ context }) => {
+    const locale = readLocale();
+    const [siteStatus, messages] = await Promise.all([
+      context.queryClient.ensureQueryData(siteStatusQuery).catch(() => SITE_STATUS_OFF),
+      loadMessages(locale),
+    ]);
+    return { siteStatus, locale, messages };
+  },
   head: () => ({
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
@@ -174,8 +181,11 @@ function RootShell({ children }: { children: ReactNode }) {
   // and not the old lovable.app address or a preview. Query strings (filters, pages) are dropped.
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const canonical = canonicalUrl(pathname);
+  const locale = useRouterState({
+    select: (s) => (s.matches[0]?.loaderData as { locale?: Locale } | undefined)?.locale ?? "en",
+  });
   return (
-    <html lang="en">
+    <html lang={locale} dir={localeDir(locale)}>
       <head>
         <HeadContent />
         {/* Keep this separate: route metadata deduplicates names, but both Google ownership tags must survive. */}
@@ -196,7 +206,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const siteStatus = Route.useLoaderData();
+  const { siteStatus, locale, messages } = Route.useLoaderData();
   const router = useRouter();
 
   // The one auth listener: keeps the session store current and refreshes data on identity changes.
@@ -246,12 +256,23 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <I18nProvider locale={locale} messages={messages}>
+        <Chrome siteStatus={siteStatus} />
+      </I18nProvider>
+    </QueryClientProvider>
+  );
+}
+
+function Chrome({ siteStatus }: { siteStatus: SiteStatus }) {
+  const t = useT();
+  return (
+    <>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:bg-signal focus:px-3 focus:py-2 focus:text-primary-foreground"
       >
-        Skip to main content
+        {t("chrome.skip")}
       </a>
       <NavProgress />
       <LiveSync />
@@ -269,6 +290,6 @@ function RootComponent() {
       <Shortcuts />
       <PrivacyNotice />
       <Toaster theme="dark" position="bottom-right" />
-    </QueryClientProvider>
+    </>
   );
 }

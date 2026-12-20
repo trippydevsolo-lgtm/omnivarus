@@ -2,6 +2,7 @@
 // Client-safe pure rules, computed from a stored ScanResult: no new GitHub calls and no database change.
 // The PQ score itself is unchanged; these are extra labels shown beside it.
 import type { ScanResult } from "./pq";
+import { msg } from "@/i18n/messages";
 
 export type EvidenceLevel = "none" | "mentioned" | "implemented" | "verified" | "adopted";
 
@@ -9,22 +10,28 @@ export const EVIDENCE_STEPS = [
   {
     id: "mentioned",
     label: "Mentioned",
-    rule: "ML-KEM, ML-DSA, Kyber or Dilithium appear in the repo's files. Docs, comments and tests count, so this alone proves nothing about use.",
+    rule: msg(
+      "ML-KEM, ML-DSA, Kyber or Dilithium appear in the repo's files. Docs, comments and tests count, so this alone proves nothing about use.",
+    ),
   },
   {
     id: "implemented",
     label: "Implemented",
-    rule: "The repo depends on a known post-quantum library, read from GitHub's dependency list. A library that writes its own ML-KEM stays at Mentioned here, because Omnivarus does not read source code.",
+    rule: msg(
+      "The repo depends on a known post-quantum library, read from GitHub's dependency list. A library that writes its own ML-KEM stays at Mentioned here, because Omnivarus does not read source code.",
+    ),
   },
   {
     id: "verified",
     label: "Verified",
-    rule: "Independently tested. Omnivarus has no independent test source yet, so nothing reaches this step.",
+    rule: msg(
+      "Independently tested. Omnivarus has no independent test source yet, so nothing reaches this step.",
+    ),
   },
   {
     id: "adopted",
     label: "Adopted",
-    rule: "Measurable use across the ecosystem. Not measured yet.",
+    rule: msg("Measurable use across the ecosystem. Not measured yet."),
   },
 ] as const;
 
@@ -56,7 +63,7 @@ export function pqcEvidence(r: EvidenceInput): PqcEvidence {
 }
 
 export const EVIDENCE_LABEL: Record<EvidenceLevel, string> = {
-  none: "None found",
+  none: msg("None found"),
   mentioned: "Mentioned",
   implemented: "Implemented",
   verified: "Verified",
@@ -120,9 +127,10 @@ export function curveWatch(r: CurveInput): CurveWatch {
 }
 
 export const CURVE_WATCH_LABEL: Record<Exclude<CurveWatch, null>, string> = {
-  "256": "256-bit curve: under watch",
-  possible: "Possible 256-bit curve: under watch",
+  "256": msg("256-bit curve: under watch"),
+  possible: msg("Possible 256-bit curve: under watch"),
 };
 
-export const CURVE_WATCH_NOTE =
-  "Since December 2026 the NSA, Chrome and Germany's BSI have advised moving off 256-bit elliptic curves as a precaution. Nothing public shows them broken. This label does not change the score.";
+export const CURVE_WATCH_NOTE = msg(
+  "Since December 2026 the NSA, Chrome and Germany's BSI have advised moving off 256-bit elliptic curves as a precaution. Nothing public shows them broken. This label does not change the score.",
+);

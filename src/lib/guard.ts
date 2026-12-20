@@ -1,5 +1,7 @@
 // Malware guard: content-based checks only. Nothing here reads a country, language or owner name.
 // A flag is a warning to look closer, not proof; a clean result is not a guarantee.
+import { interpolate } from "@/i18n/format";
+import { msg } from "@/i18n/messages";
 
 /** `level: "review"` marks a weaker signal: the repo stays listed and its dossier says "Needs review". */
 export type GuardFlag = { id: string; label: string; detail: string; level?: "review" };
@@ -30,27 +32,27 @@ const DEFENSIVE =
 const TEXT_CHECKS: { id: string; label: string; re: RegExp }[] = [
   {
     id: "text-crack",
-    label: "Offers cracked or pirated software",
+    label: msg("Offers cracked or pirated software"),
     re: /\b(cracked|keygen|key generator|activator|nulled|warez|pre-?activated|license bypass|serial key|crack (download|free|latest|full|20\d\d))\b/i,
   },
   {
     id: "text-cheat",
-    label: "Offers game cheats or hacks",
+    label: msg("Offers game cheats or hacks"),
     re: /\b(aimbot|wallhack|esp hack|mod menu|hwid spoofer|undetected (cheat|hack)|(roblox|fortnite|valorant|cs2|csgo|gta ?v?|minecraft|warzone|apex)\b.{0,40}\b(executor|cheat|hack|injector))\b/i,
   },
   {
     id: "text-premium",
-    label: "Promises paid features for free",
+    label: msg("Promises paid features for free"),
     re: /\b(free (premium|nitro|robux|v-?bucks)|premium (unlocked|for free)|unlock(ed)? premium|free (spotify|netflix|adobe|office) (premium|account|license))\b/i,
   },
   {
     id: "text-stealer",
-    label: "Mentions stealer or remote-access malware",
+    label: msg("Mentions stealer or remote-access malware"),
     re: /\b(stealer|token grabber|password grabber|crypter|fud (crypter|payload|rat)|rat builder|remote access trojan|hvnc|clipper malware|ransomware builder)\b/i,
   },
   {
     id: "text-archive",
-    label: "Points to a password-protected download",
+    label: msg("Points to a password-protected download"),
     re: /(password[- ]protected (archive|zip|rar|7z)|\b(archive|zip|rar|7z) password\b|\bpass(word)?\s*[:=]\s*\S{3,}[^\n]{0,60}\.(zip|rar|7z)|\.(zip|rar|7z)\b[^\n]{0,60}\bpass(word)?\s*[:=]\s*\S{3,})/i,
   },
 ];
@@ -111,8 +113,9 @@ export function guardFlags(input: GuardInput): GuardFlag[] {
     return flags.map((f) => ({
       ...f,
       level: "review" as const,
-      detail:
+      detail: msg(
         "Wording check: the README matched this pattern. It is the only signal on an established repo, so the repo stays listed and is marked for review.",
+      ),
     }));
   }
   return flags;
@@ -128,7 +131,9 @@ function rawFlags(input: GuardInput): GuardFlag[] {
       flags.push({
         id: inList ? c.id : c.id.replace("text-", "readme-"),
         label: c.label,
-        detail: `Wording check: the ${inList ? "description or topics" : "README"} matched this pattern.`,
+        detail: interpolate(msg("Wording check: the {topics} matched this pattern."), {
+          topics: inList ? "description or topics" : "README",
+        }),
       });
     }
   }
@@ -139,29 +144,34 @@ function rawFlags(input: GuardInput): GuardFlag[] {
     if (files.some((f) => BINARY.test(f)))
       flags.push({
         id: "root-binary",
-        label: "Ships a program file with almost no source",
-        detail:
+        label: msg("Ships a program file with almost no source"),
+        detail: msg(
           "File check: a near-empty repo with an executable or installer at the top level. Omnivarus cannot verify who built or signed it.",
+        ),
       });
     else if (files.some((f) => SCRIPT.test(f)) && root.every((e) => e.type === "file"))
       flags.push({
         id: "root-script",
-        label: "Only a launcher script and no source",
-        detail:
+        label: msg("Only a launcher script and no source"),
+        detail: msg(
           "File check: a near-empty repo whose top level holds a .bat, .cmd, .ps1 or .vbs script and no source folders.",
+        ),
       });
     if (files.some((f) => ARCHIVE.test(f)))
       flags.push({
         id: "root-archive",
-        label: "Ships an archive with almost no source",
-        detail: "File check: a near-empty repo with a zip, rar or 7z download at the top level.",
+        label: msg("Ships an archive with almost no source"),
+        detail: msg(
+          "File check: a near-empty repo with a zip, rar or 7z download at the top level.",
+        ),
       });
     if (files.some((f) => PACKED_JS.test(f)))
       flags.push({
         id: "root-packed",
-        label: "Ships a packed or obfuscated script",
-        detail:
+        label: msg("Ships a packed or obfuscated script"),
+        detail: msg(
           "File check: a near-empty repo with a pre-minified or obfuscated-looking script at the top level.",
+        ),
       });
   }
 
@@ -174,16 +184,26 @@ function rawFlags(input: GuardInput): GuardFlag[] {
   ) {
     flags.push({
       id: "activity-spike",
-      label: "Star spike on a brand-new account with no real commits",
-      detail: `Activity check: +${input.gain24h} stars in a day, an owner account under ${NEW_ACCOUNT_DAYS} days old and ${input.commits90d} commits.`,
+      label: msg("Star spike on a brand-new account with no real commits"),
+      detail: interpolate(
+        msg(
+          "Activity check: +{gain24h} stars in a day, an owner account under {newAccountDays} days old and {commits90d} commits.",
+        ),
+        { gain24h: input.gain24h, newAccountDays: NEW_ACCOUNT_DAYS, commits90d: input.commits90d },
+      ),
     });
   }
 
   if ((input.maliciousDeps ?? 0) > 0) {
     flags.push({
       id: "osv-malicious",
-      label: "Depends on a package listed as malicious",
-      detail: `List check: ${input.maliciousDeps} of its dependencies appear in the OSV malicious-packages list.`,
+      label: msg("Depends on a package listed as malicious"),
+      detail: interpolate(
+        msg(
+          "List check: {maliciousDeps} of its dependencies appear in the OSV malicious-packages list.",
+        ),
+        { maliciousDeps: input.maliciousDeps },
+      ),
     });
   }
   return flags;

@@ -14,6 +14,7 @@ import {
   type LedgerCheck,
 } from "@/lib/calls-ledger";
 
+import { useT, type Translate } from "@/i18n";
 type Row = { day: string; root: string; call_count: number; file_url: string };
 type Check =
   | { state: "idle" }
@@ -28,14 +29,15 @@ const dayLabel = (iso: string) =>
     year: "numeric",
     timeZone: "UTC",
   });
-const ids = (list: number[]) =>
+const ids = (list: number[], tr: Translate) =>
   list
     .slice(0, 10)
     .map((id) => `#${id}`)
-    .join(", ") + (list.length > 10 ? ` and ${list.length - 10} more` : "");
+    .join(", ") + (list.length > 10 ? tr(" and {list} more", { list: list.length - 10 }) : "");
 
 /** The daily fingerprint of every Call, with a check that runs in the visitor's browser. */
 export function CallsProof({ rows }: { rows: Row[] }) {
+  const tr = useT();
   const [check, setCheck] = useState<Check>({ state: "idle" });
   const latest = rows[0];
 
@@ -58,29 +60,37 @@ export function CallsProof({ rows }: { rows: Row[] }) {
   };
 
   return (
-    <Panel id="proof" level={2} className="mt-12" title="Tamper-proof record" info="fingerprint">
+    <Panel
+      id="proof"
+      level={2}
+      className="mt-12"
+      title={tr("Tamper-proof record")}
+      info="fingerprint"
+    >
       <p className="mb-5 max-w-3xl text-sm text-muted-foreground">
-        Once a day Omnivarus publishes a fingerprint of every call to GitHub, outside this site. If
-        a call were edited later, its fingerprint would no longer match.
+        {tr(
+          "Once a day Omnivarus publishes a fingerprint of every call to GitHub, outside this site. If a call were edited later, its fingerprint would no longer match.",
+        )}
       </p>
       {!latest ? (
         <StateBox kind="warming">
-          Warming up. The first fingerprint is published within a day of this feature going live,
-          between 01:00 and 02:00 UTC.
+          {tr(
+            "Warming up. The first fingerprint is published within a day of this feature going live, between 01:00 and 02:00 UTC.",
+          )}
         </StateBox>
       ) : (
         <>
           <dl className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-3">
             <div>
-              <dt className="label-mono text-muted-foreground">Latest fingerprint</dt>
+              <dt className="label-mono text-muted-foreground">{tr("Latest fingerprint")}</dt>
               <dd className="mt-1 font-mono text-sm">{dayLabel(latest.day)}</dd>
             </div>
             <div>
-              <dt className="label-mono text-muted-foreground">Calls covered</dt>
+              <dt className="label-mono text-muted-foreground">{tr("Calls covered")}</dt>
               <dd className="mt-1 font-mono text-sm tabular-nums">{latest.call_count}</dd>
             </div>
             <div className="min-w-0">
-              <dt className="label-mono text-muted-foreground">SHA-256</dt>
+              <dt className="label-mono text-muted-foreground">{tr("SHA-256")}</dt>
               <dd className="mt-1 font-mono text-sm" title={latest.root}>
                 <span aria-hidden="true">{shortHash(latest.root)}</span>
                 <span className="sr-only">{latest.root}</span>
@@ -94,7 +104,7 @@ export function CallsProof({ rows }: { rows: Row[] }) {
               disabled={check.state === "busy"}
               onClick={() => void run(latest.day)}
             >
-              {check.state === "busy" ? "Checking" : "Check it now"}
+              {check.state === "busy" ? tr("Checking") : tr("Check it now")}
             </button>
             <a
               href={latest.file_url}
@@ -102,7 +112,8 @@ export function CallsProof({ rows }: { rows: Row[] }) {
               rel="noreferrer"
               className="chip-signal inline-flex items-center gap-1"
             >
-              Open the file on GitHub <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              {tr("Open the file on GitHub")}{" "}
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </a>
             <a
               href={LEDGER_HISTORY_URL}
@@ -110,44 +121,62 @@ export function CallsProof({ rows }: { rows: Row[] }) {
               rel="noreferrer"
               className="chip inline-flex items-center gap-1"
             >
-              History <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              {tr("History")} <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </a>
           </div>
           <p className="mt-2 text-sm text-muted-foreground">
-            Check it now runs in your browser: it downloads the file from GitHub and the calls from
-            this site, and compares them. Your browser contacts GitHub only when you press it.
+            {tr(
+              "Check it now runs in your browser: it downloads the file from GitHub and the calls from this site, and compares them. Your browser contacts GitHub only when you press it.",
+            )}
           </p>
           <div role="status" className="mt-4">
             {check.state === "done" ? (
               check.result.ok ? (
                 <p className="border border-signal/60 p-4 text-sm">
-                  <span className="label-mono mr-2 text-signal">Match</span>
+                  <span className="label-mono mr-2 text-signal">{tr("Match")}</span>
                   {check.result.checked === 0
-                    ? "The published file is consistent and lists no calls yet, so there was nothing to compare."
-                    : `All ${check.result.checked} published calls are still here and unchanged since ${dayLabel(latest.day)}.`}
+                    ? tr(
+                        "The published file is consistent and lists no calls yet, so there was nothing to compare.",
+                      )
+                    : tr(
+                        "All {checked} published calls are still here and unchanged since {day}.",
+                        { checked: check.result.checked, day: dayLabel(latest.day) },
+                      )}
                   {check.result.newer > 0
-                    ? ` ${check.result.newer} newer ${check.result.newer === 1 ? "call is" : "calls are"} not in this file yet; the next daily file covers ${check.result.newer === 1 ? "it" : "them"}.`
+                    ? " " +
+                      (check.result.newer === 1
+                        ? tr("1 newer call is not in this file yet; the next daily file covers it.")
+                        : tr(
+                            "{newer} newer calls are not in this file yet; the next daily file covers them.",
+                            { newer: check.result.newer },
+                          ))
                     : ""}
                 </p>
               ) : (
                 <p className="border border-hot/70 p-4 text-sm">
-                  <span className="label-mono mr-2 text-hot">Mismatch</span>
+                  <span className="label-mono mr-2 text-hot">{tr("Mismatch")}</span>
                   {!check.result.fileConsistent
-                    ? "The published file does not match its own fingerprint. "
+                    ? tr("The published file does not match its own fingerprint. ")
                     : ""}
                   {check.result.changed.length > 0
-                    ? `Changed since publication: ${ids(check.result.changed)}. `
+                    ? tr("Changed since publication: {changed}. ", {
+                        changed: ids(check.result.changed, tr),
+                      })
                     : ""}
                   {check.result.missing.length > 0
-                    ? `No longer listed: ${ids(check.result.missing)} (a call is removed only when its repo turns private). `
+                    ? tr(
+                        "No longer listed: {missing} (a call is removed only when its repo turns private). ",
+                        { missing: ids(check.result.missing, tr) },
+                      )
                     : ""}
-                  Compare with the file on GitHub to see the details.
+                  {tr("Compare with the file on GitHub to see the details.")}
                 </p>
               )
             ) : check.state === "error" ? (
               <p className="text-sm text-warn">
-                The check could not run: the file or the calls could not be downloaded. Try again,
-                or follow the steps below by hand.
+                {tr(
+                  "The check could not run: the file or the calls could not be downloaded. Try again, or follow the steps below by hand.",
+                )}
               </p>
             ) : null}
           </div>
@@ -155,19 +184,19 @@ export function CallsProof({ rows }: { rows: Row[] }) {
       )}
       <ol className="mt-6 grid list-decimal gap-2 pl-5 text-sm text-muted-foreground marker:font-mono marker:text-signal">
         <li>
-          Open the{" "}
+          {tr("Open the")}{" "}
           <a
             href={LEDGER_BRANCH_URL}
             target="_blank"
             rel="noreferrer"
             className="text-foreground underline underline-offset-4 hover:text-signal"
           >
-            calls-ledger branch on GitHub
+            {tr("calls-ledger branch on GitHub")}
           </a>
-          . There is one file per day, and GitHub's history shows when each was added.
+          {tr(". There is one file per day, and GitHub's history shows when each was added.")}
         </li>
         <li>
-          Download the calls as they are now from{" "}
+          {tr("Download the calls as they are now from")}{" "}
           <a
             href={CALLS_EXPORT_PATH}
             className="font-mono text-foreground underline underline-offset-4 hover:text-signal"
@@ -177,12 +206,13 @@ export function CallsProof({ rows }: { rows: Row[] }) {
           .
         </li>
         <li>
-          Recompute each call's SHA-256 with the recipe in the Method docs. It must equal the value
-          in every daily file published since that call was made.
+          {tr(
+            "Recompute each call's SHA-256 with the recipe in the Method docs. It must equal the value in every daily file published since that call was made.",
+          )}
         </li>
       </ol>
       <DocsLink to="calls-proof" className="mt-4">
-        How the fingerprint works / what it doesn't prove
+        {tr("How the fingerprint works / what it doesn't prove")}
       </DocsLink>
     </Panel>
   );

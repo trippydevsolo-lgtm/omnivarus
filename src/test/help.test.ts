@@ -35,6 +35,10 @@ const ANCHORS = [
   "community",
   "moved-repos",
   "licenses",
+  "calls-proof",
+  "maintenance",
+  "badges",
+  "api",
 ];
 
 describe("quick answers", () => {

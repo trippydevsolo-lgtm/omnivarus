@@ -1,3 +1,5 @@
+import { msg } from "@/i18n/messages";
+import { Rich } from "@/i18n/rich";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
@@ -7,6 +9,7 @@ import { hueStyle } from "@/components/repo-bits";
 import { supabase } from "@/integrations/supabase/client";
 import { SECTOR_NAMES } from "@/lib/sectors";
 import { timeAgo } from "@/lib/signals";
+import { useTimeAgo, useT } from "@/i18n";
 
 export const Route = createFileRoute("/community")({
   head: () => ({
@@ -89,6 +92,8 @@ function Avatar({ name, src }: { name: string; src: string | null }) {
 }
 
 function CommunityPage() {
+  const tr = useT();
+  const ago = useTimeAgo();
   const [filter, setFilter] = useState<Filter>("all");
   const {
     data: posts,
@@ -140,17 +145,19 @@ function CommunityPage() {
       <PageHeader
         crumbs={
           <Breadcrumbs>
-            <Link to="/">Radar</Link>
-            <span>Community</span>
+            <Link to="/">{tr("Radar")}</Link>
+            <span>{tr("Community")}</span>
           </Breadcrumbs>
         }
-        label="Community"
-        title="Open channel"
-        intro="Every repository has its own discussion and every sector has a room. Reading is open; sign in to post."
+        label={tr("Community")}
+        title={tr("Open channel")}
+        intro={tr(
+          "Every repository has its own discussion and every sector has a room. Reading is open; sign in to post.",
+        )}
       />
 
       <section
-        aria-label="Community pulse"
+        aria-label={tr("Community pulse")}
         className="mt-10 grid grid-cols-2 gap-px bg-border sm:grid-cols-4"
       >
         {[
@@ -178,9 +185,9 @@ function CommunityPage() {
         <section aria-labelledby="feed-title">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <h2 id="feed-title" className="label-mono text-signal">
-              {"// "}Latest posts
+              <Rich text={msg("// Latest posts")} parts={[]} />
             </h2>
-            <div role="group" aria-label="Show posts from" className="flex gap-1">
+            <div role="group" aria-label={tr("Show posts from")} className="flex gap-1">
               {FILTERS.map(([key, label]) => (
                 <button
                   key={key}
@@ -196,7 +203,7 @@ function CommunityPage() {
           </div>
           <div className="mt-4">
             {isPending ? (
-              <StateBox kind="loading">Tuning in…</StateBox>
+              <StateBox kind="loading">{tr("Tuning in…")}</StateBox>
             ) : isError ? (
               <StateBox kind="error" onRetry={() => void refetch()}>
                 Posts couldn't load.
@@ -226,7 +233,7 @@ function CommunityPage() {
                             dateTime={p.created_at}
                             title={new Date(p.created_at).toUTCString()}
                           >
-                            {timeAgo(p.created_at, now)}
+                            {ago(p.created_at, now)}
                           </time>
                         </p>
                         <p className="mt-1 line-clamp-4 whitespace-pre-wrap break-words text-sm leading-relaxed">
@@ -244,7 +251,7 @@ function CommunityPage() {
         <aside className="space-y-12">
           <section aria-labelledby="hot-title">
             <h2 id="hot-title" className="label-mono text-signal">
-              {"// "}Busiest rooms · 24h
+              <Rich text={msg("// Busiest rooms · 24h")} parts={[]} />
             </h2>
             {stats.hot.length === 0 || stats.hot.every(([, r]) => r.day === 0) ? (
               <p className="mt-4 text-sm text-muted-foreground">
@@ -265,7 +272,7 @@ function CommunityPage() {
                       />
                       <span className="label-mono shrink-0 text-muted-foreground">
                         <span className="text-signal">{r.day}</span>{" "}
-                        {r.day === 1 ? "post" : "posts"} · {timeAgo(r.last, now)}
+                        {r.day === 1 ? tr("post") : tr("posts")} · {ago(r.last, now)}
                       </span>
                     </li>
                   ))}
@@ -275,7 +282,7 @@ function CommunityPage() {
 
           <section aria-labelledby="rooms-title">
             <h2 id="rooms-title" className="label-mono text-signal">
-              {"// "}Sector rooms
+              <Rich text={msg("// Sector rooms")} parts={[]} />
             </h2>
             <ul className="mt-4 grid grid-cols-1 gap-px bg-border sm:grid-cols-2">
               {SECTOR_NAMES.map((name) => {
@@ -301,7 +308,7 @@ function CommunityPage() {
                               <span className="text-signal">●</span> {r.day} today
                             </>
                           ) : (
-                            timeAgo(r.last, now)
+                            ago(r.last, now)
                           )
                         ) : (
                           "quiet"
@@ -315,27 +322,32 @@ function CommunityPage() {
           </section>
 
           <section className="text-sm text-muted-foreground">
-            <h2 className="label-mono text-signal">{"// "}How rooms work</h2>
+            <h2 className="label-mono text-signal">
+              <Rich text={msg("// How rooms work")} parts={[]} />
+            </h2>
             <ul className="mt-3 list-disc space-y-1 pl-5">
-              <li>Anyone can read. Sign in to post.</li>
-              <li>Posts are up to 1,000 characters, and you can delete your own.</li>
-              <li>Found a security problem? Please report it privately, never in a room.</li>
+              <li>{tr("Anyone can read. Sign in to post.")}</li>
+              <li>{tr("Posts are up to 1,000 characters, and you can delete your own.")}</li>
+              <li>
+                {tr("Found a security problem? Please report it privately, never in a room.")}
+              </li>
             </ul>
             <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
-              <Link
-                to="/docs"
-                hash="community"
-                className="text-signal underline underline-offset-4"
-              >
-                How this works
-              </Link>
-              <Link
-                to="/docs"
-                hash="disclosure"
-                className="text-signal underline underline-offset-4"
-              >
-                Reporting security issues
-              </Link>
+              <Rich
+                text={msg("<0>How this works</0> <1>Reporting security issues</1>")}
+                parts={[
+                  <Link
+                    to="/docs"
+                    hash="community"
+                    className="text-signal underline underline-offset-4"
+                  />,
+                  <Link
+                    to="/docs"
+                    hash="disclosure"
+                    className="text-signal underline underline-offset-4"
+                  />,
+                ]}
+              />
             </p>
           </section>
         </aside>

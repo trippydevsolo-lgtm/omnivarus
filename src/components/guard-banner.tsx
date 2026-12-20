@@ -8,8 +8,10 @@ import { DocsLink, InfoTip } from "@/components/kit";
 import { isHidden, type GuardFlag } from "@/lib/guard";
 import { useSessionUser } from "@/lib/session";
 
+import { useT } from "@/i18n";
 /** Warning shown at the top of a flagged repo's dossier: which checks fired, and what that does and does not mean. */
 export function GuardBanner({ flags }: { flags: GuardFlag[] }) {
+  const tr = useT();
   if (flags.length === 0) return null;
   if (!isHidden(flags)) {
     return (
@@ -22,24 +24,26 @@ export function GuardBanner({ flags }: { flags: GuardFlag[] }) {
           id="guard-title"
           className="flex items-center gap-2 font-display text-lg font-black uppercase text-warn"
         >
-          <ShieldAlert className="size-5 shrink-0" aria-hidden="true" /> Needs review
+          <ShieldAlert className="size-5 shrink-0" aria-hidden="true" /> {tr("Needs review")}
           <InfoTip term="needsReview" />
         </h2>
         <p className="mt-2 max-w-3xl text-sm">
-          A wording check matched this repo's README. It is the only signal on an established repo,
-          so the repo is not flagged and stays in the rankings. Wording checks can misread ordinary
-          documentation; have a look before you download anything.
+          {tr(
+            "A wording check matched this repo's README. It is the only signal on an established repo, so the repo is not flagged and stays in the rankings. Wording checks can misread ordinary documentation; have a look before you download anything.",
+          )}
         </p>
         <ul className="mt-3 space-y-2">
           {flags.map((f) => (
             <li key={f.id} className="border-l-2 border-warn/60 pl-3">
-              <p className="text-sm font-bold">{f.label}</p>
-              <p className="text-sm text-muted-foreground">{f.detail}</p>
+              <p className="text-sm font-bold">{tr(f.label)}</p>
+              <p className="text-sm text-muted-foreground">{tr(f.detail)}</p>
             </li>
           ))}
         </ul>
         <p className="mt-3 text-xs text-muted-foreground">
-          The guard reads wording, file names and activity. It does not read or run the source code.{" "}
+          {tr(
+            "The guard reads wording, file names and activity. It does not read or run the source code.",
+          )}{" "}
           <DocsLink to="malware-guard" />
         </p>
       </section>
@@ -55,25 +59,29 @@ export function GuardBanner({ flags }: { flags: GuardFlag[] }) {
         id="guard-title"
         className="flex items-center gap-2 font-display text-lg font-black uppercase text-warn"
       >
-        <ShieldAlert className="size-5 shrink-0" aria-hidden="true" /> Flagged by the malware guard
+        <ShieldAlert className="size-5 shrink-0" aria-hidden="true" />{" "}
+        {tr("Flagged by the malware guard")}
       </h2>
       <p className="mt-2 max-w-3xl text-sm">
-        {flags.length === 1 ? "One automatic check" : `${flags.length} automatic checks`} fired on
-        this repo. Do not download or run anything from it until you have checked it yourself. It is
-        left out of the rankings, the radar and Early Signal calls.
+        {flags.length === 1
+          ? tr("One automatic check")
+          : tr("{flags} automatic checks", { flags: flags.length })}{" "}
+        {tr(
+          "fired on this repo. Do not download or run anything from it until you have checked it yourself. It is left out of the rankings, the radar and Early Signal calls.",
+        )}
       </p>
       <ul className="mt-3 space-y-2">
         {flags.map((f) => (
           <li key={f.id} className="border-l-2 border-warn pl-3">
-            <p className="text-sm font-bold">{f.label}</p>
-            <p className="text-sm text-muted-foreground">{f.detail}</p>
+            <p className="text-sm font-bold">{tr(f.label)}</p>
+            <p className="text-sm text-muted-foreground">{tr(f.detail)}</p>
           </li>
         ))}
       </ul>
       <p className="mt-3 text-xs text-muted-foreground">
-        This is a warning system, not a guarantee. A flag is not proof of malware, and a repo with
-        no flag is not proven safe. Checks look at content and activity only, never at where a repo
-        or its owner is from. The guard does not read or run the source code.{" "}
+        {tr(
+          "This is a warning system, not a guarantee. A flag is not proof of malware, and a repo with no flag is not proven safe. Checks look at content and activity only, never at where a repo or its owner is from. The guard does not read or run the source code.",
+        )}{" "}
         <DocsLink to="malware-guard" />
       </p>
     </section>
@@ -82,6 +90,7 @@ export function GuardBanner({ flags }: { flags: GuardFlag[] }) {
 
 /** Lets a signed-in visitor report a repo. Reports queue for the owner's review; they do not flag a repo on their own. */
 export function ReportRepo({ repoId, fullName }: { repoId: number; fullName: string }) {
+  const tr = useT();
   const user = useSessionUser();
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState("");
@@ -100,13 +109,13 @@ export function ReportRepo({ repoId, fullName }: { repoId: number; fullName: str
   if (send.isSuccess)
     return (
       <p role="status" className="label-mono text-signal">
-        Report received. Thank you.
+        {tr("Report received. Thank you.")}
       </p>
     );
   if (!open) {
     return (
       <button type="button" onClick={() => setOpen(true)} className={button}>
-        <Flag className="size-4" aria-hidden="true" /> Report this repo
+        <Flag className="size-4" aria-hidden="true" /> {tr("Report this repo")}
       </button>
     );
   }
@@ -114,9 +123,9 @@ export function ReportRepo({ repoId, fullName }: { repoId: number; fullName: str
     return (
       <p className="text-sm text-muted-foreground">
         <Link to="/auth" className="text-signal underline underline-offset-4">
-          Sign in
+          {tr("Sign in")}
         </Link>{" "}
-        to report this repo, so reports cannot be spammed.
+        {tr("to report this repo, so reports cannot be spammed.")}
       </p>
     );
   }
@@ -129,7 +138,7 @@ export function ReportRepo({ repoId, fullName }: { repoId: number; fullName: str
       }}
     >
       <label htmlFor="report-reason" className="label-mono block text-muted-foreground">
-        What looks wrong with {fullName}?
+        {tr("What looks wrong with {fullName}", { fullName })}?
       </label>
       <textarea
         id="report-reason"
@@ -141,11 +150,11 @@ export function ReportRepo({ repoId, fullName }: { repoId: number; fullName: str
         className="mt-2 w-full border border-border bg-background p-2 text-sm"
       />
       <p className="mt-2 text-xs text-muted-foreground">
-        Reports are reviewed by hand. Please do not paste passwords, keys or other secrets.
+        {tr("Reports are reviewed by hand. Please do not paste passwords, keys or other secrets.")}
       </p>
       {send.isError ? (
         <p role="alert" className="mt-2 text-sm text-warn">
-          The report could not be sent. Try again.
+          {tr("The report could not be sent. Try again.")}
         </p>
       ) : null}
       <div className="mt-3 flex gap-2">
@@ -154,10 +163,10 @@ export function ReportRepo({ repoId, fullName }: { repoId: number; fullName: str
           disabled={send.isPending}
           className="label-mono bg-signal px-3 py-1.5 font-bold text-primary-foreground disabled:opacity-60"
         >
-          Send report
+          {tr("Send report")}
         </button>
         <button type="button" onClick={() => setOpen(false)} className={button}>
-          Cancel
+          {tr("Cancel")}
         </button>
       </div>
     </form>

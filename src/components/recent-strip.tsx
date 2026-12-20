@@ -4,15 +4,17 @@ import { History } from "lucide-react";
 
 import { clearRecent, useRecent } from "@/hooks/use-recent";
 
+import { useT } from "@/i18n";
 export function RecentStrip({ className }: { className?: string }) {
+  const tr = useT();
   const recent = useRecent();
   if (recent.length === 0) return null;
   return (
-    <nav aria-label="Recently viewed repositories" className={className}>
+    <nav aria-label={tr("Recently viewed repositories")} className={className}>
       <div className="flex flex-wrap items-center gap-2">
         <span className="label-mono inline-flex items-center gap-1.5 text-muted-foreground">
           <History className="size-3.5" aria-hidden="true" />
-          Recently viewed
+          {tr("Recently viewed")}
         </span>
         {recent.map((n) => {
           const [owner = "", name = ""] = n.split("/");
@@ -29,10 +31,11 @@ export function RecentStrip({ className }: { className?: string }) {
           );
         })}
         <button type="button" onClick={clearRecent} className="btn-ghost">
-          Clear<span className="sr-only"> recently viewed</span>
+          {tr("Clear")}
+          <span className="sr-only"> {tr("recently viewed")}</span>
         </button>
       </div>
-      <p className="mt-1 text-xs text-muted-foreground">Kept in this browser only.</p>
+      <p className="mt-1 text-xs text-muted-foreground">{tr("Kept in this browser only.")}</p>
     </nav>
   );
 }

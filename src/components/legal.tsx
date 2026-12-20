@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
 import { Breadcrumbs, PageHeader } from "@/components/kit";
+import { useI18n } from "@/i18n";
 
 export const LEGAL_UPDATED = "19 December 2026";
 export const LEGAL_EMAIL = "trippydevsolo@gmail.com";
@@ -22,55 +23,69 @@ export function LegalPage({
   updated?: string;
   sections: { heading: string; body: ReactNode[] }[];
 }) {
+  const { t: tr, locale } = useI18n();
   return (
     <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
       <div className="max-w-3xl">
         <PageHeader
           crumbs={
             <Breadcrumbs>
-              <Link to="/">Radar</Link>
-              <span>{title}</span>
+              <Link to="/">{tr("Radar")}</Link>
+              <span>{tr(title)}</span>
             </Breadcrumbs>
           }
-          label={`Last updated ${updated ?? LEGAL_UPDATED}`}
-          title={title}
-          intro={intro}
+          label={tr("Last updated {date}", { date: updated ?? LEGAL_UPDATED })}
+          title={tr(title)}
+          intro={tr(intro)}
         />
-        <nav aria-label="Legal pages" className="label-mono mt-6 flex flex-wrap gap-x-5 gap-y-2">
+        <nav
+          aria-label={tr("Legal pages")}
+          className="label-mono mt-6 flex flex-wrap gap-x-5 gap-y-2"
+        >
           <Link to="/terms" className={A}>
-            Terms
+            {tr("Terms")}
           </Link>
           <Link to="/privacy" className={A}>
-            Privacy
+            {tr("Privacy")}
           </Link>
           <Link to="/cookies" className={A}>
-            Cookies
+            {tr("Cookies")}
           </Link>
           <Link to="/disclaimer" className={A}>
-            Disclaimer
+            {tr("Disclaimer")}
           </Link>
           <Link to="/takedown" className={A}>
-            Takedown
+            {tr("Takedown")}
           </Link>
         </nav>
+        {locale !== "en" ? (
+          <p className="mt-6 border border-border p-3 text-sm text-muted-foreground">
+            {tr(
+              "This page is a translation for convenience. The English version is the one that applies if the two differ.",
+            )}
+          </p>
+        ) : null}
         <div className="mt-10 space-y-10">
           {sections.map((s) => (
             <section key={s.heading}>
-              <h2 className="font-display text-xl font-bold">{s.heading}</h2>
+              <h2 className="font-display text-xl font-bold">{tr(s.heading)}</h2>
               <div className="mt-3 space-y-3 text-sm leading-relaxed text-muted-foreground">
                 {s.body.map((p, i) => (
-                  <p key={i}>{p}</p>
+                  <p key={i}>{typeof p === "string" ? tr(p) : p}</p>
                 ))}
               </div>
             </section>
           ))}
           <section>
-            <h2 className="font-display text-xl font-bold">Contact</h2>
+            <h2 className="font-display text-xl font-bold">{tr("Contact")}</h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Omnivarus is run by {LEGAL_OPERATOR}, in {LEGAL_COUNTRY}.
+              {tr("Omnivarus is run by {operator}, in {country}.", {
+                operator: LEGAL_OPERATOR,
+                country: tr(LEGAL_COUNTRY),
+              })}
             </p>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Questions, data requests and reports:{" "}
+              {tr("Questions, data requests and reports:")}{" "}
               <a href={`mailto:${LEGAL_EMAIL}`} className={A}>
                 {LEGAL_EMAIL}
               </a>

@@ -5,12 +5,14 @@ import { toast } from "sonner";
 import { SCAN_STEPS, shareMarkdown, shareText, stepStates, type ScanStep } from "@/lib/scan-flow";
 import { SITE_ORIGIN } from "@/lib/feeds";
 
+import { useT } from "@/i18n";
 /** The four steps of a scan, shown as a numbered trail. Purely a guide: every step stays reachable. */
 export function StepTrail({ now }: { now: ScanStep }) {
+  const tr = useT();
   const states = stepStates(now);
   return (
     <ol
-      aria-label="Scanner steps"
+      aria-label={tr("Scanner steps")}
       className="mt-8 grid grid-cols-2 border-l border-t border-border sm:grid-cols-4"
     >
       {SCAN_STEPS.map((s, i) => {
@@ -38,7 +40,7 @@ export function StepTrail({ now }: { now: ScanStep }) {
             >
               {s.label}
               <span className="sr-only">
-                {st === "done" ? " (done)" : st === "now" ? " (current step)" : ""}
+                {st === "done" ? tr(" (done)") : st === "now" ? tr(" (current step)") : ""}
               </span>
             </span>
           </li>
@@ -50,6 +52,7 @@ export function StepTrail({ now }: { now: ScanStep }) {
 
 /** Honest progress while a scan runs: elapsed seconds against the usual time, no invented stages. */
 export function ScanTimer({ running }: { running: boolean }) {
+  const tr = useT();
   const [secs, setSecs] = useState(0);
   useEffect(() => {
     if (!running) return setSecs(0);
@@ -68,8 +71,8 @@ export function ScanTimer({ running }: { running: boolean }) {
       </div>
       <p className="label-mono mt-2 text-muted-foreground" role="status" aria-live="polite">
         {secs < 15
-          ? `Scanning… ${secs}s (usually about 10s)`
-          : `Still scanning… ${secs}s. Big repos and a busy GitHub take longer.`}
+          ? tr("Scanning… {secs}s (usually about 10s)", { secs })
+          : tr("Still scanning… {secs}s. Big repos and a busy GitHub take longer.", { secs })}
       </p>
     </div>
   );
@@ -85,6 +88,7 @@ export function SharePanel({
   grade: string;
   score: number | null;
 }) {
+  const tr = useT();
   const [copied, setCopied] = useState<"link" | "md" | null>(null);
   const [canShare, setCanShare] = useState(false);
   useEffect(() => setCanShare(typeof navigator !== "undefined" && "share" in navigator), []);
@@ -106,10 +110,13 @@ export function SharePanel({
       className="mt-10 border border-border bg-surface p-5 sm:p-6"
     >
       <h2 id="share-report" className="font-display text-xl font-bold">
-        Share this reading
+        {tr("Share this reading")}
       </h2>
       <p className="mt-1 max-w-xl text-sm text-muted-foreground">
-        The link always opens the latest report for {fullName}, so it stays current after a rescan.
+        {tr(
+          "The link always opens the latest report for {fullName}, so it stays current after a rescan.",
+          { fullName },
+        )}
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
         <button type="button" className="btn-line" onClick={() => void copy("link")}>
@@ -118,10 +125,10 @@ export function SharePanel({
           ) : (
             <Copy className="size-4" aria-hidden="true" />
           )}
-          {copied === "link" ? "Link copied" : "Copy link"}
+          {copied === "link" ? tr("Link copied") : tr("Copy link")}
         </button>
         <button type="button" className="btn-ghost" onClick={() => void copy("md")}>
-          {copied === "md" ? "Markdown copied" : "Copy Markdown"}
+          {copied === "md" ? tr("Markdown copied") : tr("Copy Markdown")}
         </button>
         {canShare ? (
           <button
@@ -138,12 +145,12 @@ export function SharePanel({
             }
           >
             <Share2 className="size-4" aria-hidden="true" />
-            Share…
+            {tr("Share…")}
           </button>
         ) : null}
       </div>
       <span className="sr-only" role="status" aria-live="polite">
-        {copied === "link" ? "Link copied" : copied === "md" ? "Markdown copied" : ""}
+        {copied === "link" ? tr("Link copied") : copied === "md" ? tr("Markdown copied") : ""}
       </span>
     </section>
   );

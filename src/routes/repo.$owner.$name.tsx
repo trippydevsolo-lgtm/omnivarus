@@ -26,6 +26,7 @@ import {
 import { dedupeTags } from "@/lib/tags";
 import { RepoLine, SectorChip, SignalBadge, Velocity, WatchButton } from "@/components/repo-bits";
 import { EarlyPanel } from "@/components/early-panel";
+import { EmbedPanel } from "@/components/embed-panel";
 import { StarChart } from "@/components/star-chart";
 import { Fold, OpenAll } from "@/components/fold";
 import { AgentSecurityPanel } from "@/components/agent-security";
@@ -56,6 +57,7 @@ import {
 } from "@/lib/signals";
 import { SITE_ORIGIN } from "@/lib/feeds";
 
+import { msg, useT } from "@/i18n";
 export const Route = createFileRoute("/repo/$owner/$name")({
   loader: async ({ context, params }) => {
     const repo = await context.queryClient.ensureQueryData(repoQuery(params.owner, params.name));
@@ -97,28 +99,30 @@ export const Route = createFileRoute("/repo/$owner/$name")({
       : { meta: [{ title: "Repository — Omnivarus" }, { name: "robots", content: "noindex" }] },
   component: RepoPage,
   errorComponent: ({ reset }) => (
-    <RouteError reset={reset}>This dossier could not load. Try again shortly.</RouteError>
+    <RouteError reset={reset}>{msg("This dossier could not load. Try again shortly.")}</RouteError>
   ),
   notFoundComponent: NotFound,
 });
 
 function NotFound() {
+  const tr = useT();
   const { owner, name } = Route.useParams();
   return (
     <div className="mx-auto max-w-3xl px-6 py-24">
-      <p className="label-mono text-hot">No contact</p>
+      <p className="label-mono text-hot">{tr("No contact")}</p>
       <h1 className="mt-2 break-words font-display text-3xl font-bold">
         {owner}/{name}
       </h1>
       <p className="mt-4 text-muted-foreground">
-        This repository isn't in the catalogue and GitHub didn't return it. It may be private,
-        renamed or misspelled.
+        {tr(
+          "This repository isn't in the catalogue and GitHub didn't return it. It may be private, renamed or misspelled.",
+        )}
       </p>
       <Link
         to="/screener"
         className="label-mono mt-6 inline-block border border-signal px-4 py-2 text-signal"
       >
-        Back to screener
+        {tr("Back to screener")}
       </Link>
     </div>
   );
@@ -254,6 +258,7 @@ function Glance({
 }
 
 function RepoPage() {
+  const tr = useT();
   const initial = Route.useLoaderData();
   const { owner, name } = Route.useParams();
   const { data } = useSuspenseQuery({ ...repoQuery(owner, name), initialData: initial });
@@ -313,12 +318,7 @@ function RepoPage() {
       ? (new Date(lastSnapshot.taken_at).getTime() - new Date(firstSnapshot.taken_at).getTime()) /
         86_400_000
       : 0;
-  const badgePath = `/api/public/badge/${repo.owner}/${repo.name}`;
-  const origin = SITE_ORIGIN;
-  const [flat, setFlat] = useState(false);
   useEffect(() => recordRecent(repo.full_name), [repo.full_name]);
-  const badgeSrc = flat ? `${badgePath}?style=flat` : badgePath;
-  const markdown = `[![Omnivarus momentum](${origin}${badgeSrc})](${origin}/repo/${repo.owner}/${repo.name})`;
   const flags = anomalies({
     stars: repo.stars,
     forks: repo.forks,
@@ -335,46 +335,59 @@ function RepoPage() {
   const active = useActiveSection();
 
   const verdict = silentSpike
-    ? "Stars are climbing but the code has gone quiet — look closer before trusting this one."
+    ? tr("Stars are climbing but the code has gone quiet — look closer before trusting this one.")
     : signal === "BREAKOUT" && passed === 3
-      ? "Breakout with a heartbeat: stars, commits and forks are all moving together."
+      ? tr("Breakout with a heartbeat: stars, commits and forks are all moving together.")
       : signal === "BREAKOUT"
-        ? "Breakout on stars; not every corroborating signal is in yet."
+        ? tr("Breakout on stars; not every corroborating signal is in yet.")
         : signal === "CLIMBING"
-          ? "Climbing steadily, with room to run."
+          ? tr("Climbing steadily, with room to run.")
           : signal === "COOLING"
-            ? "Cooling off: measured stars slipped over the last day."
-            : "Holding steady. No unusual movement in the stored readings.";
+            ? tr("Cooling off: measured stars slipped over the last day.")
+            : tr("Holding steady. No unusual movement in the stored readings.");
 
   const reasons: [string, string][] = [];
   if (daysSincePush !== null && daysSincePush <= 7)
     reasons.push([
-      "Active development",
-      `Last push ${daysSincePush === 0 ? "today" : `${daysSincePush}d ago`}${d ? `; ${commits7dText} commits in the last 7 days` : ""}.`,
+      msg("Active development"),
+      (daysSincePush === 0
+        ? tr("Last push today")
+        : tr("Last push {days}d ago", { days: daysSincePush })) +
+        (d ? tr("; {commits} commits in the last 7 days", { commits: commits7dText }) : "") +
+        ".",
     ]);
   if (repo.v24h_measured && repo.v24h >= 1)
     reasons.push([
-      "Measured star acceleration",
-      `24h velocity ${formatVelocity(repo.v24h, true)} from stored snapshots, not an estimate.`,
+      msg("Measured star acceleration"),
+      tr("24h velocity {v24h} from stored snapshots, not an estimate.", {
+        v24h: formatVelocity(repo.v24h, true),
+      }),
     ]);
   if (repo.forkGain24h !== null && repo.forkGain24h > 0)
     reasons.push([
-      "Fork expansion",
-      `+${repo.forkGain24h.toLocaleString("en-US")} net forks in 24h — people are copying the code, not just starring it.`,
+      msg("Fork expansion"),
+      tr("+{forkGain24h} net forks in 24h — people are copying the code, not just starring it.", {
+        forkGain24h: repo.forkGain24h.toLocaleString("en-US"),
+      }),
     ]);
   if (ageDays <= 30)
     reasons.push([
-      "Fresh launch",
-      `Created ${ageDays}d ago and already at ${formatCompact(repo.stars)} stars.`,
+      msg("Fresh launch"),
+      tr("Created {ageDays}d ago and already at {stars} stars.", {
+        ageDays,
+        stars: formatCompact(repo.stars),
+      }),
     ]);
   if (!repo.v24h_measured)
     reasons.push([
-      "Velocity still initialising",
-      "≈ values are lifetime-rate estimates until a full snapshot window exists; they describe baseline popularity, not a fresh breakout.",
+      msg("Velocity still initialising"),
+      tr(
+        "≈ values are lifetime-rate estimates until a full snapshot window exists; they describe baseline popularity, not a fresh breakout.",
+      ),
     ]);
 
   const early = repo.early_parts as { p?: Parts; f?: Facts } | null;
-  const rising = whyRising(early?.f ?? null, early?.p ?? null);
+  const rising = whyRising(early?.f ?? null, early?.p ?? null, tr);
   // The readings explain the rise; the older notes only add what they don't already cover.
   const why =
     rising.length > 0
@@ -423,13 +436,13 @@ function RepoPage() {
   return (
     <div className="mx-auto max-w-[100rem] px-4 py-10 sm:px-6">
       <Breadcrumbs>
-        <Link to="/">Radar</Link>
+        <Link to="/">{tr("Radar")}</Link>
         {repo.sector ? (
           <Link to="/sector/$name" params={{ name: repo.sector }}>
             {repo.sector}
           </Link>
         ) : (
-          <Link to="/screener">Screener</Link>
+          <Link to="/screener">{tr("Screener")}</Link>
         )}
         <Link to="/author/$login" params={{ login: repo.owner }}>
           {repo.owner}
@@ -457,10 +470,10 @@ function RepoPage() {
             </h1>
           </div>
           <p className="mt-4 max-w-3xl break-words text-muted-foreground">
-            {repo.description ?? "No description provided."}
+            {repo.description ?? tr("No description provided.")}
           </p>
           {repo.description ? (
-            <TranslateControl text={repo.description} what="the description" />
+            <TranslateControl text={repo.description} what={tr("the description")} />
           ) : null}
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
             <SignalBadge repo={repo} />
@@ -468,7 +481,7 @@ function RepoPage() {
             {tags.language ? (
               <span className="label-mono text-muted-foreground">{tags.language}</span>
             ) : null}
-            {repo.archived ? <span className="label-mono text-warn">Archived</span> : null}
+            {repo.archived ? <span className="label-mono text-warn">{tr("Archived")}</span> : null}
             {tags.topics.map((t) => (
               <span key={t} className="label-mono text-muted-foreground">
                 #{t}
@@ -476,15 +489,16 @@ function RepoPage() {
             ))}
           </div>
           <p className="label-mono mt-4 text-muted-foreground">
-            Last reading {stamp(repo.fetched_at)} · kept on file if GitHub is unreachable
+            {tr("Last reading")} {stamp(repo.fetched_at)}{" "}
+            {tr("· kept on file if GitHub is unreachable")}
           </p>
           {repo.formerNames.length > 0 ? (
             <p className="mt-2 text-sm text-muted-foreground">
-              Moved on GitHub. Formerly{" "}
+              {tr("Moved on GitHub. Formerly")}{" "}
               <span className="break-all font-mono text-foreground">
                 {repo.formerNames.join(", ")}
               </span>
-              ; old links and saved names lead here. <DocsLink to="moved-repos" />
+              {tr("; old links and saved names lead here.")} <DocsLink to="moved-repos" />
             </p>
           ) : null}
         </div>
@@ -492,7 +506,7 @@ function RepoPage() {
           <WatchButton fullName={repo.full_name} withLabel />
           <CompareButton fullName={repo.full_name} withLabel />
           <Link to="/compare" search={{ a: repo.full_name }} className="btn-ghost gap-2">
-            <Swords className="size-4" aria-hidden="true" /> Compare
+            <Swords className="size-4" aria-hidden="true" /> {tr("Compare")}
           </Link>
           <a
             href={gh}
@@ -500,7 +514,7 @@ function RepoPage() {
             rel="noreferrer"
             className="label-mono inline-flex items-center gap-2 bg-signal px-3 py-1.5 font-bold text-primary-foreground"
           >
-            GitHub <ArrowUpRight className="size-4" />
+            {tr("GitHub")} <ArrowUpRight className="size-4" />
           </a>
           <ReportRepo repoId={repo.id} fullName={repo.full_name} />
         </div>
@@ -515,22 +529,22 @@ function RepoPage() {
       {/* At a glance: the six things people check first, each a link to its section */}
       <section aria-labelledby="glance-h" className="mt-8">
         <h2 id="glance-h" className="sr-only">
-          At a glance
+          {tr("At a glance")}
         </h2>
         <ul className="grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-3 xl:grid-cols-6">
           <Glance
             href="#signal"
-            label="Stars"
+            label={tr("Stars")}
             value={formatCompact(repo.stars)}
             hint={
               repo.gain_24h === null
-                ? "24h gain warming up"
+                ? tr("24h gain warming up")
                 : `${repo.gain_24h >= 0 ? "+" : ""}${repo.gain_24h.toLocaleString("en-US")} in 24h (measured)`
             }
           />
           <Glance
             href="#signal"
-            label="Early Signal"
+            label={tr("Early Signal")}
             {...(glanceEarly.state === "ready"
               ? {
                   value: glanceEarly.score.toFixed(0),
@@ -539,43 +553,43 @@ function RepoPage() {
                 }
               : {
                   value: "Warming",
-                  hint: `Day ${glanceEarly.day + 1} of 7 of readings`,
+                  hint: tr("Day {day} of 7 of readings", { day: glanceEarly.day + 1 }),
                   tone: "muted" as const,
                 })}
           />
           <Glance
             href="#signal"
-            label="Activity"
+            label={tr("Activity")}
             value={
               daysSincePush === null ? "—" : daysSincePush === 0 ? "Today" : `${daysSincePush}d ago`
             }
-            hint={`Last push · ${commits7dText} commits in 7d`}
+            hint={tr("Last push · {commits7dText} commits in 7d", { commits7dText })}
           />
           <Glance
             href="#trust"
-            label="Safety"
+            label={tr("Safety")}
             value={
               repo.flagged ? "Flagged" : repo.flag_reasons.length > 0 ? "Review" : "No warnings"
             }
             hint={
               repo.flagged
-                ? "Hidden from lists, see warning"
+                ? tr("Hidden from lists, see warning")
                 : repo.flag_reasons.length > 0
-                  ? "Needs review, see warning"
-                  : "Wording and activity checks only"
+                  ? tr("Needs review, see warning")
+                  : tr("Wording and activity checks only")
             }
             tone={repo.flagged || repo.flag_reasons.length > 0 ? "warn" : undefined}
           />
           <Glance
             href="#people"
-            label="License"
+            label={tr("License")}
             value={tier}
             hint={licenseLabel(repo.license)}
             tone={tier === "Unspecified" ? "muted" : undefined}
           />
           <Glance
             href="#people"
-            label="Q-Day readiness"
+            label={tr("Q-Day readiness")}
             value={
               !repo.scan
                 ? "Not scanned"
@@ -585,10 +599,10 @@ function RepoPage() {
             }
             hint={
               !repo.scan
-                ? "Run a scan below"
+                ? tr("Run a scan below")
                 : repo.scan.score === null
-                  ? "No public-key crypto detected"
-                  : `Score ${repo.scan.score}`
+                  ? tr("No public-key crypto detected")
+                  : tr("Score {score}", { score: repo.scan.score })
             }
             tone={repo.scan ? undefined : "muted"}
           />
@@ -597,7 +611,7 @@ function RepoPage() {
 
       {/* Sticky section menu */}
       <nav
-        aria-label="Dossier sections"
+        aria-label={tr("Dossier sections")}
         className="sticky top-(--header-h) z-30 -mx-4 mt-8 border-y border-border bg-background/95 px-4 backdrop-blur-md sm:-mx-6 sm:px-6"
       >
         <ul className="no-scrollbar flex gap-1 overflow-x-auto">
@@ -618,15 +632,15 @@ function RepoPage() {
         </ul>
       </nav>
 
-      <Group id="signal" title="Signal" hint="How fast, and for how long" open>
+      <Group id="signal" title={tr("Signal")} hint={tr("How fast, and for how long")} open>
         <div className="grid grid-cols-1 border-l border-t border-border lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           <div
             className={`border-b border-r border-border bg-surface p-6 ${signal === "BREAKOUT" ? "hot-row" : ""}`}
           >
-            <p className="label-mono text-signal">Momentum score</p>
+            <p className="label-mono text-signal">{tr("Momentum score")}</p>
             <p className="num mt-2 text-6xl sm:text-7xl">{repo.momentum.toFixed(1)}</p>
             <p className="mt-3 text-sm text-muted-foreground">
-              3·v₁ₕ + 1.5·v₂₄ₕ + 0.5·v₇d. Not a percentage and not advice.
+              {tr("3·v₁ₕ + 1.5·v₂₄ₕ + 0.5·v₇d. Not a percentage and not advice.")}
             </p>
           </div>
           <dl className="grid grid-cols-3">
@@ -643,7 +657,7 @@ function RepoPage() {
                   <Velocity value={v} measured={m} />
                 </dd>
                 <dd className="label-mono mt-2 text-muted-foreground">
-                  {m ? "Measured" : "≈ Estimate"}
+                  {m ? tr("Measured") : tr("≈ Estimate")}
                 </dd>
               </div>
             ))}
@@ -652,51 +666,57 @@ function RepoPage() {
 
         <TileGrid className="mt-6 grid-cols-2 md:grid-cols-4">
           <Tile
-            label="Stars"
+            label={tr("Stars")}
             value={formatCompact(repo.stars)}
-            hint={`${formatCompact(repo.stars_per_day)} / day lifetime`}
+            hint={tr("{starsPerDay} / day lifetime", {
+              starsPerDay: formatCompact(repo.stars_per_day),
+            })}
           />
           <Tile
-            label="Forks"
+            label={tr("Forks")}
             info="builderRatio"
             value={formatCompact(repo.forks)}
-            hint={`Builder ratio ${ratio.toFixed(1)}%`}
+            hint={tr("Builder ratio {ratio}%", { ratio: ratio.toFixed(1) })}
           />
           <Tile
-            label="24h star gain"
+            label={tr("24h star gain")}
             pending={repo.gain_24h === null}
             value={
               repo.gain_24h === null
                 ? null
                 : `${repo.gain_24h >= 0 ? "+" : ""}${repo.gain_24h.toLocaleString("en-US")}`
             }
-            hint={repo.gain_24h === null ? "Needs a 24h snapshot" : "Measured"}
+            hint={repo.gain_24h === null ? tr("Needs a 24h snapshot") : tr("Measured")}
           />
           <Tile
-            label="24h fork gain"
+            label={tr("24h fork gain")}
             pending={repo.forkGain24h === null}
             value={
               repo.forkGain24h === null
                 ? null
                 : `${repo.forkGain24h >= 0 ? "+" : ""}${repo.forkGain24h.toLocaleString("en-US")}`
             }
-            hint={repo.forkGain24h === null ? "Needs a 24h snapshot" : "Net change"}
+            hint={repo.forkGain24h === null ? tr("Needs a 24h snapshot") : tr("Net change")}
           />
-          <Tile label="Commits / 7d" value={commits7dText} hint="Default branch" />
+          <Tile label={tr("Commits / 7d")} value={commits7dText} hint={tr("Default branch")} />
           <Tile
-            label="Committers / 90d"
+            label={tr("Committers / 90d")}
             value={d ? `${authors.length}${authors.length === 8 ? "+" : ""}` : "—"}
-            hint="In the sampled commits"
+            hint={tr("In the sampled commits")}
           />
           <Tile
-            label="Open issues"
+            label={tr("Open issues")}
             value={formatCompact(repo.open_issues)}
-            hint="Includes pull requests"
+            hint={tr("Includes pull requests")}
           />
           <Tile
-            label="Age"
+            label={tr("Age")}
             value={`${ageDays.toLocaleString("en-US")}d`}
-            hint={daysSincePush === null ? "Push date unknown" : `Last push ${daysSincePush}d ago`}
+            hint={
+              daysSincePush === null
+                ? tr("Push date unknown")
+                : tr("Last push {daysSincePush}d ago", { daysSincePush })
+            }
           />
         </TileGrid>
 
@@ -706,28 +726,32 @@ function RepoPage() {
 
             <Panel
               docs="early-signal"
-              docsLabel="How the score works / what it can't predict"
-              title="Why it's rising"
-              note="Written from the stored readings and the project's README — a reading aid, not an endorsement or advice."
+              docsLabel={tr("How the score works / what it can't predict")}
+              title={tr("Why it's rising")}
+              note={tr(
+                "Written from the stored readings and the project's README — a reading aid, not an endorsement or advice.",
+              )}
             >
               {about ? (
                 <div className="border border-border bg-surface p-4 text-sm leading-relaxed">
                   <p>
-                    <span className="label-mono mb-1 block text-signal">What it is</span>
+                    <span className="label-mono mb-1 block text-signal">{tr("What it is")}</span>
                     {about}
                   </p>
-                  <TranslateControl text={about} what="the What it is summary" />
+                  <TranslateControl text={about} what={tr("the What it is summary")} />
                 </div>
               ) : null}
               {why.length === 0 ? (
                 <StateBox className="mt-3">
-                  Nothing unusual right now: this one is in the catalogue on its lifetime numbers.
+                  {tr(
+                    "Nothing unusual right now: this one is in the catalogue on its lifetime numbers.",
+                  )}
                 </StateBox>
               ) : (
                 <ul className="mt-3 divide-y divide-border border border-border">
                   {why.map(([title, text]) => (
                     <li key={title} className="bg-background p-4">
-                      <p className="label-mono text-signal">{title}</p>
+                      <p className="label-mono text-signal">{tr(title)}</p>
                       <p className="mt-1 text-sm text-muted-foreground">{text}</p>
                     </li>
                   ))}
@@ -740,38 +764,49 @@ function RepoPage() {
                   rel="noreferrer"
                   className="label-mono mt-3 inline-flex items-center gap-1.5 text-foreground underline underline-offset-4 hover:text-signal"
                 >
-                  Read the Hacker News thread{" "}
+                  {tr("Read the Hacker News thread")}{" "}
                   <ArrowUpRight className="size-3.5" aria-hidden="true" />
                 </a>
               ) : null}
             </Panel>
 
             <Panel
-              title="Star telemetry"
+              title={tr("Star telemetry")}
               docs="snapshots"
-              docsLabel="How readings are taken / why history starts late"
-              note={`${repo.snapshots.length} stored snapshots across ${coverageDays.toFixed(1)} days${lastSnapshot ? `; latest ${stamp(lastSnapshot.taken_at)}` : ""}. Real timestamps only; the hatched stretch is before tracking began.`}
+              docsLabel={tr("How readings are taken / why history starts late")}
+              note={tr(
+                "{count} stored snapshots across {days} days{latest}. Real timestamps only; the hatched stretch is before tracking began.",
+                {
+                  count: repo.snapshots.length,
+                  days: coverageDays.toFixed(1),
+                  latest: lastSnapshot
+                    ? tr("; latest {when}", { when: stamp(lastSnapshot.taken_at) })
+                    : "",
+                },
+              )}
             >
               <StarChart points={repo.snapshots} now={now} />
             </Panel>
 
             <Panel
               docs="snapshots"
-              title="Trending streak · last 35 days"
+              title={tr("Trending streak · last 35 days")}
               info="streak"
-              note="Filled = stars gained that day. Outlined = observed, no gain. Days before tracking began aren't shown."
+              note={tr(
+                "Filled = stars gained that day. Outlined = observed, no gain. Days before tracking began aren't shown.",
+              )}
             >
               <TileGrid className="grid-cols-3">
-                <Tile label="Current streak" value={`${streak.streak}d`} />
-                <Tile label="Active days" value={streak.activeDays} />
-                <Tile label="Observed days" value={streak.observedDays} />
+                <Tile label={tr("Current streak")} value={`${streak.streak}d`} />
+                <Tile label={tr("Active days")} value={streak.activeDays} />
+                <Tile label={tr("Observed days")} value={streak.observedDays} />
               </TileGrid>
               {streak.cells.length === 0 ? (
                 <StateBox kind="warming" className="mt-3">
-                  Warming up — needs two days of readings
+                  {tr("Warming up — needs two days of readings")}
                 </StateBox>
               ) : (
-                <ul className="mt-3 flex flex-wrap gap-1" aria-label="Daily star gains">
+                <ul className="mt-3 flex flex-wrap gap-1" aria-label={tr("Daily star gains")}>
                   {streak.cells.map((c) => (
                     <li
                       key={c.day}
@@ -779,7 +814,7 @@ function RepoPage() {
                       className={`size-4 border ${c.gain > 0 ? "border-signal bg-signal" : "border-border"}`}
                     >
                       <span className="sr-only">
-                        {c.day}: {c.gain} stars
+                        {c.day}: {tr("{gain} stars", { gain: c.gain })}
                       </span>
                     </li>
                   ))}
@@ -790,14 +825,16 @@ function RepoPage() {
         </div>
       </Group>
 
-      <Group id="trust" title="Trust" hint="Do the stars hold up?">
+      <Group id="trust" title={tr("Trust")} hint={tr("Do the stars hold up?")}>
         <SwipeRow>
           <Panel
-            title="Star integrity"
+            title={tr("Star integrity")}
             docs="dossier"
-            docsLabel="How integrity is checked / what it doesn't prove"
+            docsLabel={tr("How integrity is checked / what it doesn't prove")}
             info="integrity"
-            note="Low corroboration only means the star gain lacks a commit heartbeat or fork follow-through. It is not evidence of manipulation, quality or security."
+            note={tr(
+              "Low corroboration only means the star gain lacks a commit heartbeat or fork follow-through. It is not evidence of manipulation, quality or security.",
+            )}
           >
             <div className="grid grid-cols-1 border-l border-t border-border sm:grid-cols-[10rem_minmax(0,1fr)]">
               <div className="border-b border-r border-border bg-surface p-4">
@@ -805,11 +842,13 @@ function RepoPage() {
                   {passed}
                   <span className="text-2xl text-muted-foreground"> / 3</span>
                 </p>
-                <p className="label-mono mt-1 text-muted-foreground">Corroborating signals</p>
+                <p className="label-mono mt-1 text-muted-foreground">
+                  {tr("Corroborating signals")}
+                </p>
               </div>
               <ul className="divide-y divide-border border-b border-r border-border">
                 {checks.map((c) => (
-                  <Flag key={c.label} ok={c.ok} label={c.label} value={c.value} />
+                  <Flag key={tr(c.label)} ok={c.ok} label={tr(c.label)} value={c.value} />
                 ))}
               </ul>
             </div>
@@ -817,10 +856,12 @@ function RepoPage() {
 
           <Panel
             docs="dossier"
-            docsLabel="What each indicator means / what it doesn't prove"
-            title="Anomaly radar"
+            docsLabel={tr("What each indicator means / what it doesn't prove")}
+            title={tr("Anomaly radar")}
             info="anomaly"
-            note="Review indicators, not evidence of manipulation. Growth rules use measured windows only; ≈ estimates never trigger one."
+            note={tr(
+              "Review indicators, not evidence of manipulation. Growth rules use measured windows only; ≈ estimates never trigger one.",
+            )}
           >
             {flags.length === 0 ? (
               <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 border border-border bg-background p-5">
@@ -828,9 +869,9 @@ function RepoPage() {
                   <span className="size-2 rounded-full bg-signal" />
                 </span>
                 <span>
-                  <span className="block font-display font-bold">All clear</span>
+                  <span className="block font-display font-bold">{tr("All clear")}</span>
                   <span className="block text-sm text-muted-foreground">
-                    No review thresholds triggered in the available readings.
+                    {tr("No review thresholds triggered in the available readings.")}
                   </span>
                 </span>
               </div>
@@ -839,7 +880,7 @@ function RepoPage() {
                 {flags.map((f) => (
                   <li key={f.id} className="bg-background p-4">
                     <p className="label-mono text-warn">{f.title}</p>
-                    <p className="mt-1 text-sm text-muted-foreground">{f.detail}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">{tr(f.detail)}</p>
                   </li>
                 ))}
               </ul>
@@ -848,31 +889,36 @@ function RepoPage() {
 
           <Panel
             docs="dossier"
-            title="Why stars lie"
-            note="Heartbeat rule: measured ≥10% 7-day or ≥5% 24-hour star growth with no pushes for 90+ days. Only root files are checked for binaries."
+            title={tr("Why stars lie")}
+            note={tr(
+              "Heartbeat rule: measured ≥10% 7-day or ≥5% 24-hour star growth with no pushes for 90+ days. Only root files are checked for binaries.",
+            )}
           >
             <TileGrid className="grid-cols-1">
               <Tile
-                label={`Audience · forks ÷ stars ${ratio.toFixed(1)}%`}
+                label={tr("Audience · forks ÷ stars {ratio}%", { ratio: ratio.toFixed(1) })}
                 value={<span className="text-xl">{audienceShape(ratio)}</span>}
               />
               <Tile
-                label="Velocity vs commit heartbeat"
+                label={tr("Velocity vs commit heartbeat")}
                 value={
                   <span className={`text-xl ${silentSpike ? "text-warn" : ""}`}>
-                    {silentSpike ? "Stars up, code silent" : "Heartbeat OK"}
+                    {silentSpike ? tr("Stars up, code silent") : tr("Heartbeat OK")}
                   </span>
                 }
               />
               <Tile
-                label="Root files"
+                label={tr("Root files")}
                 value={
                   <span className={`text-xl ${rootBinaries.length > 0 ? "text-warn" : ""}`}>
                     {!d
-                      ? "Not read yet"
+                      ? tr("Not read yet")
                       : rootBinaries.length > 0
-                        ? `${rootBinaries.length} binary or minified file${rootBinaries.length > 1 ? "s" : ""}`
-                        : "Clean root"}
+                        ? tr("{rootBinaries} binary or minified file{s}", {
+                            rootBinaries: rootBinaries.length,
+                            s: rootBinaries.length > 1 ? "s" : "",
+                          })
+                        : tr("Clean root")}
                   </span>
                 }
               />
@@ -881,13 +927,15 @@ function RepoPage() {
         </SwipeRow>
       </Group>
 
-      <Group id="people" title="People & risk" hint="Who builds it, and what to check">
+      <Group id="people" title={tr("People & risk")} hint={tr("Who builds it, and what to check")}>
         <SwipeRow>
           <Panel
             docs="builders"
-            docsLabel="How builder counts work"
-            title="Author"
-            note="Other tracked repos are the ones Omnivarus follows, not the owner's full GitHub profile."
+            docsLabel={tr("How builder counts work")}
+            title={tr("Author")}
+            note={tr(
+              "Other tracked repos are the ones Omnivarus follows, not the owner's full GitHub profile.",
+            )}
           >
             <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 border border-border bg-background p-4">
               {repo.avatar_url ? (
@@ -913,13 +961,16 @@ function RepoPage() {
                 <p className="label-mono text-muted-foreground">
                   {d?.owner
                     ? `${d.owner.type}${d.owner.since ? ` · on GitHub since ${d.owner.since.slice(0, 4)}` : ""}`
-                    : "Profile not read"}
+                    : tr("Profile not read")}
                 </p>
               </div>
             </div>
             <TileGrid className="grid-cols-2 border-t-0">
-              <Tile label="Other tracked repos" value={repo.ownerRepos.count} />
-              <Tile label="Their tracked stars" value={formatCompact(repo.ownerRepos.stars)} />
+              <Tile label={tr("Other tracked repos")} value={repo.ownerRepos.count} />
+              <Tile
+                label={tr("Their tracked stars")}
+                value={formatCompact(repo.ownerRepos.stars)}
+              />
             </TileGrid>
             <a
               href={`${gh}/issues?q=${encodeURIComponent('is:issue is:open label:"good first issue"')}`}
@@ -927,30 +978,38 @@ function RepoPage() {
               rel="noreferrer"
               className="btn-ghost mt-4 gap-2"
             >
-              Good first issues <ArrowUpRight className="size-3.5" />
+              {tr("Good first issues")} <ArrowUpRight className="size-3.5" />
             </a>
           </Panel>
 
           <Panel
-            title="Maintainer concentration · 90 days"
+            title={tr("Maintainer concentration · 90 days")}
             docs="dossier"
-            docsLabel="How commits are sampled"
+            docsLabel={tr("How commits are sampled")}
             info="concentration"
             note={
               d
-                ? `${sampled} sampled commits (the latest 100 at most), bots included. Concentration isn't proof of ownership or fragility.${authors.some((a) => !isRealLogin(a.login)) ? " Unlinked email: commits whose email isn't tied to any GitHub account, not a person we know." : ""}`
+                ? tr(
+                    "{sampled} sampled commits (the latest 100 at most), bots included. Concentration isn't proof of ownership or fragility.{know}",
+                    {
+                      sampled,
+                      know: authors.some((a) => !isRealLogin(a.login))
+                        ? " Unlinked email: commits whose email isn't tied to any GitHub account, not a person we know."
+                        : "",
+                    },
+                  )
                 : undefined
             }
           >
             {authors.length === 0 ? (
               <StateBox>
-                {d ? "No commits on the default branch in 90 days." : "Not read yet."}
+                {d ? tr("No commits on the default branch in 90 days.") : tr("Not read yet.")}
               </StateBox>
             ) : (
               <>
                 <TileGrid className="grid-cols-2">
-                  <Tile label="Top author" value={`${topShare}%`} />
-                  <Tile label="Top two" value={`${topTwo}%`} />
+                  <Tile label={tr("Top author")} value={`${topShare}%`} />
+                  <Tile label={tr("Top two")} value={`${topTwo}%`} />
                 </TileGrid>
                 <div className="mt-4">
                   <Bars
@@ -967,45 +1026,50 @@ function RepoPage() {
 
           <Panel
             docs="licenses"
-            docsLabel="How license tiers work / not legal advice"
-            title="Risk & hygiene"
-            note="Read from public metadata. Not a security audit, reliability guarantee or legal opinion."
+            docsLabel={tr("How license tiers work / not legal advice")}
+            title={tr("Risk & hygiene")}
+            note={tr(
+              "Read from public metadata. Not a security audit, reliability guarantee or legal opinion.",
+            )}
           >
             <div className="border border-border bg-background p-4">
               <p className="num text-2xl">{tier}</p>
               <p className="label-mono mt-1 text-muted-foreground">
                 {detected.length === 1
-                  ? `License file matches the wording of ${detected[0]}`
+                  ? tr("License file matches the wording of {detected}", {
+                      detected: detected[0] ?? "",
+                    })
                   : detected.length > 1
-                    ? `License file holds the wording of several licenses: ${detected.join(", ")}`
+                    ? tr("License file holds the wording of several licenses: {join}", {
+                        join: detected.join(", "),
+                      })
                     : licenseLabel(repo.license)}
               </p>
               {ccNote && <p className="mt-2 text-sm text-muted-foreground">{ccNote}</p>}
               {repo.license === "NOASSERTION" && detected.length > 0 && (
                 <p className="mt-2 text-sm text-muted-foreground">
-                  GitHub couldn't name this file, so Omnivarus read it and found the standard
-                  wording above. The file can still add terms of its own, so read it before reusing
-                  the code. Not legal advice.
+                  {tr(
+                    "GitHub couldn't name this file, so Omnivarus read it and found the standard wording above. The file can still add terms of its own, so read it before reusing the code. Not legal advice.",
+                  )}
                 </p>
               )}
               {repo.license === "NOASSERTION" && detected.length === 0 && (
                 <p className="mt-2 text-sm text-muted-foreground">
-                  This repo has a license file, but GitHub can't match it to a standard license: it
-                  is the project's own terms, several licenses in one file, or a standard license
-                  with extra text. Omnivarus can't tell which, so read the file before reusing the
-                  code. It is rechecked at most once an hour when this page is opened.
+                  {tr(
+                    "This repo has a license file, but GitHub can't match it to a standard license: it is the project's own terms, several licenses in one file, or a standard license with extra text. Omnivarus can't tell which, so read the file before reusing the code. It is rechecked at most once an hour when this page is opened.",
+                  )}
                 </p>
               )}
             </div>
             <ul className="divide-y divide-border border border-t-0 border-border">
               <Flag
                 ok={(d?.workflows ?? 0) > 0}
-                label="CI/CD workflows"
+                label={tr("CI/CD workflows")}
                 value={d ? (d.workflows > 0 ? `${d.workflows} found` : "No signal") : "Not read"}
               />
               <Flag
                 ok={d?.securityPolicy ?? false}
-                label="Security policy"
+                label={tr("Security policy")}
                 value={
                   d?.securityPolicy
                     ? d.securityPolicyOrg
@@ -1016,12 +1080,12 @@ function RepoPage() {
               />
               <Flag
                 ok={d?.dependabot ?? false}
-                label="Dependency updates"
+                label={tr("Dependency updates")}
                 value={d?.dependabot ? "Configured" : "No signal"}
               />
               <Flag
                 ok={daysSincePush !== null && daysSincePush <= 30}
-                label="Pushed in 30 days"
+                label={tr("Pushed in 30 days")}
                 value={daysSincePush === null ? "Unknown" : `${daysSincePush}d ago`}
               />
             </ul>
@@ -1033,12 +1097,12 @@ function RepoPage() {
               <ShieldCheck className="size-6 text-signal" aria-hidden="true" />
               <span className="min-w-0">
                 <span className="label-mono block text-muted-foreground">
-                  Post-quantum readiness
+                  {tr("Post-quantum readiness")}
                 </span>
                 <span className="font-display font-bold">
                   {repo.scan
                     ? `${repo.scan.score ?? "—"} · ${pqGrade(repo.scan.score)}`
-                    : "Not scanned yet — run a scan"}
+                    : tr("Not scanned yet — run a scan")}
                 </span>
                 {repo.scan && publicFindings(repo.scan.affected, repo.scan.advisories) ? (
                   <span className="label-mono mt-1 block text-muted-foreground">
@@ -1058,16 +1122,16 @@ function RepoPage() {
         </SwipeRow>
       </Group>
 
-      <Group id="code" title="Code" hint="What's inside, and how to run it">
+      <Group id="code" title={tr("Code")} hint={tr("What's inside, and how to run it")}>
         <SwipeRow>
           <Panel
             docs="dossier"
-            docsLabel="What's scanned / what isn't"
-            title="Architecture x-ray · root of default branch"
-            note="Missing landmarks are only missing at the root; subfolders aren't scanned."
+            docsLabel={tr("What's scanned / what isn't")}
+            title={tr("Architecture x-ray · root of default branch")}
+            note={tr("Missing landmarks are only missing at the root; subfolders aren't scanned.")}
           >
             {langs.length === 0 ? (
-              <StateBox>Languages not read yet.</StateBox>
+              <StateBox>{tr("Languages not read yet.")}</StateBox>
             ) : (
               <Bars
                 rows={langs.map((l) => ({
@@ -1080,14 +1144,14 @@ function RepoPage() {
             <ul className="mt-5 flex flex-wrap gap-1">
               {marks.map((m) =>
                 m.path ? (
-                  <li key={m.label}>
+                  <li key={tr(m.label)}>
                     <a
                       href={`${gh}/tree/HEAD/${encodeURIComponent(m.path)}`}
                       target="_blank"
                       rel="noreferrer"
                       className="chip-signal"
                     >
-                      {m.label}
+                      {tr(m.label)}
                     </a>
                   </li>
                 ) : (
@@ -1095,7 +1159,7 @@ function RepoPage() {
                     key={m.label}
                     className="label-mono border border-dashed border-border px-2 py-1 text-muted-foreground"
                   >
-                    {m.label} · none
+                    {tr("{label} · none", { label: m.label })}
                   </li>
                 ),
               )}
@@ -1103,7 +1167,7 @@ function RepoPage() {
             {root.length > 0 ? (
               <ul
                 tabIndex={0}
-                aria-label="Root files"
+                aria-label={tr("Root files")}
                 className="mt-4 grid max-h-48 grid-cols-2 gap-x-4 gap-y-1 overflow-y-auto border border-border bg-surface p-3 md:grid-cols-3"
               >
                 {root.map((e) => (
@@ -1121,14 +1185,20 @@ function RepoPage() {
 
           <Panel
             docs="dossier"
-            docsLabel="Where commands come from / not tested"
-            title="Quick launch"
-            note="Commands are generated from root files — not tested runs. Read the project's own instructions before running anything."
+            docsLabel={tr("Where commands come from / not tested")}
+            title={tr("Quick launch")}
+            note={tr(
+              "Commands are generated from root files — not tested runs. Read the project's own instructions before running anything.",
+            )}
           >
             <TileGrid className="grid-cols-2">
-              <Tile label={setup.label} value={setup.time} hint="Estimated time to first run" />
               <Tile
-                label="Detected"
+                label={tr(setup.label)}
+                value={setup.time}
+                hint={tr("Estimated time to first run")}
+              />
+              <Tile
+                label={tr("Detected")}
                 value={
                   <span className="break-all font-mono text-base font-normal">
                     {setup.detected}
@@ -1138,14 +1208,17 @@ function RepoPage() {
             </TileGrid>
             <pre
               tabIndex={0}
-              aria-label="Quick launch commands"
+              aria-label={tr("Quick launch commands")}
               className="mt-3 overflow-x-auto border border-border bg-surface p-4 font-mono text-xs leading-6"
             >
               <code>
-                <span className="text-muted-foreground">$ </span>git clone {gh}.git{"\n"}
+                <span className="text-muted-foreground">$ </span>
+                git clone {gh}.git
+                {"\n"}
                 {setup.build ? (
                   <>
-                    <span className="text-muted-foreground">$ </span>cd {repo.name} && {setup.build}
+                    <span className="text-muted-foreground">$ </span>
+                    cd {repo.name} && {setup.build}
                     {"\n"}
                   </>
                 ) : null}
@@ -1164,87 +1237,47 @@ function RepoPage() {
                 ["Gitpod", `https://gitpod.io/#${gh}`],
               ].map(([label, href]) => (
                 <a key={label} href={href} target="_blank" rel="noreferrer" className="btn-ghost">
-                  Open in {label}
+                  {tr("Open in {label}", { label: label ?? "" })}
                 </a>
               ))}
             </div>
           </Panel>
 
-          <Panel
-            title="README badge"
-            note="Shows the stored momentum reading; a badge request never calls GitHub."
-          >
-            <div className="border border-border bg-background p-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <img
-                  src={badgeSrc}
-                  alt={`Omnivarus momentum badge for ${repo.full_name}`}
-                  height={20}
-                  className="h-5"
-                />
-                <div
-                  role="group"
-                  aria-label="Badge style"
-                  className="inline-flex border border-border"
-                >
-                  {(
-                    [
-                      ["Dark", false],
-                      ["Flat", true],
-                    ] as const
-                  ).map(([label, value]) => (
-                    <button
-                      key={label}
-                      type="button"
-                      aria-pressed={flat === value}
-                      onClick={() => setFlat(value)}
-                      className={`label-mono px-3 py-1.5 ${flat === value ? "bg-signal text-primary-foreground" : "text-foreground/80 hover:text-signal"}`}
-                    >
-                      {label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <code className="mt-3 block break-all font-mono text-xs text-muted-foreground">
-                {markdown}
-              </code>
-              <button
-                type="button"
-                onClick={() => {
-                  void navigator.clipboard
-                    .writeText(markdown)
-                    .then(() => toast("Badge markdown copied"));
-                }}
-                className="btn-ghost mt-3 gap-2"
-              >
-                <Copy className="size-3.5" /> Copy markdown
-              </button>
-            </div>
-          </Panel>
+          <EmbedPanel owner={repo.owner} name={repo.name} fullName={repo.full_name} />
         </SwipeRow>
       </Group>
 
-      <Group id="rivals" title="Rivals" hint="Same sector, side by side">
+      <Group id="rivals" title={tr("Rivals")} hint={tr("Same sector, side by side")}>
         {!rival ? (
           <StateBox>
-            No sector rivals: this repository was pulled in on demand and isn't assigned to a sector
-            yet.
+            {tr(
+              "No sector rivals: this repository was pulled in on demand and isn't assigned to a sector yet.",
+            )}
           </StateBox>
         ) : (
           <SwipeRow>
             <Panel
               docs="compare"
-              docsLabel="How verdicts are picked"
-              title="Fight card · vs top sector rival"
-              note="Rival = the repo in the same sector with the most stars per day. ≈ estimates never win a row."
+              docsLabel={tr("How verdicts are picked")}
+              title={tr("Fight card · vs top sector rival")}
+              note={tr(
+                "Rival = the repo in the same sector with the most stars per day. ≈ estimates never win a row.",
+              )}
             >
-              <div className={T.wrap} tabIndex={0} role="region" aria-label="Fight card table">
+              <div
+                className={T.wrap}
+                tabIndex={0}
+                role="region"
+                aria-label={tr("Fight card table")}
+              >
                 <table className={T.table}>
-                  <caption className="sr-only">This repository against its sector rival</caption>
+                  <caption className="sr-only">
+                    {tr("This repository against its sector rival")}
+                  </caption>
                   <thead className={T.head}>
                     <tr className={T.headRow}>
                       <th scope="col" className={T.th}>
-                        Metric
+                        {tr("Metric")}
                       </th>
                       <th scope="col" className={`${T.thNum} max-w-28 truncate`}>
                         {repo.name}
@@ -1277,18 +1310,22 @@ function RepoPage() {
                   search={{ a: repo.full_name, b: rival.full_name }}
                   className="btn-ghost"
                 >
-                  Open full compare
+                  {tr("Open full compare")}
                 </Link>
                 <Link
                   to="/repo/$owner/$name"
                   params={{ owner: rival.owner, name: rival.name }}
                   className="btn-ghost"
                 >
-                  Rival dossier
+                  {tr("Rival dossier")}
                 </Link>
               </div>
             </Panel>
-            <Panel title={`Trending alternatives · ${repo.sector ?? "same sector"}`}>
+            <Panel
+              title={tr("Trending alternatives · {sector}", {
+                sector: repo.sector ?? "same sector",
+              })}
+            >
               <div className="border border-border">
                 {repo.alternatives.map((r) => (
                   <RepoLine key={r.id} repo={r} />
@@ -1299,13 +1336,15 @@ function RepoPage() {
         )}
       </Group>
 
-      <Group id="community" title="Community" hint="What people who use it say">
+      <Group id="community" title={tr("Community")} hint={tr("What people who use it say")}>
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
           <CommunitySignals fullName={repo.full_name} />
           <Discussion
             room={repoRoom(repo.full_name)}
-            title="Discussion"
-            intro={`Using ${repo.name}? Share what you've found: wins, gotchas, alternatives.`}
+            title={tr("Discussion")}
+            intro={tr("Using {name}? Share what you've found: wins, gotchas, alternatives.", {
+              name: repo.name,
+            })}
           />
         </div>
       </Group>

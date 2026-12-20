@@ -1,13 +1,15 @@
 // Screener "pulse": the public watch total and 7-day community signal totals for a repo.
 // Display only. These numbers are opinions and follows, and must never feed Early Signal,
 // Called it or any signal label (src/test/public-counts.test.ts guards the scoring code).
+import { interpolate } from "@/i18n/format";
+import { msg } from "@/i18n/messages";
 
 export const SIGNAL_KINDS = [
   ["boost", "Boost"],
-  ["prod", "Used in prod"],
-  ["side", "Side project"],
-  ["docs", "Great docs"],
-  ["friction", "Setup friction"],
+  ["prod", msg("Used in prod")],
+  ["side", msg("Side project")],
+  ["docs", msg("Great docs")],
+  ["friction", msg("Setup friction")],
 ] as const;
 
 export type SignalKind = (typeof SIGNAL_KINDS)[number][0];
@@ -37,5 +39,7 @@ export function topSignals(
 
 /** "Watched by 3": signed-in members only, so it is a floor, not the real audience. */
 export function watchedLabel(watchers: number): string {
-  return `Watched by ${Math.max(0, Math.floor(watchers)).toLocaleString("en-US")}`;
+  return interpolate(msg("Watched by {watchers}"), {
+    watchers: Math.max(0, Math.floor(watchers)).toLocaleString("en-US"),
+  });
 }

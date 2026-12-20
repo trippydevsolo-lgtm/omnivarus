@@ -5,6 +5,7 @@
 // Omnivarus has no independent test source and no adoption measure. Nothing here feeds any score.
 import { readmeProse } from "./agentsec";
 import { parsePurl } from "./pq";
+import { msg } from "@/i18n/messages";
 
 type Dep = { eco: string; names: string[] };
 
@@ -20,8 +21,10 @@ export const PASSKEY_METHODS: {
 }[] = [
   {
     id: "passkeys",
-    label: "Passkeys and WebAuthn",
-    what: "Sign-in with a passkey: a key pair kept on the device, bound to the real site, so a fake page cannot collect it.",
+    label: msg("Passkeys and WebAuthn"),
+    what: msg(
+      "Sign-in with a passkey: a key pair kept on the device, bound to the real site, so a fake page cannot collect it.",
+    ),
     words: [/\bpass[- ]?keys?\b/i, /\bweb[- ]?authn\b/i, /\bfido ?2\b/i],
     deps: [
       {
@@ -64,8 +67,10 @@ export const PASSKEY_METHODS: {
   },
   {
     id: "keys",
-    label: "Hardware security keys",
-    what: "Sign-in or a second step with a physical key (YubiKey and similar), over FIDO U2F or CTAP.",
+    label: msg("Hardware security keys"),
+    what: msg(
+      "Sign-in or a second step with a physical key (YubiKey and similar), over FIDO U2F or CTAP.",
+    ),
     words: [
       /\b(?:hardware|fido|u2f) (?:security )?keys?\b/i,
       /\bsecurity keys?\b/i,
@@ -90,8 +95,10 @@ export const PASSKEY_METHODS: {
   },
   {
     id: "passwordless",
-    label: "Phishing-resistant sign-in service",
-    what: "A sign-in kit or service built around passkeys, so the app does not handle passwords itself.",
+    label: msg("Phishing-resistant sign-in service"),
+    what: msg(
+      "A sign-in kit or service built around passkeys, so the app does not handle passwords itself.",
+    ),
     words: [/\bphishing[- ]resistan(?:t|ce)\b/i, /\bpasswordless\b/i, /\bunphishable\b/i],
     deps: [
       {
@@ -182,7 +189,7 @@ export function passkeyEvidence(input: PasskeyInput): PasskeyEvidence {
 }
 
 export const PASSKEY_WORD: Record<PasskeyLevel, string> = {
-  none: "No evidence found",
+  none: msg("No evidence found"),
   mentioned: "Mentioned",
   implemented: "Implemented",
 };
@@ -192,21 +199,27 @@ export const PASSKEY_STEPS = [
   {
     id: "mentioned",
     label: "Mentioned",
-    rule: "The README text or the repo's topics name passkeys, WebAuthn, FIDO2, security keys or phishing-resistant sign-in. Words alone prove nothing about use.",
+    rule: msg(
+      "The README text or the repo's topics name passkeys, WebAuthn, FIDO2, security keys or phishing-resistant sign-in. Words alone prove nothing about use.",
+    ),
   },
   {
     id: "implemented",
     label: "Implemented",
-    rule: "The repo depends on a known passkey, WebAuthn or phishing-resistant sign-in library, read from GitHub's dependency list. Code that writes its own WebAuthn stays at Mentioned, because Omnivarus does not read source code.",
+    rule: msg(
+      "The repo depends on a known passkey, WebAuthn or phishing-resistant sign-in library, read from GitHub's dependency list. Code that writes its own WebAuthn stays at Mentioned, because Omnivarus does not read source code.",
+    ),
   },
   {
     id: "verified",
     label: "Verified",
-    rule: "Independently tested, for example a FIDO conformance result. Omnivarus has no independent test source yet, so nothing reaches this step.",
+    rule: msg(
+      "Independently tested, for example a FIDO conformance result. Omnivarus has no independent test source yet, so nothing reaches this step.",
+    ),
   },
   {
     id: "adopted",
     label: "Adopted",
-    rule: "Measurable use by real accounts. Not measured, so nothing reaches this step.",
+    rule: msg("Measurable use by real accounts. Not measured, so nothing reaches this step."),
   },
 ] as const;

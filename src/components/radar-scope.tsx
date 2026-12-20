@@ -26,17 +26,18 @@ import { SECTOR_NAMES, sectorHue } from "@/lib/sectors";
 import { classifySignal, formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
+import { msg, useT } from "@/i18n";
 const GROUPS: { label: string; sectors: string[] | null }[] = [
-  { label: "All", sectors: null },
+  { label: msg("All"), sectors: null },
   { label: "AI", sectors: ["AI & Agents", "LLMs", "Data & Analytics"] },
-  { label: "Languages", sectors: ["Rust", "Go", "Python", "TypeScript", "Systems"] },
+  { label: msg("Languages"), sectors: ["Rust", "Go", "Python", "TypeScript", "Systems"] },
   {
-    label: "Web",
+    label: msg("Web"),
     sectors: ["Frontend", "Frameworks", "Mobile", "DevTools", "Creative Coding", "GameDev"],
   },
-  { label: "Infra", sectors: ["Cloud & Infra", "DevOps", "Databases", "Self-hosted"] },
+  { label: msg("Infra"), sectors: ["Cloud & Infra", "DevOps", "Databases", "Self-hosted"] },
   {
-    label: "Security",
+    label: msg("Security"),
     sectors: ["Cybersecurity", "Web3", "Supply Chain", "AppSec & Scanners", "Identity & Crypto"],
   },
 ];
@@ -48,6 +49,7 @@ const CROWD = 7;
 const jitter = (id: number) => ((id * 2654435761) % 1000) / 1000;
 
 export function RadarScope({ repos }: { repos: RepoRow[] }) {
+  const tr = useT();
   const [group, setGroup] = useState(0);
   const [frozen, setFrozen] = useState(false);
   const [listOpen, setListOpen] = useState(false);
@@ -91,7 +93,7 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap gap-1" role="group" aria-label="Radar sector filter">
+        <div className="flex flex-wrap gap-1" role="group" aria-label={tr("Radar sector filter")}>
           {GROUPS.map((g, i) => (
             <button
               key={g.label}
@@ -106,7 +108,7 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
                   : "border-border text-muted-foreground hover:text-foreground",
               )}
             >
-              {g.label}
+              {tr(g.label)}
             </button>
           ))}
         </div>
@@ -123,7 +125,7 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
             )}
           >
             <List className="size-3" aria-hidden="true" />
-            List
+            {tr("List")}
           </button>
           <button
             type="button"
@@ -142,7 +144,7 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
             ) : (
               <Pause className="size-3" aria-hidden="true" />
             )}
-            {frozen ? "Resume" : "Freeze"}
+            {frozen ? tr("Resume") : tr("Freeze")}
           </button>
         </div>
       </div>
@@ -150,7 +152,7 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
       {listOpen ? (
         <ol
           className="mt-4 max-h-[26rem] overflow-y-auto border border-border bg-background/80"
-          aria-label="Repos on the radar"
+          aria-label={tr("Repos on the radar")}
         >
           {blips.map((b) => (
             <li key={b.repo.id} className="border-b border-border last:border-b-0">
@@ -158,7 +160,9 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
             </li>
           ))}
           {blips.length === 0 ? (
-            <li className="label-mono p-4 text-muted-foreground">No contacts in this band yet</li>
+            <li className="label-mono p-4 text-muted-foreground">
+              {tr("No contacts in this band yet")}
+            </li>
           ) : null}
         </ol>
       ) : (
@@ -189,7 +193,11 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
               key={repo.id}
               type="button"
               aria-haspopup="dialog"
-              aria-label={`${repo.full_name}, rank ${rank}, momentum ${repo.momentum.toFixed(1)}. Open summary`}
+              aria-label={tr("{fullName}, rank {rank}, momentum {momentum}. Open summary", {
+                fullName: repo.full_name,
+                rank,
+                momentum: repo.momentum.toFixed(1),
+              })}
               onClick={() => pick(repo.id)}
               className="group absolute flex size-7 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full hover:z-50! focus-visible:z-50!"
               style={
@@ -215,13 +223,15 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
 
           {blips.length === 0 ? (
             <p className="label-mono absolute inset-x-0 top-[58%] text-center text-muted-foreground">
-              No contacts in this band yet
+              {tr("No contacts in this band yet")}
             </p>
           ) : null}
         </div>
       )}
       <p className="label-mono mt-4 text-center text-muted-foreground">
-        {blips.length} repos · centre = highest momentum · tap a dot, or use List
+        {tr("{length} repos · centre = highest momentum · tap a dot, or use List", {
+          length: blips.length,
+        })}
       </p>
 
       <Dialog open={crowd.length > 0} onOpenChange={(o) => (o ? undefined : setHotspot(null))}>
@@ -229,10 +239,10 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
           <DialogContent className="max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-md gap-0 overflow-y-auto rounded-none border-signal/60 bg-popover p-0 sm:rounded-none">
             <div className="p-5 pr-12">
               <DialogTitle className="font-display text-lg font-bold">
-                {crowd.length} repos in this hotspot
+                {tr("{length} repos in this hotspot", { length: crowd.length })}
               </DialogTitle>
               <DialogDescription className="mt-1 text-sm text-muted-foreground">
-                These dots sit close together. Pick one to open its summary.
+                {tr("These dots sit close together. Pick one to open its summary.")}
               </DialogDescription>
             </div>
             <ol className="border-t border-border">
@@ -300,6 +310,7 @@ function ContactDialog({
   total: number;
   onStep: (by: number) => void;
 }) {
+  const tr = useT();
   const hot = classifySignal(repo) === "BREAKOUT";
   const action =
     "label-mono inline-flex min-h-11 items-center justify-center gap-2 border border-border px-3 text-foreground/90 transition-colors hover:border-signal hover:text-signal";
@@ -316,7 +327,7 @@ function ContactDialog({
     >
       <div className="p-5 pr-12">
         <p className="label-mono text-signal" aria-live="polite">
-          // Contact {rank} of {total}
+          {tr("// Contact {rank} of {total}", { rank, total })}
         </p>
         <div className="mt-3 flex min-w-0 items-center gap-3">
           {repo.avatar_url ? (
@@ -334,7 +345,7 @@ function ContactDialog({
           </DialogTitle>
         </div>
         <DialogDescription className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
-          {repo.description ?? "This repository has no description."}
+          {repo.description ?? tr("This repository has no description.")}
         </DialogDescription>
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
           <SectorChip sector={repo.sector} />
@@ -347,9 +358,9 @@ function ContactDialog({
       </div>
 
       <TileGrid className="grid-cols-2 border-l-0 sm:grid-cols-4 [&>*:nth-child(2n)]:border-r-0 sm:[&>*:nth-child(2n)]:border-r sm:[&>*:nth-child(4n)]:border-r-0 [&>*]:bg-transparent">
-        <Tile label="Stars" value={formatCompact(repo.stars)} />
+        <Tile label={tr("Stars")} value={formatCompact(repo.stars)} />
         <Tile
-          label="Momentum"
+          label={tr("Momentum")}
           value={repo.momentum.toFixed(1)}
           tone={hot ? "hot" : "signal"}
           info="momentum"
@@ -374,7 +385,7 @@ function ContactDialog({
 
       {(repo.spark?.length ?? 0) >= 2 ? (
         <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-4">
-          <span className="label-mono text-muted-foreground">Recent stars</span>
+          <span className="label-mono text-muted-foreground">{tr("Recent stars")}</span>
           <Spark points={repo.spark} hot={hot} className="h-8 w-40" />
         </div>
       ) : null}
@@ -385,14 +396,14 @@ function ContactDialog({
           params={{ owner: repo.owner, name: repo.name }}
           className="btn-solid gap-2"
         >
-          Open full dossier <ArrowUpRight className="size-4" aria-hidden="true" />
+          {tr("Open full dossier")} <ArrowUpRight className="size-4" aria-hidden="true" />
         </Link>
         <div className="grid grid-cols-3 gap-2">
           <Link to="/compare" search={{ a: repo.full_name, b: "" }} className={action}>
-            <GitCompareArrows className="size-4" aria-hidden="true" /> Compare
+            <GitCompareArrows className="size-4" aria-hidden="true" /> {tr("Compare")}
           </Link>
           <Link to="/scanner" search={{ repo: repo.full_name }} className={action}>
-            <ShieldCheck className="size-4" aria-hidden="true" /> Scan
+            <ShieldCheck className="size-4" aria-hidden="true" /> {tr("Scan")}
           </Link>
           <WatchButton fullName={repo.full_name} withLabel />
         </div>
@@ -404,17 +415,17 @@ function ContactDialog({
           onClick={() => onStep(-1)}
           className="label-mono inline-flex min-h-11 items-center gap-2 px-3 text-muted-foreground hover:text-foreground"
         >
-          <ArrowLeft className="size-4" aria-hidden="true" /> Previous
+          <ArrowLeft className="size-4" aria-hidden="true" /> {tr("Previous")}
         </button>
         <span className="label-mono hidden text-muted-foreground sm:inline">
-          ← → to step through
+          {tr("← → to step through")}
         </span>
         <button
           type="button"
           onClick={() => onStep(1)}
           className="label-mono inline-flex min-h-11 items-center gap-2 px-3 text-muted-foreground hover:text-foreground"
         >
-          Next <ArrowRight className="size-4" aria-hidden="true" />
+          {tr("Next")} <ArrowRight className="size-4" aria-hidden="true" />
         </button>
       </div>
     </DialogContent>

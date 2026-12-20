@@ -8,13 +8,15 @@ import { GLOSSARY, type GlossaryKey } from "@/lib/glossary";
 
 import { cn } from "@/lib/utils";
 
+import { msg, useT } from "@/i18n";
 /** A small "?" button that opens a plain-language explanation of a term. */
 export function InfoTip({ term, className }: { term: GlossaryKey; className?: string }) {
+  const tr = useT();
   const g = GLOSSARY[term];
   return (
     <Popover>
       <PopoverTrigger
-        aria-label={`What is ${g.title}?`}
+        aria-label={tr("What is {title}?", { title: tr(g.title) })}
         className={cn(
           "relative inline-flex size-6 shrink-0 items-center justify-center rounded-full align-middle text-muted-foreground transition-colors after:absolute after:-inset-1.5 hover:text-signal data-[state=open]:text-signal",
           className,
@@ -27,14 +29,14 @@ export function InfoTip({ term, className }: { term: GlossaryKey; className?: st
         collisionPadding={12}
         className="w-72 max-w-[calc(100vw-1.5rem)] rounded-none border-signal/50 bg-popover p-4 text-left font-sans text-sm normal-case tracking-normal"
       >
-        <p className="label-mono text-signal">{g.title}</p>
-        <p className="mt-2 leading-relaxed text-popover-foreground">{g.body}</p>
+        <p className="label-mono text-signal">{tr(g.title)}</p>
+        <p className="mt-2 leading-relaxed text-popover-foreground">{tr(g.body)}</p>
         <Link
           to="/docs"
           hash={g.anchor}
           className="label-mono mt-3 inline-block text-foreground underline underline-offset-4 hover:text-signal"
         >
-          Read the method
+          {tr("Read the method")}
         </Link>
       </PopoverContent>
     </Popover>
@@ -70,9 +72,10 @@ export function PageHeader({
 
 /** Breadcrumb trail. Pass links and a final plain label as children. */
 export function Breadcrumbs({ children }: { children: ReactNode }) {
+  const tr = useT();
   const items = Children.toArray(children);
   return (
-    <nav aria-label="Breadcrumb" className="mb-6">
+    <nav aria-label={tr("Breadcrumb")} className="mb-6">
       <ol className="label-mono flex flex-wrap items-center gap-x-1.5 gap-y-1 text-muted-foreground">
         {items.map((item, i) => (
           <li
@@ -100,6 +103,7 @@ export function DocsLink({
   children?: ReactNode;
   className?: string;
 }) {
+  const tr = useT();
   return (
     <Link
       to="/docs"
@@ -109,7 +113,7 @@ export function DocsLink({
         className,
       )}
     >
-      {children ?? "How this works / what it doesn't check"}
+      {children ?? tr("How this works / what it doesn't check")}
     </Link>
   );
 }
@@ -139,6 +143,7 @@ export function Tile({
   info?: GlossaryKey | undefined;
   className?: string;
 }) {
+  const tr = useT();
   return (
     <div className={cn("min-w-0 px-4 py-1", className)}>
       <dt className="label-mono flex items-center gap-1 text-muted-foreground">
@@ -151,9 +156,9 @@ export function Tile({
             className="size-1.5 animate-pulse rounded-full bg-signal motion-reduce:animate-none"
             aria-hidden="true"
           />
-          Warming up
+          {tr("Warming up")}
           <DocsLink to="warming" className="text-[0.65rem]">
-            Why?
+            {tr("Why?")}
           </DocsLink>
         </dd>
       ) : (
@@ -218,8 +223,9 @@ export function Panel({
 }
 
 /** The one line every evidence panel shows: absence of evidence is not a finding. */
-export const NO_EVIDENCE_LINE =
-  "No evidence found means Omnivarus didn't see it in the public sources it reads. It is not a vulnerability finding, and the safeguard may exist where Omnivarus doesn't look.";
+export const NO_EVIDENCE_LINE = msg(
+  "No evidence found means Omnivarus didn't see it in the public sources it reads. It is not a vulnerability finding, and the safeguard may exist where Omnivarus doesn't look.",
+);
 
 export function NoEvidenceNote({
   className,
@@ -228,11 +234,12 @@ export function NoEvidenceNote({
   className?: string;
   children?: ReactNode;
 }) {
+  const tr = useT();
   return (
     <p
       className={cn("mt-3 border-l-2 border-border pl-3 text-xs text-muted-foreground", className)}
     >
-      {children ?? NO_EVIDENCE_LINE}
+      {children ?? tr(NO_EVIDENCE_LINE)}
     </p>
   );
 }
@@ -250,6 +257,7 @@ export function StateBox({
   /** Error boxes only: shows a Try again button that refetches just this part of the page. */
   onRetry?: () => void;
 }) {
+  const tr = useT();
   return (
     <p
       role={kind === "error" ? "alert" : kind === "loading" ? "status" : undefined}
@@ -268,7 +276,7 @@ export function StateBox({
       <span className="min-w-0">{children}</span>
       {kind === "error" && onRetry ? (
         <button type="button" onClick={onRetry} className="btn-line ml-auto shrink-0">
-          Try again
+          {tr("Try again")}
         </button>
       ) : null}
     </p>
@@ -296,8 +304,9 @@ export function Bars({
   rows: { label: string; count: number; suffix?: string }[];
   hue?: boolean;
 }) {
+  const tr = useT();
   const max = Math.max(1, ...rows.map((r) => r.count));
-  if (rows.length === 0) return <StateBox>No data yet.</StateBox>;
+  if (rows.length === 0) return <StateBox>{tr("No data yet.")}</StateBox>;
   return (
     <ul className="space-y-2">
       {rows.map((r) => (

@@ -12,7 +12,9 @@ import {
 } from "@/hooks/use-compare-tray";
 import { cn } from "@/lib/utils";
 
+import { useT } from "@/i18n";
 export function CompareButton({ fullName, withLabel }: { fullName: string; withLabel?: boolean }) {
+  const tr = useT();
   const tray = useCompareTray();
   const inTray = tray.some((n) => n.toLowerCase() === fullName.toLowerCase());
   return (
@@ -23,14 +25,17 @@ export function CompareButton({ fullName, withLabel }: { fullName: string; withL
         withLabel
           ? undefined
           : inTray
-            ? `Remove ${fullName} from compare`
-            : `Add ${fullName} to compare`
+            ? tr("Remove {fullName} from compare", { fullName })
+            : tr("Add {fullName} to compare", { fullName })
       }
       onClick={() => {
         const r = toggleTray(fullName);
-        if (r === "full") toast(`The compare tray holds ${TRAY_MAX} repos. Remove one first.`);
-        else if (r === "added") toast(`Added ${fullName} to compare`);
-        else if (r === "removed") toast(`Removed ${fullName} from compare`);
+        if (r === "full")
+          toast(
+            tr("The compare tray holds {trayMax} repos. Remove one first.", { trayMax: TRAY_MAX }),
+          );
+        else if (r === "added") toast(tr("Added {fullName} to compare", { fullName }));
+        else if (r === "removed") toast(tr("Removed {fullName} from compare", { fullName }));
       }}
       className={cn(
         "inline-flex shrink-0 items-center justify-center gap-2 border px-2 py-1.5 transition-colors hover:border-signal hover:text-signal",
@@ -41,7 +46,7 @@ export function CompareButton({ fullName, withLabel }: { fullName: string; withL
       <GitCompareArrows className="size-4" aria-hidden="true" />
       {withLabel ? (
         <span className="label-mono">
-          {inTray ? "In compare" : "Add to compare"}
+          {inTray ? tr("In compare") : tr("Add to compare")}
           <span className="sr-only"> {fullName}</span>
         </span>
       ) : null}
@@ -50,17 +55,18 @@ export function CompareButton({ fullName, withLabel }: { fullName: string; withL
 }
 
 export function CompareTray() {
+  const tr = useT();
   const tray = useCompareTray();
   const { pathname } = useLocation();
   if (tray.length === 0 || pathname === "/compare") return null;
   return (
     <aside
-      aria-label="Compare tray"
+      aria-label={tr("Compare tray")}
       className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] left-4 z-30 max-w-[calc(100vw-5.5rem)] border border-signal/60 bg-background/95 p-1.5 shadow-lg backdrop-blur-md md:bottom-6 md:left-6 md:max-w-[calc(100vw-7rem)]"
     >
       <div className="flex flex-nowrap items-center gap-1.5">
         <span className="label-mono shrink-0 whitespace-nowrap px-1 text-signal">
-          Compare {tray.length}/{TRAY_MAX}
+          {tr("Compare {length}", { length: tray.length })}/{TRAY_MAX}
         </span>
         {tray.map((n) => (
           <span
@@ -71,7 +77,7 @@ export function CompareTray() {
             <button
               type="button"
               onClick={() => toggleTray(n)}
-              aria-label={`Remove ${n} from compare`}
+              aria-label={tr("Remove {n} from compare", { n })}
               className="inline-flex size-6 items-center justify-center hover:text-warn"
             >
               <X className="size-3" aria-hidden="true" />
@@ -90,12 +96,12 @@ export function CompareTray() {
           }}
           className="btn-solid shrink-0 whitespace-nowrap"
         >
-          {tray.length < 2 ? "Add 1 more" : "Compare now"}
+          {tray.length < 2 ? tr("Add 1 more") : tr("Compare now")}
         </Link>
         <button
           type="button"
           onClick={clearTray}
-          aria-label="Clear the compare tray"
+          aria-label={tr("Clear the compare tray")}
           className="btn-ghost shrink-0 px-2"
         >
           <X className="size-4" aria-hidden="true" />

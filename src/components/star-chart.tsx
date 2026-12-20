@@ -3,6 +3,7 @@ import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from
 import { StateBox } from "@/components/kit";
 import { cn } from "@/lib/utils";
 
+import { useT } from "@/i18n";
 const HOUR = 3_600_000;
 const DAY = 86_400_000;
 const RANGES = [
@@ -49,6 +50,7 @@ export function StarChart({
   points: { taken_at: string; stars: number }[];
   now: number;
 }) {
+  const tr = useT();
   const [range, setRange] = useState<RangeKey>("7D");
   const [active, setActive] = useState<number | null>(null);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -120,7 +122,7 @@ export function StarChart({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div
           role="group"
-          aria-label="Chart range"
+          aria-label={tr("Chart range")}
           className="inline-flex flex-wrap border border-border"
         >
           {RANGES.map((r) => {
@@ -136,7 +138,9 @@ export function StarChart({
                 }}
                 title={
                   notYet
-                    ? `Tracking began ${when(tracked, false)}: most of this range is not observed yet`
+                    ? tr("Tracking began {tracked}: most of this range is not observed yet", {
+                        tracked: when(tracked, false),
+                      })
                     : undefined
                 }
                 className={cn(
@@ -163,7 +167,8 @@ export function StarChart({
               <span className={cn(change > 0 ? "text-signal" : "text-foreground")}>
                 {signed(change)} ★
               </span>{" "}
-              {first ? <span>{pct(change, first.stars)}</span> : null} · {inWindow.length} readings
+              {first ? <span>{pct(change, first.stars)}</span> : null} ·{" "}
+              {tr("{length} readings", { length: inWindow.length })}
             </>
           ) : (
             `${inWindow.length} readings`
@@ -173,14 +178,14 @@ export function StarChart({
 
       {partial ? (
         <p className="label-mono mt-2 text-muted-foreground">
-          {span(observedMs)} of {range} observed · tracking began {when(tracked, false)} · the
-          hatched part is before tracking
+          {span(observedMs)} {tr("of {range} observed · tracking began", { range })}{" "}
+          {when(tracked, false)} {tr("· the hatched part is before tracking")}
         </p>
       ) : null}
 
       {inWindow.length < 2 ? (
         <StateBox kind="warming" className="mt-3 h-[200px] justify-center">
-          Warming up: the line appears after two readings in this window
+          {tr("Warming up: the line appears after two readings in this window")}
         </StateBox>
       ) : (
         <div className="relative mt-3">
@@ -188,8 +193,16 @@ export function StarChart({
             ref={boxRef}
             tabIndex={0}
             role="application"
-            aria-roledescription="interactive chart"
-            aria-label={`Stars over ${range === "All" ? "all tracked time" : `the last ${range}`}: ${fmt(minY)} to ${fmt(maxY)} across ${inWindow.length} readings. Use left and right arrow keys to read each snapshot.`}
+            aria-roledescription={tr("interactive chart")}
+            aria-label={tr(
+              "Stars over {span}: {min} to {max} across {count} readings. Use left and right arrow keys to read each snapshot.",
+              {
+                span: range === "All" ? tr("all tracked time") : tr("the last {range}", { range }),
+                min: fmt(minY),
+                max: fmt(maxY),
+                count: inWindow.length,
+              },
+            )}
             onPointerMove={onPointer}
             onPointerDown={onPointer}
             onPointerLeave={(e) => e.pointerType === "mouse" && setActive(null)}
@@ -282,10 +295,12 @@ export function StarChart({
               )}
               style={{ left: `${left}%` }}
             >
-              <p className="label-mono text-muted-foreground">{when(pt.t, true)} UTC</p>
+              <p className="label-mono text-muted-foreground">
+                {when(pt.t, true)} {tr("UTC")}
+              </p>
               <p className="mt-1 text-lg font-semibold tabular-nums">{fmt(pt.stars)} ★</p>
               <p className="label-mono mt-1 tabular-nums">
-                <span className="text-muted-foreground">since window start </span>
+                <span className="text-muted-foreground">{tr("since window start")} </span>
                 <span className={cn(pt.stars - first!.stars > 0 && "text-signal")}>
                   {signed(pt.stars - first!.stars)}
                 </span>
@@ -293,7 +308,8 @@ export function StarChart({
               {prev ? (
                 <p className="label-mono tabular-nums">
                   <span className="text-muted-foreground">
-                    vs previous ({span(pt.t - prev.t)}){" "}
+                    {tr("vs previous (")}
+                    {span(pt.t - prev.t)}){" "}
                   </span>
                   <span className={cn(pt.stars - prev.stars > 0 && "text-signal")}>
                     {signed(pt.stars - prev.stars)}
@@ -305,7 +321,11 @@ export function StarChart({
 
           <p className="sr-only" aria-live="polite">
             {pt
-              ? `${when(pt.t, true)} UTC, ${fmt(pt.stars)} stars, ${signed(pt.stars - first!.stars)} since window start`
+              ? tr("{t} UTC, {stars} stars, {stars2} since window start", {
+                  t: when(pt.t, true),
+                  stars: fmt(pt.stars),
+                  stars2: signed(pt.stars - first!.stars),
+                })
               : ""}
           </p>
         </div>
@@ -314,7 +334,7 @@ export function StarChart({
       <p className="label-mono mt-2 flex justify-between text-muted-foreground">
         <span>{when(start, range === "24H")}</span>
         <span className="hidden sm:inline">
-          {inWindow.length >= 2 ? "Hover, tap or use ← → to read a snapshot" : ""}
+          {inWindow.length >= 2 ? tr("Hover, tap or use ← → to read a snapshot") : ""}
         </span>
         <span>{when(now, range === "24H")}</span>
       </p>

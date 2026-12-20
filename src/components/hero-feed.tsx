@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import type { RepoRow } from "@/lib/radar.queries";
 import { classifySignal, formatCompact } from "@/lib/signals";
 
+import { useT } from "@/i18n";
 function Line({ repo, right, hot }: { repo: RepoRow; right: string; hot?: boolean }) {
   return (
     <li>
@@ -35,14 +36,15 @@ export function HeroFeed({
   calls: number;
   callsNote: string;
 }) {
+  const tr = useT();
   const block = "label-mono text-muted-foreground";
   return (
     <aside
-      aria-label="Live feed"
+      aria-label={tr("Live feed")}
       className="hidden min-w-0 self-start border-l border-border pl-5 xl:block"
     >
-      <p className="label-mono text-signal">// live feed</p>
-      <p className={`${block} mt-5`}>Top movers · momentum</p>
+      <p className="label-mono text-signal">{tr("// live feed")}</p>
+      <p className={`${block} mt-5`}>{tr("Top movers · momentum")}</p>
       <ol className="mt-1">
         {top.slice(1, 6).map((r) => (
           <Line
@@ -53,13 +55,13 @@ export function HeroFeed({
           />
         ))}
       </ol>
-      <p className={`${block} mt-6`}>New launches · stars</p>
+      <p className={`${block} mt-6`}>{tr("New launches · stars")}</p>
       <ol className="mt-1">
         {fresh.slice(0, 5).map((r) => (
           <Line key={r.id} repo={r} right={`★ ${formatCompact(r.stars)}`} />
         ))}
       </ol>
-      <p className={`${block} mt-6`}>Called it</p>
+      <p className={`${block} mt-6`}>{tr("Called it")}</p>
       <Link to="/calls" className="mt-1 block py-1.5 font-mono text-xs hover:text-signal">
         <span className="text-muted-foreground" aria-hidden="true">
           ›{" "}
@@ -71,7 +73,7 @@ export function HeroFeed({
         search={{ sort: "repo_created_at" }}
         className="label-mono mt-5 inline-block text-muted-foreground underline underline-offset-4 hover:text-signal"
       >
-        All launches
+        {tr("All launches")}
       </Link>
     </aside>
   );

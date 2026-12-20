@@ -1,8 +1,10 @@
 // Keyboard shortcuts, in one place: the listener (src/components/shortcuts.tsx) and the Help panel read this list.
+import { interpolate } from "@/i18n/format";
+import { msg } from "@/i18n/messages";
 export const GO_KEYS = {
   h: { to: "/", label: "Home" },
   s: { to: "/screener", label: "Screener" },
-  c: { to: "/calls", label: "Called it" },
+  c: { to: "/calls", label: msg("Called it") },
   b: { to: "/authors", label: "Builders" },
   w: { to: "/watchlist", label: "Watchlist" },
   x: { to: "/compare", label: "Compare" },
@@ -23,8 +25,11 @@ export function goTarget(key: string): (typeof GO_KEYS)[GoKey] | null {
 }
 
 export const SHORTCUT_LIST: [string, string][] = [
-  ["/", "Search repos, builders and answers"],
-  ["?", "Quick answers"],
-  ...Object.entries(GO_KEYS).map(([k, v]): [string, string] => [`g ${k}`, `Go to ${v.label}`]),
-  ["← →", "Step through radar pop-ups and chart readings"],
+  ["/", msg("Search repos, builders and answers")],
+  ["?", msg("Quick answers")],
+  ...Object.entries(GO_KEYS).map(([k, v]): [string, string] => [
+    `g ${k}`,
+    interpolate(msg("Go to {label}"), { label: v.label }),
+  ]),
+  ["← →", msg("Step through radar pop-ups and chart readings")],
 ];

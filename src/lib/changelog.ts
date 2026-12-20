@@ -1,227 +1,333 @@
 // Public changelog. Add an entry in the same change that ships a feature (PRODUCT) or changes a rule,
 // threshold or data source (METHOD). Newest first. Dates are UTC days the change went live.
+import { msg } from "@/i18n/messages";
 export type ChangeEntry = { date: string; title: string; body: string };
 
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-20",
-    title: "Tamper-proof calls: a daily fingerprint on GitHub",
-    body: "Once a day Omnivarus now publishes a SHA-256 fingerprint of every call to the calls-ledger branch of its public GitHub repository, one new file per day. The Called it page shows the latest fingerprint with a Check it now button that compares the published file with the live calls in your browser, and three steps to check by hand. The calls can be downloaded as stored from /api/public/calls.json. It shows calls were not changed after their first daily fingerprint; it does not cover the hours before that or say a call was right. The daily job starts with the next publish of the site.",
+    title: msg("Free public API, version 1"),
+    body: msg(
+      "Omnivarus now has a free, read-only JSON API with no key: one repo's readings, signals and Q-Day grade, the top of the radar by momentum, Early Signal or stars, and every call as stored. It reads stored readings only, keeps answers for up to five minutes, and follows the site's rules: no momentum number without measured growth, estimates marked as estimates. See Docs, Free public API.",
+    ),
   },
   {
     date: "2026-12-20",
-    title: "Maintenance banner",
-    body: "Admins can switch on a one-line notice under the header on every page while the site is being worked on, with an optional message. It is only a notice: pages, readings and calls keep working. Visitors see a change within about five minutes.",
+    title: msg("More badges, repo cards and widgets"),
+    body: msg(
+      "The dossier's badge panel is now a Badges and embeds panel. README badges can show momentum, 7-day growth, the signal label or the Q-Day grade, in rounded or flat style. A new repo card picture works in READMEs, and a widget can sit in an iframe on any site. All are drawn from stored readings, never a live GitHub lookup, in dark or light. Hidden repos show their name only.",
+    ),
+  },
+  {
+    date: "2026-12-20",
+    title: msg("Translations, first wave (in progress)"),
+    body: msg(
+      "Translations are in progress and not finished yet. A new language menu in the header switches pages in one click, with no reload: English, French, Spanish, Portuguese, German, Chinese, Japanese, Korean, Hindi, Arabic (right to left), Russian and Afrikaans. This first wave covers the header and footer, the home page, the Screener, dossiers, Builders, Compare, Called it, the Q-Day pages and the scanner, and most of its text is translated so far. Anything not translated yet shows in English. Docs, the FAQ, the glossary, the Roadmap, the changelog and the legal pages are prepared next and stay in English until their translations are made. Translations are made by machine and can be clumsy in places. Repo names, code, descriptions and posts stay as written, with a Translate button where it helps. For any other language, More languages opens the site through Google Translate, where sign-in and live updates may not work. The English Terms and Privacy policy are the ones that count.",
+    ),
+  },
+  {
+    date: "2026-12-20",
+    title: msg("Tamper-proof calls: a daily fingerprint on GitHub"),
+    body: msg(
+      "Once a day Omnivarus now publishes a SHA-256 fingerprint of every call to the calls-ledger branch of its public GitHub repository, one new file per day. The Called it page shows the latest fingerprint with a Check it now button that compares the published file with the live calls in your browser, and three steps to check by hand. The calls can be downloaded as stored from /api/public/calls.json. It shows calls were not changed after their first daily fingerprint; it does not cover the hours before that or say a call was right. The daily job starts with the next publish of the site.",
+    ),
+  },
+  {
+    date: "2026-12-20",
+    title: msg("Maintenance banner"),
+    body: msg(
+      "Admins can switch on a one-line notice under the header on every page while the site is being worked on, with an optional message. It is only a notice: pages, readings and calls keep working. Visitors see a change within about five minutes.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Legal pages name who runs Omnivarus",
-    body: "Every legal page now says Omnivarus is run by MA AMOD, in South Africa. The Terms say they are governed by South African law, while keeping any rights your own country's law gives you, and the Privacy policy names MA AMOD as the responsible party under POPIA. That finishes Phase 1 of the Roadmap.",
+    title: msg("Legal pages name who runs Omnivarus"),
+    body: msg(
+      "Every legal page now says Omnivarus is run by MA AMOD, in South Africa. The Terms say they are governed by South African law, while keeping any rights your own country's law gives you, and the Privacy policy names MA AMOD as the responsible party under POPIA. That finishes Phase 1 of the Roadmap.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Link preview pictures for dossiers and Called it",
-    body: "Share a dossier or the Called it page in Discord, X, WhatsApp or Slack and it now shows a picture: a dossier shows the repo, its description, momentum, stars, 24-hour growth and language, and Called it shows the calls logged and the 7-day and 30-day hit rates. The pictures use only stored, measured readings: no measured growth reads Warming up, and an ungraded hit rate reads Pending. Apps keep their own copy, so an older share can show older numbers.",
+    title: msg("Link preview pictures for dossiers and Called it"),
+    body: msg(
+      "Share a dossier or the Called it page in Discord, X, WhatsApp or Slack and it now shows a picture: a dossier shows the repo, its description, momentum, stars, 24-hour growth and language, and Called it shows the calls logged and the 7-day and 30-day hit rates. The pictures use only stored, measured readings: no measured growth reads Warming up, and an ungraded hit rate reads Pending. Apps keep their own copy, so an older share can show older numbers.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Speed pass done: 100 on phone and desktop",
-    body: "Google PageSpeed Insights now scores the home page 100 for performance, accessibility, best practices and SEO on both phone and desktop. On its slow-phone test the first content shows in 1.1 s and the main content in 1.3 s, with no blocking time and no layout shift; on phones it scored 53 to 55 before. On top of that, the site's fonts now cache for a year instead of downloading again on every visit, the pulsing radar dots and the home chart's sweep-in animate without repainting the page, and the home page measures its layout once instead of once per section. These are lab tests: real visitors' times depend on their device and connection.",
+    title: msg("Speed pass done: 100 on phone and desktop"),
+    body: msg(
+      "Google PageSpeed Insights now scores the home page 100 for performance, accessibility, best practices and SEO on both phone and desktop. On its slow-phone test the first content shows in 1.1 s and the main content in 1.3 s, with no blocking time and no layout shift; on phones it scored 53 to 55 before. On top of that, the site's fonts now cache for a year instead of downloading again on every visit, the pulsing radar dots and the home chart's sweep-in animate without repainting the page, and the home page measures its layout once instead of once per section. These are lab tests: real visitors' times depend on their device and connection.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "New address: omnivarus.dev",
-    body: "Omnivarus now lives at omnivarus.dev. Every page tells search engines that omnivarus.dev is its main address, and the sitemap, robots.txt, RSS feeds, share links and the README badge snippet all use it. The old address, repo-radar-discovery.lovable.app, still works and forwards to the same page on omnivarus.dev, so existing links, bookmarks and badges keep working.",
+    title: msg("New address: omnivarus.dev"),
+    body: msg(
+      "Omnivarus now lives at omnivarus.dev. Every page tells search engines that omnivarus.dev is its main address, and the sitemap, robots.txt, RSS feeds, share links and the README badge snippet all use it. The old address, repo-radar-discovery.lovable.app, still works and forwards to the same page on omnivarus.dev, so existing links, bookmarks and badges keep working.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Earlier home-page image and data loading",
-    body: "Omnivarus preloads the opening image. The home page gets both lists' trend lines in one bulk read instead of two successive reads, and its 20-second public cache reuses only completed results, never another visitor's unfinished request. The look, reduced-motion support, rankings and signals are unchanged. Real-visitor load times still depend on the connection and will need checking after publication.",
+    title: msg("Earlier home-page image and data loading"),
+    body: msg(
+      "Omnivarus preloads the opening image. The home page gets both lists' trend lines in one bulk read instead of two successive reads, and its 20-second public cache reuses only completed results, never another visitor's unfinished request. The look, reduced-motion support, rankings and signals are unchanged. Real-visitor load times still depend on the connection and will need checking after publication.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Clearer page titles, a repository analytics explainer and a tidier sitemap",
-    body: "The Screener and Compare pages now carry fuller headings: GitHub Repository Screener and Compare GitHub Repositories. A new page, GitHub repository analytics, explains in plain words what Omnivarus measures on a public repository, how growth is worked out and what the numbers do not tell you; it is linked from the footer. The sitemap and the RSS feeds now always list the public address, never a preview one.",
+    title: msg("Clearer page titles, a repository analytics explainer and a tidier sitemap"),
+    body: msg(
+      "The Screener and Compare pages now carry fuller headings: GitHub Repository Screener and Compare GitHub Repositories. A new page, GitHub repository analytics, explains in plain words what Omnivarus measures on a public repository, how growth is worked out and what the numbers do not tell you; it is linked from the footer. The sitemap and the RSS feeds now always list the public address, never a preview one.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Roadmap brought up to date",
-    body: "The Roadmap now lists what is already live: the Screener, dossiers and Compare, Builders and the Builder graph, the Q-Day clock, scanner and leaderboard, the security evidence panels, the watchlist, community rooms, the adult-content filter, live updates and the installable app, the contributor kit and the clearer page layout. The malware guard and hourly readings are marked Shipped now that both are confirmed running on real data. The speed pass and translations are In progress. Screen readers now hear names that match the visible text on the compare, sort, page and room buttons.",
+    title: msg("Roadmap brought up to date"),
+    body: msg(
+      "The Roadmap now lists what is already live: the Screener, dossiers and Compare, Builders and the Builder graph, the Q-Day clock, scanner and leaderboard, the security evidence panels, the watchlist, community rooms, the adult-content filter, live updates and the installable app, the contributor kit and the clearer page layout. The malware guard and hourly readings are marked Shipped now that both are confirmed running on real data. The speed pass and translations are In progress. Screen readers now hear names that match the visible text on the compare, sort, page and room buttons.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Polish pass: bigger tap targets and tidier edges",
-    body: "Rows on Builders, Called it, the Builder graph and the Q-Day leaderboard can now be tapped anywhere, not just on the name. The Screener's tick boxes, its 1H/24H/7D column headers and the home page chapter markers are bigger. The phone tab bar labels went from 10px to 12px. Section headings follow the right order for screen readers, and the List/Grid switches announce the current view properly. Dossiers no longer repeat a tag like Rust Rust. On phones the cookie notice is a single slim line. The Q-Day clock, changelog, watchlist, profile, builder profiles and legal pages now line up with the same edges as the rest of the site.",
+    title: msg("Polish pass: bigger tap targets and tidier edges"),
+    body: msg(
+      "Rows on Builders, Called it, the Builder graph and the Q-Day leaderboard can now be tapped anywhere, not just on the name. The Screener's tick boxes, its 1H/24H/7D column headers and the home page chapter markers are bigger. The phone tab bar labels went from 10px to 12px. Section headings follow the right order for screen readers, and the List/Grid switches announce the current view properly. Dossiers no longer repeat a tag like Rust Rust. On phones the cookie notice is a single slim line. The Q-Day clock, changelog, watchlist, profile, builder profiles and legal pages now line up with the same edges as the rest of the site.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Shorter, clearer pages",
-    body: "Pages now share one outline and fold what most people don't need first. The Method page has a contents menu by topic and folding sections. The changelog is grouped by month. A dossier puts its summary first and folds Trust, People & risk, Code, Rivals and Community until you open them. The Q-Day leaderboard and the scanner's latest reports come in pages. Builders shows compact rows on phones. The Builder graph lists start with the top 10 and have bigger tap targets. The Roadmap shows one phase at a time as tabs. The home page is down from 15 chapters to 8, with the live label counts moved into the radar chapter. On phones the footer folds into Explore, Learn and Legal.",
+    title: msg("Shorter, clearer pages"),
+    body: msg(
+      "Pages now share one outline and fold what most people don't need first. The Method page has a contents menu by topic and folding sections. The changelog is grouped by month. A dossier puts its summary first and folds Trust, People & risk, Code, Rivals and Community until you open them. The Q-Day leaderboard and the scanner's latest reports come in pages. Builders shows compact rows on phones. The Builder graph lists start with the top 10 and have bigger tap targets. The Roadmap shows one phase at a time as tabs. The home page is down from 15 chapters to 8, with the live label counts moved into the radar chapter. On phones the footer folds into Explore, Learn and Legal.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Safer discussion rooms",
-    body: "Discussion posts now show the name and picture from your sign-in record, which can't be changed from inside Omnivarus, so nobody can post under someone else's name. If your sign-in has no name you show as Member plus a short code; the start of your email address is never used. Pictures only come from Google's and GitHub's image hosts. Each member can post 5 times a minute and 30 times a day.",
+    title: msg("Safer discussion rooms"),
+    body: msg(
+      "Discussion posts now show the name and picture from your sign-in record, which can't be changed from inside Omnivarus, so nobody can post under someone else's name. If your sign-in has no name you show as Member plus a short code; the start of your email address is never used. Pictures only come from Google's and GitHub's image hosts. Each member can post 5 times a minute and 30 times a day.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Builders lists every builder, with an adult toggle; tidier dossiers on phones",
-    body: "The Builders momentum ranking now covers every tracked builder instead of the top 60, 25 a page with numbered pages and a page jump, and has its own Hide adult content toggle. On dossiers, commits whose email isn't tied to a GitHub account read Unlinked email instead of invalid-email-address. On phones, People & risk panels stack instead of swiping sideways, which removes the big empty gaps; on wider screens they flow into two balanced columns.",
+    title: msg("Builders lists every builder, with an adult toggle; tidier dossiers on phones"),
+    body: msg(
+      "The Builders momentum ranking now covers every tracked builder instead of the top 60, 25 a page with numbered pages and a page jump, and has its own Hide adult content toggle. On dossiers, commits whose email isn't tied to a GitHub account read Unlinked email instead of invalid-email-address. On phones, People & risk panels stack instead of swiping sideways, which removes the big empty gaps; on wider screens they flow into two balanced columns.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Dossiers: CI/CD and build integrity, and Secrets hygiene panels",
-    body: "Two new panels under People & risk. CI/CD and build integrity reads a repo's public GitHub Actions workflows for token permissions, actions pinned to a commit, fork pull requests run with secrets, untrusted text in scripts, and signed releases or provenance, plus whether deploys use short-lived cloud identity (OIDC) or stored keys. Secrets hygiene shows whether a secret scanner runs, whether .env files are kept out, and how many files with secret-prone names are committed, without opening them or showing paths. Across all evidence panels, Not found now reads No evidence found, with a line saying it is not a vulnerability finding, and Scorecard's Missing now reads Not met.",
+    title: msg("Dossiers: CI/CD and build integrity, and Secrets hygiene panels"),
+    body: msg(
+      "Two new panels under People & risk. CI/CD and build integrity reads a repo's public GitHub Actions workflows for token permissions, actions pinned to a commit, fork pull requests run with secrets, untrusted text in scripts, and signed releases or provenance, plus whether deploys use short-lived cloud identity (OIDC) or stored keys. Secrets hygiene shows whether a secret scanner runs, whether .env files are kept out, and how many files with secret-prone names are committed, without opening them or showing paths. Across all evidence panels, Not found now reads No evidence found, with a line saying it is not a vulnerability finding, and Scorecard's Missing now reads Not met.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Live updates, a Build with us chapter and a cookie notice",
-    body: "Pages now update by themselves: when new readings land or someone votes, watches, posts or upvotes, open pages reload those numbers over a websocket, and the status strip says Updated just now. Nothing about anyone travels on it. The home page has a new Build with us chapter with the GitHub repo, its contributors and six ways to help. First-time visitors get a short notice that Omnivarus uses no tracking cookies, with links to the Cookie policy and Privacy policy.",
+    title: msg("Live updates, a Build with us chapter and a cookie notice"),
+    body: msg(
+      "Pages now update by themselves: when new readings land or someone votes, watches, posts or upvotes, open pages reload those numbers over a websocket, and the status strip says Updated just now. Nothing about anyone travels on it. The home page has a new Build with us chapter with the GitHub repo, its contributors and six ways to help. First-time visitors get a short notice that Omnivarus uses no tracking cookies, with links to the Cookie policy and Privacy policy.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Licenses GitHub can't name are read and named",
-    body: "When GitHub reports a license as Other, the dossier now reads the license file and names a standard license when it finds that license's wording, such as CC-BY-4.0, GPL-3.0 or MIT, and says when a file holds several. Creative Commons licenses get their own tier with a note on what each variant allows, and real licenses outside the main groups now show as Other standard instead of Unspecified. Unspecified now only means no license file. Not legal advice: a file can still add its own terms.",
+    title: msg("Licenses GitHub can't name are read and named"),
+    body: msg(
+      "When GitHub reports a license as Other, the dossier now reads the license file and names a standard license when it finds that license's wording, such as CC-BY-4.0, GPL-3.0 or MIT, and says when a file holds several. Creative Commons licenses get their own tier with a note on what each variant allows, and real licenses outside the main groups now show as Other standard instead of Unspecified. Unspecified now only means no license file. Not legal advice: a file can still add its own terms.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Moved and renamed repos are followed",
-    body: "When a repo is renamed or moved on GitHub, Omnivarus now picks up the new name at the next hourly reading. The old dossier address forwards to the new one, the dossier says what the repo was formerly called, scanner links with the old name open the same report, and watchlist entries saved under the old name are updated. facebook/react now leads to react/react, and the Omnivarus repo's old name leads to trippydevsolo-lgtm/omnivarus.",
+    title: msg("Moved and renamed repos are followed"),
+    body: msg(
+      "When a repo is renamed or moved on GitHub, Omnivarus now picks up the new name at the next hourly reading. The old dossier address forwards to the new one, the dossier says what the repo was formerly called, scanner links with the old name open the same report, and watchlist entries saved under the old name are updated. facebook/react now leads to react/react, and the Omnivarus repo's old name leads to trippydevsolo-lgtm/omnivarus.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Scanner reports show their age",
-    body: "A scanner report used to say it was kept for 24 hours, which was wrong: a report stays on file until the repo is scanned again. Reports now show how old they are, are marked once they are older than 24 hours, and the Latest reports list shows each scan date. Small fixes: the Recently viewed chips no longer cut off the start of a name, Quick answers puts the Breakout rule first when you ask why a repo is not Breakout, and the scanner says 1 day ago, not 1 days ago.",
+    title: msg("Scanner reports show their age"),
+    body: msg(
+      "A scanner report used to say it was kept for 24 hours, which was wrong: a report stays on file until the repo is scanned again. Reports now show how old they are, are marked once they are older than 24 hours, and the Latest reports list shows each scan date. Small fixes: the Recently viewed chips no longer cut off the start of a name, Quick answers puts the Breakout rule first when you ask why a repo is not Breakout, and the scanner says 1 day ago, not 1 days ago.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Screener: watch counts, signal chips and a Most watched sort",
-    body: "Every Screener row and card now shows Watched by N (signed-in members with the repo on their watchlist), its top community signals from the last 7 days, and a Vote button that opens all five signals. A new Most watched sort orders the list by that count, and desktop now has a Sort menu with a direction button in both list and grid view. Totals only: nobody can see who watched or voted. It all works signed out, except voting.",
+    title: msg("Screener: watch counts, signal chips and a Most watched sort"),
+    body: msg(
+      "Every Screener row and card now shows Watched by N (signed-in members with the repo on their watchlist), its top community signals from the last 7 days, and a Vote button that opens all five signals. A new Most watched sort orders the list by that count, and desktop now has a Sort menu with a direction button in both list and grid view. Totals only: nobody can see who watched or voted. It all works signed out, except voting.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Dossiers: an Identity and passkeys panel",
-    body: "Dossiers now have an Identity and passkeys panel under People & risk. It shows whether a repo's README or topics mention passkeys, WebAuthn, hardware security keys or phishing-resistant sign-in, and whether a known library for them is a dependency, on the same four-step ladder as Q-Day. Verified and Adopted stay empty. Read live from GitHub, kept six hours, never stored and never part of a score.",
+    title: msg("Dossiers: an Identity and passkeys panel"),
+    body: msg(
+      "Dossiers now have an Identity and passkeys panel under People & risk. It shows whether a repo's README or topics mention passkeys, WebAuthn, hardware security keys or phishing-resistant sign-in, and whether a known library for them is a dependency, on the same four-step ladder as Q-Day. Verified and Adopted stay empty. Read live from GitHub, kept six hours, never stored and never part of a score.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Faster first load on phones, and a header that fits small windows",
-    body: "The home page now does less work before it first appears on a phone: sections far down the page are laid out only as you approach them, the background image no longer needs a colour filter, and the page's opening numbers are reused for 20 seconds between visits. The look is unchanged. The header also fits windows narrower than a phone, such as a browser pop-up, where it used to make the page scroll sideways.",
+    title: msg("Faster first load on phones, and a header that fits small windows"),
+    body: msg(
+      "The home page now does less work before it first appears on a phone: sections far down the page are laid out only as you approach them, the background image no longer needs a colour filter, and the page's opening numbers are reused for 20 seconds between visits. The look is unchanged. The header also fits windows narrower than a phone, such as a browser pop-up, where it used to make the page scroll sideways.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "FirstBlip is now Omnivarus",
-    body: "New name, same site: Omnivarus, the intelligence behind what's next. The address, data, calls, hit rates and your watchlists and follows all stay as they were. The open-source repo is now github.com/trippydevsolo-lgtm/omnivarus, and the old link forwards there.",
+    title: msg("FirstBlip is now Omnivarus"),
+    body: msg(
+      "New name, same site: Omnivarus, the intelligence behind what's next. The address, data, calls, hit rates and your watchlists and follows all stay as they were. The open-source repo is now github.com/trippydevsolo-lgtm/omnivarus, and the old link forwards there.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Dossiers: a Translate button on descriptions",
-    body: "A repo's description and its What it is summary now have a Translate button. Browsers with built-in on-device translation translate the text without it leaving your device. Other browsers get a link to Google Translate, with a note that opening it sends the text to Google. Translations are machine-made and are not saved.",
+    title: msg("Dossiers: a Translate button on descriptions"),
+    body: msg(
+      "A repo's description and its What it is summary now have a Translate button. Browsers with built-in on-device translation translate the text without it leaving your device. Other browsers get a link to Google Translate, with a note that opening it sends the text to Google. Translations are machine-made and are not saved.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Supply chain: readings filed under a repo's previous name",
-    body: "When OpenSSF Scorecard has no reading under a repo's current name, the Supply chain panel now looks for an earlier name linked in the repo's README, checks with GitHub that it redirects to the same repository, and shows that reading with a note such as \"filed under the previous name facebook/react\". If no earlier name is found, the panel still says there is no reading.",
+    title: msg("Supply chain: readings filed under a repo's previous name"),
+    body: msg(
+      "When OpenSSF Scorecard has no reading under a repo's current name, the Supply chain panel now looks for an earlier name linked in the repo's README, checks with GitHub that it redirects to the same repository, and shows that reading with a note such as \"filed under the previous name facebook/react\". If no earlier name is found, the panel still says there is no reading.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Dossiers: an AI and agent security panel",
-    body: "Repos that build AI agents or MCP servers now get an AI and agent security panel under People & risk. It names the agent framework found and lists six safeguards (tool permissions, sandboxing, prompt-injection defence, audit trail, agent identity, human approval), each marked Implemented, Mentioned or Not found, plus whether the repo has a SECURITY.md. Other repos say the panel doesn't apply.",
+    title: msg("Dossiers: an AI and agent security panel"),
+    body: msg(
+      "Repos that build AI agents or MCP servers now get an AI and agent security panel under People & risk. It names the agent framework found and lists six safeguards (tool permissions, sandboxing, prompt-injection defence, audit trail, agent identity, human approval), each marked Implemented, Mentioned or Not found, plus whether the repo has a SECURITY.md. Other repos say the panel doesn't apply.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Dossiers: a Supply chain panel from OpenSSF Scorecard",
-    body: "Every dossier now has a Supply chain panel under People & risk. It shows the repo's OpenSSF Scorecard grade out of 10, when it was scanned, and ten checks in plain words (safe CI workflows, pinned dependencies, signed releases, branch protection and more), each with Pass, Partial, Missing or Not decided, plus a link to the full Scorecard report. Repos Scorecard hasn't scanned say so instead of showing a zero.",
+    title: msg("Dossiers: a Supply chain panel from OpenSSF Scorecard"),
+    body: msg(
+      "Every dossier now has a Supply chain panel under People & risk. It shows the repo's OpenSSF Scorecard grade out of 10, when it was scanned, and ten checks in plain words (safe CI workflows, pinned dependencies, signed releases, branch protection and more), each with Pass, Partial, Missing or Not decided, plus a link to the full Scorecard report. Repos Scorecard hasn't scanned say so instead of showing a zero.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Q-Day: a second clock for 256-bit curves",
-    body: 'The Q-Day page now has a December 2026 panel: what the NSA, Chrome, Germany\'s BSI and W3C announced, what is still unconfirmed, and a countdown to 15 March 2027, when Chrome stops trusting certificate chains with a P-256 CA key. Scan reports and the leaderboard show an evidence ladder and a "256-bit curve: under watch" label where it applies. The Method page has two new sections with sources.',
+    title: msg("Q-Day: a second clock for 256-bit curves"),
+    body: 'The Q-Day page now has a December 2026 panel: what the NSA, Chrome, Germany\'s BSI and W3C announced, what is still unconfirmed, and a countdown to 15 March 2027, when Chrome stops trusting certificate chains with a P-256 CA key. Scan reports and the leaderboard show an evidence ladder and a msg("256-bit curve: under watch") label where it applies. The Method page has two new sections with sources.',
   },
   {
     date: "2026-12-19",
-    title: "A three-column home page top on wide screens",
-    body: "On wide desktop screens the top of the home page now has three columns: a live feed on the left (top movers, new launches and the Called it status as plain terminal lines), the headline and search in the middle, and the live dossier of the loudest blip with the Called it hit rate on the right. Tablets and phones keep the earlier layout.",
+    title: msg("A three-column home page top on wide screens"),
+    body: msg(
+      "On wide desktop screens the top of the home page now has three columns: a live feed on the left (top movers, new launches and the Called it status as plain terminal lines), the headline and search in the middle, and the live dossier of the loudest blip with the Called it hit rate on the right. Tablets and phones keep the earlier layout.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Lighter look: fewer boxes, terminal-style readouts",
-    body: "Number tiles are now open readouts with a single rule instead of boxed grids, data tables lost their outer frame and filled header and use dashed row lines, and the four cards under What is Omnivarus are open columns. Colours are unchanged: true black, neon green, magenta only for breakouts.",
+    title: msg("Lighter look: fewer boxes, terminal-style readouts"),
+    body: msg(
+      "Number tiles are now open readouts with a single rule instead of boxed grids, data tables lost their outer frame and filled header and use dashed row lines, and the four cards under What is Omnivarus are open columns. Colours are unchanged: true black, neon green, magenta only for breakouts.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Keyboard shortcuts and hover previews",
+    title: msg("Keyboard shortcuts and hover previews"),
     body: "Press g, then a letter, to jump between pages: h Home, s Screener, c Called it, b Builders, w Watchlist, x Compare, q Q-Day, r Roadmap, m Method. The full list is at the bottom of the Help panel (? key). With a mouse, resting on a repo name in a list shows a small preview: description, stars, forks, 24-hour growth, momentum, language, license, last push and topics. Previews use data already on the page and do not appear on touch screens.",
   },
   {
     date: "2026-12-19",
-    title: "Screener: roomier list rows",
-    body: "List rows are taller with padded rank numbers, a one-line description on wide screens and more room for the repo name.",
+    title: msg("Screener: roomier list rows"),
+    body: msg(
+      "List rows are taller with padded rank numbers, a one-line description on wide screens and more room for the repo name.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Faster first load",
-    body: "Fonts are now served from Omnivarus itself instead of Google Fonts, the home page background image is about a sixth of its old size, and the radar loads only when you scroll near it, with its space held so the page does not jump.",
+    title: msg("Faster first load"),
+    body: msg(
+      "Fonts are now served from Omnivarus itself instead of Google Fonts, the home page background image is about a sixth of its old size, and the radar loads only when you scroll near it, with its space held so the page does not jump.",
+    ),
   },
   {
     date: "2026-12-18",
-    title: "A live dossier at the top of the home page",
-    body: "The home page now opens with a live mini-dossier of the loudest blip next to the search box: its momentum, 24-hour growth, stars, language, license and malware check, a star line from its recent readings, three plain reasons it is on top (built only from what Omnivarus has measured) and buttons to open the full dossier, watch it or add it to compare. The radar moved into its own chapter, Live radar, just below, with its sector filters, List and Freeze controls unchanged.",
+    title: msg("A live dossier at the top of the home page"),
+    body: msg(
+      "The home page now opens with a live mini-dossier of the loudest blip next to the search box: its momentum, 24-hour growth, stars, language, license and malware check, a star line from its recent readings, three plain reasons it is on top (built only from what Omnivarus has measured) and buttons to open the full dossier, watch it or add it to compare. The radar moved into its own chapter, Live radar, just below, with its sector filters, List and Freeze controls unchanged.",
+    ),
   },
   {
     date: "2026-12-18",
-    title: "A home page you can read in chapters",
-    body: "The home page is now split into numbered chapters, each with a marker line, bigger headings and more room. On desktop a slim rail on the left edge shows where you are; hover or tab to a mark to see its name and jump to it. A few chapters get a very faint backdrop: pulse rings behind Early Signal, a lattice behind Q-Day, node lines behind Builders and a blueprint grid behind the methodology. Each chapter now arrives its own way: Early Signal weights count up and their bars fill, the reading guide dots pop in with a ping, fresh launches slide in like a feed, the dossier panel unfolds, a scan line sweeps across Q-Day, builder graph lines draw themselves, the telemetry steps light up in order and the two fight card sides slide in from opposite edges. With a mouse, a soft glow follows your cursor across cards. Each effect plays once. If your device asks for reduced motion, none of it moves and everything is simply there.",
+    title: msg("A home page you can read in chapters"),
+    body: msg(
+      "The home page is now split into numbered chapters, each with a marker line, bigger headings and more room. On desktop a slim rail on the left edge shows where you are; hover or tab to a mark to see its name and jump to it. A few chapters get a very faint backdrop: pulse rings behind Early Signal, a lattice behind Q-Day, node lines behind Builders and a blueprint grid behind the methodology. Each chapter now arrives its own way: Early Signal weights count up and their bars fill, the reading guide dots pop in with a ping, fresh launches slide in like a feed, the dossier panel unfolds, a scan line sweeps across Q-Day, builder graph lines draw themselves, the telemetry steps light up in order and the two fight card sides slide in from opposite edges. With a mouse, a soft glow follows your cursor across cards. Each effect plays once. If your device asks for reduced motion, none of it moves and everything is simply there.",
+    ),
   },
   {
     date: "2026-12-18",
-    title: "Jump to any Screener page",
-    body: "The Screener now has numbered pages with First and Last, a pager above the results as well as below, and a Go to page box: type a number and press Go. The page number stays in the link, so you can share it. Changing page takes you back to the top of the results, and the new rows fade in briefly. On phones you get Prev, Next and the page box, sized for thumbs. Builders rows fade in the same way. With reduced motion on, nothing fades.",
+    title: msg("Jump to any Screener page"),
+    body: msg(
+      "The Screener now has numbered pages with First and Last, a pager above the results as well as below, and a Go to page box: type a number and press Go. The page number stays in the link, so you can share it. Changing page takes you back to the top of the results, and the new rows fade in briefly. On phones you get Prev, Next and the page box, sized for thumbs. Builders rows fade in the same way. With reduced motion on, nothing fades.",
+    ),
   },
   {
     date: "2026-12-18",
-    title: "Calmer, quicker motion",
-    body: "Panels and sheets open faster, buttons share one easing, and home page sections rise in gently as you scroll to them. Freeze on the radar now stops the pulsing top dots as well as the sweep. If your device is set to reduce motion, the scroll effects, pulses and smooth scrolling are all switched off and the Freeze button is hidden because nothing moves.",
+    title: msg("Calmer, quicker motion"),
+    body: msg(
+      "Panels and sheets open faster, buttons share one easing, and home page sections rise in gently as you scroll to them. Freeze on the radar now stops the pulsing top dots as well as the sweep. If your device is set to reduce motion, the scroll effects, pulses and smooth scrolling are all switched off and the Freeze button is hidden because nothing moves.",
+    ),
   },
   {
     date: "2026-12-18",
-    title: "Quick answers helper",
-    body: "A Help button in the header (or the ? key) opens quick answers. Type a question in your own words and it finds the matching answer or term, with a link to the full explanation on the Method page. With nothing typed, it shows the questions that fit the page you are on. Search (/) also suggests answers. It matches words with fixed rules, uses no AI, and nothing you type leaves your browser.",
+    title: msg("Quick answers helper"),
+    body: msg(
+      "A Help button in the header (or the ? key) opens quick answers. Type a question in your own words and it finds the matching answer or term, with a link to the full explanation on the Method page. With nothing typed, it shows the questions that fit the page you are on. Search (/) also suggests answers. It matches words with fixed rules, uses no AI, and nothing you type leaves your browser.",
+    ),
   },
   {
     date: "2026-12-18",
-    title: "Builder cards",
-    body: "The Builders page has a Cards view next to the table: each builder shows their main sector, tracked repos, stars, combined momentum, their loudest repo, a Follow button and a bar comparing their momentum with the top 10% of builders, so one runaway repo can't flatten every bar. Phones always get cards. Builder pages now have Copy link and Share buttons.",
+    title: msg("Builder cards"),
+    body: msg(
+      "The Builders page has a Cards view next to the table: each builder shows their main sector, tracked repos, stars, combined momentum, their loudest repo, a Follow button and a bar comparing their momentum with the top 10% of builders, so one runaway repo can't flatten every bar. Phones always get cards. Builder pages now have Copy link and Share buttons.",
+    ),
   },
   {
     date: "2026-12-18",
-    title: "Guided post-quantum scanner",
-    body: "The scanner now walks you through four steps: pick a repo (or try an example), scan it with a live timer, read the report and share it with a link, Markdown line or your device's share sheet. Errors now stay on the page instead of flashing past.",
+    title: msg("Guided post-quantum scanner"),
+    body: msg(
+      "The scanner now walks you through four steps: pick a repo (or try an example), scan it with a live timer, read the report and share it with a link, Markdown line or your device's share sheet. Errors now stay on the page instead of flashing past.",
+    ),
   },
   {
     date: "2026-12-18",
-    title: "Screener filters in a bottom sheet on phones",
-    body: "On a phone, Filters now opens a sheet from the bottom with sort, order, language, sector and the hide toggles in one place. Results update as you pick, and the button shows how many repos match. Reset puts everything back to the defaults.",
+    title: msg("Screener filters in a bottom sheet on phones"),
+    body: msg(
+      "On a phone, Filters now opens a sheet from the bottom with sort, order, language, sector and the hide toggles in one place. Results update as you pick, and the button shows how many repos match. Reset puts everything back to the defaults.",
+    ),
   },
   {
     date: "2026-12-18",
-    title: "Clearer loading and error states",
-    body: "A thin green bar shows when a page is loading, and slow pages show a skeleton instead of a blank screen. When something fails, you now get a Try again button that reloads just that part, a note if your device is offline, and a link to known limits.",
+    title: msg("Clearer loading and error states"),
+    body: msg(
+      "A thin green bar shows when a page is loading, and slow pages show a skeleton instead of a blank screen. When something fails, you now get a Try again button that reloads just that part, a note if your device is offline, and a link to known limits.",
+    ),
   },
   {
     date: "2026-12-18",
-    title: "Dossier at a glance",
-    body: "Every dossier now opens with six quick facts: stars and 24h gain, Early Signal (or how many warm-up days are left), last push and commits, safety warnings, license and Q-Day readiness. Each one jumps to the section that explains it.",
+    title: msg("Dossier at a glance"),
+    body: msg(
+      "Every dossier now opens with six quick facts: stars and 24h gain, Early Signal (or how many warm-up days are left), last push and commits, safety warnings, license and Q-Day readiness. Each one jumps to the section that explains it.",
+    ),
   },
   {
     date: "2026-12-18",
-    title: "Watchlist changes, compare tray and recently viewed",
-    body: "Your watchlist now shows what moved since you last checked. Add repos to a compare tray from any page and compare up to 4 at once, and find your last 10 dossiers on the home page and in search. All three stay in your browser only.",
+    title: msg("Watchlist changes, compare tray and recently viewed"),
+    body: msg(
+      "Your watchlist now shows what moved since you last checked. Add repos to a compare tray from any page and compare up to 4 at once, and find your last 10 dossiers on the home page and in search. All three stay in your browser only.",
+    ),
   },
   {
     date: "2026-12-18",
-    title: "More explanations and screen-reader captions",
-    body: "Info pop-ups now explain calls, hit rates, Q-Day, harvest-now-decrypt-later, PQC-ready, rising builders and shared builders, each with a link to the method. Every data table has a caption for screen readers.",
+    title: msg("More explanations and screen-reader captions"),
+    body: msg(
+      "Info pop-ups now explain calls, hit rates, Q-Day, harvest-now-decrypt-later, PQC-ready, rising builders and shared builders, each with a link to the method. Every data table has a caption for screen readers.",
+    ),
   },
   {
     date: "2026-12-18",
@@ -230,215 +336,291 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
   },
   {
     date: "2026-12-18",
-    title: "Sitemap, RSS feeds and installable app",
-    body: "A sitemap for search engines, RSS feeds for the changelog and for calls, and Omnivarus can now be installed as an app on phones and desktops. The app keeps no data offline; numbers always load live.",
+    title: msg("Sitemap, RSS feeds and installable app"),
+    body: msg(
+      "A sitemap for search engines, RSS feeds for the changelog and for calls, and Omnivarus can now be installed as an app on phones and desktops. The app keeps no data offline; numbers always load live.",
+    ),
   },
   {
     date: "2026-12-18",
-    title: "Changelog and takedown page",
-    body: "This page, plus a takedown and corrections page for repo owners and anyone named in Omnivarus content.",
+    title: msg("Changelog and takedown page"),
+    body: msg(
+      "This page, plus a takedown and corrections page for repo owners and anyone named in Omnivarus content.",
+    ),
   },
   {
     date: "2026-12-18",
-    title: "Mobile polish",
-    body: "Bigger touch targets for footer links, breadcrumbs and checkboxes, a shorter home search hint, and full repo names in Loudest signals on phones.",
+    title: msg("Mobile polish"),
+    body: msg(
+      "Bigger touch targets for footer links, breadcrumbs and checkboxes, a shorter home search hint, and full repo names in Loudest signals on phones.",
+    ),
   },
   {
     date: "2026-12-18",
-    title: "Adult-content filter and Method links on dossiers",
-    body: "Lists hide likely adult-content repos by default, with a Screener toggle. Every dossier panel now links to the Method section that explains it.",
+    title: msg("Adult-content filter and Method links on dossiers"),
+    body: msg(
+      "Lists hide likely adult-content repos by default, with a Screener toggle. Every dossier panel now links to the Method section that explains it.",
+    ),
   },
   {
     date: "2026-12-18",
-    title: "Screener grid, Called it countdown and shared styling",
-    body: "A list or grid view in the Screener, a live countdown to the first possible call with an example receipt marked as not real, and one consistent style for buttons, chips and tags.",
+    title: msg("Screener grid, Called it countdown and shared styling"),
+    body: msg(
+      "A list or grid view in the Screener, a live countdown to the first possible call with an example receipt marked as not real, and one consistent style for buttons, chips and tags.",
+    ),
   },
   {
     date: "2026-12-18",
-    title: "Interactive star chart and community rooms upgrade",
-    body: "Dossier charts with 24H to All ranges and values on hover, tap or arrow keys. Rooms got activity counts, filters, a character meter and clearer vote states.",
+    title: msg("Interactive star chart and community rooms upgrade"),
+    body: msg(
+      "Dossier charts with 24H to All ranges and values on hover, tap or arrow keys. Rooms got activity counts, filters, a character meter and clearer vote states.",
+    ),
   },
   {
     date: "2026-12-18",
-    title: "Malware guard fixes and wider pages",
-    body: "Fewer false flags on established repos, private repos never stored or shown, and pages that use more of a wide desktop screen.",
+    title: msg("Malware guard fixes and wider pages"),
+    body: msg(
+      "Fewer false flags on established repos, private repos never stored or shown, and pages that use more of a wide desktop screen.",
+    ),
   },
   {
     date: "2026-12-17",
-    title: "Roadmap page",
-    body: "A yearly main roadmap, a future ideas list and community requests with upvotes and an automatic check before anything is posted.",
+    title: msg("Roadmap page"),
+    body: msg(
+      "A yearly main roadmap, a future ideas list and community requests with upvotes and an automatic check before anything is posted.",
+    ),
   },
   {
     date: "2026-12-16",
-    title: "Malware guard and Called it hit rate on the home page",
-    body: "Repos that look like malware bait are warned about and kept out of rankings and calls. The running hit rate now sits on the home page.",
+    title: msg("Malware guard and Called it hit rate on the home page"),
+    body: msg(
+      "Repos that look like malware bait are warned about and kept out of rankings and calls. The running hit rate now sits on the home page.",
+    ),
   },
   {
     date: "2026-12-15",
-    title: "Review fixes from the Lovable Discord",
-    body: "One live indicator, a shorter tagline, stats inside the hero, a quieter radar with a hotspot list, and a lighter mobile layout.",
+    title: msg("Review fixes from the Lovable Discord"),
+    body: msg(
+      "One live indicator, a shorter tagline, stats inside the hero, a quieter radar with a hotspot list, and a lighter mobile layout.",
+    ),
   },
   {
     date: "2026-12-14",
-    title: "Builders, Q-Day tools and legal pages",
-    body: "Builder profiles, rising builders, the builder graph, Followers trending, the Q-Day clock and readiness leaderboard, and Terms, Privacy, Cookies and Disclaimer pages.",
+    title: msg("Builders, Q-Day tools and legal pages"),
+    body: msg(
+      "Builder profiles, rising builders, the builder graph, Followers trending, the Q-Day clock and readiness leaderboard, and Terms, Privacy, Cookies and Disclaimer pages.",
+    ),
   },
   {
     date: "2026-12-14",
-    title: "Early Signal, Called it and Compare",
-    body: "A 0 to 100 Early Signal score with confidence, dated calls checked after 7 and 30 days, and Compare for up to four repos.",
+    title: msg("Early Signal, Called it and Compare"),
+    body: msg(
+      "A 0 to 100 Early Signal score with confidence, dated calls checked after 7 and 30 days, and Compare for up to four repos.",
+    ),
   },
   {
     date: "2026-12-14",
-    title: "Omnivarus goes live",
-    body: "The radar, Screener, dossiers, sectors, post-quantum scanner, community rooms and watchlists.",
+    title: msg("Omnivarus goes live"),
+    body: msg(
+      "The radar, Screener, dossiers, sectors, post-quantum scanner, community rooms and watchlists.",
+    ),
   },
 ];
 
 export const METHOD_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-20",
-    title: "Calls fingerprint: what is hashed (format v1)",
-    body: "Each call's fingerprint is the SHA-256 of v1, call id, repo id, repo name, call time in Unix milliseconds, score, confidence, stars at call, forks at call and the reasons as key-sorted JSON, joined with |. The 7-day and 30-day results get their own fingerprints (v1, call id, 7d or 30d, stars recorded, time recorded) once they exist. A daily file lists these per call, one fingerprint for the whole list and the previous day's fingerprint. A published call fingerprint or result fingerprint must never change; an empty result may be filled in later. The call rules, thresholds and hit rules are unchanged.",
+    title: msg("Calls fingerprint: what is hashed (format v1)"),
+    body: msg(
+      "Each call's fingerprint is the SHA-256 of v1, call id, repo id, repo name, call time in Unix milliseconds, score, confidence, stars at call, forks at call and the reasons as key-sorted JSON, joined with |. The 7-day and 30-day results get their own fingerprints (v1, call id, 7d or 30d, stars recorded, time recorded) once they exist. A daily file lists these per call, one fingerprint for the whole list and the previous day's fingerprint. A published call fingerprint or result fingerprint must never change; an empty result may be filled in later. The call rules, thresholds and hit rules are unchanged.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Adult-content filter: age gates, promo links and more terms",
-    body: 'The filter now also matches age gates written as a promise ("18+ only", "for 18+", "18+. Try it"), doujinshi, hanime, ecchi and lewd, a known adult promo link, and more adult GitHub topics. Version numbers like "Node 18+" still don\'t count. Topics are now read up to GitHub\'s limit of 20, not 12.',
+    title: msg("Adult-content filter: age gates, promo links and more terms"),
+    body: 'The filter now also matches age gates written as a promise ("18+ only", "for 18+", msg("18+. Try it")), doujinshi, hanime, ecchi and lewd, a known adult promo link, and more adult GitHub topics. Version numbers like "Node 18+" still don\'t count. Topics are now read up to GitHub\'s limit of 20, not 12.',
   },
   {
     date: "2026-12-19",
-    title: "CI/CD, cloud identity and secrets hygiene: evidence rules",
-    body: "New dossier readings from the default-branch file list, up to 25 workflow files, the file names on the three latest releases, .gitignore and .pre-commit-config.yaml, read live, cached up to six hours, never stored and never part of a score. Token permissions: every workflow declares them (top level or every job); write-all is a pattern to review. Pinned actions: third-party actions pinned to a 40-character commit. Fork pull requests: pull_request_target with a checkout of the pull request head is a pattern to review. Untrusted text: PR, issue, comment, commit-message or branch-name expressions inside run steps are a pattern to review. Provenance: signature or attestation files on releases, or a known signing step. Cloud identity: OIDC logins versus named long-lived key secrets. Secrets: a known scanner in CI or pre-commit, .env in .gitignore plus a .env.example, and counts of secret-prone file names outside test and example folders. Evidence wording: Not found is now No evidence found on the AI and agent security and Identity and passkeys panels, and Scorecard's Missing band is now Not met; the rules behind them are unchanged.",
+    title: msg("CI/CD, cloud identity and secrets hygiene: evidence rules"),
+    body: msg(
+      "New dossier readings from the default-branch file list, up to 25 workflow files, the file names on the three latest releases, .gitignore and .pre-commit-config.yaml, read live, cached up to six hours, never stored and never part of a score. Token permissions: every workflow declares them (top level or every job); write-all is a pattern to review. Pinned actions: third-party actions pinned to a 40-character commit. Fork pull requests: pull_request_target with a checkout of the pull request head is a pattern to review. Untrusted text: PR, issue, comment, commit-message or branch-name expressions inside run steps are a pattern to review. Provenance: signature or attestation files on releases, or a known signing step. Cloud identity: OIDC logins versus named long-lived key secrets. Secrets: a known scanner in CI or pre-commit, .env in .gitignore plus a .env.example, and counts of secret-prone file names outside test and example folders. Evidence wording: Not found is now No evidence found on the AI and agent security and Identity and passkeys panels, and Scorecard's Missing band is now Not met; the rules behind them are unchanged.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Post-quantum score: PQC-ready needs broad post-quantum use",
-    body: "A scan now reads PQC-ready only when post-quantum use is broad: ML-KEM or ML-DSA named in at least 3 files, or a post-quantum library among the dependencies, and no more files naming classical algorithms (RSA, elliptic curves) than post-quantum ones. Otherwise a scan with some post-quantum evidence is capped at 79 (In transition). Before, one file naming ML-KEM could lift a repo to PQC-ready. Stored reports are graded with the current rule whenever they are shown. The points, the 50 cap without post-quantum evidence and the 80 and 55 grade lines are unchanged.",
+    title: msg("Post-quantum score: PQC-ready needs broad post-quantum use"),
+    body: msg(
+      "A scan now reads PQC-ready only when post-quantum use is broad: ML-KEM or ML-DSA named in at least 3 files, or a post-quantum library among the dependencies, and no more files naming classical algorithms (RSA, elliptic curves) than post-quantum ones. Otherwise a scan with some post-quantum evidence is capped at 79 (In transition). Before, one file naming ML-KEM could lift a repo to PQC-ready. Stored reports are graded with the current rule whenever they are shown. The points, the 50 cap without post-quantum evidence and the 80 and 55 grade lines are unchanged.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "License tiers: Creative Commons and Other standard",
-    body: "Two new license tiers. Creative Commons holds the CC Attribution family (CC0 stays Permissive). Other standard holds real SPDX licenses outside the main groups, which used to count as Unspecified; Unspecified now means no license file. For licenses GitHub reports as NOASSERTION, dossiers read the license file and use the tier of a standard license whose wording it contains. A few more ids joined existing groups: Artistic-2.0, PostgreSQL, NCSA, UPL-1.0, PSF-2.0, Unicode and X11 as Permissive, OFL as Weak copyleft.",
+    title: msg("License tiers: Creative Commons and Other standard"),
+    body: msg(
+      "Two new license tiers. Creative Commons holds the CC Attribution family (CC0 stays Permissive). Other standard holds real SPDX licenses outside the main groups, which used to count as Unspecified; Unspecified now means no license file. For licenses GitHub reports as NOASSERTION, dossiers read the license file and use the tier of a standard license whose wording it contains. A few more ids joined existing groups: Artistic-2.0, PostgreSQL, NCSA, UPL-1.0, PSF-2.0, Unicode and X11 as Permissive, OFL as Weak copyleft.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Post-quantum score: no ready grade without post-quantum evidence",
-    body: "A scan that finds no ML-KEM or ML-DSA in the code and no post-quantum library among the dependencies is now capped at 50 (Not ready). Before, a repo with RSA only and nothing post-quantum scored 80 and read PQC-ready. 25 stored reports were lowered to 50, and stored reports are graded with the current rule whenever they are shown. The other points and the 80 and 55 grade lines are unchanged.",
+    title: msg("Post-quantum score: no ready grade without post-quantum evidence"),
+    body: msg(
+      "A scan that finds no ML-KEM or ML-DSA in the code and no post-quantum library among the dependencies is now capped at 50 (Not ready). Before, a repo with RSA only and nothing post-quantum scored 80 and read PQC-ready. 25 stored reports were lowered to 50, and stored reports are graded with the current rule whenever they are shown. The other points and the 80 and 55 grade lines are unchanged.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "License tiers: Custom is separate from Unspecified",
-    body: "A repo with a license file GitHub cannot match to a standard license (reported as Other / NOASSERTION, as for Bun and Node.js) now reads Custom instead of Unspecified. Unspecified is kept for repos with no license file found. Omnivarus does not read the file, so Custom says nothing about how permissive the terms are.",
+    title: msg("License tiers: Custom is separate from Unspecified"),
+    body: msg(
+      "A repo with a license file GitHub cannot match to a standard license (reported as Other / NOASSERTION, as for Bun and Node.js) now reads Custom instead of Unspecified. Unspecified is kept for repos with no license file found. Omnivarus does not read the file, so Custom says nothing about how permissive the terms are.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Security policy: owner-wide defaults count",
-    body: "When a repo has no SECURITY.md of its own, Omnivarus now also checks the owner's public .github repository, where GitHub keeps one default policy for all of an owner's repos. The dossier, the AI and agent security panel and scanner reports say Present for these and name it as the owner-wide default. Only the file's existence is checked.",
+    title: msg("Security policy: owner-wide defaults count"),
+    body: msg(
+      "When a repo has no SECURITY.md of its own, Omnivarus now also checks the owner's public .github repository, where GitHub keeps one default policy for all of an owner's repos. The dossier, the AI and agent security panel and scanner reports say Present for these and name it as the owner-wide default. Only the file's existence is checked.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Identity and passkeys: evidence rules",
-    body: "New dossier reading. Mentioned: the README prose or topics name passkeys, WebAuthn, FIDO2, security keys (YubiKey, U2F, CTAP) or phishing-resistant or passwordless sign-in; code blocks are skipped. Implemented: a listed passkey, WebAuthn, hardware-key or passkey sign-in library appears in GitHub's dependency list. Verified and Adopted are never set, because there is no independent test source and no adoption measure. Source: live GitHub reads shared with the AI and agent security panel, six-hour memory cache, no database, no effect on any score.",
+    title: msg("Identity and passkeys: evidence rules"),
+    body: msg(
+      "New dossier reading. Mentioned: the README prose or topics name passkeys, WebAuthn, FIDO2, security keys (YubiKey, U2F, CTAP) or phishing-resistant or passwordless sign-in; code blocks are skipped. Implemented: a listed passkey, WebAuthn, hardware-key or passkey sign-in library appears in GitHub's dependency list. Verified and Adopted are never set, because there is no independent test source and no adoption measure. Source: live GitHub reads shared with the AI and agent security panel, six-hour memory cache, no database, no effect on any score.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Screener: watch counts shown and sortable, still outside every signal",
-    body: "The Screener now displays the signed-in watch total and 7-day community signal totals, and can sort by the watch total (ties by momentum). Signed-out watchlists are not counted. These numbers remain display-only: they are not inputs to momentum, Early Signal, Called it or any label, and Most watched changes no other ranking.",
+    title: msg("Screener: watch counts shown and sortable, still outside every signal"),
+    body: msg(
+      "The Screener now displays the signed-in watch total and 7-day community signal totals, and can sort by the watch total (ties by momentum). Signed-out watchlists are not counted. These numbers remain display-only: they are not inputs to momentum, Early Signal, Called it or any label, and Most watched changes no other ranking.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Builders: flagged and adult-content repos no longer count",
-    body: "The Builders ranking, rising builders, builder moves, the builder graph, builder profiles and Followers trending now leave out the repos the Screener hides by default: repos flagged by the malware guard and repos matched by the adult-content filter. A builder's repos, stars, momentum, top repo and top sector are counted from what remains, and a builder with nothing left drops off. Before this, adult promo accounts could rank near the top of Builders.",
+    title: msg("Builders: flagged and adult-content repos no longer count"),
+    body: msg(
+      "The Builders ranking, rising builders, builder moves, the builder graph, builder profiles and Followers trending now leave out the repos the Screener hides by default: repos flagged by the malware guard and repos matched by the adult-content filter. A builder's repos, stars, momentum, top repo and top sector are counted from what remains, and a builder with nothing left drops off. Before this, adult promo accounts could rank near the top of Builders.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Watch counts and signal totals: what is counted",
-    body: "Omnivarus can now report two public totals per repo: how many signed-in members have it on their watchlist, and 7-day counts for each of the five community signals. Watchlists kept on a device while signed out are never counted. Only totals are returned, never who watched or voted, and these numbers never feed Early Signal, Called it or Breakout. The Screener does not show them yet.",
+    title: msg("Watch counts and signal totals: what is counted"),
+    body: msg(
+      "Omnivarus can now report two public totals per repo: how many signed-in members have it on their watchlist, and 7-day counts for each of the five community signals. Watchlists kept on a device while signed out are never counted. Only totals are returned, never who watched or voted, and these numbers never feed Early Signal, Called it or Breakout. The Screener does not show them yet.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "New rules: AI and agent security evidence",
-    body: "A repo counts as an agent repo when GitHub's dependency list has a known agent framework or MCP SDK (16 families, listed in src/lib/agentsec.ts) and its README mentions agents, MCP or LLMs, or it has an agent topic. Each of six safeguards is Implemented when a known library for it is a dependency, Mentioned when its words appear in the README prose (code blocks, HTML and images are skipped) or topics, and Not found otherwise. Verified is never given. Read live from GitHub, cached up to six hours, not stored, and never part of any score.",
+    title: msg("New rules: AI and agent security evidence"),
+    body: msg(
+      "A repo counts as an agent repo when GitHub's dependency list has a known agent framework or MCP SDK (16 families, listed in src/lib/agentsec.ts) and its README mentions agents, MCP or LLMs, or it has an agent topic. Each of six safeguards is Implemented when a known library for it is a dependency, Mentioned when its words appear in the README prose (code blocks, HTML and images are skipped) or topics, and Not found otherwise. Verified is never given. Read live from GitHub, cached up to six hours, not stored, and never part of any score.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "New data source: OpenSSF Scorecard",
-    body: "Dossiers read OpenSSF Scorecard's free public API live and cache the answer for up to six hours; nothing is stored. Checks read Pass at 8+, Partial at 4-7, Missing at 0-3 and Not decided at -1; readings older than 30 days are marked. Scorecard grades are shown beside Omnivarus's numbers and do not change momentum, Early Signal, Called it or Q-Day scores.",
+    title: msg("New data source: OpenSSF Scorecard"),
+    body: msg(
+      "Dossiers read OpenSSF Scorecard's free public API live and cache the answer for up to six hours; nothing is stored. Checks read Pass at 8+, Partial at 4-7, Missing at 0-3 and Not decided at -1; readings older than 30 days are marked. Scorecard grades are shown beside Omnivarus's numbers and do not change momentum, Early Signal, Called it or Q-Day scores.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Post-quantum evidence levels",
-    body: "Post-quantum findings now carry an evidence level. Mentioned: ML-KEM, ML-DSA, Kyber or Dilithium appear in the repo's files. Implemented: the repo depends on a known post-quantum library. Verified and Adopted stay empty until Omnivarus has an independent test source and a measure of ecosystem use. The score formula is unchanged.",
+    title: msg("Post-quantum evidence levels"),
+    body: msg(
+      "Post-quantum findings now carry an evidence level. Mentioned: ML-KEM, ML-DSA, Kyber or Dilithium appear in the repo's files. Implemented: the repo depends on a known post-quantum library. Verified and Adopted stay empty until Omnivarus has an independent test source and a measure of ecosystem use. The score formula is unchanged.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "256-bit curve watch",
-    body: 'Scans now mark "256-bit curve: under watch" when they find Ed25519 / X25519 or a dependency built on a 256-bit curve, and "Possible 256-bit curve: under watch" for ECDSA / ECDH or multi-curve libraries, where names cannot tell the size. This follows the December 2026 advice from the NSA, Chrome and Germany\'s BSI. Nothing public shows these curves broken, so the label is a precaution and does not change any score.',
+    title: msg("256-bit curve watch"),
+    body: 'Scans now mark msg("256-bit curve: under watch") when they find Ed25519 / X25519 or a dependency built on a 256-bit curve, and msg("Possible 256-bit curve: under watch") for ECDSA / ECDH or multi-curve libraries, where names cannot tell the size. This follows the December 2026 advice from the NSA, Chrome and Germany\'s BSI. Nothing public shows these curves broken, so the label is a precaution and does not change any score.',
   },
   {
     date: "2026-12-19",
-    title: "Fewer Uncatalogued repos",
-    body: "A repo found outside the sector sweeps is placed by its topics first, now with more recognised topics (for example jwt, oauth and tls go to Identity & Crypto, bitcoin to Web3). If no topic fits, a language with one clear home places it (C++ to Systems, Swift and Kotlin to Mobile, HTML and CSS to Frontend, Shell to DevOps). JavaScript, Java and C# repos with no matching topic stay Uncatalogued rather than being guessed. Repos already stored as Uncatalogued were re-placed with the same rules.",
+    title: msg("Fewer Uncatalogued repos"),
+    body: msg(
+      "A repo found outside the sector sweeps is placed by its topics first, now with more recognised topics (for example jwt, oauth and tls go to Identity & Crypto, bitcoin to Web3). If no topic fits, a language with one clear home places it (C++ to Systems, Swift and Kotlin to Mobile, HTML and CSS to Frontend, Shell to DevOps). JavaScript, Java and C# repos with no matching topic stay Uncatalogued rather than being guessed. Repos already stored as Uncatalogued were re-placed with the same rules.",
+    ),
   },
   {
     date: "2026-12-19",
-    title: "Fonts no longer loaded from Google",
-    body: "The site's fonts are served from Omnivarus, so opening a page no longer sends a request to Google Fonts. The Privacy and Cookies pages say so.",
+    title: msg("Fonts no longer loaded from Google"),
+    body: msg(
+      "The site's fonts are served from Omnivarus, so opening a page no longer sends a request to Google Fonts. The Privacy and Cookies pages say so.",
+    ),
   },
   {
     date: "2026-12-18",
-    title: "Licenses are rechecked, and NOASSERTION is explained",
-    body: "A license added or fixed after a repo was first stored used to stay stale, because hourly readings refresh only stars and forks. Opening a dossier now rechecks the license against GitHub once a day, or at most once an hour while it reads as missing or unrecognised. The dossier also says in plain words when GitHub found a license file it could not match to a standard license.",
+    title: msg("Licenses are rechecked, and NOASSERTION is explained"),
+    body: msg(
+      "A license added or fixed after a repo was first stored used to stay stale, because hourly readings refresh only stars and forks. Opening a dossier now rechecks the license against GitHub once a day, or at most once an hour while it reads as missing or unrecognised. The dossier also says in plain words when GitHub found a license file it could not match to a standard license.",
+    ),
   },
   {
     date: "2026-12-18",
-    title: "Adult-content filter catches AI companion spam",
-    body: 'The filter now also matches "uncensored for 18+" or "uncensored for adults", futa, deepnude, undress AI and sex toys, plus topics like hentai2read and ai-futa-generator. This caught four repos from one promo network. "AI girlfriend" alone is not filtered, and repos only about uncensored text models stay listed.',
+    title: msg("Adult-content filter catches AI companion spam"),
+    body: 'The filter now also matches msg("uncensored for 18+") or msg("uncensored for adults"), futa, deepnude, undress AI and sex toys, plus topics like hentai2read and ai-futa-generator. This caught four repos from one promo network. msg("AI girlfriend") alone is not filtered, and repos only about uncensored text models stay listed.',
   },
   {
     date: "2026-12-18",
-    title: "Adult-content filter catches more wording",
-    body: 'The filter now also matches "for adults" in French and Spanish (pour adultes, para adultos), promo wording like "hot AI photos" and the topic uncensored-ai-image-video-generator. Repos only about uncensored text models stay listed.',
+    title: msg("Adult-content filter catches more wording"),
+    body: 'The filter now also matches msg("for adults") in French and Spanish (pour adultes, para adultos), promo wording like msg("hot AI photos") and the topic uncensored-ai-image-video-generator. Repos only about uncensored text models stay listed.',
   },
   {
     date: "2026-12-18",
-    title: "No estimates for repos with zero stars",
-    body: "A repo with zero stars and no measured window used to get a large ≈ estimate from its lifetime rate (one week over a one-week floor reads as +100%). It now shows warming up, momentum 0 and Steady until it has a star or a real reading. The README badge says warming up too.",
+    title: msg("No estimates for repos with zero stars"),
+    body: msg(
+      "A repo with zero stars and no measured window used to get a large ≈ estimate from its lifetime rate (one week over a one-week floor reads as +100%). It now shows warming up, momentum 0 and Steady until it has a star or a real reading. The README badge says warming up too.",
+    ),
   },
   {
     date: "2026-12-18",
-    title: "Adult-content filter",
-    body: "Lists hide repos whose name, description or exact topics match an adult-content word list, by default. The filter reads no source code and can be turned off in the Screener.",
+    title: msg("Adult-content filter"),
+    body: msg(
+      "Lists hide repos whose name, description or exact topics match an adult-content word list, by default. The filter reads no source code and can be turned off in the Screener.",
+    ),
   },
   {
     date: "2026-12-18",
-    title: "Malware guard: Needs review and key tools",
-    body: "On established repos, a match from the README wording check alone now shows Needs review instead of a flag. Standard key-generation commands (ssh-keygen, openssl genrsa, gpg --gen-key) no longer trigger the keygen wording check.",
+    title: msg("Malware guard: Needs review and key tools"),
+    body: msg(
+      "On established repos, a match from the README wording check alone now shows Needs review instead of a flag. Standard key-generation commands (ssh-keygen, openssl genrsa, gpg --gen-key) no longer trigger the keygen wording check.",
+    ),
   },
   {
     date: "2026-12-18",
-    title: "Private repositories removed",
-    body: "A repo GitHub marks private is never stored. A tracked repo that turns private is removed with its readings, scans and calls at the next hourly check.",
+    title: msg("Private repositories removed"),
+    body: msg(
+      "A repo GitHub marks private is never stored. A tracked repo that turns private is removed with its readings, scans and calls at the next hourly check.",
+    ),
   },
   {
     date: "2026-12-16",
-    title: "Malware guard thresholds",
-    body: "Flags come from wording (description, topics, README), top-level file names on near-empty repos (8 entries or fewer), star spikes of 50 or more a day on accounts under 30 days old with 3 commits or fewer, and dependencies on the OSV malicious-packages list.",
+    title: msg("Malware guard thresholds"),
+    body: msg(
+      "Flags come from wording (description, topics, README), top-level file names on near-empty repos (8 entries or fewer), star spikes of 50 or more a day on accounts under 30 days old with 3 commits or fewer, and dependencies on the OSV malicious-packages list.",
+    ),
   },
   {
     date: "2026-12-14",
-    title: "Followers trending counts Omnivarus follows",
-    body: "Ranking uses follows made on Omnivarus while signed in. GitHub follower counts are shown separately and labelled.",
+    title: msg("Followers trending counts Omnivarus follows"),
+    body: msg(
+      "Ranking uses follows made on Omnivarus while signed in. GitHub follower counts are shown separately and labelled.",
+    ),
   },
   {
     date: "2026-12-14",
-    title: "Call rules",
-    body: "A call is logged at an Early Signal of 70 or more with confidence 60 or more and 7 days of readings. It is a hit at +10% stars in 7 days or +25% in 30 days, graded separately.",
+    title: msg("Call rules"),
+    body: msg(
+      "A call is logged at an Early Signal of 70 or more with confidence 60 or more and 7 days of readings. It is a hit at +10% stars in 7 days or +25% in 30 days, graded separately.",
+    ),
   },
   {
     date: "2026-12-14",
-    title: "Breakout needs measured growth",
-    body: "The Breakout label counts only windows Omnivarus measured itself. Estimates cap a repo at Climbing.",
+    title: msg("Breakout needs measured growth"),
+    body: msg(
+      "The Breakout label counts only windows Omnivarus measured itself. Estimates cap a repo at Climbing.",
+    ),
   },
 ];

@@ -25,6 +25,7 @@ import {
 } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
+import { msg, useT } from "@/i18n";
 const PRESETS = [
   ["React vs Vue", "facebook/react", "vuejs/core"],
   ["Bun vs Node", "oven-sh/bun", "nodejs/node"],
@@ -91,7 +92,9 @@ export const Route = createFileRoute("/compare")({
   }),
   component: Compare,
   errorComponent: ({ reset }) => (
-    <RouteError reset={reset}>The comparison could not load. Try again shortly.</RouteError>
+    <RouteError reset={reset}>
+      {msg("The comparison could not load. Try again shortly.")}
+    </RouteError>
   ),
   notFoundComponent: () => null,
 });
@@ -184,7 +187,13 @@ function winners(row: Row): boolean[] {
   return scores.map((s) => unique && s === best);
 }
 
-const warming = <span className="text-muted-foreground">Warming up</span>;
+/** A muted, translated cell note. */
+function Muted({ text }: { text: string }) {
+  const tr = useT();
+  return <span className="text-muted-foreground">{tr(text)}</span>;
+}
+
+const warming = <Muted text={msg("Warming up")} />;
 const none = <span className="text-muted-foreground">—</span>;
 
 function buildRows(items: Derived[], votes: (number | null)[]): { title: string; rows: Row[] }[] {
@@ -197,10 +206,10 @@ function buildRows(items: Derived[], votes: (number | null)[]): { title: string;
     }));
   return [
     {
-      title: "Signal",
+      title: msg("Signal"),
       rows: [
         {
-          label: "Early Signal",
+          label: msg("Early Signal"),
           info: "early",
           cells: each(({ early }) =>
             early.state === "ready"
@@ -209,26 +218,26 @@ function buildRows(items: Derived[], votes: (number | null)[]): { title: string;
           ),
         },
         {
-          label: "Momentum",
+          label: msg("Momentum"),
           info: "momentum",
           cells: each(({ repo }) => ({ text: repo.momentum.toFixed(1), score: repo.momentum })),
         },
         {
-          label: "Stars",
+          label: msg("Stars"),
           cells: each(({ repo }) => ({
             text: repo.stars.toLocaleString("en-US"),
             score: repo.stars,
           })),
         },
         {
-          label: "Forks",
+          label: msg("Forks"),
           cells: each(({ repo }) => ({
             text: repo.forks.toLocaleString("en-US"),
             score: repo.forks,
           })),
         },
         {
-          label: "Builder ratio",
+          label: msg("Builder ratio"),
           info: "builderRatio",
           cells: each(({ repo }) => ({
             text: `${builderRatio(repo.stars, repo.forks).toFixed(1)}%`,
@@ -238,8 +247,8 @@ function buildRows(items: Derived[], votes: (number | null)[]): { title: string;
         { label: "24h velocity", info: "estimate", cells: vel("v24h") },
         { label: "7d velocity", cells: vel("v7d") },
         {
-          label: "Stars / day",
-          note: "Lifetime average",
+          label: msg("Stars / day"),
+          note: msg("Lifetime average"),
           cells: each(({ repo }) => ({
             text: repo.stars_per_day.toFixed(1),
             score: repo.stars_per_day,
@@ -248,15 +257,15 @@ function buildRows(items: Derived[], votes: (number | null)[]): { title: string;
       ],
     },
     {
-      title: "Trust and people",
+      title: msg("Trust and people"),
       rows: [
         {
-          label: "Star integrity",
+          label: msg("Star integrity"),
           info: "integrity",
           cells: each(({ passed }) => ({ text: `${passed} of 3 checks`, score: passed })),
         },
         {
-          label: "Commits / 7d",
+          label: msg("Commits / 7d"),
           cells: each(({ commits7d, commitsText }) =>
             commitsText === null
               ? { text: none, score: null }
@@ -264,7 +273,7 @@ function buildRows(items: Derived[], votes: (number | null)[]): { title: string;
           ),
         },
         {
-          label: "Committers / 90d",
+          label: msg("Committers / 90d"),
           cells: each(({ committers }) =>
             committers === null
               ? { text: none, score: null }
@@ -272,9 +281,9 @@ function buildRows(items: Derived[], votes: (number | null)[]): { title: string;
           ),
         },
         {
-          label: "Top author share",
+          label: msg("Top author share"),
           info: "concentration",
-          note: "Lower is better",
+          note: msg("Lower is better"),
           cells: each(({ topShare, bus }) =>
             topShare === null
               ? { text: none, score: null }
@@ -282,22 +291,22 @@ function buildRows(items: Derived[], votes: (number | null)[]): { title: string;
           ),
         },
         {
-          label: "Community signals",
-          note: "Votes, last 7 days",
+          label: msg("Community signals"),
+          note: msg("Votes, last 7 days"),
           cells: each((_, i) => {
             const v = votes[i] ?? null;
             return v === null
               ? { text: none, score: null }
-              : { text: v === 0 ? "No votes yet" : String(v), score: v > 0 ? v : null };
+              : { text: v === 0 ? msg("No votes yet") : String(v), score: v > 0 ? v : null };
           }),
         },
       ],
     },
     {
-      title: "Risk and setup",
+      title: msg("Risk and setup"),
       rows: [
         {
-          label: "Licence",
+          label: msg("Licence"),
           cells: each(({ tier, repo }) => ({
             text:
               tier === "Custom"
@@ -307,17 +316,17 @@ function buildRows(items: Derived[], votes: (number | null)[]): { title: string;
           })),
         },
         {
-          label: "Post-quantum readiness",
+          label: msg("Post-quantum readiness"),
           info: "pqScore",
           cells: each(({ pq }) =>
             pq === undefined
-              ? { text: <span className="text-muted-foreground">Not scanned</span>, score: null }
+              ? { text: <Muted text={msg("Not scanned")} />, score: null }
               : { text: pq === null ? pqGrade(null) : `${pq} · ${pqGrade(pq)}`, score: pq },
           ),
         },
         {
-          label: "Setup",
-          note: "Estimated time to first run",
+          label: msg("Setup"),
+          note: msg("Estimated time to first run"),
           cells: each(({ setup }) =>
             setup
               ? {
@@ -328,7 +337,7 @@ function buildRows(items: Derived[], votes: (number | null)[]): { title: string;
           ),
         },
         {
-          label: "Languages",
+          label: msg("Languages"),
           cells: each(({ languages, repo }) => ({
             text: languages ?? repo.language ?? none,
             score: null,
@@ -341,6 +350,7 @@ function buildRows(items: Derived[], votes: (number | null)[]): { title: string;
 
 /** Star growth of every repo since the start of the window, drawn on one scale. */
 function OverlayChart({ items }: { items: Derived[] }) {
+  const tr = useT();
   const [range, setRange] = useState<(typeof RANGES)[number]>(7);
   const W = 720;
   const H = 240;
@@ -370,13 +380,19 @@ function OverlayChart({ items }: { items: Derived[] }) {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 id="chart-heading" className="font-display text-2xl font-bold uppercase">
-            Star growth, overlaid
+            {tr("Star growth, overlaid")}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Percentage change since the start of the window, so big and small repos share one scale.
+            {tr(
+              "Percentage change since the start of the window, so big and small repos share one scale.",
+            )}
           </p>
         </div>
-        <div role="group" aria-label="Chart range" className="inline-flex border border-border">
+        <div
+          role="group"
+          aria-label={tr("Chart range")}
+          className="inline-flex border border-border"
+        >
           {RANGES.map((r) => (
             <button
               key={r}
@@ -427,7 +443,7 @@ function OverlayChart({ items }: { items: Derived[] }) {
         </div>
       ) : (
         <StateBox kind="warming" className="mt-4">
-          Warming up — the chart appears once these repos have a full day of readings.
+          {tr("Warming up — the chart appears once these repos have a full day of readings.")}
         </StateBox>
       )}
       <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
@@ -451,7 +467,7 @@ function OverlayChart({ items }: { items: Derived[] }) {
               <span className="text-muted-foreground">
                 {last
                   ? `${last.pct >= 0 ? "+" : "−"}${Math.abs(last.pct).toFixed(1)}%`
-                  : "warming up"}
+                  : tr("warming up")}
               </span>
             </li>
           );
@@ -462,6 +478,7 @@ function OverlayChart({ items }: { items: Derived[] }) {
 }
 
 function Compare() {
+  const tr = useT();
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const loaded = Route.useLoaderData();
@@ -555,7 +572,7 @@ function Compare() {
             ["Early Signal", d.early.state === "ready" ? String(d.early.score) : "Warming up"],
           ],
         })),
-        verdictList.map(([title, verdict]) => `${title}: ${verdict.text}`),
+        verdictList.map(([title, verdict]) => `${title}: ${tr(verdict.text)}`),
         window.location.href,
       );
       const url = URL.createObjectURL(blob);
@@ -578,13 +595,15 @@ function Compare() {
       <PageHeader
         crumbs={
           <Breadcrumbs>
-            <Link to="/">Radar</Link>
-            <span>Compare</span>
+            <Link to="/">{tr("Radar")}</Link>
+            <span>{tr("Compare")}</span>
           </Breadcrumbs>
         }
-        label="Head-to-head"
-        title="Compare GitHub Repositories"
-        intro="Put up to four public repositories side by side. The single best measured value wins each row; ties and estimates win nothing."
+        label={tr("Head-to-head")}
+        title={tr("Compare GitHub Repositories")}
+        intro={tr(
+          "Put up to four public repositories side by side. The single best measured value wins each row; ties and estimates win nothing.",
+        )}
       />
 
       <form
@@ -598,8 +617,8 @@ function Compare() {
         {KEYS.map((k, i) => (
           <label key={k} className="block min-w-0">
             <span className="label-mono text-muted-foreground">
-              Repository {i + 1}
-              {i > 1 ? " · optional" : ""}
+              {tr("Repository")} {i + 1}
+              {i > 1 ? tr(" · optional") : ""}
             </span>
             <input
               key={search[k]}
@@ -607,7 +626,7 @@ function Compare() {
               defaultValue={search[k]}
               list="compare-suggestions"
               onChange={(e) => setTyped(e.target.value)}
-              placeholder="owner/name"
+              placeholder={tr("owner/name")}
               autoComplete="off"
               spellCheck={false}
               className="mt-1 h-11 w-full border border-input bg-background px-3 font-mono text-sm focus:border-signal"
@@ -618,7 +637,7 @@ function Compare() {
           type="submit"
           className="label-mono h-11 self-end bg-signal px-6 font-bold text-primary-foreground sm:col-span-2 lg:col-span-1"
         >
-          Compare
+          {tr("Compare")}
         </button>
         <datalist id="compare-suggestions">
           {(suggest.data?.rows ?? []).map((r) => (
@@ -640,14 +659,16 @@ function Compare() {
 
       {missing.length > 0 ? (
         <StateBox kind="error" className="mt-6">
-          {missing.map((m) => `“${m}”`).join(", ")} wasn’t found. Check the owner/name spelling.
+          {missing.map((m) => `“${m}”`).join(", ")}{" "}
+          {tr("wasn’t found. Check the owner/name spelling.")}
         </StateBox>
       ) : null}
 
       {items.length === 0 ? (
         <StateBox className="mt-8">
-          Pick at least two repositories — a preset above, or type owner/name for any public
-          repository.
+          {tr(
+            "Pick at least two repositories — a preset above, or type owner/name for any public repository.",
+          )}
         </StateBox>
       ) : (
         <ul
@@ -670,7 +691,7 @@ function Compare() {
                     className={SERIES[i]?.stroke}
                   />
                 </svg>
-                Repo {i + 1}
+                {tr("Repo")} {i + 1}
               </p>
               <Link
                 to="/repo/$owner/$name"
@@ -691,7 +712,7 @@ function Compare() {
                 </span>
               </Link>
               <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">
-                {repo.description ?? "No description provided."}
+                {repo.description ?? tr("No description provided.")}
               </p>
               <div className="mt-auto flex flex-wrap items-center gap-2 pt-3">
                 <SignalBadge repo={repo} />
@@ -699,7 +720,7 @@ function Compare() {
                   {i > 0 ? (
                     <button
                       type="button"
-                      aria-label={`Move ${repo.full_name} left`}
+                      aria-label={tr("Move {fullName} left", { fullName: repo.full_name })}
                       onClick={() => {
                         const next = [...current];
                         [next[i - 1], next[i]] = [next[i] ?? "", next[i - 1] ?? ""];
@@ -712,7 +733,7 @@ function Compare() {
                   ) : null}
                   <button
                     type="button"
-                    aria-label={`Remove ${repo.full_name}`}
+                    aria-label={tr("Remove {fullName}", { fullName: repo.full_name })}
                     onClick={() => go(current.filter((_, j) => j !== i))}
                     className="inline-flex size-9 items-center justify-center border border-border text-muted-foreground hover:border-signal hover:text-signal"
                   >
@@ -726,7 +747,7 @@ function Compare() {
       )}
 
       {items.length === 1 ? (
-        <StateBox className="mt-6">Add a second repository to compare.</StateBox>
+        <StateBox className="mt-6">{tr("Add a second repository to compare.")}</StateBox>
       ) : null}
 
       {v ? (
@@ -738,7 +759,7 @@ function Compare() {
               ) : (
                 <Link2 className="size-4" aria-hidden="true" />
               )}
-              <span aria-live="polite">{copied ? "Link copied" : "Copy link"}</span>
+              <span aria-live="polite">{copied ? tr("Link copied") : tr("Copy link")}</span>
             </button>
             <button
               type="button"
@@ -747,13 +768,13 @@ function Compare() {
               className="btn-ghost gap-2"
             >
               <Download className="size-4" aria-hidden="true" />{" "}
-              {drawing ? "Drawing…" : "Download image"}
+              {drawing ? tr("Drawing…") : tr("Download image")}
             </button>
           </div>
 
           <section aria-labelledby="verdict-heading" className="mt-12">
             <h2 id="verdict-heading" className="font-display text-2xl font-bold uppercase">
-              Verdicts
+              {tr("Verdicts")}
             </h2>
             <ul className="mt-4 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 xl:grid-cols-4">
               {verdictList.map(([title, verdict]) => (
@@ -765,35 +786,35 @@ function Compare() {
                       !verdict.winner && "text-muted-foreground",
                     )}
                   >
-                    {verdict.winner ?? "No clear leader"}
+                    {verdict.winner ?? tr("No clear leader")}
                   </p>
-                  <p className="mt-2 text-sm text-muted-foreground">{verdict.text}</p>
+                  <p className="mt-2 text-sm text-muted-foreground">{tr(verdict.text)}</p>
                 </li>
               ))}
             </ul>
             <p className="mt-3 text-xs text-muted-foreground">
-              Worked out by fixed rules from public data. A reading aid, not advice.
+              {tr("Worked out by fixed rules from public data. A reading aid, not advice.")}
             </p>
           </section>
 
           <OverlayChart items={items} />
 
           {groups.map((g) => (
-            <section key={g.title} className="mt-12" aria-label={g.title}>
-              <h2 className="font-display text-2xl font-bold uppercase">{g.title}</h2>
+            <section key={g.title} className="mt-12" aria-label={tr(g.title)}>
+              <h2 className="font-display text-2xl font-bold uppercase">{tr(g.title)}</h2>
 
               {/* Phone: one card per metric */}
               <ul className="mt-4 grid grid-cols-1 gap-3 md:hidden">
                 {g.rows.map((row) => {
                   const win = winners(row);
                   return (
-                    <li key={row.label} className="border border-border bg-background p-4">
+                    <li key={tr(row.label)} className="border border-border bg-background p-4">
                       <p className="label-mono flex items-center gap-1 text-muted-foreground">
-                        {row.label}
+                        {tr(row.label)}
                         {row.info ? <InfoTip term={row.info} className="-my-1" /> : null}
                       </p>
                       {row.note ? (
-                        <p className="text-xs text-muted-foreground">{row.note}</p>
+                        <p className="text-xs text-muted-foreground">{tr(row.note)}</p>
                       ) : null}
                       <dl className="mt-3 space-y-2">
                         {row.cells.map((c, i) => (
@@ -810,8 +831,8 @@ function Compare() {
                                 win[i] && "font-bold text-signal",
                               )}
                             >
-                              {c.text}
-                              {win[i] ? <span className="sr-only"> (best)</span> : null}
+                              {typeof c.text === "string" ? tr(c.text) : c.text}
+                              {win[i] ? <span className="sr-only"> {tr("(best)")}</span> : null}
                             </dd>
                           </div>
                         ))}
@@ -825,12 +846,12 @@ function Compare() {
               <div className={cn(T.wrap, "mt-4 hidden md:block")}>
                 <table className={cn(T.table, "table-fixed")}>
                   <caption className="sr-only">
-                    Side-by-side comparison of the chosen repositories
+                    {tr("Side-by-side comparison of the chosen repositories")}
                   </caption>
                   <thead className={T.head}>
                     <tr className={T.headRow}>
                       <th scope="col" className={cn(T.th, "w-[22%]")}>
-                        Metric
+                        {tr("Metric")}
                       </th>
                       {items.map(({ repo }, i) => (
                         <th
@@ -847,15 +868,15 @@ function Compare() {
                     {g.rows.map((row) => {
                       const win = winners(row);
                       return (
-                        <tr key={row.label} className={T.row}>
+                        <tr key={tr(row.label)} className={T.row}>
                           <th scope="row" className="px-3 py-3 text-left align-top font-normal">
                             <span className="inline-flex items-center gap-1">
-                              {row.label}
+                              {tr(row.label)}
                               {row.info ? <InfoTip term={row.info} className="-my-1" /> : null}
                             </span>
                             {row.note ? (
                               <span className="block text-xs text-muted-foreground">
-                                {row.note}
+                                {tr(row.note)}
                               </span>
                             ) : null}
                           </th>
@@ -870,8 +891,8 @@ function Compare() {
                                   : "text-foreground/90",
                               )}
                             >
-                              {c.text}
-                              {win[i] ? <span className="sr-only"> (best)</span> : null}
+                              {typeof c.text === "string" ? tr(c.text) : c.text}
+                              {win[i] ? <span className="sr-only"> {tr("(best)")}</span> : null}
                             </td>
                           ))}
                         </tr>
@@ -883,8 +904,9 @@ function Compare() {
             </section>
           ))}
           <p className="mt-4 text-xs text-muted-foreground">
-            ≈ values are estimates and never win a row. Dashes mean GitHub data for that repo hasn’t
-            been read yet.
+            {tr(
+              "≈ values are estimates and never win a row. Dashes mean GitHub data for that repo hasn’t been read yet.",
+            )}
           </p>
         </>
       ) : null}

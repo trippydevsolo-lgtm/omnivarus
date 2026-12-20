@@ -64,3 +64,16 @@ Buttons, small links and status labels use the shared classes in `src/styles.css
 - Rename (19 Dec 2026): FirstBlip is now Omnivarus, tagline "The intelligence behind what's next". Every visible name says Omnivarus; Docs keeps a "Formerly FirstBlip" section (#name) and the footer a one-line note. Internal ids stay `firstblip`: browser-storage keys and events (`firstblip:*`), the watchlist export format id `firstblip-watchlist`, and the database function `_firstblip_follow_totals`. Never rename them: users would lose device data and old export files would stop importing. The lovable.app address stays repo-radar-discovery until a custom domain is connected (changing it breaks old links with no redirect). Why: the owner chose the new name on 19 Dec 2026 and asked to keep shared links working.
 
 - Domain (19 Dec 2026): the public address is https://omnivarus.dev (`SITE_ORIGIN` in src/lib/feeds.ts). Canonical and og:url are set once in __root.tsx from the path; don't add per-route canonical links. Share, badge, sitemap and feed links use SITE_ORIGIN, never window.location.origin. Sign-in redirects still use window.location.origin on purpose.
+
+## Languages (i18n)
+
+- The site ships 12 languages (`src/i18n/locales.ts`). English in the code is the source; `src/i18n/locales/<code>.json` holds machine translations, loaded lazily per language. The choice is the `omv_lang` cookie, read on the server so pages render in that language (HTML responses send `Vary: Cookie`). Arabic sets `dir="rtl"`.
+- Write visible text as `tr("Plain English")` with `const tr = useT()` in the component; the English is the key. Use `{placeholders}` for values: `tr("page {page} of {pages}", { page, pages })`, never split a sentence around a value. Text in lists or constants outside a component is wrapped in `msg("…")` and translated where it renders with `tr(text)`. A few chrome strings use keys from `src/i18n/en.ts`.
+- Never translate repo names, code, commands, file names, user posts or GitHub descriptions (those keep the Translate button).
+- After changing English text, run `node scripts/translate.mjs` (needs `LOVABLE_API_KEY`, billed to workspace AI usage). It finds every `tr`/`t`/`msg` string, sends only new or changed text, drops removed text, and rejects any translation whose placeholders differ (English then shows). `COUNT=1` prints the size without calling the model.
+- Docs, FAQ, glossary, Method, Roadmap and legal pages are not translated yet (Wave B). The English Terms and Privacy policy stay authoritative.
+
+## Badges, embeds and the public API
+- Badges (`/api/public/badge`), repo cards (`/api/public/card`), widgets (`/api/public/embed`) and API v1 (`/api/public/v1/...`) read stored rows only: never call GitHub from them. Shapes live in `src/lib/embed.ts` and `src/lib/public-api.ts` (pure, tested in `src/test/embed.test.ts`).
+- Same rules as the site: no momentum number without growth evidence, estimates marked `measured: false`, Early Signal hidden for 7 days, malware-flagged repos name-only (badges/cards) or 404 (API). The signals list also leaves out adult repos.
+- API v1 may gain fields but never rename or remove them; breaking changes go to `/v2`. Update Docs `#badges` / `#api` with any change.

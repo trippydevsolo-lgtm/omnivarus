@@ -3,6 +3,7 @@
 // Evidence ladder as on Q-Day: Mentioned (words in the README or topics) and Implemented (a known
 // dependency). Verified stays empty: Omnivarus has no independent test source. Nothing here feeds any score.
 import { parsePurl } from "./pq";
+import { msg } from "@/i18n/messages";
 
 type Dep = { eco: string; names: string[] };
 
@@ -40,32 +41,35 @@ export const AGENT_FRAMEWORKS: { label: string; deps: Dep[] }[] = [
     deps: [{ eco: "pypi", names: ["autogen", "pyautogen", "autogen-agentchat", "autogen-core"] }],
   },
   {
-    label: "OpenAI Agents SDK",
+    label: msg("OpenAI Agents SDK"),
     deps: [
       { eco: "npm", names: ["@openai/agents"] },
       { eco: "pypi", names: ["openai-agents"] },
     ],
   },
   {
-    label: "Claude Agent SDK",
+    label: msg("Claude Agent SDK"),
     deps: [
       { eco: "npm", names: ["@anthropic-ai/claude-agent-sdk"] },
       { eco: "pypi", names: ["claude-agent-sdk"] },
     ],
   },
-  { label: "Vercel AI SDK", deps: [{ eco: "npm", names: ["ai"] }] },
+  { label: msg("Vercel AI SDK"), deps: [{ eco: "npm", names: ["ai"] }] },
   { label: "Mastra", deps: [{ eco: "npm", names: ["@mastra/core"] }] },
   {
-    label: "Semantic Kernel",
+    label: msg("Semantic Kernel"),
     deps: [
       { eco: "pypi", names: ["semantic-kernel"] },
       { eco: "nuget", names: ["microsoft.semantickernel"] },
     ],
   },
-  { label: "Pydantic AI", deps: [{ eco: "pypi", names: ["pydantic-ai", "pydantic-ai-slim"] }] },
+  {
+    label: msg("Pydantic AI"),
+    deps: [{ eco: "pypi", names: ["pydantic-ai", "pydantic-ai-slim"] }],
+  },
   { label: "smolagents", deps: [{ eco: "pypi", names: ["smolagents"] }] },
   { label: "Agno", deps: [{ eco: "pypi", names: ["agno"] }] },
-  { label: "Google ADK", deps: [{ eco: "pypi", names: ["google-adk"] }] },
+  { label: msg("Google ADK"), deps: [{ eco: "pypi", names: ["google-adk"] }] },
   { label: "Haystack", deps: [{ eco: "pypi", names: ["haystack-ai"] }] },
   { label: "DSPy", deps: [{ eco: "pypi", names: ["dspy", "dspy-ai"] }] },
 ];
@@ -109,8 +113,10 @@ export const SAFEGUARDS: {
 }[] = [
   {
     id: "permissions",
-    label: "Tool permissions",
-    what: "Limits which tools, files or commands the agent may use: allowlists, scopes, least privilege.",
+    label: msg("Tool permissions"),
+    what: msg(
+      "Limits which tools, files or commands the agent may use: allowlists, scopes, least privilege.",
+    ),
     words: [
       /\btool (?:permissions?|allow-?lists?)\b/i,
       /\ballow-?list(?:ed)? tools?\b/i,
@@ -123,7 +129,7 @@ export const SAFEGUARDS: {
   {
     id: "sandbox",
     label: "Sandboxing",
-    what: "Runs agent code or commands in an isolated sandbox, container or microVM.",
+    what: msg("Runs agent code or commands in an isolated sandbox, container or microVM."),
     words: [
       /\bsandbox(?:ed|ing|es)?\b/i,
       /\bmicro-?vms?\b/i,
@@ -138,8 +144,8 @@ export const SAFEGUARDS: {
   },
   {
     id: "injection",
-    label: "Prompt-injection defence",
-    what: "Guards against instructions hidden in web pages, files or tool output.",
+    label: msg("Prompt-injection defence"),
+    what: msg("Guards against instructions hidden in web pages, files or tool output."),
     words: [
       /\bprompt[- ]injections?\b/i,
       /\bjailbreak (?:detection|protection|defen[cs]e)\b/i,
@@ -163,8 +169,8 @@ export const SAFEGUARDS: {
   },
   {
     id: "audit",
-    label: "Audit trail",
-    what: "Keeps a record of what the agent did: audit logs, traces of tool calls.",
+    label: msg("Audit trail"),
+    what: msg("Keeps a record of what the agent did: audit logs, traces of tool calls."),
     words: [
       /\baudit (?:logs?|logging|trails?)\b/i,
       /\btool[- ]call (?:logs?|logging|traces?|tracing)\b/i,
@@ -189,8 +195,10 @@ export const SAFEGUARDS: {
   },
   {
     id: "identity",
-    label: "Agent identity and auth",
-    what: "Agents and MCP servers authenticate with their own credentials: OAuth, scoped keys, workload identity.",
+    label: msg("Agent identity and auth"),
+    what: msg(
+      "Agents and MCP servers authenticate with their own credentials: OAuth, scoped keys, workload identity.",
+    ),
     words: [
       /\boauth ?2?(?:\.1)?\b/i,
       /\bworkload identit(?:y|ies)\b/i,
@@ -202,8 +210,10 @@ export const SAFEGUARDS: {
   },
   {
     id: "human",
-    label: "Human approval",
-    what: "Asks a person before risky actions: human in the loop, confirmations, approval steps.",
+    label: msg("Human approval"),
+    what: msg(
+      "Asks a person before risky actions: human in the loop, confirmations, approval steps.",
+    ),
     words: [
       /\bhuman[- ]in[- ]the[- ]loop\b/i,
       /\bhitl\b/i,
@@ -302,7 +312,7 @@ export function agentSecurity(input: AgentSecInput): AgentSec {
 }
 
 export const SAFEGUARD_WORD = {
-  none: "No evidence found",
+  none: msg("No evidence found"),
   mentioned: "Mentioned",
   implemented: "Implemented",
 } as const;

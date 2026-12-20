@@ -1,3 +1,5 @@
+import { msg } from "@/i18n/messages";
+import { Rich } from "@/i18n/rich";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { sendLivePing } from "@/hooks/use-live";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -29,6 +31,7 @@ import {
 import { useSessionUser } from "@/lib/session";
 import { timeAgo } from "@/lib/signals";
 import { cn } from "@/lib/utils";
+import { useT, useTimeAgo } from "@/i18n";
 
 const DESCRIPTION =
   "What Omnivarus is building, phase by phase, the ideas that need funding, and the features the community has asked for.";
@@ -101,6 +104,7 @@ function Chip({ kind, children }: { kind: string; children: string }) {
 
 /** Upvote toggle. Totals only; signed-out visitors are sent to sign in. */
 function VoteButton({ target, totals, label }: { target: string; totals: Totals; label: string }) {
+  const tr = useT();
   const user = useSessionUser();
   const qc = useQueryClient();
   const state = totals.get(target) ?? { votes: 0, voted: false };
@@ -137,7 +141,10 @@ function VoteButton({ target, totals, label }: { target: string; totals: Totals;
       <Link
         to="/auth"
         className={cls}
-        aria-label={`Sign in to upvote ${label}. ${voteWord(state.votes)}`}
+        aria-label={tr("Sign in to upvote {label}. {votes}", {
+          label,
+          votes: voteWord(state.votes),
+        })}
       >
         {inner}
       </Link>
@@ -168,6 +175,7 @@ function ItemCard({
   chipLabel: string;
   totals: Totals;
 }) {
+  const tr = useT();
   return (
     <li
       id={`item-${item.id}`}
@@ -177,10 +185,10 @@ function ItemCard({
       )}
     >
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
-        <h4 className="min-w-0 font-display text-base font-bold leading-snug">{item.title}</h4>
+        <h4 className="min-w-0 font-display text-base font-bold leading-snug">{tr(item.title)}</h4>
         <VoteButton target={`item:${item.id}`} totals={totals} label={item.title} />
       </div>
-      <p className="text-sm text-muted-foreground">{item.text}</p>
+      <p className="text-sm text-muted-foreground">{tr(item.text)}</p>
       <p className="mt-auto">
         <Chip kind={chip}>{chipLabel}</Chip>
       </p>
@@ -189,6 +197,7 @@ function ItemCard({
 }
 
 function Roadmap() {
+  const tr = useT();
   const user = useSessionUser();
   const votes = useQuery({
     queryKey: [...VOTES_KEY, user?.id ?? "anon"],
@@ -241,21 +250,32 @@ function Roadmap() {
         <PageHeader
           crumbs={
             <Breadcrumbs>
-              <Link to="/">Radar</Link>
-              <span>Roadmap</span>
+              <Link to="/">{tr("Radar")}</Link>
+              <span>{tr("Roadmap")}</span>
             </Breadcrumbs>
           }
-          label="Where Omnivarus is going"
-          title="Roadmap"
-          intro="What is being built now, what comes next over the years, the ideas that would need funding and a team, and what the community has asked for."
+          label={tr("Where Omnivarus is going")}
+          title={tr("Roadmap")}
+          intro={tr(
+            "What is being built now, what comes next over the years, the ideas that would need funding and a team, and what the community has asked for.",
+          )}
         />
         <TileGrid className="mt-8">
-          <Tile label="Shipped" value={count("shipped")} tone="signal" hint="On the main roadmap" />
-          <Tile label="In progress" value={count("progress")} hint="Being built or checked" />
-          <Tile label="Planned" value={count("planned")} hint="Across five phases" />
-          <Tile label="Ideas" value={IDEAS.length} hint="Not promises" />
+          <Tile
+            label={tr("Shipped")}
+            value={count("shipped")}
+            tone="signal"
+            hint={tr("On the main roadmap")}
+          />
+          <Tile
+            label={tr("In progress")}
+            value={count("progress")}
+            hint={tr("Being built or checked")}
+          />
+          <Tile label={tr("Planned")} value={count("planned")} hint={tr("Across five phases")} />
+          <Tile label={tr("Ideas")} value={IDEAS.length} hint={tr("Not promises")} />
         </TileGrid>
-        <nav aria-label="Roadmap sections" className="mt-6 flex flex-wrap gap-2">
+        <nav aria-label={tr("Roadmap sections")} className="mt-6 flex flex-wrap gap-2">
           {[
             ["main", "Main roadmap"],
             ["future", "Future ideas"],
@@ -277,13 +297,17 @@ function Roadmap() {
 
       {/* Main roadmap */}
       <section id="main" className={cn(WRAP, ANCHOR, "mt-16")}>
-        <SectionLabel>Main roadmap</SectionLabel>
+        <SectionLabel>{tr("Main roadmap")}</SectionLabel>
         <h2 className="mt-2 font-display text-3xl font-black uppercase sm:text-4xl">
-          Ten years, five phases
+          <Rich text={msg("Ten years, five phases")} parts={[]} />
         </h2>
         <p className="mt-3 max-w-2xl text-muted-foreground">
-          Time spans are aims, not deadlines. A status is changed only when the work is live and
-          checked.
+          <Rich
+            text={msg(
+              "Time spans are aims, not deadlines. A status is changed only when the work is live and checked.",
+            )}
+            parts={[]}
+          />
         </p>
         <PhaseTabs totals={totals} />
       </section>
@@ -291,15 +315,19 @@ function Roadmap() {
       {/* Future ideas */}
       <section id="future" className={cn(ANCHOR, "mt-20 border-y border-border bg-surface py-16")}>
         <div className={WRAP}>
-          <SectionLabel>Future roadmap</SectionLabel>
+          <SectionLabel>{tr("Future roadmap")}</SectionLabel>
           <h2 className="mt-2 font-display text-3xl font-black uppercase sm:text-4xl">
-            Ideas, not promises
+            <Rich text={msg("Ideas, not promises")} parts={[]} />
           </h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">
-            These are things Omnivarus may build with funding and a team. None has a date, and none
-            is guaranteed to happen. Upvotes show which ones people want most.
+            <Rich
+              text={msg(
+                "These are things Omnivarus may build with funding and a team. None has a date, and none is guaranteed to happen. Upvotes show which ones people want most.",
+              )}
+              parts={[]}
+            />
           </p>
-          <h3 className="sr-only">Idea list</h3>
+          <h3 className="sr-only">{tr("Idea list")}</h3>
           <ul className="mt-8 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 lg:grid-cols-3">
             {IDEAS.map((item) => (
               <ItemCard key={item.id} item={item} chip="idea" chipLabel="Idea" totals={totals} />
@@ -310,27 +338,28 @@ function Roadmap() {
 
       {/* Community */}
       <section id="community" className={cn(WRAP, ANCHOR, "mt-20")}>
-        <SectionLabel>Community requested</SectionLabel>
+        <SectionLabel>{tr("Community requested")}</SectionLabel>
         <h2 className="mt-2 font-display text-3xl font-black uppercase sm:text-4xl">
-          Asked for by you
+          <Rich text={msg("Asked for by you")} parts={[]} />
         </h2>
         <p className="mt-3 max-w-2xl text-muted-foreground">
-          Signed-in visitors can suggest a feature and upvote others. Only approved requests are
-          listed, without names. Being listed or upvoted is not a promise to build it.{" "}
-          <Link to="/docs" hash="roadmap" className={A}>
-            How requests are checked, and what the check can't do
-          </Link>
+          <Rich
+            text={msg(
+              "Signed-in visitors can suggest a feature and upvote others. Only approved requests are listed, without names. Being listed or upvoted is not a promise to build it. <0>How requests are checked, and what the check can't do</0>",
+            )}
+            parts={[<Link to="/docs" hash="roadmap" className={A} />]}
+          />
         </p>
         <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
           <div className="min-w-0">
             {requests.isPending ? (
-              <StateBox kind="loading">Loading requests</StateBox>
+              <StateBox kind="loading">{tr("Loading requests")}</StateBox>
             ) : requests.isError ? (
               <StateBox kind="error" onRetry={() => void requests.refetch()}>
                 Requests couldn't be loaded.
               </StateBox>
             ) : shown.length === 0 ? (
-              <StateBox>No approved requests yet. Yours could be the first.</StateBox>
+              <StateBox>{tr("No approved requests yet. Yours could be the first.")}</StateBox>
             ) : (
               <ul className="border-t border-border">
                 {shown.map((r) => (
@@ -340,7 +369,7 @@ function Roadmap() {
             )}
             {waiting.length > 0 ? (
               <Panel
-                title="Your suggestions"
+                title={tr("Your suggestions")}
                 note="Only you and the admins can see these."
                 className="mt-10"
               >
@@ -358,15 +387,21 @@ function Roadmap() {
 
       {admin.data === true ? (
         <p className="mt-16">
-          <Link to="/admin/reports" className="label-mono text-signal underline underline-offset-4">
-            Admin: repo reports and malware guard log
-          </Link>
-          <Link
-            to="/admin/site"
-            className="label-mono ml-6 text-signal underline underline-offset-4"
-          >
-            Admin: maintenance banner
-          </Link>
+          <Rich
+            text={msg(
+              "<0>Admin: repo reports and malware guard log</0> <1>Admin: maintenance banner</1>",
+            )}
+            parts={[
+              <Link
+                to="/admin/reports"
+                className="label-mono text-signal underline underline-offset-4"
+              />,
+              <Link
+                to="/admin/site"
+                className="label-mono ml-6 text-signal underline underline-offset-4"
+              />,
+            ]}
+          />
         </p>
       ) : null}
       {admin.data === true ? <AdminPanel /> : null}
@@ -383,6 +418,7 @@ const currentPhase = () =>
 
 /** The five phases as tabs, one shown at a time. A link to a phase id (#phase-…) opens its tab. */
 function PhaseTabs({ totals }: { totals: Totals }) {
+  const tr = useT();
   const [selected, setSelected] = useState(currentPhase);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   useEffect(() => {
@@ -408,7 +444,7 @@ function PhaseTabs({ totals }: { totals: Totals }) {
     <div id="phase-tabs" className={cn(ANCHOR, "mt-8")}>
       <div
         role="tablist"
-        aria-label="Roadmap phases"
+        aria-label={tr("Roadmap phases")}
         className="no-scrollbar flex gap-1 overflow-x-auto border-b border-border"
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") choose(selected + 1, true);
@@ -485,6 +521,8 @@ function PhaseTabs({ totals }: { totals: Totals }) {
 }
 
 function RequestRow({ r, totals, own }: { r: Request; totals: Totals; own?: boolean }) {
+  const tr = useT();
+  const ago = useTimeAgo();
   return (
     <li
       id={`req-${r.id}`}
@@ -502,20 +540,23 @@ function RequestRow({ r, totals, own }: { r: Request; totals: Totals; own?: bool
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
           <h3 className="min-w-0 break-words font-display text-base font-bold">{r.title}</h3>
           <Chip kind={r.status}>{REQUEST_LABEL[r.status] ?? r.status}</Chip>
-          {r.mine && !own ? <span className="label-mono text-muted-foreground">Yours</span> : null}
+          {r.mine && !own ? (
+            <span className="label-mono text-muted-foreground">{tr("Yours")}</span>
+          ) : null}
         </div>
         {r.body ? (
           <p className="mt-1.5 whitespace-pre-line break-words text-sm text-muted-foreground">
             {r.body}
           </p>
         ) : null}
-        <p className="label-mono mt-2 text-muted-foreground">{timeAgo(r.created_at, Date.now())}</p>
+        <p className="label-mono mt-2 text-muted-foreground">{ago(r.created_at, Date.now())}</p>
       </div>
     </li>
   );
 }
 
 function SuggestForm({ requests, totals }: { requests: Request[]; totals: Totals }) {
+  const tr = useT();
   const user = useSessionUser();
   const qc = useQueryClient();
   const send = useServerFn(submitRequest);
@@ -566,14 +607,16 @@ function SuggestForm({ requests, totals }: { requests: Request[]; totals: Totals
       className="min-w-0 self-start border border-signal bg-background p-5 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]"
     >
       <h3 id="suggest-title" className="font-display text-xl font-bold uppercase">
-        Suggest a feature
+        <Rich text={msg("Suggest a feature")} parts={[]} />
       </h3>
       {!user ? (
         <p className="mt-3 text-sm text-muted-foreground">
-          <Link to="/auth" className={A}>
-            Sign in
-          </Link>{" "}
-          to suggest a feature or upvote one. Reading the roadmap needs no account.
+          <Rich
+            text={msg(
+              "<0>Sign in</0> to suggest a feature or upvote one. Reading the roadmap needs no account.",
+            )}
+            parts={[<Link to="/auth" className={A} />]}
+          />
         </p>
       ) : (
         <form
@@ -585,7 +628,7 @@ function SuggestForm({ requests, totals }: { requests: Request[]; totals: Totals
           }}
         >
           <label className="label-mono block text-foreground/85" htmlFor="req-title">
-            What would you like?
+            <Rich text={msg("What would you like?")} parts={[]} />
           </label>
           <input
             id="req-title"
@@ -597,11 +640,11 @@ function SuggestForm({ requests, totals }: { requests: Request[]; totals: Totals
             maxLength={MAX_TITLE}
             required
             minLength={MIN_TITLE}
-            placeholder="Keyboard shortcuts in the screener"
+            placeholder={tr("Keyboard shortcuts in the screener")}
             className={FIELD}
           />
           <label className="label-mono mt-4 block text-foreground/85" htmlFor="req-body">
-            Details (optional)
+            <Rich text={msg("Details (optional)")} parts={[]} />
           </label>
           <textarea
             id="req-body"
@@ -612,18 +655,18 @@ function SuggestForm({ requests, totals }: { requests: Request[]; totals: Totals
             }}
             maxLength={MAX_BODY}
             rows={4}
-            placeholder="Who is it for, and what problem does it solve?"
+            placeholder={tr("Who is it for, and what problem does it solve?")}
             className={FIELD}
           />
 
           <div aria-live="polite" className="mt-3 space-y-3 text-sm">
             {planned && !(result && result.outcome !== "planned") ? (
               <div className="border border-signal p-3">
-                <p className="font-bold text-signal">Already planned</p>
+                <p className="font-bold text-signal">{tr("Already planned")}</p>
                 <p className="mt-1 text-muted-foreground">
                   This looks like{" "}
                   <a href={`#item-${planned.id}`} className={A}>
-                    {planned.title}
+                    {tr(planned.title)}
                   </a>{" "}
                   on the {planned.where === "main" ? "main" : "future"} roadmap. Upvote it instead
                   of sending a duplicate.
@@ -663,17 +706,20 @@ function SuggestForm({ requests, totals }: { requests: Request[]; totals: Totals
             ) : null}
             {result?.outcome === "approved" ? (
               <p className="border border-signal p-3 text-foreground">
-                Thanks. Your suggestion passed the checks and is{" "}
-                <a href={`#req-${result.requestId}`} className={A}>
-                  listed now
-                </a>
-                .
+                <Rich
+                  text={msg("Thanks. Your suggestion passed the checks and is <0>listed now</0> .")}
+                  parts={[<a href={`#req-${result.requestId}`} className={A} />]}
+                />
               </p>
             ) : null}
             {result?.outcome === "queued" ? (
               <p className="border border-signal p-3 text-foreground">
-                Thanks. Your suggestion passed the checks and is waiting for an admin to review it.
-                You can see it under "Your suggestions".
+                <Rich
+                  text={msg(
+                    'Thanks. Your suggestion passed the checks and is waiting for an admin to review it. You can see it under "Your suggestions".',
+                  )}
+                  parts={[]}
+                />
               </p>
             ) : null}
           </div>
@@ -716,6 +762,8 @@ const ADMIN_STATUSES = [
 ] as const;
 
 function AdminPanel() {
+  const ago = useTimeAgo();
+  const tr = useT();
   const qc = useQueryClient();
   const [filter, setFilter] = useState<"pending" | "all">("pending");
   const queue = useQuery({
@@ -770,13 +818,17 @@ function AdminPanel() {
 
   return (
     <section id="admin" aria-labelledby="admin-title" className={cn(WRAP, ANCHOR, "mt-20")}>
-      <SectionLabel>Admins only</SectionLabel>
+      <SectionLabel>{tr("Admins only")}</SectionLabel>
       <h2 id="admin-title" className="mt-2 font-display text-3xl font-black uppercase sm:text-4xl">
-        Request review
+        <Rich text={msg("Request review")} parts={[]} />
       </h2>
       <p className="mt-3 max-w-2xl text-muted-foreground">
-        Only admin accounts see this section. Approve only requests that don't conflict with the
-        main or future roadmap.
+        <Rich
+          text={msg(
+            "Only admin accounts see this section. Approve only requests that don't conflict with the main or future roadmap.",
+          )}
+          parts={[]}
+        />
       </p>
       <div className="mt-6 flex flex-wrap gap-2">
         {(["pending", "all"] as const).map((f) => (
@@ -792,16 +844,18 @@ function AdminPanel() {
                 : "border-border text-foreground/85 hover:border-signal",
             )}
           >
-            {f === "pending" ? `Waiting (${pending})` : `All (${queue.data?.length ?? 0})`}
+            {f === "pending"
+              ? tr("Waiting ({pending})", { pending })
+              : tr("All ({queue})", { queue: queue.data?.length ?? 0 })}
           </button>
         ))}
       </div>
       <div className="mt-6 grid grid-cols-1 gap-10 xl:grid-cols-2">
-        <Panel title="Requests">
+        <Panel title={tr("Requests")}>
           {queue.isPending ? (
-            <StateBox kind="loading">Loading</StateBox>
+            <StateBox kind="loading">{tr("Loading")}</StateBox>
           ) : rows.length === 0 ? (
-            <StateBox>Nothing here.</StateBox>
+            <StateBox>{tr("Nothing here.")}</StateBox>
           ) : (
             <ul className="border-t border-border">
               {rows.map((r) => (
@@ -817,18 +871,18 @@ function AdminPanel() {
           )}
         </Panel>
         <Panel
-          title="Decision log"
+          title={tr("Decision log")}
           note="Every automatic decision and admin change, newest first (last 100)."
         >
           {log.isPending ? (
-            <StateBox kind="loading">Loading</StateBox>
+            <StateBox kind="loading">{tr("Loading")}</StateBox>
           ) : (log.data ?? []).length === 0 ? (
-            <StateBox>No decisions logged yet.</StateBox>
+            <StateBox>{tr("No decisions logged yet.")}</StateBox>
           ) : (
             <ul
               className="max-h-[40rem] overflow-y-auto border-t border-border"
               tabIndex={0}
-              aria-label="Decision log"
+              aria-label={tr("Decision log")}
             >
               {(log.data ?? []).map((l) => (
                 <li key={l.id} className="border-b border-border py-3 text-sm">
@@ -842,10 +896,10 @@ function AdminPanel() {
                       {l.decision}
                     </span>
                     <span className="label-mono text-muted-foreground">
-                      {timeAgo(l.created_at, Date.now())}
+                      {ago(l.created_at, Date.now())}
                     </span>
                   </p>
-                  <p className="mt-1 break-words font-bold">{l.title}</p>
+                  <p className="mt-1 break-words font-bold">{tr(l.title)}</p>
                   {l.reason ? (
                     <p className="mt-0.5 break-words text-muted-foreground">{l.reason}</p>
                   ) : null}
@@ -878,6 +932,8 @@ function AdminRow({
   onStatus: (status: string, reason: string) => void;
   onRemove: () => void;
 }) {
+  const ago = useTimeAgo();
+  const tr = useT();
   const [reason, setReason] = useState("");
   const overlap = matchRoadmap(r.title, r.body);
   return (
@@ -885,7 +941,9 @@ function AdminRow({
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
         <h3 className="min-w-0 break-words font-display text-base font-bold">{r.title}</h3>
         <Chip kind={r.status}>{REQUEST_LABEL[r.status] ?? r.status}</Chip>
-        {r.auto ? <span className="label-mono text-muted-foreground">Automatic</span> : null}
+        {r.auto ? (
+          <span className="label-mono text-muted-foreground">{tr("Automatic")}</span>
+        ) : null}
       </div>
       {r.body ? (
         <p className="mt-1.5 whitespace-pre-line break-words text-sm text-muted-foreground">
@@ -893,7 +951,7 @@ function AdminRow({
         </p>
       ) : null}
       <p className="mt-2 text-xs text-muted-foreground">
-        {timeAgo(r.created_at, Date.now())}
+        {ago(r.created_at, Date.now())}
         {r.reason ? ` · ${r.reason}` : ""}
       </p>
       {overlap ? (
@@ -907,7 +965,7 @@ function AdminRow({
         value={reason}
         onChange={(e) => setReason(e.target.value)}
         maxLength={200}
-        placeholder="Reason (optional, logged)"
+        placeholder={tr("Reason (optional, logged)")}
         className={cn(FIELD, "mt-3")}
       />
       <div className="mt-3 flex flex-wrap gap-2">
@@ -931,7 +989,7 @@ function AdminRow({
           type="button"
           disabled={busy}
           onClick={() => {
-            if (window.confirm(`Remove "${r.title}" for good?`)) onRemove();
+            if (window.confirm(tr('Remove "{title}" for good?', { title: r.title }))) onRemove();
           }}
           className={cn(
             BTN,

@@ -1,4 +1,6 @@
 // Readings derived from public repository metadata for the repo dossier. Heuristics, not audits.
+import { interpolate } from "@/i18n/format";
+import { msg } from "@/i18n/messages";
 
 export type RootEntry = { path: string; type: "file" | "dir" };
 
@@ -9,7 +11,7 @@ export function audienceShape(
   ratioPct: number,
 ): "Bookmark-heavy" | "Mixed audience" | "Builder-heavy" {
   if (ratioPct < 2) return "Bookmark-heavy";
-  if (ratioPct <= 15) return "Mixed audience";
+  if (ratioPct <= 15) return msg("Mixed audience");
   return "Builder-heavy";
 }
 
@@ -25,13 +27,15 @@ export function integrityChecks(r: {
   const ratio = r.stars > 0 ? (r.forks / r.stars) * 100 : 0;
   return [
     {
-      label: "24h star delta",
+      label: msg("24h star delta"),
       value:
-        r.gain24h === null ? "Not measured yet" : `${r.gain24h >= 0 ? "+" : ""}${r.gain24h} stars`,
+        r.gain24h === null
+          ? msg("Not measured yet")
+          : `${r.gain24h >= 0 ? "+" : ""}${r.gain24h} stars`,
       ok: r.gain24h !== null && r.gain24h > 0,
     },
     {
-      label: "Default-branch commits / 7d",
+      label: msg("Default-branch commits / 7d"),
       value: r.commits7d === null ? "Unknown" : `${r.commits7d} commits`,
       ok: (r.commits7d ?? 0) > 0,
     },
@@ -71,73 +75,73 @@ const MANIFESTS: {
   {
     file: /^Cargo\.toml$/i,
     tool: "cargo",
-    build: "cargo build",
-    run: "cargo run",
-    label: "Package build",
+    build: msg("cargo build"),
+    run: msg("cargo run"),
+    label: msg("Package build"),
     time: "10–30 min",
   },
   {
     file: /^package\.json$/i,
     tool: "npm",
-    build: "npm install",
-    run: "npm start",
-    label: "Package install",
+    build: msg("npm install"),
+    run: msg("npm start"),
+    label: msg("Package install"),
     time: "5–15 min",
   },
   {
     file: /^go\.mod$/i,
     tool: "go",
-    build: "go build ./...",
-    run: "go run .",
-    label: "Package build",
+    build: msg("go build ./..."),
+    run: msg("go run ."),
+    label: msg("Package build"),
     time: "5–15 min",
   },
   {
     file: /^(pyproject\.toml|requirements\.txt|setup\.py)$/i,
     tool: "pip",
-    build: "pip install -e .",
+    build: msg("pip install -e ."),
     run: "python -m <module>",
-    label: "Package install",
+    label: msg("Package install"),
     time: "5–15 min",
   },
   {
     file: /^(pom\.xml)$/i,
     tool: "maven",
-    build: "mvn package",
-    run: "java -jar target/*.jar",
-    label: "Package build",
+    build: msg("mvn package"),
+    run: msg("java -jar target/*.jar"),
+    label: msg("Package build"),
     time: "10–30 min",
   },
   {
     file: /^(build\.gradle|build\.gradle\.kts)$/i,
     tool: "gradle",
-    build: "./gradlew build",
-    run: "./gradlew run",
-    label: "Package build",
+    build: msg("./gradlew build"),
+    run: msg("./gradlew run"),
+    label: msg("Package build"),
     time: "10–30 min",
   },
   {
     file: /^Gemfile$/i,
     tool: "bundler",
-    build: "bundle install",
-    run: "bundle exec <command>",
-    label: "Package install",
+    build: msg("bundle install"),
+    run: msg("bundle exec <command>"),
+    label: msg("Package install"),
     time: "5–15 min",
   },
   {
     file: /^CMakeLists\.txt$/i,
     tool: "cmake",
-    build: "cmake -B build && cmake --build build",
+    build: msg("cmake -B build && cmake --build build"),
     run: "./build/<target>",
-    label: "Native build",
+    label: msg("Native build"),
     time: "15–45 min",
   },
   {
     file: /^Makefile$/i,
     tool: "make",
     build: "make",
-    run: "make run",
-    label: "Native build",
+    run: msg("make run"),
+    label: msg("Native build"),
     time: "15–45 min",
   },
 ];
@@ -146,12 +150,12 @@ const MANIFESTS: {
 export function setupReadiness(root: RootEntry[]): Setup {
   if (has(root, /^(docker-compose\.ya?ml|compose\.ya?ml)$/i)) {
     return {
-      label: "Container ready",
+      label: msg("Container ready"),
       time: "5–10 min",
-      detected: "docker compose file",
+      detected: msg("docker compose file"),
       tool: "docker",
-      build: "docker compose build",
-      run: "docker compose up",
+      build: msg("docker compose build"),
+      run: msg("docker compose up"),
     };
   }
   for (const m of MANIFESTS) {
@@ -167,9 +171,9 @@ export function setupReadiness(root: RootEntry[]): Setup {
       };
   }
   return {
-    label: "Manual setup",
+    label: msg("Manual setup"),
     time: "30+ min",
-    detected: "no root manifest",
+    detected: msg("no root manifest"),
     tool: null,
     build: null,
     run: null,
@@ -185,7 +189,7 @@ export function landmarks(root: RootEntry[]) {
     { label: "Examples", path: find(/^(examples?|samples?|demo)$/i) },
     { label: "Docs", path: find(/^docs?$/i) },
     { label: "Dockerfile", path: find(/^dockerfile$/i) },
-    { label: "Dev container", path: find(/^\.devcontainer$/i) },
+    { label: msg("Dev container"), path: find(/^\.devcontainer$/i) },
     { label: "Compose", path: find(/^(docker-compose|compose)\.ya?ml$/i) },
     { label: "Makefile", path: find(/^makefile$/i) },
   ];
@@ -233,29 +237,38 @@ export function anomalies(r: {
   if (r.stars >= 5000 && ratio < 0.5) {
     out.push({
       id: "thin-forks",
-      title: "Very few forks for this many stars",
-      detail: `Forks are ${ratio.toFixed(2)}% of stars; under 0.5% at 5,000+ stars is unusual.`,
+      title: msg("Very few forks for this many stars"),
+      detail: interpolate(
+        msg("Forks are {ratio}% of stars; under 0.5% at 5,000+ stars is unusual."),
+        { ratio: ratio.toFixed(2) },
+      ),
     });
   }
   if (r.v24hMeasured && r.v24h >= 25 && r.stars >= 1000) {
     out.push({
       id: "steep-24h",
-      title: "Unusually steep 24-hour climb",
-      detail: `Measured +${r.v24h.toFixed(1)}% in a day on a repo with 1,000+ stars.`,
+      title: msg("Unusually steep 24-hour climb"),
+      detail: interpolate(msg("Measured +{v24h}% in a day on a repo with 1,000+ stars."), {
+        v24h: r.v24h.toFixed(1),
+      }),
     });
   }
   if (stagnantSpike(r)) {
     out.push({
       id: "silent-spike",
-      title: "Stars rising while the code is silent",
-      detail: `Measured star growth with no push for ${r.daysSincePush} days.`,
+      title: msg("Stars rising while the code is silent"),
+      detail: interpolate(msg("Measured star growth with no push for {daysSincePush} days."), {
+        daysSincePush: r.daysSincePush,
+      }),
     });
   }
   if (r.gain24h !== null && r.gain24h >= 200 && r.commits7d === 0) {
     out.push({
       id: "no-heartbeat",
-      title: "Star gain without a commit heartbeat",
-      detail: `+${r.gain24h} stars in 24h and no default-branch commits in 7 days.`,
+      title: msg("Star gain without a commit heartbeat"),
+      detail: interpolate(msg("+{gain24h} stars in 24h and no default-branch commits in 7 days."), {
+        gain24h: r.gain24h,
+      }),
     });
   }
   if (
@@ -266,15 +279,21 @@ export function anomalies(r: {
   ) {
     out.push({
       id: "forks-lead",
-      title: "Forks growing faster than stars",
-      detail: `+${r.forkGain24h} forks against +${r.gain24h} stars in 24h.`,
+      title: msg("Forks growing faster than stars"),
+      detail: interpolate(msg("+{forkGain24h} forks against +{gain24h} stars in 24h."), {
+        forkGain24h: r.forkGain24h,
+        gain24h: r.gain24h,
+      }),
     });
   }
   if (r.ageDays <= 14 && r.stars >= 5000) {
     out.push({
       id: "fast-start",
-      title: "Very fast start",
-      detail: `${r.stars.toLocaleString("en-US")} stars within ${r.ageDays} days of creation.`,
+      title: msg("Very fast start"),
+      detail: interpolate(msg("{stars} stars within {ageDays} days of creation."), {
+        stars: r.stars.toLocaleString("en-US"),
+        ageDays: r.ageDays,
+      }),
     });
   }
   return out;

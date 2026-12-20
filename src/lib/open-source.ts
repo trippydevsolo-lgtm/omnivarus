@@ -1,4 +1,5 @@
 // The landing's "Build with us" chapter: the repo, its contributors and ways to help. Pure, so it is tested.
+import { msg } from "@/i18n/messages";
 
 export const REPO_OWNER = "trippydevsolo-lgtm";
 export const REPO_NAME = "omnivarus";
@@ -53,33 +54,33 @@ export function cleanRepoStats(raw: unknown): RepoStats | null {
 /** Ways to help, each with where it starts. Every link is public and needs no account but GitHub's. */
 export const HELP_WAYS = [
   {
-    title: "Pick up a good first issue",
-    text: "Small, well-scoped tasks with the context written down.",
+    title: msg("Pick up a good first issue"),
+    text: msg("Small, well-scoped tasks with the context written down."),
     href: `${REPO_URL}/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22`,
   },
   {
     title: "Report a bug",
-    text: "Something wrong, slow or confusing? The bug form asks for what we need.",
+    text: msg("Something wrong, slow or confusing? The bug form asks for what we need."),
     href: `${REPO_URL}/issues/new?template=bug.yml`,
   },
   {
     title: "Suggest a feature",
-    text: "Post it on the Roadmap, where everyone can upvote it.",
+    text: msg("Post it on the Roadmap, where everyone can upvote it."),
     href: "/roadmap",
   },
   {
-    title: "Improve the docs",
-    text: "Unclear wording on the Method page or FAQ is a bug too.",
+    title: msg("Improve the docs"),
+    text: msg("Unclear wording on the Method page or FAQ is a bug too."),
     href: `${REPO_URL}/blob/main/src/routes/docs.tsx`,
   },
   {
-    title: "Report a security problem",
-    text: "Privately, never in a public issue. See SECURITY.md.",
+    title: msg("Report a security problem"),
+    text: msg("Privately, never in a public issue. See SECURITY.md."),
     href: `${REPO_URL}/blob/main/SECURITY.md`,
   },
   {
-    title: "Read the contributor guide",
-    text: "Setup, checks, house rules and the CLA, on one page.",
+    title: msg("Read the contributor guide"),
+    text: msg("Setup, checks, house rules and the CLA, on one page."),
     href: `${REPO_URL}/blob/main/CONTRIBUTING.md`,
   },
 ] as const;

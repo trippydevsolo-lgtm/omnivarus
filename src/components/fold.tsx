@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { FOLD_EVENT, hashId, opensFor, type FoldEventDetail } from "@/lib/fold";
 import { cn } from "@/lib/utils";
 
+import { useT } from "@/i18n";
 type Props = {
   /** Anchor id; put it here, not on a child, so links to it open the fold. */
   id?: string;
@@ -107,6 +108,7 @@ export function Fold({
 
 /** One button that opens or closes every fold of a group. */
 export function OpenAll({ group, className }: { group: string; className?: string }) {
+  const tr = useT();
   const [open, setOpen] = useState(false);
   return (
     <button
@@ -121,7 +123,7 @@ export function OpenAll({ group, className }: { group: string; className?: strin
         );
       }}
     >
-      {open ? "Close all sections" : "Open all sections"}
+      {open ? tr("Close all sections") : tr("Open all sections")}
     </button>
   );
 }

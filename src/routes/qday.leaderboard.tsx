@@ -27,6 +27,7 @@ import { boardQuery } from "@/lib/pq.queries";
 import { KIND_LABEL, MIN_GROUP, groupReadiness } from "@/lib/qday";
 import { cn } from "@/lib/utils";
 
+import { msg, useT } from "@/i18n";
 const PAGE_SIZE = 25;
 
 export const Route = createFileRoute("/qday/leaderboard")({
@@ -54,7 +55,9 @@ export const Route = createFileRoute("/qday/leaderboard")({
   }),
   component: Leaderboard,
   errorComponent: ({ reset }) => (
-    <RouteError reset={reset}>The leaderboard could not load. Try again shortly.</RouteError>
+    <RouteError reset={reset}>
+      {msg("The leaderboard could not load. Try again shortly.")}
+    </RouteError>
   ),
   notFoundComponent: () => null,
 });
@@ -69,6 +72,7 @@ const tone = (score: number | null) =>
         : "text-warn";
 
 function Groups({ rows }: { rows: { key: string; scored: number; average: number | null }[] }) {
+  const tr = useT();
   return (
     <ul className="border border-border">
       {rows.map((g) => (
@@ -91,7 +95,7 @@ function Groups({ rows }: { rows: { key: string; scored: number; average: number
             </span>
           ) : (
             <span className="label-mono text-muted-foreground">
-              Warming up · {g.scored}/{MIN_GROUP}
+              {tr("Warming up · {scored}", { scored: g.scored })}/{MIN_GROUP}
             </span>
           )}
         </li>
@@ -109,8 +113,9 @@ function Pqc({
   mldsa: boolean;
   evidence: EvidenceLevel | null;
 }) {
+  const tr = useT();
   if (!mlkem && !mldsa && evidence !== "implemented")
-    return <span className="text-muted-foreground">None found</span>;
+    return <span className="text-muted-foreground">{tr("None found")}</span>;
   const names = [mlkem ? "ML-KEM" : null, mldsa ? "ML-DSA" : null].filter(Boolean).join(" + ");
   return (
     <span>
@@ -131,6 +136,7 @@ function Curve({ curve }: { curve: CurveWatch }) {
 }
 
 function Leaderboard() {
+  const tr = useT();
   const { data } = useSuspenseQuery({ ...boardQuery, initialData: Route.useLoaderData() });
   const scanned = data.filter((r) => r.scannedAt !== null);
   const scored = data.filter((r) => r.score !== null);
@@ -161,57 +167,65 @@ function Leaderboard() {
       <PageHeader
         crumbs={
           <Breadcrumbs>
-            <Link to="/">Radar</Link>
-            <Link to="/qday">Q-Day clock</Link>
-            <span>Leaderboard</span>
+            <Link to="/">{tr("Radar")}</Link>
+            <Link to="/qday">{tr("Q-Day clock")}</Link>
+            <span>{tr("Leaderboard")}</span>
           </Breadcrumbs>
         }
-        label="Who is ready for Q-Day"
-        title="Readiness leaderboard"
-        intro={`${data.length} widely used crypto, auth and infrastructure libraries, picked by hand across languages and ranked by Omnivarus's post-quantum scanner. One library is scanned every ten minutes and each is read again weekly.`}
+        label={tr("Who is ready for Q-Day")}
+        title={tr("Readiness leaderboard")}
+        intro={tr(
+          "{n} widely used crypto, auth and infrastructure libraries, picked by hand across languages and ranked by Omnivarus's post-quantum scanner. One library is scanned every ten minutes and each is read again weekly.",
+          { n: data.length },
+        )}
       />
       <p className="mt-6 border border-warn/50 p-4 text-sm text-muted-foreground">
-        <span className="label-mono text-warn">First-pass reading, not a security audit. </span>
-        The scanner looks for algorithm names in public code and dependency lists. A low score can
-        mean a library supports old algorithms on purpose; a high score does not prove it is used
-        safely.{" "}
+        <span className="label-mono text-warn">
+          {tr("First-pass reading, not a security audit.")}{" "}
+        </span>
+        {tr(
+          "The scanner looks for algorithm names in public code and dependency lists. A low score can mean a library supports old algorithms on purpose; a high score does not prove it is used safely.",
+        )}{" "}
         <Link to="/qday" className="text-signal underline underline-offset-4">
-          What Q-Day means
+          {tr("What Q-Day means")}
         </Link>
         . <DocsLink to="qday" />
       </p>
 
       <TileGrid className="mt-8 grid-cols-2 md:grid-cols-4">
-        <Tile label="Libraries scanned" value={`${scanned.length}/${data.length}`} />
+        <Tile label={tr("Libraries scanned")} value={`${scanned.length}/${data.length}`} />
         <Tile
-          label="Average reading"
+          label={tr("Average reading")}
           info="pqScore"
           pending={average === null}
           value={average}
           tone="signal"
         />
         <Tile
-          label="Reading PQC-ready"
+          label={tr("Reading PQC-ready")}
           info="pqReady"
           pending={scored.length === 0}
           value={ready}
-          hint="First-pass score of 80 or more"
+          hint={tr("First-pass score of 80 or more")}
         />
-        <Tile label="Still in the queue" value={data.length - scanned.length} tone="muted" />
+        <Tile label={tr("Still in the queue")} value={data.length - scanned.length} tone="muted" />
       </TileGrid>
 
       <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-2">
         <Panel
           level={2}
-          title="Readiness by language"
-          note={`Average first-pass reading. A language shows a number once ${MIN_GROUP} of its libraries have a score.`}
+          title={tr("Readiness by language")}
+          note={tr(
+            "Average first-pass reading. A language shows a number once {minGroup} of its libraries have a score.",
+            { minGroup: MIN_GROUP },
+          )}
         >
           <Groups rows={byLanguage} />
         </Panel>
         <Panel
           level={2}
-          title="Readiness by category"
-          note="The same averages, grouped by what the library is for."
+          title={tr("Readiness by category")}
+          note={tr("The same averages, grouped by what the library is for.")}
         >
           <Groups rows={byKind} />
         </Panel>
@@ -221,11 +235,11 @@ function Leaderboard() {
         ref={listTop}
         className="label-mono mt-12 scroll-mt-[calc(var(--header-h)+1.5rem)] text-signal"
       >
-        // Ranked by first-pass reading
+        {tr("// Ranked by first-pass reading")}
         {pages > 1 ? (
           <span className="text-muted-foreground">
             {" "}
-            · {offset + 1}–{offset + shown.length} of {data.length}
+            · {offset + 1}–{offset + shown.length} {tr("of {length}", { length: data.length })}
           </span>
         ) : null}
       </h2>
@@ -233,7 +247,7 @@ function Leaderboard() {
         page={page}
         pages={pages}
         onPage={goPage}
-        label="Leaderboard pages, top"
+        label={tr("Leaderboard pages, top")}
         className="mt-4"
         compact
       />
@@ -256,7 +270,7 @@ function Leaderboard() {
               {r.scannedAt ? (
                 <span className={cn("num text-xl", tone(r.score))}>{r.score ?? "—"}</span>
               ) : (
-                <span className="label-mono text-muted-foreground">Queued</span>
+                <span className="label-mono text-muted-foreground">{tr("Queued")}</span>
               )}
             </div>
             <p className="label-mono mt-2 text-muted-foreground">
@@ -275,29 +289,29 @@ function Leaderboard() {
       {/* Tablet and up: table */}
       <div className={`${T.wrap} mt-4 hidden md:block`}>
         <table className={T.table}>
-          <caption className="sr-only">Libraries ranked by post-quantum readiness</caption>
+          <caption className="sr-only">{tr("Libraries ranked by post-quantum readiness")}</caption>
           <thead className={T.head}>
             <tr className={T.headRow}>
               <th scope="col" className={`${T.th} w-10`}>
                 #
               </th>
               <th scope="col" className={T.th}>
-                Library
+                {tr("Library")}
               </th>
               <th scope="col" className={T.th}>
-                Language
+                {tr("Language")}
               </th>
               <th scope="col" className={`${T.th} hidden lg:table-cell`}>
-                Category
+                {tr("Category")}
               </th>
               <th scope="col" className={T.th}>
-                New standards · evidence
+                {tr("New standards · evidence")}
               </th>
               <th scope="col" className={T.th}>
-                Reading
+                {tr("Reading")}
               </th>
               <th scope="col" className={T.thNum}>
-                Score
+                {tr("Score")}
               </th>
             </tr>
           </thead>
@@ -331,7 +345,7 @@ function Leaderboard() {
                   )}
                 </td>
                 <td className={`${T.td} text-muted-foreground`}>
-                  {r.scannedAt ? pqGrade(r.score) : "In the queue"}
+                  {r.scannedAt ? pqGrade(r.score) : tr("In the queue")}
                 </td>
                 <td className={cn(T.td, "num text-right", tone(r.score))}>
                   {r.scannedAt ? (r.score ?? "—") : "—"}
@@ -341,13 +355,18 @@ function Leaderboard() {
           </tbody>
         </table>
       </div>
-      <Pager page={page} pages={pages} onPage={goPage} label="Leaderboard pages" className="mt-6" />
+      <Pager
+        page={page}
+        pages={pages}
+        onPage={goPage}
+        label={tr("Leaderboard pages")}
+        className="mt-6"
+      />
       <p className="mt-3 text-xs text-muted-foreground">
-        Open a library to see its full scan and migration guide. "—" as a score means the scan found
-        no public-key cryptography to grade. Evidence says how far the proof goes: Mentioned (the
-        names appear in its files) or Implemented (it depends on a post-quantum library). Nothing is
-        Verified yet, because Omnivarus has no independent test source. The 256-bit curve label is a
-        precaution and does not change the score. <DocsLink to="evidence-levels" />
+        {tr(
+          'Open a library to see its full scan and migration guide. "—" as a score means the scan found no public-key cryptography to grade. Evidence says how far the proof goes: Mentioned (the names appear in its files) or Implemented (it depends on a post-quantum library). Nothing is Verified yet, because Omnivarus has no independent test source. The 256-bit curve label is a precaution and does not change the score.',
+        )}{" "}
+        <DocsLink to="evidence-levels" />
       </p>
     </div>
   );

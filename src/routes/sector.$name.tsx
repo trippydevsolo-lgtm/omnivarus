@@ -10,6 +10,7 @@ import { sectorQuery } from "@/lib/radar.queries";
 import { SECTOR_NAMES } from "@/lib/sectors";
 import { formatCompact, LICENSE_TIERS, licenseTier } from "@/lib/signals";
 
+import { msg, useT } from "@/i18n";
 export const Route = createFileRoute("/sector/$name")({
   loader: ({ context, params }) => {
     if (!SECTOR_NAMES.includes(params.name)) throw notFound();
@@ -30,23 +31,29 @@ export const Route = createFileRoute("/sector/$name")({
   }),
   component: SectorPage,
   errorComponent: ({ reset }) => (
-    <RouteError reset={reset}>This sector could not load. Try again shortly.</RouteError>
+    <RouteError reset={reset}>{msg("This sector could not load. Try again shortly.")}</RouteError>
   ),
-  notFoundComponent: () => (
-    <div className="mx-auto max-w-3xl px-6 py-24">
-      <p className="label-mono text-hot">Unknown band</p>
-      <h1 className="mt-2 font-display text-3xl font-bold">That sector isn't on the radar</h1>
-      <Link
-        to="/"
-        className="label-mono mt-6 inline-block border border-signal px-4 py-2 text-signal"
-      >
-        Back to the radar
-      </Link>
-    </div>
-  ),
+  notFoundComponent: function NotFound() {
+    const tr = useT();
+    return (
+      <div className="mx-auto max-w-3xl px-6 py-24">
+        <p className="label-mono text-hot">{tr("Unknown band")}</p>
+        <h1 className="mt-2 font-display text-3xl font-bold">
+          {tr("That sector isn't on the radar")}
+        </h1>
+        <Link
+          to="/"
+          className="label-mono mt-6 inline-block border border-signal px-4 py-2 text-signal"
+        >
+          {tr("Back to the radar")}
+        </Link>
+      </div>
+    );
+  },
 });
 
 function SectorPage() {
+  const tr = useT();
   const { name } = Route.useParams();
   const { data } = useSuspenseQuery({ ...sectorQuery(name), initialData: Route.useLoaderData() });
   const { breakdown: b, top } = data;
@@ -66,12 +73,15 @@ function SectorPage() {
       <PageHeader
         crumbs={
           <Breadcrumbs>
-            <Link to="/">Radar</Link>
-            <span>Sectors</span>
+            <Link to="/">{tr("Radar")}</Link>
+            <span>{tr("Sectors")}</span>
             <span>{name}</span>
           </Breadcrumbs>
         }
-        label={`Sector breakdown · ${idx + 1} of ${SECTOR_NAMES.length}`}
+        label={tr("Sector breakdown · {idx} of {sectorNames}", {
+          idx: idx + 1,
+          sectorNames: SECTOR_NAMES.length,
+        })}
         title={<span className="hue-text">{name}</span>}
       />
       <div className="mt-6 flex flex-wrap gap-2">
@@ -80,7 +90,7 @@ function SectorPage() {
           search={{ sector: name }}
           className="label-mono inline-flex items-center gap-2 bg-signal px-4 py-2 font-bold text-primary-foreground"
         >
-          Open in screener <ArrowUpRight className="size-3.5" />
+          {tr("Open in screener")} <ArrowUpRight className="size-3.5" />
         </Link>
         <Link to="/sector/$name" params={{ name: prev }} className="btn-ghost">
           ← {prev}
@@ -91,24 +101,24 @@ function SectorPage() {
       </div>
 
       <TileGrid className="mt-10 grid-cols-2 md:grid-cols-5">
-        <Tile label="Repos tracked" value={b.repos.toLocaleString("en-US")} />
-        <Tile label="Total stars" value={formatCompact(b.stars)} />
-        <Tile label="Total forks" value={formatCompact(b.forks)} />
+        <Tile label={tr("Repos tracked")} value={b.repos.toLocaleString("en-US")} />
+        <Tile label={tr("Total stars")} value={formatCompact(b.stars)} />
+        <Tile label={tr("Total forks")} value={formatCompact(b.forks)} />
         <Tile
-          label="Avg momentum"
+          label={tr("Avg momentum")}
           info="avgMomentum"
           value={b.avg_momentum.toFixed(1)}
           pending={b.repos > 0 && b.avg_momentum < 0.05}
         />
-        <Tile label="Launched < 30 days" value={b.fresh} />
+        <Tile label={tr("Launched < 30 days")} value={b.fresh} />
       </TileGrid>
 
       <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <section>
-          <SectionLabel>Loudest signals in {name}</SectionLabel>
+          <SectionLabel>{tr("Loudest signals in {name}", { name })}</SectionLabel>
           <div className="mt-4 border border-border">
             {top.length === 0 ? (
-              <StateBox className="border-0">No contacts in this band yet.</StateBox>
+              <StateBox className="border-0">{tr("No contacts in this band yet.")}</StateBox>
             ) : (
               top.map((r, i) => <RepoLine key={r.id} repo={r} rank={i + 1} />)
             )}
@@ -117,7 +127,7 @@ function SectorPage() {
 
         <div className="space-y-12">
           <section>
-            <SectionLabel>Signal mix</SectionLabel>
+            <SectionLabel>{tr("Signal mix")}</SectionLabel>
             <div
               className="mt-4 flex h-4 overflow-hidden border border-border"
               role="img"
@@ -128,28 +138,32 @@ function SectorPage() {
               <span className="bg-muted" style={{ flexGrow: steady }} />
             </div>
             <p className="label-mono mt-2 flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground">
-              <span className="text-hot">{b.breakouts} breakout</span>
-              <span className="text-signal">{b.climbing} climbing</span>
-              <span>{steady} steady</span>
+              <span className="text-hot">
+                {tr("{breakouts} breakout", { breakouts: b.breakouts })}
+              </span>
+              <span className="text-signal">
+                {tr("{climbing} climbing", { climbing: b.climbing })}
+              </span>
+              <span>{tr("{steady} steady", { steady })}</span>
             </p>
           </section>
           <section>
-            <SectionLabel>Languages</SectionLabel>
+            <SectionLabel>{tr("Languages")}</SectionLabel>
             <div className="mt-4">
               <Bars hue rows={b.languages.map((l) => ({ label: l.language, count: l.count }))} />
             </div>
           </section>
           <section>
-            <SectionLabel>License tiers</SectionLabel>
+            <SectionLabel>{tr("License tiers")}</SectionLabel>
             <div className="mt-4">
               <Bars hue rows={tiers} />
             </div>
             <p className="mt-3 text-xs text-muted-foreground">
-              First-pass grouping of declared licenses, not legal advice.
+              {tr("First-pass grouping of declared licenses, not legal advice.")}
             </p>
           </section>
           <section>
-            <SectionLabel>Common topics</SectionLabel>
+            <SectionLabel>{tr("Common topics")}</SectionLabel>
             <ul className="mt-4 flex flex-wrap gap-1">
               {b.topics.map((t) => (
                 <li key={t.topic}>
@@ -166,7 +180,9 @@ function SectorPage() {
         <Discussion
           room={sectorRoom(name)}
           title={`${name} room`}
-          intro={`Talk about what is moving in ${name}: launches, breakouts, things to watch.`}
+          intro={tr("Talk about what is moving in {name}: launches, breakouts, things to watch.", {
+            name,
+          })}
         />
       </div>
     </div>

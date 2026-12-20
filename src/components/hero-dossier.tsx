@@ -10,8 +10,12 @@ import { heroReasons, starPath } from "@/lib/hero-dossier";
 import type { RepoRow } from "@/lib/radar.queries";
 import { classifySignal, formatCompact, timeAgo } from "@/lib/signals";
 
+import { useI18n, useT, useTimeAgo } from "@/i18n";
 /** The home hero's right column: a live mini-dossier of the loudest blip, with real actions. */
 export function HeroDossier({ repo }: { repo: RepoRow }) {
+  const ago = useTimeAgo();
+  const tr = useT();
+  const { tag } = useI18n();
   // Relative times only after mount, so the server and client render the same text.
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
@@ -22,7 +26,7 @@ export function HeroDossier({ repo }: { repo: RepoRow }) {
   const hot = classifySignal(repo) === "BREAKOUT";
   const full = `${repo.owner}/${repo.name}`;
   const chart = starPath(repo.spark ?? [], 400, 90);
-  const reasons = heroReasons(repo, now ?? Date.now());
+  const reasons = heroReasons(repo, now ?? Date.now(), tr, tag);
   const accent = hot ? "text-hot" : "text-signal";
   const facts: [string, React.ReactNode][] = [
     ["Momentum", <span className={`num ${accent}`}>{repo.momentum.toFixed(1)}</span>],
@@ -30,7 +34,10 @@ export function HeroDossier({ repo }: { repo: RepoRow }) {
     ["Stars", <span className="num">{formatCompact(repo.stars)}</span>],
     ["Language", repo.language ?? "Not stated"],
     ["License", licenseShort(repo.license)],
-    ["Malware check", repo.flagged ? <span className="text-warn">Flagged</span> : "No flags"],
+    [
+      "Malware check",
+      repo.flagged ? <span className="text-warn">{tr("Flagged")}</span> : "No flags",
+    ],
   ];
 
   return (
@@ -44,10 +51,10 @@ export function HeroDossier({ repo }: { repo: RepoRow }) {
             className={`blip-pulse size-1.5 rounded-full ${hot ? "bg-hot" : "bg-signal"}`}
             aria-hidden="true"
           />
-          Loudest blip right now
+          {tr("Loudest blip right now")}
         </span>
         <span className="label-mono text-muted-foreground" suppressHydrationWarning>
-          {now ? `Read ${timeAgo(repo.fetched_at, now)}` : "Live"}
+          {now ? tr("Read {now}", { now: ago(repo.fetched_at, now) }) : tr("Live")}
         </span>
       </header>
 
@@ -73,13 +80,13 @@ export function HeroDossier({ repo }: { repo: RepoRow }) {
         </dl>
 
         <div className="mt-5 flex items-baseline justify-between gap-3">
-          <p className="label-mono text-muted-foreground">Stars · recent readings</p>
+          <p className="label-mono text-muted-foreground">{tr("Stars · recent readings")}</p>
           <Link
             to="/repo/$owner/$name"
             params={{ owner: repo.owner, name: repo.name }}
             className="label-mono text-muted-foreground underline underline-offset-4 hover:text-signal"
           >
-            Full history
+            {tr("Full history")}
           </Link>
         </div>
         {chart ? (
@@ -88,7 +95,10 @@ export function HeroDossier({ repo }: { repo: RepoRow }) {
             preserveAspectRatio="none"
             className="hero-chart mt-2 h-24 w-full"
             role="img"
-            aria-label={`Stars over recent readings: ${Math.min(...(repo.spark ?? [])).toLocaleString("en-US")} to ${Math.max(...(repo.spark ?? [])).toLocaleString("en-US")}`}
+            aria-label={tr("Stars over recent readings: {spark} to {spark2}", {
+              spark: Math.min(...(repo.spark ?? [])).toLocaleString("en-US"),
+              spark2: Math.max(...(repo.spark ?? [])).toLocaleString("en-US"),
+            })}
           >
             <path d="M0 85H400M0 57H400M0 29H400" stroke="var(--border)" strokeWidth="1" />
             <path d={chart.area} fill={hot ? "var(--hot)" : "var(--signal)"} fillOpacity="0.12" />
@@ -102,11 +112,11 @@ export function HeroDossier({ repo }: { repo: RepoRow }) {
           </svg>
         ) : (
           <p className="mt-2 border border-dashed border-border px-3 py-6 text-center text-sm text-muted-foreground">
-            The star line appears after two readings.
+            {tr("The star line appears after two readings.")}
           </p>
         )}
 
-        <p className="label-mono mt-5 text-muted-foreground">Why it's on top</p>
+        <p className="label-mono mt-5 text-muted-foreground">{tr("Why it's on top")}</p>
         <ul className="mt-2 space-y-1.5 text-sm">
           {reasons.map((r) => (
             <li key={r} className="flex gap-2" suppressHydrationWarning>
@@ -118,7 +128,7 @@ export function HeroDossier({ repo }: { repo: RepoRow }) {
           ))}
         </ul>
         <DocsLink to="malware-guard" className="mt-2">
-          What the malware check covers
+          {tr("What the malware check covers")}
         </DocsLink>
       </div>
 
@@ -128,7 +138,7 @@ export function HeroDossier({ repo }: { repo: RepoRow }) {
           params={{ owner: repo.owner, name: repo.name }}
           className="inline-flex min-h-11 items-center gap-2 bg-signal px-5 font-display text-sm font-bold uppercase text-primary-foreground"
         >
-          Open dossier <ArrowUpRight className="size-4" aria-hidden="true" />
+          {tr("Open dossier")} <ArrowUpRight className="size-4" aria-hidden="true" />
         </Link>
         <WatchButton fullName={full} withLabel />
         <CompareButton fullName={full} withLabel />

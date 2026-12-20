@@ -18,6 +18,7 @@ import { RECENT_SCANS_KEY, recentScansQuery, scanQuery } from "@/lib/pq.queries"
 import { Pager } from "@/components/pager";
 import { useSessionUser } from "@/lib/session";
 
+import { msg, useT } from "@/i18n";
 const REPO_RE = /^([A-Za-z0-9_.-]{1,100})\/([A-Za-z0-9_.-]{1,100})$/;
 const parseRepo = (value: string | undefined) => {
   const m = REPO_RE.exec(
@@ -64,30 +65,39 @@ export const Route = createFileRoute("/scanner")({
   }),
   component: ScannerPage,
   errorComponent: ({ reset }) => (
-    <RouteError reset={reset}>The scanner could not load. Try again shortly.</RouteError>
+    <RouteError reset={reset}>{msg("The scanner could not load. Try again shortly.")}</RouteError>
   ),
-  notFoundComponent: () => (
-    <p className="label-mono mx-auto max-w-[100rem] px-6 py-24 text-warn">Not found.</p>
-  ),
+  notFoundComponent: function NotFound() {
+    const tr = useT();
+    return (
+      <p className="label-mono mx-auto max-w-[100rem] px-6 py-24 text-warn">{tr("Not found.")}</p>
+    );
+  },
 });
 
 const CHECKS = [
   [
-    "Vulnerable algorithms",
-    "RSA, ECDSA / ECDH and Curve25519 in the repository's code and in its dependency list.",
+    msg("Vulnerable algorithms"),
+    msg("RSA, ECDSA / ECDH and Curve25519 in the repository's code and in its dependency list."),
   ],
   [
-    "PQC readiness score",
-    "Whether the code already supports ML-KEM (FIPS 203) or ML-DSA (FIPS 204).",
+    msg("PQC readiness score"),
+    msg("Whether the code already supports ML-KEM (FIPS 203) or ML-DSA (FIPS 204)."),
   ],
-  ["Migration guide", "A suggested replacement for every finding, in the order worth doing them."],
   [
-    "Other risks",
-    "Published advisories, dependencies with known vulnerabilities, missing security policy, stale code.",
+    msg("Migration guide"),
+    msg("A suggested replacement for every finding, in the order worth doing them."),
+  ],
+  [
+    msg("Other risks"),
+    msg(
+      "Published advisories, dependencies with known vulnerabilities, missing security policy, stale code.",
+    ),
   ],
 ] as const;
 
 function ScannerPage() {
+  const tr = useT();
   const { repo, reports } = Route.useSearch();
   const loaded = Route.useLoaderData();
   const navigate = Route.useNavigate();
@@ -145,8 +155,8 @@ function ScannerPage() {
   return (
     <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
       <Breadcrumbs>
-        <Link to="/">Radar</Link>
-        {target ? <Link to="/scanner">Scanner</Link> : <span>Scanner</span>}
+        <Link to="/">{tr("Radar")}</Link>
+        {target ? <Link to="/scanner">{tr("Scanner")}</Link> : <span>{tr("Scanner")}</span>}
         {target ? (
           <span>
             {target.owner}/{target.name}
@@ -155,25 +165,25 @@ function ScannerPage() {
       </Breadcrumbs>
       <p className="label-mono mt-4 flex flex-wrap gap-x-5 gap-y-2">
         <Link to="/qday" className="text-signal underline underline-offset-4">
-          Q-Day clock: what this is about
+          {tr("Q-Day clock: what this is about")}
         </Link>
         <Link to="/qday/leaderboard" className="text-signal underline underline-offset-4">
-          Readiness leaderboard
+          {tr("Readiness leaderboard")}
         </Link>
       </p>
       <div className="mt-6">
-        <SectionLabel>Post-quantum scanner · free</SectionLabel>
+        <SectionLabel>{tr("Post-quantum scanner · free")}</SectionLabel>
       </div>
       <h1 className="mt-2 max-w-4xl font-display text-4xl font-black uppercase leading-none sm:text-6xl">
-        Will this repo survive <span className="text-hot">Q-day?</span>
+        {tr("Will this repo survive")} <span className="text-hot">{tr("Q-day?")}</span>
       </h1>
       <p className="mt-4 max-w-2xl text-muted-foreground">
-        Quantum computers will break RSA and elliptic-curve cryptography. Point the scanner at any
-        public repository to see where those algorithms appear, whether it already speaks ML-KEM or
-        ML-DSA, and what to swap in.
+        {tr(
+          "Quantum computers will break RSA and elliptic-curve cryptography. Point the scanner at any public repository to see where those algorithms appear, whether it already speaks ML-KEM or ML-DSA, and what to swap in.",
+        )}
       </p>
       <DocsLink to="post-quantum" className="mt-3">
-        How the scan works and what it doesn't check
+        {tr("How the scan works and what it doesn't check")}
       </DocsLink>
 
       <StepTrail now={currentStep(target !== null, Boolean(scan))} />
@@ -193,13 +203,13 @@ function ScannerPage() {
         }}
       >
         <label htmlFor="scan-repo" className="sr-only">
-          Repository (owner/name)
+          {tr("Repository (owner/name)")}
         </label>
         <input
           id="scan-repo"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="owner/name"
+          placeholder={tr("owner/name")}
           autoComplete="off"
           spellCheck={false}
           aria-describedby={formError ? "scan-error" : undefined}
@@ -209,7 +219,7 @@ function ScannerPage() {
           type="submit"
           className="label-mono h-12 bg-signal px-6 font-bold text-primary-foreground"
         >
-          Open report
+          {tr("Open report")}
         </button>
       </form>
       {formError ? (
@@ -219,7 +229,7 @@ function ScannerPage() {
       ) : null}
       {!target ? (
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <span className="label-mono text-muted-foreground">Try one:</span>
+          <span className="label-mono text-muted-foreground">{tr("Try one:")}</span>
           {SCAN_EXAMPLES.map((r) => (
             <Link
               key={r}
@@ -240,9 +250,9 @@ function ScannerPage() {
             <>
               {scan.fullName.toLowerCase() !== `${target.owner}/${target.name}`.toLowerCase() ? (
                 <p className="mb-4 text-sm text-muted-foreground">
-                  {target.owner}/{target.name} moved on GitHub and is now{" "}
-                  <span className="font-mono text-foreground">{scan.fullName}</span>. This is its
-                  report. <DocsLink to="moved-repos" />
+                  {target.owner}/{tr("{name} moved on GitHub and is now", { name: target.name })}{" "}
+                  <span className="font-mono text-foreground">{scan.fullName}</span>
+                  {tr(". This is its report.")} <DocsLink to="moved-repos" />
                 </p>
               ) : null}
               <PqReport
@@ -253,7 +263,7 @@ function ScannerPage() {
               />
               <div className="mt-8 flex flex-wrap gap-2">
                 <Link to="/repo/$owner/$name" params={target} className="btn-ghost">
-                  Open repo dossier
+                  {tr("Open repo dossier")}
                 </Link>
                 {user ? (
                   <button
@@ -262,11 +272,11 @@ function ScannerPage() {
                     onClick={() => start.mutate(target)}
                     className="btn-ghost"
                   >
-                    {start.isPending ? "Scanning…" : "Scan again"}
+                    {start.isPending ? tr("Scanning…") : tr("Scan again")}
                   </button>
                 ) : (
                   <Link to="/auth" className="btn-ghost">
-                    Sign in to scan again
+                    {tr("Sign in to scan again")}
                   </Link>
                 )}
               </div>
@@ -285,7 +295,7 @@ function ScannerPage() {
                 {target.owner}/{target.name}
               </h2>
               <p className="mt-2 max-w-xl text-muted-foreground">
-                No report on file yet. A scan takes about ten seconds.
+                {tr("No report on file yet. A scan takes about ten seconds.")}
               </p>
               {user ? (
                 <button
@@ -294,15 +304,15 @@ function ScannerPage() {
                   onClick={() => start.mutate(target)}
                   className="label-mono mt-6 bg-signal px-6 py-3 font-bold text-primary-foreground disabled:opacity-60"
                 >
-                  {start.isPending ? "Scanning…" : "Run scan"}
+                  {start.isPending ? tr("Scanning…") : tr("Run scan")}
                 </button>
               ) : (
                 <p className="mt-6 text-sm text-muted-foreground">
-                  Reports are free to read.{" "}
+                  {tr("Reports are free to read.")}{" "}
                   <Link to="/auth" className="text-signal underline underline-offset-4">
-                    Sign in
+                    {tr("Sign in")}
                   </Link>{" "}
-                  to run a new scan — scans share a limited GitHub search allowance.
+                  {tr("to run a new scan — scans share a limited GitHub search allowance.")}
                 </p>
               )}
               <ScanTimer running={start.isPending} />
@@ -319,8 +329,8 @@ function ScannerPage() {
           {CHECKS.map(([title, text], i) => (
             <li key={title} className="border-b border-r border-border bg-background p-6">
               <p className="label-mono text-signal">{String(i + 1).padStart(2, "0")}</p>
-              <h2 className="mt-2 font-display text-lg font-bold">{title}</h2>
-              <p className="mt-2 text-sm text-muted-foreground">{text}</p>
+              <h2 className="mt-2 font-display text-lg font-bold">{tr(title)}</h2>
+              <p className="mt-2 text-sm text-muted-foreground">{tr(text)}</p>
             </li>
           ))}
         </ul>
@@ -332,11 +342,11 @@ function ScannerPage() {
         className="mt-16 scroll-mt-[calc(var(--header-h)+1.5rem)]"
       >
         <SectionLabel>
-          Latest reports
+          {tr("Latest reports")}
           {recentPage.total > 0 ? ` · ${recentPage.total.toLocaleString("en-US")} in all` : ""}
         </SectionLabel>
         {recent.length === 0 ? (
-          <StateBox className="mt-4">No reports yet. Yours could be the first.</StateBox>
+          <StateBox className="mt-4">{tr("No reports yet. Yours could be the first.")}</StateBox>
         ) : (
           <ul className="mt-4 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 lg:grid-cols-3">
             {recent.map((r) => (
@@ -349,7 +359,7 @@ function ScannerPage() {
                   <span className="min-w-0">
                     <span className="block truncate font-mono text-sm">{r.full_name}</span>
                     <span className="label-mono text-muted-foreground">
-                      {pqGrade(r.score)} · scanned {r.scanned_at.slice(0, 10)}
+                      {pqGrade(r.score)} {tr("· scanned")} {r.scanned_at.slice(0, 10)}
                     </span>
                   </span>
                   <span
@@ -366,7 +376,7 @@ function ScannerPage() {
           page={Math.min(reportsPage, reportPages)}
           pages={reportPages}
           onPage={goReports}
-          label="Latest reports pages"
+          label={tr("Latest reports pages")}
           className="mt-6"
         />
       </section>

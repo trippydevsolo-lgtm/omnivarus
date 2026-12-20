@@ -1,4 +1,7 @@
+import { msg } from "@/i18n/messages";
+import { Rich } from "@/i18n/rich";
 import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
+import { useT } from "@/i18n";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
@@ -26,6 +29,7 @@ export const Route = createFileRoute("/auth")({
 });
 
 function AuthPage() {
+  const tr = useT();
   const user = useSessionUser();
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
@@ -61,10 +65,14 @@ function AuthPage() {
   return (
     <div className="mx-auto max-w-md px-4 py-20 sm:px-6">
       <BrandMark className="size-12 text-signal" />
-      <h1 className="mt-6 font-display text-3xl font-black uppercase">Sign in</h1>
+      <h1 className="mt-6 font-display text-3xl font-black uppercase">{tr("Sign in")}</h1>
       <p className="mt-3 text-muted-foreground">
-        Keep your watchlist on every device. Anything you've saved on this device moves into your
-        account.
+        <Rich
+          text={msg(
+            "Keep your watchlist on every device. Anything you've saved on this device moves into your account.",
+          )}
+          parts={[]}
+        />
       </p>
       <div className="mt-8 grid gap-3">
         {/* Google's neutral theme: its branding fixes these colours. */}
@@ -116,11 +124,12 @@ function AuthPage() {
         </p>
       ) : null}
       <p className="mt-8 text-sm text-muted-foreground">
-        No account needed to browse — the{" "}
-        <Link to="/watchlist" className="text-signal underline underline-offset-4">
-          watchlist
-        </Link>{" "}
-        also works on this device alone.
+        <Rich
+          text={msg(
+            "No account needed to browse — the <0>watchlist</0> also works on this device alone.",
+          )}
+          parts={[<Link to="/watchlist" className="text-signal underline underline-offset-4" />]}
+        />
       </p>
     </div>
   );

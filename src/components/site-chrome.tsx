@@ -32,19 +32,21 @@ import { overviewQuery } from "@/lib/radar.queries";
 import { useSessionUser } from "@/lib/session";
 import { formatCompact, timeAgo } from "@/lib/signals";
 import { cn } from "@/lib/utils";
+import { LanguagePicker } from "@/components/language-picker";
+import { useI18n, useT, type MessageKey, useTimeAgo } from "@/i18n";
 
 const NAV = [
-  { to: "/", label: "Radar" },
-  { to: "/screener", label: "Screener" },
-  { to: "/calls", label: "Called it" },
-  { to: "/authors", label: "Builders" },
-  { to: "/scanner", label: "Scanner" },
-  { to: "/community", label: "Community" },
-  { to: "/compare", label: "Compare" },
-  { to: "/watchlist", label: "Watchlist" },
-  { to: "/roadmap", label: "Roadmap" },
-  { to: "/docs", label: "Method" },
-] as const;
+  { to: "/", label: "nav.radar" },
+  { to: "/screener", label: "nav.screener" },
+  { to: "/calls", label: "nav.calls" },
+  { to: "/authors", label: "nav.builders" },
+  { to: "/scanner", label: "nav.scanner" },
+  { to: "/community", label: "nav.community" },
+  { to: "/compare", label: "nav.compare" },
+  { to: "/watchlist", label: "nav.watchlist" },
+  { to: "/roadmap", label: "nav.roadmap" },
+  { to: "/docs", label: "nav.method" },
+] as const satisfies readonly { to: string; label: MessageKey }[];
 
 /** Keeps the catalogue fresh: on a fixed timer, asks the server for a sweep when the stored data is stale. */
 function useAutoSweep() {
@@ -82,6 +84,8 @@ function useAutoSweep() {
 }
 
 function StatusStrip() {
+  const ago = useTimeAgo();
+  const { t, tag } = useI18n();
   const hydrated = useHydrated();
   const { overview, sweeping } = useAutoSweep();
   const live = useLiveStatus();
@@ -94,9 +98,7 @@ function StatusStrip() {
 
   if (!hydrated || !overview || now === 0) {
     return (
-      <p className="label-mono whitespace-nowrap text-muted-foreground">
-        Open-source signal, measured
-      </p>
+      <p className="label-mono whitespace-nowrap text-muted-foreground">{t("status.tagline")}</p>
     );
   }
   const seeding = overview.state.step < overview.seedSteps;
@@ -120,23 +122,30 @@ function StatusStrip() {
             fresh && "live-dot-flash",
           )}
         />
-        {sweeping ? "Refreshing" : old ? "Stored data" : fresh ? "Updated just now" : "Live"}
-        <span className="sr-only">
-          {socket ? ", connected for live updates" : ", live updates paused"}
-        </span>
+        {sweeping
+          ? t("status.refreshing")
+          : old
+            ? t("status.stored")
+            : fresh
+              ? t("status.justNow")
+              : t("status.live")}
+        <span className="sr-only">{socket ? t("status.connected") : t("status.paused")}</span>
       </span>
-      <span>{overview.repos.toLocaleString("en-US")} repos</span>
-      <span className="hidden sm:inline">★ {formatCompact(overview.stars)} monitored</span>
+      <span>{t("status.repos", { count: overview.repos.toLocaleString(tag) })}</span>
+      <span className="hidden sm:inline">
+        {t("status.monitored", { count: formatCompact(overview.stars) })}
+      </span>
       <span>
         {seeding && !overview.state.refreshed_at
-          ? "First sweep running"
-          : `Refreshed ${timeAgo(overview.state.refreshed_at, now)}`}
+          ? t("status.firstSweep")
+          : t("status.refreshed", { ago: ago(overview.state.refreshed_at, now) })}
       </span>
     </p>
   );
 }
 
 function AccountControl() {
+  const t = useT();
   const user = useSessionUser();
   const queryClient = useQueryClient();
   if (!user) {
@@ -145,7 +154,7 @@ function AccountControl() {
         to="/auth"
         className="label-mono shrink-0 whitespace-nowrap border border-signal px-2 py-2 text-signal transition-colors hover:bg-signal hover:text-primary-foreground min-[24rem]:px-3"
       >
-        Sign in
+        {t("account.signIn")}
       </Link>
     );
   }
@@ -153,15 +162,15 @@ function AccountControl() {
     <>
       <Link
         to="/profile"
-        aria-label="Your profile"
-        title={user.email ?? "Your profile"}
+        aria-label={t("account.profile")}
+        title={user.email ?? t("account.profile")}
         className="inline-flex min-h-9 min-w-9 shrink-0 items-center justify-center border border-border text-muted-foreground transition-colors hover:border-signal hover:text-signal"
       >
         <UserRound className="size-4" aria-hidden="true" />
       </Link>
       <button
         type="button"
-        title={user.email ?? "Signed in"}
+        title={user.email ?? t("account.signedIn")}
         onClick={() => {
           void (async () => {
             await queryClient.cancelQueries({ queryKey: ["watchlist"] });
@@ -172,24 +181,25 @@ function AccountControl() {
         className="label-mono inline-flex shrink-0 items-center gap-2 border border-border px-3 py-2 text-muted-foreground transition-colors hover:border-hot hover:text-hot"
       >
         <LogOut className="size-3.5" />
-        <span className="hidden sm:inline">Sign out</span>
-        <span className="sr-only sm:hidden">Sign out</span>
+        <span className="hidden sm:inline">{t("account.signOut")}</span>
+        <span className="sr-only sm:hidden">{t("account.signOut")}</span>
       </button>
     </>
   );
 }
 
 export function SiteHeader() {
+  const t = useT();
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-[100rem] items-center gap-2 px-3 py-3 min-[24rem]:gap-4 min-[24rem]:px-4 sm:px-6">
         <Link to="/" className="flex shrink-0 items-center gap-2.5 text-signal">
           <BrandMark className="size-8" />
-          <span className="font-display text-base font-bold tracking-tight text-foreground max-[24rem]:sr-only">
+          <span className="font-display text-base font-bold tracking-tight text-foreground max-[30rem]:sr-only">
             OMNI<span className="text-signal">VARUS</span>
           </span>
         </Link>
-        <nav aria-label="Main" className="hidden items-center xl:flex 2xl:gap-1">
+        <nav aria-label={t("Main")} className="hidden items-center xl:flex 2xl:gap-1">
           {NAV.map((n) => (
             <Link
               key={n.to}
@@ -199,11 +209,12 @@ export function SiteHeader() {
               inactiveProps={{ className: "text-foreground/85 hover:text-signal" }}
               className="whitespace-nowrap px-1.5 py-2 font-mono text-xs font-medium uppercase tracking-wider transition-colors 2xl:px-2.5"
             >
-              {n.label}
+              {t(n.label)}
             </Link>
           ))}
         </nav>
         <div className="ml-auto flex shrink-0 items-center gap-1.5 min-[24rem]:gap-2">
+          <LanguagePicker />
           <HelpButton />
           <button
             type="button"
@@ -212,16 +223,17 @@ export function SiteHeader() {
           >
             <Search className="size-3.5" />
             <span className="hidden whitespace-nowrap sm:inline">
-              Search<span className="xl:hidden 2xl:inline"> repos</span>
+              {t("search.label")}
+              <span className="xl:hidden 2xl:inline">{t("search.repos")}</span>
             </span>
-            <span className="sr-only sm:hidden">Search repos</span>
+            <span className="sr-only sm:hidden">{t("search.full")}</span>
             <kbd className="hidden border border-border px-1 sm:inline">/</kbd>
           </button>
         </div>
         <AccountControl />
       </div>
       <nav
-        aria-label="Main"
+        aria-label={t("Main")}
         className="no-scrollbar hidden overflow-x-auto border-t border-border px-3 md:flex xl:hidden"
       >
         {NAV.map((n) => (
@@ -233,7 +245,7 @@ export function SiteHeader() {
             inactiveProps={{ className: "text-foreground/85 hover:text-signal" }}
             className="shrink-0 px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-widest"
           >
-            {n.label}
+            {t(n.label)}
           </Link>
         ))}
       </nav>
@@ -247,44 +259,45 @@ export function SiteHeader() {
 }
 
 const TABS = [
-  { to: "/", label: "Radar", icon: Radar },
-  { to: "/screener", label: "Screener", icon: SlidersHorizontal },
-  { to: "/scanner", label: "Scanner", icon: ShieldCheck },
-  { to: "/watchlist", label: "Watchlist", icon: Bookmark },
-] as const;
+  { to: "/", label: "nav.radar", icon: Radar },
+  { to: "/screener", label: "nav.screener", icon: SlidersHorizontal },
+  { to: "/scanner", label: "nav.scanner", icon: ShieldCheck },
+  { to: "/watchlist", label: "nav.watchlist", icon: Bookmark },
+] as const satisfies readonly { to: string; label: MessageKey; icon: unknown }[];
 
 /** Phone navigation: four main tabs and a sheet with everything else. */
 export function MobileTabBar() {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const tab =
     "flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 px-0.5 py-2 font-mono text-[0.6875rem] uppercase tracking-normal min-[360px]:text-xs min-[420px]:tracking-wider";
   return (
     <nav
-      aria-label="Main"
+      aria-label={t("Main")}
       className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
     >
-      {TABS.map((t) => (
+      {TABS.map((tb) => (
         <Link
-          key={t.to}
-          to={t.to}
-          activeOptions={{ exact: t.to === "/" }}
+          key={tb.to}
+          to={tb.to}
+          activeOptions={{ exact: tb.to === "/" }}
           activeProps={{ className: "text-signal" }}
           inactiveProps={{ className: "text-foreground/80" }}
           className={tab}
         >
-          <t.icon className="size-5" aria-hidden="true" />
-          <span className="max-w-full truncate">{t.label}</span>
+          <tb.icon className="size-5" aria-hidden="true" />
+          <span className="max-w-full truncate">{t(tb.label)}</span>
         </Link>
       ))}
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger className={cn(tab, "text-foreground/80")}>
           <Menu className="size-5" aria-hidden="true" />
-          <span>More</span>
+          <span>{t("nav.more")}</span>
         </SheetTrigger>
         <SheetContent side="bottom" className="border-border bg-background">
           <SheetHeader>
-            <SheetTitle className="font-display uppercase">All pages</SheetTitle>
-            <SheetDescription className="sr-only">Every section of Omnivarus</SheetDescription>
+            <SheetTitle className="font-display uppercase">{t("nav.allPages")}</SheetTitle>
+            <SheetDescription className="sr-only">{t("nav.allPagesHint")}</SheetDescription>
           </SheetHeader>
           <ul className="grid grid-cols-2 gap-px border border-border bg-border">
             {NAV.map((n) => (
@@ -296,7 +309,7 @@ export function MobileTabBar() {
                   activeProps={{ className: "text-signal" }}
                   className="block p-4 font-mono text-sm uppercase tracking-widest"
                 >
-                  {n.label}
+                  {t(n.label)}
                 </Link>
               </li>
             ))}
@@ -309,6 +322,7 @@ export function MobileTabBar() {
 
 /** Appears after a long scroll; sits above the phone tab bar. */
 export function BackToTop() {
+  const t = useT();
   const [show, setShow] = useState(false);
   useEffect(() => {
     const onScroll = () => setShow(window.scrollY > 1400);
@@ -320,7 +334,7 @@ export function BackToTop() {
   return (
     <button
       type="button"
-      aria-label="Back to top"
+      aria-label={t("backToTop")}
       onClick={() => {
         const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
         window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
@@ -333,51 +347,52 @@ export function BackToTop() {
   );
 }
 
-type FooterLink = { label: string; to: string; hash?: string; search?: Record<string, string> };
+type FooterLink = { label: MessageKey; to: string; hash?: string; search?: Record<string, string> };
 
 // Three groups: the same links on every screen. Phones fold each group; wider screens show columns.
-const FOOTER: { title: string; links: FooterLink[] }[] = [
+const FOOTER: { title: MessageKey; links: FooterLink[] }[] = [
   {
-    title: "Explore",
+    title: "footer.explore",
     links: [
-      { label: "Screener", to: "/screener" },
-      { label: "Called it: track record", to: "/calls" },
-      { label: "Builders", to: "/authors" },
-      { label: "Builder graph", to: "/graph" },
-      { label: "Followers trending", to: "/authors", search: { tab: "followers" } },
-      { label: "Post-quantum scanner", to: "/scanner" },
-      { label: "Q-Day clock", to: "/qday" },
-      { label: "Q-Day leaderboard", to: "/qday/leaderboard" },
-      { label: "Community", to: "/community" },
-      { label: "Compare", to: "/compare" },
-      { label: "Watchlist", to: "/watchlist" },
+      { label: "footer.screener", to: "/screener" },
+      { label: "footer.calls", to: "/calls" },
+      { label: "footer.builders", to: "/authors" },
+      { label: "footer.graph", to: "/graph" },
+      { label: "footer.followers", to: "/authors", search: { tab: "followers" } },
+      { label: "footer.scanner", to: "/scanner" },
+      { label: "footer.qdayClock", to: "/qday" },
+      { label: "footer.qdayBoard", to: "/qday/leaderboard" },
+      { label: "footer.community", to: "/community" },
+      { label: "footer.compare", to: "/compare" },
+      { label: "footer.watchlist", to: "/watchlist" },
     ],
   },
   {
-    title: "Learn",
+    title: "footer.learn",
     links: [
-      { label: "Methodology", to: "/docs" },
-      { label: "Repository analytics explained", to: "/github-repository-analytics" },
-      { label: "Roadmap", to: "/roadmap" },
-      { label: "Changelog", to: "/changelog" },
-      { label: "Suggest a feature", to: "/roadmap", hash: "community" },
-      { label: "Limitations", to: "/docs", hash: "limitations" },
-      { label: "Your profile", to: "/profile" },
+      { label: "footer.method", to: "/docs" },
+      { label: "footer.analytics", to: "/github-repository-analytics" },
+      { label: "footer.roadmap", to: "/roadmap" },
+      { label: "footer.changelog", to: "/changelog" },
+      { label: "footer.suggest", to: "/roadmap", hash: "community" },
+      { label: "footer.limitations", to: "/docs", hash: "limitations" },
+      { label: "footer.profile", to: "/profile" },
     ],
   },
   {
-    title: "Legal",
+    title: "footer.legal",
     links: [
-      { label: "Terms of use", to: "/terms" },
-      { label: "Privacy policy", to: "/privacy" },
-      { label: "Cookie policy", to: "/cookies" },
-      { label: "Disclaimer", to: "/disclaimer" },
-      { label: "Takedown and corrections", to: "/takedown" },
+      { label: "footer.terms", to: "/terms" },
+      { label: "footer.privacy", to: "/privacy" },
+      { label: "footer.cookies", to: "/cookies" },
+      { label: "footer.disclaimer", to: "/disclaimer" },
+      { label: "footer.takedown", to: "/takedown" },
     ],
   },
 ];
 
 function FooterLinks({ links }: { links: FooterLink[] }) {
+  const t = useT();
   return (
     <ul className="mt-3 space-y-1 text-sm text-muted-foreground md:space-y-2">
       {links.map((l) => (
@@ -389,7 +404,7 @@ function FooterLinks({ links }: { links: FooterLink[] }) {
             {...(l.search ? { search: l.search as never } : {})}
             className="inline-flex min-h-10 items-center hover:text-foreground md:min-h-0"
           >
-            {l.label}
+            {t(l.label)}
           </Link>
         </li>
       ))}
@@ -398,6 +413,7 @@ function FooterLinks({ links }: { links: FooterLink[] }) {
 }
 
 export function SiteFooter() {
+  const { t, locale } = useI18n();
   return (
     <footer className="mt-16 border-t border-border bg-surface pb-16 md:mt-24 md:pb-0">
       <div className="mx-auto grid max-w-[100rem] grid-cols-1 gap-6 px-4 py-8 sm:px-6 md:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))] md:gap-8 md:py-12">
@@ -405,19 +421,19 @@ export function SiteFooter() {
           <p className="font-display text-2xl font-bold">
             OMNI<span className="text-signal">VARUS</span>
           </p>
-          <p className="mt-3 max-w-md text-sm text-muted-foreground">
-            The intelligence behind what&apos;s next. Formerly FirstBlip: same site, same data, new
-            name. Repository data comes from the public GitHub API. Omnivarus is an independent
-            project and is not affiliated with or endorsed by GitHub. Signals are not advice and
-            scans are not security audits.
-          </p>
+          <p className="mt-3 max-w-md text-sm text-muted-foreground">{t("footer.tagline")}</p>
+          {locale !== "en" ? (
+            <p className="mt-2 max-w-md text-xs text-muted-foreground">
+              {t("footer.englishOfficial")}
+            </p>
+          ) : null}
         </div>
         {/* Phones: each group folds */}
         <div className="border-t border-border md:hidden">
           {FOOTER.map((g) => (
             <details key={g.title} className="group border-b border-border">
               <summary className="label-mono flex min-h-11 cursor-pointer list-none items-center justify-between text-signal [&::-webkit-details-marker]:hidden">
-                {g.title}
+                {t(g.title)}
                 <ChevronDown
                   className="size-4 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none"
                   aria-hidden="true"
@@ -432,7 +448,7 @@ export function SiteFooter() {
         {/* Tablet and up: three columns */}
         {FOOTER.map((g) => (
           <div key={g.title} className="hidden md:block">
-            <p className="label-mono text-signal">{g.title}</p>
+            <p className="label-mono text-signal">{t(g.title)}</p>
             <FooterLinks links={g.links} />
           </div>
         ))}

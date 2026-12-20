@@ -13,6 +13,7 @@ import {
   type ChapterId,
 } from "@/lib/landing-fx";
 
+import { useT } from "@/i18n";
 const REDUCE = "(prefers-reduced-motion: reduce)";
 const reduced = () => typeof window !== "undefined" && window.matchMedia(REDUCE).matches;
 const canObserve = () => typeof window !== "undefined" && "IntersectionObserver" in window;
@@ -79,6 +80,7 @@ export function CountUp({ value, duration = 900 }: { value: number; duration?: n
 
 /** Desktop rail of chapter dots on the left edge; the one you are reading lights up. */
 export function ChapterRail() {
+  const tr = useT();
   const [present, setPresent] = useState<ChapterId[]>([]);
   const [active, setActive] = useState<ChapterId | null>(null);
   useEffect(() => {
@@ -101,7 +103,7 @@ export function ChapterRail() {
   const activeIndex = active ? present.indexOf(active) : -1;
   return (
     <nav
-      aria-label="Page chapters"
+      aria-label={tr("Page chapters")}
       className="fixed left-1 top-1/2 z-30 hidden -translate-y-1/2 flex-col lg:flex"
     >
       {CHAPTERS.filter((c) => present.includes(c.id)).map((c, i) => {

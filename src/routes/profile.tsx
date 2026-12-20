@@ -1,4 +1,7 @@
+import { msg } from "@/i18n/messages";
+import { Rich } from "@/i18n/rich";
 import { useQuery } from "@tanstack/react-query";
+import { useT } from "@/i18n";
 import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
 
 import { Breadcrumbs, PageHeader, Panel, StateBox, Tile, TileGrid } from "@/components/kit";
@@ -23,6 +26,7 @@ const PROVIDER: Record<string, string> = {
 const text = (v: unknown) => (typeof v === "string" && v.length > 0 ? v : null);
 
 function Profile() {
+  const tr = useT();
   const hydrated = useHydrated();
   const user = useSessionUser();
   const watch = useWatchlist();
@@ -53,12 +57,12 @@ function Profile() {
         <PageHeader
           crumbs={
             <Breadcrumbs>
-              <Link to="/">Radar</Link>
-              <span>Profile</span>
+              <Link to="/">{tr("Radar")}</Link>
+              <span>{tr("Profile")}</span>
             </Breadcrumbs>
           }
-          label="Your account"
-          title="Profile"
+          label={tr("Your account")}
+          title={tr("Profile")}
           intro={
             user
               ? "What Omnivarus keeps for your account."
@@ -110,8 +114,12 @@ function Profile() {
             ) : (
               <div className="mt-8 border border-dashed border-border p-6">
                 <p className="text-sm text-muted-foreground">
-                  Sign in to keep your watchlist and followed builders on every device, post in
-                  discussions, vote and start scans.
+                  <Rich
+                    text={msg(
+                      "Sign in to keep your watchlist and followed builders on every device, post in discussions, vote and start scans.",
+                    )}
+                    parts={[]}
+                  />
                 </p>
                 <Link
                   to="/auth"
@@ -124,28 +132,31 @@ function Profile() {
 
             <TileGrid className="mt-8 grid-cols-2">
               <Tile
-                label="Repos on your watchlist"
+                label={tr("Repos on your watchlist")}
                 pending={watch.loading}
                 value={watch.list.length}
                 hint={watch.synced ? "Synced to your account" : "Saved on this device"}
               />
               <Tile
-                label="Builders you follow"
+                label={tr("Builders you follow")}
                 pending={follows.loading}
                 value={follows.list.length}
                 hint={follows.synced ? "Synced to your account" : "Saved on this device"}
               />
             </TileGrid>
             <p className="label-mono mt-3">
-              <Link to="/watchlist" className="text-signal underline underline-offset-4">
-                Open your watchlist and builders
-              </Link>
+              <Rich
+                text={msg("<0>Open your watchlist and builders</0>")}
+                parts={[
+                  <Link to="/watchlist" className="text-signal underline underline-offset-4" />,
+                ]}
+              />
             </p>
 
             <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-2">
               <Panel
                 level={2}
-                title="Repo owner verification"
+                title={tr("Repo owner verification")}
                 note="Verification will only ever read your public GitHub name. It is not available yet."
               >
                 {account?.github ? (
@@ -160,21 +171,32 @@ function Profile() {
                   </StateBox>
                 )}
               </Panel>
-              <Panel level={2} title="Your data">
+              <Panel level={2} title={tr("Your data")}>
                 <ul className="space-y-2 text-sm text-muted-foreground">
-                  <li>Your posts can be deleted from any discussion you posted in.</li>
+                  <li>{tr("Your posts can be deleted from any discussion you posted in.")}</li>
                   <li>
-                    Your email address is never shown to other visitors, and never used as your name
-                    on posts.
+                    <Rich
+                      text={msg(
+                        "Your email address is never shown to other visitors, and never used as your name on posts.",
+                      )}
+                      parts={[]}
+                    />
                   </li>
                   <li>
-                    Posts show the name and picture from your sign-in provider. You can post 5 times
-                    a minute and 30 times a day.
+                    <Rich
+                      text={msg(
+                        "Posts show the name and picture from your sign-in provider. You can post 5 times a minute and 30 times a day.",
+                      )}
+                      parts={[]}
+                    />
                   </li>
                   <li>
-                    <Link to="/privacy" className="text-signal underline underline-offset-4">
-                      Privacy policy
-                    </Link>
+                    <Rich
+                      text={msg("<0>Privacy policy</0>")}
+                      parts={[
+                        <Link to="/privacy" className="text-signal underline underline-offset-4" />,
+                      ]}
+                    />
                   </li>
                 </ul>
                 {user ? (

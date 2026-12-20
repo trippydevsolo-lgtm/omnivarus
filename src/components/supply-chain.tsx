@@ -12,10 +12,17 @@ import {
 } from "@/lib/scorecard";
 import { getScorecard } from "@/lib/scorecard.functions";
 
+import { msg, useT } from "@/i18n";
 const ICON = { pass: Check, partial: Minus, fail: X, unknown: CircleHelp } as const;
-const WORD = { pass: "Pass", partial: "Partial", fail: "Not met", unknown: "Not decided" } as const;
+const WORD = {
+  pass: msg("Pass"),
+  partial: msg("Partial"),
+  fail: msg("Not met"),
+  unknown: msg("Not decided"),
+} as const;
 
 function Row({ c }: { c: CheckView }) {
+  const tr = useT();
   const Icon = ICON[c.state];
   return (
     <li className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 bg-background p-3">
@@ -25,13 +32,13 @@ function Row({ c }: { c: CheckView }) {
       />
       <span className="min-w-0">
         <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <span className="label-mono text-foreground">{c.label}</span>
+          <span className="label-mono text-foreground">{tr(c.label)}</span>
           <span className="label-mono text-muted-foreground">
-            {WORD[c.state]}
+            {tr(WORD[c.state])}
             {c.score !== null ? ` · ${c.score}/10` : ""}
           </span>
         </span>
-        <span className="mt-1 block text-xs text-muted-foreground">{c.what}</span>
+        <span className="mt-1 block text-xs text-muted-foreground">{tr(c.what)}</span>
       </span>
     </li>
   );
@@ -39,6 +46,7 @@ function Row({ c }: { c: CheckView }) {
 
 /** Dossier panel: OpenSSF Scorecard supply-chain checks, read live, never stored or scored. */
 export function SupplyChainPanel({ owner, name }: { owner: string; name: string }) {
+  const tr = useT();
   const full = `${owner}/${name}`;
   const { data, isPending, refetch } = useQuery({
     queryKey: ["scorecard", full.toLowerCase()],
@@ -49,46 +57,51 @@ export function SupplyChainPanel({ owner, name }: { owner: string; name: string 
 
   return (
     <Panel
-      title="Supply chain · OpenSSF Scorecard"
+      title={tr("Supply chain · OpenSSF Scorecard")}
       info="scorecard"
       docs="supply-chain"
-      docsLabel="How this works / what it doesn't check"
-      note="Grades by OpenSSF Scorecard, read live from its free public API. Shown beside Omnivarus's numbers; they never change momentum, Early Signal, Called it or Q-Day scores. Not a security audit."
+      docsLabel={tr("How this works / what it doesn't check")}
+      note={tr(
+        "Grades by OpenSSF Scorecard, read live from its free public API. Shown beside Omnivarus's numbers; they never change momentum, Early Signal, Called it or Q-Day scores. Not a security audit.",
+      )}
     >
       {isPending ? (
-        <StateBox kind="loading">Reading OpenSSF Scorecard…</StateBox>
+        <StateBox kind="loading">{tr("Reading OpenSSF Scorecard…")}</StateBox>
       ) : !data || data.status === "error" ? (
         <StateBox kind="error" onRetry={() => void refetch()}>
-          Couldn't reach OpenSSF Scorecard just now.
+          {tr("Couldn't reach OpenSSF Scorecard just now.")}
         </StateBox>
       ) : data.status === "not-scanned" ? (
         <div className="space-y-3">
-          <StateBox>Not in OpenSSF Scorecard's weekly scan yet.</StateBox>
+          <StateBox>{tr("Not in OpenSSF Scorecard's weekly scan yet.")}</StateBox>
           <p className="text-sm text-muted-foreground">
-            Scorecard scans about a million widely used projects each week, so many new or small
-            repos have no reading. No reading is not a bad grade. Owners can add the Scorecard
-            GitHub Action to get one.
+            {tr(
+              "Scorecard scans about a million widely used projects each week, so many new or small repos have no reading. No reading is not a bad grade. Owners can add the Scorecard GitHub Action to get one.",
+            )}
           </p>
         </div>
       ) : (
         <>
           <TileGrid className="grid-cols-2">
             <Tile
-              label={`Scorecard · ${scorecardBand(data.score)}`}
+              label={tr("Scorecard · {score}", { score: scorecardBand(data.score) })}
               value={`${data.score.toFixed(1)}/10`}
             />
-            <Tile label={`Scanned ${data.date}`} value={`${daysOld(data.date)}d ago`} />
+            <Tile
+              label={tr("Scanned {date}", { date: data.date })}
+              value={tr("{date}d ago", { date: daysOld(data.date) })}
+            />
           </TileGrid>
           {data.filedUnder ? (
             <p className="mt-3 text-sm text-muted-foreground">
-              Scorecard reading filed under the previous name{" "}
-              <span className="font-mono text-foreground">{data.filedUnder}</span>. GitHub confirms
-              it is the same repository.
+              {tr("Scorecard reading filed under the previous name")}{" "}
+              <span className="font-mono text-foreground">{data.filedUnder}</span>
+              {tr(". GitHub confirms it is the same repository.")}
             </p>
           ) : null}
           {isStale(data.date) ? (
             <p className="label-mono mt-3 text-warn">
-              Older than 30 days: the repo may have changed since.
+              {tr("Older than 30 days: the repo may have changed since.")}
             </p>
           ) : null}
           <ul className="mt-4 divide-y divide-border border border-border">
@@ -98,8 +111,9 @@ export function SupplyChainPanel({ owner, name }: { owner: string; name: string 
           </ul>
           {supplyChecks(data).some((c) => c.state === "fail") ? (
             <NoEvidenceNote>
-              Not met means Scorecard's automated check didn't find the practice in public repo
-              settings and files. It is not a vulnerability finding.
+              {tr(
+                "Not met means Scorecard's automated check didn't find the practice in public repo settings and files. It is not a vulnerability finding.",
+              )}
             </NoEvidenceNote>
           ) : null}
           <a
@@ -108,7 +122,7 @@ export function SupplyChainPanel({ owner, name }: { owner: string; name: string 
             rel="noreferrer"
             className="btn-ghost mt-4 gap-2"
           >
-            Full Scorecard report <ArrowUpRight className="size-3.5" />
+            {tr("Full Scorecard report")} <ArrowUpRight className="size-3.5" />
           </a>
         </>
       )}

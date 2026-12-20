@@ -23,6 +23,7 @@ import {
   type ScanResult,
 } from "@/lib/pq";
 
+import { useT } from "@/i18n";
 const gradeColour = (score: number | null) =>
   score === null
     ? "text-muted-foreground"
@@ -66,6 +67,7 @@ export function PqReport({
   result: ScanResult;
   scannedAt: string;
 }) {
+  const tr = useT();
   const guide = migrationGuide(result);
   const classical = result.deps.crypto.filter((d) => d.kind !== "pqc");
   const pqcDeps = result.deps.crypto.filter((d) => d.kind === "pqc");
@@ -84,37 +86,48 @@ export function PqReport({
       <div className="grid grid-cols-1 gap-px border border-border bg-border md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <div className="bg-surface p-6">
           <p className="label-mono flex items-center gap-1 text-muted-foreground">
-            <span className="min-w-0 break-words">PQC readiness · {fullName}</span>
+            <span className="min-w-0 break-words">
+              {tr("PQC readiness · {fullName}", { fullName })}
+            </span>
             <InfoTip term="pqScore" />
           </p>
           <p className={`num mt-2 text-6xl sm:text-7xl ${gradeColour(score)}`}>{score ?? "—"}</p>
           <p className={`label-mono mt-2 ${gradeColour(score)}`}>{pqGrade(score)}</p>
           {cap === "no-pqc" ? (
             <p className="mt-3 text-xs text-muted-foreground">
-              No post-quantum algorithm or library was found, so the score is capped at {NO_PQC_CAP}
-              : classical crypto alone never reads as ready.
+              {tr(
+                "No post-quantum algorithm or library was found, so the score is capped at {NO_PQC_CAP}: classical crypto alone never reads as ready.",
+                { NO_PQC_CAP },
+              )}
             </p>
           ) : cap === "thin-pqc" ? (
             <p className="mt-3 text-xs text-muted-foreground">
-              Post-quantum names were found in fewer than {MIN_PQC_FILES} files and no post-quantum
-              library is a dependency, so the score is capped at {THIN_PQC_CAP}: a mention in one or
-              two files is not broad use.
+              {tr(
+                "Post-quantum names were found in fewer than {MIN_PQC_FILES} files and no post-quantum library is a dependency, so the score is capped at {THIN_PQC_CAP}: a mention in one or two files is not broad use.",
+                { MIN_PQC_FILES, THIN_PQC_CAP },
+              )}
             </p>
           ) : cap === "classical-dominant" ? (
             <p className="mt-3 text-xs text-muted-foreground">
-              More files name classical algorithms (RSA, elliptic curves) than post-quantum ones, so
-              the score is capped at {THIN_PQC_CAP}: most of the code still uses quantum-vulnerable
-              crypto.
+              {tr(
+                "More files name classical algorithms (RSA, elliptic curves) than post-quantum ones, so the score is capped at {THIN_PQC_CAP}: most of the code still uses quantum-vulnerable crypto.",
+                { THIN_PQC_CAP },
+              )}
             </p>
           ) : null}
           <p className="mt-3 text-xs text-muted-foreground">
-            Scanned {scannedAt.slice(0, 16).replace("T", " ")} UTC{age ? ` (${age.label})` : ""}.
-            This report stays on file until the repo is scanned again; a signed-in visitor can
-            rescan once it is {RESCAN_AFTER_HOURS} hours old.
+            {tr("Scanned")} {scannedAt.slice(0, 16).replace("T", " ")} {tr("UTC")}
+            {age ? ` (${tr(age.label)})` : ""}
+            {tr(
+              ". This report stays on file until the repo is scanned again; a signed-in visitor can rescan once it is {RESCAN_AFTER_HOURS} hours old.",
+              { RESCAN_AFTER_HOURS },
+            )}
           </p>
           {age?.stale ? (
             <p className="label-mono mt-2 text-warn">
-              Older than {RESCAN_AFTER_HOURS} hours: the code may have changed since
+              {tr("Older than {RESCAN_AFTER_HOURS} hours: the code may have changed since", {
+                RESCAN_AFTER_HOURS,
+              })}
             </p>
           ) : null}
         </div>
@@ -124,21 +137,21 @@ export function PqReport({
             return (
               <Row
                 key={f.id}
-                label={f.label}
+                label={tr(f.label)}
                 value={f.hits === 0 ? "Not found" : `${f.hits.toLocaleString("en-US")} files`}
                 tone={f.hits === 0 ? "muted" : isPqc ? "ok" : "bad"}
               />
             );
           })}
           {result.codeSearched ? null : (
-            <Row label="Code search" value="Partly unavailable" tone="warn" />
+            <Row label={tr("Code search")} value="Partly unavailable" tone="warn" />
           )}
         </dl>
       </div>
 
       <section aria-labelledby="pq-evidence">
         <SectionLabel>
-          <span id="pq-evidence">Post-quantum evidence</span>
+          <span id="pq-evidence">{tr("Post-quantum evidence")}</span>
         </SectionLabel>
         <ol className="mt-4 grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
           {EVIDENCE_STEPS.map((step, i) => {
@@ -158,7 +171,7 @@ export function PqReport({
             return (
               <li key={step.id} className="bg-background p-4">
                 <p className="label-mono text-muted-foreground">
-                  {String(i + 1).padStart(2, "0")} · {step.label}
+                  {String(i + 1).padStart(2, "0")} · {tr(step.label)}
                 </p>
                 <p
                   className={`label-mono mt-2 ${reached ? "text-signal" : "text-muted-foreground"}`}
@@ -172,7 +185,7 @@ export function PqReport({
           })}
         </ol>
         <p className="mt-3 text-xs text-muted-foreground">
-          A README or doc mentioning a standard is never treated as proof the code uses it.{" "}
+          {tr("A README or doc mentioning a standard is never treated as proof the code uses it.")}{" "}
           <DocsLink to="evidence-levels" />
         </p>
       </section>
@@ -184,30 +197,37 @@ export function PqReport({
           </p>
           <p className="mt-2 text-sm text-muted-foreground">
             {curve === "256"
-              ? "This scan found Ed25519 / X25519 or a library built on a 256-bit curve."
-              : "This scan found ECDSA / ECDH or a multi-curve library; the curve size could not be told from names."}{" "}
-            {CURVE_WATCH_NOTE} Chrome stops trusting certificate chains with a P-256 CA key on{" "}
+              ? tr("This scan found Ed25519 / X25519 or a library built on a 256-bit curve.")
+              : tr(
+                  "This scan found ECDSA / ECDH or a multi-curve library; the curve size could not be told from names.",
+                )}{" "}
+            {tr(
+              "{CURVE_WATCH_NOTE} Chrome stops trusting certificate chains with a P-256 CA key on",
+              { CURVE_WATCH_NOTE },
+            )}{" "}
             <time dateTime={new Date(CHROME_P256_CUTOFF).toISOString().slice(0, 10)}>
-              15 March 2027
+              {tr("15 March 2027")}
             </time>
             .
           </p>
           <p className="mt-2">
-            <DocsLink to="december-2026">What changed in December 2026</DocsLink>
+            <DocsLink to="december-2026">{tr("What changed in December 2026")}</DocsLink>
           </p>
         </section>
       ) : null}
 
       <section>
-        <SectionLabel>Crypto libraries in dependencies</SectionLabel>
+        <SectionLabel>{tr("Crypto libraries in dependencies")}</SectionLabel>
         {!result.deps.available ? (
           <StateBox kind="error" className="mt-4">
-            GitHub has no dependency list for this repository, so libraries could not be checked.
+            {tr(
+              "GitHub has no dependency list for this repository, so libraries could not be checked.",
+            )}
           </StateBox>
         ) : result.deps.crypto.length === 0 ? (
           <StateBox className="mt-4">
-            None of the {result.deps.total.toLocaleString("en-US")} listed dependencies is a known
-            crypto library.
+            {tr("None of the")} {result.deps.total.toLocaleString("en-US")}{" "}
+            {tr("listed dependencies is a known crypto library.")}
           </StateBox>
         ) : (
           <>
@@ -228,33 +248,33 @@ export function PqReport({
                     className={`label-mono mt-1 ${d.kind === "pqc" ? "text-signal" : d.kind === "mixed" ? "text-warn" : "text-hot"}`}
                   >
                     {d.kind === "pqc"
-                      ? "Post-quantum"
+                      ? tr("Post-quantum")
                       : d.kind === "mixed"
-                        ? "Upgradeable"
-                        : "Quantum-vulnerable"}
+                        ? tr("Upgradeable")
+                        : tr("Quantum-vulnerable")}
                   </p>
-                  <p className="mt-2 text-sm text-muted-foreground">{d.note}</p>
+                  <p className="mt-2 text-sm text-muted-foreground">{tr(d.note)}</p>
                 </li>
               ))}
             </ul>
             <div className={`${T.wrap} mt-4 hidden md:block`}>
               <table className={T.table}>
                 <caption className="sr-only">
-                  Dependencies with their version and post-quantum reading
+                  {tr("Dependencies with their version and post-quantum reading")}
                 </caption>
                 <thead className={T.head}>
                   <tr className={T.headRow}>
                     <th scope="col" className={T.th}>
-                      Library
+                      {tr("Library")}
                     </th>
                     <th scope="col" className={T.th}>
-                      Version
+                      {tr("Version")}
                     </th>
                     <th scope="col" className={T.th}>
-                      Reading
+                      {tr("Reading")}
                     </th>
                     <th scope="col" className={T.th}>
-                      Status
+                      {tr("Status")}
                     </th>
                   </tr>
                 </thead>
@@ -267,15 +287,15 @@ export function PqReport({
                       <td className={`${T.td} font-mono text-muted-foreground`}>
                         {d.version ?? "—"}
                       </td>
-                      <td className={`${T.td} text-muted-foreground`}>{d.note}</td>
+                      <td className={`${T.td} text-muted-foreground`}>{tr(d.note)}</td>
                       <td
                         className={`${T.td} label-mono ${d.kind === "pqc" ? "text-signal" : d.kind === "mixed" ? "text-warn" : "text-hot"}`}
                       >
                         {d.kind === "pqc"
-                          ? "Post-quantum"
+                          ? tr("Post-quantum")
                           : d.kind === "mixed"
-                            ? "Upgradeable"
-                            : "Quantum-vulnerable"}
+                            ? tr("Upgradeable")
+                            : tr("Quantum-vulnerable")}
                       </td>
                     </tr>
                   ))}
@@ -287,9 +307,11 @@ export function PqReport({
       </section>
 
       <section>
-        <SectionLabel>Migration guide</SectionLabel>
+        <SectionLabel>{tr("Migration guide")}</SectionLabel>
         {guide.length === 0 ? (
-          <StateBox className="mt-4">Nothing to migrate from what this scan could see.</StateBox>
+          <StateBox className="mt-4">
+            {tr("Nothing to migrate from what this scan could see.")}
+          </StateBox>
         ) : (
           <ol className="mt-4 divide-y divide-border border border-border">
             {guide.map((g, i) => (
@@ -308,16 +330,17 @@ export function PqReport({
           </ol>
         )}
         <p className="mt-3 text-xs text-muted-foreground">
-          Order of work: anything encrypting data that must stay secret for years comes first
-          (recorded traffic can be decrypted later), then signatures.
+          {tr(
+            "Order of work: anything encrypting data that must stay secret for years comes first (recorded traffic can be decrypted later), then signatures.",
+          )}
         </p>
       </section>
 
       <section>
-        <SectionLabel>Other security risks</SectionLabel>
+        <SectionLabel>{tr("Other security risks")}</SectionLabel>
         <dl className="mt-4 grid grid-cols-1 gap-px border border-border bg-border md:grid-cols-2">
           <Row
-            label="Published security advisories"
+            label={tr("Published security advisories")}
             value={
               advisories === null
                 ? "Unavailable"
@@ -328,7 +351,7 @@ export function PqReport({
             tone={advisories === null ? "muted" : advisories.length === 0 ? "ok" : "warn"}
           />
           <Row
-            label="Dependencies with known vulnerabilities"
+            label={tr("Dependencies with known vulnerabilities")}
             value={
               affected === null
                 ? "Not checked"
@@ -337,12 +360,12 @@ export function PqReport({
             tone={affected === null ? "muted" : affected.affected === 0 ? "ok" : "bad"}
           />
           <Row
-            label="Security policy"
+            label={tr("Security policy")}
             value={result.securityPolicy ? "Present" : "Not found"}
             tone={result.securityPolicy ? "ok" : "warn"}
           />
           <Row
-            label="Last push"
+            label={tr("Last push")}
             value={
               result.archived
                 ? "Archived"
@@ -360,16 +383,16 @@ export function PqReport({
           />
         </dl>
         <p className="mt-3 text-xs text-muted-foreground">
-          Public pages show grades and counts only: no file paths, advisory details or affected
-          package names, and never secrets. Full findings will open to verified repo owners later.
+          {tr(
+            "Public pages show grades and counts only: no file paths, advisory details or affected package names, and never secrets. Full findings will open to verified repo owners later.",
+          )}
         </p>
       </section>
 
       <p className="border-l-2 border-warn pl-4 text-sm text-muted-foreground">
-        This is a name-based reading of GitHub's code index and dependency list, not an audit. A
-        match can be a test, a comment or documentation; a miss can hide in vendored code or a
-        dependency's own dependencies. Dependency vulnerabilities come from the OSV database for the
-        pinned versions GitHub reports and may not affect how this project uses them.
+        {tr(
+          "This is a name-based reading of GitHub's code index and dependency list, not an audit. A match can be a test, a comment or documentation; a miss can hide in vendored code or a dependency's own dependencies. Dependency vulnerabilities come from the OSV database for the pinned versions GitHub reports and may not affect how this project uses them.",
+        )}
         <DocsLink to="post-quantum" />
       </p>
     </div>

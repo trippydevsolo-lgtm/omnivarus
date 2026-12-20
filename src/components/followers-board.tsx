@@ -5,43 +5,46 @@ import { DocsLink, Panel, StateBox, Tile, TileGrid } from "@/components/kit";
 import { followTrend, type FollowTotal } from "@/lib/builders";
 import { useSessionUser } from "@/lib/session";
 
+import { useT } from "@/i18n";
 /** Followers trending: builders ranked by follows made on Omnivarus. Totals only, never who follows whom. */
 export function FollowersBoard({ rows }: { rows: FollowTotal[] }) {
+  const tr = useT();
   const t = followTrend(rows);
   const user = useSessionUser();
   return (
     <div>
       <p className="max-w-3xl text-muted-foreground">
-        Builders ranked by how many Omnivarus members follow them. Only follows made while signed in
-        are counted, and only the totals are shown, never who follows whom. GitHub follower counts
-        are a separate number, shown on each builder's page.
+        {tr(
+          "Builders ranked by how many Omnivarus members follow them. Only follows made while signed in are counted, and only the totals are shown, never who follows whom. GitHub follower counts are a separate number, shown on each builder's page.",
+        )}
       </p>
       <DocsLink to="builders" className="mt-3">
-        How follower counts work / what isn't counted
+        {tr("How follower counts work / what isn't counted")}
       </DocsLink>
       <TileGrid className="mt-8 grid-cols-1 sm:grid-cols-3">
-        <Tile label="Builders followed" value={t.ranked.length} />
-        <Tile label="Follows on Omnivarus" value={t.total} tone="signal" />
-        <Tile label="New in the last 7 days" value={t.recent} />
+        <Tile label={tr("Builders followed")} value={t.ranked.length} />
+        <Tile label={tr("Follows on Omnivarus")} value={t.total} tone="signal" />
+        <Tile label={tr("New in the last 7 days")} value={t.recent} />
       </TileGrid>
       {user ? null : (
         <p className="mt-4 text-sm text-muted-foreground">
-          Follows saved on this device start counting once you{" "}
+          {tr("Follows saved on this device start counting once you")}{" "}
           <Link to="/auth" className="text-signal underline underline-offset-4">
-            sign in
+            {tr("sign in")}
           </Link>
           .
         </p>
       )}
       <Panel
         className="mt-10"
-        title="Most followed on Omnivarus"
-        note="Ranked by new follows in the last 7 days, then by total follows."
+        title={tr("Most followed on Omnivarus")}
+        note={tr("Ranked by new follows in the last 7 days, then by total follows.")}
       >
         {t.ranked.length === 0 ? (
           <StateBox>
-            Nobody has followed a builder while signed in yet. Tap Follow on any builder to put them
-            on this board.
+            {tr(
+              "Nobody has followed a builder while signed in yet. Tap Follow on any builder to put them on this board.",
+            )}
           </StateBox>
         ) : (
           <ol className="border border-border">
@@ -73,7 +76,7 @@ export function FollowersBoard({ rows }: { rows: FollowTotal[] }) {
                     <span className="num block text-lg text-signal">{r.follows}</span>
                     <span className="label-mono text-muted-foreground">
                       {r.follows === 1 ? "follow" : "follows"}
-                      {r.recent > 0 ? ` · +${r.recent} this week` : ""}
+                      {r.recent > 0 ? tr(" · +{recent} this week", { recent: r.recent }) : ""}
                     </span>
                   </span>
                   <FollowButton login={r.login} />

@@ -1,12 +1,15 @@
+import { Rich } from "@/i18n/rich";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { LEGAL_COUNTRY, LEGAL_OPERATOR, LegalPage, legalHead } from "@/components/legal";
+import { interpolate } from "@/i18n/format";
+import { msg } from "@/i18n/messages";
 
 export const Route = createFileRoute("/privacy")({
   head: () =>
     legalHead(
-      "Privacy policy",
-      "What Omnivarus collects, what it stores on your device and who else receives data.",
+      msg("Privacy policy"),
+      msg("What Omnivarus collects, what it stores on your device and who else receives data."),
     ),
   component: Privacy,
 });
@@ -20,70 +23,108 @@ function Privacy() {
       intro="Omnivarus can be browsed without an account. This page says what is collected when you visit, and what is stored when you sign in."
       sections={[
         {
-          heading: "Who is responsible for your data",
+          heading: msg("Who is responsible for your data"),
           body: [
-            `Omnivarus is run by ${LEGAL_OPERATOR}, in ${LEGAL_COUNTRY}, who decides how the personal information described here is used. That makes ${LEGAL_OPERATOR} the responsible party under South Africa's Protection of Personal Information Act (POPIA).`,
+            interpolate(
+              msg(
+                "Omnivarus is run by {legalOperator}, in {legalCountry}, who decides how the personal information described here is used. That makes {legalOperator} the responsible party under South Africa's Protection of Personal Information Act (POPIA).",
+              ),
+              { legalOperator: LEGAL_OPERATOR, legalCountry: LEGAL_COUNTRY },
+            ),
           ],
         },
         {
-          heading: "If you only browse",
+          heading: msg("If you only browse"),
           body: [
-            "No account is needed. Your watchlist and the builders you follow are saved in your own browser's storage, on your device, and are not sent to us until you sign in.",
+            msg(
+              "No account is needed. Your watchlist and the builders you follow are saved in your own browser's storage, on your device, and are not sent to us until you sign in.",
+            ),
           ],
         },
         {
-          heading: "If you sign in",
+          heading: msg("If you sign in"),
           body: [
-            "You can sign in with Google or with Lovable. We receive your email address, display name and profile picture from the service you choose, and store them with your account. Your sign-in is kept in your browser's storage so you stay signed in.",
+            msg(
+              "You can sign in with Google or with Lovable. We receive your email address, display name and profile picture from the service you choose, and store them with your account. Your sign-in is kept in your browser's storage so you stay signed in.",
+            ),
             'With an account we also store your watchlist, the builders you follow, your votes and your discussion posts. Posts are public and shown with the name and picture from your sign-in provider (or "Member" plus a short code if it has no name). Your email address is never shown or used as a name.',
-            "Public totals: the Screener shows how many signed-in members have a repository on their watchlist, and how many community signals it got in the last 7 days. These are totals only; nobody can see who watched or voted. A watchlist saved on your device while signed out is never counted.",
-            "Repositories you scan, and their scan results, are stored and shown publicly. They are not linked to your name.",
-            "Omnivarus tracks public GitHub repositories only. A repository GitHub marks private is never stored or shown, and one that turns private is removed with its readings at the next hourly check.",
+            msg(
+              "Public totals: the Screener shows how many signed-in members have a repository on their watchlist, and how many community signals it got in the last 7 days. These are totals only; nobody can see who watched or voted. A watchlist saved on your device while signed out is never counted.",
+            ),
+            msg(
+              "Repositories you scan, and their scan results, are stored and shown publicly. They are not linked to your name.",
+            ),
+            msg(
+              "Omnivarus tracks public GitHub repositories only. A repository GitHub marks private is never stored or shown, and one that turns private is removed with its readings at the next hourly check.",
+            ),
           ],
         },
         {
-          heading: "Visit statistics",
+          heading: msg("Visit statistics"),
           body: [
-            "We use Lovable's built-in analytics. It uses no cookies, stores nothing on your device, doesn't keep IP addresses and doesn't identify visitors.",
-            <>
-              Lovable collects this data for us.{" "}
-              <a href="https://lovable.dev/privacy" target="_blank" rel="noreferrer" className={A}>
-                Lovable's privacy policy
-              </a>{" "}
-              explains how it handles it.
-            </>,
-            "It records the pages visited, where visitors came from, their country, browser, operating system and device type, how long they stay, how fast pages load, errors, and which buttons and links are clicked. Detailed data is kept for 90 days and daily summaries for a year.",
-            "We record clicks and other actions for every visitor, unless your browser sends a Global Privacy Control signal. We count basic visit statistics for every visitor: pages visited, time on page, page speed and errors. This uses no cookies and doesn't identify you.",
+            msg(
+              "We use Lovable's built-in analytics. It uses no cookies, stores nothing on your device, doesn't keep IP addresses and doesn't identify visitors.",
+            ),
+            <Rich
+              text={msg(
+                "Lovable collects this data for us. <0>Lovable's privacy policy</0> explains how it handles it.",
+              )}
+              parts={[
+                <a
+                  href="https://lovable.dev/privacy"
+                  target="_blank"
+                  rel="noreferrer"
+                  className={A}
+                />,
+              ]}
+            />,
+            msg(
+              "It records the pages visited, where visitors came from, their country, browser, operating system and device type, how long they stay, how fast pages load, errors, and which buttons and links are clicked. Detailed data is kept for 90 days and daily summaries for a year.",
+            ),
+            msg(
+              "We record clicks and other actions for every visitor, unless your browser sends a Global Privacy Control signal. We count basic visit statistics for every visitor: pages visited, time on page, page speed and errors. This uses no cookies and doesn't identify you.",
+            ),
           ],
         },
         {
-          heading: "Others who receive data",
+          heading: msg("Others who receive data"),
           body: [
-            "Hosting and database: the site, accounts and stored data run on Lovable's hosting and backend.",
-            "Google: if you sign in with Google, Google handles that sign-in. The site's fonts are served from Omnivarus itself, so no request goes to Google for them.",
-            "GitHub: profile pictures of repositories and builders, and the home page's star count and contributor list for the Omnivarus repo, are loaded from GitHub, so your browser contacts GitHub, which sees your IP address and browser details. Links to GitHub, Gitpod and other sites take you to services with their own policies.",
-            "Repository data, Hacker News mentions and vulnerability lookups are fetched by our servers, not by your browser.",
-            "Translate on a dossier: where your browser supports it, the text is translated on your device and sent nowhere. Otherwise the button shows a link to Google Translate; if you open it, the description text in that link is sent to Google under Google's terms. Nothing is sent unless you open the link.",
-            "We do not sell your data and we show no advertising.",
+            msg(
+              "Hosting and database: the site, accounts and stored data run on Lovable's hosting and backend.",
+            ),
+            msg(
+              "Google: if you sign in with Google, Google handles that sign-in. The site's fonts are served from Omnivarus itself, so no request goes to Google for them.",
+            ),
+            msg(
+              "GitHub: profile pictures of repositories and builders, and the home page's star count and contributor list for the Omnivarus repo, are loaded from GitHub, so your browser contacts GitHub, which sees your IP address and browser details. Links to GitHub, Gitpod and other sites take you to services with their own policies.",
+            ),
+            msg(
+              "Repository data, Hacker News mentions and vulnerability lookups are fetched by our servers, not by your browser.",
+            ),
+            msg(
+              "Translate on a dossier: where your browser supports it, the text is translated on your device and sent nowhere. Otherwise the button shows a link to Google Translate; if you open it, the description text in that link is sent to Google under Google's terms. Nothing is sent unless you open the link.",
+            ),
+            msg("We do not sell your data and we show no advertising."),
           ],
         },
         {
-          heading: "Your choices",
+          heading: msg("Your choices"),
           body: [
-            "You can delete your own posts, remove your votes, and clear your watchlist and followed builders at any time. You can export your watchlist and followed builders to a file from the Watchlist page; the file is made in your browser and not sent to us. Signing out removes the sign-in from your browser. You can ask for your account and its data to be deleted by writing to the address under Contact below.",
-            <>
-              Cookies and browser storage are listed in the{" "}
-              <Link to="/cookies" className={A}>
-                Cookie policy
-              </Link>
-              .
-            </>,
+            msg(
+              "You can delete your own posts, remove your votes, and clear your watchlist and followed builders at any time. You can export your watchlist and followed builders to a file from the Watchlist page; the file is made in your browser and not sent to us. Signing out removes the sign-in from your browser. You can ask for your account and its data to be deleted by writing to the address under Contact below.",
+            ),
+            <Rich
+              text={msg("Cookies and browser storage are listed in the <0>Cookie policy</0> .")}
+              parts={[<Link to="/cookies" className={A} />]}
+            />,
           ],
         },
         {
-          heading: "Changes",
+          heading: msg("Changes"),
           body: [
-            "This policy changes when the site does, for example when new sign-in methods are added. The date at the top shows the latest version.",
+            msg(
+              "This policy changes when the site does, for example when new sign-in methods are added. The date at the top shows the latest version.",
+            ),
           ],
         },
       ]}

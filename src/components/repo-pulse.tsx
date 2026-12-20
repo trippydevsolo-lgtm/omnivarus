@@ -18,6 +18,7 @@ import {
 import { useSessionUser } from "@/lib/session";
 import { cn } from "@/lib/utils";
 
+import { useT } from "@/i18n";
 const COUNTS_KEY = ["community", "public-counts"] as const;
 
 /** Watch totals and 7-day signal totals for one page of repos (up to 100). Works signed out. */
@@ -52,6 +53,7 @@ export function RepoPulse({
   loading?: boolean;
   className?: string;
 }) {
+  const tr = useT();
   const [open, setOpen] = useState(false);
   const c = counts ?? EMPTY_COUNTS;
   const top = topSignals(c);
@@ -59,19 +61,23 @@ export function RepoPulse({
     <div className={cn("flex min-h-8 flex-wrap items-center gap-x-3 gap-y-1.5", className)}>
       <span className="label-mono inline-flex items-center gap-1.5 text-muted-foreground">
         <Eye className="size-3.5" aria-hidden="true" />
-        {loading ? "Watched by …" : watchedLabel(c.watchers)}
+        {loading ? tr("Watched by …") : watchedLabel(c.watchers)}
       </span>
       {top.map((s) => (
-        <span key={s.kind} className="tag" title={`${s.label}: ${s.votes} in the last 7 days`}>
+        <span
+          key={s.kind}
+          className="tag"
+          title={tr("{label}: {votes} in the last 7 days", { label: s.label, votes: s.votes })}
+        >
           {s.label} · {s.votes}
         </span>
       ))}
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger
           className="label-mono inline-flex min-h-8 items-center border border-border px-2.5 text-foreground/85 transition-colors hover:border-signal hover:text-signal"
-          aria-label={`Community signals for ${fullName}: view and vote`}
+          aria-label={tr("Community signals for {fullName}: view and vote", { fullName })}
         >
-          Vote
+          {tr("Vote")}
         </PopoverTrigger>
         <PopoverContent
           align="start"
@@ -85,6 +91,7 @@ export function RepoPulse({
 }
 
 function VoteMenu({ fullName, counts }: { fullName: string; counts: PublicCounts }) {
+  const tr = useT();
   const user = useSessionUser();
   const qc = useQueryClient();
   const name = fullName.toLowerCase();
@@ -129,7 +136,7 @@ function VoteMenu({ fullName, counts }: { fullName: string; counts: PublicCounts
 
   return (
     <div>
-      <p className="label-mono text-signal">Community signals · last 7 days</p>
+      <p className="label-mono text-signal">{tr("Community signals · last 7 days")}</p>
       <p className="mt-1 truncate font-mono text-xs text-muted-foreground">{fullName}</p>
       <ul className="mt-3 grid gap-1.5">
         {SIGNAL_KINDS.map(([kind, label]) => {
@@ -142,10 +149,13 @@ function VoteMenu({ fullName, counts }: { fullName: string; counts: PublicCounts
                 aria-pressed={on}
                 aria-label={
                   !user
-                    ? `${label}: ${counts[kind]} votes. Sign in to vote`
+                    ? tr("{label}: {kind} votes. Sign in to vote", { label, kind: counts[kind] })
                     : on
-                      ? `${label}: ${counts[kind]} votes. You voted today; press to take it back`
-                      : `Vote ${label}: ${counts[kind]} votes`
+                      ? tr("{label}: {kind} votes. You voted today; press to take it back", {
+                          label,
+                          kind: counts[kind],
+                        })
+                      : tr("Vote {label}: {kind} votes", { label, kind: counts[kind] })
                 }
                 onClick={() => toggle.mutate(kind)}
                 className={cn(
@@ -158,7 +168,7 @@ function VoteMenu({ fullName, counts }: { fullName: string; counts: PublicCounts
                 <span className="label-mono truncate">{label}</span>
                 <span className="num text-base">{counts[kind]}</span>
                 <span className="label-mono w-[5.5rem] text-right text-[0.65rem] text-muted-foreground">
-                  {!user ? "Sign in" : on ? "✓ Your vote" : "+ Vote"}
+                  {!user ? tr("Sign in") : on ? tr("✓ Your vote") : tr("+ Vote")}
                 </span>
               </button>
             </li>
@@ -166,20 +176,21 @@ function VoteMenu({ fullName, counts }: { fullName: string; counts: PublicCounts
         })}
       </ul>
       <p className="mt-3 text-xs text-muted-foreground">
-        Totals only: nobody can see who watched or voted. Self-reported opinions, never part of
-        Early Signal, Called it or any label.
+        {tr(
+          "Totals only: nobody can see who watched or voted. Self-reported opinions, never part of Early Signal, Called it or any label.",
+        )}
         {user ? null : (
           <>
             {" "}
             <Link to="/auth" className="text-signal underline underline-offset-4">
-              Sign in
+              {tr("Sign in")}
             </Link>{" "}
-            to vote.
+            {tr("to vote.")}
           </>
         )}
       </p>
       <DocsLink to="community" className="mt-2">
-        How these counts work / what they leave out
+        {tr("How these counts work / what they leave out")}
       </DocsLink>
     </div>
   );

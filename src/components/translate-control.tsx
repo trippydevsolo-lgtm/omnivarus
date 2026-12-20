@@ -10,6 +10,7 @@ import {
   translatePlan,
 } from "@/lib/translate";
 
+import { useT } from "@/i18n";
 // Browser built-ins that only some browsers have; checked at click time, never during render.
 type Detector = {
   detect(text: string): Promise<{ detectedLanguage?: string; confidence?: number }[]>;
@@ -32,6 +33,7 @@ type State =
 
 /** Translate one piece of dossier text: on this device where the browser can, else a Google link. */
 export function TranslateControl({ text, what }: { text: string; what: string }) {
+  const tr = useT();
   const [state, setState] = useState<State>({ kind: "idle" });
 
   async function run() {
@@ -75,7 +77,7 @@ export function TranslateControl({ text, what }: { text: string; what: string })
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         {state.kind === "done" ? (
           <button type="button" className="chip" onClick={() => setState({ kind: "idle" })}>
-            Hide translation
+            {tr("Hide translation")}
           </button>
         ) : (
           <button
@@ -83,10 +85,10 @@ export function TranslateControl({ text, what }: { text: string; what: string })
             className="chip gap-1.5"
             onClick={() => void run()}
             disabled={state.kind === "busy"}
-            aria-label={`Translate ${what}`}
+            aria-label={tr("Translate {what}", { what })}
           >
             <Languages className="size-3.5" aria-hidden="true" />
-            {state.kind === "busy" ? "Translating…" : "Translate"}
+            {state.kind === "busy" ? tr("Translating…") : tr("Translate")}
           </button>
         )}
         <Link
@@ -94,37 +96,45 @@ export function TranslateControl({ text, what }: { text: string; what: string })
           hash="translate"
           className="label-mono text-muted-foreground underline underline-offset-4 hover:text-foreground"
         >
-          How this works / where the text goes
+          {tr("How this works / where the text goes")}
         </Link>
       </div>
       <div aria-live="polite">
         {state.kind === "busy" ? (
           <p className="mt-2 text-xs text-muted-foreground">
-            Working in your browser. The first time, the browser may download a language pack.
+            {tr(
+              "Working in your browser. The first time, the browser may download a language pack.",
+            )}
           </p>
         ) : null}
         {state.kind === "same" ? (
           <p className="mt-2 text-xs text-muted-foreground">
-            Your browser reads this as {name(state.lang)} already, so there is nothing to translate.
+            {tr("Your browser reads this as")} {name(state.lang)}{" "}
+            {tr("already, so there is nothing to translate.")}
           </p>
         ) : null}
         {state.kind === "done" ? (
           <div className="mt-2 border-l-2 border-signal pl-3">
             <p className="break-words text-sm leading-relaxed text-foreground">{state.text}</p>
             <p className="mt-1 text-xs text-muted-foreground">
-              Machine translation from {name(state.from)} to {name(state.to)}, made on this device
-              by your browser. Nothing was sent to Omnivarus or anyone else. It can be wrong.
+              {tr("Machine translation from")} {name(state.from)} {tr("to")} {name(state.to)}
+              {tr(
+                ", made on this device by your browser. Nothing was sent to Omnivarus or anyone else. It can be wrong.",
+              )}
             </p>
           </div>
         ) : null}
         {state.kind === "google" ? (
           <div className="mt-2 text-xs text-muted-foreground">
-            <p>This browser can't translate this text on the device.</p>
+            <p>{tr("This browser can't translate this text on the device.")}</p>
             <a href={state.url} target="_blank" rel="noreferrer" className="btn-ghost mt-2 gap-2">
-              Open in Google Translate ({name(state.to)}) <ArrowUpRight className="size-3.5" />
+              {tr("Open in Google Translate (")}
+              {name(state.to)}) <ArrowUpRight className="size-3.5" />
             </a>
             <p className="mt-2">
-              Opening that link sends this text to Google. Nothing is sent unless you open it.
+              {tr(
+                "Opening that link sends this text to Google. Nothing is sent unless you open it.",
+              )}
             </p>
           </div>
         ) : null}

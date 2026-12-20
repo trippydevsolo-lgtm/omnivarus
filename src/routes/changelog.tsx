@@ -1,3 +1,5 @@
+import { msg } from "@/i18n/messages";
+import { Rich } from "@/i18n/rich";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 
@@ -6,6 +8,7 @@ import { Fold } from "@/components/fold";
 import { Breadcrumbs, PageHeader } from "@/components/kit";
 import { METHOD_CHANGES, PRODUCT_CHANGES, type ChangeEntry } from "@/lib/changelog";
 import { byMonth, MONTH_PREVIEW } from "@/lib/changelog-groups";
+import { useT } from "@/i18n";
 
 const DESCRIPTION =
   "What's new on Omnivarus, and every dated change to its rules, thresholds and data sources.";
@@ -35,6 +38,7 @@ const day = (iso: string) =>
   });
 
 function Entries({ items }: { items: ChangeEntry[] }) {
+  const tr = useT();
   return (
     <ol className="mt-6 border-l border-border">
       {items.map((e) => (
@@ -46,8 +50,8 @@ function Entries({ items }: { items: ChangeEntry[] }) {
           <p className="label-mono text-muted-foreground">
             <time dateTime={e.date}>{day(e.date)}</time>
           </p>
-          <h3 className="mt-1 font-bold text-foreground">{e.title}</h3>
-          <p className="mt-1 leading-relaxed text-muted-foreground">{e.body}</p>
+          <h3 className="mt-1 font-bold text-foreground">{tr(e.title)}</h3>
+          <p className="mt-1 leading-relaxed text-muted-foreground">{tr(e.body)}</p>
         </li>
       ))}
     </ol>
@@ -82,6 +86,7 @@ function Months({ items, prefix }: { items: ChangeEntry[]; prefix: string }) {
 }
 
 function MonthEntries({ items, label }: { items: ChangeEntry[]; label: string }) {
+  const tr = useT();
   const [all, setAll] = useState(false);
   const hidden = items.length - MONTH_PREVIEW;
   return (
@@ -89,7 +94,9 @@ function MonthEntries({ items, label }: { items: ChangeEntry[]; label: string })
       <Entries items={all ? items : items.slice(0, MONTH_PREVIEW)} />
       {hidden > 0 ? (
         <button type="button" className="btn-ghost mt-6" onClick={() => setAll((v) => !v)}>
-          {all ? `Show the latest ${MONTH_PREVIEW} only` : `Show ${hidden} more from ${label}`}
+          {all
+            ? tr("Show the latest {monthPreview} only", { monthPreview: MONTH_PREVIEW })
+            : tr("Show {hidden} more from {label}", { hidden, label })}
         </button>
       ) : null}
     </>
@@ -97,22 +104,25 @@ function MonthEntries({ items, label }: { items: ChangeEntry[]; label: string })
 }
 
 function Changelog() {
+  const tr = useT();
   return (
     <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
       <div className="max-w-3xl">
         <PageHeader
           crumbs={
             <Breadcrumbs>
-              <Link to="/">Radar</Link>
-              <span>Changelog</span>
+              <Link to="/">{tr("Radar")}</Link>
+              <span>{tr("Changelog")}</span>
             </Breadcrumbs>
           }
-          label="Updates"
-          title="Changelog"
-          intro="What shipped, and every change to how Omnivarus measures. Rule changes are dated so you can tell which rules a number or a call was made under."
+          label={tr("Updates")}
+          title={tr("Changelog")}
+          intro={tr(
+            "What shipped, and every change to how Omnivarus measures. Rule changes are dated so you can tell which rules a number or a call was made under.",
+          )}
         />
         <nav
-          aria-label="Changelog sections"
+          aria-label={tr("Changelog sections")}
           className="label-mono mt-6 flex flex-wrap gap-x-5 gap-y-2"
         >
           <a href="#whats-new" className={A}>
@@ -135,21 +145,21 @@ function Changelog() {
           id="whats-new"
           className="mt-12 scroll-mt-[calc(var(--header-h)+2rem)] border-t border-border pt-8"
         >
-          <h2 className="font-display text-2xl font-bold">What's new</h2>
+          <h2 className="font-display text-2xl font-bold">{tr("What's new")}</h2>
           <Months items={PRODUCT_CHANGES} prefix="new" />
         </section>
         <section
           id="method"
           className="mt-12 scroll-mt-[calc(var(--header-h)+2rem)] border-t border-border pt-8"
         >
-          <h2 className="font-display text-2xl font-bold">Method changes</h2>
+          <h2 className="font-display text-2xl font-bold">{tr("Method changes")}</h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            Changes to scoring, labels, thresholds, filters and data sources. The current rules are
-            on the{" "}
-            <Link to="/docs" className={A}>
-              Method page
-            </Link>
-            .
+            <Rich
+              text={msg(
+                "Changes to scoring, labels, thresholds, filters and data sources. The current rules are on the <0>Method page</0> .",
+              )}
+              parts={[<Link to="/docs" className={A} />]}
+            />
           </p>
           <Months items={METHOD_CHANGES} prefix="method" />
         </section>

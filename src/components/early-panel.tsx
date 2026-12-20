@@ -5,11 +5,12 @@ import { DocsLink, InfoTip, Panel, StateBox } from "@/components/kit";
 import { PARTS, WARMUP_DAYS, earlyView, type Parts } from "@/lib/early";
 import { cn } from "@/lib/utils";
 
+import { msg, useT } from "@/i18n";
 const DIRECTION = {
-  rising: { icon: ArrowUpRight, text: "Rising since yesterday" },
-  falling: { icon: ArrowDownRight, text: "Falling since yesterday" },
-  steady: { icon: ArrowRight, text: "Steady since yesterday" },
-  new: { icon: null, text: "First scored reading" },
+  rising: { icon: ArrowUpRight, text: msg("Rising since yesterday") },
+  falling: { icon: ArrowDownRight, text: msg("Falling since yesterday") },
+  steady: { icon: ArrowRight, text: msg("Steady since yesterday") },
+  new: { icon: null, text: msg("First scored reading") },
 } as const;
 
 export function EarlyPanel({
@@ -24,18 +25,24 @@ export function EarlyPanel({
   };
   parts: Parts | null;
 }) {
+  const tr = useT();
   const view = earlyView(repo);
   const d = view.state === "ready" ? DIRECTION[view.direction] : null;
   return (
     <Panel
-      title="Early Signal"
+      title={tr("Early Signal")}
       info="early"
-      note="A signal, not advice. Signals without evidence are left out of the score, not counted as zero."
+      note={tr(
+        "A signal, not advice. Signals without evidence are left out of the score, not counted as zero.",
+      )}
     >
       {view.state === "warming" ? (
         <StateBox kind="warming">
-          Warming up — day {view.day + 1} of {WARMUP_DAYS}. The score appears once Omnivarus has a
-          week of readings for this repo.
+          {tr("Warming up — day")} {view.day + 1}{" "}
+          {tr(
+            "of {WARMUP_DAYS}. The score appears once Omnivarus has a week of readings for this repo.",
+            { WARMUP_DAYS },
+          )}
         </StateBox>
       ) : (
         <div
@@ -57,16 +64,17 @@ export function EarlyPanel({
             <p className="font-display text-lg font-bold uppercase">{view.band}</p>
             <p className="label-mono mt-1 flex items-center gap-1.5 text-foreground/85">
               {d?.icon ? <d.icon className="size-3.5 shrink-0" aria-hidden="true" /> : null}
-              {d?.text}
+              {d ? tr(d.text) : null}
             </p>
             <p className="label-mono mt-1 flex items-center gap-1 text-muted-foreground">
-              Confidence {view.confidence}% <InfoTip term="confidence" className="-my-1" />
+              {tr("Confidence {confidence}", { confidence: view.confidence })}%{" "}
+              <InfoTip term="confidence" className="-my-1" />
             </p>
           </div>
         </div>
       )}
       <p className="label-mono mt-5 text-muted-foreground">
-        {view.state === "warming" ? "Evidence so far" : "What the score is made of"}
+        {view.state === "warming" ? tr("Evidence so far") : tr("What the score is made of")}
       </p>
       <ul className="mt-2 divide-y divide-border border border-border">
         {PARTS.map((p) => {
@@ -77,7 +85,7 @@ export function EarlyPanel({
               className="grid grid-cols-[minmax(0,1fr)_5rem_4.5rem] items-center gap-3 bg-background px-4 py-2.5 sm:grid-cols-[minmax(0,1fr)_8rem_4.5rem]"
             >
               <span className="min-w-0 text-sm">
-                {p.label} <span className="label-mono text-muted-foreground">· {p.weight}</span>
+                {tr(p.label)} <span className="label-mono text-muted-foreground">· {p.weight}</span>
               </span>
               <span className="h-2 bg-muted" aria-hidden="true">
                 {v !== null ? (
@@ -93,7 +101,7 @@ export function EarlyPanel({
                   v === null && "text-muted-foreground",
                 )}
               >
-                {v === null ? "No data yet" : `${Math.round(v * 100)}%`}
+                {v === null ? tr("No data yet") : `${Math.round(v * 100)}%`}
               </span>
             </li>
           );

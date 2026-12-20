@@ -1,12 +1,16 @@
+import { Rich } from "@/i18n/rich";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { LEGAL_EMAIL, LegalPage, legalHead } from "@/components/legal";
+import { msg } from "@/i18n/messages";
 
 export const Route = createFileRoute("/takedown")({
   head: () =>
     legalHead(
-      "Takedown and corrections",
-      "How repo owners and anyone named on Omnivarus can ask for a correction, a removal or a copyright takedown.",
+      msg("Takedown and corrections"),
+      msg(
+        "How repo owners and anyone named on Omnivarus can ask for a correction, a removal or a copyright takedown.",
+      ),
     ),
   component: Takedown,
 });
@@ -21,59 +25,69 @@ function Takedown() {
       intro="Omnivarus shows public GitHub metadata and its own readings. If something about you or your project is wrong, or should not be here, this is how to ask."
       sections={[
         {
-          heading: "What Omnivarus holds",
+          heading: msg("What Omnivarus holds"),
           body: [
-            "Omnivarus does not host anyone's source code. For each public repository it stores metadata from the GitHub API (name, description, topics, stars, forks, language, license, contributors), its own star and fork readings, scan grades and calls. Community posts are written by signed-in members.",
+            msg(
+              "Omnivarus does not host anyone's source code. For each public repository it stores metadata from the GitHub API (name, description, topics, stars, forks, language, license, contributors), its own star and fork readings, scan grades and calls. Community posts are written by signed-in members.",
+            ),
           ],
         },
         {
-          heading: "Ask for a correction",
+          heading: msg("Ask for a correction"),
           body: [
-            "If a description, sector, label, scan grade or malware flag looks wrong, email us with the repository link and what is wrong. Owners can also ask for their repository to be rechecked.",
-            <>
-              Malware flags and Needs review notices are never removed for payment or on request
-              alone. A flag is cleared when a recheck no longer matches, or when the rule that
-              matched was wrong; the{" "}
-              <Link to="/docs" hash="malware-guard" className={A}>
-                Method page
-              </Link>{" "}
-              says what each check looks at.
-            </>,
+            msg(
+              "If a description, sector, label, scan grade or malware flag looks wrong, email us with the repository link and what is wrong. Owners can also ask for their repository to be rechecked.",
+            ),
+            <Rich
+              text={msg(
+                "Malware flags and Needs review notices are never removed for payment or on request alone. A flag is cleared when a recheck no longer matches, or when the rule that matched was wrong; the <0>Method page</0> says what each check looks at.",
+              )}
+              parts={[<Link to="/docs" hash="malware-guard" className={A} />]}
+            />,
           ],
         },
         {
-          heading: "Ask to be removed",
+          heading: msg("Ask to be removed"),
           body: [
-            "Owners of a public repository can ask us to stop listing it. We then exclude it from sweeps, lists and rankings and delete its stored readings. Making a repository private on GitHub removes it automatically at the next hourly check.",
-            "Builders can ask us to remove their profile page. Their public GitHub data may still appear on repositories they contribute to, because it is part of those repositories' public record.",
+            msg(
+              "Owners of a public repository can ask us to stop listing it. We then exclude it from sweeps, lists and rankings and delete its stored readings. Making a repository private on GitHub removes it automatically at the next hourly check.",
+            ),
+            msg(
+              "Builders can ask us to remove their profile page. Their public GitHub data may still appear on repositories they contribute to, because it is part of those repositories' public record.",
+            ),
           ],
         },
         {
-          heading: "Community posts",
+          heading: msg("Community posts"),
           body: [
-            "To report a post that breaks the rules, or one that names you, email us with a link to the room. We may remove posts, close threads or block accounts. You can delete your own posts at any time.",
+            msg(
+              "To report a post that breaks the rules, or one that names you, email us with a link to the room. We may remove posts, close threads or block accounts. You can delete your own posts at any time.",
+            ),
           ],
         },
         {
           heading: "Copyright (DMCA) notices",
           body: [
-            "If you believe content on Omnivarus infringes your copyright, send a notice that includes: the work you own, the exact page on Omnivarus, your contact details, a statement that you believe in good faith the use is not authorised, and a statement that your notice is accurate and that you own the rights or act for the owner, with your physical or electronic signature.",
-            <>
-              Code hosted on GitHub has to be taken down at GitHub; see{" "}
-              <a
-                href="https://docs.github.com/en/site-policy/content-removal-policies/dmca-takedown-policy"
-                className={A}
-                rel="noreferrer"
-                target="_blank"
-              >
-                GitHub's DMCA policy
-              </a>
-              . Once GitHub removes a repository, Omnivarus drops it at the next check.
-            </>,
+            msg(
+              "If you believe content on Omnivarus infringes your copyright, send a notice that includes: the work you own, the exact page on Omnivarus, your contact details, a statement that you believe in good faith the use is not authorised, and a statement that your notice is accurate and that you own the rights or act for the owner, with your physical or electronic signature.",
+            ),
+            <Rich
+              text={msg(
+                "Code hosted on GitHub has to be taken down at GitHub; see <0>GitHub's DMCA policy</0> . Once GitHub removes a repository, Omnivarus drops it at the next check.",
+              )}
+              parts={[
+                <a
+                  href="https://docs.github.com/en/site-policy/content-removal-policies/dmca-takedown-policy"
+                  className={A}
+                  rel="noreferrer"
+                  target="_blank"
+                />,
+              ]}
+            />,
           ],
         },
         {
-          heading: "How to send a request",
+          heading: msg("How to send a request"),
           body: [
             <>
               Email{" "}

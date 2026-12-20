@@ -4,6 +4,7 @@ import { useEffect, useId, useState } from "react";
 import { pageItems, parsePage } from "@/lib/pager";
 import { cn } from "@/lib/utils";
 
+import { useT } from "@/i18n";
 type Props = {
   page: number;
   pages: number;
@@ -23,6 +24,7 @@ const off = "pointer-events-none border-border/50 opacity-40";
 /** Numbered pager with First/Last, Prev/Next and a jump-to-page box.
  * Phones get Prev/Next with the page box between them; tablets and up see the numbers too. */
 export function Pager({ page, pages, onPage, label, className, compact }: Props) {
+  const tr = useT();
   const inputId = useId();
   const [draft, setDraft] = useState(String(page));
   useEffect(() => setDraft(String(page)), [page]);
@@ -69,7 +71,7 @@ export function Pager({ page, pages, onPage, label, className, compact }: Props)
           "Previous page",
           <>
             <ChevronLeft className="size-4" aria-hidden="true" />
-            <span className="ml-1 hidden sm:inline">Previous</span>
+            <span className="ml-1 hidden sm:inline">{tr("Previous")}</span>
           </>,
         )}
         <ol className="hidden items-center gap-1.5 md:flex">
@@ -87,7 +89,7 @@ export function Pager({ page, pages, onPage, label, className, compact }: Props)
                 <button
                   type="button"
                   onClick={() => onPage(it)}
-                  aria-label={`Page ${it}`}
+                  aria-label={tr("Page {it}", { it })}
                   aria-current={it === page ? "page" : undefined}
                   className={cn(
                     cell,
@@ -109,7 +111,7 @@ export function Pager({ page, pages, onPage, label, className, compact }: Props)
           last,
           "Next page",
           <>
-            <span className="mr-1 hidden sm:inline">Next</span>
+            <span className="mr-1 hidden sm:inline">{tr("Next")}</span>
             <ChevronRight className="size-4" aria-hidden="true" />
           </>,
         )}
@@ -124,7 +126,7 @@ export function Pager({ page, pages, onPage, label, className, compact }: Props)
       {compact ? null : (
         <form onSubmit={jump} className="flex items-center gap-1.5">
           <label htmlFor={inputId} className="label-mono text-muted-foreground">
-            Go to page
+            {tr("Go to page")}
           </label>
           <input
             id={inputId}
@@ -137,10 +139,10 @@ export function Pager({ page, pages, onPage, label, className, compact }: Props)
             className="min-h-11 w-16 border border-border bg-background px-2 text-center font-mono tabular-nums focus-visible:border-signal md:min-h-9"
           />
           <span id={`${inputId}-of`} className="label-mono text-muted-foreground">
-            of {pages.toLocaleString("en-US")}
+            {tr("of")} {pages.toLocaleString("en-US")}
           </span>
           <button type="submit" className={cn(cell, idle, "px-3")}>
-            Go
+            {tr("Go")}
           </button>
         </form>
       )}

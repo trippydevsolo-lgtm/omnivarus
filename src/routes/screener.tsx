@@ -34,6 +34,7 @@ import { SECTOR_NAMES } from "@/lib/sectors";
 import { classifySignal, formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
+import { msg, useT } from "@/i18n";
 const defaults = {
   q: "",
   sector: "",
@@ -100,33 +101,34 @@ export const Route = createFileRoute("/screener")({
   }),
   component: Screener,
   errorComponent: ({ reset }) => (
-    <RouteError reset={reset}>The screener could not load. Try again shortly.</RouteError>
+    <RouteError reset={reset}>{msg("The screener could not load. Try again shortly.")}</RouteError>
   ),
   notFoundComponent: () => null,
 });
 
 const COLUMNS = [
-  { key: "stars", label: "Stars", className: "" },
-  { key: "forks", label: "Forks", className: "hidden xl:table-cell" },
+  { key: "stars", label: msg("Stars"), className: "" },
+  { key: "forks", label: msg("Forks"), className: "hidden xl:table-cell" },
   { key: "v1h", label: "1H", className: "hidden lg:table-cell" },
   { key: "v24h", label: "24H", className: "" },
   { key: "v7d", label: "7D", className: "hidden lg:table-cell" },
-  { key: "momentum", label: "Momentum", className: "" },
+  { key: "momentum", label: msg("Momentum"), className: "" },
 ] as const;
 
 const SORT_LABELS: Record<string, string> = {
-  momentum: "Momentum",
-  stars: "Stars",
-  v24h: "24h velocity",
-  v7d: "7d velocity",
-  v1h: "1h velocity",
-  forks: "Forks",
-  stars_per_day: "Stars per day",
-  repo_created_at: "Newest",
-  watched: "Most watched",
+  momentum: msg("Momentum"),
+  stars: msg("Stars"),
+  v24h: msg("24h velocity"),
+  v7d: msg("7d velocity"),
+  v1h: msg("1h velocity"),
+  forks: msg("Forks"),
+  stars_per_day: msg("Stars per day"),
+  repo_created_at: msg("Newest"),
+  watched: msg("Most watched"),
 };
 
 function Screener() {
+  const tr = useT();
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const loaded = Route.useLoaderData();
@@ -184,7 +186,9 @@ function Screener() {
 
   const languageSelect = (id: string) => (
     <label htmlFor={id} className="block">
-      <span className="label-mono mb-2 block text-muted-foreground lg:sr-only">Language</span>
+      <span className="label-mono mb-2 block text-muted-foreground lg:sr-only">
+        {tr("Language")}
+      </span>
       <select
         id={id}
         value={search.lang}
@@ -193,7 +197,7 @@ function Screener() {
         }
         className="label-mono h-11 w-full border border-border bg-background px-3 text-foreground"
       >
-        <option value="">All languages</option>
+        <option value="">{tr("All languages")}</option>
         {languages.map((l) => (
           <option key={l.language} value={l.language}>
             {l.language}
@@ -221,16 +225,18 @@ function Screener() {
             : "border-border text-foreground/80 hover:border-signal hover:text-signal",
         )}
       >
-        {s || "All sectors"}
+        {s || tr("All sectors")}
       </Link>
     ));
 
   return (
     <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
       <PageHeader
-        label="Every repo on the radar"
-        title="GitHub Repository Screener"
-        intro="Search, filter and rank the whole catalogue by momentum, velocity, stars or age."
+        label={tr("Every repo on the radar")}
+        title={tr("GitHub Repository Screener")}
+        intro={tr(
+          "Search, filter and rank the whole catalogue by momentum, velocity, stars or age.",
+        )}
       />
 
       {leader ? (
@@ -241,7 +247,7 @@ function Screener() {
           )}
         >
           <div className="min-w-0">
-            <p className="label-mono text-signal">Current signal leader</p>
+            <p className="label-mono text-signal">{tr("Current signal leader")}</p>
             <Link
               to="/repo/$owner/$name"
               params={{ owner: leader.owner, name: leader.name }}
@@ -254,7 +260,7 @@ function Screener() {
             </p>
           </div>
           <div className="md:text-right">
-            <p className="label-mono text-muted-foreground">Momentum</p>
+            <p className="label-mono text-muted-foreground">{tr("Momentum")}</p>
             <p className="num text-5xl">{leader.momentum.toFixed(1)}</p>
           </div>
         </div>
@@ -270,12 +276,12 @@ function Screener() {
       >
         <label className="flex min-w-0 items-center gap-2 border border-border bg-background px-3 focus-within:border-signal">
           <Search className="size-4 shrink-0 text-muted-foreground" />
-          <span className="sr-only">Search repositories</span>
+          <span className="sr-only">{tr("Search repositories")}</span>
           <input
             key={search.q}
             name="q"
             defaultValue={search.q}
-            placeholder="Search name or description…"
+            placeholder={tr("Search name or description…")}
             className="h-11 min-w-0 flex-1 bg-transparent font-mono text-sm outline-hidden placeholder:text-muted-foreground"
           />
         </label>
@@ -284,12 +290,12 @@ function Screener() {
           type="submit"
           className="label-mono h-11 bg-signal px-5 font-bold text-primary-foreground"
         >
-          Scan
+          {tr("Scan")}
         </button>
       </form>
 
       {/* Desktop: sector chips inline */}
-      <div className="mt-4 hidden flex-wrap gap-1 lg:flex" role="group" aria-label="Sector">
+      <div className="mt-4 hidden flex-wrap gap-1 lg:flex" role="group" aria-label={tr("Sector")}>
         {sectorLinks()}
       </div>
 
@@ -298,7 +304,8 @@ function Screener() {
         <Sheet open={drawer} onOpenChange={setDrawer}>
           <SheetTrigger className="btn-ghost gap-2">
             <SlidersHorizontal className="size-4" aria-hidden="true" />
-            Filters{activeFilters > 0 ? ` · ${activeFilters}` : ""}
+            {tr("Filters")}
+            {activeFilters > 0 ? ` · ${activeFilters}` : ""}
           </SheetTrigger>
           <SheetContent
             side={phone ? "bottom" : "left"}
@@ -311,15 +318,15 @@ function Screener() {
               <div aria-hidden="true" className="mx-auto mt-3 h-1 w-10 rounded-full bg-border" />
             ) : null}
             <SheetHeader className="px-5 pt-4 text-left">
-              <SheetTitle className="font-display uppercase">Filters</SheetTitle>
+              <SheetTitle className="font-display uppercase">{tr("Filters")}</SheetTitle>
               <SheetDescription className="sr-only">
-                Sort and filter the screener. Results update as you pick.
+                {tr("Sort and filter the screener. Results update as you pick.")}
               </SheetDescription>
             </SheetHeader>
             <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-4">
               {phone ? (
                 <fieldset className="mt-5">
-                  <legend className="label-mono mb-2 text-muted-foreground">Sort by</legend>
+                  <legend className="label-mono mb-2 text-muted-foreground">{tr("Sort by")}</legend>
                   <div className="flex flex-wrap gap-1">
                     {Object.entries(SORT_LABELS).map(([key, label]) => (
                       <button
@@ -338,11 +345,11 @@ function Screener() {
                             : "border-border text-foreground/80 hover:border-signal hover:text-signal",
                         )}
                       >
-                        {label}
+                        {tr(label)}
                       </button>
                     ))}
                   </div>
-                  <div className="mt-2 inline-flex" role="group" aria-label="Order">
+                  <div className="mt-2 inline-flex" role="group" aria-label={tr("Order")}>
                     {([false, true] as const).map((asc) => (
                       <button
                         key={String(asc)}
@@ -363,20 +370,20 @@ function Screener() {
                         ) : (
                           <ArrowDown className="size-4" aria-hidden="true" />
                         )}
-                        {asc ? "Lowest first" : "Highest first"}
+                        {asc ? tr("Lowest first") : tr("Highest first")}
                       </button>
                     ))}
                   </div>
                 </fieldset>
               ) : null}
               <div className="mt-6">{languageSelect("lang-drawer")}</div>
-              <p className="label-mono mb-2 mt-6 text-muted-foreground">Sector</p>
-              <div className="flex flex-wrap gap-1" role="group" aria-label="Sector">
+              <p className="label-mono mb-2 mt-6 text-muted-foreground">{tr("Sector")}</p>
+              <div className="flex flex-wrap gap-1" role="group" aria-label={tr("Sector")}>
                 {sectorLinks(phone ? undefined : () => setDrawer(false))}
               </div>
               {phone ? (
                 <div className="mt-6 grid gap-1">
-                  <p className="label-mono text-muted-foreground">Hide</p>
+                  <p className="label-mono text-muted-foreground">{tr("Hide")}</p>
                   <label className="label-mono inline-flex min-h-11 cursor-pointer items-center gap-2 text-foreground/85">
                     <input
                       type="checkbox"
@@ -388,7 +395,7 @@ function Screener() {
                       }
                       className="size-5 accent-(--color-signal)"
                     />
-                    Hide flagged repos
+                    {tr("Hide flagged repos")}
                   </label>
                   <label className="label-mono inline-flex min-h-11 cursor-pointer items-center gap-2 text-foreground/85">
                     <input
@@ -401,11 +408,11 @@ function Screener() {
                       }
                       className="size-5 accent-(--color-signal)"
                     />
-                    Hide adult content
+                    {tr("Hide adult content")}
                   </label>
                   <div className="flex flex-wrap gap-x-4">
-                    <DocsLink to="malware-guard">What the guard doesn't check</DocsLink>
-                    <DocsLink to="adult-content">How the adult filter works</DocsLink>
+                    <DocsLink to="malware-guard">{tr("What the guard doesn't check")}</DocsLink>
+                    <DocsLink to="adult-content">{tr("How the adult filter works")}</DocsLink>
                   </div>
                 </div>
               ) : null}
@@ -431,21 +438,22 @@ function Screener() {
                   }
                   className="btn-ghost disabled:opacity-40"
                 >
-                  Reset
+                  {tr("Reset")}
                 </button>
                 <button
                   type="button"
                   onClick={() => setDrawer(false)}
                   className="label-mono h-11 bg-signal px-5 font-bold text-primary-foreground"
                 >
-                  Show {data.total.toLocaleString("en-US")} {data.total === 1 ? "repo" : "repos"}
+                  {tr("Show")} {data.total.toLocaleString("en-US")}{" "}
+                  {data.total === 1 ? "repo" : "repos"}
                 </button>
               </div>
             ) : null}
           </SheetContent>
         </Sheet>
         <label className="min-w-0 md:hidden">
-          <span className="sr-only">Sort by</span>
+          <span className="sr-only">{tr("Sort by")}</span>
           <select
             value={search.sort}
             onChange={(e) =>
@@ -457,7 +465,7 @@ function Screener() {
           >
             {Object.entries(SORT_LABELS).map(([key, label]) => (
               <option key={key} value={key}>
-                Sort: {label}
+                {tr("Sort:")} {tr(label)}
               </option>
             ))}
           </select>
@@ -469,8 +477,8 @@ function Screener() {
           }
           aria-label={
             search.asc
-              ? "Low: sorted lowest first. Switch to highest first"
-              : "High: sorted highest first. Switch to lowest first"
+              ? tr("Low: sorted lowest first. Switch to highest first")
+              : tr("High: sorted highest first. Switch to lowest first")
           }
           className="btn-ghost gap-1.5 md:hidden"
         >
@@ -479,7 +487,7 @@ function Screener() {
           ) : (
             <ArrowDown className="size-4" aria-hidden="true" />
           )}
-          {search.asc ? "Low" : "High"}
+          {search.asc ? tr("Low") : tr("High")}
         </button>
         <div className="hidden min-w-0 flex-wrap gap-1 md:flex">
           {search.sector ? (
@@ -489,7 +497,7 @@ function Screener() {
               search={(prev) => ({ ...prev, sector: "", page: 1 })}
               className="label-mono inline-flex items-center gap-1.5 border border-signal px-2.5 py-1.5 text-signal"
             >
-              {search.sector} <X className="size-3" aria-label="Remove sector filter" />
+              {search.sector} <X className="size-3" aria-label={tr("Remove sector filter")} />
             </Link>
           ) : null}
           {search.lang ? (
@@ -499,7 +507,7 @@ function Screener() {
               search={(prev) => ({ ...prev, lang: "", page: 1 })}
               className="label-mono inline-flex items-center gap-1.5 border border-signal px-2.5 py-1.5 text-signal"
             >
-              {search.lang} <X className="size-3" aria-label="Remove language filter" />
+              {search.lang} <X className="size-3" aria-label={tr("Remove language filter")} />
             </Link>
           ) : null}
         </div>
@@ -517,9 +525,9 @@ function Screener() {
             }
             className="size-5 accent-(--color-signal)"
           />
-          Hide flagged repos
+          {tr("Hide flagged repos")}
         </label>
-        <DocsLink to="malware-guard">What the guard doesn't check</DocsLink>
+        <DocsLink to="malware-guard">{tr("What the guard doesn't check")}</DocsLink>
         <label className="label-mono ml-3 inline-flex min-h-11 cursor-pointer items-center gap-2 text-foreground/85">
           <input
             type="checkbox"
@@ -529,16 +537,17 @@ function Screener() {
             }
             className="size-5 accent-(--color-signal)"
           />
-          Hide adult content
+          {tr("Hide adult content")}
         </label>
-        <DocsLink to="adult-content">How this filter works</DocsLink>
+        <DocsLink to="adult-content">{tr("How this filter works")}</DocsLink>
       </div>
       <div
         ref={resultsRef}
         className="mt-2 flex scroll-mt-24 flex-wrap items-center justify-between gap-3"
       >
         <p className="label-mono text-muted-foreground" aria-live="polite">
-          {data.total.toLocaleString("en-US")} matches · page {data.page} of {pages}
+          {data.total.toLocaleString("en-US")}{" "}
+          {tr("matches · page {page} of {pages}", { page: data.page, pages })}
           {activeFilters > 0 ? (
             <span className="md:hidden">
               {" "}
@@ -548,7 +557,7 @@ function Screener() {
         </p>
         <div className="hidden items-center gap-3 md:inline-flex">
           <label className="inline-flex items-center gap-2">
-            <span className="label-mono text-muted-foreground">Sort</span>
+            <span className="label-mono text-muted-foreground">{tr("Sort")}</span>
             <select
               value={search.sort in SORT_LABELS ? search.sort : "momentum"}
               onChange={(e) =>
@@ -560,7 +569,7 @@ function Screener() {
             >
               {Object.entries(SORT_LABELS).map(([key, label]) => (
                 <option key={key} value={key}>
-                  {label}
+                  {tr(label)}
                 </option>
               ))}
             </select>
@@ -572,8 +581,8 @@ function Screener() {
             }
             aria-label={
               search.asc
-                ? "Lowest first. Switch to highest first"
-                : "Highest first. Switch to lowest first"
+                ? tr("Lowest first. Switch to highest first")
+                : tr("Highest first. Switch to lowest first")
             }
             className="label-mono inline-flex min-h-9 items-center gap-1.5 border border-border/60 px-3 text-muted-foreground transition-colors hover:text-foreground"
           >
@@ -582,9 +591,9 @@ function Screener() {
             ) : (
               <ArrowDown className="size-3.5" aria-hidden="true" />
             )}
-            {search.asc ? "Lowest first" : "Highest first"}
+            {search.asc ? tr("Lowest first") : tr("Highest first")}
           </button>
-          <div role="group" aria-label="Layout" className="inline-flex items-center">
+          <div role="group" aria-label={tr("Layout")} className="inline-flex items-center">
             {(
               [
                 ["list", "List", List],
@@ -615,13 +624,13 @@ function Screener() {
         page={data.page}
         pages={pages}
         onPage={goPage}
-        label="Pagination, top"
+        label={tr("Pagination, top")}
         className="mt-3"
         compact
       />
 
       {data.rows.length === 0 ? (
-        <StateBox className="mt-3">No repos match these filters.</StateBox>
+        <StateBox className="mt-3">{tr("No repos match these filters.")}</StateBox>
       ) : (
         <div key={listKey}>
           {/* Phone always, and every screen in grid view: cards */}
@@ -647,7 +656,7 @@ function Screener() {
           <div className={cn(T.wrap, "mt-3 hidden", !grid && "md:block")}>
             <table className={T.table}>
               <caption className="sr-only">
-                Repositories matching your filters; column headers sort the list
+                {tr("Repositories matching your filters; column headers sort the list")}
               </caption>
               <thead className={T.head}>
                 <tr className={T.headRow}>
@@ -655,11 +664,11 @@ function Screener() {
                     #
                   </th>
                   <th scope="col" className={T.th}>
-                    Repository
+                    {tr("Repository")}
                   </th>
                   <th scope="col" className={T.th}>
                     <span className="inline-flex items-center gap-1">
-                      Trend <InfoTip term="trend" />
+                      {tr("Trend")} <InfoTip term="trend" />
                     </span>
                   </th>
                   {COLUMNS.map((c) => {
@@ -685,7 +694,7 @@ function Screener() {
                             active ? "text-signal" : "text-muted-foreground hover:text-foreground",
                           )}
                         >
-                          {c.label}
+                          {tr(c.label)}
                           {active ? (
                             search.asc ? (
                               <ArrowUp className="size-3" />
@@ -704,11 +713,11 @@ function Screener() {
                   })}
                   <th scope="col" className={cn(T.th, "hidden lg:table-cell")}>
                     <span className="inline-flex items-center gap-1">
-                      Signal <InfoTip term="signal" />
+                      {tr("Signal")} <InfoTip term="signal" />
                     </span>
                   </th>
                   <th scope="col" className="px-3 py-3">
-                    <span className="sr-only">Watch</span>
+                    <span className="sr-only">{tr("Watch")}</span>
                   </th>
                 </tr>
               </thead>
@@ -801,19 +810,25 @@ function Screener() {
         </div>
       )}
       <p className="mt-3 text-xs text-muted-foreground">
-        Windows Omnivarus has not measured yet read “warming” here instead of an estimate, so rows
-        never repeat look-alike guesses. Sorting by such a window still orders by the lifetime-rate
-        estimate until a measured value replaces it. A dashed trend line is still warming up.
+        {tr(
+          "Windows Omnivarus has not measured yet read “warming” here instead of an estimate, so rows never repeat look-alike guesses. Sorting by such a window still orders by the lifetime-rate estimate until a measured value replaces it. A dashed trend line is still warming up.",
+        )}
       </p>
 
       <p className="mt-2 text-xs text-muted-foreground">
-        “Watched by” counts signed-in members only; watchlists kept on a device are never counted,
-        and nobody can see who watched or voted. Signal chips are 7-day totals of visitor opinions.
-        Neither feeds Early Signal, Called it or any label.{" "}
-        <DocsLink to="community">How these counts work / what they leave out</DocsLink>
+        {tr(
+          "“Watched by” counts signed-in members only; watchlists kept on a device are never counted, and nobody can see who watched or voted. Signal chips are 7-day totals of visitor opinions. Neither feeds Early Signal, Called it or any label.",
+        )}{" "}
+        <DocsLink to="community">{tr("How these counts work / what they leave out")}</DocsLink>
       </p>
 
-      <Pager page={data.page} pages={pages} onPage={goPage} label="Pagination" className="mt-6" />
+      <Pager
+        page={data.page}
+        pages={pages}
+        onPage={goPage}
+        label={tr("Pagination")}
+        className="mt-6"
+      />
     </div>
   );
 }

@@ -16,6 +16,7 @@ import {
 } from "@/lib/watchlist-diff";
 import { cn } from "@/lib/utils";
 
+import { useT } from "@/i18n";
 const when = (iso: string) =>
   new Date(iso).toLocaleString(undefined, {
     day: "numeric",
@@ -40,6 +41,7 @@ function Delta({ value, unit }: { value: number; unit: string }) {
 }
 
 function ChangeRow({ c }: { c: RepoChange }) {
+  const tr = useT();
   const [owner = "", name = ""] = c.full_name.split("/");
   return (
     <li className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-border px-3 py-2.5 last:border-b-0">
@@ -51,13 +53,13 @@ function ChangeRow({ c }: { c: RepoChange }) {
         {c.full_name}
       </Link>
       {c.isNew ? (
-        <span className="label-mono text-muted-foreground">new on your list</span>
+        <span className="label-mono text-muted-foreground">{tr("new on your list")}</span>
       ) : (
         <>
           <Delta value={c.starsDelta} unit="stars" />
           {Math.abs(c.momentumDelta) >= 1 ? (
             <span className="label-mono text-muted-foreground">
-              momentum {c.momentumDelta > 0 ? "+" : "−"}
+              {tr("momentum")} {c.momentumDelta > 0 ? "+" : "−"}
               {Math.abs(c.momentumDelta).toFixed(1)}
             </span>
           ) : null}
@@ -65,7 +67,7 @@ function ChangeRow({ c }: { c: RepoChange }) {
             <span className="label-mono">
               <span className="text-muted-foreground">{c.labelFrom}</span>
               <span aria-hidden="true"> → </span>
-              <span className="sr-only"> changed to </span>
+              <span className="sr-only"> {tr("changed to")} </span>
               <span className={c.labelTo === "FLAGGED" ? "text-warn" : "text-signal"}>
                 {c.labelTo}
               </span>
@@ -73,7 +75,7 @@ function ChangeRow({ c }: { c: RepoChange }) {
           ) : null}
           {c.earlyFrom !== c.earlyTo ? (
             <span className="label-mono text-muted-foreground">
-              Early {c.earlyFrom ?? "warming"} → {c.earlyTo ?? "warming"}
+              {tr("Early")} {c.earlyFrom ?? "warming"} → {c.earlyTo ?? "warming"}
             </span>
           ) : null}
         </>
@@ -83,6 +85,7 @@ function ChangeRow({ c }: { c: RepoChange }) {
 }
 
 export function WatchlistChanges({ repos }: { repos: RepoRow[] }) {
+  const tr = useT();
   // Read once per visit, so the panel keeps showing changes until "Mark all seen".
   const [prev, setPrev] = useState<Snapshot | null | undefined>(undefined);
   useEffect(() => setPrev(readSnapshot()), []);
@@ -107,20 +110,22 @@ export function WatchlistChanges({ repos }: { repos: RepoRow[] }) {
 
   return (
     <Panel
-      title={`Since ${when(prev.at)}`}
+      title={tr("Since {at}", { at: when(prev.at) })}
       className="mt-10"
       docs="watchlist-changes"
-      docsLabel="How this is worked out"
-      note="Compared with the numbers this device saw last time you marked them seen. Kept in this browser only."
+      docsLabel={tr("How this is worked out")}
+      note={tr(
+        "Compared with the numbers this device saw last time you marked them seen. Kept in this browser only.",
+      )}
     >
       {changes.length === 0 ? (
         <p className="label-mono text-muted-foreground" aria-live="polite">
-          Nothing moved on your watchlist since then.
+          {tr("Nothing moved on your watchlist since then.")}
         </p>
       ) : (
         <>
           <p className="text-sm" aria-live="polite">
-            {changes.length} {changes.length === 1 ? "repo" : "repos"} changed.
+            {changes.length} {changes.length === 1 ? "repo" : "repos"} {tr("changed.")}
           </p>
           <ul className="mt-3 border border-border">
             {changes.slice(0, 12).map((c) => (
@@ -129,11 +134,11 @@ export function WatchlistChanges({ repos }: { repos: RepoRow[] }) {
           </ul>
           {changes.length > 12 ? (
             <p className="label-mono mt-2 text-muted-foreground">
-              +{changes.length - 12} more, see the list below.
+              +{changes.length - 12} {tr("more, see the list below.")}
             </p>
           ) : null}
           <button type="button" onClick={markSeen} className="btn-line mt-4">
-            Mark all seen
+            {tr("Mark all seen")}
           </button>
         </>
       )}

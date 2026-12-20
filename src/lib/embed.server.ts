@@ -1,0 +1,42 @@
+import { readScan } from "@/lib/pq.server";
+import { publicDb, withSparks } from "@/lib/radar.server";
+import type { EmbedRepo } from "@/lib/embed";
+
+const VALID = /^[A-Za-z0-9_.-]{1,100}$/;
+const COLS =
+  "id, full_name, description, language, stars, momentum, v1h, v24h, v7d, v1h_measured, v24h_measured, v7d_measured, flagged" as const;
+
+export const validName = (owner: string, name: string) => VALID.test(owner) && VALID.test(name);
+
+/**
+ * One repo's stored readings for a badge, card or widget. Never calls GitHub.
+ * withQday also reads its stored Q-Day report; sparks adds the recent star counts.
+ */
+export async function loadEmbedRepo(
+  owner: string,
+  name: string,
+  opts: { qday?: boolean; spark?: boolean } = {},
+): Promise<EmbedRepo | null> {
+  if (!validName(owner, name)) return null;
+  const full = `${owner}/${name}`.replace(/[\\%_]/g, (c) => `\\${c}`);
+  const { data } = await publicDb()
+    .from("repos")
+    .select(COLS)
+    .ilike("full_name", full)
+    .maybeSingle();
+  if (!data) return null;
+  const spark = opts.spark && !data.flagged ? ((await withSparks([data]))[0]?.spark ?? []) : [];
+  let pq: number | null | undefined;
+  if (opts.qday && !data.flagged) {
+    const scan = await readScan(owner, name);
+    pq = scan ? scan.score : undefined;
+  }
+  return { ...data, flagged: !!data.flagged, spark, pq };
+}
+
+export const embedHeaders = (type: string, maxAge = 300) => ({
+  "content-type": type,
+  "cache-control": `public, max-age=${maxAge}, s-maxage=${maxAge}`,
+  "access-control-allow-origin": "*",
+  "x-content-type-options": "nosniff",
+});

@@ -1,5 +1,7 @@
 // Pure rules for the Compare page: plain verdicts and the bus-factor proxy.
 import type { LicenseTier } from "./signals";
+import { interpolate } from "@/i18n/format";
+import { msg } from "@/i18n/messages";
 
 export type CompareInput = {
   name: string;
@@ -81,54 +83,69 @@ export function verdicts(
   const safety = leader(items, safetyPoints);
   const setup = leader(items, (r) => (r.setupMinutes === null ? null : -r.setupMinutes));
   const none = (known: boolean, missing: string) =>
-    known ? "Level: no repo is clearly ahead." : missing;
+    known ? msg("Level: no repo is clearly ahead.") : missing;
   return {
     speed: speed
       ? {
           winner: speed.item.name,
-          text: `${speed.item.name} is gaining stars fastest on measured growth.`,
+          text: interpolate(msg("{name} is gaining stars fastest on measured growth."), {
+            name: speed.item.name,
+          }),
         }
       : {
           winner: null,
           text: none(
             items.filter((r) => r.measured !== null && r.measured >= SPEED_FLOOR).length > 1,
-            "Too early to call: no clear measured growth yet.",
+            msg("Too early to call: no clear measured growth yet."),
           ),
         },
     stability: stability
       ? {
           winner: stability.item.name,
-          text: `${stability.item.name} looks steadiest: ${stability.score} of 3 for recent commits, shared authorship and a fresh push.`,
+          text: interpolate(
+            msg(
+              "{name} looks steadiest: {score} of 3 for recent commits, shared authorship and a fresh push.",
+            ),
+            { name: stability.item.name, score: stability.score },
+          ),
         }
       : {
           winner: null,
           text: none(
             items.some((r) => stabilityPoints(r) !== null),
-            "Not enough commit data to judge.",
+            msg("Not enough commit data to judge."),
           ),
         },
     safety: safety
       ? {
           winner: safety.item.name,
-          text: `${safety.item.name} ticks the most safety boxes: ${safety.score} of 4 (licence, security policy, dependency updates, post-quantum).`,
+          text: interpolate(
+            msg(
+              "{name} ticks the most safety boxes: {score} of 4 (licence, security policy, dependency updates, post-quantum).",
+            ),
+            { name: safety.item.name, score: safety.score },
+          ),
         }
       : {
           winner: null,
           text: none(
             items.some((r) => safetyPoints(r) !== null),
-            "Not enough repository data to judge.",
+            msg("Not enough repository data to judge."),
           ),
         },
     setup: setup
       ? {
           winner: setup.item.name,
-          text: `${setup.item.name} should be quickest to run: about ${-setup.score} minutes to first run.`,
+          text: interpolate(
+            msg("{name} should be quickest to run: about {score} minutes to first run."),
+            { name: setup.item.name, score: -setup.score },
+          ),
         }
       : {
           winner: null,
           text: none(
             items.some((r) => r.setupMinutes !== null),
-            "No setup files found to judge.",
+            msg("No setup files found to judge."),
           ),
         },
   };

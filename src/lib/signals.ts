@@ -1,4 +1,6 @@
 // Pure rules shared by pages and tests: license tiers, signal labels and number formatting.
+import { interpolate } from "@/i18n/format";
+import { msg } from "@/i18n/messages";
 
 export type LicenseTier =
   | "Permissive"
@@ -12,11 +14,11 @@ export type LicenseTier =
 
 export const LICENSE_TIERS: readonly LicenseTier[] = [
   "Permissive",
-  "Weak copyleft",
-  "Strong copyleft",
+  msg("Weak copyleft"),
+  msg("Strong copyleft"),
   "Source-available",
-  "Creative Commons",
-  "Other standard",
+  msg("Creative Commons"),
+  msg("Other standard"),
   "Custom",
   "Unspecified",
 ];
@@ -39,36 +41,36 @@ export function licenseTier(spdx: string | null | undefined): LicenseTier {
   if (!spdx) return "Unspecified";
   if (spdx === "NOASSERTION") return "Custom";
   if (PERMISSIVE.test(spdx)) return "Permissive";
-  if (WEAK.test(spdx)) return "Weak copyleft";
-  if (STRONG.test(spdx)) return "Strong copyleft";
+  if (WEAK.test(spdx)) return msg("Weak copyleft");
+  if (STRONG.test(spdx)) return msg("Strong copyleft");
   if (SOURCE_AVAILABLE.test(spdx)) return "Source-available";
-  if (CREATIVE_COMMONS.test(spdx)) return "Creative Commons";
-  return "Other standard";
+  if (CREATIVE_COMMONS.test(spdx)) return msg("Creative Commons");
+  return msg("Other standard");
 }
 
 /** Plain words for a declared license. NOASSERTION is GitHub's answer when a license file exists but matches no standard license. */
 export function licenseLabel(spdx: string | null | undefined): string {
-  if (!spdx) return "No license file found";
-  if (spdx === "NOASSERTION") return "Custom license: not a standard one GitHub can name";
-  return `Declared license: ${spdx}`;
+  if (!spdx) return msg("No license file found");
+  if (spdx === "NOASSERTION") return msg("Custom license: not a standard one GitHub can name");
+  return interpolate(msg("Declared license: {spdx}"), { spdx });
 }
 
 /** NC and ND Creative Commons variants forbid commercial use or changes; say so beside the tier. */
 export function creativeCommonsNote(spdx: string | null | undefined): string | null {
   if (!spdx || !CREATIVE_COMMONS.test(spdx)) return null;
   const parts: string[] = [];
-  if (/-NC/i.test(spdx)) parts.push("no commercial use");
-  if (/-ND/i.test(spdx)) parts.push("no changed versions");
-  if (/-SA/i.test(spdx)) parts.push("changes must use the same license");
-  const base = "Creative Commons licenses are written for content, not code";
+  if (/-NC/i.test(spdx)) parts.push(msg("no commercial use"));
+  if (/-ND/i.test(spdx)) parts.push(msg("no changed versions"));
+  if (/-SA/i.test(spdx)) parts.push(msg("changes must use the same license"));
+  const base = msg("Creative Commons licenses are written for content, not code");
   return parts.length
-    ? `${base}. This one: ${parts.join(", ")}.`
-    : `${base}. This one only asks for credit.`;
+    ? interpolate(msg("{base}. This one: {join}."), { base, join: parts.join(", ") })
+    : interpolate(msg("{base}. This one only asks for credit."), { base });
 }
 
 /** The short form for tables and tiles: the SPDX id, "Custom", or "None found". Never the raw NOASSERTION. */
 export function licenseShort(spdx: string | null | undefined): string {
-  if (!spdx) return "None found";
+  if (!spdx) return msg("None found");
   return spdx === "NOASSERTION" ? "Custom" : spdx;
 }
 
@@ -154,9 +156,17 @@ export function builderRatio(stars: number, forks: number): number {
   return stars > 0 ? (forks / stars) * 100 : 0;
 }
 
-export function timeAgo(iso: string | null, now: number): string {
-  if (!iso) return "never";
+/** "5m ago" in English; other languages use the browser's own wording for the picked language (tag). */
+export function timeAgo(iso: string | null, now: number, tag = "en"): string {
+  if (!iso) return tag === "en" ? "never" : "—";
   const s = Math.max(0, Math.round((now - new Date(iso).getTime()) / 1000));
+  if (tag !== "en") {
+    const f = new Intl.RelativeTimeFormat(tag, { numeric: "always", style: "narrow" });
+    if (s < 60) return f.format(-s, "second");
+    if (s < 3600) return f.format(-Math.floor(s / 60), "minute");
+    if (s < 86400) return f.format(-Math.floor(s / 3600), "hour");
+    return f.format(-Math.floor(s / 86400), "day");
+  }
   if (s < 60) return `${s}s ago`;
   if (s < 3600) return `${Math.floor(s / 60)}m ago`;
   if (s < 86400) return `${Math.floor(s / 3600)}h ago`;

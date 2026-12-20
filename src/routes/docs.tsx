@@ -3,6 +3,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Fold, OpenAll } from "@/components/fold";
 import { Breadcrumbs, PageHeader } from "@/components/kit";
 import { FAQ } from "@/lib/help";
+import { msg } from "@/i18n/messages";
+import { useT } from "@/i18n";
 
 export const Route = createFileRoute("/docs")({
   head: () => ({
@@ -36,485 +38,779 @@ const SECTIONS: {
 }[] = [
   {
     id: "name",
-    title: "Formerly FirstBlip",
+    title: msg("Formerly FirstBlip"),
     body: [
-      "Omnivarus, the intelligence behind what's next, was called FirstBlip until 19 December 2026. Only the name changed: the same site, the same data, the same rules. Since 19 December 2026 the site's main address is omnivarus.dev; the old address, repo-radar-discovery.lovable.app, still works and shows the same site, so old links and badges keep working. Calls, hit rates, watchlists and follows made under the old name all carry over, and nothing was reset.",
-      "The open-source repository moved to github.com/trippydevsolo-lgtm/omnivarus. GitHub forwards the old repo-radar-discovery link. The name has had only quick searches, not a formal trademark clearance; that check is planned before launch.",
+      msg(
+        "Omnivarus, the intelligence behind what's next, was called FirstBlip until 19 December 2026. Only the name changed: the same site, the same data, the same rules. Since 19 December 2026 the site's main address is omnivarus.dev; the old address, repo-radar-discovery.lovable.app, still works and shows the same site, so old links and badges keep working. Calls, hit rates, watchlists and follows made under the old name all carry over, and nothing was reset.",
+      ),
+      msg(
+        "The open-source repository moved to github.com/trippydevsolo-lgtm/omnivarus. GitHub forwards the old repo-radar-discovery link. The name has had only quick searches, not a formal trademark clearance; that check is planned before launch.",
+      ),
     ],
   },
   {
     id: "page-layout",
-    title: "How pages are laid out",
+    title: msg("How pages are laid out"),
     body: [
-      "Pages follow one outline: what the page is for and a How this works link, then the main action or filters, then the main list, with extra detail folded below. Folded sections open with a tap, and a link to one (from a pop-up, the dossier menu or a quick answer) opens it for you. Open all sections opens every fold on the page at once.",
-      "Long lists come in pages instead of one endless scroll: the Screener and Builders show 25 per page, the Q-Day leaderboard 25 per page, and the scanner's latest reports 12 per page. Each page has its own address, so a shared link opens the same page. The Builder graph lists show the top 10 first with Show all, and each row shows its first six links with +N more.",
-      "On a dossier the summary comes first (verdict and the at-a-glance strip), Signal is open and the other sections are folded; they load when you open them, which keeps the page fast on phones. The Roadmap shows one phase at a time as tabs, opening on the current phase. The changelog is grouped by month, newest open, with the latest 8 entries of a month shown first. On phones the footer folds into Explore, Learn and Legal. Nothing was removed from any list: folding and pages only change how much shows at once.",
-      "Rows in a list are tappable end to end: on Builders, Called it, the Builder graph and the Q-Day leaderboard, tapping anywhere on a row opens it, while the Follow button and any second link in the row still do their own thing. Every page lines up with the same left and right edges as the header; reading pages such as the Q-Day clock, the changelog and the legal pages keep a narrower text column inside those edges. A dossier shows each tag once, so a Rust repo in the Rust sector reads Rust instead of Rust Rust.",
-      "What this does not do: your browser's find only searches folded text in Chrome and Edge, and not at all in dossier sections that have not been opened yet. Use Open all sections first if find misses something.",
+      msg(
+        "Pages follow one outline: what the page is for and a How this works link, then the main action or filters, then the main list, with extra detail folded below. Folded sections open with a tap, and a link to one (from a pop-up, the dossier menu or a quick answer) opens it for you. Open all sections opens every fold on the page at once.",
+      ),
+      msg(
+        "Long lists come in pages instead of one endless scroll: the Screener and Builders show 25 per page, the Q-Day leaderboard 25 per page, and the scanner's latest reports 12 per page. Each page has its own address, so a shared link opens the same page. The Builder graph lists show the top 10 first with Show all, and each row shows its first six links with +N more.",
+      ),
+      msg(
+        "On a dossier the summary comes first (verdict and the at-a-glance strip), Signal is open and the other sections are folded; they load when you open them, which keeps the page fast on phones. The Roadmap shows one phase at a time as tabs, opening on the current phase. The changelog is grouped by month, newest open, with the latest 8 entries of a month shown first. On phones the footer folds into Explore, Learn and Legal. Nothing was removed from any list: folding and pages only change how much shows at once.",
+      ),
+      msg(
+        "Rows in a list are tappable end to end: on Builders, Called it, the Builder graph and the Q-Day leaderboard, tapping anywhere on a row opens it, while the Follow button and any second link in the row still do their own thing. Every page lines up with the same left and right edges as the header; reading pages such as the Q-Day clock, the changelog and the legal pages keep a narrower text column inside those edges. A dossier shows each tag once, so a Rust repo in the Rust sector reads Rust instead of Rust Rust.",
+      ),
+      msg(
+        "What this does not do: your browser's find only searches folded text in Chrome and Edge, and not at all in dossier sections that have not been opened yet. Use Open all sections first if find misses something.",
+      ),
     ],
   },
   {
     id: "data-source",
-    title: "Data source",
+    title: msg("Data source"),
     body: [
-      "All repository data comes from the official GitHub API. Each sweep searches a batch of the 23 sectors, alternating between fresh launches (created within the last year, over 250 stars) and established projects (over 2,000 stars, pushed within 30 days).",
-      "A repository found outside the sector sweeps is placed in a sector by its topics first, then by its language when that language has one clear home (C++ to Systems, Swift and Kotlin to Mobile, HTML and CSS to Frontend, Shell to DevOps). JavaScript, Java and C# repositories with no matching topic stay Uncatalogued rather than being guessed.",
-      "This is a broad discovery catalogue, not every repository on GitHub. Any other public repository is fetched on demand when you open or compare it. Stored data stays available if GitHub is slow or unreachable.",
-      "The home page reuses a completed public catalogue result for up to 20 seconds between visits. Its trend lines are loaded together, and the opening image is preloaded. These loading optimisations do not change rankings, signals or reading times, and do not guarantee a particular load time on every connection.",
-      "Only public repositories are tracked. A repository GitHub marks private is skipped by every sweep, by discovery and when a page is opened by name, and a tracked repository that turns private is removed with its readings, snapshots, scans and calls at the next hourly check.",
+      msg(
+        "All repository data comes from the official GitHub API. Each sweep searches a batch of the 23 sectors, alternating between fresh launches (created within the last year, over 250 stars) and established projects (over 2,000 stars, pushed within 30 days).",
+      ),
+      msg(
+        "A repository found outside the sector sweeps is placed in a sector by its topics first, then by its language when that language has one clear home (C++ to Systems, Swift and Kotlin to Mobile, HTML and CSS to Frontend, Shell to DevOps). JavaScript, Java and C# repositories with no matching topic stay Uncatalogued rather than being guessed.",
+      ),
+      msg(
+        "This is a broad discovery catalogue, not every repository on GitHub. Any other public repository is fetched on demand when you open or compare it. Stored data stays available if GitHub is slow or unreachable.",
+      ),
+      msg(
+        "The home page reuses a completed public catalogue result for up to 20 seconds between visits. Its trend lines are loaded together, and the opening image is preloaded. These loading optimisations do not change rankings, signals or reading times, and do not guarantee a particular load time on every connection.",
+      ),
+      msg(
+        "Only public repositories are tracked. A repository GitHub marks private is skipped by every sweep, by discovery and when a page is opened by name, and a tracked repository that turns private is removed with its readings, snapshots, scans and calls at the next hourly check.",
+      ),
     ],
   },
   {
     id: "snapshots",
-    title: "Snapshots",
+    title: msg("Snapshots"),
     body: [
-      "GitHub only reports a repository's current star count, not when each star happened. Omnivarus therefore records its own snapshot of stars and forks every time a repository is refreshed, at most once per 10 minutes, and keeps 30 days of history.",
-      "The star chart on each dossier draws only these stored snapshots. Hover, tap or use the arrow keys to read one: its time, star count, change since the window began and change since the previous reading. Ranges longer than the readings so far are marked with a dot and the untracked stretch is hatched, never filled in.",
+      msg(
+        "GitHub only reports a repository's current star count, not when each star happened. Omnivarus therefore records its own snapshot of stars and forks every time a repository is refreshed, at most once per 10 minutes, and keeps 30 days of history.",
+      ),
+      msg(
+        "The star chart on each dossier draws only these stored snapshots. Hover, tap or use the arrow keys to read one: its time, star count, change since the window began and change since the previous reading. Ranges longer than the readings so far are marked with a dot and the untracked stretch is hatched, never filled in.",
+      ),
     ],
   },
   {
     id: "velocity",
     title: "Velocity %",
     body: [
-      "Velocity over a window compares today's star count with the most recent snapshot taken at least that long ago.",
-      "Until such a snapshot exists, a ≈ prefix marks an estimate from the lifetime star rate (window hours ÷ repository age). It is not observed growth, and no fake history is ever created. A repo with zero stars gets no estimate at all: its windows show warming up and its momentum counts as 0 until it gets a star or a real reading. The measured value replaces it automatically.",
+      msg(
+        "Velocity over a window compares today's star count with the most recent snapshot taken at least that long ago.",
+      ),
+      msg(
+        "Until such a snapshot exists, a ≈ prefix marks an estimate from the lifetime star rate (window hours ÷ repository age). It is not observed growth, and no fake history is ever created. A repo with zero stars gets no estimate at all: its windows show warming up and its momentum counts as 0 until it gets a star or a real reading. The measured value replaces it automatically.",
+      ),
     ],
     formula: "velocity_w = (stars_now − stars_snapshot(≤ t−w)) / stars_snapshot(≤ t−w) × 100",
   },
   {
     id: "momentum",
-    title: "Momentum score",
+    title: msg("Momentum score"),
     body: [
-      "A weighted blend that rewards acceleration: short windows carry more weight so breakouts surface early. Estimates can contribute and are labelled. Momentum is not a percentage and not an investment recommendation.",
+      msg(
+        "A weighted blend that rewards acceleration: short windows carry more weight so breakouts surface early. Estimates can contribute and are labelled. Momentum is not a percentage and not an investment recommendation.",
+      ),
     ],
     formula: "momentum = 3·v_1h + 1.5·v_24h + 0.5·v_7d",
   },
   {
     id: "labels",
-    title: "Signal labels",
+    title: msg("Signal labels"),
     body: [
-      "BREAKOUT: the measured velocity windows alone add up to 25 or more; windows that are still ≈ estimates count for nothing here, so a high score resting on estimates is Climbing at most. CLIMBING: momentum of 5 or more. STEADY: below 5. COOLING: a measured 24-hour window in which stars went down. Cooling is never assigned from an estimate. A repo with zero stars and no measured window has no growth evidence: it shows warming up instead of ≈ estimates, momentum 0 and Steady until it gets a star or a real reading. The four counts on the home page are taken across every tracked repo with these same rules and refresh every minute.",
+      msg(
+        "BREAKOUT: the measured velocity windows alone add up to 25 or more; windows that are still ≈ estimates count for nothing here, so a high score resting on estimates is Climbing at most. CLIMBING: momentum of 5 or more. STEADY: below 5. COOLING: a measured 24-hour window in which stars went down. Cooling is never assigned from an estimate. A repo with zero stars and no measured window has no growth evidence: it shows warming up instead of ≈ estimates, momentum 0 and Steady until it gets a star or a real reading. The four counts on the home page are taken across every tracked repo with these same rules and refresh every minute.",
+      ),
     ],
   },
   {
     id: "early-signal",
-    title: "Early Signal and calls",
+    title: msg("Early Signal and calls"),
     body: [
-      "The Early Signal is a 0–100 score for how likely a repository is to break out next. It blends six signals: star acceleration (30 points: the last day's gain against a usual day, plus growth over the week), fork jumps (15), new contributors (15: authors whose first commit is under two weeks old), commit heartbeat (15), notable stargazers (15: recent stargazers with 1,000 or more followers) and Hacker News (10: points on stories linking to the repo, counted for less after two weeks).",
-      "A signal with no evidence yet is left out rather than counted as zero, and the score is taken over the signals that do have evidence. Confidence says how much it rests on: half from how long the repo has been watched (full at 14 days), half from how many signals have evidence. The score stays “warming up” until a repository has 7 days of readings.",
-      "When a repository reaches a score of 70 with confidence of 60 or more, Omnivarus logs a dated call on the Called it page and records the star count. Seven and thirty days later it records the star count again. A call is a hit when stars grew at least 10% in 7 days, or at least 25% in 30 days; otherwise it is a miss. Misses stay on the page. A repository is not called again within 30 days. Until the first call exists, the page counts down to the earliest possible call date and shows an example receipt, clearly marked as not a real call.",
-      "Every tracked repository is re-read from GitHub about once an hour. Once a day a discovery sweep looks for newly created repositories already picking up stars, whatever their sector. Outside evidence (Hacker News, contributors, stargazers) is gathered for about ten repositories an hour, the most promising first, and refreshed every three days. The score is a signal, not advice.",
+      msg(
+        "The Early Signal is a 0–100 score for how likely a repository is to break out next. It blends six signals: star acceleration (30 points: the last day's gain against a usual day, plus growth over the week), fork jumps (15), new contributors (15: authors whose first commit is under two weeks old), commit heartbeat (15), notable stargazers (15: recent stargazers with 1,000 or more followers) and Hacker News (10: points on stories linking to the repo, counted for less after two weeks).",
+      ),
+      msg(
+        "A signal with no evidence yet is left out rather than counted as zero, and the score is taken over the signals that do have evidence. Confidence says how much it rests on: half from how long the repo has been watched (full at 14 days), half from how many signals have evidence. The score stays “warming up” until a repository has 7 days of readings.",
+      ),
+      msg(
+        "When a repository reaches a score of 70 with confidence of 60 or more, Omnivarus logs a dated call on the Called it page and records the star count. Seven and thirty days later it records the star count again. A call is a hit when stars grew at least 10% in 7 days, or at least 25% in 30 days; otherwise it is a miss. Misses stay on the page. A repository is not called again within 30 days. Until the first call exists, the page counts down to the earliest possible call date and shows an example receipt, clearly marked as not a real call.",
+      ),
+      msg(
+        "Every tracked repository is re-read from GitHub about once an hour. Once a day a discovery sweep looks for newly created repositories already picking up stars, whatever their sector. Outside evidence (Hacker News, contributors, stargazers) is gathered for about ten repositories an hour, the most promising first, and refreshed every three days. The score is a signal, not advice.",
+      ),
     ],
   },
   {
     id: "builder-ratio",
-    title: "Builder ratio",
+    title: msg("Builder ratio"),
     body: [
-      "Forks divided by stars. Stars are a lightweight save signal; forks indicate copying activity. Compare both as an audience-shape clue, not a verdict on production use.",
+      msg(
+        "Forks divided by stars. Stars are a lightweight save signal; forks indicate copying activity. Compare both as an audience-shape clue, not a verdict on production use.",
+      ),
     ],
     formula: "builder_ratio = forks / stars × 100",
   },
   {
     id: "licenses",
-    title: "License tiers",
+    title: msg("License tiers"),
     body: [
-      "Each repository's declared SPDX identifier is grouped into Permissive, Weak copyleft, Strong copyleft, Source-available, Creative Commons, Other standard, Custom or Unspecified. This is a first pass, not legal advice.",
-      "Creative Commons covers the CC Attribution family (CC-BY-4.0, CC-BY-SA-4.0, CC-BY-NC-4.0 and so on). These are written for content such as docs, data and art, not code; the dossier says what each variant adds (no commercial use, no changed versions, or share alike). CC0-1.0 is a public-domain dedication and counts as Permissive. Other standard means a real SPDX license that is not in one of the groups.",
-      "Custom means the repo has a license file that GitHub could not match to a standard license (GitHub reports this as NOASSERTION, with the name Other). Bun and Node.js read this way. It can be the project's own terms, several licenses in one file, or a standard license with extra text. When a dossier is opened, Omnivarus reads that file and looks for the title or fixed sentences of about 30 standard licenses (Creative Commons, GPL family, Apache, MIT, BSD, MPL, BUSL and others). If it finds one, the dossier says the file matches that license's wording and uses its tier; if it finds several, it lists them. What this does not check: whether extra terms were added, whether the wording was edited, or licenses it has no pattern for. Screener, Compare and the home page keep showing GitHub's own answer (Custom). Read the file itself before reusing the code.",
-      "Unspecified means no license file was found.",
-      "Hourly readings refresh stars and forks only. The license is rechecked against GitHub when a dossier is opened: once a day, or at most once an hour while it reads as missing or unrecognised.",
+      msg(
+        "Each repository's declared SPDX identifier is grouped into Permissive, Weak copyleft, Strong copyleft, Source-available, Creative Commons, Other standard, Custom or Unspecified. This is a first pass, not legal advice.",
+      ),
+      msg(
+        "Creative Commons covers the CC Attribution family (CC-BY-4.0, CC-BY-SA-4.0, CC-BY-NC-4.0 and so on). These are written for content such as docs, data and art, not code; the dossier says what each variant adds (no commercial use, no changed versions, or share alike). CC0-1.0 is a public-domain dedication and counts as Permissive. Other standard means a real SPDX license that is not in one of the groups.",
+      ),
+      msg(
+        "Custom means the repo has a license file that GitHub could not match to a standard license (GitHub reports this as NOASSERTION, with the name Other). Bun and Node.js read this way. It can be the project's own terms, several licenses in one file, or a standard license with extra text. When a dossier is opened, Omnivarus reads that file and looks for the title or fixed sentences of about 30 standard licenses (Creative Commons, GPL family, Apache, MIT, BSD, MPL, BUSL and others). If it finds one, the dossier says the file matches that license's wording and uses its tier; if it finds several, it lists them. What this does not check: whether extra terms were added, whether the wording was edited, or licenses it has no pattern for. Screener, Compare and the home page keep showing GitHub's own answer (Custom). Read the file itself before reusing the code.",
+      ),
+      msg("Unspecified means no license file was found."),
+      msg(
+        "Hourly readings refresh stars and forks only. The license is rechecked against GitHub when a dossier is opened: once a day, or at most once an hour while it reads as missing or unrecognised.",
+      ),
     ],
   },
   {
     id: "moved-repos",
-    title: "Moved and renamed repos",
+    title: msg("Moved and renamed repos"),
     body: [
-      "GitHub keeps a repository's identity when it is renamed or moved to another owner (React moved from facebook/react to react/react). Omnivarus tracks repos by that identity, not by name. Each hourly reading asks GitHub for the current name; when it has changed, the stored name is updated and the old one is kept as an earlier name. Readings, snapshots, calls and the scanner report stay with the repo.",
-      "After that, the old dossier address forwards to the new one, the dossier says what the repo was formerly called, a scanner link with the old name opens the same report, and a watchlist entry saved under the old name is switched to the new name (on your device when signed out, in your account when signed in). Community votes and the discussion room move with it.",
-      "What this does not do: a rename is only noticed when GitHub reports it at the next reading or when someone opens the old name, so it can take up to an hour. If the old name is later reused on GitHub by a different repository, the name leads to that new repository. Entries in the Called it log keep the name the repo had when the call was made.",
+      msg(
+        "GitHub keeps a repository's identity when it is renamed or moved to another owner (React moved from facebook/react to react/react). Omnivarus tracks repos by that identity, not by name. Each hourly reading asks GitHub for the current name; when it has changed, the stored name is updated and the old one is kept as an earlier name. Readings, snapshots, calls and the scanner report stay with the repo.",
+      ),
+      msg(
+        "After that, the old dossier address forwards to the new one, the dossier says what the repo was formerly called, a scanner link with the old name opens the same report, and a watchlist entry saved under the old name is switched to the new name (on your device when signed out, in your account when signed in). Community votes and the discussion room move with it.",
+      ),
+      msg(
+        "What this does not do: a rename is only noticed when GitHub reports it at the next reading or when someone opens the old name, so it can take up to an hour. If the old name is later reused on GitHub by a different repository, the name leads to that new repository. Entries in the Called it log keep the name the repo had when the call was made.",
+      ),
     ],
   },
   {
     id: "dossier",
-    title: "Repo dossier readings",
+    title: msg("Repo dossier readings"),
     body: [
-      "Commits and maintainer concentration come from up to 100 of the latest default-branch commits in the last 90 days, so busy projects are a partial sample and bots are included. A commit whose email isn't tied to any GitHub account shows as Unlinked email (GitHub files these under a placeholder named invalid-email-address); it is not a person or an account, and it never counts as a builder on a team. Star integrity counts three corroborating signals: a measured 24-hour star gain, at least one commit in 7 days, and a fork-to-star ratio of 2% or more. A low count is not evidence of manipulation.",
-      "The heartbeat rule flags measured star growth of 10% over 7 days or 5% over 24 hours when nothing has been pushed for 90 days. Setup time, quick-launch commands and root checks are read from the files at the top of the repository; they are estimates, not tested installs, and subfolders are not scanned. Details refresh at most once a day.",
-      "The anomaly radar raises review indicators, never verdicts: under 0.5% forks at 5,000+ stars; a measured 24-hour climb of 25% or more at 1,000+ stars; the heartbeat rule; 200+ stars in a day with no commits in a week; forks outgrowing stars by 50 or more in a day; and 5,000+ stars within 14 days of creation. Growth rules only use measured windows.",
+      msg(
+        "Commits and maintainer concentration come from up to 100 of the latest default-branch commits in the last 90 days, so busy projects are a partial sample and bots are included. A commit whose email isn't tied to any GitHub account shows as Unlinked email (GitHub files these under a placeholder named invalid-email-address); it is not a person or an account, and it never counts as a builder on a team. Star integrity counts three corroborating signals: a measured 24-hour star gain, at least one commit in 7 days, and a fork-to-star ratio of 2% or more. A low count is not evidence of manipulation.",
+      ),
+      msg(
+        "The heartbeat rule flags measured star growth of 10% over 7 days or 5% over 24 hours when nothing has been pushed for 90 days. Setup time, quick-launch commands and root checks are read from the files at the top of the repository; they are estimates, not tested installs, and subfolders are not scanned. Details refresh at most once a day.",
+      ),
+      msg(
+        "The anomaly radar raises review indicators, never verdicts: under 0.5% forks at 5,000+ stars; a measured 24-hour climb of 25% or more at 1,000+ stars; the heartbeat rule; 200+ stars in a day with no commits in a week; forks outgrowing stars by 50 or more in a day; and 5,000+ stars within 14 days of creation. Growth rules only use measured windows.",
+      ),
     ],
   },
   {
     id: "post-quantum",
-    title: "Post-quantum scanner",
-    formula:
+    title: msg("Post-quantum scanner"),
+    formula: msg(
       "score = 100 − 20·vulnerable families − 5·classical libraries (max 20) + 25·ML-KEM + 25·ML-DSA + 10·PQC libraries (max 20)",
+    ),
     body: [
-      "A scan searches GitHub's code index for three quantum-vulnerable families (RSA, ECDSA / ECDH, Curve25519) and two post-quantum ones (ML-KEM / Kyber, ML-DSA / Dilithium), one algorithm name at a time, then matches the repository's dependency list against a list of known crypto libraries. The score is clamped to 0–100: 80 and above reads PQC-ready, 55 and above In transition, below that Not ready. With no public-key cryptography found there is no score.",
-      "No post-quantum evidence, no ready grade: when a scan finds neither ML-KEM nor ML-DSA in the code and no post-quantum library among the dependencies, the score is capped at 50, so it reads Not ready however little classical cryptography was found. Stored reports are graded with the current rule each time they are shown, so an older report follows it too. PQC-ready also needs broad post-quantum use: when ML-KEM or ML-DSA is named in fewer than 3 files and no post-quantum library is a dependency, or when more files name classical algorithms than post-quantum ones, the score is capped at 79 (In transition). So one file naming ML-KEM no longer makes a repo read ready, and neither does a little post-quantum code next to a lot of RSA. The report says which cap applied. Matching is still by name, so even an uncapped score is triage, not proof; the evidence ladder on the report shows how strong that evidence is.",
-      "Other risks come from the repository's published security advisories, the OSV database for pinned dependency versions (up to 500), the presence of a security policy and the date of the last push. Matching is by name: tests, comments and documentation count as hits, vendored code and indirect use can be missed, and GitHub only indexes the default branch. It is a triage aid, not an audit. A report stays on file until the repository is scanned again, so it can be days or weeks old; each report shows when it was made and how long ago, and is marked once it is older than 24 hours. A signed-in visitor can rescan a repository once its report is 24 hours old. Only the libraries on the Q-Day leaderboard are rescanned automatically. Scans are spaced out to stay within GitHub's search allowance.",
-      "The scanner page guides you through four steps: pick a repo, scan it, read the report and share it. The example repos are only links; nothing is scanned until a signed-in visitor presses Run scan. The progress bar counts real seconds against the usual ten and never invents stages. A shared link always opens the latest report for that repository, so it can change after a rescan.",
+      msg(
+        "A scan searches GitHub's code index for three quantum-vulnerable families (RSA, ECDSA / ECDH, Curve25519) and two post-quantum ones (ML-KEM / Kyber, ML-DSA / Dilithium), one algorithm name at a time, then matches the repository's dependency list against a list of known crypto libraries. The score is clamped to 0–100: 80 and above reads PQC-ready, 55 and above In transition, below that Not ready. With no public-key cryptography found there is no score.",
+      ),
+      msg(
+        "No post-quantum evidence, no ready grade: when a scan finds neither ML-KEM nor ML-DSA in the code and no post-quantum library among the dependencies, the score is capped at 50, so it reads Not ready however little classical cryptography was found. Stored reports are graded with the current rule each time they are shown, so an older report follows it too. PQC-ready also needs broad post-quantum use: when ML-KEM or ML-DSA is named in fewer than 3 files and no post-quantum library is a dependency, or when more files name classical algorithms than post-quantum ones, the score is capped at 79 (In transition). So one file naming ML-KEM no longer makes a repo read ready, and neither does a little post-quantum code next to a lot of RSA. The report says which cap applied. Matching is still by name, so even an uncapped score is triage, not proof; the evidence ladder on the report shows how strong that evidence is.",
+      ),
+      msg(
+        "Other risks come from the repository's published security advisories, the OSV database for pinned dependency versions (up to 500), the presence of a security policy and the date of the last push. Matching is by name: tests, comments and documentation count as hits, vendored code and indirect use can be missed, and GitHub only indexes the default branch. It is a triage aid, not an audit. A report stays on file until the repository is scanned again, so it can be days or weeks old; each report shows when it was made and how long ago, and is marked once it is older than 24 hours. A signed-in visitor can rescan a repository once its report is 24 hours old. Only the libraries on the Q-Day leaderboard are rescanned automatically. Scans are spaced out to stay within GitHub's search allowance.",
+      ),
+      msg(
+        "The scanner page guides you through four steps: pick a repo, scan it, read the report and share it. The example repos are only links; nothing is scanned until a signed-in visitor presses Run scan. The progress bar counts real seconds against the usual ten and never invents stages. A shared link always opens the latest report for that repository, so it can change after a rescan.",
+      ),
     ],
   },
   {
     id: "our-own-encryption",
-    title: "Is Omnivarus itself post-quantum safe?",
+    title: msg("Is Omnivarus itself post-quantum safe?"),
     body: [
-      "Partly — and that is the honest answer for almost every site today. The connection between your browser and Omnivarus was checked on 14 December 2026 and negotiates TLS 1.3 with the hybrid X25519 + ML-KEM-768 key exchange when your browser supports it (current Chrome, Edge, Firefox and Safari do). That protects what you send and read here against the “record now, decrypt later” risk.",
-      "What is not post-quantum yet: the certificate that proves the site is really Omnivarus is still signed with elliptic-curve keys, as public certificate authorities do not issue ML-DSA certificates yet. Checked on 19 December 2026, both the site certificate and the Google Trust Services intermediate above it (WE1) use P-256 keys. Chrome's rule for 15 March 2027 (see What changed in December 2026) covers P-256 CA keys like that intermediate. Certificates are issued and renewed by the hosting provider, not by Omnivarus, and Omnivarus plans to recheck the chain in February 2027.",
-      "Omnivarus stores no secrets worth harvesting: no payment data, no private repository contents. A watchlist and public discussion posts are the most personal things kept.",
+      msg(
+        "Partly — and that is the honest answer for almost every site today. The connection between your browser and Omnivarus was checked on 14 December 2026 and negotiates TLS 1.3 with the hybrid X25519 + ML-KEM-768 key exchange when your browser supports it (current Chrome, Edge, Firefox and Safari do). That protects what you send and read here against the “record now, decrypt later” risk.",
+      ),
+      msg(
+        "What is not post-quantum yet: the certificate that proves the site is really Omnivarus is still signed with elliptic-curve keys, as public certificate authorities do not issue ML-DSA certificates yet. Checked on 19 December 2026, both the site certificate and the Google Trust Services intermediate above it (WE1) use P-256 keys. Chrome's rule for 15 March 2027 (see What changed in December 2026) covers P-256 CA keys like that intermediate. Certificates are issued and renewed by the hosting provider, not by Omnivarus, and Omnivarus plans to recheck the chain in February 2027.",
+      ),
+      msg(
+        "Omnivarus stores no secrets worth harvesting: no payment data, no private repository contents. A watchlist and public discussion posts are the most personal things kept.",
+      ),
     ],
   },
   {
     id: "community",
-    title: "Community",
+    title: msg("Community"),
     body: [
-      "Every repository has a discussion and every sector has a room. Anyone can read; posting needs a sign-in, and you can delete your own posts. A post shows the name and picture from your Google or Lovable sign-in, taken from the sign-in record itself, which can't be edited inside Omnivarus. If that record has no name, you show as Member plus a short code; your email address is never used. Pictures are shown only from Google's or GitHub's image hosts. To keep rooms readable, each member can post 5 times a minute and 30 times a day. Community signals (Boost, Used in prod, Side project, Great docs, Setup friction) are self-reported by signed-in visitors — one per repository and kind per day, ten a day — and are shown as 7-day totals. They are opinions, never mixed into momentum.",
-      "Watch counts and signal totals: Omnivarus reports two public totals per repository. The watch count is the number of signed-in members who have that repo on their watchlist; watchlists saved on a device while signed out stay on that device and are never counted, so the real number of people watching is higher. Signal totals are 7-day counts for each of the five community signals. Both are totals only: nobody can see who watched or voted. They are display numbers and never feed Early Signal, Called it or the Breakout label.",
-      "On the Screener, every row and card shows Watched by N, up to two signal chips (the signals with the most votes in the last 7 days; signals with no votes are left out) and a Vote button that opens the five signals with their totals. Voting needs a sign-in; reading the totals does not. The Most watched sort orders the list by the watch count, then by momentum, and works with every filter. It is only a sort order: it does not move a repo in any other list. What it leaves out: a low or zero count does not mean nobody is watching, because signed-out watchlists are never counted, and a few votes can put a chip on a repo, so read the number beside it.",
-      "The Community page shows a live pulse: posts, people posting and active rooms in the last 24 hours, the busiest rooms and when each sector room last had a post. These are counted in your browser from the latest 200 posts, so on a busy day they can undercount. A post can be up to 1,000 characters, and deleting your own post asks you to confirm first.",
+      msg(
+        "Every repository has a discussion and every sector has a room. Anyone can read; posting needs a sign-in, and you can delete your own posts. A post shows the name and picture from your Google or Lovable sign-in, taken from the sign-in record itself, which can't be edited inside Omnivarus. If that record has no name, you show as Member plus a short code; your email address is never used. Pictures are shown only from Google's or GitHub's image hosts. To keep rooms readable, each member can post 5 times a minute and 30 times a day. Community signals (Boost, Used in prod, Side project, Great docs, Setup friction) are self-reported by signed-in visitors — one per repository and kind per day, ten a day — and are shown as 7-day totals. They are opinions, never mixed into momentum.",
+      ),
+      msg(
+        "Watch counts and signal totals: Omnivarus reports two public totals per repository. The watch count is the number of signed-in members who have that repo on their watchlist; watchlists saved on a device while signed out stay on that device and are never counted, so the real number of people watching is higher. Signal totals are 7-day counts for each of the five community signals. Both are totals only: nobody can see who watched or voted. They are display numbers and never feed Early Signal, Called it or the Breakout label.",
+      ),
+      msg(
+        "On the Screener, every row and card shows Watched by N, up to two signal chips (the signals with the most votes in the last 7 days; signals with no votes are left out) and a Vote button that opens the five signals with their totals. Voting needs a sign-in; reading the totals does not. The Most watched sort orders the list by the watch count, then by momentum, and works with every filter. It is only a sort order: it does not move a repo in any other list. What it leaves out: a low or zero count does not mean nobody is watching, because signed-out watchlists are never counted, and a few votes can put a chip on a repo, so read the number beside it.",
+      ),
+      msg(
+        "The Community page shows a live pulse: posts, people posting and active rooms in the last 24 hours, the busiest rooms and when each sector room last had a post. These are counted in your browser from the latest 200 posts, so on a busy day they can undercount. A post can be up to 1,000 characters, and deleting your own post asks you to confirm first.",
+      ),
     ],
   },
   {
     id: "disclosure",
-    title: "Security disclosure rule and malware guard",
+    title: msg("Security disclosure rule and malware guard"),
     body: [
-      'Disclosure rule: public pages show only a grade or a category for security findings, for example "Q-Day readiness 45" or "2 known-vulnerable dependencies". They never show file paths, exploit details, advisory text, affected package names or secrets, and Omnivarus does not store them. Full findings will later be visible only to verified repo owners. Secrets are never shown to anyone. Malware flags stay public, because they protect the people about to download something.',
-      "The malware guard is described in its own section below.",
+      'Disclosure rule: public pages show only a grade or a category for security findings, for example msg("Q-Day readiness 45") or msg("2 known-vulnerable dependencies"). They never show file paths, exploit details, advisory text, affected package names or secrets, and Omnivarus does not store them. Full findings will later be visible only to verified repo owners. Secrets are never shown to anyone. Malware flags stay public, because they protect the people about to download something.',
+      msg("The malware guard is described in its own section below."),
     ],
   },
   {
     id: "malware-guard",
-    title: "Malware guard: what it checks and what it doesn't",
+    title: msg("Malware guard: what it checks and what it doesn't"),
     body: [
       'The malware guard checks content and activity, never the country, language or name of a repo or its owner. It does not read or run the source code. Wording checks read the description, topics and README for offers of cracked software and key generators, game cheats, paid features for free, stealer or remote-access malware, and password-protected archive downloads; text that is clearly about detecting or analysing malware is left alone. Standard key-generation commands are exempt from the "keygen" wording: ssh-keygen, openssl genrsa / genpkey / ecparam / req, gpg --gen-key and --full-generate-key, age-keygen, wg genkey, keytool -genkeypair, puttygen and similarly named key tools (for example jwt-keygen or step-keygen).',
-      "File checks look at the top level of near-empty repos (8 entries or fewer) for program files and installers (.exe, .scr, .msi), launcher scripts with no source (.bat, .cmd, .ps1, .vbs), archives, and pre-minified or obfuscated-looking scripts; Omnivarus cannot verify signatures and does not open the files. The activity check fires on 50 or more stars in a day on an owner account under 30 days old with 3 or fewer commits. The list check fires when a scan finds a dependency in the OSV malicious-packages list.",
-      'Needs review: when README wording is the only check that fired and the repo is established, the repo is not flagged or hidden. It stays in every list and its dossier shows a "Needs review" notice instead. Established means all three: the owner account is at least a year old; there is a real history (more than 3 commits in the last 90 days, or the repo itself is at least a year old); and there is no program file or archive at the top level. Wording in the description or topics, a file check, the activity check or a malicious dependency always flags, established or not.',
-      'A flagged repo is left out of the home page, the radar, sector tops and sector counts, builder pages and builder rankings, the builder graph, Compare suggestions, Called it and Early Signal, and the screener hides it unless you untick "Hide flagged repos". Its dossier shows a warning naming each check that fired. Wording in descriptions and topics is checked hourly for every repo; files, README and activity are checked when a dossier is opened, at most once a day. Every time a flag is set, cleared or changed to Needs review, the change and its reason are logged for admins.',
-      "Anyone signed in can report a repo; reports are reviewed by hand by an admin and do not flag a repo on their own. This is a warning system, not a guarantee: a flag is not proof of malware, checks can be wrong in both directions, and a repo with no flag is not proven safe.",
+      msg(
+        "File checks look at the top level of near-empty repos (8 entries or fewer) for program files and installers (.exe, .scr, .msi), launcher scripts with no source (.bat, .cmd, .ps1, .vbs), archives, and pre-minified or obfuscated-looking scripts; Omnivarus cannot verify signatures and does not open the files. The activity check fires on 50 or more stars in a day on an owner account under 30 days old with 3 or fewer commits. The list check fires when a scan finds a dependency in the OSV malicious-packages list.",
+      ),
+      'Needs review: when README wording is the only check that fired and the repo is established, the repo is not flagged or hidden. It stays in every list and its dossier shows a msg("Needs review") notice instead. Established means all three: the owner account is at least a year old; there is a real history (more than 3 commits in the last 90 days, or the repo itself is at least a year old); and there is no program file or archive at the top level. Wording in the description or topics, a file check, the activity check or a malicious dependency always flags, established or not.',
+      'A flagged repo is left out of the home page, the radar, sector tops and sector counts, builder pages and builder rankings, the builder graph, Compare suggestions, Called it and Early Signal, and the screener hides it unless you untick msg("Hide flagged repos"). Its dossier shows a warning naming each check that fired. Wording in descriptions and topics is checked hourly for every repo; files, README and activity are checked when a dossier is opened, at most once a day. Every time a flag is set, cleared or changed to Needs review, the change and its reason are logged for admins.',
+      msg(
+        "Anyone signed in can report a repo; reports are reviewed by hand by an admin and do not flag a repo on their own. This is a warning system, not a guarantee: a flag is not proof of malware, checks can be wrong in both directions, and a repo with no flag is not proven safe.",
+      ),
     ],
   },
   {
     id: "adult-content",
-    title: "Adult-content filter",
+    title: msg("Adult-content filter"),
     body: [
-      'Lists hide repos about adult content by default: the home page, the screener, sector tops, Early Signal, Hacker News mentions, new discoveries, dossier alternatives and builder pages. Untick "Hide adult content" in the Screener or on Builders to see them. A dossier opened by its address still shows. Called it keeps every call, including any made for an adult repo, because calls are never edited or removed.',
-      'The filter is rule-based, like the malware guard, and never reads code. It matches adult words in a repo\'s name or description (such as porn, hentai, NSFW, nudity, OnlyFans, "for adults" in English, French or Spanish, or promo wording like "hot AI photos" or "uncensored for 18+", age gates written as a promise like "18+ only" or "18+. Try it", doujinshi, hanime, ecchi and lewd, and links to known adult promo sites) and exact GitHub topics such as nsfw, hentai, adult-content, uncensored-ai-image-video-generator, hentai2read and ai-futa-generator. A repo that is only about uncensored text models stays listed. A version number like "Node 18+" never counts as an age gate. GitHub topics are read up to GitHub\'s limit of 20, so tags at the end of a long list count too. Words that only contain a term, like Sussex, don\'t match. Repos about blocking or detecting adult content, such as porn-filter hosts lists and NSFW detectors, stay listed.',
-      "It is a filter, not a safety or content rating. It can miss adult repos that use other words, and it can hide a repo that only mentions one of the terms.",
+      'Lists hide repos about adult content by default: the home page, the screener, sector tops, Early Signal, Hacker News mentions, new discoveries, dossier alternatives and builder pages. Untick msg("Hide adult content") in the Screener or on Builders to see them. A dossier opened by its address still shows. Called it keeps every call, including any made for an adult repo, because calls are never edited or removed.',
+      'The filter is rule-based, like the malware guard, and never reads code. It matches adult words in a repo\'s name or description (such as porn, hentai, NSFW, nudity, OnlyFans, msg("for adults") in English, French or Spanish, or promo wording like msg("hot AI photos") or msg("uncensored for 18+"), age gates written as a promise like "18+ only" or msg("18+. Try it"), doujinshi, hanime, ecchi and lewd, and links to known adult promo sites) and exact GitHub topics such as nsfw, hentai, adult-content, uncensored-ai-image-video-generator, hentai2read and ai-futa-generator. A repo that is only about uncensored text models stays listed. A version number like "Node 18+" never counts as an age gate. GitHub topics are read up to GitHub\'s limit of 20, so tags at the end of a long list count too. Words that only contain a term, like Sussex, don\'t match. Repos about blocking or detecting adult content, such as porn-filter hosts lists and NSFW detectors, stay listed.',
+      msg(
+        "It is a filter, not a safety or content rating. It can miss adult repos that use other words, and it can hide a repo that only mentions one of the terms.",
+      ),
     ],
   },
   {
     id: "warming",
-    title: "Warming up and ≈ estimates",
+    title: msg("Warming up and ≈ estimates"),
     body: [
-      'Omnivarus only calls a number measured when it took the readings itself. "Warming up" means there are not enough readings yet: a 24-hour window needs a reading at least a day old, the Early Signal needs 7 days, and hit rates need calls that are 7 or 30 days old. A warming number is never shown as 0 or 0%.',
-      "A ≈ prefix marks an estimate worked out from a repo's lifetime star rate. It is not observed growth. Estimates never earn a Breakout label, never count as Cooling and are replaced by the measured value as soon as one exists. In the screener, in both list and grid view, windows that are not measured yet read “warming” instead of showing the estimate.",
+      'Omnivarus only calls a number measured when it took the readings itself. msg("Warming up") means there are not enough readings yet: a 24-hour window needs a reading at least a day old, the Early Signal needs 7 days, and hit rates need calls that are 7 or 30 days old. A warming number is never shown as 0 or 0%.',
+      msg(
+        "A ≈ prefix marks an estimate worked out from a repo's lifetime star rate. It is not observed growth. Estimates never earn a Breakout label, never count as Cooling and are replaced by the measured value as soon as one exists. In the screener, in both list and grid view, windows that are not measured yet read “warming” instead of showing the estimate.",
+      ),
     ],
   },
   {
     id: "roadmap",
-    title: "Roadmap and community requests",
+    title: msg("Roadmap and community requests"),
     body: [
-      "The Roadmap page has three parts. The main roadmap lists what Omnivarus is building by phase, each item marked Shipped, In progress or Planned. The future roadmap lists ideas that would need funding and a team; they are ideas, not promises, and none has a date. Community requested lists features suggested by signed-in visitors. Anyone signed in can upvote a roadmap item or a request; pages show vote totals only, never who voted or who suggested something.",
-      "Every suggestion is checked automatically before it is saved. The check is plain rule-based matching on keywords and shared words; no AI reads it. If it matches something already on a roadmap, you are shown that item and can upvote it instead. If it shares 60% or more of its words with an existing request, your suggestion becomes an upvote on that one. It is blocked, with the reason shown, if it is empty, too short, only links, has more than 2 links, repeats something you already sent that day, is your fourth suggestion in a day, or breaks a house rule: no paid rankings or paid call placement, no removing or hiding malware flags, no exposing security details or secrets, nothing that targets a country or a group of people.",
-      "A suggestion that passes is shown publicly at once only if your account is at least 7 days old and has had no rejected posts. Otherwise it waits for an admin, and until then only you can see it. Admins can approve, reject, remove or mark any request Planned or Shipped, and every automatic decision and admin change is logged with its reason for admins. What the check does not do: it cannot understand meaning, so it can miss a duplicate worded very differently or wrongly match one that only shares words, which is why admins can always overrule it. A request being listed, upvoted or marked Planned is not a promise that it will be built.",
+      msg(
+        "The Roadmap page has three parts. The main roadmap lists what Omnivarus is building by phase, each item marked Shipped, In progress or Planned. The future roadmap lists ideas that would need funding and a team; they are ideas, not promises, and none has a date. Community requested lists features suggested by signed-in visitors. Anyone signed in can upvote a roadmap item or a request; pages show vote totals only, never who voted or who suggested something.",
+      ),
+      msg(
+        "Every suggestion is checked automatically before it is saved. The check is plain rule-based matching on keywords and shared words; no AI reads it. If it matches something already on a roadmap, you are shown that item and can upvote it instead. If it shares 60% or more of its words with an existing request, your suggestion becomes an upvote on that one. It is blocked, with the reason shown, if it is empty, too short, only links, has more than 2 links, repeats something you already sent that day, is your fourth suggestion in a day, or breaks a house rule: no paid rankings or paid call placement, no removing or hiding malware flags, no exposing security details or secrets, nothing that targets a country or a group of people.",
+      ),
+      msg(
+        "A suggestion that passes is shown publicly at once only if your account is at least 7 days old and has had no rejected posts. Otherwise it waits for an admin, and until then only you can see it. Admins can approve, reject, remove or mark any request Planned or Shipped, and every automatic decision and admin change is logged with its reason for admins. What the check does not do: it cannot understand meaning, so it can miss a duplicate worded very differently or wrongly match one that only shares words, which is why admins can always overrule it. A request being listed, upvoted or marked Planned is not a promise that it will be built.",
+      ),
     ],
   },
   {
     id: "shortcuts",
-    title: "Keyboard shortcuts and hover previews",
+    title: msg("Keyboard shortcuts and hover previews"),
     body: [
-      "On a keyboard, / opens search and ? opens quick answers. Press g, then a letter, to jump to a page: h Home, s Screener, c Called it, b Builders, w Watchlist, x Compare, q Q-Day, r Roadmap, m Method. Shortcuts pause while you type in a box or while a pop-up is open.",
-      "With a mouse, resting on a repository name in a list shows a preview with its description, stars, forks, 24-hour growth, momentum, language, license, last push and topics. The preview only repeats what Omnivarus has already stored for the list; it makes no new request, a 24-hour figure that is not measured yet reads warming, and it does not appear on touch screens, where tapping opens the dossier.",
+      msg(
+        "On a keyboard, / opens search and ? opens quick answers. Press g, then a letter, to jump to a page: h Home, s Screener, c Called it, b Builders, w Watchlist, x Compare, q Q-Day, r Roadmap, m Method. Shortcuts pause while you type in a box or while a pop-up is open.",
+      ),
+      msg(
+        "With a mouse, resting on a repository name in a list shows a preview with its description, stars, forks, 24-hour growth, momentum, language, license, last push and topics. The preview only repeats what Omnivarus has already stored for the list; it makes no new request, a 24-hour figure that is not measured yet reads warming, and it does not appear on touch screens, where tapping opens the dossier.",
+      ),
     ],
   },
   {
     id: "share-images",
-    title: "Link previews when you share",
+    title: msg("Link previews when you share"),
     body: [
-      "When you paste a dossier or the Called it page into Discord, X, WhatsApp, Slack or a similar app, it shows a picture of the page. A dossier picture shows the repository name, its description and four stored numbers: momentum, stars, 24-hour star growth and language. Called it shows the number of calls logged and the 7-day and 30-day hit rates. Compare has its own Download image button.",
-      "The pictures are drawn from the readings Omnivarus already has; making one never starts a new GitHub lookup. A repo with no measured growth reads Warming up instead of an estimate, a 24-hour figure that is not measured yet reads Not yet, and a hit rate reads Pending until a call has been graded. A repo that isn't tracked, or is hidden by the malware guard or the adult filter, gets a plain card with only its name. Apps keep their own copy of a preview, so a picture you shared earlier can show older numbers than the page does now. Characters outside basic Latin (such as emoji or Chinese text in a description) are left out of the picture.",
+      msg(
+        "When you paste a dossier or the Called it page into Discord, X, WhatsApp, Slack or a similar app, it shows a picture of the page. A dossier picture shows the repository name, its description and four stored numbers: momentum, stars, 24-hour star growth and language. Called it shows the number of calls logged and the 7-day and 30-day hit rates. Compare has its own Download image button.",
+      ),
+      msg(
+        "The pictures are drawn from the readings Omnivarus already has; making one never starts a new GitHub lookup. A repo with no measured growth reads Warming up instead of an estimate, a 24-hour figure that is not measured yet reads Not yet, and a hit rate reads Pending until a call has been graded. A repo that isn't tracked, or is hidden by the malware guard or the adult filter, gets a plain card with only its name. Apps keep their own copy of a preview, so a picture you shared earlier can show older numbers than the page does now. Characters outside basic Latin (such as emoji or Chinese text in a description) are left out of the picture.",
+      ),
     ],
   },
   {
     id: "translate",
-    title: "Translate on a dossier",
+    title: msg("Languages and translation"),
     body: [
-      "A repository's description and its \"What it is\" summary each have a Translate button. It translates into your browser's first language.",
-      "Where the browser has built-in language detection and on-device translation (recent Chrome and Edge on desktop, at the time of writing), the text is translated inside your browser. Omnivarus's servers are not involved and nothing is sent anywhere, though the browser may download a language pack the first time. If the browser reads the text as already being in your language, it says so and does nothing.",
-      "In every other browser, or for a language pair the browser cannot handle, the button shows a link to Google Translate instead. Opening that link sends the text to Google, under Google's own terms; nothing is sent unless you open it. Text over 1,500 characters is cut for the link.",
-      "What it does not do: translations are machine-made and can be wrong, they are not saved, and only these two pieces of text are covered. Menus, labels, READMEs and discussions are not translated; a multilingual site is a separate idea on the Roadmap.",
+      msg(
+        "Translations are in progress and not finished yet. The language menu in the header switches pages into one of 12 languages in one click, and text not translated yet shows in English: English, French, Spanish, Portuguese, German, Chinese, Japanese, Korean, Hindi, Arabic, Russian and Afrikaans. The page changes in place without reloading, Arabic reads right to left, and your choice is kept in one small cookie (omv_lang) so every later page arrives in your language. The Cookie policy describes it.",
+      ),
+      msg(
+        "These translations are made by machine from the English and checked automatically, not by a translator, so some wording will be clumsy. Where a translation is missing or failed its checks, the English shows instead. This first wave covers the header and footer, home page, Screener, dossiers, Builders, Compare, Called it, the Q-Day pages and the scanner; Docs, the FAQ, the glossary, the Roadmap, the changelog and the legal pages are ready for translation and still show in English until their translations are made. A translated legal page says at the top that the English version applies if the two differ. Repo names, code, commands, descriptions, READMEs and posts are never translated by the menu. Dates and relative times such as 5 minutes ago follow your language.",
+      ),
+      msg(
+        "For any other language, More languages opens the current page through Google Translate. That sends the page to Google under Google's own terms, and on that copy sign-in and live updates may not work. The English Terms of Service and Privacy policy are the ones that count; a translation of them is only a help.",
+      ),
+      msg(
+        "A repository's description and its \"What it is\" summary each have a Translate button. It translates into your browser's first language.",
+      ),
+      msg(
+        "Where the browser has built-in language detection and on-device translation (recent Chrome and Edge on desktop, at the time of writing), the text is translated inside your browser. Omnivarus's servers are not involved and nothing is sent anywhere, though the browser may download a language pack the first time. If the browser reads the text as already being in your language, it says so and does nothing.",
+      ),
+      msg(
+        "In every other browser, or for a language pair the browser cannot handle, the button shows a link to Google Translate instead. Opening that link sends the text to Google, under Google's own terms; nothing is sent unless you open it. Text over 1,500 characters is cut for the link.",
+      ),
+      msg(
+        "What it does not do: translations are machine-made and can be wrong, they are not saved, and only these two pieces of text are covered. READMEs and discussions are not translated.",
+      ),
     ],
   },
   {
     id: "faq",
-    title: "Quick answers",
+    title: msg("Quick answers"),
     body: [],
     faq: FAQ.map((e) => [e.q, e.a]),
   },
   {
     id: "limitations",
-    title: "Limitations",
+    title: msg("Limitations"),
     body: [
-      "Stars can be bought or botted; the malware guard catches only the narrow spike pattern described above. A repository is refreshed when its sector comes around, so short windows can lag by up to an hour. Sector assignment follows the search that first found the repository. A missing license declaration is not permission to reuse code, and dependencies may carry separate terms.",
-      "Omnivarus is independent and not affiliated with or endorsed by GitHub.",
+      msg(
+        "Stars can be bought or botted; the malware guard catches only the narrow spike pattern described above. A repository is refreshed when its sector comes around, so short windows can lag by up to an hour. Sector assignment follows the search that first found the repository. A missing license declaration is not permission to reuse code, and dependencies may carry separate terms.",
+      ),
+      msg("Omnivarus is independent and not affiliated with or endorsed by GitHub."),
     ],
   },
   {
     id: "called-it",
-    title: "Called it: the track record",
+    title: msg("Called it: the track record"),
     body: [
-      "When a repo reaches an Early Signal score of 70 with confidence 60 or more, and has 7 days of readings, Omnivarus logs a dated call. Seven and thirty days later it records what happened.",
-      "A call is a hit when stars grew at least 10% in 7 days or 25% in 30 days. Calls are never edited or removed, so misses stay visible next to hits.",
+      msg(
+        "When a repo reaches an Early Signal score of 70 with confidence 60 or more, and has 7 days of readings, Omnivarus logs a dated call. Seven and thirty days later it records what happened.",
+      ),
+      msg(
+        "A call is a hit when stars grew at least 10% in 7 days or 25% in 30 days. Calls are never edited or removed, so misses stay visible next to hits.",
+      ),
     ],
   },
   {
     id: "calls-proof",
-    title: "Tamper-proof calls: the daily fingerprint",
+    title: msg("Tamper-proof calls: the daily fingerprint"),
     body: [
-      "Once a day, between 01:00 and 02:00 UTC, Omnivarus publishes a fingerprint of every call to the calls-ledger branch of its public GitHub repository, trippydevsolo-lgtm/omnivarus. Each day gets one new file, ledger/YYYY-MM-DD.json, and earlier files are never edited or replaced. GitHub's commit history shows when each file was added, so the record sits outside this site.",
-      "A fingerprint is a SHA-256 hash. Each call gets up to three. The call fingerprint covers everything fixed when the call is made: join with | the text v1, the call id, the repo id, the repo name, the call time as Unix milliseconds, the score, the confidence, stars at call, forks at call, and the reasons as JSON with keys sorted and no spaces. The 7-day and 30-day result fingerprints cover v1, the call id, 7d or 30d, the star count recorded and the time it was recorded as Unix milliseconds; they are empty until that result exists. The file also carries one fingerprint for the whole list (each line is id:call:7-day:30-day, with - for an empty result, joined by line breaks) and the previous day's fingerprint, so the files form a chain.",
-      "To check: download the calls as they are now from omnivarus.dev/api/public/calls.json, recompute the fingerprints, and compare them with any earlier daily file. Every call in a file must still exist with the same call fingerprint, and a result that was published must not have changed; a result that was empty may be filled in later. The Check it now button on the Called it page does exactly this in your browser against the latest file, and contacts GitHub only when you press it.",
-      "What it does not prove. A call is first fingerprinted at the next daily run, so up to about a day passes in which a change would not show. It shows that calls were not changed after publication, not that a call was a good prediction or that the score behind it was right. It relies on GitHub's history: the repository owner could rewrite that branch, which anyone who kept a copy of an earlier file, or of the chain, would detect. A call disappears only when its repo turns private and is removed; the check then reports it as no longer listed.",
+      msg(
+        "Once a day, between 01:00 and 02:00 UTC, Omnivarus publishes a fingerprint of every call to the calls-ledger branch of its public GitHub repository, trippydevsolo-lgtm/omnivarus. Each day gets one new file, ledger/YYYY-MM-DD.json, and earlier files are never edited or replaced. GitHub's commit history shows when each file was added, so the record sits outside this site.",
+      ),
+      msg(
+        "A fingerprint is a SHA-256 hash. Each call gets up to three. The call fingerprint covers everything fixed when the call is made: join with | the text v1, the call id, the repo id, the repo name, the call time as Unix milliseconds, the score, the confidence, stars at call, forks at call, and the reasons as JSON with keys sorted and no spaces. The 7-day and 30-day result fingerprints cover v1, the call id, 7d or 30d, the star count recorded and the time it was recorded as Unix milliseconds; they are empty until that result exists. The file also carries one fingerprint for the whole list (each line is id:call:7-day:30-day, with - for an empty result, joined by line breaks) and the previous day's fingerprint, so the files form a chain.",
+      ),
+      msg(
+        "To check: download the calls as they are now from omnivarus.dev/api/public/calls.json, recompute the fingerprints, and compare them with any earlier daily file. Every call in a file must still exist with the same call fingerprint, and a result that was published must not have changed; a result that was empty may be filled in later. The Check it now button on the Called it page does exactly this in your browser against the latest file, and contacts GitHub only when you press it.",
+      ),
+      msg(
+        "What it does not prove. A call is first fingerprinted at the next daily run, so up to about a day passes in which a change would not show. It shows that calls were not changed after publication, not that a call was a good prediction or that the score behind it was right. It relies on GitHub's history: the repository owner could rewrite that branch, which anyone who kept a copy of an earlier file, or of the chain, would detect. A call disappears only when its repo turns private and is removed; the check then reports it as no longer listed.",
+      ),
+    ],
+  },
+  {
+    id: "badges",
+    title: msg("Badges, cards and widgets"),
+    body: [
+      msg(
+        "Every dossier has a Badges and embeds panel with three ways to show a repo elsewhere. A README badge (omnivarus.dev/api/public/badge/owner/name) shows one number: momentum (the default), 7-day growth, the signal label, or the Q-Day grade; add ?metric=growth, signal or qday to pick one and ?style=flat for square corners. A repo card (/api/public/card/owner/name) is a small picture with stars, 7-day growth, momentum, the Q-Day grade and a 7-day star line, for READMEs where scripts can't run; add ?theme=light for a light card. A widget (/api/public/embed/owner/name) is the same card as a small web page for an iframe on your own site or docs, with a link to the dossier.",
+      ),
+      msg(
+        "They are drawn from the readings Omnivarus already has stored, so loading one never calls GitHub, and they are kept for a few minutes before being drawn again. The same rules as the site apply: no measured growth reads Warming up instead of a number, a repo never scanned reads Not scanned, and a repo hidden by the malware rules shows its name only. The widget runs no scripts, sets no cookies and records nothing about who views it. Anyone can embed any tracked repo; a badge is not an endorsement of the repo, by us or by its owner.",
+      ),
+    ],
+  },
+  {
+    id: "api",
+    title: msg("Free public API"),
+    body: [
+      msg(
+        "A free, read-only JSON API with no key or sign-up. Start at omnivarus.dev/api/public/v1 for the list. /api/public/v1/repos/owner/name returns one tracked repo: stars, forks, when it was last read, 1-hour, 24-hour and 7-day growth each marked measured or not, momentum, the signal label, Early Signal and the Q-Day grade. /api/public/v1/signals returns the top of the radar: ?sort=momentum, early or stars, ?limit=1 to 100 (25 by default) and ?sector= a sector name. /api/public/v1/calls returns every call as stored, the same rows as /api/public/calls.json.",
+      ),
+      msg(
+        "Answers come from stored readings only, never a live GitHub lookup, and may be reused for up to five minutes (one minute for calls). Momentum is null until growth has been measured, a growth figure with measured: false is an estimate, and Early Signal says warming_up for a repo's first 7 days. The signals list leaves out adult and malware-flagged repos, like the Screener's default view; a single repo hidden by the malware rules returns 404. Fields may be added in version 1 but not renamed or removed; a breaking change gets /v2. Please cache what you fetch and keep to a few requests a minute. There is no uptime promise, and nothing here is financial or security advice.",
+      ),
     ],
   },
   {
     id: "maintenance",
-    title: "Maintenance banner",
+    title: msg("Maintenance banner"),
     body: [
-      "An admin can switch on a one-line notice that shows under the header on every page while the site is being worked on, with an optional message of up to 200 characters. Only admins can change it; the database enforces that, not the page.",
-      "The banner is only a notice. It does not close the site, pause readings, calls or the daily fingerprint, or change any number. Visitors see a change within about five minutes, and it stays on until an admin switches it off.",
+      msg(
+        "An admin can switch on a one-line notice that shows under the header on every page while the site is being worked on, with an optional message of up to 200 characters. Only admins can change it; the database enforces that, not the page.",
+      ),
+      msg(
+        "The banner is only a notice. It does not close the site, pause readings, calls or the daily fingerprint, or change any number. Visitors see a change within about five minutes, and it stays on until an admin switches it off.",
+      ),
     ],
   },
   {
     id: "compare",
-    title: "Compare",
+    title: msg("Compare"),
     body: [
-      "Compare takes up to four repos and shows them side by side: stars, growth, forks, commits, license, post-quantum reading, setup readiness, languages, community signals and Early Signal.",
-      "Verdicts are written by fixed rules from those numbers, not by an AI model. Speed verdicts and the chart stay warming up until there is a day of readings.",
+      msg(
+        "Compare takes up to four repos and shows them side by side: stars, growth, forks, commits, license, post-quantum reading, setup readiness, languages, community signals and Early Signal.",
+      ),
+      msg(
+        "Verdicts are written by fixed rules from those numbers, not by an AI model. Speed verdicts and the chart stay warming up until there is a day of readings.",
+      ),
     ],
   },
   {
     id: "builders",
-    title: "Builders, moves and the graph",
+    title: msg("Builders, moves and the graph"),
     body: [
-      "A builder profile shows their tracked repos, tracked stars, sectors, launches in the last 90 days, the other tracked repos they commit to, who they build with, and the hit rate of calls made on their repos.",
-      "A builder is rising when their newest repo gains stars at least 2× faster than the middle of their older tracked repos, at 3 or more stars a day, with at least two older repos to compare.",
-      "A builder move is flagged when someone with 1,000+ followers starts a repo under 30 days old, or makes their first commits to an existing repo within the last 14 days. Moves count toward that repo's Early Signal, in the notable-builders part.",
-      "The builder graph links builders to the repos they committed to in the last 90 days. Omnivarus reads commits for a few repos every hour, so the graph fills in over days.",
-      "Followers trending is a tab on the Builders page. It ranks builders by follows made on Omnivarus while signed in: new follows in the last 7 days first, then total follows. Only totals are shown, never who follows whom. A builder's GitHub follower count is a separate number, shown on their page and labelled GitHub followers.",
-      "The Builders page has a Table view and a Cards view (phones always show cards). A card's \"vs top 10%\" bar is that builder's combined momentum as a percent of the top-10% mark on the same list (the 90th percentile), capped at 100%, so the top 10% all show a full bar. Omnivarus uses that mark rather than #1 so one runaway repo can't shrink every other bar to nothing. It compares positions on this list only: it is not a quality score, and it moves every hour as readings change.",
-      "What the Builders lists leave out: the same repos the Screener hides by default. A repo flagged by the malware guard (#malware-guard) or matched by the adult-content filter (#adult-content) is not counted in a builder's repos, stars, momentum, top repo or top sector, and is left out of rising builders, builder moves, the builder graph and a builder's contributions and collaborators. A builder with no remaining repos drops off the ranking, and off Followers trending too. The adult filter is on by default; untick \"Hide adult content\" on Builders to rank every builder, including adult ones. The momentum ranking lists every builder, 25 a page, with numbered pages and a page jump. These are the same wording and topic rules as the Screener, so they can miss things and can be wrong; they are filters, not safety ratings.",
+      msg(
+        "A builder profile shows their tracked repos, tracked stars, sectors, launches in the last 90 days, the other tracked repos they commit to, who they build with, and the hit rate of calls made on their repos.",
+      ),
+      msg(
+        "A builder is rising when their newest repo gains stars at least 2× faster than the middle of their older tracked repos, at 3 or more stars a day, with at least two older repos to compare.",
+      ),
+      msg(
+        "A builder move is flagged when someone with 1,000+ followers starts a repo under 30 days old, or makes their first commits to an existing repo within the last 14 days. Moves count toward that repo's Early Signal, in the notable-builders part.",
+      ),
+      msg(
+        "The builder graph links builders to the repos they committed to in the last 90 days. Omnivarus reads commits for a few repos every hour, so the graph fills in over days.",
+      ),
+      msg(
+        "Followers trending is a tab on the Builders page. It ranks builders by follows made on Omnivarus while signed in: new follows in the last 7 days first, then total follows. Only totals are shown, never who follows whom. A builder's GitHub follower count is a separate number, shown on their page and labelled GitHub followers.",
+      ),
+      msg(
+        "The Builders page has a Table view and a Cards view (phones always show cards). A card's \"vs top 10%\" bar is that builder's combined momentum as a percent of the top-10% mark on the same list (the 90th percentile), capped at 100%, so the top 10% all show a full bar. Omnivarus uses that mark rather than #1 so one runaway repo can't shrink every other bar to nothing. It compares positions on this list only: it is not a quality score, and it moves every hour as readings change.",
+      ),
+      msg(
+        "What the Builders lists leave out: the same repos the Screener hides by default. A repo flagged by the malware guard (#malware-guard) or matched by the adult-content filter (#adult-content) is not counted in a builder's repos, stars, momentum, top repo or top sector, and is left out of rising builders, builder moves, the builder graph and a builder's contributions and collaborators. A builder with no remaining repos drops off the ranking, and off Followers trending too. The adult filter is on by default; untick \"Hide adult content\" on Builders to rank every builder, including adult ones. The momentum ranking lists every builder, 25 a page, with numbered pages and a page jump. These are the same wording and topic rules as the Screener, so they can miss things and can be wrong; they are filters, not safety ratings.",
+      ),
     ],
   },
   {
     id: "qday",
-    title: "Q-Day readiness",
+    title: msg("Q-Day readiness"),
     body: [
-      "The Q-Day leaderboard runs the post-quantum scanner over a hand-picked list of widely used crypto, auth and infrastructure libraries, one library every ten minutes, and reads each again weekly.",
-      "Language and category averages appear once three libraries in the group have a score. Libraries where no public-key cryptography was found get no score and are left out of averages.",
-      "Every score is a first-pass reading, not a security audit: the scanner matches algorithm names in public code and dependency lists and cannot judge how they are used.",
+      msg(
+        "The Q-Day leaderboard runs the post-quantum scanner over a hand-picked list of widely used crypto, auth and infrastructure libraries, one library every ten minutes, and reads each again weekly.",
+      ),
+      msg(
+        "Language and category averages appear once three libraries in the group have a score. Libraries where no public-key cryptography was found get no score and are left out of averages.",
+      ),
+      msg(
+        "Every score is a first-pass reading, not a security audit: the scanner matches algorithm names in public code and dependency lists and cannot judge how they are used.",
+      ),
     ],
   },
   {
     id: "evidence-levels",
-    title: "Evidence levels: Mentioned, Implemented, Verified, Adopted",
+    title: msg("Evidence levels: Mentioned, Implemented, Verified, Adopted"),
     body: [
-      "Every post-quantum scan and every leaderboard row now says how far the proof goes, on a four-step ladder. Mentioned: ML-KEM, ML-DSA, Kyber or Dilithium appear in the repository's files. Docs, comments and tests count as hits, so a mention alone proves nothing about use. Implemented: the repository depends on a known post-quantum library, read from GitHub's dependency list.",
-      "Verified means independently tested, and nothing reaches it yet: Omnivarus has no independent test source, so the step stays empty rather than being filled with a guess. Adopted means measurable use across the ecosystem and is not measured yet.",
-      "What it does not check: Omnivarus does not read source code, so a library that writes its own ML-KEM (rather than depending on one) stays at Mentioned. The levels are labels beside the score; the score formula above is unchanged. A README naming a standard is never treated as proof that a project is secure or uses it.",
+      msg(
+        "Every post-quantum scan and every leaderboard row now says how far the proof goes, on a four-step ladder. Mentioned: ML-KEM, ML-DSA, Kyber or Dilithium appear in the repository's files. Docs, comments and tests count as hits, so a mention alone proves nothing about use. Implemented: the repository depends on a known post-quantum library, read from GitHub's dependency list.",
+      ),
+      msg(
+        "Verified means independently tested, and nothing reaches it yet: Omnivarus has no independent test source, so the step stays empty rather than being filled with a guess. Adopted means measurable use across the ecosystem and is not measured yet.",
+      ),
+      msg(
+        "What it does not check: Omnivarus does not read source code, so a library that writes its own ML-KEM (rather than depending on one) stays at Mentioned. The levels are labels beside the score; the score formula above is unchanged. A README naming a standard is never treated as proof that a project is secure or uses it.",
+      ),
     ],
   },
   {
     id: "december-2026",
-    title: "What changed in December 2026",
+    title: msg("What changed in December 2026"),
     body: [
-      "On 2 December 2026 the US NSA told owners of national security systems to speed up their move to post-quantum cryptography, citing recent discoveries that frontier AI companies had disclosed to the US government, and asked for an inventory of elliptic curves other than P-384 and P-521. On 5 December Anthropic and OpenAI said the findings came from their research and that NIST's post-quantum standards (ML-KEM, ML-DSA) are not affected.",
-      "On 3 December the Chrome Root Program announced that from 15 March 2027, 00:00 UTC, Chrome will block TLS certificates whose chain includes a CA certificate with an ECDSA P-256 key. On 18 December Germany's BSI advised organisations that cannot move to post-quantum cryptography quickly to replace 256-bit curves with curves of at least 384 bits, as a precaution. On 17 December W3C described its own work: adding ML-KEM and ML-DSA to Web Crypto, letting WebAuthn passkeys move to new algorithms, post-quantum support in WebRTC, and faster review of quantum-resistant Verifiable Credentials.",
-      'What is not known: no agency or company has said publicly which algorithm the discoveries affect, nothing public shows a 256-bit curve broken, and no attack has been published. So Omnivarus labels 256-bit curves "under watch", never "broken". A scan gets "256-bit curve: under watch" when it finds Ed25519 / X25519 or a dependency built on a 256-bit curve, and "Possible 256-bit curve: under watch" when it finds ECDSA / ECDH or a library that supports several curve sizes, because names alone cannot tell the size. The label never changes a score.',
-      "Also worth knowing for supply-chain watching: RFC 9943 (June 2026, IETF Standards Track) defines the SCITT architecture, a way to publish signed statements about software in transparency logs anyone can audit. Omnivarus does not check for it yet.",
+      msg(
+        "On 2 December 2026 the US NSA told owners of national security systems to speed up their move to post-quantum cryptography, citing recent discoveries that frontier AI companies had disclosed to the US government, and asked for an inventory of elliptic curves other than P-384 and P-521. On 5 December Anthropic and OpenAI said the findings came from their research and that NIST's post-quantum standards (ML-KEM, ML-DSA) are not affected.",
+      ),
+      msg(
+        "On 3 December the Chrome Root Program announced that from 15 March 2027, 00:00 UTC, Chrome will block TLS certificates whose chain includes a CA certificate with an ECDSA P-256 key. On 18 December Germany's BSI advised organisations that cannot move to post-quantum cryptography quickly to replace 256-bit curves with curves of at least 384 bits, as a precaution. On 17 December W3C described its own work: adding ML-KEM and ML-DSA to Web Crypto, letting WebAuthn passkeys move to new algorithms, post-quantum support in WebRTC, and faster review of quantum-resistant Verifiable Credentials.",
+      ),
+      'What is not known: no agency or company has said publicly which algorithm the discoveries affect, nothing public shows a 256-bit curve broken, and no attack has been published. So Omnivarus labels 256-bit curves msg("under watch"), never "broken". A scan gets msg("256-bit curve: under watch") when it finds Ed25519 / X25519 or a dependency built on a 256-bit curve, and msg("Possible 256-bit curve: under watch") when it finds ECDSA / ECDH or a library that supports several curve sizes, because names alone cannot tell the size. The label never changes a score.',
+      msg(
+        "Also worth knowing for supply-chain watching: RFC 9943 (June 2026, IETF Standards Track) defines the SCITT architecture, a way to publish signed statements about software in transparency logs anyone can audit. Omnivarus does not check for it yet.",
+      ),
     ],
     sources: [
       {
-        label: "W3C: What W3C is doing on cryptographic agility and PQC transition (17 Dec 2026)",
+        label: msg(
+          "W3C: What W3C is doing on cryptographic agility and PQC transition (17 Dec 2026)",
+        ),
         url: "https://www.w3.org/news/2026/what-w3c-is-doing-on-cryptographic-agility-and-pqc-transition/",
       },
       {
-        label: "Cloud Security Alliance: Chrome's P-256 CA distrust (5 Dec 2026)",
+        label: msg("Cloud Security Alliance: Chrome's P-256 CA distrust (5 Dec 2026)"),
         url: "https://labs.cloudsecurityalliance.org/research/csa-research-note-chrome-p256-ca-distrust-pki-dependency-202/",
       },
       {
-        label: "PQC Ready: post-quantum situation briefing (16 Dec 2026)",
+        label: msg("PQC Ready: post-quantum situation briefing (16 Dec 2026)"),
         url: "https://pqcready.eu/en/briefing",
       },
       {
-        label: "RFC 9943: An Architecture for Trustworthy and Transparent Digital Supply Chains",
+        label: msg(
+          "RFC 9943: An Architecture for Trustworthy and Transparent Digital Supply Chains",
+        ),
         url: "https://www.rfc-editor.org/info/rfc9943/",
       },
     ],
   },
   {
     id: "supply-chain",
-    title: "Supply chain: OpenSSF Scorecard",
+    title: msg("Supply chain: OpenSSF Scorecard"),
     body: [
-      "The People & risk part of every dossier has a Supply chain panel. It shows the repository's OpenSSF Scorecard reading, fetched live from Scorecard's free public API (api.securityscorecards.dev) when the dossier opens, and kept for up to six hours so busy pages don't call it on every view. Nothing is saved in Omnivarus's database.",
-      "Renamed or moved repos: Scorecard can keep a reading under a repo's earlier name for a while (React moved from facebook/react to react/react, and Scorecard still files it under the old name). When Scorecard has nothing under the current name, Omnivarus looks for an earlier name in the github.com links in the repo's README, as it is now and, for repos over a year old, as it was a year ago. It tries up to three names, and uses one only when GitHub itself redirects that name to this same repository. The panel then says which name the reading is filed under. What this does not do: GitHub publishes no list of a repo's past names, so an earlier name the README never linked to is not found, and the panel says there is no reading.",
-      "The panel shows the overall score out of 10, the date Scorecard last scanned the repo, and ten supply-chain checks: safe CI workflows, least-privilege tokens, pinned dependencies, signed releases, branch protection, code review, no checked-in binaries, no open known vulnerabilities, SBOM and publishing from CI. Each check reads Pass at 8 or more, Partial at 4 to 7 and Not met at 0 to 3; Not decided means Scorecard could not tell or did not run that check. The overall band is Strong at 8 or more, Fair at 6, Weak at 4 and Poor below. A reading older than 30 days is marked as possibly out of date.",
-      "What it does not check: the grades are Scorecard's, made by automated heuristics on public repository settings and files, not by Omnivarus and not by a person. They are not a security audit, they say nothing about whether the code itself is safe, and a high score does not mean a project is free of malware. Scorecard scans about a million widely used projects each week, so many new or small repos have no reading; no reading is not a bad grade. The grades never change momentum, Early Signal, Called it or the Q-Day score. The AI and agent security panel (#agent-security) is the second part of this chapter; checks for SCITT transparency statements (RFC 9943) and signed build provenance are not built yet.",
+      msg(
+        "The People & risk part of every dossier has a Supply chain panel. It shows the repository's OpenSSF Scorecard reading, fetched live from Scorecard's free public API (api.securityscorecards.dev) when the dossier opens, and kept for up to six hours so busy pages don't call it on every view. Nothing is saved in Omnivarus's database.",
+      ),
+      msg(
+        "Renamed or moved repos: Scorecard can keep a reading under a repo's earlier name for a while (React moved from facebook/react to react/react, and Scorecard still files it under the old name). When Scorecard has nothing under the current name, Omnivarus looks for an earlier name in the github.com links in the repo's README, as it is now and, for repos over a year old, as it was a year ago. It tries up to three names, and uses one only when GitHub itself redirects that name to this same repository. The panel then says which name the reading is filed under. What this does not do: GitHub publishes no list of a repo's past names, so an earlier name the README never linked to is not found, and the panel says there is no reading.",
+      ),
+      msg(
+        "The panel shows the overall score out of 10, the date Scorecard last scanned the repo, and ten supply-chain checks: safe CI workflows, least-privilege tokens, pinned dependencies, signed releases, branch protection, code review, no checked-in binaries, no open known vulnerabilities, SBOM and publishing from CI. Each check reads Pass at 8 or more, Partial at 4 to 7 and Not met at 0 to 3; Not decided means Scorecard could not tell or did not run that check. The overall band is Strong at 8 or more, Fair at 6, Weak at 4 and Poor below. A reading older than 30 days is marked as possibly out of date.",
+      ),
+      msg(
+        "What it does not check: the grades are Scorecard's, made by automated heuristics on public repository settings and files, not by Omnivarus and not by a person. They are not a security audit, they say nothing about whether the code itself is safe, and a high score does not mean a project is free of malware. Scorecard scans about a million widely used projects each week, so many new or small repos have no reading; no reading is not a bad grade. The grades never change momentum, Early Signal, Called it or the Q-Day score. The AI and agent security panel (#agent-security) is the second part of this chapter; checks for SCITT transparency statements (RFC 9943) and signed build provenance are not built yet.",
+      ),
     ],
     sources: [
-      { label: "OpenSSF Scorecard", url: "https://scorecard.dev/" },
+      { label: msg("OpenSSF Scorecard"), url: "https://scorecard.dev/" },
       {
-        label: "Scorecard checks explained",
+        label: msg("Scorecard checks explained"),
         url: "https://github.com/ossf/scorecard/blob/main/docs/checks.md",
       },
     ],
   },
   {
     id: "agent-security",
-    title: "AI and agent security",
+    title: msg("AI and agent security"),
     body: [
-      "The People & risk part of a dossier has an AI and agent security panel. When the dossier opens, Omnivarus reads the repo's dependency list (GitHub's dependency graph), README, topics and whether a SECURITY.md exists at the root, in .github or in docs. If the repo has none, it checks the same three places in the owner's public .github repository, where GitHub lets an organisation or user keep one default policy for all their repos (LangChain does this), and says when the policy found is that owner-wide default. It only checks that the file exists, not what it says. The answer is kept in memory for up to six hours and never saved in the database.",
-      "The panel applies only to agent repos: a known agent framework or MCP SDK is a dependency (for example the MCP SDKs, LangChain and LangGraph, LlamaIndex, CrewAI, AutoGen, the OpenAI and Claude agent SDKs, the Vercel AI SDK, Mastra, Semantic Kernel, Pydantic AI, smolagents, Agno, Google ADK, Haystack or DSPy), and its README talks about agents, MCP or LLMs (so a big project that ships one small MCP tool is not counted), or the repo has a topic such as ai-agents, mcp-server or model-context-protocol. Other repos show that the panel does not apply.",
-      "It lists six safeguards: tool permissions, sandboxing, prompt-injection defence, audit trail, agent identity and auth, and human approval. Each uses the same evidence ladder as Q-Day. Implemented: a known library for it is a dependency, such as E2B or Daytona for sandboxing, Guardrails, NeMo Guardrails, LLM Guard or LlamaFirewall for prompt injection, or Langfuse or OpenTelemetry for audit trails. Mentioned: its words appear in the README prose or topics; code blocks, HTML and images are skipped. No evidence found: neither.",
-      "What it does not check: Omnivarus does not read source code, run the agent or test its defences, so nothing is ever marked Verified. Mentioned only means the README talks about it. Implemented means a library is installed, not that it is switched on or configured well. No evidence found means Omnivarus did not see it in the sources it reads. It is not a vulnerability finding and does not mean the safeguard is missing, because it may be built by hand or documented somewhere Omnivarus does not look. A count such as 0 of 6 is a count of evidence, not a risk score. Tool permissions, agent identity and human approval have no library list yet, so they can only reach Mentioned. Repos without a dependency graph on GitHub can only be detected by topics. The panel never changes momentum, Early Signal, Called it or the Q-Day score, and it is not a security audit.",
+      msg(
+        "The People & risk part of a dossier has an AI and agent security panel. When the dossier opens, Omnivarus reads the repo's dependency list (GitHub's dependency graph), README, topics and whether a SECURITY.md exists at the root, in .github or in docs. If the repo has none, it checks the same three places in the owner's public .github repository, where GitHub lets an organisation or user keep one default policy for all their repos (LangChain does this), and says when the policy found is that owner-wide default. It only checks that the file exists, not what it says. The answer is kept in memory for up to six hours and never saved in the database.",
+      ),
+      msg(
+        "The panel applies only to agent repos: a known agent framework or MCP SDK is a dependency (for example the MCP SDKs, LangChain and LangGraph, LlamaIndex, CrewAI, AutoGen, the OpenAI and Claude agent SDKs, the Vercel AI SDK, Mastra, Semantic Kernel, Pydantic AI, smolagents, Agno, Google ADK, Haystack or DSPy), and its README talks about agents, MCP or LLMs (so a big project that ships one small MCP tool is not counted), or the repo has a topic such as ai-agents, mcp-server or model-context-protocol. Other repos show that the panel does not apply.",
+      ),
+      msg(
+        "It lists six safeguards: tool permissions, sandboxing, prompt-injection defence, audit trail, agent identity and auth, and human approval. Each uses the same evidence ladder as Q-Day. Implemented: a known library for it is a dependency, such as E2B or Daytona for sandboxing, Guardrails, NeMo Guardrails, LLM Guard or LlamaFirewall for prompt injection, or Langfuse or OpenTelemetry for audit trails. Mentioned: its words appear in the README prose or topics; code blocks, HTML and images are skipped. No evidence found: neither.",
+      ),
+      msg(
+        "What it does not check: Omnivarus does not read source code, run the agent or test its defences, so nothing is ever marked Verified. Mentioned only means the README talks about it. Implemented means a library is installed, not that it is switched on or configured well. No evidence found means Omnivarus did not see it in the sources it reads. It is not a vulnerability finding and does not mean the safeguard is missing, because it may be built by hand or documented somewhere Omnivarus does not look. A count such as 0 of 6 is a count of evidence, not a risk score. Tool permissions, agent identity and human approval have no library list yet, so they can only reach Mentioned. Repos without a dependency graph on GitHub can only be detected by topics. The panel never changes momentum, Early Signal, Called it or the Q-Day score, and it is not a security audit.",
+      ),
     ],
     sources: [
-      { label: "OWASP Top 10 for LLM Applications", url: "https://genai.owasp.org/llm-top-10/" },
       {
-        label: "Model Context Protocol: security best practices",
+        label: msg("OWASP Top 10 for LLM Applications"),
+        url: "https://genai.owasp.org/llm-top-10/",
+      },
+      {
+        label: msg("Model Context Protocol: security best practices"),
         url: "https://modelcontextprotocol.io/specification/draft/basic/security_best_practices",
       },
     ],
   },
   {
     id: "build-integrity",
-    title: "CI/CD and build integrity",
+    title: msg("CI/CD and build integrity"),
     body: [
-      "The People & risk part of a dossier has a CI/CD and build integrity panel. When the dossier opens, Omnivarus lists the repo's files on its default branch, reads up to 25 GitHub Actions workflow files in .github/workflows, and reads the file names attached to the three most recent releases. Nothing is run. The answer is kept in memory for up to six hours and never saved in the database.",
-      "Five checks. Token permissions: every workflow says what its GitHub token may do, with a top-level permissions block or one on every job; write-all is a pattern to review. Pinned actions: third-party actions (not GitHub's own actions/ and github/) are pinned to a full 40-character commit, not a tag that can be moved. Fork pull requests: a workflow triggered by pull_request_target, which runs with the repo's secrets, checks out the pull request's own code (ref set to the pull request head); that is a pattern to review. Untrusted text in scripts: a run step pastes text anyone can write, such as a pull request title or body, an issue title or body, a comment, a commit message or a branch name, straight into the shell with ${{ }}; that is a pattern to review. Signed releases and provenance: recent releases carry signature or attestation files (.sig, .asc, .intoto.jsonl, .sigstore, .bundle, .minisig), or a workflow uses GitHub artifact attestations, the SLSA generator, Sigstore cosign, npm provenance, PyPI attestations or GPG signing.",
-      "Cloud identity is shown separately because it is only partly visible. Evidence found: deploy or publish steps use short-lived identity (OIDC), such as an AWS role, Google workload identity federation, Azure federated login, PyPI trusted publishing, npm provenance or a Vault JWT login. Pattern to review: steps use long-lived keys stored as secrets (for example AWS access keys, a Google service-account key, Azure credentials or a PyPI token). Partly: both. Doesn't apply: no cloud deploy or package publish step in the workflows.",
-      "Each check reads Evidence found, Partly, Pattern to review, No evidence found, Not seen (for risk patterns: none was seen) or Doesn't apply. Pattern to review is a known risky pattern in public files, not a confirmed vulnerability: the step may be safe in context. No evidence found means Omnivarus did not see the practice in the files it reads; it is not a vulnerability finding.",
-      "What it does not check: Omnivarus cannot see repository settings (the default token permission, protected environments, branch rules, required reviews), private workflows, other CI systems (GitLab CI, CircleCI, Buildkite, Jenkins), reusable workflows in other repos, or cloud accounts and the permissions of their roles and service accounts, so overprivileged cloud identities cannot be judged. Detection reads the YAML as text, so unusual layouts can be missed. Repos with more than 25 workflows are judged on the first 25. The panel never changes momentum, Early Signal, Called it or the Q-Day score, and it is not a security audit.",
+      msg(
+        "The People & risk part of a dossier has a CI/CD and build integrity panel. When the dossier opens, Omnivarus lists the repo's files on its default branch, reads up to 25 GitHub Actions workflow files in .github/workflows, and reads the file names attached to the three most recent releases. Nothing is run. The answer is kept in memory for up to six hours and never saved in the database.",
+      ),
+      msg(
+        "Five checks. Token permissions: every workflow says what its GitHub token may do, with a top-level permissions block or one on every job; write-all is a pattern to review. Pinned actions: third-party actions (not GitHub's own actions/ and github/) are pinned to a full 40-character commit, not a tag that can be moved. Fork pull requests: a workflow triggered by pull_request_target, which runs with the repo's secrets, checks out the pull request's own code (ref set to the pull request head); that is a pattern to review. Untrusted text in scripts: a run step pastes text anyone can write, such as a pull request title or body, an issue title or body, a comment, a commit message or a branch name, straight into the shell with ${{ }}; that is a pattern to review. Signed releases and provenance: recent releases carry signature or attestation files (.sig, .asc, .intoto.jsonl, .sigstore, .bundle, .minisig), or a workflow uses GitHub artifact attestations, the SLSA generator, Sigstore cosign, npm provenance, PyPI attestations or GPG signing.",
+      ),
+      msg(
+        "Cloud identity is shown separately because it is only partly visible. Evidence found: deploy or publish steps use short-lived identity (OIDC), such as an AWS role, Google workload identity federation, Azure federated login, PyPI trusted publishing, npm provenance or a Vault JWT login. Pattern to review: steps use long-lived keys stored as secrets (for example AWS access keys, a Google service-account key, Azure credentials or a PyPI token). Partly: both. Doesn't apply: no cloud deploy or package publish step in the workflows.",
+      ),
+      msg(
+        "Each check reads Evidence found, Partly, Pattern to review, No evidence found, Not seen (for risk patterns: none was seen) or Doesn't apply. Pattern to review is a known risky pattern in public files, not a confirmed vulnerability: the step may be safe in context. No evidence found means Omnivarus did not see the practice in the files it reads; it is not a vulnerability finding.",
+      ),
+      msg(
+        "What it does not check: Omnivarus cannot see repository settings (the default token permission, protected environments, branch rules, required reviews), private workflows, other CI systems (GitLab CI, CircleCI, Buildkite, Jenkins), reusable workflows in other repos, or cloud accounts and the permissions of their roles and service accounts, so overprivileged cloud identities cannot be judged. Detection reads the YAML as text, so unusual layouts can be missed. Repos with more than 25 workflows are judged on the first 25. The panel never changes momentum, Early Signal, Called it or the Q-Day score, and it is not a security audit.",
+      ),
     ],
     sources: [
       {
-        label: "GitHub: security hardening for GitHub Actions",
+        label: msg("GitHub: security hardening for GitHub Actions"),
         url: "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions",
       },
-      { label: "SLSA build provenance", url: "https://slsa.dev/spec/v1.0/provenance" },
+      { label: msg("SLSA build provenance"), url: "https://slsa.dev/spec/v1.0/provenance" },
       {
-        label: "GitHub: OpenID Connect in Actions",
+        label: msg("GitHub: OpenID Connect in Actions"),
         url: "https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/about-security-hardening-with-openid-connect",
       },
     ],
   },
   {
     id: "secrets-hygiene",
-    title: "Secrets hygiene",
+    title: msg("Secrets hygiene"),
     body: [
-      "The People & risk part of a dossier has a Secrets hygiene panel, read from the same file list and workflow files as the CI/CD panel. Its evidence is thin on purpose: GitHub's own secret-scanning and push-protection alerts are private to a repo's owners, so Omnivarus cannot see whether a secret ever leaked.",
-      "Four checks. Secret scanning in CI: a workflow runs Gitleaks, TruffleHog, detect-secrets, GitGuardian (ggshield), secretlint or Talisman. Scanner before commit: .pre-commit-config.yaml uses one of those, or a scanner config file is in the repo (.gitleaks.toml, .secrets.baseline, .secretlintrc, .gitguardian.yaml, .talismanrc). Environment files kept out: .gitignore lists .env, and a .env.example (or .sample, .template) shows the settings without real values; one of the two reads Partly. Secret-prone files committed: files whose names often hold secrets are in the repo, outside test, fixture and example folders: .env files (.env, .env.local, .env.production and similar), private SSH keys (id_rsa, id_ed25519 and similar), key bundles (.p12, .pfx, .jks, .keystore), cloud credential files (credentials.json, service-account JSON), .pypirc, .netrc, .htpasswd and Terraform state.",
-      "Omnivarus never opens secret-prone files, never shows their paths and only shows how many of each kind it saw. A name is not a leak: the file may hold placeholders or keys that are public by design (for example a Supabase publishable key). Owners can check their own repo. No evidence found means Omnivarus did not see the practice in the files it reads; it is not a vulnerability finding.",
-      "What it does not check: file contents, git history (a secret deleted later is still in history), other branches, GitHub secret-scanning alerts, or secrets kept in CI settings. Very large repos may return only part of the file list, which the panel says. The panel never changes momentum, Early Signal, Called it or the Q-Day score, and it is not a leak check or a security audit.",
+      msg(
+        "The People & risk part of a dossier has a Secrets hygiene panel, read from the same file list and workflow files as the CI/CD panel. Its evidence is thin on purpose: GitHub's own secret-scanning and push-protection alerts are private to a repo's owners, so Omnivarus cannot see whether a secret ever leaked.",
+      ),
+      msg(
+        "Four checks. Secret scanning in CI: a workflow runs Gitleaks, TruffleHog, detect-secrets, GitGuardian (ggshield), secretlint or Talisman. Scanner before commit: .pre-commit-config.yaml uses one of those, or a scanner config file is in the repo (.gitleaks.toml, .secrets.baseline, .secretlintrc, .gitguardian.yaml, .talismanrc). Environment files kept out: .gitignore lists .env, and a .env.example (or .sample, .template) shows the settings without real values; one of the two reads Partly. Secret-prone files committed: files whose names often hold secrets are in the repo, outside test, fixture and example folders: .env files (.env, .env.local, .env.production and similar), private SSH keys (id_rsa, id_ed25519 and similar), key bundles (.p12, .pfx, .jks, .keystore), cloud credential files (credentials.json, service-account JSON), .pypirc, .netrc, .htpasswd and Terraform state.",
+      ),
+      msg(
+        "Omnivarus never opens secret-prone files, never shows their paths and only shows how many of each kind it saw. A name is not a leak: the file may hold placeholders or keys that are public by design (for example a Supabase publishable key). Owners can check their own repo. No evidence found means Omnivarus did not see the practice in the files it reads; it is not a vulnerability finding.",
+      ),
+      msg(
+        "What it does not check: file contents, git history (a secret deleted later is still in history), other branches, GitHub secret-scanning alerts, or secrets kept in CI settings. Very large repos may return only part of the file list, which the panel says. The panel never changes momentum, Early Signal, Called it or the Q-Day score, and it is not a leak check or a security audit.",
+      ),
     ],
     sources: [
       {
-        label: "GitHub: about secret scanning",
+        label: msg("GitHub: about secret scanning"),
         url: "https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning",
       },
       {
-        label: "OWASP Secrets Management Cheat Sheet",
+        label: msg("OWASP Secrets Management Cheat Sheet"),
         url: "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
       },
     ],
   },
   {
     id: "identity-passkeys",
-    title: "Identity and passkeys",
+    title: msg("Identity and passkeys"),
     body: [
-      "The People & risk part of a dossier has an Identity and passkeys panel. When the dossier opens, Omnivarus reads the repo's dependency list (GitHub's dependency graph), README and topics, the same read the AI and agent security panel uses. The answer is kept in memory for up to six hours and never saved in the database.",
-      "It uses the same four-step evidence ladder as Q-Day. Mentioned: the README prose or the topics name passkeys, WebAuthn, FIDO2, hardware security keys (YubiKey, U2F, CTAP) or phishing-resistant or passwordless sign-in; code blocks, HTML and images are skipped. Implemented: a known library is a dependency, for example SimpleWebAuthn, fido2-lib or @github/webauthn-json on npm, webauthn or fido2 on PyPI, go-webauthn, webauthn-rs, Yubico's java-webauthn-server, WebAuthn4J, the webauthn gem, web-auth/webauthn-lib or Fido2 for .NET, hardware-key libraries such as libfido2 bindings, or a passkey sign-in kit such as Hanko, Corbado, Passage or Bitwarden Passwordless. Verified and Adopted are always empty: Omnivarus has no independent test source (such as FIDO conformance results) and does not measure real-world use.",
-      "The panel lists three things separately: passkeys and WebAuthn, hardware security keys, and phishing-resistant sign-in services, each marked Implemented, Mentioned or No evidence found.",
-      "What it does not check: Omnivarus does not read source code, try to sign in, or test that a passkey flow is safe or even switched on. Mentioned only means the words appear. Implemented means a library is installed, not that it is used well or that passwords are turned off. No evidence found is not a fault or a vulnerability finding: most repositories are libraries or tools with no sign-in of their own, and a project that writes its own WebAuthn code will stay at Mentioned or No evidence found. Repos without a dependency graph on GitHub can only reach Mentioned. The panel never changes momentum, Early Signal, Called it or the Q-Day score, and it is not a security audit.",
+      msg(
+        "The People & risk part of a dossier has an Identity and passkeys panel. When the dossier opens, Omnivarus reads the repo's dependency list (GitHub's dependency graph), README and topics, the same read the AI and agent security panel uses. The answer is kept in memory for up to six hours and never saved in the database.",
+      ),
+      msg(
+        "It uses the same four-step evidence ladder as Q-Day. Mentioned: the README prose or the topics name passkeys, WebAuthn, FIDO2, hardware security keys (YubiKey, U2F, CTAP) or phishing-resistant or passwordless sign-in; code blocks, HTML and images are skipped. Implemented: a known library is a dependency, for example SimpleWebAuthn, fido2-lib or @github/webauthn-json on npm, webauthn or fido2 on PyPI, go-webauthn, webauthn-rs, Yubico's java-webauthn-server, WebAuthn4J, the webauthn gem, web-auth/webauthn-lib or Fido2 for .NET, hardware-key libraries such as libfido2 bindings, or a passkey sign-in kit such as Hanko, Corbado, Passage or Bitwarden Passwordless. Verified and Adopted are always empty: Omnivarus has no independent test source (such as FIDO conformance results) and does not measure real-world use.",
+      ),
+      msg(
+        "The panel lists three things separately: passkeys and WebAuthn, hardware security keys, and phishing-resistant sign-in services, each marked Implemented, Mentioned or No evidence found.",
+      ),
+      msg(
+        "What it does not check: Omnivarus does not read source code, try to sign in, or test that a passkey flow is safe or even switched on. Mentioned only means the words appear. Implemented means a library is installed, not that it is used well or that passwords are turned off. No evidence found is not a fault or a vulnerability finding: most repositories are libraries or tools with no sign-in of their own, and a project that writes its own WebAuthn code will stay at Mentioned or No evidence found. Repos without a dependency graph on GitHub can only reach Mentioned. The panel never changes momentum, Early Signal, Called it or the Q-Day score, and it is not a security audit.",
+      ),
     ],
     sources: [
-      { label: "W3C Web Authentication (WebAuthn)", url: "https://www.w3.org/TR/webauthn-3/" },
-      { label: "FIDO Alliance: passkeys", url: "https://fidoalliance.org/passkeys/" },
+      { label: msg("W3C Web Authentication (WebAuthn)"), url: "https://www.w3.org/TR/webauthn-3/" },
+      { label: msg("FIDO Alliance: passkeys"), url: "https://fidoalliance.org/passkeys/" },
     ],
   },
   {
     id: "changes",
-    title: "Rule changes",
+    title: msg("Rule changes"),
     body: [
-      "Every change to a rule, threshold, filter or data source is listed with its date under Method changes on the Changelog page (/changelog#method), so you can tell which rules were in force when a number or a call was made.",
-      "To ask for a correction, a recheck of a malware flag or a removal, use the Takedown and corrections page (/takedown). Flags are never removed for payment or on request alone.",
+      msg(
+        "Every change to a rule, threshold, filter or data source is listed with its date under Method changes on the Changelog page (/changelog#method), so you can tell which rules were in force when a number or a call was made.",
+      ),
+      msg(
+        "To ask for a correction, a recheck of a malware flag or a removal, use the Takedown and corrections page (/takedown). Flags are never removed for payment or on request alone.",
+      ),
     ],
   },
   {
     id: "watchlist-export",
     title: "Watchlist export and import",
     body: [
-      "Export saves your watchlist and the builders you follow to a JSON file named firstblip-watchlist-YYYY-MM-DD.json. It holds only repository names (owner/name), builder logins and the export date: no email, no account id, no votes or posts. The file is made in your browser and never uploaded to Omnivarus.",
-      "Import reads a Omnivarus export, a JSON list of names, or a plain text or CSV file with one repository per line; github.com links and Omnivarus dossier links work too. Import only adds: nothing already saved is removed, duplicates are skipped, and lines that are not a repository name are skipped and counted. A file can be up to 200 KB with up to 500 entries.",
-      "Signed out, the list is saved on this device, which keeps up to 60 repos and 60 builders; anything over that is left out and counted. Signed in, imported items go to your account and show on every device.",
+      msg(
+        "Export saves your watchlist and the builders you follow to a JSON file named firstblip-watchlist-YYYY-MM-DD.json. It holds only repository names (owner/name), builder logins and the export date: no email, no account id, no votes or posts. The file is made in your browser and never uploaded to Omnivarus.",
+      ),
+      msg(
+        "Import reads a Omnivarus export, a JSON list of names, or a plain text or CSV file with one repository per line; github.com links and Omnivarus dossier links work too. Import only adds: nothing already saved is removed, duplicates are skipped, and lines that are not a repository name are skipped and counted. A file can be up to 200 KB with up to 500 entries.",
+      ),
+      msg(
+        "Signed out, the list is saved on this device, which keeps up to 60 repos and 60 builders; anything over that is left out and counted. Signed in, imported items go to your account and show on every device.",
+      ),
     ],
   },
   {
     id: "watchlist-changes",
-    title: "Watchlist: since your last visit",
+    title: msg("Watchlist: since your last visit"),
     body: [
-      "The watchlist compares each repo's stars, momentum, signal label and Early Signal with the numbers this browser saw when you last pressed Mark all seen. On your first visit it quietly saves a starting point. The comparison runs in your browser; nothing about it is sent to Omnivarus.",
-      "Small moves are left out: momentum changes under 1 point and Early Signal changes under 5 points. A repo added since then shows as new on your list. Label changes come first, then the biggest movers. Repos Omnivarus does not track yet have no numbers to compare.",
-      "The starting point belongs to this browser, so a signed-in watchlist can show different changes on your phone and your laptop.",
+      msg(
+        "The watchlist compares each repo's stars, momentum, signal label and Early Signal with the numbers this browser saw when you last pressed Mark all seen. On your first visit it quietly saves a starting point. The comparison runs in your browser; nothing about it is sent to Omnivarus.",
+      ),
+      msg(
+        "Small moves are left out: momentum changes under 1 point and Early Signal changes under 5 points. A repo added since then shows as new on your list. Label changes come first, then the biggest movers. Repos Omnivarus does not track yet have no numbers to compare.",
+      ),
+      msg(
+        "The starting point belongs to this browser, so a signed-in watchlist can show different changes on your phone and your laptop.",
+      ),
     ],
   },
   {
     id: "compare-tray",
-    title: "Compare tray and recently viewed",
+    title: msg("Compare tray and recently viewed"),
     body: [
-      "Add to compare on a dossier, a screener row or a repo card puts the repo in a tray at the bottom of the screen. It holds up to 4 repos; Compare now opens them side by side. Recently viewed keeps the last 10 dossiers you opened, on the home page and in the search palette (Ctrl+K or /).",
-      "Both are kept in this browser only, are never sent to Omnivarus, and can be cleared with their Clear button.",
+      msg(
+        "Add to compare on a dossier, a screener row or a repo card puts the repo in a tray at the bottom of the screen. It holds up to 4 repos; Compare now opens them side by side. Recently viewed keeps the last 10 dossiers you opened, on the home page and in the search palette (Ctrl+K or /).",
+      ),
+      msg(
+        "Both are kept in this browser only, are never sent to Omnivarus, and can be cleared with their Clear button.",
+      ),
     ],
   },
   {
     id: "feeds",
-    title: "Feeds, sitemap and the app",
+    title: msg("Feeds, sitemap and the app"),
     body: [
-      "Two RSS feeds follow Omnivarus without an account: the changelog (/feeds/changelog.xml) and calls (/feeds/calls.xml). The calls feed lists the 50 newest calls with their 7-day and 30-day results once they are in, and leaves out repos flagged since their call.",
-      "The sitemap (/sitemap.xml) lists public pages, sectors and up to 2,000 tracked repos by momentum, without flagged or likely adult-content repos. Sign-in, profile, watchlist and admin pages are left out.",
-      "Omnivarus can be installed as an app from your browser menu (Install app, or Add to Home Screen on iPhone). The app stores no repository data offline: without a connection it shows an offline page, and every number loads live when you are back.",
+      msg(
+        "Two RSS feeds follow Omnivarus without an account: the changelog (/feeds/changelog.xml) and calls (/feeds/calls.xml). The calls feed lists the 50 newest calls with their 7-day and 30-day results once they are in, and leaves out repos flagged since their call.",
+      ),
+      msg(
+        "The sitemap (/sitemap.xml) lists public pages, sectors and up to 2,000 tracked repos by momentum, without flagged or likely adult-content repos. Sign-in, profile, watchlist and admin pages are left out.",
+      ),
+      msg(
+        "Omnivarus can be installed as an app from your browser menu (Install app, or Add to Home Screen on iPhone). The app stores no repository data offline: without a connection it shows an offline page, and every number loads live when you are back.",
+      ),
     ],
   },
   {
     id: "live-updates",
-    title: "Live updates",
+    title: msg("Live updates"),
     body: [
-      "While a page is open, Omnivarus keeps one websocket connection to its database host. When the hourly readings, the signal sweep or a Q-Day scan finish, or someone votes, watches a repo, posts in a discussion or upvotes a roadmap item, a short ping goes out and open pages load the new numbers without a reload. The dot in the top status strip breathes while connected and says Updated just now when new data lands.",
-      "What it doesn't do: a ping carries no numbers and nothing about anyone, only the kind of change (and the room name for a discussion post). Pages never show what a ping says; they reload their data from the database as usual, so a fake ping can at most cause an extra reload. Repository readings refresh at most once a minute per tab and community counts at most every 5 seconds. Signed-out votes and watches don't exist, so those pings come from signed-in members only. If the connection drops, pages fall back to their normal refresh, and a tab closes its connection two minutes after you switch away and catches up when you come back. Data is still only as fresh as the hourly readings.",
+      msg(
+        "While a page is open, Omnivarus keeps one websocket connection to its database host. When the hourly readings, the signal sweep or a Q-Day scan finish, or someone votes, watches a repo, posts in a discussion or upvotes a roadmap item, a short ping goes out and open pages load the new numbers without a reload. The dot in the top status strip breathes while connected and says Updated just now when new data lands.",
+      ),
+      msg(
+        "What it doesn't do: a ping carries no numbers and nothing about anyone, only the kind of change (and the room name for a discussion post). Pages never show what a ping says; they reload their data from the database as usual, so a fake ping can at most cause an extra reload. Repository readings refresh at most once a minute per tab and community counts at most every 5 seconds. Signed-out votes and watches don't exist, so those pings come from signed-in members only. If the connection drops, pages fall back to their normal refresh, and a tab closes its connection two minutes after you switch away and catches up when you come back. Data is still only as fresh as the hourly readings.",
+      ),
     ],
   },
   {
     id: "open-source",
-    title: "Open source and contributing",
+    title: msg("Open source and contributing"),
     body: [
-      "The code is public at github.com/trippydevsolo-lgtm/omnivarus under AGPL-3.0. The home page's Build with us section shows the repo's stars, forks, open issues and contributors, read live from GitHub by your browser and kept for an hour; bots are left out of the contributor list. If GitHub doesn't answer, it links to the list on GitHub instead.",
-      "To contribute, read CONTRIBUTING.md and agree to the Contributor License Agreement (CLA.md) in your first pull request. You keep the copyright in your work.",
+      msg(
+        "The code is public at github.com/trippydevsolo-lgtm/omnivarus under AGPL-3.0. The home page's Build with us section shows the repo's stars, forks, open issues and contributors, read live from GitHub by your browser and kept for an hour; bots are left out of the contributor list. If GitHub doesn't answer, it links to the list on GitHub instead.",
+      ),
+      msg(
+        "To contribute, read CONTRIBUTING.md and agree to the Contributor License Agreement (CLA.md) in your first pull request. You keep the copyright in your work.",
+      ),
     ],
   },
   {
     id: "legal",
-    title: "Not advice, not an audit",
+    title: msg("Not advice, not an audit"),
     body: [
-      "Signals are not investment, hiring or technical advice, and scans are not security audits. Omnivarus is not affiliated with GitHub. The Terms, Privacy policy, Cookie policy and Disclaimer are linked in the footer of every page. Omnivarus is run by MA AMOD in South Africa, and the Terms are governed by South African law.",
+      msg(
+        "Signals are not investment, hiring or technical advice, and scans are not security audits. Omnivarus is not affiliated with GitHub. The Terms, Privacy policy, Cookie policy and Disclaimer are linked in the footer of every page. Omnivarus is run by MA AMOD in South Africa, and the Terms are governed by South African law.",
+      ),
     ],
   },
 ];
 
 // Topics for the contents menu and the page order. A section left out of every topic still shows, under "More".
 const TOPICS: { title: string; ids: string[] }[] = [
-  { title: "Start here", ids: ["name", "page-layout", "faq", "warming", "limitations", "legal"] },
   {
-    title: "Signals and calls",
+    title: msg("Start here"),
+    ids: ["name", "page-layout", "faq", "warming", "limitations", "legal"],
+  },
+  {
+    title: msg("Signals and calls"),
     ids: [
       "data-source",
       "snapshots",
@@ -529,7 +825,7 @@ const TOPICS: { title: string; ids: string[] }[] = [
     ],
   },
   {
-    title: "Dossier checks",
+    title: msg("Dossier checks"),
     ids: [
       "dossier",
       "licenses",
@@ -543,7 +839,7 @@ const TOPICS: { title: string; ids: string[] }[] = [
     ],
   },
   {
-    title: "Safety and Q-Day",
+    title: msg("Safety and Q-Day"),
     ids: [
       "post-quantum",
       "qday",
@@ -554,7 +850,7 @@ const TOPICS: { title: string; ids: string[] }[] = [
     ],
   },
   {
-    title: "Pages and tools",
+    title: msg("Pages and tools"),
     ids: [
       "compare",
       "compare-tray",
@@ -581,23 +877,24 @@ const GROUPS: { title: string; sections: Section[] }[] = [
     title: t.title,
     sections: t.ids.flatMap((id) => byId.get(id) ?? []),
   })),
-  { title: "More", sections: SECTIONS.filter((s) => !listed.has(s.id)) },
+  { title: msg("More"), sections: SECTIONS.filter((s) => !listed.has(s.id)) },
 ].filter((g) => g.sections.length > 0);
 
 /** First sentence of a section, shown under its heading while it is folded. */
-const teaser = (s: Section) => {
-  const first = s.body[0] ?? "";
+const teaser = (s: Section, tr: (text: string) => string = (x) => x) => {
+  const first = tr(s.body[0] ?? "");
   const cut = first.search(/[.:](\s|$)/);
   const line = cut > 0 ? first.slice(0, cut + 1) : first;
   return line.length > 160 ? `${line.slice(0, 157)}…` : line;
 };
 
 function Contents() {
+  const tr = useT();
   return (
     <div className="space-y-6">
       {GROUPS.map((g) => (
         <div key={g.title}>
-          <p className="label-mono text-signal">{g.title}</p>
+          <p className="label-mono text-signal">{tr(g.title)}</p>
           <ul className="mt-2 space-y-1">
             {g.sections.map((s) => (
               <li key={s.id}>
@@ -605,7 +902,7 @@ function Contents() {
                   href={`#${s.id}`}
                   className="block py-1 text-sm text-foreground/80 hover:text-signal lg:py-0.5"
                 >
-                  {s.title}
+                  {tr(s.title)}
                 </a>
               </li>
             ))}
@@ -617,19 +914,20 @@ function Contents() {
 }
 
 function Body({ s }: { s: Section }) {
+  const tr = useT();
   return (
     <div className="pb-4">
       {s.body.map((p) => (
         <p key={p.slice(0, 24)} className="mt-3 leading-relaxed text-muted-foreground">
-          {p}
+          {tr(p)}
         </p>
       ))}
       {s.faq ? (
         <dl className="mt-2">
           {s.faq.map(([q, a]) => (
             <div key={q} className="mt-5">
-              <dt className="font-bold text-foreground">{q}</dt>
-              <dd className="mt-1 leading-relaxed text-muted-foreground">{a}</dd>
+              <dt className="font-bold text-foreground">{tr(q)}</dt>
+              <dd className="mt-1 leading-relaxed text-muted-foreground">{tr(a)}</dd>
             </div>
           ))}
         </dl>
@@ -644,7 +942,7 @@ function Body({ s }: { s: Section }) {
                 rel="noopener noreferrer"
                 className="text-signal underline underline-offset-4"
               >
-                {src.label}
+                {tr(src.label)}
               </a>
             </li>
           ))}
@@ -660,9 +958,10 @@ function Body({ s }: { s: Section }) {
 }
 
 function Docs() {
+  const tr = useT();
   return (
     <div className="mx-auto grid grid-cols-1 max-w-[100rem] gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[16rem_minmax(0,1fr)]">
-      <nav aria-label="Docs contents" className="hidden lg:block">
+      <nav aria-label={tr("Docs contents")} className="hidden lg:block">
         <div className="sticky top-[calc(var(--header-h)+2rem)] max-h-[calc(100vh-var(--header-h)-4rem)] overflow-y-auto pr-2">
           <Contents />
         </div>
@@ -671,13 +970,15 @@ function Docs() {
         <PageHeader
           crumbs={
             <Breadcrumbs>
-              <Link to="/">Radar</Link>
-              <span>Method</span>
+              <Link to="/">{tr("Radar")}</Link>
+              <span>{tr("Method")}</span>
             </Breadcrumbs>
           }
-          label="Docs"
-          title="Method"
-          intro="How Omnivarus turns raw GitHub activity into signals — and where those signals stop being reliable."
+          label={tr("Docs")}
+          title={tr("Method")}
+          intro={tr(
+            "How Omnivarus turns raw GitHub activity into signals — and where those signals stop being reliable.",
+          )}
         />
         <p className="mt-4 text-sm text-muted-foreground">
           {SECTIONS.length} short sections in {GROUPS.length} topics. Each one is folded: open the
@@ -688,18 +989,18 @@ function Docs() {
           <OpenAll group="docs" />
         </div>
         <Fold
-          summary={<span className="label-mono text-signal">Contents</span>}
-          hint="Jump to any section"
+          summary={<span className="label-mono text-signal">{tr("Contents")}</span>}
+          hint={tr("Jump to any section")}
           className="mt-6 border-y border-border lg:hidden"
           bodyClassName="pb-6 pt-2"
         >
-          <nav aria-label="Docs contents">
+          <nav aria-label={tr("Docs contents")}>
             <Contents />
           </nav>
         </Fold>
         {GROUPS.map((g) => (
-          <section key={g.title} aria-label={g.title} className="mt-12">
-            <h2 className="label-mono text-signal">// {g.title}</h2>
+          <section key={g.title} aria-label={tr(g.title)} className="mt-12">
+            <h2 className="label-mono text-signal">// {tr(g.title)}</h2>
             <div className="mt-3 border-t border-border">
               {g.sections.map((s) => (
                 <Fold
@@ -707,8 +1008,8 @@ function Docs() {
                   id={s.id}
                   group="docs"
                   className="border-b border-border"
-                  summary={<h3 className="font-display text-xl font-bold">{s.title}</h3>}
-                  hint={teaser(s)}
+                  summary={<h3 className="font-display text-xl font-bold">{tr(s.title)}</h3>}
+                  hint={teaser(s, tr)}
                 >
                   <Body s={s} />
                 </Fold>

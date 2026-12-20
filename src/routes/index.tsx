@@ -27,6 +27,7 @@ import { CALL_THRESHOLD, PARTS, WARMUP_DAYS, type PartKey } from "@/lib/early";
 import { SECTOR_NAMES } from "@/lib/sectors";
 import { formatCompact } from "@/lib/signals";
 
+import { msg, useT } from "@/i18n";
 const SECTOR_COUNT = SECTOR_NAMES.length;
 
 // The radar sits below the fold, so its code loads only when the visitor scrolls near it.
@@ -35,12 +36,12 @@ const RadarScope = lazy(() =>
 );
 
 const EARLY_COPY: Record<PartKey, string> = {
-  accel: "Today's star gain against a usual day, and growth over the week.",
-  forks: "Builders copying the code, relative to the forks it already had.",
-  contributors: "Authors whose first commit landed in the last two weeks.",
-  heartbeat: "Commits this week: the code has to be moving too.",
-  notable: "Recent stargazers with 1,000 or more followers.",
-  hn: "Points on Hacker News stories that link to the repo.",
+  accel: msg("Today's star gain against a usual day, and growth over the week."),
+  forks: msg("Builders copying the code, relative to the forks it already had."),
+  contributors: msg("Authors whose first commit landed in the last two weeks."),
+  heartbeat: msg("Commits this week: the code has to be moving too."),
+  notable: msg("Recent stargazers with 1,000 or more followers."),
+  hn: msg("Points on Hacker News stories that link to the repo."),
 };
 
 // The home route ships no og:image, so serve-time hosting can inject the
@@ -66,7 +67,7 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
   errorComponent: ({ reset }) => (
-    <RouteError reset={reset}>Telemetry is unavailable. Try again shortly.</RouteError>
+    <RouteError reset={reset}>{msg("Telemetry is unavailable. Try again shortly.")}</RouteError>
   ),
   notFoundComponent: () => null,
 });
@@ -80,58 +81,80 @@ const LEAD = "mt-4 max-w-2xl text-muted-foreground";
 const SIGNALS = [
   [
     "BREAKOUT",
-    "Measured momentum 25 or more",
-    "Recorded stars are arriving far faster than normal. Never given from an estimate.",
+    msg("Measured momentum 25 or more"),
+    msg("Recorded stars are arriving far faster than normal. Never given from an estimate."),
   ],
-  ["CLIMBING", "Momentum 5 or more", "Clearly accelerating. Worth a look before it gets loud."],
-  ["STEADY", "Momentum under 5", "Healthy and predictable. Most of open source lives here."],
+  [
+    "CLIMBING",
+    msg("Momentum 5 or more"),
+    msg("Clearly accelerating. Worth a look before it gets loud."),
+  ],
+  [
+    "STEADY",
+    msg("Momentum under 5"),
+    msg("Healthy and predictable. Most of open source lives here."),
+  ],
   [
     "COOLING",
-    "Measured 24h drop",
-    "Stars went down over a measured day. Never shown from an estimate.",
+    msg("Measured 24h drop"),
+    msg("Stars went down over a measured day. Never shown from an estimate."),
   ],
 ] as const;
 
 const DOSSIER = [
-  "Momentum and 1h / 24h / 7d velocity, measured or marked ≈",
-  "Interactive star history on a true time axis: 24H, 7D, 30D, 90D, 1Y and All, with every snapshot readable",
-  "Star integrity: do commits and forks back the stars up?",
-  "Anomaly radar for patterns worth a second look",
-  "Maintainer concentration, license tier and hygiene checks",
-  "Quick-launch commands, a sector rival fight card and a discussion",
+  msg("Momentum and 1h / 24h / 7d velocity, measured or marked ≈"),
+  msg(
+    "Interactive star history on a true time axis: 24H, 7D, 30D, 90D, 1Y and All, with every snapshot readable",
+  ),
+  msg("Star integrity: do commits and forks back the stars up?"),
+  msg("Anomaly radar for patterns worth a second look"),
+  msg("Maintainer concentration, license tier and hygiene checks"),
+  msg("Quick-launch commands, a sector rival fight card and a discussion"),
 ] as const;
 
 const SCAN_CHECKS = [
-  ["Vulnerable algorithms", "RSA, ECDSA / ECDH and Curve25519 in code and dependencies."],
-  ["Readiness score", "Does the repo already speak ML-KEM or ML-DSA?"],
-  ["Migration guide", "A suggested replacement for every finding."],
-  ["Other risks", "Advisories, vulnerable dependencies, missing policy, stale code."],
+  [msg("Vulnerable algorithms"), msg("RSA, ECDSA / ECDH and Curve25519 in code and dependencies.")],
+  [msg("Readiness score"), msg("Does the repo already speak ML-KEM or ML-DSA?")],
+  [msg("Migration guide"), msg("A suggested replacement for every finding.")],
+  [msg("Other risks"), msg("Advisories, vulnerable dependencies, missing policy, stale code.")],
 ] as const;
 
 const FAQ = [
   [
-    "Is velocity always measured?",
-    "No. A ≈ prefix marks an estimate from the repo's lifetime star rate. It is replaced by a measured value once Omnivarus holds a snapshot old enough for that window.",
+    msg("Is velocity always measured?"),
+    msg(
+      "No. A ≈ prefix marks an estimate from the repo's lifetime star rate. It is replaced by a measured value once Omnivarus holds a snapshot old enough for that window.",
+    ),
   ],
   [
-    'Why do some numbers say "warming up"?',
-    "Omnivarus only trusts growth it has recorded itself. A window shows as warming up until enough snapshots exist to measure it.",
+    msg('Why do some numbers say "warming up"?'),
+    msg(
+      "Omnivarus only trusts growth it has recorded itself. A window shows as warming up until enough snapshots exist to measure it.",
+    ),
   ],
   [
-    "Does a high builder ratio prove production use?",
-    "No. Forks relative to stars is an audience-shape clue only. Forks show copying activity, not verified usage.",
+    msg("Does a high builder ratio prove production use?"),
+    msg(
+      "No. Forks relative to stars is an audience-shape clue only. Forks show copying activity, not verified usage.",
+    ),
   ],
   [
-    "Are license tiers legal advice?",
-    "No. They are a first-pass grouping of the license each repository declares. Always read the actual license text and the terms of its dependencies.",
+    msg("Are license tiers legal advice?"),
+    msg(
+      "No. They are a first-pass grouping of the license each repository declares. Always read the actual license text and the terms of its dependencies.",
+    ),
   ],
   [
-    "Is every GitHub repository tracked?",
-    `No. Omnivarus keeps a discovery catalogue across ${SECTOR_COUNT} sectors. Any other public repository can be pulled in on demand from search or Compare.`,
+    msg("Is every GitHub repository tracked?"),
+    msg(
+      "No. Omnivarus keeps a discovery catalogue across {sectors} sectors. Any other public repository can be pulled in on demand from search or Compare.",
+    ),
   ],
   [
-    "Is the post-quantum scanner an audit?",
-    "No. It matches algorithm and library names in GitHub's code index and dependency list. Treat it as triage that tells you where to look first.",
+    msg("Is the post-quantum scanner an audit?"),
+    msg(
+      "No. It matches algorithm and library names in GitHub's code index and dependency list. Treat it as triage that tells you where to look first.",
+    ),
   ],
 ] as const;
 
@@ -139,6 +162,7 @@ const REPO_RE = /^([A-Za-z0-9_.-]{1,100})\/([A-Za-z0-9_.-]{1,100})$/;
 
 /** The one search box: owner/name opens that dossier, anything else searches the screener. */
 function HeroSearch() {
+  const tr = useT();
   const navigate = useNavigate();
   const [value, setValue] = useState("");
   return (
@@ -164,11 +188,11 @@ function HeroSearch() {
     >
       <label className="flex min-w-0 items-center gap-3 px-4">
         <Search className="size-5 shrink-0 text-signal" aria-hidden="true" />
-        <span className="sr-only">Search repositories</span>
+        <span className="sr-only">{tr("Search repositories")}</span>
         <input
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          placeholder="Repo, topic or owner"
+          placeholder={tr("Repo, topic or owner")}
           autoComplete="off"
           spellCheck={false}
           className="h-14 min-w-0 flex-1 bg-transparent font-mono text-sm outline-hidden placeholder:text-muted-foreground sm:text-base"
@@ -178,7 +202,7 @@ function HeroSearch() {
         type="submit"
         className="bg-signal px-5 font-display text-sm font-bold uppercase text-primary-foreground sm:px-8"
       >
-        Scan
+        {tr("Scan")}
       </button>
     </form>
   );
@@ -199,32 +223,41 @@ function Head({ label, title, children }: { label: string; title: string; childr
 
 const OFFERS = [
   {
-    title: "Find what is rising",
-    text: "A ranked radar and a filterable screener show which projects are gaining stars fastest right now, by sector, language or license.",
+    title: msg("Find what is rising"),
+    text: msg(
+      "A ranked radar and a filterable screener show which projects are gaining stars fastest right now, by sector, language or license.",
+    ),
     to: "/screener",
-    cta: "Open the screener",
+    cta: msg("Open the screener"),
   },
   {
-    title: "Check before you trust",
-    text: "Every project has a dossier: star history, whether commits and forks back the stars up, who maintains it and its license. Compare up to four side by side.",
+    title: msg("Check before you trust"),
+    text: msg(
+      "Every project has a dossier: star history, whether commits and forks back the stars up, who maintains it and its license. Compare up to four side by side.",
+    ),
     to: "/compare",
-    cta: "Compare repos",
+    cta: msg("Compare repos"),
   },
   {
-    title: "See calls with receipts",
-    text: "An Early Signal score from 0 to 100 flags likely breakouts. Each call is logged with a date and checked 7 and 30 days later, hits and misses alike.",
+    title: msg("See calls with receipts"),
+    text: msg(
+      "An Early Signal score from 0 to 100 flags likely breakouts. Each call is logged with a date and checked 7 and 30 days later, hits and misses alike.",
+    ),
     to: "/calls",
-    cta: "See the track record",
+    cta: msg("See the track record"),
   },
   {
-    title: "Test the cryptography",
-    text: "A free scanner checks any public project for encryption that quantum computers will break, and suggests what to replace it with.",
+    title: msg("Test the cryptography"),
+    text: msg(
+      "A free scanner checks any public project for encryption that quantum computers will break, and suggests what to replace it with.",
+    ),
     to: "/scanner",
-    cta: "Open the scanner",
+    cta: msg("Open the scanner"),
   },
 ] as const;
 
 function Index() {
+  const tr = useT();
   const { data } = useSuspenseQuery({ ...overviewQuery, initialData: Route.useLoaderData() });
   const { overview, top, fresh, record } = data;
   const firstCall = firstCallDay(data.since);
@@ -254,36 +287,40 @@ function Index() {
         to="/calls"
         className="flex flex-wrap items-baseline gap-x-5 gap-y-1 border-l-2 border-signal px-4 py-2 hover:bg-accent/40"
       >
-        <span className="label-mono text-signal">Called it hit rate</span>
+        <span className="label-mono text-signal">{tr("Called it hit rate")}</span>
         {record.calls === 0 ? (
           <span className="text-sm text-foreground/85">
             {firstCall
-              ? `First call possible ${firstCall}`
-              : "First call possible after 7 days of readings"}
+              ? tr("First call possible {firstCall}", { firstCall })
+              : tr("First call possible after 7 days of readings")}
           </span>
         ) : (
           <>
             <span className="text-sm">
               <span className="num text-base text-foreground">
-                {record.checked7 > 0 ? pct(record.hits7, record.checked7) : "Warming up"}
+                {record.checked7 > 0 ? pct(record.hits7, record.checked7) : tr("Warming up")}
               </span>{" "}
-              <span className="text-muted-foreground">7-day · {record.checked7} checked</span>
+              <span className="text-muted-foreground">
+                {tr("7-day · {checked7} checked", { checked7: record.checked7 })}
+              </span>
             </span>
             <span className="text-sm">
               <span className="num text-base text-foreground">
-                {record.checked30 > 0 ? pct(record.hits30, record.checked30) : "Warming up"}
+                {record.checked30 > 0 ? pct(record.hits30, record.checked30) : tr("Warming up")}
               </span>{" "}
-              <span className="text-muted-foreground">30-day · {record.checked30} checked</span>
+              <span className="text-muted-foreground">
+                {tr("30-day · {checked30} checked", { checked30: record.checked30 })}
+              </span>
             </span>
             <span className="text-sm text-muted-foreground">
-              {record.calls} {record.calls === 1 ? "call" : "calls"} logged
+              {record.calls} {record.calls === 1 ? "call" : "calls"} {tr("logged")}
             </span>
           </>
         )}
-        <span className="label-mono ml-auto text-muted-foreground">Track record →</span>
+        <span className="label-mono ml-auto text-muted-foreground">{tr("Track record →")}</span>
       </Link>
       <DocsLink to="called-it" className="mt-1">
-        How calls and hit rates work
+        {tr("How calls and hit rates work")}
       </DocsLink>
     </>
   );
@@ -308,55 +345,62 @@ function Index() {
         >
           <div className="min-w-0 xl:order-2">
             <p className="label-mono text-signal">
-              The intelligence behind what&apos;s next · free · no account needed
+              {tr("The intelligence behind what's next · free · no account needed")}
             </p>
             <h1 className="mt-4 max-w-4xl font-display text-[clamp(1.5rem,9.2vw,2.25rem)] font-black sm:text-[clamp(2.25rem,6vw,4.5rem)] uppercase leading-[0.95] tracking-tight lg:text-[clamp(2.5rem,4.4vw,3.75rem)] xl:text-[clamp(2rem,3.1vw,3.5rem)]">
-              See the next breakout repo <span className="text-signal">before everyone else.</span>
+              {tr("See the next breakout repo")}{" "}
+              <span className="text-signal">{tr("before everyone else.")}</span>
             </h1>
             <p className="mt-5 text-base text-foreground/85 sm:text-lg">
-              Rising GitHub projects, measured every hour.
+              {tr("Rising GitHub projects, measured every hour.")}
             </p>
             <HeroSearch />
             <p className="label-mono mt-3 hidden flex-wrap items-center gap-x-4 gap-y-2 text-muted-foreground sm:flex">
-              <span>Or jump in:</span>
+              <span>{tr("Or jump in:")}</span>
               <Link to="/screener" className="text-foreground/85 hover:text-signal">
-                Full screener
+                {tr("Full screener")}
               </Link>
               <Link
                 to="/sector/$name"
                 params={{ name: "AI & Agents" }}
                 className="text-foreground/85 hover:text-signal"
               >
-                AI & Agents
+                {tr("AI & Agents")}
               </Link>
               <Link
                 to="/sector/$name"
                 params={{ name: "Rust" }}
                 className="text-foreground/85 hover:text-signal"
               >
-                Rust
+                {tr("Rust")}
               </Link>
               <Link to="/calls" className="text-foreground/85 hover:text-signal">
-                Track record
+                {tr("Track record")}
               </Link>
               <Link to="/scanner" className="text-foreground/85 hover:text-signal">
-                Post-quantum scanner
+                {tr("Post-quantum scanner")}
               </Link>
             </p>
             <TileGrid className="mt-10 grid-cols-2 md:grid-cols-4 lg:grid-cols-2 2xl:grid-cols-4">
               <Tile
-                label="Repos on the radar"
+                label={tr("Repos on the radar")}
                 value={overview.repos.toLocaleString("en-US")}
                 pending={empty}
               />
-              <Tile label="Stars monitored" value={formatCompact(overview.stars)} pending={empty} />
-              <Tile label="Signal sectors" value={SECTOR_COUNT} />
               <Tile
-                label="24h velocity measured"
+                label={tr("Stars monitored")}
+                value={formatCompact(overview.stars)}
+                pending={empty}
+              />
+              <Tile label={tr("Signal sectors")} value={SECTOR_COUNT} />
+              <Tile
+                label={tr("24h velocity measured")}
                 info="measured"
                 value={`${Math.round(measuredShare * 100)}%`}
                 pending={measuredShare < 0.5}
-                hint={measuredShare < 0.5 ? "Needs a full day of snapshots" : "Of tracked repos"}
+                hint={
+                  measuredShare < 0.5 ? tr("Needs a full day of snapshots") : tr("Of tracked repos")
+                }
               />
             </TileGrid>
             <div className="mt-6 xl:hidden">{hitRate}</div>
@@ -366,7 +410,11 @@ function Index() {
             top={top}
             fresh={fresh}
             calls={record.calls}
-            callsNote={firstCall ? `First call possible ${firstCall}` : "First call after 7 days"}
+            callsNote={
+              firstCall
+                ? tr("First call possible {firstCall}", { firstCall })
+                : tr("First call after 7 days")
+            }
           />
 
           <div className="min-w-0 lg:self-start xl:order-3">
@@ -374,7 +422,7 @@ function Index() {
               <HeroDossier repo={leader} />
             ) : (
               <StateBox kind="warming">
-                First sweep in progress — the loudest blip appears here within a minute.
+                {tr("First sweep in progress — the loudest blip appears here within a minute.")}
               </StateBox>
             )}
             <div className="mt-6 hidden xl:block">{hitRate}</div>
@@ -387,53 +435,53 @@ function Index() {
       {/* What Omnivarus is, in plain words */}
       <section {...chapter("what")} className={`scroll-mt-20 ${WRAP} ${PAD}`}>
         <ChapterHead id="what" />
-        <Head label="What is Omnivarus" title="A radar for open-source code">
-          Omnivarus is a free website that watches{" "}
-          {overview.repos > 0 ? overview.repos.toLocaleString("en-US") : "thousands of"} public code
-          projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records
-          their stars, forks and commits, so it can show which projects are really speeding up,
-          before they reach the trending lists. It is made for developers, investors and writers who
-          want to know what is rising while it is still small.
+        <Head label={tr("What is Omnivarus")} title={tr("A radar for open-source code")}>
+          {tr("Omnivarus is a free website that watches")}{" "}
+          {overview.repos > 0 ? overview.repos.toLocaleString("en-US") : tr("thousands of")}{" "}
+          {tr(
+            "public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, before they reach the trending lists. It is made for developers, investors and writers who want to know what is rising while it is still small.",
+            { SECTOR_COUNT },
+          )}
         </Head>
         <ol className="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {OFFERS.map((o, i) => (
             <li key={o.title} className="fx-spot flex flex-col border-t border-signal/40 pt-5">
               <p className="num text-sm text-signal">{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="mt-3 font-display text-lg font-bold">{o.title}</h3>
-              <p className="mt-2 flex-1 text-sm text-muted-foreground">{o.text}</p>
+              <h3 className="mt-3 font-display text-lg font-bold">{tr(o.title)}</h3>
+              <p className="mt-2 flex-1 text-sm text-muted-foreground">{tr(o.text)}</p>
               <Link
                 to={o.to}
                 className="label-mono mt-5 inline-flex min-h-11 items-center gap-2 text-signal hover:text-foreground"
               >
-                {o.cta} <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                {tr(o.cta)} <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </Link>
             </li>
           ))}
         </ol>
         <p className="mt-6 text-sm text-muted-foreground">
-          Also here:{" "}
+          {tr("Also here:")}{" "}
           <Link to="/authors" className="text-signal underline underline-offset-4">
-            builder profiles
+            {tr("builder profiles")}
           </Link>
-          , the{" "}
+          {tr(", the")}{" "}
           <Link to="/graph" className="text-signal underline underline-offset-4">
-            builder graph
+            {tr("builder graph")}
           </Link>
           ,{" "}
           <Link to="/community" className="text-signal underline underline-offset-4">
-            community rooms
+            {tr("community rooms")}
           </Link>
           , a{" "}
           <Link to="/watchlist" className="text-signal underline underline-offset-4">
-            watchlist
+            {tr("watchlist")}
           </Link>{" "}
-          and the{" "}
+          {tr("and the")}{" "}
           <Link to="/qday" className="text-signal underline underline-offset-4">
-            Q-Day clock
+            {tr("Q-Day clock")}
           </Link>
-          . Signals are not advice and scans are not security audits.{" "}
+          {tr(". Signals are not advice and scans are not security audits.")}{" "}
           <Link to="/disclaimer" className="text-signal underline underline-offset-4">
-            Read the disclaimer
+            {tr("Read the disclaimer")}
           </Link>
           .
         </p>
@@ -449,16 +497,16 @@ function Index() {
         >
           <ChapterHead id="radar" />
           <div className="min-w-0">
-            <SectionLabel>Live radar</SectionLabel>
-            <h2 className={H2}>Every blip, on one scope</h2>
+            <SectionLabel>{tr("Live radar")}</SectionLabel>
+            <h2 className={H2}>{tr("Every blip, on one scope")}</h2>
             <p className={LEAD}>
-              The top movers right now, plotted by sector. The closer a blip sits to the centre, the
-              more momentum it has. Filter by sector, switch to a list, or freeze the sweep to read
-              it.
+              {tr(
+                "The top movers right now, plotted by sector. The closer a blip sits to the centre, the more momentum it has. Filter by sector, switch to a list, or freeze the sweep to read it.",
+              )}
             </p>
             {/* The four signal labels, counted live across every tracked repo */}
             <ol
-              aria-label="Signal labels across every tracked repo"
+              aria-label={tr("Signal labels across every tracked repo")}
               className="mt-8 grid grid-cols-2 border-l border-t border-border"
             >
               {SIGNALS.map(([label, rule]) => (
@@ -472,23 +520,25 @@ function Index() {
                     {signalCount(label)}
                   </p>
                   <h3 className="mt-2 font-display text-sm font-bold">{label}</h3>
-                  <p className="label-mono mt-1 text-muted-foreground">{rule}</p>
+                  <p className="label-mono mt-1 text-muted-foreground">{tr(rule)}</p>
                 </li>
               ))}
             </ol>
             <p className="mt-3 text-xs text-muted-foreground">
               {counts
-                ? `Counted across all ${counts.total.toLocaleString("en-US")} tracked repos, updated as readings come in.`
-                : "Counted across every tracked repo, updated as readings come in."}
+                ? tr("Counted across all {total} tracked repos, updated as readings come in.", {
+                    total: counts.total.toLocaleString("en-US"),
+                  })
+                : tr("Counted across every tracked repo, updated as readings come in.")}
             </p>
             <DocsLink to="labels" className="mt-4">
-              How labels work / why Breakout can be 0
+              {tr("How labels work / why Breakout can be 0")}
             </DocsLink>
           </div>
           <div className="mx-auto w-full min-w-0 max-w-[44rem]">
             {top.length === 0 ? (
               <StateBox kind="warming">
-                First sweep in progress — contacts appear within a minute.
+                {tr("First sweep in progress — contacts appear within a minute.")}
               </StateBox>
             ) : (
               <LazyInView fallback={<div className="aspect-square w-full" aria-hidden="true" />}>
@@ -510,12 +560,13 @@ function Index() {
         >
           <ChapterHead id="early" />
           <div className="min-w-0">
-            <SectionLabel>Early Signal</SectionLabel>
-            <h2 className={H2}>Flagged before it trended</h2>
+            <SectionLabel>{tr("Early Signal")}</SectionLabel>
+            <h2 className={H2}>{tr("Flagged before it trended")}</h2>
             <p className={LEAD}>
-              Every tracked repo gets an Early Signal from 0 to 100, with a direction and a
-              confidence. When one crosses {CALL_THRESHOLD}, Omnivarus logs a dated call in public —
-              then shows what happened 7 and 30 days later, hits and misses alike.
+              {tr(
+                "Every tracked repo gets an Early Signal from 0 to 100, with a direction and a confidence. When one crosses {CALL_THRESHOLD}, Omnivarus logs a dated call in public — then shows what happened 7 and 30 days later, hits and misses alike.",
+                { CALL_THRESHOLD },
+              )}
             </p>
             <ol className="mt-8 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2">
               {PARTS.map((p, i) => (
@@ -536,26 +587,28 @@ function Index() {
                     />
                   </span>
                   <p className="mt-1 hidden text-sm text-muted-foreground sm:block">
-                    {EARLY_COPY[p.key]}
+                    {tr(EARLY_COPY[p.key])}
                   </p>
                 </li>
               ))}
             </ol>
             <p className="mt-4 text-sm text-muted-foreground">
-              A signal, not advice. A score stays “warming up” until a repo has {WARMUP_DAYS} days
-              of readings.
+              {tr(
+                "A signal, not advice. A score stays “warming up” until a repo has {WARMUP_DAYS} days of readings.",
+                { WARMUP_DAYS },
+              )}
             </p>
             <Link to="/calls" className="btn-solid mt-5 gap-2">
-              See the track record <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              {tr("See the track record")} <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </Link>
           </div>
           <div className="min-w-0">
-            <SectionLabel>Top 5 right now</SectionLabel>
-            <h2 className={H2}>Loudest signals</h2>
+            <SectionLabel>{tr("Top 5 right now")}</SectionLabel>
+            <h2 className={H2}>{tr("Loudest signals")}</h2>
             <div className="mt-6 border border-signal">
               {top.length === 0 ? (
                 <StateBox kind="warming" className="border-0">
-                  First sweep in progress — contacts appear within a minute.
+                  {tr("First sweep in progress — contacts appear within a minute.")}
                 </StateBox>
               ) : (
                 top
@@ -567,7 +620,7 @@ function Index() {
               to="/screener"
               className="label-mono mt-4 inline-flex items-center gap-2 text-signal hover:text-foreground"
             >
-              View full screener <ArrowUpRight className="size-3.5" />
+              {tr("View full screener")} <ArrowUpRight className="size-3.5" />
             </Link>
           </div>
         </div>
@@ -579,16 +632,17 @@ function Index() {
           <ChapterHead id="sectors" />
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <SectionLabel>{SECTOR_COUNT}-sector ecosystem</SectionLabel>
-              <h2 className={H2}>Pick your band</h2>
+              <SectionLabel>{tr("{SECTOR_COUNT}-sector ecosystem", { SECTOR_COUNT })}</SectionLabel>
+              <h2 className={H2}>{tr("Pick your band")}</h2>
             </div>
             <p className="label-mono text-muted-foreground">
-              {overview.repos.toLocaleString("en-US")} repos tracked
+              {overview.repos.toLocaleString("en-US")} {tr("repos tracked")}
             </p>
           </div>
           <p className={LEAD}>
-            The busiest sectors right now. Each has its own page: the loudest repos, languages,
-            licenses, topics and a room to talk.
+            {tr(
+              "The busiest sectors right now. Each has its own page: the loudest repos, languages, licenses, topics and a room to talk.",
+            )}
           </p>
           <div
             id="sector-grid"
@@ -613,7 +667,8 @@ function Index() {
                   </span>
                   <span className="num mt-3 block text-2xl">{s?.count ?? 0}</span>
                   <span className="label-mono text-muted-foreground">
-                    repos{s && s.momentum >= 0.05 ? ` · avg ${s.momentum.toFixed(1)}` : ""}
+                    {tr("repos")}
+                    {s && s.momentum >= 0.05 ? ` · avg ${s.momentum.toFixed(1)}` : ""}
                   </span>
                 </Link>
               );
@@ -626,7 +681,9 @@ function Index() {
             onClick={() => setAllSectors((v) => !v)}
             className="btn-line mt-6 gap-2"
           >
-            {allSectors ? "Show fewer sectors" : `Show all ${SECTOR_COUNT} sectors`}
+            {allSectors
+              ? tr("Show fewer sectors")
+              : tr("Show all {sectorCount} sectors", { sectorCount: SECTOR_COUNT })}
           </button>
         </div>
       </section>
@@ -638,17 +695,18 @@ function Index() {
       >
         <ChapterHead id="dossier" />
         <div className="min-w-0">
-          <SectionLabel>Every repo gets a dossier</SectionLabel>
-          <h2 className={H2}>Past the star count</h2>
+          <SectionLabel>{tr("Every repo gets a dossier")}</SectionLabel>
+          <h2 className={H2}>{tr("Past the star count")}</h2>
           <p className={LEAD}>
-            Stars are easy to count and easy to misread. A dossier puts them next to the things that
-            should move with them.
+            {tr(
+              "Stars are easy to count and easy to misread. A dossier puts them next to the things that should move with them.",
+            )}
           </p>
           <ul className="mt-8 space-y-3">
             {DOSSIER.map((line) => (
               <li key={line} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 text-sm">
                 <Check className="mt-0.5 size-4 text-signal" aria-hidden="true" />
-                <span>{line}</span>
+                <span>{tr(line)}</span>
               </li>
             ))}
           </ul>
@@ -658,7 +716,7 @@ function Index() {
               params={{ owner: leader.owner, name: leader.name }}
               className="mt-8 inline-flex items-center gap-2 border border-signal px-5 py-3 font-display text-sm font-bold uppercase text-signal hover:bg-signal hover:text-primary-foreground"
             >
-              Open a live dossier <ArrowRight className="size-4" />
+              {tr("Open a live dossier")} <ArrowRight className="size-4" />
             </Link>
           ) : null}
         </div>
@@ -666,7 +724,7 @@ function Index() {
           className="fx-unfold min-w-0 border border-border bg-surface p-5 sm:p-8"
           aria-hidden="true"
         >
-          <p className="label-mono text-muted-foreground">Do the stars hold up?</p>
+          <p className="label-mono text-muted-foreground">{tr("Do the stars hold up?")}</p>
           <p className="num mt-2 text-6xl">
             3<span className="text-2xl text-muted-foreground"> / 3</span>
           </p>
@@ -689,7 +747,9 @@ function Index() {
               />
             ))}
           </div>
-          <p className="label-mono mt-3 text-muted-foreground">Trending streak · illustration</p>
+          <p className="label-mono mt-3 text-muted-foreground">
+            {tr("Trending streak · illustration")}
+          </p>
         </div>
       </section>
 
@@ -702,13 +762,14 @@ function Index() {
         <span className="fx-scanline" aria-hidden="true" />
         <div className={`fx-scan-body relative ${WRAP} ${PAD}`}>
           <ChapterHead id="qday" />
-          <SectionLabel>Post-quantum scanner · free</SectionLabel>
+          <SectionLabel>{tr("Post-quantum scanner · free")}</SectionLabel>
           <h2 className="mt-2 max-w-4xl font-display text-4xl font-black uppercase leading-none sm:text-7xl">
-            Will your stack survive <span className="text-hot">Q-day?</span>
+            {tr("Will your stack survive")} <span className="text-hot">{tr("Q-day?")}</span>
           </h2>
           <p className={LEAD}>
-            Quantum computers will break RSA and elliptic-curve cryptography. Point the scanner at
-            any public repository and see where it is exposed and what to swap in.
+            {tr(
+              "Quantum computers will break RSA and elliptic-curve cryptography. Point the scanner at any public repository and see where it is exposed and what to swap in.",
+            )}
           </p>
           <ol className="mt-10 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 lg:grid-cols-4">
             {SCAN_CHECKS.map(([title, text], i) => (
@@ -716,8 +777,8 @@ function Index() {
                 <p className="font-display text-4xl font-black text-outline">
                   {String(i + 1).padStart(2, "0")}
                 </p>
-                <h3 className="mt-4 font-display text-lg font-bold">{title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{text}</p>
+                <h3 className="mt-4 font-display text-lg font-bold">{tr(title)}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{tr(text)}</p>
               </li>
             ))}
           </ol>
@@ -725,7 +786,7 @@ function Index() {
             to="/scanner"
             className="mt-8 inline-flex items-center gap-2 bg-signal px-6 py-4 font-display text-sm font-bold uppercase text-primary-foreground transition-transform hover:-translate-y-0.5"
           >
-            <ShieldCheck className="size-4" /> Open the scanner
+            <ShieldCheck className="size-4" /> {tr("Open the scanner")}
           </Link>
         </div>
       </section>
@@ -738,13 +799,15 @@ function Index() {
         <div className="fx-bg fx-nodes" aria-hidden="true" />
         <div className={`relative ${WRAP} ${PAD}`}>
           <ChapterHead id="open" />
-          <SectionLabel>Open source · AGPL-3.0</SectionLabel>
+          <SectionLabel>{tr("Open source · AGPL-3.0")}</SectionLabel>
           <h2 className={H2}>
-            Built in the open. <span className="text-signal">Build it with us.</span>
+            {tr("Built in the open.")}{" "}
+            <span className="text-signal">{tr("Build it with us.")}</span>
           </h2>
           <p className={`${LEAD} mb-10`}>
-            Omnivarus is one person's project with the code on GitHub. Bug reports, docs fixes,
-            feature ideas and pull requests all make it better.
+            {tr(
+              "Omnivarus is one person's project with the code on GitHub. Bug reports, docs fixes, feature ideas and pull requests all make it better.",
+            )}
           </p>
           <LazyInView fallback={<div className="min-h-[34rem]" aria-hidden="true" />}>
             <OpenSource />
@@ -758,8 +821,8 @@ function Index() {
         <div className={`relative ${WRAP} grid grid-cols-1 gap-12 ${PAD} md:grid-cols-2`}>
           <ChapterHead id="method" />
           <div className="min-w-0">
-            <SectionLabel>Transparent methodology</SectionLabel>
-            <h2 className={H2_SPLIT}>Formulas, in the open</h2>
+            <SectionLabel>{tr("Transparent methodology")}</SectionLabel>
+            <h2 className={H2_SPLIT}>{tr("Formulas, in the open")}</h2>
             <div className="mt-6 divide-y divide-border border border-border">
               {[
                 ["Momentum", "3·v_1h + 1.5·v_24h + 0.5·v_7d"],
@@ -777,19 +840,21 @@ function Index() {
               to="/docs"
               className="label-mono mt-4 inline-flex items-center gap-2 text-signal hover:text-foreground"
             >
-              Full methodology <ArrowUpRight className="size-3.5" />
+              {tr("Full methodology")} <ArrowUpRight className="size-3.5" />
             </Link>
           </div>
           <div className="min-w-0">
-            <SectionLabel>Developer FAQ</SectionLabel>
-            <h2 className={H2_SPLIT}>Honest answers</h2>
+            <SectionLabel>{tr("Developer FAQ")}</SectionLabel>
+            <h2 className={H2_SPLIT}>{tr("Honest answers")}</h2>
             <Accordion type="single" collapsible className="mt-4">
               {FAQ.map(([q, a]) => (
                 <AccordionItem key={q} value={q}>
                   <AccordionTrigger className="text-left font-display text-sm font-medium">
-                    {q}
+                    {tr(q)}
                   </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground">{a}</AccordionContent>
+                  <AccordionContent className="text-muted-foreground">
+                    {tr(a, { sectors: SECTOR_COUNT })}
+                  </AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>
@@ -801,16 +866,16 @@ function Index() {
       <section data-reveal="rise" className={WRAP}>
         <div className="border border-signal bg-signal p-8 text-primary-foreground sm:p-14">
           <h2 className="font-display text-4xl font-black uppercase leading-none sm:text-7xl">
-            Catch it while it's a blip.
+            {tr("Catch it while it's a blip.")}
           </h2>
           <p className="mt-4 max-w-xl text-base font-medium">
-            Measured signals, honest history, zero noise.
+            {tr("Measured signals, honest history, zero noise.")}
           </p>
           <Link
             to="/screener"
             className="mt-8 inline-flex items-center gap-2 bg-background px-6 py-4 font-display text-sm font-bold uppercase text-foreground transition-transform hover:-translate-y-0.5"
           >
-            Explore the radar <ArrowUpRight className="size-4" />
+            {tr("Explore the radar")} <ArrowUpRight className="size-4" />
           </Link>
         </div>
       </section>

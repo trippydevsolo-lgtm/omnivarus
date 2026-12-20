@@ -1,6 +1,8 @@
 // The Early Signal: pure rules for the score, its confidence, the "Called it" outcomes and the
 // plain-English "why it's rising" text. The server feeds it stored readings; nothing here fetches.
 
+import { englishT, type Translate } from "@/i18n/format";
+
 /** A call is logged when a repo reaches this score with enough confidence and 7 days of readings. */
 export const CALL_THRESHOLD = 70;
 export const CALL_MIN_CONFIDENCE = 60;
@@ -249,13 +251,13 @@ export function readmeExcerpt(markdown: string): string | null {
   return null;
 }
 
-const plural = (n: number, word: string) =>
-  `${n.toLocaleString("en-US")} ${word}${n === 1 ? "" : "s"}`;
+const n = (v: number) => v.toLocaleString("en-US");
 
 /** Plain-English reasons, strongest evidence first. Only says what the readings show. */
 export function whyRising(
   facts: Facts | null,
   parts: Parts | null,
+  t: Translate = englishT,
 ): { title: string; text: string }[] {
   if (!facts || !parts) return [];
   const out: { title: string; text: string; weight: number }[] = [];
@@ -265,69 +267,119 @@ export function whyRising(
       out.push({ title, text, weight: v * (PARTS.find((p) => p.key === key)?.weight ?? 0) });
   };
   if (facts.gain24 !== null) {
+    const g = Math.max(0, facts.gain24);
     const usual =
       facts.priorPerDay !== null
-        ? `, against about ${Math.max(0, Math.round(facts.priorPerDay)).toLocaleString("en-US")} on a usual day this week`
+        ? t(", against about {usual} on a usual day this week", {
+            usual: n(Math.max(0, Math.round(facts.priorPerDay))),
+          })
         : "";
     const week =
       facts.growth7 !== null
-        ? ` It is ${Math.round(facts.growth7 * 100)}% bigger than a week ago.`
+        ? " " + t("It is {pct}% bigger than a week ago.", { pct: Math.round(facts.growth7 * 100) })
         : "";
     add(
       "accel",
-      "Stars are speeding up",
-      `${plural(Math.max(0, facts.gain24), "new star")} in the last 24 hours${usual}.${week}`,
+      t("Stars are speeding up"),
+      (g === 1
+        ? t("1 new star in the last 24 hours{usual}.", { usual })
+        : t("{count} new stars in the last 24 hours{usual}.", { count: n(g), usual })) + week,
     );
   }
   if (facts.forkGain !== null) {
+    const week = facts.forkWindow === "7d";
+    const c = { count: n(facts.forkGain) };
     add(
       "forks",
-      "Builders are copying it",
-      `${plural(facts.forkGain, "new fork")} in the last ${facts.forkWindow === "7d" ? "7 days" : "24 hours"} — people are taking the code to build with, not only bookmarking it.`,
+      t("Builders are copying it"),
+      facts.forkGain === 1
+        ? week
+          ? t(
+              "1 new fork in the last 7 days — people are taking the code to build with, not only bookmarking it.",
+            )
+          : t(
+              "1 new fork in the last 24 hours — people are taking the code to build with, not only bookmarking it.",
+            )
+        : week
+          ? t(
+              "{count} new forks in the last 7 days — people are taking the code to build with, not only bookmarking it.",
+              c,
+            )
+          : t(
+              "{count} new forks in the last 24 hours — people are taking the code to build with, not only bookmarking it.",
+              c,
+            ),
     );
   }
   if (facts.newContributors !== null) {
     add(
       "contributors",
-      "New people are contributing",
-      `${plural(facts.newContributors, "author")} made a first commit in the last two weeks.`,
+      t("New people are contributing"),
+      facts.newContributors === 1
+        ? t("1 author made a first commit in the last two weeks.")
+        : t("{count} authors made a first commit in the last two weeks.", {
+            count: n(facts.newContributors),
+          }),
     );
   }
   if (facts.commits7d !== null) {
     add(
       "heartbeat",
-      "The code is moving",
-      `${plural(facts.commits7d, "commit")} landed on the main branch this week.`,
+      t("The code is moving"),
+      facts.commits7d === 1
+        ? t("1 commit landed on the main branch this week.")
+        : t("{count} commits landed on the main branch this week.", { count: n(facts.commits7d) }),
     );
   } else if (facts.daysSincePush !== null) {
     add(
       "heartbeat",
-      "The code is moving",
+      t("The code is moving"),
       facts.daysSincePush === 0
-        ? "Code was pushed today."
-        : `Code was last pushed ${plural(facts.daysSincePush, "day")} ago.`,
+        ? t("Code was pushed today.")
+        : facts.daysSincePush === 1
+          ? t("Code was last pushed 1 day ago.")
+          : t("Code was last pushed {count} days ago.", { count: n(facts.daysSincePush) }),
     );
   }
   if (facts.notable !== null && facts.notable > 0) {
     const names = facts.notableNames.length > 0 ? ` (${facts.notableNames.join(", ")})` : "";
+    const followers = n(NOTABLE_FOLLOWERS);
     add(
       "notable",
-      "Notable builders noticed",
-      `${plural(facts.notable, "recent stargazer")} ${facts.notable === 1 ? "has" : "have"} over ${NOTABLE_FOLLOWERS.toLocaleString("en-US")} followers${names}.`,
+      t("Notable builders noticed"),
+      facts.notable === 1
+        ? t("1 recent stargazer has over {followers} followers{names}.", { followers, names })
+        : t("{count} recent stargazers have over {followers} followers{names}.", {
+            count: n(facts.notable),
+            followers,
+            names,
+          }),
     );
   }
   if (facts.moves) {
+    const followers = n(NOTABLE_FOLLOWERS);
     add(
       "notable",
-      "A notable builder moved in",
-      `${plural(facts.moves, "builder")} with over ${NOTABLE_FOLLOWERS.toLocaleString("en-US")} followers recently started or joined this repo.`,
+      t("A notable builder moved in"),
+      facts.moves === 1
+        ? t("1 builder with over {followers} followers recently started or joined this repo.", {
+            followers,
+          })
+        : t(
+            "{count} builders with over {followers} followers recently started or joined this repo.",
+            { count: n(facts.moves), followers },
+          ),
     );
   }
   if (facts.hnPoints !== null && facts.hnPoints > 0) {
+    const story = facts.hnTitle ? `“${facts.hnTitle}” — ` : "";
     add(
       "hn",
-      "It reached Hacker News",
-      `${facts.hnTitle ? `“${facts.hnTitle}” — ` : ""}${plural(facts.hnPoints, "point")} across stories linking to this repo.`,
+      t("It reached Hacker News"),
+      story +
+        (facts.hnPoints === 1
+          ? t("1 point across stories linking to this repo.")
+          : t("{count} points across stories linking to this repo.", { count: n(facts.hnPoints) })),
     );
   }
   return out.sort((a, b) => b.weight - a.weight).map(({ title, text }) => ({ title, text }));

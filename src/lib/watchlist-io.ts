@@ -1,5 +1,7 @@
 // Watchlist export and import. Runs only in the browser: the file is built and read on the device
 // and never sent to Omnivarus. Importing only adds; nothing already saved is removed.
+import { interpolate } from "@/i18n/format";
+import { msg } from "@/i18n/messages";
 export const EXPORT_FORMAT = "firstblip-watchlist";
 export const EXPORT_VERSION = 1;
 export const MAX_IMPORT_BYTES = 200_000;
@@ -89,9 +91,9 @@ function collect(raw: unknown[], norm: (s: string) => string | null) {
 export function parseImport(text: string): ParsedImport {
   const empty = { watchlist: [], follows: [], invalid: 0 };
   if (text.length > MAX_IMPORT_BYTES)
-    return { ...empty, error: "That file is too big. Exports are well under 200 KB." };
+    return { ...empty, error: msg("That file is too big. Exports are well under 200 KB.") };
   const trimmed = text.trim();
-  if (!trimmed) return { ...empty, error: "That file is empty." };
+  if (!trimmed) return { ...empty, error: msg("That file is empty.") };
 
   let repos: unknown[] = [];
   let logins: unknown[] = [];
@@ -100,7 +102,7 @@ export function parseImport(text: string): ParsedImport {
     try {
       data = JSON.parse(trimmed);
     } catch {
-      return { ...empty, error: "That file isn't valid JSON." };
+      return { ...empty, error: msg("That file isn't valid JSON.") };
     }
     if (Array.isArray(data)) repos = data;
     else if (data && typeof data === "object") {
@@ -108,7 +110,7 @@ export function parseImport(text: string): ParsedImport {
       if (Array.isArray(o["watchlist"])) repos = o["watchlist"];
       if (Array.isArray(o["follows"])) logins = o["follows"];
       if (!Array.isArray(o["watchlist"]) && !Array.isArray(o["follows"]))
-        return { ...empty, error: "No watchlist or followed builders found in that file." };
+        return { ...empty, error: msg("No watchlist or followed builders found in that file.") };
     }
   } else {
     repos = trimmed
@@ -119,14 +121,19 @@ export function parseImport(text: string): ParsedImport {
   }
 
   if (repos.length + logins.length > MAX_IMPORT_ITEMS)
-    return { ...empty, error: `That file has more than ${MAX_IMPORT_ITEMS} entries.` };
+    return {
+      ...empty,
+      error: interpolate(msg("That file has more than {maxImportItems} entries."), {
+        maxImportItems: MAX_IMPORT_ITEMS,
+      }),
+    };
   const r = collect(repos, normaliseRepo);
   const l = collect(logins, normaliseLogin);
   const result = { watchlist: r.list, follows: l.list, invalid: r.invalid + l.invalid };
   if (result.watchlist.length === 0 && result.follows.length === 0)
     return {
       ...result,
-      error: "No repository names found. Use owner/name, one per line, or a Omnivarus export.",
+      error: msg("No repository names found. Use owner/name, one per line, or a Omnivarus export."),
     };
   return result;
 }

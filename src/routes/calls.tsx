@@ -29,6 +29,7 @@ import { callsQuery } from "@/lib/radar.queries";
 import { formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
+import { msg, useT } from "@/i18n";
 export const Route = createFileRoute("/calls")({
   loader: ({ context }) => context.queryClient.ensureQueryData(callsQuery),
   head: () => ({
@@ -51,7 +52,9 @@ export const Route = createFileRoute("/calls")({
   }),
   component: Calls,
   errorComponent: ({ reset }) => (
-    <RouteError reset={reset}>The track record could not load. Try again shortly.</RouteError>
+    <RouteError reset={reset}>
+      {msg("The track record could not load. Try again shortly.")}
+    </RouteError>
   ),
   notFoundComponent: () => null,
 });
@@ -83,6 +86,7 @@ function useMinuteClock(active: boolean) {
 
 /** Shown while no call exists yet: a countdown to the first possible call and an example of what a receipt will hold. */
 function WarmingCalls({ since }: { since?: string | null }) {
+  const tr = useT();
   const first = since ? new Date(since).getTime() + WARMUP_DAYS * DAY : null;
   const now = useMinuteClock(first !== null);
   const left = first !== null && now !== null ? first - now : null;
@@ -97,10 +101,10 @@ function WarmingCalls({ since }: { since?: string | null }) {
   return (
     <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
       <div className="border border-border/60 bg-surface p-6">
-        <p className="label-mono text-signal">First possible call</p>
+        <p className="label-mono text-signal">{tr("First possible call")}</p>
         {first === null ? (
           <p className="mt-3 text-muted-foreground">
-            Readings haven't started yet, so the countdown starts with the first reading.
+            {tr("Readings haven't started yet, so the countdown starts with the first reading.")}
           </p>
         ) : parts ? (
           <p className="mt-3 flex flex-wrap items-baseline gap-x-6 gap-y-2">
@@ -112,36 +116,50 @@ function WarmingCalls({ since }: { since?: string | null }) {
             ))}
           </p>
         ) : left !== null ? (
-          <p className="mt-3 font-display text-2xl font-bold uppercase">Warm-up is over</p>
+          <p className="mt-3 font-display text-2xl font-bold uppercase">{tr("Warm-up is over")}</p>
         ) : (
           <p className="mt-3 num text-4xl">{day(first)}</p>
         )}
         <p className="mt-4 text-sm text-muted-foreground">
-          No call can be made before a repo has {WARMUP_DAYS} days of readings.
+          {tr("No call can be made before a repo has {WARMUP_DAYS} days of readings.", {
+            WARMUP_DAYS,
+          })}
           {since && first !== null
-            ? ` Readings began ${day(since)}, so the earliest call can come on ${day(first)} (UTC).`
+            ? tr(" Readings began {since}, so the earliest call can come on {first} (UTC).", {
+                since: day(since),
+                first: day(first),
+              })
             : ""}
           {left !== null && left <= 0
-            ? " A call appears here as soon as a repo crosses the line."
+            ? tr(" A call appears here as soon as a repo crosses the line.")
             : ""}
         </p>
         <a
           href="#closest"
           className="label-mono mt-4 inline-flex items-center gap-1.5 text-foreground underline underline-offset-4 hover:text-signal"
         >
-          See the repos closest to a call <ArrowDown className="size-3.5" aria-hidden="true" />
+          {tr("See the repos closest to a call")}{" "}
+          <ArrowDown className="size-3.5" aria-hidden="true" />
         </a>
       </div>
       <figure className="border border-dashed border-border p-6">
-        <p className="label-mono text-muted-foreground">Example receipt · not a real call</p>
+        <p className="label-mono text-muted-foreground">
+          {tr("Example receipt · not a real call")}
+        </p>
         <dl className="mt-4 divide-y divide-border/60 text-sm">
           {[
             ["Called", "The date and time, stored once"],
             ["Repository", "owner/name"],
             ["Score", `${CALL_THRESHOLD} or more, confidence ${CALL_MIN_CONFIDENCE}% or more`],
             ["Stars at call", "Recorded at that moment, never edited"],
-            ["7 days later", `Hit at +${HIT_7D * 100}% stars or more, otherwise Miss`],
-            ["30 days later", `Hit at +${HIT_30D * 100}% stars or more, otherwise Miss`],
+            [
+              "7 days later",
+              tr("Hit at +{hit7d}% stars or more, otherwise Miss", { hit7d: HIT_7D * 100 }),
+            ],
+            [
+              "30 days later",
+              tr("Hit at +{hit30d}% stars or more, otherwise Miss", { hit30d: HIT_30D * 100 }),
+            ],
           ].map(([label, text]) => (
             <div key={label} className="grid grid-cols-[8.5rem_minmax(0,1fr)] gap-3 py-2">
               <dt className="label-mono text-muted-foreground">{label}</dt>
@@ -150,7 +168,7 @@ function WarmingCalls({ since }: { since?: string | null }) {
           ))}
         </dl>
         <figcaption className="mt-4 text-sm text-muted-foreground">
-          Every real call gets a line like this in the table. Misses stay next to hits.
+          {tr("Every real call gets a line like this in the table. Misses stay next to hits.")}
         </figcaption>
       </figure>
     </div>
@@ -171,11 +189,12 @@ function Outcome({
   calledAt: string;
   afterDays: number;
 }) {
+  const tr = useT();
   const result = callOutcome(at, later, needed);
   if (result === "pending" || later === null) {
     return (
       <span className="label-mono text-muted-foreground">
-        Due {day(new Date(calledAt).getTime() + afterDays * DAY)}
+        {tr("Due")} {day(new Date(calledAt).getTime() + afterDays * DAY)}
       </span>
     );
   }
@@ -190,13 +209,14 @@ function Outcome({
           result === "hit" ? "border-signal text-signal" : "border-border text-muted-foreground",
         )}
       >
-        {result === "hit" ? "Hit" : "Miss"}
+        {result === "hit" ? tr("Hit") : tr("Miss")}
       </span>
     </span>
   );
 }
 
 function Calls() {
+  const tr = useT();
   const { data } = useSuspenseQuery({ ...callsQuery, initialData: Route.useLoaderData() });
   const { calls } = data;
   const rate = (pick: (c: (typeof calls)[number]) => "hit" | "miss" | "pending") => {
@@ -221,60 +241,72 @@ function Calls() {
       <PageHeader
         crumbs={
           <Breadcrumbs>
-            <Link to="/">Radar</Link>
-            <span>Called it</span>
+            <Link to="/">{tr("Radar")}</Link>
+            <span>{tr("Called it")}</span>
           </Breadcrumbs>
         }
-        label="Track record"
-        title="Called it"
-        intro="Every time a repo's Early Signal crosses the line, Omnivarus logs a dated call here and records what happened 7 and 30 days later. Hits and misses both stay on the page."
+        label={tr("Track record")}
+        title={tr("Called it")}
+        intro={tr(
+          "Every time a repo's Early Signal crosses the line, Omnivarus logs a dated call here and records what happened 7 and 30 days later. Hits and misses both stay on the page.",
+        )}
       />
       <DocsLink to="called-it" className="mt-4">
-        How calls and hit rates work / what they don't prove
+        {tr("How calls and hit rates work / what they don't prove")}
       </DocsLink>
       <a
         href="#proof"
         className="label-mono ml-4 mt-4 inline-flex min-h-6 items-center text-muted-foreground underline underline-offset-4 hover:text-signal"
       >
-        Check that calls weren't edited
+        {tr("Check that calls weren't edited")}
       </a>
 
       <TileGrid className="mt-10 grid-cols-2 md:grid-cols-4">
         <Tile
-          label="Calls made"
+          label={tr("Calls made")}
           info="call"
           value={calls.length}
           pending={calls.length === 0}
-          hint={calls.length === 0 && firstPossible ? `First possible ${firstPossible}` : undefined}
+          hint={
+            calls.length === 0 && firstPossible
+              ? tr("First possible {firstPossible}", { firstPossible })
+              : undefined
+          }
         />
         <Tile
-          label="7-day hit rate"
+          label={tr("7-day hit rate")}
           info="hitRate"
           value={rate7 ? `${rate7.pct}%` : null}
           pending={!rate7}
-          hint={rate7 ? `Of ${rate7.n} checked calls` : "Needs calls 7 days old"}
+          hint={rate7 ? tr("Of {n} checked calls", { n: rate7.n }) : tr("Needs calls 7 days old")}
           tone="signal"
         />
         <Tile
-          label="30-day hit rate"
+          label={tr("30-day hit rate")}
           info="hitRate"
           value={rate30 ? `${rate30.pct}%` : null}
           pending={!rate30}
-          hint={rate30 ? `Of ${rate30.n} checked calls` : "Needs calls 30 days old"}
+          hint={
+            rate30 ? tr("Of {n} checked calls", { n: rate30.n }) : tr("Needs calls 30 days old")
+          }
           tone="signal"
         />
         <Tile
-          label="Repos with a score"
+          label={tr("Repos with a score")}
           value={data.scored.toLocaleString("en-US")}
           pending={data.scored === 0}
           info="early"
-          hint={data.scored === 0 ? `Needs ${WARMUP_DAYS} days of readings` : "Past warm-up"}
+          hint={
+            data.scored === 0
+              ? tr("Needs {warmupDays} days of readings", { warmupDays: WARMUP_DAYS })
+              : tr("Past warm-up")
+          }
         />
       </TileGrid>
 
       <section className="mt-12" aria-labelledby="calls-heading">
         <h2 id="calls-heading" className="font-display text-2xl font-bold uppercase sm:text-3xl">
-          The calls
+          {tr("The calls")}
         </h2>
         {calls.length === 0 ? (
           <WarmingCalls since={data.since} />
@@ -287,7 +319,7 @@ function Calls() {
                   className="row-tap border border-border bg-background p-4 hover:border-signal/60"
                 >
                   <p className="label-mono text-muted-foreground">
-                    Called {day(c.called_at)} · score {c.score}
+                    {tr("Called")} {day(c.called_at)} {tr("· score {score}", { score: c.score })}
                   </p>
                   <Link
                     to="/repo/$owner/$name"
@@ -298,13 +330,15 @@ function Calls() {
                   </Link>
                   <dl className="mt-3 grid grid-cols-1 gap-2 border-t border-border pt-3 text-sm">
                     <div className="flex items-center justify-between gap-3">
-                      <dt className="label-mono text-muted-foreground">At call</dt>
+                      <dt className="label-mono text-muted-foreground">{tr("At call")}</dt>
                       <dd className="font-mono tabular-nums">
-                        {formatCompact(c.stars_at_call)} stars
+                        {tr("{stars_at_call} stars", {
+                          stars_at_call: formatCompact(c.stars_at_call),
+                        })}
                       </dd>
                     </div>
                     <div className="flex items-center justify-between gap-3">
-                      <dt className="label-mono text-muted-foreground">7 days later</dt>
+                      <dt className="label-mono text-muted-foreground">{tr("7 days later")}</dt>
                       <dd>
                         <Outcome
                           at={c.stars_at_call}
@@ -316,7 +350,7 @@ function Calls() {
                       </dd>
                     </div>
                     <div className="flex items-center justify-between gap-3">
-                      <dt className="label-mono text-muted-foreground">30 days later</dt>
+                      <dt className="label-mono text-muted-foreground">{tr("30 days later")}</dt>
                       <dd>
                         <Outcome
                           at={c.stars_at_call}
@@ -334,27 +368,27 @@ function Calls() {
             <div className={cn(T.wrap, "mt-6 hidden md:block")}>
               <table className={T.table}>
                 <caption className="sr-only">
-                  Every call with its date, score and 7-day and 30-day results
+                  {tr("Every call with its date, score and 7-day and 30-day results")}
                 </caption>
                 <thead className={T.head}>
                   <tr className={T.headRow}>
                     <th scope="col" className={T.th}>
-                      Called
+                      {tr("Called")}
                     </th>
                     <th scope="col" className={T.th}>
-                      Repository
+                      {tr("Repository")}
                     </th>
                     <th scope="col" className={T.thNum}>
-                      Score
+                      {tr("Score")}
                     </th>
                     <th scope="col" className={T.thNum}>
-                      Stars at call
+                      {tr("Stars at call")}
                     </th>
                     <th scope="col" className={T.thNum}>
-                      7 days later
+                      {tr("7 days later")}
                     </th>
                     <th scope="col" className={T.thNum}>
-                      30 days later
+                      {tr("30 days later")}
                     </th>
                   </tr>
                 </thead>
@@ -408,24 +442,37 @@ function Calls() {
 
       <div className="mt-16 grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2">
         <Panel
-          title="How a call is made"
+          title={tr("How a call is made")}
           info="call"
-          note="The score is a signal, not advice. The rules are fixed in advance so a call can't be picked after the fact."
+          note={tr(
+            "The score is a signal, not advice. The rules are fixed in advance so a call can't be picked after the fact.",
+          )}
         >
           <ol className="divide-y divide-border border border-border text-sm">
             {[
               [
                 "The line",
-                `Early Signal of ${CALL_THRESHOLD} or more, with confidence of ${CALL_MIN_CONFIDENCE}% or more.`,
+                tr(
+                  "Early Signal of {callThreshold} or more, with confidence of {callMinConfidence}% or more.",
+                  { callThreshold: CALL_THRESHOLD, callMinConfidence: CALL_MIN_CONFIDENCE },
+                ),
               ],
-              ["Warm-up", `No call before a repo has ${WARMUP_DAYS} days of readings.`],
+              [
+                "Warm-up",
+                tr("No call before a repo has {warmupDays} days of readings.", {
+                  warmupDays: WARMUP_DAYS,
+                }),
+              ],
               [
                 "The receipt",
                 "The date, score and star count are stored at that moment and never edited.",
               ],
               [
                 "The outcome",
-                `A hit is at least +${HIT_7D * 100}% stars after 7 days, or +${HIT_30D * 100}% after 30. Anything less is a miss.`,
+                tr(
+                  "A hit is at least +{hit7d}% stars after 7 days, or +{hit30d}% after 30. Anything less is a miss.",
+                  { hit7d: HIT_7D * 100, hit30d: HIT_30D * 100 },
+                ),
               ],
               ["No repeats", "The same repo isn't called again within 30 days."],
             ].map(([title, text]) => (
@@ -440,19 +487,21 @@ function Calls() {
             hash="early-signal"
             className="label-mono mt-4 inline-flex items-center gap-1.5 text-foreground underline underline-offset-4 hover:text-signal"
           >
-            Read the full method <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            {tr("Read the full method")} <ArrowUpRight className="size-3.5" aria-hidden="true" />
           </Link>
         </Panel>
 
         <div id="closest" className="scroll-mt-24">
           <Panel
-            title="Closest to a call"
+            title={tr("Closest to a call")}
             info="early"
-            note="Highest Early Signal among repos past warm-up."
+            note={tr("Highest Early Signal among repos past warm-up.")}
           >
             {data.close.length === 0 ? (
               <StateBox kind="warming">
-                Warming up — scores appear once repos have {WARMUP_DAYS} days of readings.
+                {tr("Warming up — scores appear once repos have {WARMUP_DAYS} days of readings.", {
+                  WARMUP_DAYS,
+                })}
               </StateBox>
             ) : (
               <div className="border border-border">
@@ -465,12 +514,14 @@ function Calls() {
         </div>
 
         <Panel
-          title="Early evidence"
-          note="Gathered from Hacker News and each repo's public activity while scores warm up. About ten repos are checked an hour."
+          title={tr("Early evidence")}
+          note={tr(
+            "Gathered from Hacker News and each repo's public activity while scores warm up. About ten repos are checked an hour.",
+          )}
         >
           {data.evidence.length === 0 ? (
             <StateBox kind="warming">
-              Gathering — the first findings appear within a few hours.
+              {tr("Gathering — the first findings appear within a few hours.")}
             </StateBox>
           ) : (
             <ul className="divide-y divide-border border border-border">
@@ -497,12 +548,13 @@ function Calls() {
                   <span className="flex flex-col items-end gap-1 text-right">
                     {ext?.hn && ext.hn.points > 0 ? (
                       <span className="label-mono text-signal">
-                        {ext.hn.points.toLocaleString("en-US")} HN points
+                        {ext.hn.points.toLocaleString("en-US")} {tr("HN points")}
                       </span>
                     ) : null}
                     {ext?.notable && ext.notable.count > 0 ? (
                       <span className="label-mono text-foreground/85">
-                        {ext.notable.count} notable stargazer{ext.notable.count === 1 ? "" : "s"}
+                        {tr("{count} notable stargazer", { count: ext.notable.count })}
+                        {ext.notable.count === 1 ? "" : "s"}
                       </span>
                     ) : null}
                   </span>
@@ -513,11 +565,11 @@ function Calls() {
         </Panel>
 
         <Panel
-          title="Found by the discovery sweep"
-          note="New repos already picking up stars, found once a day whatever their sector."
+          title={tr("Found by the discovery sweep")}
+          note={tr("New repos already picking up stars, found once a day whatever their sector.")}
         >
           {data.discovered.length === 0 ? (
-            <StateBox kind="warming">The first discovery sweep hasn't run yet.</StateBox>
+            <StateBox kind="warming">{tr("The first discovery sweep hasn't run yet.")}</StateBox>
           ) : (
             <div className="border border-border">
               {data.discovered.map((r) => (

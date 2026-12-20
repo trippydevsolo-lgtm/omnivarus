@@ -8,6 +8,7 @@ import { layoutGraph } from "@/lib/builders";
 import { graphQuery } from "@/lib/radar.queries";
 import { cn } from "@/lib/utils";
 
+import { msg, useT } from "@/i18n";
 export const Route = createFileRoute("/graph")({
   loader: ({ context }) => context.queryClient.ensureQueryData(graphQuery),
   head: () => ({
@@ -29,7 +30,9 @@ export const Route = createFileRoute("/graph")({
   }),
   component: GraphPage,
   errorComponent: ({ reset }) => (
-    <RouteError reset={reset}>The builder graph could not load. Try again shortly.</RouteError>
+    <RouteError reset={reset}>
+      {msg("The builder graph could not load. Try again shortly.")}
+    </RouteError>
   ),
   notFoundComponent: () => null,
 });
@@ -38,6 +41,7 @@ const W = 1000;
 const H = 640;
 
 function GraphPage() {
+  const tr = useT();
   const { data } = useSuspenseQuery({ ...graphQuery, initialData: Route.useLoaderData() });
   const [active, setActive] = useState<string | null>(null);
 
@@ -85,20 +89,23 @@ function GraphPage() {
       <PageHeader
         crumbs={
           <Breadcrumbs>
-            <Link to="/">Radar</Link>
-            <Link to="/authors">Builders</Link>
-            <span>Graph</span>
+            <Link to="/">{tr("Radar")}</Link>
+            <Link to="/authors">{tr("Builders")}</Link>
+            <span>{tr("Graph")}</span>
           </Breadcrumbs>
         }
-        label="Who builds with whom"
-        title="Builder graph"
-        intro="Circles are builders, squares are repositories, and a line means that builder committed there in the last 90 days. Point at a node to light up its connections; click it to open the builder or the dossier."
+        label={tr("Who builds with whom")}
+        title={tr("Builder graph")}
+        intro={tr(
+          "Circles are builders, squares are repositories, and a line means that builder committed there in the last 90 days. Point at a node to light up its connections; click it to open the builder or the dossier.",
+        )}
       />
 
       {data.builders.length === 0 ? (
         <StateBox kind="warming" className="mt-10">
-          Warming up. The graph fills in as Omnivarus reads each tracked repo's recent commits, a
-          few repos every hour.
+          {tr(
+            "Warming up. The graph fills in as Omnivarus reads each tracked repo's recent commits, a few repos every hour.",
+          )}
         </StateBox>
       ) : (
         <>
@@ -106,13 +113,16 @@ function GraphPage() {
             className="relative mt-10 overflow-x-auto border border-border bg-background"
             tabIndex={0}
             role="region"
-            aria-label="Builder graph, scrolls sideways on small screens"
+            aria-label={tr("Builder graph, scrolls sideways on small screens")}
           >
             <svg
               viewBox={`0 0 ${W} ${H}`}
               className="h-auto w-full min-w-[720px]"
               role="group"
-              aria-label={`${data.builders.length} builders and ${data.repos.length} repositories`}
+              aria-label={tr("{builders} builders and {repos} repositories", {
+                builders: data.builders.length,
+                repos: data.repos.length,
+              })}
             >
               {model.links.map(([a, b]) => {
                 const p = model.pos.get(a);
@@ -144,7 +154,7 @@ function GraphPage() {
                     key={id}
                     to="/repo/$owner/$name"
                     params={{ owner: r.owner, name: r.name }}
-                    aria-label={`Repository ${r.full_name}`}
+                    aria-label={tr("Repository {fullName}", { fullName: r.full_name })}
                     className={cn("transition-opacity", dim(id))}
                     {...hover(id)}
                   >
@@ -179,7 +189,14 @@ function GraphPage() {
                     key={id}
                     to="/author/$login"
                     params={{ login: b.login }}
-                    aria-label={`Builder ${b.login}, ${b.repos} ${b.repos === 1 ? "repository" : "repositories"}`}
+                    aria-label={
+                      b.repos === 1
+                        ? tr("Builder {login}, 1 repository", { login: b.login })
+                        : tr("Builder {login}, {count} repositories", {
+                            login: b.login,
+                            count: b.repos,
+                          })
+                    }
                     className={cn("transition-opacity", dim(id))}
                     {...hover(id)}
                   >
@@ -200,27 +217,29 @@ function GraphPage() {
           </div>
           <p className="label-mono mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-muted-foreground">
             <span className="inline-flex items-center gap-2">
-              <span className="size-2.5 rounded-full bg-signal" aria-hidden="true" /> Builder
-              (bigger = more repos)
+              <span className="size-2.5 rounded-full bg-signal" aria-hidden="true" />{" "}
+              {tr("Builder (bigger = more repos)")}
             </span>
             <span className="inline-flex items-center gap-2">
-              <span className="size-2.5 border border-ice" aria-hidden="true" /> Repository
+              <span className="size-2.5 border border-ice" aria-hidden="true" /> {tr("Repository")}
             </span>
             <span>
-              Showing the {data.builders.length} most connected builders Omnivarus has read so far.
+              {tr("Showing the {length} most connected builders Omnivarus has read so far.", {
+                length: data.builders.length,
+              })}
             </span>
           </p>
 
           <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-2">
             <Panel
               level={2}
-              title="Repos that share builders"
+              title={tr("Repos that share builders")}
               info="sharedBuilders"
-              note="Two or more of the builders above committed to each of these."
+              note={tr("Two or more of the builders above committed to each of these.")}
             >
               {model.shared.length === 0 ? (
                 <StateBox kind="warming">
-                  No shared builders found yet. More appear as more repos are read.
+                  {tr("No shared builders found yet. More appear as more repos are read.")}
                 </StateBox>
               ) : (
                 <ul className="border border-border">
@@ -258,8 +277,8 @@ function GraphPage() {
             </Panel>
             <Panel
               level={2}
-              title="Builders and where they commit"
-              note="The same connections as a list, for phones and screen readers."
+              title={tr("Builders and where they commit")}
+              note={tr("The same connections as a list, for phones and screen readers.")}
             >
               <ul className="border border-border">
                 {(allBuilders ? model.byBuilder : model.byBuilder.slice(0, TOP)).map((b) => (
@@ -309,6 +328,7 @@ type ChipLink =
 
 /** A row's builder or repo links as tap-sized chips, the first few shown and the rest behind "+N more". */
 function Chips({ items }: { items: { key: string; label: string; link: ChipLink }[] }) {
+  const tr = useT();
   const [all, setAll] = useState(false);
   const shown = all ? items : items.slice(0, CHIPS);
   const chip =
@@ -336,7 +356,7 @@ function Chips({ items }: { items: { key: string; label: string; link: ChipLink 
             className={cn(chip, "text-signal")}
             aria-expanded={all}
           >
-            {all ? "Show fewer" : `+${items.length - CHIPS} more`}
+            {all ? tr("Show fewer") : `+${items.length - CHIPS} more`}
           </button>
         </li>
       ) : null}
@@ -355,10 +375,13 @@ function ShowAll({
   onToggle: () => void;
   what: string;
 }) {
+  const tr = useT();
   if (total <= TOP) return null;
   return (
     <button type="button" className="btn-ghost mt-3" aria-expanded={open} onClick={onToggle}>
-      {open ? `Show the top ${TOP} only` : `Show all ${total} ${what}`}
+      {open
+        ? tr("Show the top {top} only", { top: TOP })
+        : tr("Show all {total} {what}", { total, what })}
     </button>
   );
 }

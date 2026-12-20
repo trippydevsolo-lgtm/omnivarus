@@ -13,6 +13,7 @@ import {
 import { useIsMobile } from "@/hooks/use-mobile";
 import { type HelpResult, pageSuggestions, searchHelp } from "@/lib/help";
 
+import { useT } from "@/i18n";
 const OPEN_EVENT = "firstblip:help";
 
 /** Opens the helper, optionally with a question already typed. */
@@ -21,16 +22,17 @@ export const openHelp = (query = "") =>
 
 /** Header button for the helper. */
 export function HelpButton() {
+  const tr = useT();
   return (
     <button
       type="button"
       onClick={() => openHelp()}
       aria-keyshortcuts="Shift+/"
-      aria-label="Help: quick answers"
+      aria-label={tr("Help: quick answers")}
       className="label-mono inline-flex shrink-0 items-center gap-2 border border-border px-3 py-2 text-muted-foreground transition-colors hover:border-signal hover:text-signal"
     >
       <CircleHelp className="size-3.5" aria-hidden="true" />
-      <span className="hidden whitespace-nowrap sm:inline xl:hidden 2xl:inline">Help</span>
+      <span className="hidden whitespace-nowrap sm:inline xl:hidden 2xl:inline">{tr("Help")}</span>
       <kbd className="hidden border border-border px-1 2xl:inline">?</kbd>
     </button>
   );
@@ -45,6 +47,7 @@ function Answer({
   onLeave: () => void;
   startOpen: boolean;
 }) {
+  const tr = useT();
   const [open, setOpen] = useState(startOpen);
   const id = useId();
   return (
@@ -60,10 +63,10 @@ function Answer({
           <span className="min-w-0 flex-1">
             {r.kind === "term" ? (
               <span className="label-mono mr-2 border border-border px-1 text-muted-foreground">
-                Term
+                {tr("Term")}
               </span>
             ) : null}
-            {r.title}
+            {tr(r.title)}
           </span>
           <ChevronDown
             aria-hidden="true"
@@ -72,14 +75,14 @@ function Answer({
         </button>
       </h3>
       <div id={id} hidden={!open} className="pb-4">
-        <p className="leading-relaxed text-muted-foreground">{r.body}</p>
+        <p className="leading-relaxed text-muted-foreground">{tr(r.body)}</p>
         <Link
           to="/docs"
           hash={r.anchor}
           onClick={onLeave}
           className="label-mono mt-2 inline-block text-signal underline-offset-4 hover:underline"
         >
-          Read the full explanation →
+          {tr("Read the full explanation →")}
         </Link>
       </div>
     </li>
@@ -88,6 +91,7 @@ function Answer({
 
 /** Rule-based quick answers in a side sheet: no AI, nothing typed leaves the browser. */
 export function HelpHelper() {
+  const tr = useT();
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
   const phone = useIsMobile();
@@ -137,19 +141,20 @@ export function HelpHelper() {
         className={`flex flex-col gap-0 border-signal p-0 ${phone ? "max-h-[85dvh]" : "w-full sm:max-w-md"}`}
       >
         <SheetHeader className="border-b border-border p-5 text-left">
-          <SheetTitle className="font-display text-xl">Quick answers</SheetTitle>
+          <SheetTitle className="font-display text-xl">{tr("Quick answers")}</SheetTitle>
           <SheetDescription>
-            Ask in your own words. Answers come from the Method page. No AI reads your question and
-            nothing you type leaves this browser.
+            {tr(
+              "Ask in your own words. Answers come from the Method page. No AI reads your question and nothing you type leaves this browser.",
+            )}
           </SheetDescription>
           <label className="mt-3 block">
-            <span className="sr-only">Your question</span>
+            <span className="sr-only">{tr("Your question")}</span>
             <input
               ref={inputRef}
               type="search"
               value={text}
               onChange={(e) => setText(e.target.value)}
-              placeholder="e.g. why is a repo missing?"
+              placeholder={tr("e.g. why is a repo missing?")}
               autoComplete="off"
               className="w-full border border-border bg-background px-3 py-2.5 text-base outline-none focus-visible:border-signal focus-visible:ring-2 focus-visible:ring-signal/40 sm:text-sm"
             />
@@ -160,14 +165,14 @@ export function HelpHelper() {
             {query
               ? results.length
                 ? `${results.length} ${results.length === 1 ? "answer" : "answers"} found`
-                : "No answer found"
-              : "Common questions for this page"}
+                : tr("No answer found")
+              : tr("Common questions for this page")}
           </p>
           {query && results.length === 0 ? (
             <div className="mt-3 leading-relaxed text-muted-foreground">
               <p>
-                Nothing matched. Try one plain word such as <em>malware</em>, <em>watchlist</em> or{" "}
-                <em>estimate</em>.
+                {tr("Nothing matched. Try one plain word such as")} <em>{tr("malware")}</em>,{" "}
+                <em>{tr("watchlist")}</em> {tr("or")} <em>{tr("estimate")}</em>.
               </p>
               <p className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
                 <Link
@@ -176,14 +181,14 @@ export function HelpHelper() {
                   onClick={close}
                   className="text-signal underline-offset-4 hover:underline"
                 >
-                  Browse all quick answers
+                  {tr("Browse all quick answers")}
                 </Link>
                 <Link
                   to="/roadmap"
                   onClick={close}
                   className="text-signal underline-offset-4 hover:underline"
                 >
-                  Suggest a question
+                  {tr("Suggest a question")}
                 </Link>
               </p>
             </div>
@@ -202,7 +207,7 @@ export function HelpHelper() {
           {phone ? null : (
             <section aria-labelledby="help-shortcuts" className="mt-6 border-t border-border pt-4">
               <h3 id="help-shortcuts" className="label-mono text-signal">
-                // keyboard shortcuts
+                {tr("// keyboard shortcuts")}
               </h3>
               <dl className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-sm">
                 {SHORTCUT_LIST.map(([keys, does]) => (
@@ -210,12 +215,14 @@ export function HelpHelper() {
                     <dt>
                       <kbd className="font-mono text-xs text-signal">{keys}</kbd>
                     </dt>
-                    <dd className="text-muted-foreground">{does}</dd>
+                    <dd className="text-muted-foreground">{tr(does)}</dd>
                   </div>
                 ))}
               </dl>
               <p className="mt-3 text-xs text-muted-foreground">
-                Press g, then the letter. Shortcuts pause while you type or a pop-up is open.
+                {tr(
+                  "Press g, then the letter. Shortcuts pause while you type or a pop-up is open.",
+                )}
               </p>
             </section>
           )}

@@ -9,9 +9,11 @@ import { useWatchlist } from "@/hooks/use-watchlist";
 import { buildExport, exportFileName, MAX_IMPORT_BYTES, parseImport } from "@/lib/watchlist-io";
 import { cn } from "@/lib/utils";
 
+import { useT } from "@/i18n";
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 export function WatchlistTransfer({ className }: { className?: string }) {
+  const tr = useT();
   const watch = useWatchlist();
   const follows = useFollows();
   const input = useRef<HTMLInputElement>(null);
@@ -33,7 +35,11 @@ export function WatchlistTransfer({ className }: { className?: string }) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     setStatus({
       tone: "ok",
-      text: `Saved ${plural(data.watchlist.length, "repo", "repos")} and ${plural(data.follows.length, "builder", "builders")} to ${a.download}.`,
+      text: tr("Saved {repos} and {builders} to {file}.", {
+        repos: plural(data.watchlist.length, tr("repo"), tr("repos")),
+        builders: plural(data.follows.length, tr("builder"), tr("builders")),
+        file: a.download,
+      }),
     });
   }
 
@@ -55,21 +61,30 @@ export function WatchlistTransfer({ className }: { className?: string }) {
       const r = await watch.addMany(parsed.watchlist);
       const f = await follows.addMany(parsed.follows);
       const parts = [
-        `Added ${plural(r.added, "repo", "repos")} and ${plural(f.added, "builder", "builders")}.`,
+        tr("Added {repos} and {builders}.", {
+          repos: plural(r.added, tr("repo"), tr("repos")),
+          builders: plural(f.added, tr("builder"), tr("builders")),
+        }),
       ];
       const already =
         parsed.watchlist.length -
         r.added -
         r.skipped +
         (parsed.follows.length - f.added - f.skipped);
-      if (already > 0) parts.push(`${already} already saved.`);
+      if (already > 0) parts.push(tr("{already} already saved.", { already }));
       if (r.skipped + f.skipped > 0)
         parts.push(
-          `${r.skipped + f.skipped} left out: a device keeps up to 60 of each. Sign in to keep more.`,
+          tr("{skipped} left out: a device keeps up to 60 of each. Sign in to keep more.", {
+            skipped: r.skipped + f.skipped,
+          }),
         );
       if (parsed.invalid > 0)
         parts.push(
-          `${plural(parsed.invalid, "line wasn't", "lines weren't")} a repo or builder name and ${parsed.invalid === 1 ? "was" : "were"} skipped.`,
+          parsed.invalid === 1
+            ? tr("1 line wasn't a repo or builder name and was skipped.")
+            : tr("{count} lines weren't a repo or builder name and were skipped.", {
+                count: parsed.invalid,
+              }),
         );
       setStatus({ tone: "ok", text: parts.join(" ") });
     } catch {
@@ -87,11 +102,12 @@ export function WatchlistTransfer({ className }: { className?: string }) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <h2 id="transfer-title" className="label-mono text-foreground">
-            Back up or move your list
+            {tr("Back up or move your list")}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Download a file of your repos and builders, or import one. The file stays on your
-            device.
+            {tr(
+              "Download a file of your repos and builders, or import one. The file stays on your device.",
+            )}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -102,7 +118,7 @@ export function WatchlistTransfer({ className }: { className?: string }) {
             disabled={empty}
             aria-disabled={empty}
           >
-            <Download className="size-4" aria-hidden="true" /> Export
+            <Download className="size-4" aria-hidden="true" /> {tr("Export")}
           </button>
           <button
             type="button"
@@ -110,7 +126,8 @@ export function WatchlistTransfer({ className }: { className?: string }) {
             onClick={() => input.current?.click()}
             disabled={busy}
           >
-            <Upload className="size-4" aria-hidden="true" /> {busy ? "Importing…" : "Import"}
+            <Upload className="size-4" aria-hidden="true" />{" "}
+            {busy ? tr("Importing…") : tr("Import")}
           </button>
           <input
             ref={input}
@@ -135,7 +152,7 @@ export function WatchlistTransfer({ className }: { className?: string }) {
         {status?.text ?? ""}
       </p>
       <DocsLink to="watchlist-export" className="mt-2">
-        What the file holds and how import works
+        {tr("What the file holds and how import works")}
       </DocsLink>
     </section>
   );

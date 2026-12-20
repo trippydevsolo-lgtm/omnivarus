@@ -13,6 +13,7 @@ import {
   REPO_URL,
 } from "@/lib/open-source";
 
+import { useT } from "@/i18n";
 const API = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}`;
 const HOUR = 3_600_000;
 
@@ -24,6 +25,7 @@ async function gh(path: string) {
 
 /** The repo, its contributors and ways to help. Read live from GitHub by the visitor's browser. */
 export function OpenSource() {
+  const tr = useT();
   const stats = useQuery({
     queryKey: ["github", "self", "stats"],
     queryFn: async () => cleanRepoStats(await gh("")),
@@ -53,8 +55,9 @@ export function OpenSource() {
             </p>
           </div>
           <p className="mt-4 text-muted-foreground">
-            Every rule, score and threshold you see on Omnivarus is in this repository, with its
-            tests. AGPL-3.0, so anyone can read it, run it and check our work.
+            {tr(
+              "Every rule, score and threshold you see on Omnivarus is in this repository, with its tests. AGPL-3.0, so anyone can read it, run it and check our work.",
+            )}
           </p>
           <dl className="mt-6 grid grid-cols-3 border-l border-border">
             {(
@@ -76,12 +79,12 @@ export function OpenSource() {
             ))}
           </dl>
           <span className="label-mono mt-6 inline-flex items-center gap-2 text-signal">
-            Star or fork on GitHub <ArrowUpRight className="size-3.5" />
+            {tr("Star or fork on GitHub")} <ArrowUpRight className="size-3.5" />
           </span>
         </a>
 
         <div className="mt-8">
-          <p className="label-mono text-muted-foreground">Contributors</p>
+          <p className="label-mono text-muted-foreground">{tr("Contributors")}</p>
           {people.isPending ? (
             <ul className="mt-3 flex flex-wrap gap-2" aria-hidden="true">
               {Array.from({ length: 6 }, (_, i) => (
@@ -116,22 +119,22 @@ export function OpenSource() {
                   target="_blank"
                   rel="noreferrer"
                   className="label-mono flex size-10 items-center justify-center border border-dashed border-signal text-signal hover:bg-signal hover:text-primary-foreground"
-                  aria-label="Become a contributor"
+                  aria-label={tr("Become a contributor")}
                 >
-                  +you
+                  {tr("+you")}
                 </a>
               </li>
             </ul>
           ) : (
             <p className="mt-3 text-sm text-muted-foreground">
-              The contributor list couldn't load from GitHub right now.{" "}
+              {tr("The contributor list couldn't load from GitHub right now.")}{" "}
               <a
                 href={`${REPO_URL}/graphs/contributors`}
                 target="_blank"
                 rel="noreferrer"
                 className="text-signal underline underline-offset-4"
               >
-                See it on GitHub
+                {tr("See it on GitHub")}
               </a>
               .
             </p>
@@ -150,7 +153,7 @@ export function OpenSource() {
                 {w.title}
                 <ArrowUpRight className="size-4 text-signal" aria-hidden="true" />
               </h3>
-              <p className="mt-1.5 text-sm text-muted-foreground">{w.text}</p>
+              <p className="mt-1.5 text-sm text-muted-foreground">{tr(w.text)}</p>
             </>
           );
           const cls =

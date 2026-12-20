@@ -18,6 +18,7 @@ import { RepoLine, SectionLabel, SectorChip } from "@/components/repo-bits";
 import { authorQuery } from "@/lib/radar.queries";
 import { formatCompact } from "@/lib/signals";
 
+import { msg, useT } from "@/i18n";
 export const Route = createFileRoute("/author/$login")({
   loader: async ({ context, params }) => {
     const author = await context.queryClient.ensureQueryData(authorQuery(params.login));
@@ -47,31 +48,33 @@ export const Route = createFileRoute("/author/$login")({
         },
   component: AuthorPage,
   errorComponent: ({ reset }) => (
-    <RouteError reset={reset}>This author could not load. Try again shortly.</RouteError>
+    <RouteError reset={reset}>{msg("This author could not load. Try again shortly.")}</RouteError>
   ),
   notFoundComponent: NoAuthor,
 });
 
 function NoAuthor() {
+  const tr = useT();
   const { login } = Route.useParams();
   return (
     <div className="mx-auto max-w-3xl px-4 py-24 sm:px-6">
-      <p className="label-mono text-signal">// No contact</p>
+      <p className="label-mono text-signal">{tr("// No contact")}</p>
       <h1 className="mt-2 break-words font-display text-3xl font-bold">{login}</h1>
       <p className="mt-4 text-muted-foreground">
-        None of this author's repositories is on the radar yet.
+        {tr("None of this author's repositories is on the radar yet.")}
       </p>
       <Link
         to="/authors"
         className="label-mono mt-6 inline-block border border-signal px-4 py-2 text-signal"
       >
-        Back to authors
+        {tr("Back to authors")}
       </Link>
     </div>
   );
 }
 
 function AuthorPage() {
+  const tr = useT();
   const { login } = Route.useParams();
   const { data } = useSuspenseQuery({ ...authorQuery(login), initialData: Route.useLoaderData() });
   const author = data;
@@ -90,12 +93,12 @@ function AuthorPage() {
         <PageHeader
           crumbs={
             <Breadcrumbs>
-              <Link to="/">Radar</Link>
-              <Link to="/authors">Builders</Link>
+              <Link to="/">{tr("Radar")}</Link>
+              <Link to="/authors">{tr("Builders")}</Link>
               <span>{author.owner}</span>
             </Breadcrumbs>
           }
-          label="Builder"
+          label={tr("Builder")}
           title={
             <span className="flex min-w-0 items-center gap-4 normal-case">
               {author.avatar_url ? (
@@ -119,7 +122,7 @@ function AuthorPage() {
               rel="noreferrer"
               className="btn-ghost gap-2"
             >
-              GitHub profile <ArrowUpRight className="size-3.5" />
+              {tr("GitHub profile")} <ArrowUpRight className="size-3.5" />
             </a>
             <ShareProfile
               login={author.owner}
@@ -139,72 +142,76 @@ function AuthorPage() {
         </PageHeader>
 
         <TileGrid className="mt-8 grid-cols-2 md:grid-cols-4">
-          <Tile label="Tracked repos" value={author.repos.length} />
-          <Tile label="Tracked stars" value={formatCompact(stars)} />
+          <Tile label={tr("Tracked repos")} value={author.repos.length} />
+          <Tile label={tr("Tracked stars")} value={formatCompact(stars)} />
           <Tile
-            label="Combined momentum"
+            label={tr("Combined momentum")}
             info="momentum"
             value={momentum.toFixed(1)}
             tone="signal"
           />
           <Tile
-            label="Call hit rate"
+            label={tr("Call hit rate")}
             info="hitRate"
             pending={record.rate === null}
             value={record.rate === null ? null : `${Math.round(record.rate * 100)}%`}
             hint={
               record.rate === null
                 ? record.calls === 0
-                  ? "No calls on their repos yet"
-                  : "Calls made, outcomes not due yet"
-                : `${record.hits} of ${record.resolved} calls hit`
+                  ? tr("No calls on their repos yet")
+                  : tr("Calls made, outcomes not due yet")
+                : tr("{hits} of {resolved} calls hit", {
+                    hits: record.hits,
+                    resolved: record.resolved,
+                  })
             }
           />
         </TileGrid>
         <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div className="border border-border bg-surface p-4">
-            <dt className="label-mono text-signal">Follows on Omnivarus</dt>
+            <dt className="label-mono text-signal">{tr("Follows on Omnivarus")}</dt>
             <dd className="num mt-1 text-2xl">{author.follows}</dd>
             <dd className="mt-1 text-xs text-muted-foreground">
-              Signed-in Omnivarus members following this builder. Totals only.
+              {tr("Signed-in Omnivarus members following this builder. Totals only.")}
             </dd>
           </div>
           <div className="border border-border bg-surface p-4">
-            <dt className="label-mono text-muted-foreground">GitHub followers</dt>
+            <dt className="label-mono text-muted-foreground">{tr("GitHub followers")}</dt>
             <dd className="num mt-1 text-2xl">
               {author.followers !== null ? formatCompact(author.followers) : "—"}
             </dd>
             <dd className="mt-1 text-xs text-muted-foreground">
               {author.followers !== null
-                ? "Read from GitHub. Not counted in Followers trending."
-                : "Not read from GitHub yet."}
+                ? tr("Read from GitHub. Not counted in Followers trending.")
+                : tr("Not read from GitHub yet.")}
             </dd>
           </div>
         </dl>
         <DocsLink to="builders" className="mt-2">
-          How follower counts work / why the two numbers differ
+          {tr("How follower counts work / why the two numbers differ")}
         </DocsLink>
 
         {launches.length > 0 ? (
           <div className="mt-12">
-            <SectionLabel>Recent launches</SectionLabel>
+            <SectionLabel>{tr("Recent launches")}</SectionLabel>
             <div className="mt-4 border border-border">
               {launches.map((r, i) => (
                 <RepoLine key={r.id} repo={r} rank={i + 1} />
               ))}
             </div>
             <p className="mt-3 text-xs text-muted-foreground">
-              Repositories created in the last 90 days.
+              {tr("Repositories created in the last 90 days.")}
             </p>
           </div>
         ) : null}
 
         <div className="mt-12">
-          <SectionLabel>Repositories on the radar</SectionLabel>
+          <SectionLabel>{tr("Repositories on the radar")}</SectionLabel>
           {author.repos.length === 0 ? (
             <StateBox className="mt-4">
-              None of this builder's own repositories is tracked. They show up here through their
-              commits to tracked repos.
+              {tr(
+                "None of this builder's own repositories is tracked. They show up here through their commits to tracked repos.",
+              )}
             </StateBox>
           ) : (
             <div className="mt-4 border border-border">
@@ -214,18 +221,22 @@ function AuthorPage() {
             </div>
           )}
           <p className="mt-3 text-xs text-muted-foreground">
-            Only repositories Omnivarus tracks are listed, not the builder's full GitHub profile.
+            {tr(
+              "Only repositories Omnivarus tracks are listed, not the builder's full GitHub profile.",
+            )}
           </p>
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-2">
           <Panel
             level={2}
-            title="Also commits to"
-            note="Tracked repos they don't own, from the last 90 days of commits Omnivarus has read."
+            title={tr("Also commits to")}
+            note={tr(
+              "Tracked repos they don't own, from the last 90 days of commits Omnivarus has read.",
+            )}
           >
             {author.contributes.length === 0 ? (
-              <StateBox>No commits to other tracked repos seen yet.</StateBox>
+              <StateBox>{tr("No commits to other tracked repos seen yet.")}</StateBox>
             ) : (
               <ul className="border border-border">
                 {author.contributes.map((c) => (
@@ -250,11 +261,11 @@ function AuthorPage() {
           </Panel>
           <Panel
             level={2}
-            title="Builds with"
-            note="People seen committing to the same tracked repos."
+            title={tr("Builds with")}
+            note={tr("People seen committing to the same tracked repos.")}
           >
             {author.collaborators.length === 0 ? (
-              <StateBox>No shared repos seen yet.</StateBox>
+              <StateBox>{tr("No shared repos seen yet.")}</StateBox>
             ) : (
               <ul className="flex flex-wrap gap-2">
                 {author.collaborators.map((c) => (
@@ -277,7 +288,7 @@ function AuthorPage() {
               to="/graph"
               className="label-mono mt-4 inline-block text-signal underline underline-offset-4"
             >
-              See the builder graph
+              {tr("See the builder graph")}
             </Link>
           </Panel>
         </div>

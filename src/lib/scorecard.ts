@@ -1,6 +1,7 @@
 // OpenSSF Scorecard: supply-chain grades from the free public API (api.securityscorecards.dev).
 // Pure helpers only; the fetch lives in scorecard.server.ts. Scorecard grades are shown beside
 // Omnivarus's own numbers and never feed momentum, Early Signal, Calls or the Q-Day score.
+import { msg } from "@/i18n/messages";
 
 export type ScorecardCheck = { name: string; score: number; reason: string };
 
@@ -22,53 +23,53 @@ export type Scorecard =
 export const SUPPLY_CHECKS: { name: string; label: string; what: string }[] = [
   {
     name: "Dangerous-Workflow",
-    label: "Safe CI workflows",
-    what: "No GitHub Actions patterns that let outside code run with write access.",
+    label: msg("Safe CI workflows"),
+    what: msg("No GitHub Actions patterns that let outside code run with write access."),
   },
   {
     name: "Token-Permissions",
-    label: "Least-privilege tokens",
-    what: "CI tokens are read-only unless a job needs more.",
+    label: msg("Least-privilege tokens"),
+    what: msg("CI tokens are read-only unless a job needs more."),
   },
   {
     name: "Pinned-Dependencies",
-    label: "Pinned dependencies",
-    what: "Build tools and actions are pinned to exact versions or hashes.",
+    label: msg("Pinned dependencies"),
+    what: msg("Build tools and actions are pinned to exact versions or hashes."),
   },
   {
     name: "Signed-Releases",
-    label: "Signed releases",
-    what: "Release files come with signatures or provenance.",
+    label: msg("Signed releases"),
+    what: msg("Release files come with signatures or provenance."),
   },
   {
     name: "Branch-Protection",
-    label: "Branch protection",
-    what: "The main branch blocks force-pushes and unreviewed changes.",
+    label: msg("Branch protection"),
+    what: msg("The main branch blocks force-pushes and unreviewed changes."),
   },
   {
     name: "Code-Review",
-    label: "Code review",
-    what: "Recent changes were reviewed by someone other than the author.",
+    label: msg("Code review"),
+    what: msg("Recent changes were reviewed by someone other than the author."),
   },
   {
     name: "Binary-Artifacts",
-    label: "No checked-in binaries",
-    what: "No compiled files committed to the repository.",
+    label: msg("No checked-in binaries"),
+    what: msg("No compiled files committed to the repository."),
   },
   {
     name: "Vulnerabilities",
-    label: "No open known vulnerabilities",
-    what: "No unfixed OSV advisories for the project or its dependencies.",
+    label: msg("No open known vulnerabilities"),
+    what: msg("No unfixed OSV advisories for the project or its dependencies."),
   },
   {
     name: "SBOM",
-    label: "SBOM published",
-    what: "A software bill of materials is published with releases.",
+    label: msg("SBOM published"),
+    what: msg("A software bill of materials is published with releases."),
   },
   {
     name: "Packaging",
-    label: "Published by CI",
-    what: "Packages are built and published from CI.",
+    label: msg("Published by CI"),
+    what: msg("Packages are built and published from CI."),
   },
 ];
 

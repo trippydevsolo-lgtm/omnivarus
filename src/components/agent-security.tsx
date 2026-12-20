@@ -5,9 +5,11 @@ import { NoEvidenceNote, Panel, StateBox, Tile, TileGrid } from "@/components/ki
 import { evidenceCount, SAFEGUARD_WORD, type SafeguardView } from "@/lib/agentsec";
 import { getAgentSecurity } from "@/lib/agentsec.functions";
 
+import { useT } from "@/i18n";
 const ICON = { implemented: Check, mentioned: Minus, none: X } as const;
 
 function Row({ s }: { s: SafeguardView }) {
+  const tr = useT();
   const Icon = ICON[s.level];
   return (
     <li className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 bg-background p-3">
@@ -17,10 +19,10 @@ function Row({ s }: { s: SafeguardView }) {
       />
       <span className="min-w-0">
         <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <span className="label-mono text-foreground">{s.label}</span>
-          <span className="label-mono text-muted-foreground">{SAFEGUARD_WORD[s.level]}</span>
+          <span className="label-mono text-foreground">{tr(s.label)}</span>
+          <span className="label-mono text-muted-foreground">{tr(SAFEGUARD_WORD[s.level])}</span>
         </span>
-        <span className="mt-1 block text-xs text-muted-foreground">{s.what}</span>
+        <span className="mt-1 block text-xs text-muted-foreground">{tr(s.what)}</span>
       </span>
     </li>
   );
@@ -28,6 +30,7 @@ function Row({ s }: { s: SafeguardView }) {
 
 /** Dossier panel: AI and agent security evidence, read live from GitHub, never stored or scored. */
 export function AgentSecurityPanel({ owner, name }: { owner: string; name: string }) {
+  const tr = useT();
   const full = `${owner}/${name}`;
   const { data, isPending, refetch } = useQuery({
     queryKey: ["agentsec", full.toLowerCase()],
@@ -38,28 +41,30 @@ export function AgentSecurityPanel({ owner, name }: { owner: string; name: strin
 
   return (
     <Panel
-      title="AI and agent security"
+      title={tr("AI and agent security")}
       info="agentSecurity"
       docs="agent-security"
-      docsLabel="How this works / what it doesn't check"
-      note="Read live from the repo's dependency list, README, topics and SECURITY.md. Mentioned means the words appear; Implemented means a known library is a dependency. Nothing is Verified: Omnivarus does not test agents or read source code. Never changes any Omnivarus score."
+      docsLabel={tr("How this works / what it doesn't check")}
+      note={tr(
+        "Read live from the repo's dependency list, README, topics and SECURITY.md. Mentioned means the words appear; Implemented means a known library is a dependency. Nothing is Verified: Omnivarus does not test agents or read source code. Never changes any Omnivarus score.",
+      )}
     >
       {isPending ? (
-        <StateBox kind="loading">Reading dependencies and README…</StateBox>
+        <StateBox kind="loading">{tr("Reading dependencies and README…")}</StateBox>
       ) : !data || data.status === "error" ? (
         <StateBox kind="error" onRetry={() => void refetch()}>
-          Couldn't read this repo from GitHub just now.
+          {tr("Couldn't read this repo from GitHub just now.")}
         </StateBox>
       ) : !data.result.isAgent ? (
         <div className="space-y-3">
-          <StateBox>No AI agent framework or MCP SDK found.</StateBox>
+          <StateBox>{tr("No AI agent framework or MCP SDK found.")}</StateBox>
           <p className="text-sm text-muted-foreground">
-            This panel applies to repos that build or run AI agents. Omnivarus looks for known agent
-            frameworks in GitHub's dependency list (with a README about agents, MCP or LLMs) and for
-            agent topics such as mcp-server
+            {tr(
+              "This panel applies to repos that build or run AI agents. Omnivarus looks for known agent frameworks in GitHub's dependency list (with a README about agents, MCP or LLMs) and for agent topics such as mcp-server",
+            )}
             {data.result.depsAvailable
               ? ""
-              : ". GitHub has no dependency list for this repo, so only topics were checked"}
+              : tr(". GitHub has no dependency list for this repo, so only topics were checked")}
             .
           </p>
         </div>
@@ -67,7 +72,7 @@ export function AgentSecurityPanel({ owner, name }: { owner: string; name: strin
         <>
           <TileGrid className="grid-cols-2">
             <Tile
-              label="Built on"
+              label={tr("Built on")}
               value={data.result.frameworks[0] ?? "Agent topics"}
               hint={
                 data.result.frameworks.length > 1
@@ -78,7 +83,7 @@ export function AgentSecurityPanel({ owner, name }: { owner: string; name: strin
               }
             />
             <Tile
-              label="Safeguards with evidence"
+              label={tr("Safeguards with evidence")}
               value={`${(() => {
                 const c = evidenceCount(data.result);
                 return c.mentioned + c.implemented;
@@ -87,16 +92,16 @@ export function AgentSecurityPanel({ owner, name }: { owner: string; name: strin
             />
           </TileGrid>
           <p className="label-mono mt-3 text-muted-foreground">
-            Security policy (SECURITY.md):{" "}
+            {tr("Security policy (SECURITY.md):")}{" "}
             {data.result.policySource === "org"
-              ? `Present, as the owner-wide default in ${owner}/.github`
+              ? tr("Present, as the owner-wide default in {owner}/.github", { owner })
               : data.result.securityPolicy
-                ? "Present"
-                : "Not found"}
+                ? tr("Present")
+                : tr("Not found")}
           </p>
           {data.result.frameworks.length > 1 ? (
             <p className="mt-1 text-xs text-muted-foreground">
-              Frameworks: {data.result.frameworks.join(", ")}
+              {tr("Frameworks:")} {data.result.frameworks.join(", ")}
             </p>
           ) : null}
           <ul className="mt-4 divide-y divide-border border border-border">
@@ -106,14 +111,14 @@ export function AgentSecurityPanel({ owner, name }: { owner: string; name: strin
           </ul>
           {!data.result.readmeRead ? (
             <p className="label-mono mt-3 text-warn">
-              No README found, so Mentioned could not be checked.
+              {tr("No README found, so Mentioned could not be checked.")}
             </p>
           ) : null}
           {data.result.safeguards.some((s) => s.level === "none") ? (
             <NoEvidenceNote>
-              No evidence found means Omnivarus didn't see it in the dependency list, README or
-              topics. It is not a vulnerability finding: the safeguard may be built by hand or
-              documented elsewhere. The count is evidence seen, not a risk score.
+              {tr(
+                "No evidence found means Omnivarus didn't see it in the dependency list, README or topics. It is not a vulnerability finding: the safeguard may be built by hand or documented elsewhere. The count is evidence seen, not a risk score.",
+              )}
             </NoEvidenceNote>
           ) : null}
         </>

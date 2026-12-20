@@ -2,6 +2,8 @@ import { isAdult } from "./adult";
 // Builder rules: who counts as rising, what counts as a builder move, a builder's call record,
 // and the layout of the builder graph. Pure; the server feeds it stored rows.
 import { HIT_30D, HIT_7D, NOTABLE_FOLLOWERS, callOutcome } from "./early";
+import { interpolate } from "@/i18n/format";
+import { msg } from "@/i18n/messages";
 
 /** A builder is rising when their newest repo gains stars this many times faster than their older repos' median. */
 export const RISING_RATIO = 2;
@@ -159,8 +161,12 @@ export function momentumShare(momentum: number, top: number): number | null {
 export function builderShareText(login: string, repos: number, topRepo: string | null): string {
   const count = `${repos} tracked ${repos === 1 ? "repo" : "repos"}`;
   return topRepo
-    ? `${login} on Omnivarus: ${count}, loudest is ${topRepo}.`
-    : `${login} on Omnivarus: ${count}.`;
+    ? interpolate(msg("{login} on Omnivarus: {count}, loudest is {topRepo}."), {
+        login,
+        count,
+        topRepo,
+      })
+    : interpolate(msg("{login} on Omnivarus: {count}."), { login, count });
 }
 
 /**

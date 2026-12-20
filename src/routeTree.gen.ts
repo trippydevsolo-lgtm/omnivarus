@@ -43,9 +43,15 @@ import { Route as ApiPublicCallsDotjsonRouteImport } from './routes/api.public.c
 import { Route as RepoOwnerNameRouteImport } from './routes/repo.$owner.$name'
 import { Route as ApiPublicJobsTickRouteImport } from './routes/api.public.jobs.tick'
 import { Route as ApiPublicOgCallsRouteImport } from './routes/api.public.og.calls'
+import { Route as ApiPublicV1IndexRouteImport } from './routes/api.public.v1.index'
+import { Route as ApiPublicV1CallsRouteImport } from './routes/api.public.v1.calls'
+import { Route as ApiPublicV1SignalsRouteImport } from './routes/api.public.v1.signals'
 import { Route as ApiWorkflowsWorkflowIdStepsRouteImport } from './routes/api/workflows/$workflowId/steps'
 import { Route as ApiPublicBadgeOwnerNameRouteImport } from './routes/api.public.badge.$owner.$name'
+import { Route as ApiPublicCardOwnerNameRouteImport } from './routes/api.public.card.$owner.$name'
+import { Route as ApiPublicEmbedOwnerNameRouteImport } from './routes/api.public.embed.$owner.$name'
 import { Route as ApiPublicOgRepoOwnerNameRouteImport } from './routes/api.public.og.repo.$owner.$name'
+import { Route as ApiPublicV1ReposOwnerNameRouteImport } from './routes/api.public.v1.repos.$owner.$name'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -218,6 +224,21 @@ const ApiPublicOgCallsRoute = ApiPublicOgCallsRouteImport.update({
   path: '/api/public/og/calls',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicV1IndexRoute = ApiPublicV1IndexRouteImport.update({
+  id: '/api/public/v1/',
+  path: '/api/public/v1/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicV1CallsRoute = ApiPublicV1CallsRouteImport.update({
+  id: '/api/public/v1/calls',
+  path: '/api/public/v1/calls',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicV1SignalsRoute = ApiPublicV1SignalsRouteImport.update({
+  id: '/api/public/v1/signals',
+  path: '/api/public/v1/signals',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiWorkflowsWorkflowIdStepsRoute =
   ApiWorkflowsWorkflowIdStepsRouteImport.update({
     id: '/api/workflows/$workflowId/steps',
@@ -229,10 +250,26 @@ const ApiPublicBadgeOwnerNameRoute = ApiPublicBadgeOwnerNameRouteImport.update({
   path: '/api/public/badge/$owner/$name',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicCardOwnerNameRoute = ApiPublicCardOwnerNameRouteImport.update({
+  id: '/api/public/card/$owner/$name',
+  path: '/api/public/card/$owner/$name',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicEmbedOwnerNameRoute = ApiPublicEmbedOwnerNameRouteImport.update({
+  id: '/api/public/embed/$owner/$name',
+  path: '/api/public/embed/$owner/$name',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicOgRepoOwnerNameRoute =
   ApiPublicOgRepoOwnerNameRouteImport.update({
     id: '/api/public/og/repo/$owner/$name',
     path: '/api/public/og/repo/$owner/$name',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicV1ReposOwnerNameRoute =
+  ApiPublicV1ReposOwnerNameRouteImport.update({
+    id: '/api/public/v1/repos/$owner/$name',
+    path: '/api/public/v1/repos/$owner/$name',
     getParentRoute: () => rootRouteImport,
   } as any)
 
@@ -271,9 +308,15 @@ export interface FileRoutesByFullPath {
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
   '/api/public/jobs/tick': typeof ApiPublicJobsTickRoute
   '/api/public/og/calls': typeof ApiPublicOgCallsRoute
+  '/api/public/v1/calls': typeof ApiPublicV1CallsRoute
+  '/api/public/v1/signals': typeof ApiPublicV1SignalsRoute
   '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
+  '/api/public/v1/': typeof ApiPublicV1IndexRoute
   '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
+  '/api/public/card/$owner/$name': typeof ApiPublicCardOwnerNameRoute
+  '/api/public/embed/$owner/$name': typeof ApiPublicEmbedOwnerNameRoute
   '/api/public/og/repo/$owner/$name': typeof ApiPublicOgRepoOwnerNameRoute
+  '/api/public/v1/repos/$owner/$name': typeof ApiPublicV1ReposOwnerNameRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -310,9 +353,15 @@ export interface FileRoutesByTo {
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
   '/api/public/jobs/tick': typeof ApiPublicJobsTickRoute
   '/api/public/og/calls': typeof ApiPublicOgCallsRoute
+  '/api/public/v1/calls': typeof ApiPublicV1CallsRoute
+  '/api/public/v1/signals': typeof ApiPublicV1SignalsRoute
   '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
+  '/api/public/v1': typeof ApiPublicV1IndexRoute
   '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
+  '/api/public/card/$owner/$name': typeof ApiPublicCardOwnerNameRoute
+  '/api/public/embed/$owner/$name': typeof ApiPublicEmbedOwnerNameRoute
   '/api/public/og/repo/$owner/$name': typeof ApiPublicOgRepoOwnerNameRoute
+  '/api/public/v1/repos/$owner/$name': typeof ApiPublicV1ReposOwnerNameRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -350,9 +399,15 @@ export interface FileRoutesById {
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
   '/api/public/jobs/tick': typeof ApiPublicJobsTickRoute
   '/api/public/og/calls': typeof ApiPublicOgCallsRoute
+  '/api/public/v1/calls': typeof ApiPublicV1CallsRoute
+  '/api/public/v1/signals': typeof ApiPublicV1SignalsRoute
   '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
+  '/api/public/v1/': typeof ApiPublicV1IndexRoute
   '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
+  '/api/public/card/$owner/$name': typeof ApiPublicCardOwnerNameRoute
+  '/api/public/embed/$owner/$name': typeof ApiPublicEmbedOwnerNameRoute
   '/api/public/og/repo/$owner/$name': typeof ApiPublicOgRepoOwnerNameRoute
+  '/api/public/v1/repos/$owner/$name': typeof ApiPublicV1ReposOwnerNameRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -391,9 +446,15 @@ export interface FileRouteTypes {
     | '/repo/$owner/$name'
     | '/api/public/jobs/tick'
     | '/api/public/og/calls'
+    | '/api/public/v1/calls'
+    | '/api/public/v1/signals'
     | '/api/workflows/$workflowId/steps'
+    | '/api/public/v1/'
     | '/api/public/badge/$owner/$name'
+    | '/api/public/card/$owner/$name'
+    | '/api/public/embed/$owner/$name'
     | '/api/public/og/repo/$owner/$name'
+    | '/api/public/v1/repos/$owner/$name'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -430,9 +491,15 @@ export interface FileRouteTypes {
     | '/repo/$owner/$name'
     | '/api/public/jobs/tick'
     | '/api/public/og/calls'
+    | '/api/public/v1/calls'
+    | '/api/public/v1/signals'
     | '/api/workflows/$workflowId/steps'
+    | '/api/public/v1'
     | '/api/public/badge/$owner/$name'
+    | '/api/public/card/$owner/$name'
+    | '/api/public/embed/$owner/$name'
     | '/api/public/og/repo/$owner/$name'
+    | '/api/public/v1/repos/$owner/$name'
   id:
     | '__root__'
     | '/'
@@ -469,9 +536,15 @@ export interface FileRouteTypes {
     | '/repo/$owner/$name'
     | '/api/public/jobs/tick'
     | '/api/public/og/calls'
+    | '/api/public/v1/calls'
+    | '/api/public/v1/signals'
     | '/api/workflows/$workflowId/steps'
+    | '/api/public/v1/'
     | '/api/public/badge/$owner/$name'
+    | '/api/public/card/$owner/$name'
+    | '/api/public/embed/$owner/$name'
     | '/api/public/og/repo/$owner/$name'
+    | '/api/public/v1/repos/$owner/$name'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -509,9 +582,15 @@ export interface RootRouteChildren {
   RepoOwnerNameRoute: typeof RepoOwnerNameRoute
   ApiPublicJobsTickRoute: typeof ApiPublicJobsTickRoute
   ApiPublicOgCallsRoute: typeof ApiPublicOgCallsRoute
+  ApiPublicV1CallsRoute: typeof ApiPublicV1CallsRoute
+  ApiPublicV1SignalsRoute: typeof ApiPublicV1SignalsRoute
   ApiWorkflowsWorkflowIdStepsRoute: typeof ApiWorkflowsWorkflowIdStepsRoute
+  ApiPublicV1IndexRoute: typeof ApiPublicV1IndexRoute
   ApiPublicBadgeOwnerNameRoute: typeof ApiPublicBadgeOwnerNameRoute
+  ApiPublicCardOwnerNameRoute: typeof ApiPublicCardOwnerNameRoute
+  ApiPublicEmbedOwnerNameRoute: typeof ApiPublicEmbedOwnerNameRoute
   ApiPublicOgRepoOwnerNameRoute: typeof ApiPublicOgRepoOwnerNameRoute
+  ApiPublicV1ReposOwnerNameRoute: typeof ApiPublicV1ReposOwnerNameRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -754,6 +833,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicOgCallsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/v1/': {
+      id: '/api/public/v1/'
+      path: '/api/public/v1'
+      fullPath: '/api/public/v1/'
+      preLoaderRoute: typeof ApiPublicV1IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v1/calls': {
+      id: '/api/public/v1/calls'
+      path: '/api/public/v1/calls'
+      fullPath: '/api/public/v1/calls'
+      preLoaderRoute: typeof ApiPublicV1CallsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v1/signals': {
+      id: '/api/public/v1/signals'
+      path: '/api/public/v1/signals'
+      fullPath: '/api/public/v1/signals'
+      preLoaderRoute: typeof ApiPublicV1SignalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/workflows/$workflowId/steps': {
       id: '/api/workflows/$workflowId/steps'
       path: '/api/workflows/$workflowId/steps'
@@ -768,11 +868,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicBadgeOwnerNameRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/card/$owner/$name': {
+      id: '/api/public/card/$owner/$name'
+      path: '/api/public/card/$owner/$name'
+      fullPath: '/api/public/card/$owner/$name'
+      preLoaderRoute: typeof ApiPublicCardOwnerNameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/embed/$owner/$name': {
+      id: '/api/public/embed/$owner/$name'
+      path: '/api/public/embed/$owner/$name'
+      fullPath: '/api/public/embed/$owner/$name'
+      preLoaderRoute: typeof ApiPublicEmbedOwnerNameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/og/repo/$owner/$name': {
       id: '/api/public/og/repo/$owner/$name'
       path: '/api/public/og/repo/$owner/$name'
       fullPath: '/api/public/og/repo/$owner/$name'
       preLoaderRoute: typeof ApiPublicOgRepoOwnerNameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/v1/repos/$owner/$name': {
+      id: '/api/public/v1/repos/$owner/$name'
+      path: '/api/public/v1/repos/$owner/$name'
+      fullPath: '/api/public/v1/repos/$owner/$name'
+      preLoaderRoute: typeof ApiPublicV1ReposOwnerNameRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -813,9 +934,15 @@ const rootRouteChildren: RootRouteChildren = {
   RepoOwnerNameRoute: RepoOwnerNameRoute,
   ApiPublicJobsTickRoute: ApiPublicJobsTickRoute,
   ApiPublicOgCallsRoute: ApiPublicOgCallsRoute,
+  ApiPublicV1CallsRoute: ApiPublicV1CallsRoute,
+  ApiPublicV1SignalsRoute: ApiPublicV1SignalsRoute,
   ApiWorkflowsWorkflowIdStepsRoute: ApiWorkflowsWorkflowIdStepsRoute,
+  ApiPublicV1IndexRoute: ApiPublicV1IndexRoute,
   ApiPublicBadgeOwnerNameRoute: ApiPublicBadgeOwnerNameRoute,
+  ApiPublicCardOwnerNameRoute: ApiPublicCardOwnerNameRoute,
+  ApiPublicEmbedOwnerNameRoute: ApiPublicEmbedOwnerNameRoute,
   ApiPublicOgRepoOwnerNameRoute: ApiPublicOgRepoOwnerNameRoute,
+  ApiPublicV1ReposOwnerNameRoute: ApiPublicV1ReposOwnerNameRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

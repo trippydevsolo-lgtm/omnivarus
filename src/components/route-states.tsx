@@ -6,8 +6,12 @@ import { useEffect, useState, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
+import { useT } from "@/i18n";
 /** A page-level error with Try again (refetches this page only), Go home and a link to Limitations. */
+/** A plain-string message is translated here, so route errorComponents need no hook of their own. */
 export function RouteError({ children, reset }: { children: ReactNode; reset?: () => void }) {
+  const tr = useT();
+  const message = typeof children === "string" ? tr(children) : children;
   const router = useRouter();
   const [offline, setOffline] = useState(false);
   const [retrying, setRetrying] = useState(false);
@@ -41,12 +45,14 @@ export function RouteError({ children, reset }: { children: ReactNode; reset?: (
           ) : (
             <span className="size-1.5 shrink-0 rounded-full bg-warn" aria-hidden="true" />
           )}
-          <span className="min-w-0">{children}</span>
+          <span className="min-w-0">{message}</span>
         </p>
         <p className="mt-3 max-w-prose text-sm text-muted-foreground">
           {offline
-            ? "Your device looks offline. Omnivarus will load again once you're back online."
-            : "Usually this is a brief hiccup reaching GitHub or our database. Your watchlist and settings are safe."}
+            ? tr("Your device looks offline. Omnivarus will load again once you're back online.")
+            : tr(
+                "Usually this is a brief hiccup reaching GitHub or our database. Your watchlist and settings are safe.",
+              )}
         </p>
         <div className="mt-5 flex flex-wrap gap-2">
           <button
@@ -56,13 +62,13 @@ export function RouteError({ children, reset }: { children: ReactNode; reset?: (
             disabled={retrying}
           >
             <RotateCw className={cn("size-3.5", retrying && "animate-spin")} aria-hidden="true" />
-            {retrying ? "Trying again" : "Try again"}
+            {retrying ? tr("Trying again") : tr("Try again")}
           </button>
           <Link to="/" className="btn-line">
-            Go home
+            {tr("Go home")}
           </Link>
           <Link to="/docs" hash="limitations" className="btn-ghost">
-            Known limits
+            {tr("Known limits")}
           </Link>
         </div>
       </div>
@@ -72,9 +78,10 @@ export function RouteError({ children, reset }: { children: ReactNode; reset?: (
 
 /** Skeleton shown when a page takes longer than a moment to load after a click. */
 export function RoutePending() {
+  const tr = useT();
   return (
     <div className="mx-auto max-w-[100rem] px-4 py-10 sm:px-6" role="status" aria-live="polite">
-      <span className="sr-only">Loading page</span>
+      <span className="sr-only">{tr("Loading page")}</span>
       <div aria-hidden="true" className="space-y-6">
         <div className="h-3 w-40 animate-pulse bg-muted motion-reduce:animate-none" />
         <div className="h-9 w-2/3 max-w-xl animate-pulse bg-muted motion-reduce:animate-none" />

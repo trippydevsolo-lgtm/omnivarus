@@ -17,30 +17,32 @@ import { searchHelp } from "@/lib/help";
 import { listQuery } from "@/lib/radar.queries";
 import { formatCompact } from "@/lib/signals";
 
+import { msg, useT } from "@/i18n";
 const OPEN_EVENT = "firstblip:palette";
 export const openPalette = () => window.dispatchEvent(new Event(OPEN_EVENT));
 
 const PAGES = [
-  { label: "Radar home", to: "/" },
-  { label: "Screener", to: "/screener" },
-  { label: "Called it — track record", to: "/calls" },
-  { label: "Builders", to: "/authors" },
-  { label: "Builder graph", to: "/graph" },
-  { label: "Followers trending", to: "/followers" },
-  { label: "Your profile", to: "/profile" },
-  { label: "Post-quantum scanner", to: "/scanner" },
-  { label: "Q-Day clock", to: "/qday" },
-  { label: "Q-Day leaderboard", to: "/qday/leaderboard" },
-  { label: "Community", to: "/community" },
-  { label: "Roadmap and feature requests", to: "/roadmap" },
-  { label: "Compare", to: "/compare" },
-  { label: "Watchlist", to: "/watchlist" },
-  { label: "Methodology and quick answers", to: "/docs" },
-  { label: "Changelog", to: "/changelog" },
-  { label: "Takedown and corrections", to: "/takedown" },
+  { label: msg("Radar home"), to: "/" },
+  { label: msg("Screener"), to: "/screener" },
+  { label: msg("Called it — track record"), to: "/calls" },
+  { label: msg("Builders"), to: "/authors" },
+  { label: msg("Builder graph"), to: "/graph" },
+  { label: msg("Followers trending"), to: "/followers" },
+  { label: msg("Your profile"), to: "/profile" },
+  { label: msg("Post-quantum scanner"), to: "/scanner" },
+  { label: msg("Q-Day clock"), to: "/qday" },
+  { label: msg("Q-Day leaderboard"), to: "/qday/leaderboard" },
+  { label: msg("Community"), to: "/community" },
+  { label: msg("Roadmap and feature requests"), to: "/roadmap" },
+  { label: msg("Compare"), to: "/compare" },
+  { label: msg("Watchlist"), to: "/watchlist" },
+  { label: msg("Methodology and quick answers"), to: "/docs" },
+  { label: msg("Changelog"), to: "/changelog" },
+  { label: msg("Takedown and corrections"), to: "/takedown" },
 ] as const;
 
 export function CommandPalette() {
+  const tr = useT();
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
   const [q, setQ] = useState("");
@@ -85,20 +87,22 @@ export function CommandPalette() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="overflow-hidden border-signal p-0">
-        <DialogTitle className="sr-only">Search repositories</DialogTitle>
+        <DialogTitle className="sr-only">{tr("Search repositories")}</DialogTitle>
         <DialogDescription className="sr-only">
-          Search the monitored catalogue or type owner/name to fetch any public repository.
+          {tr("Search the monitored catalogue or type owner/name to fetch any public repository.")}
         </DialogDescription>
         <Command shouldFilter={false}>
           <CommandInput
             value={text}
             onValueChange={setText}
-            placeholder="Search repos, or type owner/name…"
+            placeholder={tr("Search repos, or type owner/name…")}
           />
           <CommandList>
-            <CommandEmpty>{isFetching ? "Scanning…" : "No repositories match."}</CommandEmpty>
+            <CommandEmpty>
+              {isFetching ? tr("Scanning…") : tr("No repositories match.")}
+            </CommandEmpty>
             {direct ? (
-              <CommandGroup heading="Direct lookup">
+              <CommandGroup heading={tr("Direct lookup")}>
                 <CommandItem
                   value={`direct-${direct[0]}`}
                   onSelect={() =>
@@ -110,12 +114,12 @@ export function CommandPalette() {
                     )
                   }
                 >
-                  Open {direct[0]} (fetched from GitHub if new)
+                  {tr("Open")} {direct[0]} {tr("(fetched from GitHub if new)")}
                 </CommandItem>
               </CommandGroup>
             ) : null}
             {data && data.rows.length > 0 ? (
-              <CommandGroup heading="Monitored repositories">
+              <CommandGroup heading={tr("Monitored repositories")}>
                 {data.rows.map((r) => (
                   <CommandItem
                     key={r.id}
@@ -138,7 +142,7 @@ export function CommandPalette() {
               </CommandGroup>
             ) : null}
             {text.trim().length > 2 && searchHelp(text, 3).length > 0 ? (
-              <CommandGroup heading="Quick answers">
+              <CommandGroup heading={tr("Quick answers")}>
                 {searchHelp(text, 3).map((h) => (
                   <CommandItem
                     key={h.title}
@@ -149,13 +153,15 @@ export function CommandPalette() {
                     }}
                   >
                     <span className="min-w-0 flex-1 truncate">{h.title}</span>
-                    <span className="label-mono shrink-0 text-muted-foreground">Answer</span>
+                    <span className="label-mono shrink-0 text-muted-foreground">
+                      {tr("Answer")}
+                    </span>
                   </CommandItem>
                 ))}
               </CommandGroup>
             ) : null}
             {!text && recent.length > 0 ? (
-              <CommandGroup heading="Recently viewed">
+              <CommandGroup heading={tr("Recently viewed")}>
                 {recent.map((n) => {
                   const [owner = "", name = ""] = n.split("/");
                   return (
@@ -173,14 +179,14 @@ export function CommandPalette() {
               </CommandGroup>
             ) : null}
             {!text ? (
-              <CommandGroup heading="Pages">
+              <CommandGroup heading={tr("Pages")}>
                 {PAGES.map((p) => (
                   <CommandItem
                     key={p.to}
                     value={`page-${p.to}`}
                     onSelect={() => go(() => navigate({ to: p.to }))}
                   >
-                    {p.label}
+                    {tr(p.label)}
                   </CommandItem>
                 ))}
               </CommandGroup>
