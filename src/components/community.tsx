@@ -7,7 +7,7 @@ import { toast } from "sonner";
 
 import { StateBox } from "@/components/kit";
 import { SectionLabel } from "@/components/repo-bits";
-import { supabase } from "@/integrations/supabase/client";
+import { getSupabase } from "@/integrations/supabase/lazy";
 import { SIGNAL_KINDS } from "@/lib/pulse";
 import { postErrorText } from "@/lib/posting";
 import { useSessionUser } from "@/lib/session";
@@ -38,6 +38,7 @@ export function Discussion({ room, title, intro }: { room: string; title: string
   } = useQuery({
     queryKey: key,
     queryFn: async () => {
+      const supabase = await getSupabase();
       // The table itself is private; this feed returns only the public parts of each post.
       const { data, error } = await supabase.rpc("room_messages", {
         room_name: room,
@@ -56,6 +57,7 @@ export function Discussion({ room, title, intro }: { room: string; title: string
   };
   const post = useMutation({
     mutationFn: async (text: string) => {
+      const supabase = await getSupabase();
       const { error } = await supabase.from("messages").insert({ room, body: text });
       if (error) throw error;
     },
@@ -68,6 +70,7 @@ export function Discussion({ room, title, intro }: { room: string; title: string
   });
   const remove = useMutation({
     mutationFn: async (id: string) => {
+      const supabase = await getSupabase();
       const { error } = await supabase.from("messages").delete().eq("id", id);
       if (error) throw error;
     },
@@ -266,6 +269,7 @@ export function CommunitySignals({ fullName }: { fullName: string }) {
   const { data: counts } = useQuery({
     queryKey: countsKey,
     queryFn: async () => {
+      const supabase = await getSupabase();
       const { data, error } = await supabase.rpc("repo_vote_counts", { repo: name });
       if (error) throw error;
       return data;
@@ -275,6 +279,7 @@ export function CommunitySignals({ fullName }: { fullName: string }) {
     queryKey: mineKey,
     enabled: user !== null,
     queryFn: async () => {
+      const supabase = await getSupabase();
       const { data, error } = await supabase
         .from("repo_votes")
         .select("kind")
@@ -287,6 +292,7 @@ export function CommunitySignals({ fullName }: { fullName: string }) {
 
   const toggle = useMutation({
     mutationFn: async (kind: string) => {
+      const supabase = await getSupabase();
       const res = mine?.includes(kind)
         ? await supabase
             .from("repo_votes")

@@ -2,7 +2,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { sendLivePing } from "@/hooks/use-live";
 import { useCallback, useSyncExternalStore } from "react";
 
-import { supabase } from "@/integrations/supabase/client";
+import { getSupabase } from "@/integrations/supabase/lazy";
 import { useSessionUser } from "@/lib/session";
 import { newOnly } from "@/lib/watchlist-io";
 
@@ -33,6 +33,7 @@ function writeLocal(list: string[]) {
 
 /** After sign-in: move the device's list into the account, then clear the device copy. */
 export async function uploadLocalWatchlist(userId: string) {
+  const supabase = await getSupabase();
   const local = readLocalWatchlist();
   if (local.length === 0) return;
   const { error } = await supabase.from("watchlist_items").upsert(
@@ -61,6 +62,7 @@ export function useWatchlist() {
     queryKey: watchlistKey(user?.id ?? "none"),
     enabled: user !== null,
     queryFn: async () => {
+      const supabase = await getSupabase();
       const { data, error } = await supabase
         .from("watchlist_items")
         .select("full_name")
@@ -87,11 +89,17 @@ export function useWatchlist() {
         key,
         has ? current.filter((n) => n !== fullName) : [...current, fullName],
       );
-      const request = has
-        ? supabase.from("watchlist_items").delete().eq("user_id", user.id).eq("full_name", fullName)
-        : supabase
-            .from("watchlist_items")
-            .upsert({ user_id: user.id, full_name: fullName }, { ignoreDuplicates: true });
+      const request = getSupabase().then((supabase) =>
+        has
+          ? supabase
+              .from("watchlist_items")
+              .delete()
+              .eq("user_id", user.id)
+              .eq("full_name", fullName)
+          : supabase
+              .from("watchlist_items")
+              .upsert({ user_id: user.id, full_name: fullName }, { ignoreDuplicates: true }),
+      );
       void request.then(({ error }) => {
         if (!error) sendLivePing({ kind: "watch" });
         void queryClient.invalidateQueries({ queryKey: key });
@@ -104,6 +112,7 @@ export function useWatchlist() {
   /** A saved repo moved or was renamed on GitHub: keep it under its current name. */
   const rename = useCallback(
     async (from: string, to: string) => {
+      const supabase = await getSupabase();
       if (!user) {
         const current = readLocalWatchlist();
         if (!current.includes(from)) return;
@@ -126,6 +135,7 @@ export function useWatchlist() {
   /** Import: adds names not saved yet, never removes. On a device, keeps at most 60. */
   const addMany = useCallback(
     async (names: string[]) => {
+      const supabase = await getSupabase();
       if (!user) {
         const current = readLocalWatchlist();
         const fresh = newOnly(current, names);

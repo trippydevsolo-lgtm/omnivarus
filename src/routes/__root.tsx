@@ -33,9 +33,10 @@ import { loadMessages } from "@/i18n/messages";
 import { readLocale } from "@/i18n/read-locale";
 import { uploadLocalFollows } from "@/hooks/use-follows";
 import { uploadLocalWatchlist } from "@/hooks/use-watchlist";
-import { supabase } from "@/integrations/supabase/client";
+import { getSupabase } from "@/integrations/supabase/lazy";
 import { setSessionUser } from "@/lib/session";
 import spaceGroteskFont from "@/assets/fonts/space-grotesk.woff2?url";
+import jetbrainsMonoFont from "@/assets/fonts/jetbrains-mono.woff2?url";
 import unboundedFont from "@/assets/fonts/unbounded.woff2?url";
 
 function NotFoundComponent() {
@@ -154,7 +155,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         title: "Omnivarus: Called it",
         href: "/feeds/calls.xml",
       },
-      // Fonts are self-hosted (src/assets/fonts, declared in styles.css, hashed so they cache for a year); preload the two used above the fold.
+      // Fonts are self-hosted (src/assets/fonts, declared in styles.css, hashed so they cache for a year); preload the three used above the fold (mono labels are in the first screen too).
       {
         rel: "preload",
         as: "font",
@@ -167,6 +168,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         as: "font",
         type: "font/woff2",
         href: spaceGroteskFont,
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: jetbrainsMonoFont,
         crossOrigin: "anonymous",
       },
     ],
@@ -217,23 +225,35 @@ function RootComponent() {
   useEffect(() => {
     const toUser = (u: { id: string; email?: string | undefined } | null | undefined) =>
       u ? { id: u.id, email: u.email ?? null } : null;
-    void supabase.auth.getSession().then(({ data }) => setSessionUser(toUser(data.session?.user)));
-    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
-      setSessionUser(toUser(session?.user));
-      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
-      void router.invalidate();
-      if (event === "SIGNED_OUT") return;
-      const userId = session?.user.id;
-      // Deferred: Supabase calls inside this callback would deadlock on the auth lock.
-      setTimeout(() => {
-        void (
-          userId
-            ? Promise.all([uploadLocalWatchlist(userId), uploadLocalFollows(userId)])
-            : Promise.resolve()
-        ).then(() => queryClient.invalidateQueries());
-      }, 0);
+    // The client loads on demand (lazy.ts); until it arrives the header shows signed-out.
+    let cancelled = false;
+    let unsubscribe = () => {};
+    void getSupabase().then((supabase) => {
+      if (cancelled) return;
+      void supabase.auth
+        .getSession()
+        .then(({ data }) => setSessionUser(toUser(data.session?.user)));
+      const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
+        setSessionUser(toUser(session?.user));
+        if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+        void router.invalidate();
+        if (event === "SIGNED_OUT") return;
+        const userId = session?.user.id;
+        // Deferred: Supabase calls inside this callback would deadlock on the auth lock.
+        setTimeout(() => {
+          void (
+            userId
+              ? Promise.all([uploadLocalWatchlist(userId), uploadLocalFollows(userId)])
+              : Promise.resolve()
+          ).then(() => queryClient.invalidateQueries());
+        }, 0);
+      });
+      unsubscribe = () => sub.subscription.unsubscribe();
     });
-    return () => sub.subscription.unsubscribe();
+    return () => {
+      cancelled = true;
+      unsubscribe();
+    };
   }, [router, queryClient]);
 
   // Installable app: the service worker only adds an offline page and never caches data.

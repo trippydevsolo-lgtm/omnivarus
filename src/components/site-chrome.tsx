@@ -26,7 +26,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { supabase } from "@/integrations/supabase/client";
+import { getSupabase } from "@/integrations/supabase/lazy";
 import { sweepRadar } from "@/lib/radar.functions";
 import { overviewQuery } from "@/lib/radar.queries";
 import { useSessionUser } from "@/lib/session";
@@ -194,6 +194,7 @@ function AccountControl() {
         title={user.email ?? t("account.signedIn")}
         onClick={() => {
           void (async () => {
+            const supabase = await getSupabase();
             await queryClient.cancelQueries({ queryKey: ["watchlist"] });
             queryClient.removeQueries({ queryKey: ["watchlist"] });
             await supabase.auth.signOut();

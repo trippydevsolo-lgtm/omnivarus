@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useSyncExternalStore } from "react";
 
-import { supabase } from "@/integrations/supabase/client";
+import { getSupabase } from "@/integrations/supabase/lazy";
 import { useSessionUser } from "@/lib/session";
 import { newOnly } from "@/lib/watchlist-io";
 
@@ -35,6 +35,7 @@ function writeLocal(list: string[]) {
 
 /** After sign-in: move the device's follows into the account, then clear the device copy. */
 export async function uploadLocalFollows(userId: string) {
+  const supabase = await getSupabase();
   const local = readLocal();
   if (local.length === 0) return;
   const { error } = await supabase.from("followed_builders").upsert(
@@ -64,6 +65,7 @@ export function useFollows() {
     queryKey: key,
     enabled: user !== null,
     queryFn: async () => {
+      const supabase = await getSupabase();
       const { data, error } = await supabase
         .from("followed_builders")
         .select("login")
@@ -90,11 +92,13 @@ export function useFollows() {
         k,
         stored ? current.filter((l) => l !== stored) : [...current, login],
       );
-      const request = stored
-        ? supabase.from("followed_builders").delete().eq("user_id", user.id).eq("login", stored)
-        : supabase
-            .from("followed_builders")
-            .upsert({ user_id: user.id, login }, { ignoreDuplicates: true });
+      const request = getSupabase().then((supabase) =>
+        stored
+          ? supabase.from("followed_builders").delete().eq("user_id", user.id).eq("login", stored)
+          : supabase
+              .from("followed_builders")
+              .upsert({ user_id: user.id, login }, { ignoreDuplicates: true }),
+      );
       void request.then(() => {
         void queryClient.invalidateQueries({ queryKey: k });
         void queryClient.invalidateQueries({ queryKey: ["radar", "followers"] });
@@ -107,6 +111,7 @@ export function useFollows() {
   /** Import: follows builders not followed yet, never unfollows. On a device, keeps at most 60. */
   const addMany = useCallback(
     async (logins: string[]) => {
+      const supabase = await getSupabase();
       if (!user) {
         const current = readLocal();
         const fresh = newOnly(current, logins);

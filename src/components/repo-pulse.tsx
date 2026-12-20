@@ -7,7 +7,7 @@ import { toast } from "sonner";
 
 import { DocsLink } from "@/components/kit";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { supabase } from "@/integrations/supabase/client";
+import { getSupabase } from "@/integrations/supabase/lazy";
 import {
   EMPTY_COUNTS,
   SIGNAL_KINDS,
@@ -29,6 +29,7 @@ export function usePublicCounts(names: string[]) {
     enabled: keys.length > 0,
     staleTime: 60_000,
     queryFn: async () => {
+      const supabase = await getSupabase();
       const { data, error } = await supabase.rpc("repo_public_counts", { names: keys });
       if (error) throw error;
       const map: Record<string, PublicCounts> = {};
@@ -101,6 +102,7 @@ function VoteMenu({ fullName, counts }: { fullName: string; counts: PublicCounts
     queryKey: mineKey,
     enabled: user !== null,
     queryFn: async () => {
+      const supabase = await getSupabase();
       const { data, error } = await supabase
         .from("repo_votes")
         .select("kind")
@@ -112,6 +114,7 @@ function VoteMenu({ fullName, counts }: { fullName: string; counts: PublicCounts
   });
   const toggle = useMutation({
     mutationFn: async (kind: string) => {
+      const supabase = await getSupabase();
       const res = mine?.includes(kind)
         ? await supabase
             .from("repo_votes")

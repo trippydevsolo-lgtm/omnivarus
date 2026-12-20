@@ -2,7 +2,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useSyncExternalStore } from "react";
 import type { RealtimeChannel } from "@supabase/supabase-js";
 
-import { supabase } from "@/integrations/supabase/client";
+import { getSupabase } from "@/integrations/supabase/lazy";
 import {
   bucketOf,
   HIDDEN_DISCONNECT_MS,
@@ -76,26 +76,36 @@ export function LiveSync() {
       );
     };
 
+    // The Supabase client loads on demand, so a disconnect can land before connect finishes.
+    let wanted = false;
     const connect = () => {
       if (channel) return;
+      wanted = true;
       set({ status: "connecting" });
-      channel = supabase
-        .channel(LIVE_CHANNEL, { config: { broadcast: { self: false } } })
-        .on("broadcast", { event: LIVE_EVENT }, ({ payload }) => {
-          const ping = parseLivePing(payload);
-          if (ping) refetch(ping);
-        })
-        .subscribe((status) => {
-          if (status === "SUBSCRIBED") set({ status: "live" });
-          else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") set({ status: "offline" });
-          else if (status === "CLOSED") set({ status: "off" });
-        });
+      void getSupabase().then((supabase) => {
+        if (channel || !wanted) return;
+        channel = supabase
+          .channel(LIVE_CHANNEL, { config: { broadcast: { self: false } } })
+          .on("broadcast", { event: LIVE_EVENT }, ({ payload }) => {
+            const ping = parseLivePing(payload);
+            if (ping) refetch(ping);
+          })
+          .subscribe((status) => {
+            if (status === "SUBSCRIBED") set({ status: "live" });
+            else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT")
+              set({ status: "offline" });
+            else if (status === "CLOSED") set({ status: "off" });
+          });
+      });
     };
     const disconnect = () => {
+      const pending = wanted && !channel;
+      wanted = false;
+      if (pending) set({ status: "off" });
       if (!channel) return;
       const c = channel;
       channel = null;
-      void supabase.removeChannel(c);
+      void getSupabase().then((supabase) => supabase.removeChannel(c));
       set({ status: "off" });
     };
 

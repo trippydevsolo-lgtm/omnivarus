@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Flag, ShieldAlert } from "lucide-react";
 import { useState } from "react";
 
-import { supabase } from "@/integrations/supabase/client";
+import { getSupabase } from "@/integrations/supabase/lazy";
 import { DocsLink, InfoTip } from "@/components/kit";
 import { isHidden, type GuardFlag } from "@/lib/guard";
 import { useSessionUser } from "@/lib/session";
@@ -96,6 +96,7 @@ export function ReportRepo({ repoId, fullName }: { repoId: number; fullName: str
   const [reason, setReason] = useState("");
   const send = useMutation({
     mutationFn: async () => {
+      const supabase = await getSupabase();
       const { error } = await supabase
         .from("repo_reports")
         .insert({ repo_id: repoId, full_name: fullName, reason: reason.trim() });
