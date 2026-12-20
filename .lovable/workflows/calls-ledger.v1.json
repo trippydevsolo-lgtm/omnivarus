@@ -1,0 +1,52 @@
+{
+  "manifestVersion": 1,
+  "sdkVersion": "1.1.0",
+  "workflowId": "calls-ledger",
+  "description": "Publishes a daily fingerprint of every Call to a public GitHub branch, so anyone can check that Calls were not edited afterwards.",
+  "workflowVersion": "v1",
+  "triggers": [
+    {
+      "id": "calls-ledger-daily",
+      "schedule": {
+        "cadence": {
+          "daily": {
+            "hours": [
+              1
+            ]
+          }
+        },
+        "timeZone": "UTC",
+        "enabled": true,
+        "overlapPolicy": "skip",
+        "input": {}
+      }
+    }
+  ],
+  "graph": {
+    "source": "inferred",
+    "scope": "handler",
+    "complete": true,
+    "nodes": [
+      {
+        "id": "node-0",
+        "label": "Publish the Calls fingerprint",
+        "connector": {
+          "stepId": "publish-fingerprint",
+          "description": "Reads every Call and adds today's fingerprint file to the calls-ledger branch of the Omnivarus GitHub repository.\n- Covers every Call as the public can read it, including recorded 7-day and 30-day results.\n- Adds one new file per UTC day and never edits or replaces an earlier file.\n- Does nothing if today's fingerprint is already recorded.\n- Creates the calls-ledger branch the first time it runs.\n- Records the day, the fingerprint and the file's address so the Called it page can show them.",
+          "executionPolicy": {
+            "maxAttempts": 3,
+            "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+            "retryBaseMs": 2000,
+            "hasCustomShouldRetry": false
+          },
+          "connectorId": "github",
+          "connectionId": "std_01m9szy8tqfbbtf226mt4pqrz6"
+        }
+      }
+    ],
+    "edges": [],
+    "diagnostics": []
+  },
+  "current": true,
+  "routePath": "/api/workflows"
+}
