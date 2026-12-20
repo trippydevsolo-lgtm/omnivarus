@@ -412,6 +412,22 @@ function FooterLinks({ links }: { links: FooterLink[] }) {
   );
 }
 
+// Official Omnivarus community accounts.
+const SOCIAL = [
+  {
+    href: "https://discord.gg/RUA5Bq8sDz",
+    label: "Discord",
+    aria: "Join the Omnivarus Discord (opens in a new tab)",
+    icon: "M20.32 4.37A19.8 19.8 0 0 0 15.4 2.85a13.7 13.7 0 0 0-.63 1.29 18.4 18.4 0 0 0-5.53 0 13.6 13.6 0 0 0-.64-1.29 19.7 19.7 0 0 0-4.92 1.53C.56 9.06-.28 13.62.14 18.12a19.9 19.9 0 0 0 6.04 3.05c.49-.66.92-1.36 1.29-2.1a12.9 12.9 0 0 1-2.03-.97c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.12 0c.16.14.33.26.5.38-.65.38-1.33.71-2.04.98.37.73.8 1.43 1.29 2.09a19.8 19.8 0 0 0 6.05-3.05c.5-5.22-.84-9.74-3.54-13.75ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.19 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Z",
+  },
+  {
+    href: "https://x.com/OMNIVARUS",
+    label: "X",
+    aria: "Follow @OMNIVARUS on X (opens in a new tab)",
+    icon: "M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z",
+  },
+] as const;
+
 export function SiteFooter() {
   const { t, locale } = useI18n();
   return (
@@ -427,6 +443,25 @@ export function SiteFooter() {
               {t("footer.englishOfficial")}
             </p>
           ) : null}
+          {/* Community links. Plain links: nothing loads from Discord or X until someone clicks. */}
+          <ul className="mt-4 flex flex-wrap gap-2" aria-label="Omnivarus community">
+            {SOCIAL.map((s) => (
+              <li key={s.href}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  aria-label={s.aria}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border px-3 text-sm text-muted-foreground transition-colors hover:border-signal hover:text-foreground motion-reduce:transition-none md:min-h-9"
+                >
+                  <svg viewBox="0 0 24 24" className="size-4 fill-current" aria-hidden="true">
+                    <path d={s.icon} />
+                  </svg>
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
           {/* Directory listing badge, as Worth a Tap supplies it. The picture loads from worthatap.com (see Privacy). */}
           <a href="https://worthatap.com/apps/omnivarus" className="mt-5 inline-block">
             <img

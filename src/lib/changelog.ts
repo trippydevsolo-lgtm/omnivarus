@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-20",
+    title: msg("Discord and X links"),
+    body: msg(
+      "The footer now links to the Omnivarus Discord server and @OMNIVARUS on X, so you can talk to us, report bugs and follow updates. They are plain links: nothing loads from Discord or X until you click one.",
+    ),
+  },
+  {
+    date: "2026-12-20",
     title: msg("Listed on Worth a Tap"),
     body: msg(
       "Omnivarus is listed in the Worth a Tap app directory, and the footer now carries its badge linking to the listing. The badge picture loads from worthatap.com; the Privacy policy says so.",
