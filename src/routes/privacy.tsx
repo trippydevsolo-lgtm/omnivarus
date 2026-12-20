@@ -99,7 +99,7 @@ function Privacy() {
               "GitHub and WorkOS: if you sign in with GitHub, the sign-in runs through WorkOS (WorkOS, Inc., United States), which asks GitHub who you are and passes your email address on to us. We get no name or picture from a GitHub sign-in, so your posts show the name and picture of another sign-in you use, or Member plus a short code. GitHub and WorkOS each handle that sign-in under their own policies.",
             ),
             msg(
-              "GitHub: profile pictures of repositories and builders, and the home page's star count and contributor list for the Omnivarus repo, are loaded from GitHub, so your browser contacts GitHub, which sees your IP address and browser details. Links to GitHub, Gitpod and other sites take you to services with their own policies.",
+              "GitHub: profile pictures of repositories and builders, and the home page's star count and contributor list for the Omnivarus repo, are loaded from GitHub, so your browser contacts GitHub, which sees your IP address and browser details. On the Called it page, pressing Check it now makes your browser download that day's Calls fingerprint file from GitHub (raw.githubusercontent.com); nothing is sent to GitHub until you press it. Links to GitHub, Gitpod and other sites take you to services with their own policies.",
             ),
             msg(
               'Worth a Tap: the "Listed on Worth a Tap" badge in the footer is loaded from worthatap.com, so your browser contacts Worth a Tap, which sees your IP address and browser details. Clicking it takes you to their site, under their own policy.',

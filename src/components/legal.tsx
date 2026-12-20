@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Breadcrumbs, PageHeader } from "@/components/kit";
 import { useI18n } from "@/i18n";
 
-export const LEGAL_UPDATED = "19 December 2026";
+export const LEGAL_UPDATED = "20 December 2026";
 export const LEGAL_EMAIL = "trippydevsolo@gmail.com";
 /** Who runs Omnivarus, exactly as the operator gave it. Change both with the Terms and changelog. */
 export const LEGAL_OPERATOR = "MA AMOD";

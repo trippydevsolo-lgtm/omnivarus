@@ -36,6 +36,12 @@ export function LanguagePicker() {
         className="pointer-events-none absolute start-2.5 size-3.5 text-muted-foreground"
         aria-hidden="true"
       />
+      <span
+        className="label-mono pointer-events-none absolute start-7 text-muted-foreground max-[20rem]:hidden"
+        aria-hidden="true"
+      >
+        {locale.toUpperCase()}
+      </span>
       <select
         id={id}
         value={locale}
@@ -52,7 +58,7 @@ export function LanguagePicker() {
           setLocale(v);
           void router.invalidate();
         }}
-        className="label-mono min-h-9 w-[4.75rem] cursor-pointer appearance-none border border-border bg-background py-2 pe-2 ps-7 text-muted-foreground transition-colors hover:border-signal hover:text-signal focus-visible:border-signal max-[20rem]:w-9 max-[20rem]:pe-0 max-[20rem]:text-transparent 2xl:w-auto"
+        className="label-mono min-h-9 w-[4.75rem] cursor-pointer appearance-none border border-border bg-background py-2 pe-2 ps-7 text-transparent transition-colors hover:border-signal focus-visible:border-signal max-[20rem]:w-9 max-[20rem]:pe-0"
       >
         {LOCALES.map((l) => (
           <option key={l.code} value={l.code} lang={l.code} className="text-foreground">
