@@ -16,29 +16,17 @@ import { useT } from "@/i18n";
 export const hueStyle = (sector: string) => ({ "--hue": sectorHue(sector) }) as CSSProperties;
 
 export function BrandMark({ className }: { className?: string }) {
+  // Trippy's Omnivarus logo (public/brand). Decorative: the name sits beside it.
   return (
-    <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
-      <circle
-        cx="32"
-        cy="32"
-        r="27"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="3"
-        opacity=".35"
-      />
-      <circle
-        cx="32"
-        cy="32"
-        r="16"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="3"
-        opacity=".7"
-      />
-      <path d="M32 32 L56 19" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-      <circle cx="44" cy="43" r="6" className="fill-hot" />
-    </svg>
+    <img
+      src="/brand/omnivarus-logo.webp"
+      alt=""
+      aria-hidden="true"
+      width={64}
+      height={64}
+      decoding="async"
+      className={cn("shrink-0 rounded-md object-cover", className)}
+    />
   );
 }
 

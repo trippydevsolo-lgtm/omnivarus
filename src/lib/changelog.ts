@@ -5,6 +5,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
+    date: "2026-12-21",
+    title: msg("New Omnivarus logo"),
+    body: msg(
+      "The radar icon is gone. The header, sign-in page, app icons and share images now use the new Omnivarus logo: a metallic O around a green globe with an orbit ring. Browser tabs show a simpler version of it, because the full logo is too detailed at that size.",
+    ),
+  },
+  {
     date: "2026-12-20",
     title: msg("Contact form"),
     body: msg(

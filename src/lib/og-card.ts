@@ -69,10 +69,10 @@ function frame(inner: string, label: string) {
 <g stroke="${LINE}" stroke-width="1">${Array.from({ length: 11 }, (_, i) => `<line x1="${i * 120}" y1="0" x2="${i * 120}" y2="${OG_H}"/>`).join("")}${Array.from({ length: 6 }, (_, i) => `<line x1="0" y1="${i * 126}" x2="${OG_W}" y2="${i * 126}"/>`).join("")}</g>
 <rect x="0" y="0" width="${OG_W}" height="6" fill="${GREEN}"/>
 <g transform="translate(64 64)">
-  <circle cx="18" cy="18" r="17" fill="none" stroke="${GREEN}" stroke-width="3"/>
-  <circle cx="18" cy="18" r="8" fill="none" stroke="${GREEN}" stroke-width="2" opacity="0.6"/>
-  <line x1="18" y1="18" x2="32" y2="6" stroke="${GREEN}" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="27" cy="25" r="4" fill="#ff3d8b"/>
+  <rect width="36" height="36" rx="7" fill="#000000"/>
+  <circle cx="18" cy="18" r="6.75" fill="${GREEN}" opacity="0.85"/>
+  <circle cx="18" cy="18" r="10.7" fill="none" stroke="#c9ced6" stroke-width="3.9"/>
+  <ellipse cx="18" cy="18" rx="16.3" ry="4.5" transform="rotate(-28 18 18)" fill="none" stroke="${GREEN}" stroke-width="1.8"/>
   <text x="50" y="29" font-family="Unbounded ExtraBold" font-size="28" fill="#ffffff">OMNI<tspan fill="${GREEN}">VARUS</tspan></text>
 </g>
 <text x="${OG_W - 64}" y="92" text-anchor="end" font-family="JetBrains Mono Medium" font-size="20" fill="${MUTED}" letter-spacing="2">${esc(label)}</text>
