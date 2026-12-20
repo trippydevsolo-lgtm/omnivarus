@@ -430,6 +430,13 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 export const METHOD_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-20",
+    title: msg("Malware guard: fresh-account lure check"),
+    body: msg(
+      "A new malware-guard check hides repos that look like fake free-download pages for paid software: an owner account and repo both under 30 days old, 50 or more stars in a day, 15 or fewer commits, and a homepage on the owner's own GitHub Pages site. It runs every hour from stored details. The flag stays once set. See Docs, Malware guard.",
+    ),
+  },
+  {
+    date: "2026-12-20",
     title: msg("Calls fingerprint: what is hashed (format v1)"),
     body: msg(
       "Each call's fingerprint is the SHA-256 of v1, call id, repo id, repo name, call time in Unix milliseconds, score, confidence, stars at call, forks at call and the reasons as key-sorted JSON, joined with |. The 7-day and 30-day results get their own fingerprints (v1, call id, 7d or 30d, stars recorded, time recorded) once they exist. A daily file lists these per call, one fingerprint for the whole list and the previous day's fingerprint. A published call fingerprint or result fingerprint must never change; an empty result may be filled in later. The call rules, thresholds and hit rules are unchanged.",

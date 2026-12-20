@@ -395,6 +395,8 @@ export function flagsFor(
     topics: string[];
     gain_24h: number | null;
     repo_created_at: string | null;
+    homepage?: string | null;
+    full_name?: string | null;
   },
   details: RepoDetails | null,
   maliciousDeps: number | null,
@@ -411,6 +413,8 @@ export function flagsFor(
     repoAgeDays: repo.repo_created_at
       ? Math.floor((Date.now() - new Date(repo.repo_created_at).getTime()) / 86_400_000)
       : null,
+    homepage: repo.homepage ?? null,
+    fullName: repo.full_name ?? null,
     maliciousDeps,
   });
 }
@@ -429,6 +433,9 @@ export async function saveFlags(
   meta: { fullName?: string | undefined; source?: string } = {},
 ) {
   const prev = Array.isArray(stored) ? (stored as GuardFlag[]) : [];
+  // The fresh-account lure flag sticks: the account and repo growing older than 30 days does not clear it.
+  const lure = prev.find((f) => f.id === "activity-lure");
+  if (lure && !next.some((f) => f.id === "activity-lure")) next = [...next, lure];
   if (flagKey(prev) === flagKey(next)) return;
   const hidden = isHidden(next);
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");

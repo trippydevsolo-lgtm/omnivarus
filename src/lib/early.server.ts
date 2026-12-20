@@ -26,7 +26,7 @@ import { isPublicRepo } from "./visibility";
 import { loadLedgerRows } from "./calls-ledger.server";
 import { ADULT_FILTER } from "./adult";
 import { guessSector } from "./sectors";
-import { guardFlags, isListFlag, type GuardFlag } from "./guard";
+import { guardFlags, isListFlag, lureFlag, type GuardFlag } from "./guard";
 import { saveFlags } from "./radar.server";
 
 const admin = async () => (await import("@/integrations/supabase/client.server")).supabaseAdmin;
@@ -404,7 +404,35 @@ type InputRow = {
   ext: Ext | null;
 };
 
-/** Hourly wording pass of the malware guard over every repo's description and topics. Deeper flags are kept. */
+const daysSince = (iso: string | null | undefined) =>
+  iso ? Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000) : null;
+
+/** The fresh-account lure check from what is on file, or undefined when the dossier details were never read. */
+function storedLure(r: {
+  full_name: string;
+  homepage: string | null;
+  gain_24h: number | null;
+  repo_created_at: string | null;
+  details: unknown;
+}): GuardFlag | null | undefined {
+  const d = r.details as {
+    owner?: { since?: string } | null;
+    commits?: { sampled?: number };
+  } | null;
+  if (!d || !d.owner?.since || typeof d.commits?.sampled !== "number") return undefined;
+  return lureFlag({
+    description: null,
+    topics: [],
+    gain24h: r.gain_24h,
+    ownerAgeDays: daysSince(d.owner.since),
+    repoAgeDays: daysSince(r.repo_created_at),
+    commits90d: d.commits.sampled,
+    homepage: r.homepage,
+    fullName: r.full_name,
+  });
+}
+
+/** Hourly pass of the malware guard: wording in every repo's description and topics, and the fresh-account lure check from stored details. Other deeper flags are kept. */
 export async function guardSweep(): Promise<number | null> {
   if (!(await claim("guard", 50 * 60))) return null;
   const db = await admin();
@@ -412,7 +440,9 @@ export async function guardSweep(): Promise<number | null> {
   for (let from = 0; ; from += 1000) {
     const { data } = await db
       .from("repos")
-      .select("id, full_name, description, topics, flag_reasons")
+      .select(
+        "id, full_name, description, topics, flag_reasons, homepage, gain_24h, repo_created_at, details",
+      )
       .order("id")
       .range(from, from + 999);
     if (!data || data.length === 0) break;
@@ -420,9 +450,16 @@ export async function guardSweep(): Promise<number | null> {
       const stored = Array.isArray(r.flag_reasons)
         ? (r.flag_reasons as unknown as GuardFlag[])
         : [];
+      const lure = storedLure(r);
+      const kept = stored.filter(
+        (f) => !isListFlag(f.id) && !(f.id === "activity-lure" && lure !== undefined),
+      );
       const next = [
         ...guardFlags({ description: r.description, topics: r.topics }),
-        ...stored.filter((f) => !isListFlag(f.id)),
+        ...kept,
+        ...(lure && !kept.some((f) => f.id === "activity-lure" || f.id === "activity-spike")
+          ? [lure]
+          : []),
       ];
       if (
         stored
@@ -436,7 +473,7 @@ export async function guardSweep(): Promise<number | null> {
       ) {
         await saveFlags(r.id, stored, next, {
           fullName: r.full_name,
-          source: "Hourly wording check (description and topics)",
+          source: "Hourly check (wording and fresh-account lure)",
         });
         changed += 1;
       }

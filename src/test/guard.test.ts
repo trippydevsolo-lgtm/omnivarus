@@ -69,6 +69,29 @@ describe("malware guard", () => {
     expect(ids({ ...spike, gain24h: null })).toEqual([]);
   });
 
+  it("flags the fresh-account lure: new account and repo, star spike, few commits, own GitHub Pages homepage", () => {
+    const lure = {
+      ...clean,
+      fullName: "Vega8965/foundry-ocula-5",
+      homepage: "https://vega8965.github.io/foundry-ocula-5/",
+      gain24h: 94,
+      ownerAgeDays: 5,
+      repoAgeDays: 5,
+      commits90d: 8,
+    };
+    expect(ids(lure)).toEqual(["activity-lure"]);
+    expect(ids({ ...lure, homepage: "https://example.com" })).toEqual([]);
+    expect(ids({ ...lure, homepage: "https://someoneelse.github.io/x/" })).toEqual([]);
+    expect(ids({ ...lure, ownerAgeDays: 400 })).toEqual([]);
+    expect(ids({ ...lure, repoAgeDays: 90 })).toEqual([]);
+    expect(ids({ ...lure, commits90d: 48 })).toEqual([]);
+    expect(ids({ ...lure, gain24h: 20 })).toEqual([]);
+    expect(ids({ ...lure, commits90d: null })).toEqual([]);
+    // The older spike check already covers 3 commits or fewer; only one activity flag shows.
+    expect(ids({ ...lure, commits90d: 2 })).toEqual(["activity-spike"]);
+    expect(isHidden(guardFlags(lure))).toBe(true);
+  });
+
   it("flags a dependency on a listed malicious package", () => {
     expect(ids({ ...clean, maliciousDeps: 1 })).toEqual(["osv-malicious"]);
   });

@@ -17,6 +17,8 @@ export const NEW_ACCOUNT_DAYS = 30;
 export const THIN_COMMITS = 3;
 /** Root-file checks only fire on near-empty repos: at most this many top-level entries. */
 export const BARE_ROOT = 8;
+/** The lure check allows a little more padding than THIN_COMMITS: lure repos ship a handful of filler commits. */
+export const LURE_MAX_COMMITS = 15;
 /** "Established": the owner account, and the repo when it has few recent commits, are at least this old. */
 export const ESTABLISHED_DAYS = 365;
 
@@ -67,6 +69,53 @@ export function textHits(text: string | null | undefined): string[] {
   ).map((c) => c.id);
 }
 
+/** True when the homepage is the owner's own GitHub Pages site (owner.github.io). */
+export function ownPagesHomepage(
+  homepage: string | null | undefined,
+  fullName: string | null | undefined,
+): boolean {
+  if (!homepage || !fullName) return false;
+  const owner = fullName.split("/")[0]?.toLowerCase();
+  if (!owner) return false;
+  try {
+    return new URL(homepage).hostname.toLowerCase() === `${owner}.github.io`;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Fresh-account lure: a brand-new account and a brand-new repo, a star spike, only a few filler commits, and a homepage
+ * on the owner's own GitHub Pages site. This is the shape of fake "free download" repos for paid desktop software, which
+ * avoid the wording checks and keep their files in subfolders. Returns null when something it needs was not read.
+ */
+export function lureFlag(input: GuardInput): GuardFlag | null {
+  if (
+    input.ownerAgeDays == null ||
+    input.repoAgeDays == null ||
+    input.commits90d == null ||
+    input.gain24h == null
+  )
+    return null;
+  const hit =
+    input.gain24h >= SPIKE_GAIN_24H &&
+    input.ownerAgeDays < NEW_ACCOUNT_DAYS &&
+    input.repoAgeDays < NEW_ACCOUNT_DAYS &&
+    input.commits90d <= LURE_MAX_COMMITS &&
+    ownPagesHomepage(input.homepage, input.fullName);
+  if (!hit) return null;
+  return {
+    id: "activity-lure",
+    label: msg("Brand-new account sending visitors to its own download page"),
+    detail: interpolate(
+      msg(
+        "Activity check: an owner account and repo under {newAccountDays} days old, +{gain24h} stars in a day, {commits90d} commits, and a homepage on the owner's own GitHub Pages site. Fake free-download repos for paid software look like this.",
+      ),
+      { gain24h: input.gain24h, newAccountDays: NEW_ACCOUNT_DAYS, commits90d: input.commits90d },
+    ),
+  };
+}
+
 /** True for flags the hourly text pass owns (the rest come from the dossier's deeper checks). */
 export const isListFlag = (id: string) => id.startsWith("text-");
 
@@ -88,6 +137,10 @@ export type GuardInput = {
   commits90d?: number | null | undefined;
   /** Days since the repo was created; null when unknown. */
   repoAgeDays?: number | null | undefined;
+  /** The repo's homepage link, as GitHub lists it. */
+  homepage?: string | null | undefined;
+  /** "owner/name", used to tell whether the homepage is the owner's own GitHub Pages site. */
+  fullName?: string | null | undefined;
   /** Dependencies listed as malicious packages (OSV "MAL-" entries). */
   maliciousDeps?: number | null | undefined;
 };
@@ -193,6 +246,9 @@ function rawFlags(input: GuardInput): GuardFlag[] {
       ),
     });
   }
+
+  const lure = lureFlag(input);
+  if (lure && !flags.some((f) => f.id === "activity-spike")) flags.push(lure);
 
   if ((input.maliciousDeps ?? 0) > 0) {
     flags.push({
