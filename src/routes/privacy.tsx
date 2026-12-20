@@ -102,6 +102,9 @@ function Privacy() {
               'Worth a Tap: the "Listed on Worth a Tap" badge in the footer is loaded from worthatap.com, so your browser contacts Worth a Tap, which sees your IP address and browser details. Clicking it takes you to their site, under their own policy.',
             ),
             msg(
+              "Sentry: when a page or our server hits an error, a report goes to Sentry (Functional Software, Inc., United States) so we can fix it. It holds the error message, where in our code it happened, the page path without any query string, and your browser type. We tell Sentry not to store your IP address, and we send no account id, email, cookies, form contents or recordings of your visit. Email addresses and access tokens are blanked out of error text before it leaves. Sentry also checks every five minutes that omnivarus.dev is up; that check involves no visitor data.",
+            ),
+            msg(
               "Repository data, Hacker News mentions and vulnerability lookups are fetched by our servers, not by your browser.",
             ),
             msg(

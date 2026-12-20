@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { installBrowserReporting } from "@/lib/sentry";
 import { canonicalUrl } from "@/lib/feeds";
 import { CompareTray } from "@/components/compare-tray";
 import { CommandPalette } from "@/components/command-palette";
@@ -208,6 +209,9 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const { siteStatus, locale, messages } = Route.useLoaderData();
   const router = useRouter();
+
+  // Uncaught errors on omnivarus.dev go to Sentry (see src/lib/sentry.ts for what is sent).
+  useEffect(() => installBrowserReporting(), []);
 
   // The one auth listener: keeps the session store current and refreshes data on identity changes.
   useEffect(() => {

@@ -458,6 +458,18 @@ const SECTIONS: {
     ],
   },
   {
+    id: "error-tracking",
+    title: msg("Error tracking and uptime"),
+    body: [
+      msg(
+        "When a page in your browser or one of our servers hits an error on omnivarus.dev, a short report goes to Sentry so we can see and fix it. A report holds the error message, where in our code it happened, the page path without its query string, and the browser type. We tell Sentry not to store IP addresses, and we never send account ids, emails, cookies, form contents or recordings of visits. Emails and access tokens are blanked out of error text first.",
+      ),
+      msg(
+        "Reports are capped at ten a minute per page or server, and the same error is sent once. Errors caused by browser extensions or cancelled requests are ignored. Sentry also loads omnivarus.dev every five minutes and alerts us if it fails twice in a row. Nothing here changes a score, a reading or a call.",
+      ),
+    ],
+  },
+  {
     id: "compare",
     title: msg("Compare"),
     body: [

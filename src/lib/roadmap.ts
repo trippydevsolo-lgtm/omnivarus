@@ -40,6 +40,15 @@ export const PHASES: Phase[] = [
         status: "shipped",
       },
       {
+        id: "error-tracking",
+        title: msg("Error tracking and uptime check"),
+        text: msg(
+          "Site and server errors reach us through Sentry with no personal data, and omnivarus.dev is checked every five minutes. Shipped 20 Dec 2026.",
+        ),
+        match: ["error tracking", "crash reports", "uptime check", "site down alert", "sentry"],
+        status: "shipped",
+      },
+      {
         id: "home-hit-rate",
         title: msg("Hit rate on the home page"),
         text: msg("The Called it hit rate at 7 and 30 days, with the number of checked calls."),

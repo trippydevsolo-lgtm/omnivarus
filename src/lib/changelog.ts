@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-20",
+    title: msg("Error tracking and an uptime check"),
+    body: msg(
+      "When a page or the server breaks, a short error report now reaches us through Sentry, so we can fix it before anyone has to tell us. Reports carry the error and the page path only: no IP address, account, email, cookies or recordings. Sentry also checks every five minutes that omnivarus.dev is up. See Docs, Error tracking, and the Privacy policy.",
+    ),
+  },
+  {
+    date: "2026-12-20",
     title: msg("Discord and X links"),
     body: msg(
       "The footer now links to the Omnivarus Discord server and @OMNIVARUS on X, so you can talk to us, report bugs and follow updates. They are plain links: nothing loads from Discord or X until you click one.",

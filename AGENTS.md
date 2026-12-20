@@ -66,6 +66,12 @@ Buttons, small links and status labels use the shared classes in `src/styles.css
 
 - Domain (19 Dec 2026): the public address is https://omnivarus.dev (`SITE_ORIGIN` in src/lib/feeds.ts). Canonical and og:url are set once in __root.tsx from the path; don't add per-route canonical links. Share, badge, sitemap and feed links use SITE_ORIGIN, never window.location.origin. Sign-in redirects still use window.location.origin on purpose.
 
+## Error tracking (Sentry)
+
+- `src/lib/sentry.ts` is a hand-written envelope sender, not the Sentry SDK: zero page weight until an error. Sentry org/project `omnivarus`, uptime monitor on https://omnivarus.dev/ every 5 min.
+- Sends only error type, scrubbed message, stack frames, path (no query) and runtime tag, with `infer_ip: "never"`. Never add user ids, emails, cookies, headers, bodies, replays or breadcrumbs; the Privacy policy and Docs #error-tracking promise this. Production hosts only, 10/min cap, deduped.
+- Hooks: window error/unhandledrejection (root), error boundary (`reportLovableError`), `src/server.ts` and `src/start.ts` catch paths; `server.ts` flushes via `ctx.waitUntil`.
+
 ## Languages (i18n)
 
 - The site ships 12 languages (`src/i18n/locales.ts`). English in the code is the source; `src/i18n/locales/<code>.json` holds machine translations, loaded lazily per language. The choice is the `omv_lang` cookie, read on the server so pages render in that language (HTML responses send `Vary: Cookie`). Arabic sets `dir="rtl"`.
