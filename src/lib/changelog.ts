@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-20",
+    title: msg("Listed on Worth a Tap"),
+    body: msg(
+      "Omnivarus is listed in the Worth a Tap app directory, and the footer now carries its badge linking to the listing. The badge picture loads from worthatap.com; the Privacy policy says so.",
+    ),
+  },
+  {
+    date: "2026-12-20",
     title: msg("Free public API, version 1"),
     body: msg(
       "Omnivarus now has a free, read-only JSON API with no key: one repo's readings, signals and Q-Day grade, the top of the radar by momentum, Early Signal or stars, and every call as stored. It reads stored readings only, keeps answers for up to five minutes, and follows the site's rules: no momentum number without measured growth, estimates marked as estimates. See Docs, Free public API.",

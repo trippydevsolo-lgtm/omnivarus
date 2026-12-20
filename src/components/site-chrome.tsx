@@ -427,6 +427,17 @@ export function SiteFooter() {
               {t("footer.englishOfficial")}
             </p>
           ) : null}
+          {/* Directory listing badge, as Worth a Tap supplies it. The picture loads from worthatap.com (see Privacy). */}
+          <a href="https://worthatap.com/apps/omnivarus" className="mt-5 inline-block">
+            <img
+              src="https://worthatap.com/assets/badges/listed-worthatap.svg"
+              alt="Listed on Worth a Tap"
+              width="228"
+              height="56"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
         </div>
         {/* Phones: each group folds */}
         <div className="border-t border-border md:hidden">

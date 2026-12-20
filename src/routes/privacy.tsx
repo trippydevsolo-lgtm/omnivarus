@@ -99,6 +99,9 @@ function Privacy() {
               "GitHub: profile pictures of repositories and builders, and the home page's star count and contributor list for the Omnivarus repo, are loaded from GitHub, so your browser contacts GitHub, which sees your IP address and browser details. Links to GitHub, Gitpod and other sites take you to services with their own policies.",
             ),
             msg(
+              'Worth a Tap: the "Listed on Worth a Tap" badge in the footer is loaded from worthatap.com, so your browser contacts Worth a Tap, which sees your IP address and browser details. Clicking it takes you to their site, under their own policy.',
+            ),
+            msg(
               "Repository data, Hacker News mentions and vulnerability lookups are fetched by our servers, not by your browser.",
             ),
             msg(
