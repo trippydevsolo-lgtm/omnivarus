@@ -12,6 +12,13 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
     ),
   },
   {
+    date: "2026-12-21",
+    title: msg("Clearer page titles in link previews"),
+    body: msg(
+      "Pages no longer fall back to the homepage's title and description when shared. A page without its own preview text now shows its own page title instead, and the Profile page and the page for a builder we don't track yet have their own. That builder page also now says it is a builder page, not just the GitHub name.",
+    ),
+  },
+  {
     date: "2026-12-20",
     title: msg("Contact form"),
     body: msg(

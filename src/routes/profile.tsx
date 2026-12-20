@@ -12,7 +12,19 @@ import { useSessionUser } from "@/lib/session";
 
 export const Route = createFileRoute("/profile")({
   head: () => ({
-    meta: [{ title: "Your profile — Omnivarus" }, { name: "robots", content: "noindex" }],
+    meta: [
+      { title: "Your profile — Omnivarus" },
+      {
+        name: "description",
+        content: "Your Omnivarus watchlist, saved repos and account settings.",
+      },
+      { property: "og:title", content: "Your profile — Omnivarus" },
+      {
+        property: "og:description",
+        content: "Your Omnivarus watchlist, saved repos and account settings.",
+      },
+      { name: "robots", content: "noindex" },
+    ],
   }),
   component: Profile,
 });

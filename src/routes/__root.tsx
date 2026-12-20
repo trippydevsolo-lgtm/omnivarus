@@ -107,8 +107,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     return { siteStatus, locale, messages };
   },
   head: () => ({
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
+    // Each content route, / included, must still set its own head() with title, description,
+    // og:title and og:description. Never add og:title, og:description, og:image or twitter:image
+    // here: every page without its own would inherit the homepage's preview.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -124,12 +125,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Omnivarus, the intelligence behind what's next (formerly FirstBlip): it sweeps 23 developer sectors on GitHub, measures star velocity and momentum, and surfaces breakout open-source repos early.",
       },
       { name: "author", content: "Omnivarus" },
-      { property: "og:title", content: "Omnivarus — the intelligence behind what's next" },
-      {
-        property: "og:description",
-        content:
-          "Omnivarus, the intelligence behind what's next (formerly FirstBlip): it sweeps 23 developer sectors on GitHub, measures star velocity and momentum, and surfaces breakout open-source repos early.",
-      },
+      // No og:title or og:description here: a page without its own would repeat the homepage's
+      // preview. Scrapers then fall back to that page's own <title> and description instead.
+      { property: "og:site_name", content: "Omnivarus" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#000000" },

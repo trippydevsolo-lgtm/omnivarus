@@ -44,7 +44,19 @@ export const Route = createFileRoute("/author/$login")({
           ],
         }
       : {
-          meta: [{ title: `${params.login} — Omnivarus` }, { name: "robots", content: "noindex" }],
+          meta: [
+            { title: `Builder ${params.login}: not on the radar yet — Omnivarus` },
+            {
+              name: "description",
+              content: `Omnivarus tracks no repositories by ${params.login} yet.`,
+            },
+            { property: "og:title", content: `Builder ${params.login} — Omnivarus` },
+            {
+              property: "og:description",
+              content: `Omnivarus tracks no repositories by ${params.login} yet.`,
+            },
+            { name: "robots", content: "noindex" },
+          ],
         },
   component: AuthorPage,
   errorComponent: ({ reset }) => (
@@ -58,8 +70,10 @@ function NoAuthor() {
   const { login } = Route.useParams();
   return (
     <div className="mx-auto max-w-3xl px-4 py-24 sm:px-6">
-      <p className="label-mono text-signal">{tr("// No contact")}</p>
-      <h1 className="mt-2 break-words font-display text-3xl font-bold">{login}</h1>
+      <p className="label-mono text-signal">{tr("// Builder")}</p>
+      <h1 className="mt-2 break-words font-display text-3xl font-bold">
+        {tr("Builder")} <span className="normal-case">{login}</span>
+      </h1>
       <p className="mt-4 text-muted-foreground">
         {tr("None of this author's repositories is on the radar yet.")}
       </p>
