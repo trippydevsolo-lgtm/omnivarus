@@ -1,0 +1,132 @@
+// Discord channel alerts: what gets posted and how it reads. Pure functions, no network.
+import { HIT_30D, HIT_7D, callOutcome } from "@/lib/early";
+import { SITE_ORIGIN } from "@/lib/feeds";
+
+/** At most this many posts per run; anything beyond goes into one "and N more" line. */
+export const MAX_POSTS_PER_RUN = 5;
+/** A repo that stays in Breakout is posted again only after this long out of the list. */
+export const BREAKOUT_REPOST_DAYS = 7;
+
+export type AlertCall = {
+  id: number;
+  full_name: string;
+  called_at: string;
+  score: number;
+  confidence: number;
+  stars_at_call: number;
+  stars_7d: number | null;
+  checked_7d_at: string | null;
+  stars_30d: number | null;
+  checked_30d_at: string | null;
+};
+
+export type AlertBreakout = {
+  full_name: string;
+  stars: number;
+  v24h: number;
+  v24h_measured: boolean;
+};
+
+export type AlertState = {
+  /** Newest Call or grade time already handled. */
+  cursor: string;
+  /** Repos posted as Breakout, with when they were last seen in Breakout. */
+  breakouts: Record<string, string>;
+};
+
+export type AlertEvent =
+  | { kind: "call"; call: AlertCall }
+  | { kind: "grade7" | "grade30"; call: AlertCall }
+  | { kind: "breakout"; repo: AlertBreakout };
+
+/** Only real Discord channel webhooks; anything else is ignored. */
+export function validWebhook(url: string | undefined | null): url is string {
+  if (!url) return false;
+  return /^https:\/\/(?:(?:ptb|canary)\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+$/.test(
+    url.trim(),
+  );
+}
+
+const later = (a: string | null, b: string) => a !== null && Date.parse(a) > Date.parse(b);
+
+/** Calls made or graded after the cursor, oldest first, and the new cursor. */
+export function callEvents(
+  calls: AlertCall[],
+  cursor: string,
+): { events: AlertEvent[]; cursor: string } {
+  const out: { at: string; e: AlertEvent }[] = [];
+  let next = cursor;
+  const bump = (t: string) => {
+    if (Date.parse(t) > Date.parse(next)) next = t;
+  };
+  for (const c of calls) {
+    if (later(c.called_at, cursor)) {
+      out.push({ at: c.called_at, e: { kind: "call", call: c } });
+      bump(c.called_at);
+    }
+    if (c.stars_7d !== null && later(c.checked_7d_at, cursor)) {
+      out.push({ at: c.checked_7d_at!, e: { kind: "grade7", call: c } });
+      bump(c.checked_7d_at!);
+    }
+    if (c.stars_30d !== null && later(c.checked_30d_at, cursor)) {
+      out.push({ at: c.checked_30d_at!, e: { kind: "grade30", call: c } });
+      bump(c.checked_30d_at!);
+    }
+  }
+  out.sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+  return { events: out.map((o) => o.e), cursor: next };
+}
+
+/**
+ * Breakouts not posted in the last BREAKOUT_REPOST_DAYS. Repos still in Breakout keep their
+ * "last seen" fresh, so a repo that stays up is posted once; one that drops out for a week can return.
+ */
+export function breakoutEvents(
+  current: AlertBreakout[],
+  seen: Record<string, string>,
+  now: number,
+): { events: AlertEvent[]; breakouts: Record<string, string> } {
+  const keep = now - BREAKOUT_REPOST_DAYS * 86_400_000;
+  const next: Record<string, string> = {};
+  for (const [name, at] of Object.entries(seen)) if (Date.parse(at) >= keep) next[name] = at;
+  const events: AlertEvent[] = [];
+  const stamp = new Date(now).toISOString();
+  for (const r of current) {
+    if (!(r.full_name in next)) events.push({ kind: "breakout", repo: r });
+    next[r.full_name] = stamp;
+  }
+  return { events, breakouts: next };
+}
+
+const pct = (later: number, at: number) => (at > 0 ? ((later - at) / at) * 100 : 0);
+const signed = (n: number) => `${n >= 0 ? "+" : "−"}${Math.abs(n).toFixed(1)}%`;
+const repoUrl = (fullName: string) => `${SITE_ORIGIN}/repo/${fullName}`;
+// Repo names are plain text in Discord: escape markdown so a name can't style or hide the post.
+const esc = (s: string) => s.replace(/([\\*_`~|>[\]()#-])/g, "\\$1");
+
+/** One Discord message per event. Plain text, no mentions. */
+export function eventText(e: AlertEvent): string {
+  if (e.kind === "breakout") {
+    const g = e.repo.v24h_measured ? ` · ${signed(e.repo.v24h)} stars in 24h (measured)` : "";
+    return `🚀 **Breakout:** ${esc(e.repo.full_name)} · ${e.repo.stars.toLocaleString("en")} stars${g}\n${repoUrl(e.repo.full_name)}`;
+  }
+  const c = e.call;
+  if (e.kind === "call")
+    return `📡 **New Call:** ${esc(c.full_name)} · Early Signal ${c.score}, confidence ${c.confidence}% · ${c.stars_at_call.toLocaleString("en")} stars at the call. Graded at 7 and 30 days.\n${repoUrl(c.full_name)}`;
+  const seven = e.kind === "grade7";
+  const later = (seven ? c.stars_7d : c.stars_30d)!;
+  const result = callOutcome(c.stars_at_call, later, seven ? HIT_7D : HIT_30D);
+  const need = seven ? "10%" : "25%";
+  return `${result === "hit" ? "✅ Hit" : "❌ Miss"} at ${seven ? 7 : 30} days: ${esc(c.full_name)} · ${signed(pct(later, c.stars_at_call))} stars since the call (a hit needs ${need})\n<${SITE_ORIGIN}/calls>`;
+}
+
+/** The messages for one run: up to MAX_POSTS_PER_RUN, then one summary line for the rest. */
+export function runMessages(events: AlertEvent[]): string[] {
+  const msgs = events.slice(0, MAX_POSTS_PER_RUN).map(eventText);
+  const rest = events.length - MAX_POSTS_PER_RUN;
+  if (rest > 0)
+    msgs.push(
+      `…and ${rest} more this hour. See everything at <${SITE_ORIGIN}/screener> and <${SITE_ORIGIN}/calls>.`,
+    );
+  return msgs;
+}

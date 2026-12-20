@@ -49,6 +49,21 @@ export const PHASES: Phase[] = [
         status: "shipped",
       },
       {
+        id: "discord-alerts",
+        title: msg("Discord alerts"),
+        text: msg(
+          "New Calls, their 7-day and 30-day grades, and new Breakouts post to #call-alerts in the Omnivarus Discord. Built 20 Dec 2026; alerts for your own watchlist come later.",
+        ),
+        match: [
+          "discord alerts",
+          "call alerts",
+          "breakout alerts",
+          "discord channel alerts",
+          "alerts",
+        ],
+        status: "shipped",
+      },
+      {
         id: "home-hit-rate",
         title: msg("Hit rate on the home page"),
         text: msg("The Called it hit rate at 7 and 30 days, with the number of checked calls."),
@@ -314,8 +329,10 @@ export const PHASES: Phase[] = [
       {
         id: "chat-alerts",
         title: msg("Slack and Discord alerts"),
-        text: msg("A message when a watched repo breaks out or gets flagged."),
-        match: ["slack", "discord", "chat alerts", "slack alerts", "discord bot"],
+        text: msg(
+          "A message in your own Slack or Discord when a repo on your watchlist breaks out or gets flagged.",
+        ),
+        match: ["slack", "chat alerts", "slack alerts", "discord bot", "watchlist alerts"],
         status: "planned",
       },
     ],

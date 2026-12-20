@@ -72,6 +72,12 @@ Buttons, small links and status labels use the shared classes in `src/styles.css
 - Sends only error type, scrubbed message, stack frames, path (no query) and runtime tag, with `infer_ip: "never"`. Never add user ids, emails, cookies, headers, bodies, replays or breadcrumbs; the Privacy policy and Docs #error-tracking promise this. Production hosts only, 10/min cap, deduped.
 - Hooks: window error/unhandledrejection (root), error boundary (`reportLovableError`), `src/server.ts` and `src/start.ts` catch paths; `server.ts` flushes via `ctx.waitUntil`.
 
+
+## Discord alerts
+- `src/lib/discord-alerts.ts` (pure rules + wording) and `discord-alerts.server.ts` (posting). Runs from `runJob("signals")` only after `recompute()` actually ran (50-min lease), so at most hourly.
+- Webhook comes from the `DISCORD_ALERTS_WEBHOOK_URL` secret only; never in code, logs or chat. No secret = silent skip. Any failure returns, never throws into the job.
+- State lives in `site_settings` key `discord_alerts` (cursor + breakouts last seen; public repo names only). First run seeds state and posts nothing. State is saved before posting so nothing posts twice.
+- Max 5 posts per run + one summary line, `allowed_mentions: { parse: [] }`, no flagged or adult repos, Breakout via `classifySignal` (measured growth only). Docs `#discord-alerts`, FAQ and Privacy promise all of this.
 ## Languages (i18n)
 
 - The site ships 12 languages (`src/i18n/locales.ts`). English in the code is the source; `src/i18n/locales/<code>.json` holds machine translations, loaded lazily per language. The choice is the `omv_lang` cookie, read on the server so pages render in that language (HTML responses send `Vary: Cookie`). Arabic sets `dir="rtl"`.

@@ -47,6 +47,14 @@ export const FAQ: HelpEntry[] = [
     pages: ["/repo"],
   },
   {
+    q: msg("Can I get alerts in Discord?"),
+    a: msg(
+      "Yes: join the Omnivarus Discord and follow #call-alerts. It posts new Calls, their 7-day and 30-day grades, and repos that newly reach Breakout on measured growth, at most hourly. Alerts for your own watchlist are not built yet. See Docs, Discord alerts.",
+    ),
+    anchor: "discord-alerts",
+    pages: ["/calls", "/screener"],
+  },
+  {
     q: msg("Why does my shared link show old numbers?"),
     a: msg(
       "Discord, X, WhatsApp and other apps keep their own copy of a link's preview picture, often for days. The page itself always shows the latest readings. Pictures only use stored, measured numbers, so a new repo reads Warming up.",

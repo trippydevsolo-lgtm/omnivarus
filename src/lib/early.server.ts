@@ -24,6 +24,7 @@ import {
 } from "./radar.server";
 import { isPublicRepo } from "./visibility";
 import { loadLedgerRows } from "./calls-ledger.server";
+import { postDiscordAlerts } from "./discord-alerts.server";
 import { ADULT_FILTER } from "./adult";
 import { guessSector } from "./sectors";
 import { guardFlags, isListFlag, lureFlag, type GuardFlag } from "./guard";
@@ -553,7 +554,10 @@ export async function runJob(job: string, part: number) {
   const discovered = await discover();
   const enriched = await enrich();
   const guarded = await guardSweep();
-  return { sweep, discovered, enriched, guarded, scored: await recompute() };
+  const scored = await recompute();
+  // Only after a real scoring run (it holds a 50-minute lease), so alerts go out at most hourly.
+  const discord = scored ? await postDiscordAlerts() : null;
+  return { sweep, discovered, enriched, guarded, scored, discord };
 }
 
 const CALL_COLS =

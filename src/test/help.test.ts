@@ -4,6 +4,7 @@ import { FAQ, matchesPage, pageSuggestions, searchHelp, tokens } from "@/lib/hel
 
 const ANCHORS = [
   "share-images",
+  "discord-alerts",
   "page-layout",
   "live-updates",
   "open-source",
