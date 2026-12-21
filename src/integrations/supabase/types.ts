@@ -1223,24 +1223,6 @@ export type Database = {
           watchers: number
         }[]
       }
-      screener_signal_sort: {
-        Args: {
-          p_adult: boolean
-          p_asc: boolean
-          p_flagged: boolean
-          p_kind: string
-          p_lang: string
-          p_like: string
-          p_limit: number
-          p_offset: number
-          p_sector: string
-        }
-        Returns: {
-          id: number
-          total: number
-          votes: number
-        }[]
-      }
       sector_breakdown: { Args: { sector_name: string }; Returns: Json }
       signal_counts: { Args: Record<PropertyKey, never>; Returns: Json }
       store_builders: {
