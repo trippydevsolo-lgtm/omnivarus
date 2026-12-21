@@ -475,12 +475,21 @@ function Calls() {
                     </tr>
                   </thead>
                   <tbody>
-                    {calls.map((c) => (
+                    {calls.map((c, i) => (
                       <tr key={c.id} className={T.row}>
                         <td
                           className={cn(T.td, "label-mono whitespace-nowrap text-muted-foreground")}
                         >
-                          {day(c.called_at)}
+                          <Link
+                            to="/calls/$n"
+                            params={{ n: String(calls.length - i) }}
+                            className="underline decoration-border underline-offset-4 hover:text-signal"
+                            aria-label={tr("Open the receipt for Call #{n}", {
+                              n: calls.length - i,
+                            })}
+                          >
+                            #{calls.length - i} · {day(c.called_at)}
+                          </Link>
                         </td>
                         <td className={cn(T.td, "max-w-[18rem]")}>
                           <Link
