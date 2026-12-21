@@ -1,6 +1,7 @@
 import { readScan } from "@/lib/pq.server";
 import { publicDb, withSparks } from "@/lib/radar.server";
 import type { EmbedRepo } from "@/lib/embed";
+import { publicApiCache } from "@/lib/memo-cache";
 
 const VALID = /^[A-Za-z0-9_.-]{1,100}$/;
 const COLS =
@@ -12,10 +13,19 @@ export const validName = (owner: string, name: string) => VALID.test(owner) && V
  * One repo's stored readings for a badge, card or widget. Never calls GitHub.
  * withQday also reads its stored Q-Day report; sparks adds the recent star counts.
  */
-export async function loadEmbedRepo(
+export function loadEmbedRepo(
   owner: string,
   name: string,
   opts: { qday?: boolean; spark?: boolean } = {},
+): Promise<EmbedRepo | null> {
+  const key = `embed:${owner.toLowerCase()}/${name.toLowerCase()}:${opts.qday ? 1 : 0}${opts.spark ? 1 : 0}`;
+  return publicApiCache.get(key, () => readEmbedRepo(owner, name, opts));
+}
+
+async function readEmbedRepo(
+  owner: string,
+  name: string,
+  opts: { qday?: boolean; spark?: boolean },
 ): Promise<EmbedRepo | null> {
   if (!validName(owner, name)) return null;
   const full = `${owner}/${name}`.replace(/[\\%_]/g, (c) => `\\${c}`);

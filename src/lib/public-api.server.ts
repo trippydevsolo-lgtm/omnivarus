@@ -2,6 +2,7 @@ import { ADULT_FILTER, isAdult } from "@/lib/adult";
 import { readScan } from "@/lib/pq.server";
 import { publicDb } from "@/lib/radar.server";
 import type { ApiRow, ApiSort } from "@/lib/public-api";
+import { publicApiCache } from "@/lib/memo-cache";
 
 const COLS =
   "full_name, owner, name, description, language, topics, license, sector, stars, forks, fetched_at, v1h, v24h, v7d, v1h_measured, v24h_measured, v7d_measured, momentum, early_score, early_prev, early_days, early_conf, flagged" as const;
@@ -9,7 +10,13 @@ const COLS =
 const VALID = /^[A-Za-z0-9_.-]{1,100}$/;
 
 /** One tracked repo, or null when it isn't tracked, is hidden by the malware rules, or the name is invalid. */
-export async function apiLoadRepo(owner: string, name: string) {
+export function apiLoadRepo(owner: string, name: string) {
+  return publicApiCache.get(`repo:${owner.toLowerCase()}/${name.toLowerCase()}`, () =>
+    readRepo(owner, name),
+  );
+}
+
+async function readRepo(owner: string, name: string) {
   if (!VALID.test(owner) || !VALID.test(name)) return null;
   const full = `${owner}/${name}`.replace(/[\\%_]/g, (c) => `\\${c}`);
   const { data } = await publicDb()
@@ -33,11 +40,13 @@ const ORDER: Record<ApiSort, string> = {
 };
 
 /** The top of the radar, adult and hidden repos left out, like the Screener's default view. */
-export async function apiLoadSignals(opts: {
-  limit: number;
-  sort: ApiSort;
-  sector: string | null;
-}) {
+export function apiLoadSignals(opts: { limit: number; sort: ApiSort; sector: string | null }) {
+  return publicApiCache.get(`signals:${opts.sort}:${opts.limit}:${opts.sector ?? ""}`, () =>
+    readSignals(opts),
+  );
+}
+
+async function readSignals(opts: { limit: number; sort: ApiSort; sector: string | null }) {
   let q = publicDb()
     .from("repos")
     .select(COLS)

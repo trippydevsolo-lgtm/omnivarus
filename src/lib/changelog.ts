@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-21",
+    title: msg("Faster public API and badges"),
+    body: msg(
+      "The public API, README badges, repo cards and widgets now keep recent answers in server memory for up to two minutes (one minute for the Calls export), so repeat requests skip the database. A new reading or a newly hidden repo can take up to two minutes longer to show there. The site's own pages are unchanged.",
+    ),
+  },
+  {
+    date: "2026-12-21",
     title: msg("Our own email addresses"),
     body: msg(
       "You can now write to privacy@omnivarus.dev for data requests, legal@omnivarus.dev for corrections and takedowns, and security@omnivarus.dev for security problems. The Privacy policy, Terms, Takedown page, security policy and a new /.well-known/security.txt list them. The Contact form still works as before.",

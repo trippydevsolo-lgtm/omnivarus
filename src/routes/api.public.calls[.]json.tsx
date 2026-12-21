@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { LEDGER_FORMAT, LEDGER_VERSION } from "@/lib/calls-ledger";
 import { loadCallRecords } from "@/lib/calls-ledger.server";
+import { CALLS_CACHE_MS, publicApiCache } from "@/lib/memo-cache";
 
 // Every Call exactly as stored, so anyone can recompute the daily fingerprints (Docs #calls-proof).
 // Public data only: the same rows the Called it page shows.
@@ -10,7 +11,7 @@ export const Route = createFileRoute("/api/public/calls.json")({
     handlers: {
       GET: async () => {
         try {
-          const calls = await loadCallRecords();
+          const calls = await publicApiCache.get("calls", loadCallRecords, CALLS_CACHE_MS);
           return Response.json(
             { format: `${LEDGER_FORMAT}-export`, v: LEDGER_VERSION, count: calls.length, calls },
             {
