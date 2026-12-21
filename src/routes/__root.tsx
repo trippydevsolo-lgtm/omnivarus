@@ -291,7 +291,11 @@ function Chrome({ siteStatus }: { siteStatus: SiteStatus }) {
       <HelpHelper />
       <Shortcuts />
       <PrivacyNotice />
-      <Toaster theme="dark" position="bottom-right" />
+      <Toaster
+        theme="dark"
+        position="bottom-right"
+        mobileOffset={{ bottom: "calc(4.75rem + env(safe-area-inset-bottom))" }}
+      />
     </>
   );
 }

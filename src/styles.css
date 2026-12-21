@@ -804,7 +804,7 @@ main section[data-chapter] {
   }
 }
 
-/* Fonts are served from this site (src/assets/fonts, latin subset, variable weight): no third-party font request.
+/* Fonts are served from this site (src/assets/fonts, latin subset, variable weight trimmed to the ranges declared below): no third-party font request.
    They live under src so the build gives them hashed /assets/ names, which are cached for a year. */
 @font-face {
   font-family: "Unbounded";
@@ -883,4 +883,15 @@ main section[data-chapter] {
 @utility row-above {
   position: relative;
   z-index: 1;
+}
+
+/* Small standalone mono links ("Full history", "Read the full method"…) get a 24px-tall tap area
+   from an invisible layer, so the layout doesn't move. Links inside running text are left alone. */
+:where(a.label-mono:not(.row-link):not(p a):not(li a)) {
+  position: relative;
+}
+:where(a.label-mono:not(.row-link):not(p a):not(li a))::before {
+  content: "";
+  position: absolute;
+  inset: -4px -2px;
 }

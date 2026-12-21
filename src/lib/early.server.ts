@@ -568,7 +568,7 @@ const CALL_COLS =
 /** The public track record, plus what there is to show while scores warm up. */
 export async function loadCalls() {
   const db = publicDb();
-  const [calls, first, close, evidence, discovered, scored, ledger] = await Promise.all([
+  const [calls, first, close, evidence, discovered, scored, ledger, nearest] = await Promise.all([
     db.from("calls").select(CALL_COLS).order("called_at", { ascending: false }).limit(200),
     db.from("repo_snapshots").select("taken_at").order("taken_at", { ascending: true }).limit(1),
     db
@@ -607,6 +607,19 @@ export async function loadCalls() {
       .gte("early_days", 7)
       .not("early_score", "is", null),
     loadLedgerRows(),
+    // Repos already scoring over the line that are still short of their own 7 days of readings:
+    // the likeliest first Calls. Shown as "closest to qualifying", never as a prediction.
+    db
+      .from("repos")
+      .select("full_name, owner, name, early_score, early_conf, early_days")
+      .eq("flagged", false)
+      .not("full_name", "imatch", ADULT_FILTER.name)
+      .or(ADULT_FILTER.description)
+      .not("topics", "ov", ADULT_FILTER.topics)
+      .gte("early_score", CALL_THRESHOLD)
+      .lt("early_days", 7)
+      .order("early_days", { ascending: false })
+      .limit(5),
   ]);
   const withEvidence = (evidence.data ?? [])
     .map(({ ext, ...repo }) => ({ repo, ext: ext as Ext | null }))
@@ -625,6 +638,7 @@ export async function loadCalls() {
     close: await withSparks(close.data ?? []),
     evidence: withEvidence,
     discovered: await withSparks(discovered.data ?? []),
+    nearest: nearest.data ?? [],
     ledger,
   };
 }

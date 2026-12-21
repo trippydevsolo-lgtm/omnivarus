@@ -86,9 +86,9 @@ async function loadOverview() {
   };
 }
 
-// Reuse only a completed public result for 20 seconds. A pending promise must never cross
+// Reuse only a completed public result for 90 seconds (readings land hourly; live pings refetch). A pending promise must never cross
 // requests: Workers cannot perform another request's I/O if its original request has ended.
-const OVERVIEW_TTL_MS = 20_000;
+const OVERVIEW_TTL_MS = 90_000;
 let overviewCache: { at: number; value: Awaited<ReturnType<typeof loadOverview>> } | null = null;
 
 export const getOverview = createServerFn({ method: "GET" }).handler(async () => {

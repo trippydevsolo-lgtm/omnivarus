@@ -14,7 +14,6 @@ import { DocsLink, StateBox, Tile, TileGrid } from "@/components/kit";
 import { HeroFeed } from "@/components/hero-feed";
 import { LazyInView } from "@/components/lazy-in-view";
 import { HeroDossier } from "@/components/hero-dossier";
-import { OpenSource } from "@/components/open-source";
 import { hueStyle, RepoLine, SectionLabel } from "@/components/repo-bits";
 import {
   Accordion,
@@ -29,6 +28,11 @@ import { formatCompact } from "@/lib/signals";
 
 import { msg, useT } from "@/i18n";
 const SECTOR_COUNT = SECTOR_NAMES.length;
+
+// The open-source section is near the foot of the page: its code loads only when it is near.
+const OpenSource = lazy(() =>
+  import("@/components/open-source").then((m) => ({ default: m.OpenSource })),
+);
 
 // The radar sits below the fold, so its code loads only when the visitor scrolls near it.
 const RadarScope = lazy(() =>
@@ -260,7 +264,10 @@ function Index() {
   const tr = useT();
   const { data } = useSuspenseQuery({ ...overviewQuery, initialData: Route.useLoaderData() });
   const { overview, top, fresh, record } = data;
-  const firstCall = firstCallDay(data.since);
+  // Once the site-wide warm-up has passed, the date is history: say Calls are open instead.
+  const warmupOver =
+    data.since !== null && Date.parse(data.since) + WARMUP_DAYS * 86_400_000 <= Date.now();
+  const firstCall = warmupOver ? null : firstCallDay(data.since);
   const pct = (hits: number, checked: number) => `${Math.round((hits / checked) * 100)}%`;
   const empty = overview.repos === 0;
   const leader = top[0];
@@ -290,9 +297,11 @@ function Index() {
         <span className="label-mono text-signal">{tr("Called it hit rate")}</span>
         {record.calls === 0 ? (
           <span className="text-sm text-foreground/85">
-            {firstCall
-              ? tr("First call possible {firstCall}", { firstCall })
-              : tr("First call possible after 7 days of readings")}
+            {warmupOver
+              ? tr("Calls are open: no repo has crossed the line yet")
+              : firstCall
+                ? tr("First call possible {firstCall}", { firstCall })
+                : tr("First call possible after 7 days of readings")}
           </span>
         ) : (
           <>
@@ -411,9 +420,11 @@ function Index() {
             fresh={fresh}
             calls={record.calls}
             callsNote={
-              firstCall
-                ? tr("First call possible {firstCall}", { firstCall })
-                : tr("First call after 7 days")
+              warmupOver
+                ? tr("Calls open · none yet")
+                : firstCall
+                  ? tr("First call possible {firstCall}", { firstCall })
+                  : tr("First call after 7 days")
             }
           />
 

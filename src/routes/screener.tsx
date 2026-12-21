@@ -35,6 +35,9 @@ import { classifySignal, formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
 import { msg, useT } from "@/i18n";
+/** Rows per layout in the server HTML; the rest appear once the page is running. */
+const SSR_ROWS = 10;
+
 const defaults = {
   q: "",
   sector: "",
@@ -160,6 +163,17 @@ function Screener() {
   const [drawer, setDrawer] = useState(false);
   // Phones get a bottom sheet with sort and the hide toggles too; tablets keep the side drawer.
   const phone = useIsMobile();
+  // The server can't see the screen, so its HTML holds both layouts with the first rows only.
+  // Once the browser knows the width, it keeps just the layout on screen, with every row.
+  const [layout, setLayout] = useState<"both" | "cards" | "table">("both");
+  useEffect(() => {
+    const mql = window.matchMedia("(min-width: 768px)");
+    const pick = () => setLayout(grid || !mql.matches ? "cards" : "table");
+    pick();
+    mql.addEventListener("change", pick);
+    return () => mql.removeEventListener("change", pick);
+  }, [grid]);
+  const shown = layout === "both" ? data.rows.slice(0, SSR_ROWS) : data.rows;
   const pages = Math.max(1, Math.ceil(data.total / data.size));
   // A pager press scrolls back to the top of the results once the new page has arrived.
   const resultsRef = useRef<HTMLDivElement>(null);
@@ -682,188 +696,196 @@ function Screener() {
       ) : (
         <div key={listKey}>
           {/* Phone always, and every screen in grid view: cards */}
-          <div
-            className={cn(
-              "list-fade mt-3 grid grid-cols-1 gap-3",
-              grid ? "md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" : "md:hidden",
-            )}
-          >
-            {data.rows.map((r, i) => (
-              <RepoCard
-                key={r.id}
-                repo={r}
-                rank={(data.page - 1) * data.size + i + 1}
-                description={grid}
-                hideEstimates
-                footer={pulseFor(r.full_name)}
-              />
-            ))}
-          </div>
+          {layout !== "table" ? (
+            <div
+              className={cn(
+                "list-fade mt-3 grid grid-cols-1 gap-3",
+                grid ? "md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" : "md:hidden",
+              )}
+            >
+              {shown.map((r, i) => (
+                <RepoCard
+                  key={r.id}
+                  repo={r}
+                  rank={(data.page - 1) * data.size + i + 1}
+                  description={grid}
+                  hideEstimates
+                  footer={pulseFor(r.full_name)}
+                />
+              ))}
+            </div>
+          ) : null}
 
           {/* Tablet and up in list view: table */}
-          <div className={cn(T.wrap, "mt-3 hidden", !grid && "md:block")}>
-            <table className={T.table}>
-              <caption className="sr-only">
-                {tr("Repositories matching your filters; column headers sort the list")}
-              </caption>
-              <thead className={T.head}>
-                <tr className={T.headRow}>
-                  <th scope="col" className={cn(T.th, "w-10")}>
-                    #
-                  </th>
-                  <th scope="col" className={T.th}>
-                    {tr("Repository")}
-                  </th>
-                  <th scope="col" className={T.th}>
-                    <span className="inline-flex items-center gap-1">
-                      {tr("Trend")} <InfoTip term="trend" />
-                    </span>
-                  </th>
-                  {COLUMNS.map((c) => {
-                    const active = search.sort === c.key;
-                    return (
-                      <th
-                        key={c.key}
-                        scope="col"
-                        aria-sort={active ? (search.asc ? "ascending" : "descending") : "none"}
-                        className={cn("px-3 py-3 text-right", c.className)}
-                      >
-                        <Link
-                          from="/screener"
-                          to="/screener"
-                          search={(prev) => ({
-                            ...prev,
-                            sort: c.key,
-                            asc: active ? !prev.asc : false,
-                            page: 1,
-                          })}
-                          className={cn(
-                            "label-mono inline-flex min-h-6 items-center gap-1 py-1",
-                            active ? "text-signal" : "text-muted-foreground hover:text-foreground",
-                          )}
+          {layout !== "cards" ? (
+            <div className={cn(T.wrap, "mt-3 hidden", !grid && "md:block")}>
+              <table className={T.table}>
+                <caption className="sr-only">
+                  {tr("Repositories matching your filters; column headers sort the list")}
+                </caption>
+                <thead className={T.head}>
+                  <tr className={T.headRow}>
+                    <th scope="col" className={cn(T.th, "w-10")}>
+                      #
+                    </th>
+                    <th scope="col" className={T.th}>
+                      {tr("Repository")}
+                    </th>
+                    <th scope="col" className={T.th}>
+                      <span className="inline-flex items-center gap-1">
+                        {tr("Trend")} <InfoTip term="trend" />
+                      </span>
+                    </th>
+                    {COLUMNS.map((c) => {
+                      const active = search.sort === c.key;
+                      return (
+                        <th
+                          key={c.key}
+                          scope="col"
+                          aria-sort={active ? (search.asc ? "ascending" : "descending") : "none"}
+                          className={cn("px-3 py-3 text-right", c.className)}
                         >
-                          {tr(c.label)}
-                          {active ? (
-                            search.asc ? (
-                              <ArrowUp className="size-3" />
-                            ) : (
-                              <ArrowDown className="size-3" />
-                            )
-                          ) : null}
-                        </Link>
-                        {c.key === "momentum" ? (
-                          <InfoTip term="momentum" className="ml-1" />
-                        ) : c.key === "v24h" ? (
-                          <InfoTip term="estimate" className="ml-1" />
-                        ) : null}
-                      </th>
-                    );
-                  })}
-                  <th scope="col" className={cn(T.th, "hidden lg:table-cell")}>
-                    <span className="inline-flex items-center gap-1">
-                      {tr("Signal")} <InfoTip term="signal" />
-                    </span>
-                  </th>
-                  <th scope="col" className={cn(T.th, "hidden xl:table-cell")}>
-                    <span className="inline-flex items-center gap-1">
-                      {tr("Community")} <InfoTip term="community" />
-                    </span>
-                  </th>
-                  <th scope="col" className="px-3 py-3">
-                    <span className="sr-only">{tr("Watch")}</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="list-fade">
-                {data.rows.map((r, i) => {
-                  const hot = classifySignal(r) === "BREAKOUT";
-                  return (
-                    <tr key={r.id} className={cn(T.row, hot && "hot-row")}>
-                      <td className={cn(T.td, "font-mono tabular-nums text-muted-foreground")}>
-                        {String((data.page - 1) * data.size + i + 1).padStart(2, "0")}
-                      </td>
-                      <td
-                        className={cn(
-                          T.td,
-                          "max-w-[13rem] py-4 lg:max-w-[18rem] xl:max-w-[15rem] 2xl:max-w-[30rem]",
-                        )}
-                      >
-                        <RepoHover repo={r}>
                           <Link
-                            to="/repo/$owner/$name"
-                            params={{ owner: r.owner, name: r.name }}
-                            className="group block min-w-0"
+                            from="/screener"
+                            to="/screener"
+                            search={(prev) => ({
+                              ...prev,
+                              sort: c.key,
+                              asc: active ? !prev.asc : false,
+                              page: 1,
+                            })}
+                            className={cn(
+                              "label-mono inline-flex min-h-6 items-center gap-1 py-1",
+                              active
+                                ? "text-signal"
+                                : "text-muted-foreground hover:text-foreground",
+                            )}
                           >
-                            <span className="flex min-w-0 items-center gap-2">
-                              {r.avatar_url ? (
-                                <img
-                                  src={`${r.avatar_url}&s=48`}
-                                  alt=""
-                                  width={20}
-                                  height={20}
-                                  loading="lazy"
-                                  className="size-5 shrink-0"
-                                />
-                              ) : null}
-                              <span className="truncate font-mono text-[0.95rem] group-hover:text-signal">
-                                <span className="text-muted-foreground">{r.owner}/</span>
-                                {r.name}
-                              </span>
-                            </span>
-                            <span className="mt-1 flex items-center gap-3">
-                              <SectorChip sector={r.sector} />
-                              {r.language && !sameAsSector(r.language, r.sector) ? (
-                                <span className="label-mono text-muted-foreground">
-                                  {r.language}
-                                </span>
-                              ) : null}
-                              <EarlyChip repo={r} />
-                            </span>
-                            {r.description ? (
-                              <span className="mt-1.5 hidden truncate text-xs text-muted-foreground xl:block">
-                                {r.description}
-                              </span>
+                            {tr(c.label)}
+                            {active ? (
+                              search.asc ? (
+                                <ArrowUp className="size-3" />
+                              ) : (
+                                <ArrowDown className="size-3" />
+                              )
                             ) : null}
                           </Link>
-                        </RepoHover>
-                        {/* Up to 1279px signals stay under the name; wider screens give them their own column. */}
-                        <div className="mt-2 xl:hidden">{pulseFor(r.full_name)}</div>
-                      </td>
-                      <td className={T.td}>
-                        <Spark points={r.spark} hot={hot} />
-                      </td>
-                      <td className={T.tdNum}>{formatCompact(r.stars)}</td>
-                      <td className={cn(T.tdNum, "hidden text-muted-foreground xl:table-cell")}>
-                        {formatCompact(r.forks)}
-                      </td>
-                      <td className={cn(T.tdNum, "hidden lg:table-cell")}>
-                        <Velocity value={r.v1h} measured={r.v1h_measured} estimate="hide" />
-                      </td>
-                      <td className={T.tdNum}>
-                        <Velocity value={r.v24h} measured={r.v24h_measured} estimate="hide" />
-                      </td>
-                      <td className={cn(T.tdNum, "hidden lg:table-cell")}>
-                        <Velocity value={r.v7d} measured={r.v7d_measured} estimate="hide" />
-                      </td>
-                      <td className={cn(T.td, "num text-right")}>{r.momentum.toFixed(1)}</td>
-                      <td className={cn(T.td, "hidden lg:table-cell")}>
-                        <SignalBadge repo={r} />
-                      </td>
-                      <td className={cn(T.td, "hidden min-w-[10rem] max-w-[13rem] xl:table-cell")}>
-                        {pulseFor(r.full_name)}
-                      </td>
-                      <td className={cn(T.td, "text-right")}>
-                        <span className="inline-flex gap-1.5">
-                          <CompareButton fullName={r.full_name} />
-                          <WatchButton fullName={r.full_name} />
-                        </span>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+                          {c.key === "momentum" ? (
+                            <InfoTip term="momentum" className="ml-1" />
+                          ) : c.key === "v24h" ? (
+                            <InfoTip term="estimate" className="ml-1" />
+                          ) : null}
+                        </th>
+                      );
+                    })}
+                    <th scope="col" className={cn(T.th, "hidden lg:table-cell")}>
+                      <span className="inline-flex items-center gap-1">
+                        {tr("Signal")} <InfoTip term="signal" />
+                      </span>
+                    </th>
+                    <th scope="col" className={cn(T.th, "hidden xl:table-cell")}>
+                      <span className="inline-flex items-center gap-1">
+                        {tr("Community")} <InfoTip term="community" />
+                      </span>
+                    </th>
+                    <th scope="col" className="px-3 py-3">
+                      <span className="sr-only">{tr("Watch")}</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="list-fade">
+                  {shown.map((r, i) => {
+                    const hot = classifySignal(r) === "BREAKOUT";
+                    return (
+                      <tr key={r.id} className={cn(T.row, hot && "hot-row")}>
+                        <td className={cn(T.td, "font-mono tabular-nums text-muted-foreground")}>
+                          {String((data.page - 1) * data.size + i + 1).padStart(2, "0")}
+                        </td>
+                        <td
+                          className={cn(
+                            T.td,
+                            "max-w-[13rem] py-4 lg:max-w-[18rem] xl:max-w-[15rem] 2xl:max-w-[30rem]",
+                          )}
+                        >
+                          <RepoHover repo={r}>
+                            <Link
+                              to="/repo/$owner/$name"
+                              params={{ owner: r.owner, name: r.name }}
+                              className="group block min-w-0"
+                            >
+                              <span className="flex min-w-0 items-center gap-2">
+                                {r.avatar_url ? (
+                                  <img
+                                    src={`${r.avatar_url}&s=48`}
+                                    alt=""
+                                    width={20}
+                                    height={20}
+                                    loading="lazy"
+                                    className="size-5 shrink-0"
+                                  />
+                                ) : null}
+                                <span className="truncate font-mono text-[0.95rem] group-hover:text-signal">
+                                  <span className="text-muted-foreground">{r.owner}/</span>
+                                  {r.name}
+                                </span>
+                              </span>
+                              <span className="mt-1 flex items-center gap-3">
+                                <SectorChip sector={r.sector} />
+                                {r.language && !sameAsSector(r.language, r.sector) ? (
+                                  <span className="label-mono text-muted-foreground">
+                                    {r.language}
+                                  </span>
+                                ) : null}
+                                <EarlyChip repo={r} />
+                              </span>
+                              {r.description ? (
+                                <span className="mt-1.5 hidden truncate text-xs text-muted-foreground xl:block">
+                                  {r.description}
+                                </span>
+                              ) : null}
+                            </Link>
+                          </RepoHover>
+                          {/* Up to 1279px signals stay under the name; wider screens give them their own column. */}
+                          <div className="mt-2 xl:hidden">{pulseFor(r.full_name)}</div>
+                        </td>
+                        <td className={T.td}>
+                          <Spark points={r.spark} hot={hot} />
+                        </td>
+                        <td className={T.tdNum}>{formatCompact(r.stars)}</td>
+                        <td className={cn(T.tdNum, "hidden text-muted-foreground xl:table-cell")}>
+                          {formatCompact(r.forks)}
+                        </td>
+                        <td className={cn(T.tdNum, "hidden lg:table-cell")}>
+                          <Velocity value={r.v1h} measured={r.v1h_measured} estimate="hide" />
+                        </td>
+                        <td className={T.tdNum}>
+                          <Velocity value={r.v24h} measured={r.v24h_measured} estimate="hide" />
+                        </td>
+                        <td className={cn(T.tdNum, "hidden lg:table-cell")}>
+                          <Velocity value={r.v7d} measured={r.v7d_measured} estimate="hide" />
+                        </td>
+                        <td className={cn(T.td, "num text-right")}>{r.momentum.toFixed(1)}</td>
+                        <td className={cn(T.td, "hidden lg:table-cell")}>
+                          <SignalBadge repo={r} />
+                        </td>
+                        <td
+                          className={cn(T.td, "hidden min-w-[10rem] max-w-[13rem] xl:table-cell")}
+                        >
+                          {pulseFor(r.full_name)}
+                        </td>
+                        <td className={cn(T.td, "text-right")}>
+                          <span className="inline-flex gap-1.5">
+                            <CompareButton fullName={r.full_name} />
+                            <WatchButton fullName={r.full_name} />
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
         </div>
       )}
       <p className="mt-3 text-xs text-muted-foreground">

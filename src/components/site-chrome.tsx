@@ -357,13 +357,18 @@ export function MobileTabBar() {
   );
 }
 
-/** Appears after a long scroll; sits above the phone tab bar. */
+/** Appears after a long scroll, only while scrolling back up, so it never covers what you're reading; sits above the phone tab bar. */
 export function BackToTop() {
   const t = useT();
   const [show, setShow] = useState(false);
   useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > 1400);
-    onScroll();
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 8) return;
+      setShow(y > 1400 && y < last);
+      last = y;
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -441,7 +446,7 @@ function FooterLinks({ links }: { links: FooterLink[] }) {
             to={l.to as "/"}
             {...(l.hash ? { hash: l.hash } : {})}
             {...(l.search ? { search: l.search as never } : {})}
-            className="inline-flex min-h-10 items-center hover:text-foreground md:min-h-0"
+            className="inline-flex min-h-10 items-center hover:text-foreground md:min-h-6"
           >
             {t(l.label)}
           </Link>

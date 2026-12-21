@@ -85,7 +85,22 @@ function useMinuteClock(active: boolean) {
 }
 
 /** Shown while no call exists yet: a countdown to the first possible call and an example of what a receipt will hold. */
-function WarmingCalls({ since }: { since?: string | null }) {
+type Nearest = {
+  full_name: string;
+  owner: string;
+  name: string;
+  early_score: number | null;
+  early_conf: number | null;
+  early_days: number;
+};
+
+/** "About 3 h" / "About 2 days": how far a repo is from its own 7 days of readings. */
+function untilWarm(days: number): { n: number; unit: "h" | "days" } {
+  const hours = Math.max(1, Math.ceil((WARMUP_DAYS - days) * 24));
+  return hours < 48 ? { n: hours, unit: "h" } : { n: Math.round(hours / 24), unit: "days" };
+}
+
+function WarmingCalls({ since, nearest = [] }: { since?: string | null; nearest?: Nearest[] }) {
   const tr = useT();
   const first = since ? new Date(since).getTime() + WARMUP_DAYS * DAY : null;
   const now = useMinuteClock(first !== null);
@@ -116,7 +131,7 @@ function WarmingCalls({ since }: { since?: string | null }) {
             ))}
           </p>
         ) : left !== null ? (
-          <p className="mt-3 font-display text-2xl font-bold uppercase">{tr("Warm-up is over")}</p>
+          <p className="mt-3 font-display text-2xl font-bold uppercase">{tr("Calls are open")}</p>
         ) : (
           <p className="mt-3 num text-4xl">{day(first)}</p>
         )}
@@ -124,16 +139,58 @@ function WarmingCalls({ since }: { since?: string | null }) {
           {tr("No call can be made before a repo has {WARMUP_DAYS} days of readings.", {
             WARMUP_DAYS,
           })}
-          {since && first !== null
+          {since && first !== null && (left === null || left > 0)
             ? tr(" Readings began {since}, so the earliest call can come on {first} (UTC).", {
                 since: day(since),
                 first: day(first),
               })
             : ""}
           {left !== null && left <= 0
-            ? tr(" A call appears here as soon as a repo crosses the line.")
+            ? tr(
+                " Each repo counts its own 7 days from when Omnivarus started reading it, so most joined later. A call appears here as soon as one qualifies.",
+              )
             : ""}
         </p>
+        {left !== null && left <= 0 && nearest.length > 0 ? (
+          <div className="mt-5">
+            <p className="label-mono text-muted-foreground">{tr("Closest to qualifying")}</p>
+            <ul className="mt-2 divide-y divide-border/60 border-y border-border/60">
+              {nearest.map((r) => {
+                const wait = untilWarm(r.early_days);
+                return (
+                  <li
+                    key={r.full_name}
+                    className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-2"
+                  >
+                    <Link
+                      to="/repo/$owner/$name"
+                      params={{ owner: r.owner, name: r.name }}
+                      className="inline-flex min-h-6 items-center truncate font-mono text-sm hover:text-signal"
+                    >
+                      {r.full_name}
+                    </Link>
+                    <span className="label-mono whitespace-nowrap text-muted-foreground">
+                      {tr("Score {score} · conf {conf}%", {
+                        score: r.early_score ?? 0,
+                        conf: r.early_conf ?? 0,
+                      })}{" "}
+                      ·{" "}
+                      {wait.unit === "h"
+                        ? tr("7 days in about {n} h", { n: wait.n })
+                        : tr("7 days in about {n} days", { n: wait.n })}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="mt-2 text-xs text-muted-foreground">
+              {tr(
+                "Not a forecast: a repo is called only if, at that hour's reading, its score is still {threshold} or more with confidence {conf}% or more.",
+                { threshold: CALL_THRESHOLD, conf: CALL_MIN_CONFIDENCE },
+              )}
+            </p>
+          </div>
+        ) : null}
         <a
           href="#closest"
           className="label-mono mt-4 inline-flex items-center gap-1.5 text-foreground underline underline-offset-4 hover:text-signal"
@@ -230,7 +287,9 @@ function Calls() {
   };
   const rate7 = rate((c) => callOutcome(c.stars_at_call, c.stars_7d, HIT_7D));
   const rate30 = rate((c) => callOutcome(c.stars_at_call, c.stars_30d, HIT_30D));
-  const firstPossible = data.since ? day(new Date(data.since).getTime() + WARMUP_DAYS * DAY) : null;
+  const firstAt = data.since ? new Date(data.since).getTime() + WARMUP_DAYS * DAY : null;
+  const firstPossible = firstAt !== null && firstAt > Date.now() ? day(firstAt) : null;
+  const next = data.nearest?.[0];
   const repoLink = (fullName: string) => {
     const [owner = "", name = ""] = fullName.split("/");
     return { owner, name };
@@ -268,9 +327,17 @@ function Calls() {
           value={calls.length}
           pending={calls.length === 0}
           hint={
-            calls.length === 0 && firstPossible
-              ? tr("First possible {firstPossible}", { firstPossible })
-              : undefined
+            calls.length > 0
+              ? undefined
+              : firstPossible
+                ? tr("First possible {firstPossible}", { firstPossible })
+                : next
+                  ? untilWarm(next.early_days).unit === "h"
+                    ? tr("Closest qualifies in about {n} h", { n: untilWarm(next.early_days).n })
+                    : tr("Closest qualifies in about {n} days", {
+                        n: untilWarm(next.early_days).n,
+                      })
+                  : tr("Waiting for a repo to cross the line")
           }
         />
         <Tile
@@ -309,7 +376,7 @@ function Calls() {
           {tr("The calls")}
         </h2>
         {calls.length === 0 ? (
-          <WarmingCalls since={data.since} />
+          <WarmingCalls since={data.since} nearest={data.nearest} />
         ) : (
           <>
             <ul className="mt-6 grid grid-cols-1 gap-3 md:hidden">

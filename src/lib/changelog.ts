@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-21",
+    title: msg("Polish and speed pass"),
+    body: msg(
+      "The home page reuses its opening numbers for 90 seconds instead of 20, and loads a smaller heading font and the open-source section only when you get near it. The Screener's first HTML holds 10 rows per layout, and once the page runs it keeps only the layout on your screen. The Calls page no longer shows a first-call date that has passed: it lists the repos closest to qualifying, with their score and how long until they have 7 days of readings. On phones, the back-to-top button shows only while you scroll up, messages sit above the tab bar, and the Watchlist no longer jumps while loading. Small standalone links have a larger tap area. Scores, signals and rankings are unchanged.",
+    ),
+  },
+  {
+    date: "2026-12-21",
     title: msg("Faster public API and badges"),
     body: msg(
       "The public API, README badges, repo cards and widgets now keep recent answers in server memory for up to two minutes (one minute for the Calls export), so repeat requests skip the database. A new reading or a newly hidden repo can take up to two minutes longer to show there. The site's own pages are unchanged.",

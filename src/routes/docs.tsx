@@ -83,7 +83,7 @@ const SECTIONS: {
         "This is a broad discovery catalogue, not every repository on GitHub. Any other public repository is fetched on demand when you open or compare it. Stored data stays available if GitHub is slow or unreachable.",
       ),
       msg(
-        "The home page reuses a completed public catalogue result for up to 20 seconds between visits. Its trend lines are loaded together, and the opening image is preloaded. These loading optimisations do not change rankings, signals or reading times, and do not guarantee a particular load time on every connection.",
+        "The home page reuses a completed public catalogue result for up to 90 seconds between visits. Its trend lines are loaded together, and the opening image is preloaded. These loading optimisations do not change rankings, signals or reading times, and do not guarantee a particular load time on every connection.",
       ),
       msg(
         "Only public repositories are tracked. A repository GitHub marks private is skipped by every sweep, by discovery and when a page is opened by name, and a tracked repository that turns private is removed with its readings, snapshots, scans and calls at the next hourly check.",

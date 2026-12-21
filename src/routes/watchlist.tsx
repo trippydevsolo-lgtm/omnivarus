@@ -10,6 +10,7 @@ import { useFollows } from "@/hooks/use-follows";
 import { WatchlistChanges } from "@/components/watchlist-changes";
 import { WatchlistTransfer } from "@/components/watchlist-transfer";
 import { useWatchlist } from "@/hooks/use-watchlist";
+import { cn } from "@/lib/utils";
 import { namesQuery } from "@/lib/radar.queries";
 
 import { useT } from "@/i18n";
@@ -75,16 +76,15 @@ function Watchlist() {
               : tr("Saved on this device. Ranked by momentum.")
           }
         />
-        {hydrated && !synced ? (
-          <p className="mt-2 text-sm text-muted-foreground">
+        {/* The line keeps its space while the page starts, so nothing below jumps. */}
+        {!hydrated || !synced ? (
+          <p className={cn("mt-2 text-sm text-muted-foreground", !hydrated && "invisible")}>
             <Link to="/auth" className="text-signal underline underline-offset-4">
               {tr("Sign in")}
             </Link>{" "}
             {tr("to keep it on every device.")}
           </p>
         ) : null}
-
-        {hydrated && !loading && !follows.loading ? <WatchlistTransfer className="mt-6" /> : null}
 
         {!hydrated || loading ? (
           <StateBox kind="loading" className="mt-10">
@@ -157,6 +157,9 @@ function Watchlist() {
             </div>
           </>
         )}
+
+        {/* Export and import sit under the list: it appears after loading, so above the list it pushed everything down. */}
+        {hydrated && !loading && !follows.loading ? <WatchlistTransfer className="mt-10" /> : null}
 
         <div className="mt-14">
           <SectionLabel>{tr("Builders you follow")}</SectionLabel>
