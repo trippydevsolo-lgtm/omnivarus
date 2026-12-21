@@ -80,7 +80,7 @@ export const DOCS_TOPICS: { slug: DocsTopic; title: string; text: string; ids: s
   },
   {
     slug: "more",
-    title: msg("More"),
+    title: msg("API and more"),
     text: msg("The public API, badges, the tamper-proof record and everything else."),
     // Every section not listed above lands here.
     ids: [],

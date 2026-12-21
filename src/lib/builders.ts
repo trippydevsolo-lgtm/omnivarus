@@ -123,6 +123,26 @@ export function layoutGraph(
   return new Map(ids.map((id, i) => [id, { x: Math.round(pos[i]!.x), y: Math.round(pos[i]!.y) }]));
 }
 
+/** The builder graph's drawing size. */
+export const GRAPH_W = 1000;
+export const GRAPH_H = 640;
+
+/**
+ * Node positions for the builder graph, keyed `b:<login>` and `r:<repo id>`.
+ * Worked out once on the server (the layout is O(n^2) per step) so phones don't redo it while loading.
+ */
+export function graphPositions(g: {
+  builders: { login: string }[];
+  repos: { id: number }[];
+  links: { login: string; repo_id: number }[];
+}): Record<string, [number, number]> {
+  const ids = [...g.builders.map((b) => `b:${b.login}`), ...g.repos.map((r) => `r:${r.id}`)];
+  const links = g.links.map((l) => [`b:${l.login}`, `r:${l.repo_id}`] as [string, string]);
+  const out: Record<string, [number, number]> = {};
+  for (const [id, p] of layoutGraph(ids, links, GRAPH_W, GRAPH_H)) out[id] = [p.x, p.y];
+  return out;
+}
+
 export type FollowTotal = { login: string; follows: number; recent: number };
 
 /**

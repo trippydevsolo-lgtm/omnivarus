@@ -36,6 +36,7 @@ export function FollowersBoard({ rows }: { rows: FollowTotal[] }) {
         </p>
       )}
       <Panel
+        level={2}
         className="mt-10"
         title={tr("Most followed on Omnivarus")}
         note={tr("Ranked by new follows in the last 7 days, then by total follows.")}

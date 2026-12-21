@@ -151,3 +151,21 @@ describe("builder cards", () => {
     expect(builderShareText("octo", 3, null)).toBe("octo on Omnivarus: 3 tracked repos.");
   });
 });
+
+describe("graphPositions", () => {
+  it("places every builder and repo, the same way each time", async () => {
+    const { graphPositions } = await import("@/lib/builders");
+    const g = {
+      builders: [{ login: "a" }, { login: "b" }],
+      repos: [{ id: 1 }, { id: 2 }],
+      links: [
+        { login: "a", repo_id: 1 },
+        { login: "b", repo_id: 1 },
+        { login: "b", repo_id: 2 },
+      ],
+    };
+    const pos = graphPositions(g);
+    expect(Object.keys(pos).sort()).toEqual(["b:a", "b:b", "r:1", "r:2"]);
+    expect(graphPositions(g)).toEqual(pos);
+  });
+});

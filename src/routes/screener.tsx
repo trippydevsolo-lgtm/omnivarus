@@ -248,7 +248,15 @@ function Screener() {
             : "border-border text-foreground/80 hover:border-signal hover:text-signal",
         )}
       >
-        {s || tr("All sectors")}
+        {s ? (
+          <>
+            {s}
+            {/* "Go" alone reads as a vague link; screen readers hear "Go sector". */}
+            <span className="sr-only"> {tr("sector")}</span>
+          </>
+        ) : (
+          tr("All sectors")
+        )}
       </Link>
     ));
 

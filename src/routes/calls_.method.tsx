@@ -48,6 +48,7 @@ function Method() {
       <div className="grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2">
         <div id="how" className="scroll-mt-44">
           <Panel
+            level={2}
             title={tr("How a call is made")}
             info="call"
             note={tr(
@@ -99,6 +100,7 @@ function Method() {
 
         <div id="evidence" className="scroll-mt-44">
           <Panel
+            level={2}
             title={tr("Early evidence")}
             note={tr(
               "Gathered from Hacker News and each repo's public activity while scores warm up. About ten repos are checked an hour.",

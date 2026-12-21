@@ -1,8 +1,15 @@
 User-agent: *
 Allow: /
+# Share pictures, badges and repo cards are meant to be fetched by link previews (X, Discord, Slack).
+Allow: /api/public/og/
+Allow: /api/public/badge/
+Allow: /api/public/card/
 Disallow: /admin
 Disallow: /api/
-Disallow: /auth
+# Sign-in only. Written exactly so /authors and /author/<login> (builder pages) stay crawlable.
+Disallow: /auth$
+Disallow: /auth/
+Disallow: /auth?
 Disallow: /profile
 
 Sitemap: https://omnivarus.dev/sitemap.xml

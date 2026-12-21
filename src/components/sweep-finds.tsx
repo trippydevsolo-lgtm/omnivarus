@@ -29,10 +29,22 @@ const dayOnly = (iso: string) =>
     timeZone: "UTC",
   });
 
-export function SweepFinds({ page, onPage }: { page: number; onPage: (p: number) => void }) {
+type FindsPage = Awaited<ReturnType<NonNullable<ReturnType<typeof sweepFindsQuery>["queryFn"]>>>;
+
+export function SweepFinds({
+  page,
+  onPage,
+  initial,
+}: {
+  page: number;
+  onPage: (p: number) => void;
+  /** This page as the server read it, so the first render matches the HTML. */
+  initial?: FindsPage | undefined;
+}) {
   const tr = useT();
   const { data, isPending, isFetching } = useQuery({
     ...sweepFindsQuery(page),
+    ...(initial ? { initialData: initial } : {}),
     placeholderData: keepPreviousData,
   });
   const rows = data?.rows ?? [];
@@ -75,7 +87,15 @@ export function SweepFinds({ page, onPage }: { page: number; onPage: (p: number)
           {tr("The first discovery sweep hasn't run yet.")}
         </StateBox>
       ) : (
-        <div className={cn(T.wrap, "mt-3", isFetching && !isPending && "opacity-70")}>
+        <div
+          className={cn(
+            T.wrap,
+            "mt-3",
+            // Hold a page's worth of room while the first page loads, so nothing below jumps.
+            isPending && "min-h-[64rem] sm:min-h-[52rem]",
+            isFetching && !isPending && "opacity-70",
+          )}
+        >
           <table className={T.table}>
             <caption className="sr-only">{tr("Repos found by the discovery sweep")}</caption>
             <thead className={T.head}>

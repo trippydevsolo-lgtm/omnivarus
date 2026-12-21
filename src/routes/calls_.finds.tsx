@@ -10,7 +10,7 @@ import { DocsLink } from "@/components/kit";
 import { RouteError } from "@/components/route-states";
 import { SweepFinds } from "@/components/sweep-finds";
 import { shareImage } from "@/lib/feeds";
-import { callsQuery } from "@/lib/radar.queries";
+import { callsQuery, sweepFindsQuery } from "@/lib/radar.queries";
 
 import { msg, useT } from "@/i18n";
 
@@ -20,7 +20,17 @@ const searchSchema = z.object({
 
 export const Route = createFileRoute("/calls_/finds")({
   validateSearch: searchSchema,
-  loader: ({ context }) => context.queryClient.ensureQueryData(callsQuery),
+  loaderDeps: ({ search }) => ({ page: search.page ?? 1 }),
+  // The finds page is read with the page itself and returned with the loader data, so the table
+  // is in the first HTML instead of growing in after load (it was the page's one layout shift),
+  // and the browser's first render matches it. A failed read falls back to loading in the browser.
+  loader: async ({ context, deps }) => {
+    const [calls, finds] = await Promise.all([
+      context.queryClient.ensureQueryData(callsQuery),
+      context.queryClient.ensureQueryData(sweepFindsQuery(deps.page)).catch(() => null),
+    ]);
+    return { calls, finds, page: deps.page };
+  },
   head: () => ({
     meta: [
       { title: "Sweep finds — Called it — Omnivarus" },
@@ -48,7 +58,8 @@ export const Route = createFileRoute("/calls_/finds")({
 
 function Finds() {
   const tr = useT();
-  const { data } = useSuspenseQuery({ ...callsQuery, initialData: Route.useLoaderData() });
+  const loaded = Route.useLoaderData();
+  const { data } = useSuspenseQuery({ ...callsQuery, initialData: loaded.calls });
   const page = Route.useSearch().page ?? 1;
   const navigate = useNavigate({ from: Route.fullPath });
   const onPage = useCallback(
@@ -82,7 +93,11 @@ function Finds() {
           )}
         </p>
         <div className="mt-6">
-          <SweepFinds page={page} onPage={onPage} />
+          <SweepFinds
+            page={page}
+            onPage={onPage}
+            initial={loaded.page === page ? (loaded.finds ?? undefined) : undefined}
+          />
         </div>
         <p className="mt-3 text-xs text-muted-foreground">
           {tr(

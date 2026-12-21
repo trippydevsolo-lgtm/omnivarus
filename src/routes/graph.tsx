@@ -4,7 +4,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 
 import { Breadcrumbs, PageHeader, Panel, StateBox } from "@/components/kit";
-import { layoutGraph } from "@/lib/builders";
+import { GRAPH_H, GRAPH_W, graphPositions } from "@/lib/builders";
 import { graphQuery } from "@/lib/radar.queries";
 import { cn } from "@/lib/utils";
 
@@ -37,8 +37,8 @@ export const Route = createFileRoute("/graph")({
   notFoundComponent: () => null,
 });
 
-const W = 1000;
-const H = 640;
+const W = GRAPH_W;
+const H = GRAPH_H;
 
 function GraphPage() {
   const tr = useT();
@@ -46,10 +46,6 @@ function GraphPage() {
   const [active, setActive] = useState<string | null>(null);
 
   const model = useMemo(() => {
-    const ids = [
-      ...data.builders.map((b) => `b:${b.login}`),
-      ...data.repos.map((r) => `r:${r.id}`),
-    ];
     const links = data.links.map((l) => [`b:${l.login}`, `r:${l.repo_id}`] as [string, string]);
     const near = new Map<string, Set<string>>();
     for (const [a, b] of links) {
@@ -70,7 +66,10 @@ function GraphPage() {
       }))
       .filter((s) => s.people.length >= 2)
       .sort((a, b) => b.people.length - a.people.length);
-    return { pos: layoutGraph(ids, links, W, H), links, near, byBuilder, shared };
+    // Positions come from the server; work them out here only if an older answer lacks them.
+    const given = data.pos && Object.keys(data.pos).length > 0 ? data.pos : graphPositions(data);
+    const pos = new Map(Object.entries(given).map(([id, [x, y]]) => [id, { x, y }]));
+    return { pos, links, near, byBuilder, shared };
   }, [data]);
 
   const [allShared, setAllShared] = useState(false);
