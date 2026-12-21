@@ -155,7 +155,7 @@ export function CommunityPage({ tab }: { tab: CommunityTab }) {
           ["Posts · 24h", isPending ? "…" : String(stats.day)],
           ["People posting · 24h", isPending ? "…" : String(stats.people)],
           ["Active rooms · 24h", isPending ? "…" : String(stats.active24)],
-          ["Rooms open", String(SECTOR_NAMES.length) + " + every repo"],
+          ["Sector rooms · plus one per repo", String(SECTOR_NAMES.length)],
         ].map(([label, value]) => (
           <div key={label} className="bg-background p-4">
             <p className="num text-2xl text-foreground">{value}</p>

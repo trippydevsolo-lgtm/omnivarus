@@ -330,10 +330,7 @@ export function RoadmapPage({ tab }: { tab: RoadmapTab }) {
 
       {/* Future ideas */}
       {tab === "ideas" ? (
-        <section
-          id="future"
-          className={cn(ANCHOR, "mt-12 border-y border-border bg-surface py-16")}
-        >
+        <section id="future" className={cn(ANCHOR, "mt-12")}>
           <div className={WRAP}>
             <SectionLabel>{tr("Future roadmap")}</SectionLabel>
             <h2 className="mt-2 font-display text-3xl font-black uppercase sm:text-4xl">
