@@ -41,7 +41,8 @@ export function CallsShell({
   // On narrow screens the tab strip scrolls sideways: bring the open tab into view.
   useEffect(() => {
     const ul = strip.current;
-    const on = ul?.querySelector<HTMLElement>('[aria-current="page"]');
+    // Select by our own marker: the router also sets aria-current on the parent /calls link.
+    const on = ul?.querySelector<HTMLElement>("[data-open-tab]");
     if (!ul || !on) return;
     const left = on.offsetLeft - (ul.clientWidth - on.offsetWidth) / 2;
     ul.scrollLeft = Math.max(0, left);
@@ -165,6 +166,8 @@ export function CallsShell({
               <Link
                 to={to}
                 aria-current={id === tab ? "page" : undefined}
+                activeOptions={{ exact: true }}
+                data-open-tab={id === tab ? "" : undefined}
                 className={
                   id === tab
                     ? "label-mono inline-flex min-h-11 items-center bg-signal px-3 text-primary-foreground md:min-h-9"
