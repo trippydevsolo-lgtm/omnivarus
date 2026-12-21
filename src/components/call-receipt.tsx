@@ -103,7 +103,7 @@ export function Receipt({
             <Link
               to="/calls/$n"
               params={{ n: String(n) }}
-              className="underline decoration-border underline-offset-4 hover:text-signal"
+              className="row-above underline decoration-border underline-offset-4 hover:text-signal"
               aria-label={tr("Open the receipt for Call #{n}", { n })}
             >
               {tr("Call #{n}", { n })}
@@ -202,7 +202,7 @@ export function Receipt({
         <Link
           to="/calls/$n"
           params={{ n: String(n) }}
-          className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 border border-signal px-4 font-mono text-sm text-signal hover:bg-signal hover:text-background"
+          className="row-above mt-4 inline-flex min-h-11 items-center justify-center gap-2 border border-signal px-4 font-mono text-sm text-signal hover:bg-signal hover:text-background"
         >
           {tr("Open receipt and share")}
           <ArrowRight className="h-4 w-4" aria-hidden />
