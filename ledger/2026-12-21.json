@@ -1,0 +1,10 @@
+{
+ "format": "omnivarus-calls-ledger",
+ "v": 1,
+ "day": "2026-12-21",
+ "generated_at": "2026-12-21T00:10:25.394Z",
+ "count": 0,
+ "root": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+ "prev": null,
+ "entries": []
+}
