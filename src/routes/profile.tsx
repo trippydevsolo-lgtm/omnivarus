@@ -1,13 +1,23 @@
 import { msg } from "@/i18n/messages";
 import { Rich } from "@/i18n/rich";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { useT } from "@/i18n";
 import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
 
-import { Breadcrumbs, PageHeader, Panel, StateBox, Tile, TileGrid } from "@/components/kit";
+import {
+  Breadcrumbs,
+  DocsLink,
+  PageHeader,
+  Panel,
+  StateBox,
+  Tile,
+  TileGrid,
+} from "@/components/kit";
 import { useFollows } from "@/hooks/use-follows";
 import { useWatchlist } from "@/hooks/use-watchlist";
 import { supabase } from "@/integrations/supabase/client";
+import { downloadMyData } from "@/lib/my-data.functions";
+import { exportFileName } from "@/lib/my-data";
 import { useSessionUser } from "@/lib/session";
 
 export const Route = createFileRoute("/profile")({
@@ -212,19 +222,66 @@ function Profile() {
                   </li>
                 </ul>
                 {user ? (
-                  <button
-                    type="button"
-                    onClick={() => void supabase.auth.signOut()}
-                    className="btn-danger mt-5"
-                  >
-                    Sign out
-                  </button>
+                  <>
+                    <MyDataDownload />
+                    <button
+                      type="button"
+                      onClick={() => void supabase.auth.signOut()}
+                      className="btn-danger mt-5"
+                    >
+                      Sign out
+                    </button>
+                  </>
                 ) : null}
               </Panel>
             </div>
           </>
         )}
       </div>
+    </div>
+  );
+}
+
+function MyDataDownload() {
+  const download = useMutation({
+    mutationFn: async () => {
+      const text = await downloadMyData();
+      const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = exportFileName(new Date());
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    },
+  });
+  return (
+    <div className="mt-6 border-t border-border pt-5">
+      <p className="text-sm text-muted-foreground">
+        Download a copy of everything we store for your account: sign-in details, watchlist,
+        followed builders, votes, posts, suggestions and reports, as one JSON file.
+      </p>
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          className="btn-line"
+          onClick={() => download.mutate()}
+          disabled={download.isPending}
+        >
+          {download.isPending ? "Preparing your file" : "Download my data"}
+        </button>
+        <DocsLink to="your-data">What's in the file</DocsLink>
+      </div>
+      <p role="status" className="mt-2 text-sm text-muted-foreground">
+        {download.isError
+          ? download.error instanceof Error && download.error.message.startsWith("Too many")
+            ? download.error.message
+            : "The file could not be made. Try again in a minute."
+          : download.isSuccess
+            ? "Downloaded. Check your downloads folder."
+            : ""}
+      </p>
     </div>
   );
 }

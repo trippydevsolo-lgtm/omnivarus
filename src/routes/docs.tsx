@@ -446,6 +446,18 @@ const SECTIONS: {
     ],
   },
   {
+    id: "your-data",
+    title: msg("Download your data"),
+    body: [
+      msg(
+        "Signed in, open Profile and press Download my data. You get one JSON file with everything Omnivarus stores for your account: your email, when you joined and last signed in, which sign-in methods are linked (provider names and dates only, no tokens), your watchlist, followed builders, signal and Roadmap votes, discussion posts, Roadmap suggestions with the automatic check's decision, repo reports you sent, and any role on your account.",
+      ),
+      msg(
+        "The file is made from our database when you ask, only for the account you are signed in with, and goes straight to your browser; we keep no copy. Things kept only in your browser, such as a watchlist made before you signed in or recently viewed repos, are not on our servers, so they are not in it. Public repo data isn't about you and is left out. You can download it up to three times in ten minutes. To have your account and its data deleted, write to us (see Privacy).",
+      ),
+    ],
+  },
+  {
     id: "maintenance",
     title: msg("Maintenance banner"),
     body: [

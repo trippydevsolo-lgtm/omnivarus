@@ -49,6 +49,15 @@ export const PHASES: Phase[] = [
         status: "shipped",
       },
       {
+        id: "your-data",
+        title: msg("Download your data"),
+        text: msg(
+          "One button on Profile gives you a JSON copy of everything we store for your account, so you can see what we hold. Shipped 21 Dec 2026. Deleting an account is still done by writing to us.",
+        ),
+        match: ["download my data", "my data", "data request", "popia", "gdpr", "export account"],
+        status: "shipped",
+      },
+      {
         id: "rate-limit-watch",
         title: msg("GitHub rate-limit watch"),
         text: msg(

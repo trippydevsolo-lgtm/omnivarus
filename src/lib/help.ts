@@ -215,6 +215,14 @@ export const FAQ: HelpEntry[] = [
     pages: ["/", "/screener"],
   },
   {
+    q: msg("How do I get a copy of my data?"),
+    a: msg(
+      "Sign in, open Profile and press Download my data. The JSON file holds everything we store for your account: email, sign-in methods, watchlist, followed builders, votes, posts, suggestions and reports. It is made when you ask and we keep no copy. To delete your account, write to us from the Privacy page.",
+    ),
+    anchor: "your-data",
+    pages: ["/profile", "/privacy"],
+  },
+  {
     q: msg("What does the maintenance banner mean?"),
     a: msg(
       "An admin has switched on a notice that the site is being worked on. Pages keep working while it shows, but some numbers may be out of date for a short while. It is switched off by hand when the work is done.",

@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-21",
+    title: msg("Download your data"),
+    body: msg(
+      "Signed-in members can now press Download my data on their Profile page and get one JSON file with everything Omnivarus stores for their account: email and sign-in methods, watchlist, followed builders, votes, posts, suggestions and reports. It is made when you ask, only for your own account, and we keep no copy. The Privacy policy says so.",
+    ),
+  },
+  {
+    date: "2026-12-21",
     title: msg("GitHub rate-limit watch"),
     body: msg(
       "Omnivarus now keeps an eye on how much of GitHub's hourly allowance it has left. The hourly job checks it, admins can see it on Site controls, and we get a warning when less than 20% is left, before readings stall. While a limit is used up, the requests that hit it are skipped and tried again on a later run. Nothing about scores or readings changes.",

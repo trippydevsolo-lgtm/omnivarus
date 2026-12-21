@@ -126,7 +126,7 @@ function Privacy() {
           heading: msg("Your choices"),
           body: [
             msg(
-              "You can delete your own posts, remove your votes, and clear your watchlist and followed builders at any time. You can export your watchlist and followed builders to a file from the Watchlist page; the file is made in your browser and not sent to us. Signing out removes the sign-in from your browser. You can ask for your account and its data to be deleted by writing to the address under Contact below.",
+              "You can delete your own posts, remove your votes, and clear your watchlist and followed builders at any time. You can export your watchlist and followed builders to a file from the Watchlist page; the file is made in your browser and not sent to us. Signed in, you can download a copy of everything we store for your account as one JSON file from your Profile page; it is made when you ask, only for your own account, and we keep no copy. Signing out removes the sign-in from your browser. You can ask for your account and its data to be deleted by writing to the address under Contact below.",
             ),
             <Rich
               text={msg("Cookies and browser storage are listed in the <0>Cookie policy</0> .")}

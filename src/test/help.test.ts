@@ -39,6 +39,7 @@ const ANCHORS = [
   "calls-proof",
   "maintenance",
   "rate-limit",
+  "your-data",
   "badges",
   "api",
 ];
