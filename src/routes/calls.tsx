@@ -116,7 +116,9 @@ function WarmingCalls({ since, nearest = [] }: { since?: string | null; nearest?
   return (
     <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
       <div className="border border-border/60 bg-surface p-6">
-        <p className="label-mono text-signal">{tr("First possible call")}</p>
+        <p className="label-mono text-signal">
+          {left !== null && left <= 0 ? tr("Calls") : tr("First possible call")}
+        </p>
         {first === null ? (
           <p className="mt-3 text-muted-foreground">
             {tr("Readings haven't started yet, so the countdown starts with the first reading.")}

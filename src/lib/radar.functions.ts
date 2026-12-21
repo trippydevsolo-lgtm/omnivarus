@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { CALLS_CACHE_MS, NotCached, pageCache } from "./memo-cache";
 import { z } from "zod";
 
 import { hitRecord } from "./early";
@@ -31,8 +32,15 @@ export type SignalCounts = {
 /** Label counts across every tracked repo, counted in the database with the badge rules. */
 export const getSignalCounts = createServerFn({ method: "GET" }).handler(
   async (): Promise<SignalCounts | null> => {
-    const { data, error } = await publicDb().rpc("signal_counts");
-    return error ? null : (data as unknown as SignalCounts);
+    try {
+      return await pageCache.get("signal-counts", async () => {
+        const { data, error } = await publicDb().rpc("signal_counts");
+        if (error) throw new NotCached(error.message);
+        return data as unknown as SignalCounts;
+      });
+    } catch {
+      return null;
+    }
   },
 );
 
@@ -139,6 +147,19 @@ const listInput = z.object({
 export const listRepos = createServerFn({ method: "GET" })
   .inputValidator((d) => listInput.parse(d))
   .handler(async ({ data }) => {
+    // Same filters, same page: one read per server instance every 2 minutes. Failures aren't kept.
+    try {
+      return await pageCache.get(`list:${JSON.stringify(data)}`, () => loadList(data));
+    } catch (e) {
+      if (!(e instanceof NotCached)) console.error(e);
+      const size = Math.min(50, Math.max(1, data.size));
+      const page = Math.min(400, Math.max(1, data.page));
+      return { rows: [], total: 0, page, size };
+    }
+  });
+
+async function loadList(data: z.infer<typeof listInput>) {
+  {
     const size = Math.min(50, Math.max(1, data.size));
     const page = Math.min(400, Math.max(1, data.page));
     const sort = SORTS.find((s) => s === data.sort) ?? "momentum";
@@ -168,7 +189,7 @@ export const listRepos = createServerFn({ method: "GET" })
       if (ranked.error) {
         console.error(ranked.error);
         // A community sort the database can't run yet falls back to momentum below, not an empty list.
-        if (!signalKind) return { rows: [], total: 0, page, size };
+        if (!signalKind) throw new NotCached("most watched");
       } else {
         ids = ranked.data.map((r) => r.id);
         rankedTotal = Number(ranked.data[0]?.total ?? 0);
@@ -212,16 +233,21 @@ export const listRepos = createServerFn({ method: "GET" })
       .range((page - 1) * size, page * size - 1);
     if (error) {
       console.error(error);
-      return { rows: [], total: 0, page, size };
+      throw new NotCached(error.message);
     }
     return { rows: await withSparks(rows ?? []), total: count ?? 0, page, size };
-  });
+  }
+}
 
 const repoInput = z.object({ owner: z.string().max(100), name: z.string().max(100) });
 
 export const getRepo = createServerFn({ method: "GET" })
   .inputValidator((d) => repoInput.parse(d))
-  .handler(async ({ data }) => loadRepo(data.owner, data.name));
+  .handler(async ({ data }) =>
+    pageCache.get(`repo:${data.owner.toLowerCase()}/${data.name.toLowerCase()}`, () =>
+      loadRepo(data.owner, data.name),
+    ),
+  );
 
 export const getReposByNames = createServerFn({ method: "GET" })
   .inputValidator((d) => z.object({ names: z.array(z.string().max(210)).max(60) }).parse(d))
@@ -271,7 +297,10 @@ export const sweepRadar = createServerFn({ method: "POST" }).handler(async () =>
 });
 
 /** The "Called it" track record. */
-export const getCalls = createServerFn({ method: "GET" }).handler(async () => loadCalls());
+// Calls change only at an hourly reading: 1 minute keeps a new Call close to instant.
+export const getCalls = createServerFn({ method: "GET" }).handler(async () =>
+  pageCache.get("calls", () => loadCalls(), CALLS_CACHE_MS),
+);
 
 export type Author = {
   owner: string;

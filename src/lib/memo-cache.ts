@@ -49,3 +49,13 @@ export const API_CACHE_MS = 120_000;
 export const CALLS_CACHE_MS = 60_000;
 
 export const publicApiCache = createMemoCache({ ttlMs: API_CACHE_MS, max: 500 });
+
+/**
+ * Public page reads (Screener lists, dossiers, Calls, label counts): same rules, own store,
+ * so busy pages can't push API answers out. Only public data goes in; nothing per visitor.
+ */
+export const PAGE_CACHE_MS = 120_000;
+export const pageCache = createMemoCache({ ttlMs: PAGE_CACHE_MS, max: 400 });
+
+/** Thrown inside a cached read so a failed answer is never kept. */
+export class NotCached extends Error {}
