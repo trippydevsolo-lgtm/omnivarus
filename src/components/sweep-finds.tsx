@@ -104,7 +104,7 @@ export function SweepFinds({ page, onPage }: { page: number; onPage: (p: number)
                   <td className={cn(T.td, "num text-muted-foreground")}>
                     {String(offset + i + 1).padStart(2, "0")}
                   </td>
-                  <td className={cn(T.td, "max-w-[20rem]")}>
+                  <td className={cn(T.td, "w-full max-w-0 sm:w-auto sm:max-w-[20rem]")}>
                     <Link
                       to="/repo/$owner/$name"
                       params={{ owner: r.owner, name: r.name }}

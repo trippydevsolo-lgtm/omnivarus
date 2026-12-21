@@ -41,11 +41,13 @@ export const Route = createFileRoute("/calls_/board")({
   loader: async ({ context, deps }) => {
     // The board's page is fetched alongside so it is in the first HTML, but it never blocks the
     // header: if it fails, the board loads in the browser instead.
-    const [calls] = await Promise.all([
+    // The board page is returned with the loader data (not only prefetched) so the browser's
+    // first render has the same rows as the server HTML and hydration matches.
+    const [calls, board] = await Promise.all([
       context.queryClient.ensureQueryData(callsQuery),
-      context.queryClient.prefetchQuery(callBoardQuery(deps)),
+      context.queryClient.ensureQueryData(callBoardQuery(deps)).catch(() => null),
     ]);
-    return calls;
+    return { calls, board, deps };
   },
   head: () => ({
     meta: [
@@ -75,7 +77,8 @@ export const Route = createFileRoute("/calls_/board")({
 
 function Board() {
   const tr = useT();
-  const { data } = useSuspenseQuery({ ...callsQuery, initialData: Route.useLoaderData() });
+  const loaded = Route.useLoaderData();
+  const { data } = useSuspenseQuery({ ...callsQuery, initialData: loaded.calls });
   const calls = data.calls as CallRow[];
   const search = boardFrom(Route.useSearch());
   const navigate = useNavigate({ from: Route.fullPath });
@@ -104,7 +107,7 @@ function Board() {
 
   return (
     <CallsShell data={data} tab="board">
-      <section id="board" className="scroll-mt-32" aria-labelledby="board-heading">
+      <section id="board" className="scroll-mt-44" aria-labelledby="board-heading">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="label-mono text-signal">// {tr("Next in line")}</p>
@@ -124,7 +127,13 @@ function Board() {
           )}
         </p>
         <div className="mt-6">
-          <CallBoard search={search} onSearch={onSearch} called={called} />
+          <CallBoard
+            search={search}
+            onSearch={onSearch}
+            called={called}
+            initial={loaded.board ?? undefined}
+            initialFor={loaded.deps}
+          />
         </div>
         <p className="mt-3 text-xs text-muted-foreground">
           {tr(

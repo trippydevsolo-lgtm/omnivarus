@@ -2,7 +2,7 @@
 // between /calls, /calls/board, /calls/finds, /calls/record and /calls/method. Each tab is its
 // own page, so each part gets the whole screen instead of one long scroll.
 import { Link } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 import { Breadcrumbs, DocsLink, PageHeader, Tile, TileGrid } from "@/components/kit";
 import { DAY, day, daysUntil, type CallRow } from "@/components/call-receipt";
@@ -37,6 +37,15 @@ export function CallsShell({
   children: ReactNode;
 }) {
   const tr = useT();
+  const strip = useRef<HTMLUListElement>(null);
+  // On narrow screens the tab strip scrolls sideways: bring the open tab into view.
+  useEffect(() => {
+    const ul = strip.current;
+    const on = ul?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!ul || !on) return;
+    const left = on.offsetLeft - (ul.clientWidth - on.offsetWidth) / 2;
+    ul.scrollLeft = Math.max(0, left);
+  }, [tab]);
   const calls = data.calls as CallRow[];
   const rate = (pick: (c: CallRow) => "hit" | "miss" | "pending") => {
     const done = calls.map(pick).filter((r) => r !== "pending");
@@ -150,7 +159,7 @@ export function CallsShell({
         aria-label={tr("Called it pages")}
         className={`sticky top-(--header-h) z-30 -mx-4 ${tab === "calls" ? "mt-10" : "mt-6"} border-y border-border bg-background/95 px-4 backdrop-blur-md sm:-mx-6 sm:px-6`}
       >
-        <ul className="flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
+        <ul ref={strip} className="relative flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
           {TABS.map(([id, to, label]) => (
             <li key={id} className="shrink-0">
               <Link

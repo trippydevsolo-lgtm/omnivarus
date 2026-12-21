@@ -79,8 +79,13 @@ export function CallBoard({
   search,
   onSearch,
   called,
+  initial,
+  initialFor,
 }: {
   search: BoardSearch;
+  /** The page the route loader fetched on the server, used for the first render. */
+  initial?: unknown;
+  initialFor?: BoardSearch;
   onSearch: (next: Partial<BoardSearch>) => void;
   /** Latest call date per repo name, so a called repo shows its call instead of a gap. */
   called: Map<string, string>;
@@ -96,6 +101,10 @@ export function CallBoard({
     isPending,
   } = useQuery({
     ...callBoardQuery(search),
+    initialData: () =>
+      initial && initialFor && JSON.stringify(initialFor) === JSON.stringify(search)
+        ? (initial as never)
+        : undefined,
     placeholderData: keepPreviousData,
   });
   const [draft, setDraft] = useState(search.q);
@@ -126,7 +135,7 @@ export function CallBoard({
   ] as const;
 
   return (
-    <div ref={top} className="scroll-mt-24">
+    <div ref={top} className="scroll-mt-44">
       <div className="flex flex-col gap-3 border border-border bg-surface/40 p-3 lg:flex-row lg:items-center">
         <div className="flex flex-wrap gap-1.5" role="group" aria-label={tr("Show")}>
           {views.map(([v, label]) => (
