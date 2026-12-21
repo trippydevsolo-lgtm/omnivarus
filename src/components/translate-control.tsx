@@ -10,7 +10,7 @@ import {
   translatePlan,
 } from "@/lib/translate";
 
-import { useT } from "@/i18n";
+import { useI18n, useT } from "@/i18n";
 // Browser built-ins that only some browsers have; checked at click time, never during render.
 type Detector = {
   detect(text: string): Promise<{ detectedLanguage?: string; confidence?: number }[]>;
@@ -31,15 +31,28 @@ type State =
   | { kind: "done"; text: string; from: string; to: string }
   | { kind: "google"; url: string; to: string };
 
-/** Translate one piece of dossier text: on this device where the browser can, else a Google link. */
-export function TranslateControl({ text, what }: { text: string; what: string }) {
+/**
+ * Translate one piece of live text (a repo description, a discussion post): on this device where the
+ * browser can, else a Google link. The target is the site language the visitor picked, or their
+ * browser's language while the site is in English. `compact` hides the Docs link, for long lists.
+ */
+export function TranslateControl({
+  text,
+  what,
+  compact = false,
+}: {
+  text: string;
+  what: string;
+  compact?: boolean;
+}) {
   const tr = useT();
+  const { locale } = useI18n();
   const [state, setState] = useState<State>({ kind: "idle" });
 
   async function run() {
     setState({ kind: "busy" });
     const ai = globalThis as unknown as BrowserAI;
-    const target = targetLanguage(navigator.languages);
+    const target = locale !== "en" ? locale : targetLanguage(navigator.languages);
     let source: string | null = null;
     try {
       if (ai.LanguageDetector)
@@ -91,13 +104,15 @@ export function TranslateControl({ text, what }: { text: string; what: string })
             {state.kind === "busy" ? tr("Translating…") : tr("Translate")}
           </button>
         )}
-        <Link
-          to="/docs"
-          hash="translate"
-          className="label-mono text-muted-foreground underline underline-offset-4 hover:text-foreground"
-        >
-          {tr("How this works / where the text goes")}
-        </Link>
+        {compact ? null : (
+          <Link
+            to="/docs"
+            hash="translate"
+            className="label-mono text-muted-foreground underline underline-offset-4 hover:text-foreground"
+          >
+            {tr("How this works / where the text goes")}
+          </Link>
+        )}
       </div>
       <div aria-live="polite">
         {state.kind === "busy" ? (

@@ -162,6 +162,12 @@ const sources = existsSync(hashFile) ? JSON.parse(readFileSync(hashFile, "utf8")
 let tokensIn = 0,
   tokensOut = 0;
 
+// DUMP=1 prints every English string as JSON, for scripts/translate_offline.py (free, no AI usage).
+if (process.env.DUMP) {
+  process.stdout.write(JSON.stringify(en));
+  process.exit(0);
+}
+
 if (process.env.COUNT) {
   const v = Object.values(en);
   console.log(`${v.length} strings, ${v.join("").length} characters`);

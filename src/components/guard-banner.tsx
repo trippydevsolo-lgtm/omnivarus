@@ -149,7 +149,7 @@ export function ReportRepo({
   const failed = send.error?.message;
   return (
     <form
-      className="w-full max-w-xl border border-border bg-surface p-4"
+      className="w-full max-w-xl basis-full border border-border bg-surface p-4"
       onSubmit={(e) => {
         e.preventDefault();
         if (reason.trim().length >= MIN_REASON) send.mutate();

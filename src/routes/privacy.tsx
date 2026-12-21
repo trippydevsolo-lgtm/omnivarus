@@ -119,7 +119,7 @@ function Privacy() {
               "Repository data, Hacker News mentions and vulnerability lookups are fetched by our servers, not by your browser.",
             ),
             msg(
-              "Translate on a dossier: where your browser supports it, the text is translated on your device and sent nowhere. Otherwise the button shows a link to Google Translate; if you open it, the description text in that link is sent to Google under Google's terms. Nothing is sent unless you open the link.",
+              "Translate on a dossier or a discussion post: where your browser supports it, the text is translated on your device and sent nowhere. Otherwise the button shows a link to Google Translate; if you open it, the description text in that link is sent to Google under Google's terms. Nothing is sent unless you open the link.",
             ),
             msg("We do not sell your data and we show no advertising."),
           ],

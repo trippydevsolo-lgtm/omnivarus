@@ -55,7 +55,7 @@ export const FAQ: HelpEntry[] = [
     pages: ["/"],
   },
   {
-    q: msg("How does Translate on a dossier work, and where does the text go?"),
+    q: msg("How does Translate on a dossier or a post work, and where does the text go?"),
     a: msg(
       "Where your browser can translate on the device, the text never leaves it. Otherwise the button offers a link to Google Translate, and the text is sent to Google only if you open that link. Translations are machine-made and can be wrong.",
     ),
@@ -105,7 +105,7 @@ export const FAQ: HelpEntry[] = [
   {
     q: msg("Can I use Omnivarus in my language?"),
     a: msg(
-      "Yes. Pick one of 12 languages in the header menu and the site switches in place. The translations are machine-made, and Docs and the legal pages are still in English for now. For other languages, More languages opens the page through Google Translate.",
+      "Yes. Pick one of 12 languages in the header menu and the site switches in place. The translations are made by free open-source models, not a translator, so wording can be clumsy, and anything not translated shows in English. The English Terms and Privacy policy are the ones that count. For other languages, More languages opens the page through Google Translate.",
     ),
     anchor: "translate",
     pages: ["/", "/screener", "/repo"],

@@ -6,6 +6,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { StateBox } from "@/components/kit";
+import { TranslateControl } from "@/components/translate-control";
 import { SectionLabel } from "@/components/repo-bits";
 import { getSupabase } from "@/integrations/supabase/lazy";
 import { SIGNAL_KINDS } from "@/lib/pulse";
@@ -214,6 +215,7 @@ export function Discussion({ room, title, intro }: { room: string; title: string
                   <p className="mt-1 whitespace-pre-wrap break-words text-sm leading-relaxed">
                     {m.body}
                   </p>
+                  <TranslateControl text={m.body} what={tr("this post")} compact />
                 </div>
                 {user && m.mine ? (
                   confirming === m.id ? (

@@ -387,7 +387,14 @@ function RepoPage() {
     ]);
 
   const early = repo.early_parts as { p?: Parts; f?: Facts } | null;
-  const rising = whyRising(early?.f ?? null, early?.p ?? null, tr);
+  // The stored reading can be days old; the live commit count from this dossier wins when we have one,
+  // so "The code is moving" never contradicts the Commits / 7d tile.
+  const liveFacts = early?.f && commits7d !== null ? { ...early.f, commits7d } : (early?.f ?? null);
+  const liveParts =
+    early?.p && commits7d !== null && commits7d === 0
+      ? { ...early.p, heartbeat: 0 }
+      : (early?.p ?? null);
+  const rising = whyRising(liveFacts, liveParts, tr);
   // The readings explain the rise; the older notes only add what they don't already cover.
   const why =
     rising.length > 0
@@ -502,7 +509,7 @@ function RepoPage() {
             </p>
           ) : null}
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-start gap-2">
           <WatchButton fullName={repo.full_name} withLabel />
           <CompareButton fullName={repo.full_name} withLabel />
           <Link to="/compare" search={{ a: repo.full_name }} className="btn-ghost gap-2">

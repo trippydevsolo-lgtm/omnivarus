@@ -97,7 +97,3 @@
 - [x] Build/typecheck passed; 266 tests passed; lint 0 errors (14 existing warnings); full landing and Screener fit at 390/820/1280/1920 with reduced-motion checked
 - [x] Cold throttled phone comparison showed no reliable LCP improvement in the development server; removed the extra font preload that slowed the trial
 - [ ] Confirm the new real-visitor LCP after an owner-approved publish (not published in this pass)
-
-## Secret setup (21 Dec)
-- [ ] Owner to paste DISCORD_ALERTS_WEBHOOK_URL into the secure secret form; no code changes, manual alert run or publish
-- [ ] Owner to paste SENTRY_STATUS_TOKEN into the secure secret form; no code, database changes or publish

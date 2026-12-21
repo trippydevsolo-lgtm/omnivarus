@@ -353,16 +353,16 @@ const SECTIONS: {
     title: msg("Languages and translation"),
     body: [
       msg(
-        "Translations are in progress and not finished yet. The language menu in the header switches pages into one of 12 languages in one click, and text not translated yet shows in English: English, French, Spanish, Portuguese, German, Chinese, Japanese, Korean, Hindi, Arabic, Russian and Afrikaans. The page changes in place without reloading, Arabic reads right to left, and your choice is kept in one small cookie (omv_lang) so every later page arrives in your language. The Cookie policy describes it.",
+        "The language menu in the header switches pages into one of 12 languages in one click, and text not translated yet shows in English: English, French, Spanish, Portuguese, German, Chinese, Japanese, Korean, Hindi, Arabic, Russian and Afrikaans. The page changes in place without reloading, Arabic reads right to left, and your choice is kept in one small cookie (omv_lang) so every later page arrives in your language. The Cookie policy describes it.",
       ),
       msg(
-        "These translations are made by machine from the English and checked automatically, not by a translator, so some wording will be clumsy. Where a translation is missing or failed its checks, the English shows instead. This first wave covers the header and footer, home page, Screener, dossiers, Builders, Compare, Called it, the Q-Day pages and the scanner; Docs, the FAQ, the glossary, the Roadmap, the changelog and the legal pages are ready for translation and still show in English until their translations are made. A translated legal page says at the top that the English version applies if the two differ. Repo names, code, commands, descriptions, READMEs and posts are never translated by the menu. Dates and relative times such as 5 minutes ago follow your language.",
+        "These translations are made by machine from the English, with free open-source translation models (Argos Translate and OPUS-MT) that run before each release, not by a translator and not by a paid AI service. They are checked automatically, but some wording will be clumsy or plain wrong. Where a translation is missing or failed its checks, the English shows instead. They cover the whole site's own text, Docs, the FAQ, the glossary, the Roadmap, the changelog and the legal page headings included. A translated legal page says at the top that the English version applies if the two differ. Repo names, code, commands, descriptions, READMEs and posts are never translated by the menu. Dates and relative times such as 5 minutes ago follow your language.",
       ),
       msg(
         "For any other language, More languages opens the current page through Google Translate. That sends the page to Google under Google's own terms, and on that copy sign-in and live updates may not work. The English Terms of Service and Privacy policy are the ones that count; a translation of them is only a help.",
       ),
       msg(
-        "A repository's description and its \"What it is\" summary each have a Translate button. It translates into your browser's first language.",
+        "Live text has its own Translate button: a repository's description, its \"What it is\" summary and each discussion post. It translates into the language you picked in the menu, or your browser's first language while the site is in English.",
       ),
       msg(
         "Where the browser has built-in language detection and on-device translation (recent Chrome and Edge on desktop, at the time of writing), the text is translated inside your browser. Omnivarus's servers are not involved and nothing is sent anywhere, though the browser may download a language pack the first time. If the browser reads the text as already being in your language, it says so and does nothing.",
@@ -371,7 +371,7 @@ const SECTIONS: {
         "In every other browser, or for a language pair the browser cannot handle, the button shows a link to Google Translate instead. Opening that link sends the text to Google, under Google's own terms; nothing is sent unless you open it. Text over 1,500 characters is cut for the link.",
       ),
       msg(
-        "What it does not do: translations are machine-made and can be wrong, they are not saved, and only these two pieces of text are covered. READMEs and discussions are not translated.",
+        "What it does not do: translations are machine-made and can be wrong, and they are not saved. READMEs are not translated; More languages (Google Translate) can translate a whole page, live text included.",
       ),
     ],
   },

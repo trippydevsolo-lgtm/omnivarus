@@ -43,6 +43,8 @@ const PROVIDER: Record<string, string> = {
   google: "Google",
   lovable: "Lovable",
   github: "GitHub",
+  // GitHub sign-in runs through WorkOS, which the backend names custom:app-oidc (see auth.tsx).
+  "custom:app-oidc": "GitHub",
   email: "Email",
 };
 const text = (v: unknown) => (typeof v === "string" && v.length > 0 ? v : null);
@@ -128,7 +130,7 @@ function Profile() {
                     <p className="label-mono mt-2 text-muted-foreground">
                       {tr("Signed in with {providers} · member since {date}", {
                         providers:
-                          account.providers.map((p) => PROVIDER[p] ?? p).join(", ") ||
+                          [...new Set(account.providers.map((p) => PROVIDER[p] ?? p))].join(", ") ||
                           tr("your account"),
                         date: account.since.slice(0, 10),
                       })}
@@ -158,15 +160,13 @@ function Profile() {
             <TileGrid className="mt-8 grid-cols-2">
               <Tile
                 label={tr("Repos on your watchlist")}
-                pending={watch.loading}
-                value={watch.list.length}
-                hint={watch.synced ? "Synced to your account" : "Saved on this device"}
+                value={watch.loading ? "…" : watch.list.length}
+                hint={watch.synced ? tr("Synced to your account") : tr("Saved on this device")}
               />
               <Tile
                 label={tr("Builders you follow")}
-                pending={follows.loading}
-                value={follows.list.length}
-                hint={follows.synced ? "Synced to your account" : "Saved on this device"}
+                value={follows.loading ? "…" : follows.list.length}
+                hint={follows.synced ? tr("Synced to your account") : tr("Saved on this device")}
               />
             </TileGrid>
             <p className="label-mono mt-3">

@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-21",
+    title: msg("The whole site in 12 languages"),
+    body: msg(
+      "Pick a language in the header and the whole site switches, Docs, the FAQ, the glossary, the Roadmap and the changelog included. The translations are made by free open-source models, not a translator, so some wording will be clumsy; anything not translated shows in English. Discussion posts now have a Translate button too, and every Translate button uses the language you picked.",
+    ),
+  },
+  {
+    date: "2026-12-21",
     title: msg("Status page"),
     body: msg(
       "A new Status page shows whether omnivarus.dev is up, from a check every five minutes, with uptime over the last day, week and month, and how many errors the site caught each day for two weeks. It shows counts only: no error details and nothing about visitors. It's linked in the footer.",
