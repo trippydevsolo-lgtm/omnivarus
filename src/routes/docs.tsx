@@ -142,6 +142,9 @@ const SECTIONS: {
         "The Early Signal is a 0–100 score for how likely a repository is to break out next. It blends six signals: star acceleration (30 points: the last day's gain against a usual day, plus growth over the week), fork jumps (15), new contributors (15: authors whose first commit is under two weeks old), commit heartbeat (15), notable stargazers (15: recent stargazers with 1,000 or more followers) and Hacker News (10: points on stories linking to the repo, counted for less after two weeks).",
       ),
       msg(
+        "Repositories under 30 days old are compared with each other, not with the whole catalogue. Any repo that just launched grows fast as a share of its small starting star and fork counts, so for young repos the growth parts of star acceleration and fork jumps count only for how far they beat the median young repo at that reading: nothing at the median or below, full credit only at the top 10% of young repos, and never more than an older repo would get for the same growth. Each comparison needs at least 10 young repos with that reading; until then the usual rule applies. This changes scores from the next hourly reading on. Earlier calls and their grades are never changed.",
+      ),
+      msg(
         "A signal with no evidence yet is left out rather than counted as zero, and the score is taken over the signals that do have evidence. Confidence says how much it rests on: half from how long the repo has been watched (full at 14 days), half from how many signals have evidence. The score stays “warming up” until a repository has 7 days of readings.",
       ),
       msg(
@@ -303,7 +306,7 @@ const SECTIONS: {
     id: "warming",
     title: msg("Warming up and ≈ estimates"),
     body: [
-      'Omnivarus only calls a number measured when it took the readings itself. “Warming up” means there are not enough readings yet: a 24-hour window needs a reading at least a day old, the Early Signal needs 7 days, and hit rates need calls that are 7 or 30 days old. A warming number is never shown as 0 or 0%.',
+      "Omnivarus only calls a number measured when it took the readings itself. “Warming up” means there are not enough readings yet: a 24-hour window needs a reading at least a day old, the Early Signal needs 7 days, and hit rates need calls that are 7 or 30 days old. A warming number is never shown as 0 or 0%.",
       msg(
         "A ≈ prefix marks an estimate worked out from a repo's lifetime star rate. It is not observed growth. Estimates never earn a Breakout label, never count as Cooling and are replaced by the measured value as soon as one exists. In the screener, in both list and grid view, windows that are not measured yet read “warming” instead of showing the estimate.",
       ),

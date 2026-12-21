@@ -11,6 +11,8 @@ export const WARMUP_DAYS = 7;
 /** A call counts as a hit when stars grew at least this much after it. */
 export const HIT_7D = 0.1;
 export const HIT_30D = 0.25;
+/** Repos younger than this are scored against other young repos, not the whole catalogue. */
+export const YOUNG_DAYS = 30;
 /** A stargazer counts as a notable builder from this many followers. */
 export const NOTABLE_FOLLOWERS = 1000;
 
@@ -43,6 +45,9 @@ export type Ext = {
   moves?: number | null;
 };
 
+/** Where young repos stand on one growth measure: the median and the top-10% line (fractions). */
+export type YoungBand = { mid: number; top: number };
+
 export type EarlyInput = {
   stars: number;
   forks: number;
@@ -56,6 +61,17 @@ export type EarlyInput = {
   commits7d: number | null;
   ext: Ext | null;
   now: number;
+  /**
+   * Set for repos under YOUNG_DAYS old: where all young repos stand on 7-day and 24-hour star and
+   * fork growth at this reading. Growth then counts only for how far it beats the young median,
+   * because any repo that just launched grows fast as a share of its small starting count.
+   */
+  young?: {
+    growth7: YoungBand | null;
+    growth1: YoungBand | null;
+    forks7: YoungBand | null;
+    forks1: YoungBand | null;
+  } | null;
 };
 
 /** The numbers behind the parts, kept so the dossier can explain the score in words. */
@@ -74,11 +90,20 @@ export type Facts = {
   hnPoints: number | null;
   hnTitle: string | null;
   hnId: string | null;
+  /** Young-repo median 7-day growth this repo was compared with, when it was. */
+  youngMedian7?: number | null;
 };
 
 export type EarlyResult = { score: number; conf: number; parts: Parts; facts: Facts };
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
+
+/**
+ * Credit for a young repo's growth: nothing at or below the young median, full at the young
+ * top-10% line, and never more than the usual rule would give (`usual`).
+ */
+export const youngCredit = (growth: number, band: YoungBand | null | undefined, usual: number) =>
+  band ? Math.min(usual, clamp((growth - band.mid) / Math.max(band.top - band.mid, 0.001))) : usual;
 
 export function earlyParts(i: EarlyInput): { parts: Parts; facts: Facts } {
   const gain24 = i.s1 === null ? null : i.stars - i.s1;
@@ -90,9 +115,12 @@ export function earlyParts(i: EarlyInput): { parts: Parts; facts: Facts } {
   if (gain24 !== null && i.s1 !== null) {
     if (priorPerDay !== null && growth7 !== null) {
       const ratio = gain24 >= 5 ? clamp((gain24 / Math.max(priorPerDay, 1) - 1) / 3) : 0;
-      accel = 0.6 * ratio + 0.4 * clamp(growth7 / 0.5);
+      // Young repos: growth counts only for how far it beats the young-repo median.
+      const g7 = youngCredit(growth7, i.young?.growth7, clamp(growth7 / 0.5));
+      accel = 0.6 * ratio + 0.4 * g7;
     } else {
-      accel = gain24 >= 5 ? clamp(gain24 / Math.max(i.s1, 1) / 0.1) : 0;
+      const g1 = gain24 / Math.max(i.s1, 1);
+      accel = gain24 < 5 ? 0 : youngCredit(g1, i.young?.growth1, clamp(g1 / 0.1));
     }
   }
 
@@ -103,11 +131,13 @@ export function earlyParts(i: EarlyInput): { parts: Parts; facts: Facts } {
   if (i.f7 !== null) {
     forkGain = i.forks - i.f7;
     forkWindow = "7d";
-    forks = forkGain >= 3 ? clamp(forkGain / Math.max(i.f7, 10) / 0.3) : 0;
+    const g = forkGain / Math.max(i.f7, 10);
+    forks = forkGain < 3 ? 0 : youngCredit(g, i.young?.forks7, clamp(g / 0.3));
   } else if (i.f1 !== null) {
     forkGain = i.forks - i.f1;
     forkWindow = "24h";
-    forks = forkGain >= 2 ? clamp(forkGain / Math.max(i.f1, 10) / 0.1) : 0;
+    const g = forkGain / Math.max(i.f1, 10);
+    forks = forkGain < 2 ? 0 : youngCredit(g, i.young?.forks1, clamp(g / 0.1));
   }
 
   const newContributors = i.ext?.new_contributors ?? null;
@@ -157,6 +187,7 @@ export function earlyParts(i: EarlyInput): { parts: Parts; facts: Facts } {
       hnPoints: h ? h.points : null,
       hnTitle: h?.top_title ?? null,
       hnId: h?.top_id ?? null,
+      youngMedian7: i.young?.growth7?.mid ?? null,
     },
   };
 }

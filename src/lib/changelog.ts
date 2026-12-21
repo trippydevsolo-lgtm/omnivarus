@@ -8,7 +8,7 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
     date: "2026-12-21",
     title: msg("Called it, split into five pages"),
     body: msg(
-      "Called it is now five pages with tabs instead of one long scroll: The calls (/calls), Call board (/calls/board), Sweep finds (/calls/finds), Tamper-proof record (/calls/record) and How it works (/calls/method). Old links to the board, its filters, the finds pages and each section still land in the right place. Also fixed: the Call board no longer makes the browser redraw the page as it loads, the record says when a call is newer than the latest daily file, and Docs and Help show \"Warming up\" instead of raw code.",
+      'Called it is now five pages with tabs instead of one long scroll: The calls (/calls), Call board (/calls/board), Sweep finds (/calls/finds), Tamper-proof record (/calls/record) and How it works (/calls/method). Old links to the board, its filters, the finds pages and each section still land in the right place. Also fixed: the Call board no longer makes the browser redraw the page as it loads, the record says when a call is newer than the latest daily file, and Docs and Help show "Warming up" instead of raw code.',
     ),
   },
   {
@@ -589,6 +589,13 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 ];
 
 export const METHOD_CHANGES: ChangeEntry[] = [
+  {
+    date: "2026-12-21",
+    title: msg("Early Signal: young repos compared with young repos"),
+    body: msg(
+      "Repos under 30 days old now earn star-growth and fork-jump points only for how far they beat the median young repo, instead of maxing out just for being new: 16 of the 17 repos scoring 70 or more were under 30 days old. Nothing counts at the median or below, full credit comes only at the top 10% of young repos, and a young repo never gets more than an older repo would for the same growth. Older repos are scored as before. Past calls and grades are unchanged. See Docs, Early Signal and calls.",
+    ),
+  },
   {
     date: "2026-12-20",
     title: msg("Malware guard: fresh-account lure check"),

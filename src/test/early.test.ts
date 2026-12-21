@@ -4,6 +4,7 @@ import {
   callOutcome,
   computeEarly,
   earlyConfidence,
+  earlyParts,
   earlyScore,
   earlyView,
   readmeExcerpt,
@@ -157,5 +158,51 @@ describe("early signal", () => {
       "A fast, friendly tool that turns stored readings into early signals for busy people.",
     );
     expect(readmeExcerpt("# Only a title")).toBeNull();
+  });
+
+  it("scores young repos against other young repos, never above the usual rule", () => {
+    const young: EarlyInput = {
+      ...base,
+      stars: 200,
+      forks: 30,
+      s1: 150,
+      s7: null,
+      f1: 20,
+      f7: null,
+      days: 3,
+    };
+    const usual = earlyParts(young).parts;
+    expect(usual.accel).toBe(1);
+    expect(usual.forks).toBe(1);
+    const band = (mid: number, top: number) => ({ mid, top });
+    // A third more stars and half more forks in a day is only the young median here: no credit.
+    const atMedian = earlyParts({
+      ...young,
+      young: { growth7: null, growth1: band(1 / 3, 1), forks7: null, forks1: band(0.5, 1) },
+    }).parts;
+    expect(atMedian.accel).toBe(0);
+    expect(atMedian.forks).toBe(0);
+    // Halfway from the median to the top-10% line earns half credit.
+    const half = earlyParts({
+      ...young,
+      young: { growth7: null, growth1: band(0, 2 / 3), forks7: null, forks1: band(0, 1) },
+    }).parts;
+    expect(half.accel).toBeCloseTo(0.5);
+    expect(half.forks).toBeCloseTo(0.5);
+    // Beating a quiet young crowd never earns more than the usual rule.
+    const quiet = earlyParts({
+      ...young,
+      s1: 195,
+      f1: 29,
+      young: { growth7: null, growth1: band(0, 0.001), forks7: null, forks1: band(0, 0.001) },
+    }).parts;
+    expect(quiet.accel).toBeCloseTo(
+      usual.accel === null ? 0 : earlyParts({ ...young, s1: 195 }).parts.accel!,
+    );
+    // No band yet: the usual rule applies.
+    expect(
+      earlyParts({ ...young, young: { growth7: null, growth1: null, forks7: null, forks1: null } })
+        .parts.accel,
+    ).toBe(1);
   });
 });

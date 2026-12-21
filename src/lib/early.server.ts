@@ -6,6 +6,8 @@ import {
   CALL_THRESHOLD,
   NOTABLE_FOLLOWERS,
   computeEarly,
+  type EarlyInput,
+  YOUNG_DAYS,
   type Ext,
 } from "./early";
 import { builderMove } from "./builders";
@@ -406,6 +408,54 @@ type InputRow = {
   ext: Ext | null;
 };
 
+/** Value at fraction q (0–1) of the sorted list, interpolated like Postgres percentile_cont. */
+const quantile = (sorted: number[], q: number): number => {
+  const at = (sorted.length - 1) * q;
+  const lo = Math.floor(at);
+  const hi = Math.ceil(at);
+  return sorted[lo]! + (sorted[hi]! - sorted[lo]!) * (at - lo);
+};
+
+/**
+ * Where young repos stand on 7-day and 24-hour star and fork growth: the median and the top-10%
+ * line. Each band is null until at least 10 young repos have that reading.
+ */
+export function youngBands(
+  rows: Pick<InputRow, "stars" | "forks" | "s1" | "s7" | "f1" | "f7">[],
+): NonNullable<EarlyInput["young"]> {
+  type Row = (typeof rows)[number];
+  const band = (now: (r: Row) => number, then: (r: Row) => number | null, floor: number) => {
+    const xs = rows
+      .filter((r) => then(r) !== null)
+      .map((r) => (now(r) - then(r)!) / Math.max(then(r)!, floor))
+      .sort((a, b) => a - b);
+    return xs.length >= 10 ? { mid: quantile(xs, 0.5), top: quantile(xs, 0.9) } : null;
+  };
+  return {
+    growth7: band(
+      (r) => r.stars,
+      (r) => r.s7,
+      1,
+    ),
+    growth1: band(
+      (r) => r.stars,
+      (r) => r.s1,
+      1,
+    ),
+    // Forks only count from a 7-day reading when it exists, as in earlyParts.
+    forks7: band(
+      (r) => r.forks,
+      (r) => r.f7,
+      10,
+    ),
+    forks1: band(
+      (r) => r.forks,
+      (r) => (r.f7 === null ? r.f1 : null),
+      10,
+    ),
+  };
+}
+
 const daysSince = (iso: string | null | undefined) =>
   iso ? Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000) : null;
 
@@ -498,30 +548,38 @@ export async function recompute(): Promise<{ updated: number; calls: number } | 
   // Flagged repos get no score and can never be logged as a call.
   const { data: flaggedRows } = await db.from("repos").select("id").eq("flagged", true).limit(5000);
   const flagged = new Set((flaggedRows ?? []).map((r) => r.id));
-  const payload = (data as unknown as InputRow[])
-    .filter((r) => !flagged.has(r.id))
-    .map((r) => {
-      const e = computeEarly({
-        stars: r.stars,
-        forks: r.forks,
-        s1: r.s1,
-        s7: r.s7,
-        f1: r.f1,
-        f7: r.f7,
-        days: r.days,
-        pushedAt: r.pushed_at,
-        commits7d: r.c7,
-        ext: r.ext,
-        now,
-      });
-      return {
-        id: r.id,
-        score: e.score,
-        conf: e.conf,
-        days: r.days,
-        parts: { p: e.parts, f: e.facts },
-      };
+  // Young repos are compared with each other: find who is young and the young-repo medians.
+  const { data: ageRows } = await db
+    .from("repos")
+    .select("id, repo_created_at")
+    .gt("repo_created_at", new Date(now - YOUNG_DAYS * 86_400_000).toISOString())
+    .limit(5000);
+  const youngIds = new Set((ageRows ?? []).map((r) => r.id));
+  const rows = (data as unknown as InputRow[]).filter((r) => !flagged.has(r.id));
+  const young = youngBands(rows.filter((r) => youngIds.has(r.id)));
+  const payload = rows.map((r) => {
+    const e = computeEarly({
+      stars: r.stars,
+      forks: r.forks,
+      s1: r.s1,
+      s7: r.s7,
+      f1: r.f1,
+      f7: r.f7,
+      days: r.days,
+      pushedAt: r.pushed_at,
+      commits7d: r.c7,
+      ext: r.ext,
+      now,
+      young: youngIds.has(r.id) ? young : null,
     });
+    return {
+      id: r.id,
+      score: e.score,
+      conf: e.conf,
+      days: r.days,
+      parts: { p: e.parts, f: e.facts },
+    };
+  });
   const stored = await db.rpc("store_early", {
     payload: payload as unknown as Json,
     threshold: CALL_THRESHOLD,
