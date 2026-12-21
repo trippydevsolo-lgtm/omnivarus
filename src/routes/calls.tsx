@@ -239,6 +239,8 @@ const HASH_TO_PAGE = {
   proof: "/calls/record",
   how: "/calls/method",
   evidence: "/calls/method",
+  method: "/calls/method",
+  record: "/calls/record",
 } as const;
 
 function Calls() {

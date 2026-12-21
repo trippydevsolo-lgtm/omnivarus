@@ -71,18 +71,20 @@ export function CallsShell({
             {tab === "calls" ? (
               <span>{tr("Called it")}</span>
             ) : (
-              <>
-                <Link to="/calls">{tr("Called it")}</Link>
-                <span>{current ? tr(current[2]) : null}</span>
-              </>
+              <Link to="/calls">{tr("Called it")}</Link>
             )}
+            {tab !== "calls" && current ? <span>{tr(current[2])}</span> : null}
           </Breadcrumbs>
         }
         label={tr("Track record")}
         title={tr("Called it")}
-        intro={tr(
-          "Every time a repo's Early Signal crosses the line, Omnivarus logs a dated call here and records what happened 7 and 30 days later. Hits and misses both stay on the page.",
-        )}
+        intro={
+          tab !== "calls"
+            ? undefined
+            : tr(
+                "Every time a repo's Early Signal crosses the line, Omnivarus logs a dated call here and records what happened 7 and 30 days later. Hits and misses both stay on the page.",
+              )
+        }
       />
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
         <DocsLink to="called-it">
@@ -90,61 +92,63 @@ export function CallsShell({
         </DocsLink>
       </div>
 
-      <TileGrid className="mt-10 grid-cols-2 md:grid-cols-4">
-        <Tile
-          label={tr("Calls made")}
-          info="call"
-          value={calls.length}
-          pending={calls.length === 0}
-          hint={
-            calls.length > 0
-              ? tr("{n} repos past warm-up", { n: data.scored.toLocaleString("en-US") })
-              : firstPossible
-                ? tr("First possible {firstPossible}", { firstPossible })
-                : next
-                  ? untilWarm(next.early_days).unit === "h"
-                    ? tr("Closest qualifies in about {n} h", { n: untilWarm(next.early_days).n })
-                    : tr("Closest qualifies in about {n} days", {
-                        n: untilWarm(next.early_days).n,
-                      })
-                  : tr("Waiting for a repo to cross the line")
-          }
-        />
-        <Tile
-          label={tr("7-day hit rate")}
-          info="hitRate"
-          value={rate7 ? `${rate7.pct}%` : null}
-          pending={!rate7}
-          hint={rate7 ? tr("Of {n} checked calls", { n: rate7.n }) : tr("Needs calls 7 days old")}
-          tone="signal"
-        />
-        <Tile
-          label={tr("30-day hit rate")}
-          info="hitRate"
-          value={rate30 ? `${rate30.pct}%` : null}
-          pending={!rate30}
-          hint={
-            rate30 ? tr("Of {n} checked calls", { n: rate30.n }) : tr("Needs calls 30 days old")
-          }
-          tone="signal"
-        />
-        <Tile
-          label={tr("Next result")}
-          value={nextDue ? day(nextDue) : null}
-          pending={!nextDue}
-          hint={
-            nextDue
-              ? daysUntil(nextDue, Date.now()) > 0
-                ? tr("In {n} days", { n: daysUntil(nextDue, Date.now()) })
-                : tr("At the next reading")
-              : tr("Comes 7 days after the first call")
-          }
-        />
-      </TileGrid>
+      {tab === "calls" ? (
+        <TileGrid className="mt-10 grid-cols-2 md:grid-cols-4">
+          <Tile
+            label={tr("Calls made")}
+            info="call"
+            value={calls.length}
+            pending={calls.length === 0}
+            hint={
+              calls.length > 0
+                ? tr("{n} repos past warm-up", { n: data.scored.toLocaleString("en-US") })
+                : firstPossible
+                  ? tr("First possible {firstPossible}", { firstPossible })
+                  : next
+                    ? untilWarm(next.early_days).unit === "h"
+                      ? tr("Closest qualifies in about {n} h", { n: untilWarm(next.early_days).n })
+                      : tr("Closest qualifies in about {n} days", {
+                          n: untilWarm(next.early_days).n,
+                        })
+                    : tr("Waiting for a repo to cross the line")
+            }
+          />
+          <Tile
+            label={tr("7-day hit rate")}
+            info="hitRate"
+            value={rate7 ? `${rate7.pct}%` : null}
+            pending={!rate7}
+            hint={rate7 ? tr("Of {n} checked calls", { n: rate7.n }) : tr("Needs calls 7 days old")}
+            tone="signal"
+          />
+          <Tile
+            label={tr("30-day hit rate")}
+            info="hitRate"
+            value={rate30 ? `${rate30.pct}%` : null}
+            pending={!rate30}
+            hint={
+              rate30 ? tr("Of {n} checked calls", { n: rate30.n }) : tr("Needs calls 30 days old")
+            }
+            tone="signal"
+          />
+          <Tile
+            label={tr("Next result")}
+            value={nextDue ? day(nextDue) : null}
+            pending={!nextDue}
+            hint={
+              nextDue
+                ? daysUntil(nextDue, Date.now()) > 0
+                  ? tr("In {n} days", { n: daysUntil(nextDue, Date.now()) })
+                  : tr("At the next reading")
+                : tr("Comes 7 days after the first call")
+            }
+          />
+        </TileGrid>
+      ) : null}
 
       <nav
         aria-label={tr("Called it pages")}
-        className="sticky top-(--header-h) z-30 -mx-4 mt-10 border-y border-border bg-background/95 px-4 backdrop-blur-md sm:-mx-6 sm:px-6"
+        className={`sticky top-(--header-h) z-30 -mx-4 ${tab === "calls" ? "mt-10" : "mt-6"} border-y border-border bg-background/95 px-4 backdrop-blur-md sm:-mx-6 sm:px-6`}
       >
         <ul className="flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
           {TABS.map(([id, to, label]) => (

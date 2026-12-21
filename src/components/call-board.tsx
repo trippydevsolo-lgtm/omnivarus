@@ -204,7 +204,7 @@ export function CallBoard({
                   to: Math.min(offset + size, total).toLocaleString("en-US"),
                   total: total.toLocaleString("en-US"),
                 })}
-          {isFetching && !isPending ? ` · ${tr("updating")}` : ""}
+          {isFetching && !isPending ? <span> · {tr("updating")}</span> : null}
         </p>
         <Pager
           page={search.page}
