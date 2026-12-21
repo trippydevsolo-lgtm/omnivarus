@@ -18,6 +18,7 @@ const ANCHORS = [
   "adult-content",
   "warming",
   "roadmap",
+  "status",
   "faq",
   "called-it",
   "compare-tray",

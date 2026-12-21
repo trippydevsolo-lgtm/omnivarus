@@ -3,9 +3,10 @@ import { Link } from "@tanstack/react-router";
 import { Flag, ShieldAlert } from "lucide-react";
 import { useState } from "react";
 
-import { getSupabase } from "@/integrations/supabase/lazy";
 import { DocsLink, InfoTip } from "@/components/kit";
 import { isHidden, type GuardFlag } from "@/lib/guard";
+import { MAX_REASON, MIN_REASON, type ReportKind } from "@/lib/repo-report";
+import { submitRepoReport } from "@/lib/repo-report.functions";
 import { useSessionUser } from "@/lib/session";
 
 import { useT } from "@/i18n";
@@ -88,20 +89,30 @@ export function GuardBanner({ flags }: { flags: GuardFlag[] }) {
   );
 }
 
-/** Lets a signed-in visitor report a repo. Reports queue for the owner's review; they do not flag a repo on their own. */
-export function ReportRepo({ repoId, fullName }: { repoId: number; fullName: string }) {
+/**
+ * Lets a signed-in visitor report a repo, or say a flag looks wrong. Reports queue for an admin's review
+ * on /admin/reports and email the admin inbox a heads-up; they never flag or clear a repo on their own.
+ */
+export function ReportRepo({
+  repoId,
+  fullName,
+  flagged = false,
+}: {
+  repoId: number;
+  fullName: string;
+  /** True when the malware guard flagged the repo or marked it Needs review. */
+  flagged?: boolean;
+}) {
   const tr = useT();
   const user = useSessionUser();
   const [open, setOpen] = useState(false);
+  const [kind, setKind] = useState<ReportKind>("problem");
   const [reason, setReason] = useState("");
   const send = useMutation({
     mutationFn: async () => {
-      const supabase = await getSupabase();
-      const { error } = await supabase
-        .from("repo_reports")
-        .insert({ repo_id: repoId, full_name: fullName, reason: reason.trim() });
-      // A second report from the same person is already on file.
-      if (error && error.code !== "23505") throw new Error("Report not sent");
+      const r = await submitRepoReport({ data: { repoId, kind, reason: reason.trim() } });
+      if (!r.ok) throw new Error(r.reason);
+      return r;
     },
   });
   const button =
@@ -109,14 +120,19 @@ export function ReportRepo({ repoId, fullName }: { repoId: number; fullName: str
 
   if (send.isSuccess)
     return (
-      <p role="status" className="label-mono text-signal">
-        {tr("Report received. Thank you.")}
+      <p role="status" className="label-mono max-w-xl text-signal">
+        {kind === "false-positive"
+          ? tr(
+              "Thanks. We'll recheck this flag by hand. A flag is cleared when the check that matched was wrong, never on request alone.",
+            )
+          : tr("Report received. Thank you.")}
       </p>
     );
   if (!open) {
     return (
       <button type="button" onClick={() => setOpen(true)} className={button}>
-        <Flag className="size-4" aria-hidden="true" /> {tr("Report this repo")}
+        <Flag className="size-4" aria-hidden="true" />{" "}
+        {flagged ? tr("Report or appeal") : tr("Report this repo")}
       </button>
     );
   }
@@ -130,32 +146,69 @@ export function ReportRepo({ repoId, fullName }: { repoId: number; fullName: str
       </p>
     );
   }
+  const failed = send.error?.message;
   return (
     <form
       className="w-full max-w-xl border border-border bg-surface p-4"
       onSubmit={(e) => {
         e.preventDefault();
-        if (reason.trim().length >= 3) send.mutate();
+        if (reason.trim().length >= MIN_REASON) send.mutate();
       }}
     >
+      {flagged ? (
+        <fieldset className="mb-3">
+          <legend className="label-mono text-muted-foreground">{tr("What is this about?")}</legend>
+          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            <label className="inline-flex min-h-10 items-center gap-2">
+              <input
+                type="radio"
+                name="report-kind"
+                checked={kind === "problem"}
+                onChange={() => setKind("problem")}
+              />
+              {tr("Something looks wrong with the repo")}
+            </label>
+            <label className="inline-flex min-h-10 items-center gap-2">
+              <input
+                type="radio"
+                name="report-kind"
+                checked={kind === "false-positive"}
+                onChange={() => setKind("false-positive")}
+              />
+              {tr("This flag looks wrong")}
+            </label>
+          </div>
+        </fieldset>
+      ) : null}
       <label htmlFor="report-reason" className="label-mono block text-muted-foreground">
-        {tr("What looks wrong with {fullName}", { fullName })}?
+        {kind === "false-positive"
+          ? tr("Why is the flag on {fullName} wrong?", { fullName })
+          : `${tr("What looks wrong with {fullName}", { fullName })}?`}
       </label>
       <textarea
         id="report-reason"
         value={reason}
         onChange={(e) => setReason(e.target.value)}
-        maxLength={500}
+        maxLength={MAX_REASON}
         rows={3}
         required
         className="mt-2 w-full border border-border bg-background p-2 text-sm"
       />
       <p className="mt-2 text-xs text-muted-foreground">
-        {tr("Reports are reviewed by hand. Please do not paste passwords, keys or other secrets.")}
+        {kind === "false-positive"
+          ? tr(
+              "Say which check you think misread the repo and why. If you own it, you can also use the Contact form with a longer note.",
+            )
+          : tr(
+              "Reports are reviewed by hand. Please do not paste passwords, keys or other secrets.",
+            )}{" "}
+        <DocsLink to="malware-guard" />
       </p>
-      {send.isError ? (
+      {failed ? (
         <p role="alert" className="mt-2 text-sm text-warn">
-          {tr("The report could not be sent. Try again.")}
+          {failed === "rate-limited"
+            ? tr("Too many reports in a short time. Try again in ten minutes.")
+            : tr("The report could not be sent. Try again.")}
         </p>
       ) : null}
       <div className="mt-3 flex gap-2">

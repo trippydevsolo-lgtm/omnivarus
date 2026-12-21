@@ -6,6 +6,20 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-21",
+    title: msg("Status page"),
+    body: msg(
+      "A new Status page shows whether omnivarus.dev is up, from a check every five minutes, with uptime over the last day, week and month, and how many errors the site caught each day for two weeks. It shows counts only: no error details and nothing about visitors. It's linked in the footer.",
+    ),
+  },
+  {
+    date: "2026-12-21",
+    title: msg("Appeal a malware flag"),
+    body: msg(
+      "On a flagged repo, Report this repo is now Report or appeal, with a This flag looks wrong option. Appeals and reports go to an admin's review queue and send the admin inbox an email, so nothing waits unseen. You get a thank-you as soon as it's sent. Flags still clear only when the check that matched was wrong, never on request alone. The Takedown page now links straight to the Contact form with Correction or takedown picked.",
+    ),
+  },
+  {
+    date: "2026-12-21",
     title: msg("Download your data"),
     body: msg(
       "Signed-in members can now press Download my data on their Profile page and get one JSON file with everything Omnivarus stores for their account: email and sign-in methods, watchlist, followed builders, votes, posts, suggestions and reports. It is made when you ask, only for your own account, and we keep no copy. The Privacy policy says so.",

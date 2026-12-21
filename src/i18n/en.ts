@@ -65,6 +65,7 @@ export const en = {
   "footer.analytics": "Repository analytics explained",
   "footer.roadmap": "Roadmap",
   "footer.changelog": "Changelog",
+  "footer.status": "Status",
   "footer.suggest": "Suggest a feature",
   "footer.limitations": "Limitations",
   "footer.profile": "Your profile",

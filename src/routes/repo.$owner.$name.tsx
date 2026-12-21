@@ -516,7 +516,11 @@ function RepoPage() {
           >
             {tr("GitHub")} <ArrowUpRight className="size-4" />
           </a>
-          <ReportRepo repoId={repo.id} fullName={repo.full_name} />
+          <ReportRepo
+            repoId={repo.id}
+            fullName={repo.full_name}
+            flagged={repo.flag_reasons.length > 0}
+          />
         </div>
       </div>
 

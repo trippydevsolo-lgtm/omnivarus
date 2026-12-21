@@ -20,6 +20,11 @@ import { submitContact } from "@/lib/contact.functions";
 import { useSessionUser } from "@/lib/session";
 
 export const Route = createFileRoute("/contact")({
+  // ?topic=correction opens the form on that topic, for links from the Takedown page.
+  validateSearch: (s: Record<string, unknown>): { topic?: ContactTopic } =>
+    CONTACT_TOPICS.includes(s["topic"] as ContactTopic)
+      ? { topic: s["topic"] as ContactTopic }
+      : {},
   head: () =>
     legalHead(
       msg("Contact"),
@@ -52,7 +57,8 @@ function Contact() {
   const opened = useRef(Date.now());
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [topic, setTopic] = useState<ContactTopic>("general");
+  const search = Route.useSearch();
+  const [topic, setTopic] = useState<ContactTopic>(search.topic ?? "general");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState("");
   const [result, setResult] = useState<ContactResult | null>(null);

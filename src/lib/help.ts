@@ -15,6 +15,22 @@ export type HelpEntry = {
 
 export const FAQ: HelpEntry[] = [
   {
+    q: msg("Is Omnivarus down, or is it just me?"),
+    a: msg(
+      "The Status page shows live uptime from a check every five minutes and how many errors the site caught each day. Counts only, no error details.",
+    ),
+    anchor: "status",
+    pages: ["/status", "/contact"],
+  },
+  {
+    q: msg("A repo I own was flagged by mistake. What do I do?"),
+    a: msg(
+      "Sign in, open its dossier, press Report or appeal and pick This flag looks wrong. It goes to an admin by hand. A flag is cleared when the check that matched was wrong, never on request alone.",
+    ),
+    anchor: "malware-guard",
+    pages: ["/repo", "/takedown"],
+  },
+  {
     q: msg("Can I put Omnivarus numbers in my README or my own app?"),
     a: msg(
       "Yes, for free. Every dossier's Badges and embeds panel gives a badge, a card picture or a widget to copy, and the public API at /api/public/v1 returns the same numbers as JSON with no key. Both use stored readings, so they can be a few minutes behind.",

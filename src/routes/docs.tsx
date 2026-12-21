@@ -284,7 +284,7 @@ const SECTIONS: {
       'Needs review: when README wording is the only check that fired and the repo is established, the repo is not flagged or hidden. It stays in every list and its dossier shows a msg("Needs review") notice instead. Established means all three: the owner account is at least a year old; there is a real history (more than 3 commits in the last 90 days, or the repo itself is at least a year old); and there is no program file or archive at the top level. Wording in the description or topics, a file check, the activity check or a malicious dependency always flags, established or not.',
       'A flagged repo is left out of the home page, the radar, sector tops and sector counts, builder pages and builder rankings, the builder graph, Compare suggestions, Called it and Early Signal, and the screener hides it unless you untick msg("Hide flagged repos"). Its dossier shows a warning naming each check that fired. Wording in descriptions and topics is checked hourly for every repo; files, README and activity are checked when a dossier is opened, at most once a day. Every time a flag is set, cleared or changed to Needs review, the change and its reason are logged for admins.',
       msg(
-        "Anyone signed in can report a repo; reports are reviewed by hand by an admin and do not flag a repo on their own. This is a warning system, not a guarantee: a flag is not proof of malware, checks can be wrong in both directions, and a repo with no flag is not proven safe.",
+        "Anyone signed in can report a repo, and on a flagged repo pick This flag looks wrong to appeal the flag. Reports and appeals are reviewed by hand by an admin, who gets an email for each new one, and they do not flag or clear a repo on their own. This is a warning system, not a guarantee: a flag is not proof of malware, checks can be wrong in both directions, and a repo with no flag is not proven safe.",
       ),
     ],
   },
@@ -748,6 +748,18 @@ const SECTIONS: {
     ],
   },
   {
+    id: "status",
+    title: msg("Status page"),
+    body: [
+      msg(
+        "The Status page (/status) shows whether omnivarus.dev is up and how many errors the site caught each day. Uptime comes from a Sentry check that loads the home page every five minutes from several regions; a check fails when the page doesn't answer in time. Errors are counted from the reports pages and our server send to Sentry, per UTC day, for the last 14 days.",
+      ),
+      msg(
+        "It shows counts only. No error message, page address, account or anything about a visitor leaves Sentry for this page. The numbers refresh every five minutes, so a short outage can take a few minutes to show. If the page says live status isn't connected, the site itself is still answering.",
+      ),
+    ],
+  },
+  {
     id: "changes",
     title: msg("Rule changes"),
     body: [
@@ -755,7 +767,7 @@ const SECTIONS: {
         "Every change to a rule, threshold, filter or data source is listed with its date under Method changes on the Changelog page (/changelog#method), so you can tell which rules were in force when a number or a call was made.",
       ),
       msg(
-        "To ask for a correction, a recheck of a malware flag or a removal, use the Takedown and corrections page (/takedown). Flags are never removed for payment or on request alone.",
+        "To ask for a correction, a recheck of a malware flag or a removal, use the Takedown and corrections page (/takedown) or the Contact form with Correction or takedown picked. On a flagged repo's dossier, Report or appeal has a This flag looks wrong option that goes straight to the admin review queue. Flags are never removed for payment or on request alone.",
       ),
     ],
   },
@@ -908,6 +920,7 @@ const TOPICS: { title: string; ids: string[] }[] = [
       "builders",
       "community",
       "roadmap",
+      "status",
       "watchlist-export",
       "watchlist-changes",
       "shortcuts",

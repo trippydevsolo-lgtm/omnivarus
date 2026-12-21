@@ -404,6 +404,7 @@ const FOOTER: { title: MessageKey; links: FooterLink[] }[] = [
       { label: "footer.analytics", to: "/github-repository-analytics" },
       { label: "footer.roadmap", to: "/roadmap" },
       { label: "footer.changelog", to: "/changelog" },
+      { label: "footer.status", to: "/status" },
       { label: "footer.suggest", to: "/roadmap", hash: "community" },
       { label: "footer.limitations", to: "/docs", hash: "limitations" },
       { label: "footer.profile", to: "/profile" },

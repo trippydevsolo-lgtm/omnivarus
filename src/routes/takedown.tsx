@@ -90,16 +90,22 @@ function Takedown() {
           heading: msg("How to send a request"),
           body: [
             <>
-              Email{" "}
+              Use the{" "}
+              <Link to="/contact" search={{ topic: "correction" }} className={A}>
+                Contact form
+              </Link>{" "}
+              with Correction or takedown picked, or email{" "}
               <a
                 href={`mailto:${LEGAL_EMAIL}?subject=Omnivarus%20takedown%20or%20correction`}
                 className={A}
               >
                 {LEGAL_EMAIL}
-              </a>{" "}
-              with the page link and what you want changed. We may ask you to prove you own the
-              repository or account, for example by adding a short note to it. Security problems go
-              to the address in our security policy, not this page.
+              </a>
+              . Include the page link and what you want changed; you'll see a thank-you as soon as
+              the form is sent. If a malware flag on your repo looks wrong, you can also press
+              Report or appeal on its dossier and pick This flag looks wrong. We may ask you to
+              prove you own the repository or account, for example by adding a short note to it.
+              Security problems go to the address in our security policy, not this page.
             </>,
           ],
         },

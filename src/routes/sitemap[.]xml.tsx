@@ -20,6 +20,7 @@ const PAGES = [
   "/community",
   "/roadmap",
   "/changelog",
+  "/status",
   "/docs",
   "/github-repository-analytics",
   "/terms",

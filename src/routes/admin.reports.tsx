@@ -5,6 +5,7 @@ import { useState } from "react";
 import { AdminGate } from "@/components/admin-gate";
 import { Breadcrumbs, DocsLink, PageHeader, Panel, StateBox } from "@/components/kit";
 import { supabase } from "@/integrations/supabase/client";
+import { readReason } from "@/lib/repo-report";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/admin/reports")({
@@ -40,7 +41,7 @@ function AdminReports() {
           }
           label="Admin"
           title="Repo reports"
-          intro="Reports sent with “Report this repo”, and the malware guard's decision log. A report never flags a repo on its own."
+          intro="Reports and flag appeals sent from dossiers, and the malware guard's decision log. Each new report also emails the admin inbox. A report never flags or clears a repo on its own."
         />
         <Review />
       </div>
@@ -147,6 +148,7 @@ function Review() {
           <ul className="divide-y divide-border border border-border">
             {shown.map((r) => {
               const [owner = "", name = ""] = r.full_name.split("/");
+              const why = readReason(r.reason);
               return (
                 <li
                   key={r.id}
@@ -171,9 +173,12 @@ function Review() {
                       >
                         {r.status}
                       </span>
+                      {why.kind === "false-positive" ? (
+                        <span className="tag border-signal text-signal">Flag appeal</span>
+                      ) : null}
                       <span className="label-mono text-muted-foreground">{when(r.created_at)}</span>
                     </p>
-                    <p className="mt-2 whitespace-pre-wrap break-words text-sm">{r.reason}</p>
+                    <p className="mt-2 whitespace-pre-wrap break-words text-sm">{why.text}</p>
                     {r.admin_note ? (
                       <p className="mt-2 text-sm text-muted-foreground">Note: {r.admin_note}</p>
                     ) : null}
