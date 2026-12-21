@@ -84,7 +84,7 @@ export function SweepFinds({ page, onPage }: { page: number; onPage: (p: number)
                 <th scope="col" className={T.th}>
                   {tr("Repository")}
                 </th>
-                <th scope="col" className={T.th}>
+                <th scope="col" className={cn(T.th, "hidden sm:table-cell")}>
                   {tr("Found (UTC)")}
                 </th>
                 <th scope="col" className={cn(T.th, "hidden md:table-cell")}>
@@ -114,8 +114,16 @@ export function SweepFinds({ page, onPage }: { page: number; onPage: (p: number)
                       {r.name}
                     </Link>
                     <SectorChip sector={r.sector} />
+                    <p className="mt-1 font-mono text-xs text-muted-foreground tabular-nums sm:hidden">
+                      {tr("Found")} {r.found_at ? `${when(r.found_at)} UTC` : "—"}
+                    </p>
                   </td>
-                  <td className={cn(T.td, "whitespace-nowrap font-mono text-xs tabular-nums")}>
+                  <td
+                    className={cn(
+                      T.td,
+                      "hidden whitespace-nowrap font-mono text-xs tabular-nums sm:table-cell",
+                    )}
+                  >
                     {r.found_at ? when(r.found_at) : "—"}
                   </td>
                   <td
