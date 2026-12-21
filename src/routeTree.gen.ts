@@ -37,6 +37,10 @@ import { Route as AdminReportsRouteImport } from './routes/admin.reports'
 import { Route as AdminSiteRouteImport } from './routes/admin.site'
 import { Route as AuthorLoginRouteImport } from './routes/author.$login'
 import { Route as CallsNRouteImport } from './routes/calls_.$n'
+import { Route as CallsBoardRouteImport } from './routes/calls_.board'
+import { Route as CallsFindsRouteImport } from './routes/calls_.finds'
+import { Route as CallsMethodRouteImport } from './routes/calls_.method'
+import { Route as CallsRecordRouteImport } from './routes/calls_.record'
 import { Route as FeedsCallsDotxmlRouteImport } from './routes/feeds.calls[.]xml'
 import { Route as FeedsChangelogDotxmlRouteImport } from './routes/feeds.changelog[.]xml'
 import { Route as QdayIndexRouteImport } from './routes/qday.index'
@@ -199,6 +203,26 @@ const CallsNRoute = CallsNRouteImport.update({
   path: '/calls/$n',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CallsBoardRoute = CallsBoardRouteImport.update({
+  id: '/calls_/board',
+  path: '/calls/board',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CallsFindsRoute = CallsFindsRouteImport.update({
+  id: '/calls_/finds',
+  path: '/calls/finds',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CallsMethodRoute = CallsMethodRouteImport.update({
+  id: '/calls_/method',
+  path: '/calls/method',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CallsRecordRoute = CallsRecordRouteImport.update({
+  id: '/calls_/record',
+  path: '/calls/record',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FeedsCallsDotxmlRoute = FeedsCallsDotxmlRouteImport.update({
   id: '/feeds/calls.xml',
   path: '/feeds/calls.xml',
@@ -332,6 +356,10 @@ export interface FileRoutesByFullPath {
   '/admin/site': typeof AdminSiteRoute
   '/author/$login': typeof AuthorLoginRoute
   '/calls/$n': typeof CallsNRoute
+  '/calls/board': typeof CallsBoardRoute
+  '/calls/finds': typeof CallsFindsRoute
+  '/calls/method': typeof CallsMethodRoute
+  '/calls/record': typeof CallsRecordRoute
   '/feeds/calls.xml': typeof FeedsCallsDotxmlRoute
   '/feeds/changelog.xml': typeof FeedsChangelogDotxmlRoute
   '/qday/leaderboard': typeof QdayLeaderboardRoute
@@ -382,6 +410,10 @@ export interface FileRoutesByTo {
   '/admin/site': typeof AdminSiteRoute
   '/author/$login': typeof AuthorLoginRoute
   '/calls/$n': typeof CallsNRoute
+  '/calls/board': typeof CallsBoardRoute
+  '/calls/finds': typeof CallsFindsRoute
+  '/calls/method': typeof CallsMethodRoute
+  '/calls/record': typeof CallsRecordRoute
   '/feeds/calls.xml': typeof FeedsCallsDotxmlRoute
   '/feeds/changelog.xml': typeof FeedsChangelogDotxmlRoute
   '/qday/leaderboard': typeof QdayLeaderboardRoute
@@ -433,6 +465,10 @@ export interface FileRoutesById {
   '/admin/site': typeof AdminSiteRoute
   '/author/$login': typeof AuthorLoginRoute
   '/calls_/$n': typeof CallsNRoute
+  '/calls_/board': typeof CallsBoardRoute
+  '/calls_/finds': typeof CallsFindsRoute
+  '/calls_/method': typeof CallsMethodRoute
+  '/calls_/record': typeof CallsRecordRoute
   '/feeds/calls.xml': typeof FeedsCallsDotxmlRoute
   '/feeds/changelog.xml': typeof FeedsChangelogDotxmlRoute
   '/qday/leaderboard': typeof QdayLeaderboardRoute
@@ -485,6 +521,10 @@ export interface FileRouteTypes {
     | '/admin/site'
     | '/author/$login'
     | '/calls/$n'
+    | '/calls/board'
+    | '/calls/finds'
+    | '/calls/method'
+    | '/calls/record'
     | '/feeds/calls.xml'
     | '/feeds/changelog.xml'
     | '/qday/leaderboard'
@@ -535,6 +575,10 @@ export interface FileRouteTypes {
     | '/admin/site'
     | '/author/$login'
     | '/calls/$n'
+    | '/calls/board'
+    | '/calls/finds'
+    | '/calls/method'
+    | '/calls/record'
     | '/feeds/calls.xml'
     | '/feeds/changelog.xml'
     | '/qday/leaderboard'
@@ -585,6 +629,10 @@ export interface FileRouteTypes {
     | '/admin/site'
     | '/author/$login'
     | '/calls_/$n'
+    | '/calls_/board'
+    | '/calls_/finds'
+    | '/calls_/method'
+    | '/calls_/record'
     | '/feeds/calls.xml'
     | '/feeds/changelog.xml'
     | '/qday/leaderboard'
@@ -636,6 +684,10 @@ export interface RootRouteChildren {
   AdminSiteRoute: typeof AdminSiteRoute
   AuthorLoginRoute: typeof AuthorLoginRoute
   CallsNRoute: typeof CallsNRoute
+  CallsBoardRoute: typeof CallsBoardRoute
+  CallsFindsRoute: typeof CallsFindsRoute
+  CallsMethodRoute: typeof CallsMethodRoute
+  CallsRecordRoute: typeof CallsRecordRoute
   FeedsCallsDotxmlRoute: typeof FeedsCallsDotxmlRoute
   FeedsChangelogDotxmlRoute: typeof FeedsChangelogDotxmlRoute
   QdayLeaderboardRoute: typeof QdayLeaderboardRoute
@@ -856,6 +908,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CallsNRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/calls_/board': {
+      id: '/calls_/board'
+      path: '/calls/board'
+      fullPath: '/calls/board'
+      preLoaderRoute: typeof CallsBoardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calls_/finds': {
+      id: '/calls_/finds'
+      path: '/calls/finds'
+      fullPath: '/calls/finds'
+      preLoaderRoute: typeof CallsFindsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calls_/method': {
+      id: '/calls_/method'
+      path: '/calls/method'
+      fullPath: '/calls/method'
+      preLoaderRoute: typeof CallsMethodRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calls_/record': {
+      id: '/calls_/record'
+      path: '/calls/record'
+      fullPath: '/calls/record'
+      preLoaderRoute: typeof CallsRecordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/feeds/calls.xml': {
       id: '/feeds/calls.xml'
       path: '/feeds/calls.xml'
@@ -1028,6 +1108,10 @@ const rootRouteChildren: RootRouteChildren = {
   AdminSiteRoute: AdminSiteRoute,
   AuthorLoginRoute: AuthorLoginRoute,
   CallsNRoute: CallsNRoute,
+  CallsBoardRoute: CallsBoardRoute,
+  CallsFindsRoute: CallsFindsRoute,
+  CallsMethodRoute: CallsMethodRoute,
+  CallsRecordRoute: CallsRecordRoute,
   FeedsCallsDotxmlRoute: FeedsCallsDotxmlRoute,
   FeedsChangelogDotxmlRoute: FeedsChangelogDotxmlRoute,
   QdayLeaderboardRoute: QdayLeaderboardRoute,

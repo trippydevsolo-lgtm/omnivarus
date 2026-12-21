@@ -36,7 +36,16 @@ const ids = (list: number[], tr: Translate) =>
     .join(", ") + (list.length > 10 ? tr(" and {list} more", { list: list.length - 10 }) : "");
 
 /** The daily fingerprint of every Call, with a check that runs in the visitor's browser. */
-export function CallsProof({ rows }: { rows: Row[] }) {
+export function CallsProof({
+  rows,
+  callsMade,
+  className = "mt-16 scroll-mt-32",
+}: {
+  rows: Row[];
+  /** How many calls exist now, so a file made before the newest call can say so. */
+  callsMade?: number;
+  className?: string;
+}) {
   const tr = useT();
   const [check, setCheck] = useState<Check>({ state: "idle" });
   const latest = rows[0];
@@ -63,7 +72,7 @@ export function CallsProof({ rows }: { rows: Row[] }) {
     <Panel
       id="proof"
       level={2}
-      className="mt-16 scroll-mt-32"
+      className={className}
       title={tr("Tamper-proof record")}
       info="fingerprint"
     >
@@ -88,6 +97,11 @@ export function CallsProof({ rows }: { rows: Row[] }) {
             <div>
               <dt className="label-mono text-muted-foreground">{tr("Calls covered")}</dt>
               <dd className="mt-1 font-mono text-sm tabular-nums">{latest.call_count}</dd>
+              {callsMade !== undefined && callsMade > latest.call_count ? (
+                <dd className="mt-1 text-xs text-muted-foreground">
+                  {tr("Calls made after this file go in the next daily file.")}
+                </dd>
+              ) : null}
             </div>
             <div className="min-w-0">
               <dt className="label-mono text-muted-foreground">{tr("SHA-256")}</dt>

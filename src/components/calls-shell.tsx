@@ -1,0 +1,199 @@
+// The frame every Called it page shares: the header, the four track-record tiles and the tabs
+// between /calls, /calls/board, /calls/finds, /calls/record and /calls/method. Each tab is its
+// own page, so each part gets the whole screen instead of one long scroll.
+import { Link } from "@tanstack/react-router";
+import type { ReactNode } from "react";
+
+import { Breadcrumbs, DocsLink, PageHeader, Tile, TileGrid } from "@/components/kit";
+import { DAY, day, daysUntil, type CallRow } from "@/components/call-receipt";
+import { HIT_30D, HIT_7D, WARMUP_DAYS, callOutcome, untilWarm } from "@/lib/early";
+
+import { useT } from "@/i18n";
+
+export type CallsTab = "calls" | "board" | "finds" | "record" | "method";
+
+export type CallsData = {
+  calls: unknown[];
+  scored: number;
+  since?: string | null;
+  nearest?: { early_days: number }[];
+};
+
+const TABS = [
+  ["calls", "/calls", "The calls"],
+  ["board", "/calls/board", "Call board"],
+  ["finds", "/calls/finds", "Sweep finds"],
+  ["record", "/calls/record", "Tamper-proof record"],
+  ["method", "/calls/method", "How it works"],
+] as const;
+
+export function CallsShell({
+  data,
+  tab,
+  children,
+}: {
+  data: CallsData;
+  tab: CallsTab;
+  children: ReactNode;
+}) {
+  const tr = useT();
+  const calls = data.calls as CallRow[];
+  const rate = (pick: (c: CallRow) => "hit" | "miss" | "pending") => {
+    const done = calls.map(pick).filter((r) => r !== "pending");
+    return done.length === 0
+      ? null
+      : {
+          pct: Math.round((done.filter((r) => r === "hit").length / done.length) * 100),
+          n: done.length,
+        };
+  };
+  const rate7 = rate((c) => callOutcome(c.stars_at_call, c.stars_7d, HIT_7D));
+  const rate30 = rate((c) => callOutcome(c.stars_at_call, c.stars_30d, HIT_30D));
+  const firstAt = data.since ? new Date(data.since).getTime() + WARMUP_DAYS * DAY : null;
+  const firstPossible = firstAt !== null && firstAt > Date.now() ? day(firstAt) : null;
+  const next = data.nearest?.[0];
+  // The soonest grade still to come: a call's 7-day or 30-day reading that hasn't landed yet.
+  const nextDue = calls
+    .flatMap((c) => {
+      const t = new Date(c.called_at).getTime();
+      return [c.stars_7d === null ? t + 7 * DAY : null, c.stars_30d === null ? t + 30 * DAY : null];
+    })
+    .filter((t): t is number => t !== null)
+    .sort((a, b) => a - b)[0];
+  const current = TABS.find(([id]) => id === tab);
+
+  return (
+    <div className="mx-auto max-w-[100rem] px-4 py-10 sm:px-6">
+      <PageHeader
+        crumbs={
+          <Breadcrumbs>
+            <Link to="/">{tr("Radar")}</Link>
+            {tab === "calls" ? (
+              <span>{tr("Called it")}</span>
+            ) : (
+              <>
+                <Link to="/calls">{tr("Called it")}</Link>
+                <span>{current ? tr(current[2]) : null}</span>
+              </>
+            )}
+          </Breadcrumbs>
+        }
+        label={tr("Track record")}
+        title={tr("Called it")}
+        intro={tr(
+          "Every time a repo's Early Signal crosses the line, Omnivarus logs a dated call here and records what happened 7 and 30 days later. Hits and misses both stay on the page.",
+        )}
+      />
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <DocsLink to="called-it">
+          {tr("How calls and hit rates work / what they don't prove")}
+        </DocsLink>
+      </div>
+
+      <TileGrid className="mt-10 grid-cols-2 md:grid-cols-4">
+        <Tile
+          label={tr("Calls made")}
+          info="call"
+          value={calls.length}
+          pending={calls.length === 0}
+          hint={
+            calls.length > 0
+              ? tr("{n} repos past warm-up", { n: data.scored.toLocaleString("en-US") })
+              : firstPossible
+                ? tr("First possible {firstPossible}", { firstPossible })
+                : next
+                  ? untilWarm(next.early_days).unit === "h"
+                    ? tr("Closest qualifies in about {n} h", { n: untilWarm(next.early_days).n })
+                    : tr("Closest qualifies in about {n} days", {
+                        n: untilWarm(next.early_days).n,
+                      })
+                  : tr("Waiting for a repo to cross the line")
+          }
+        />
+        <Tile
+          label={tr("7-day hit rate")}
+          info="hitRate"
+          value={rate7 ? `${rate7.pct}%` : null}
+          pending={!rate7}
+          hint={rate7 ? tr("Of {n} checked calls", { n: rate7.n }) : tr("Needs calls 7 days old")}
+          tone="signal"
+        />
+        <Tile
+          label={tr("30-day hit rate")}
+          info="hitRate"
+          value={rate30 ? `${rate30.pct}%` : null}
+          pending={!rate30}
+          hint={
+            rate30 ? tr("Of {n} checked calls", { n: rate30.n }) : tr("Needs calls 30 days old")
+          }
+          tone="signal"
+        />
+        <Tile
+          label={tr("Next result")}
+          value={nextDue ? day(nextDue) : null}
+          pending={!nextDue}
+          hint={
+            nextDue
+              ? daysUntil(nextDue, Date.now()) > 0
+                ? tr("In {n} days", { n: daysUntil(nextDue, Date.now()) })
+                : tr("At the next reading")
+              : tr("Comes 7 days after the first call")
+          }
+        />
+      </TileGrid>
+
+      <nav
+        aria-label={tr("Called it pages")}
+        className="sticky top-(--header-h) z-30 -mx-4 mt-10 border-y border-border bg-background/95 px-4 backdrop-blur-md sm:-mx-6 sm:px-6"
+      >
+        <ul className="flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
+          {TABS.map(([id, to, label]) => (
+            <li key={id} className="shrink-0">
+              <Link
+                to={to}
+                aria-current={id === tab ? "page" : undefined}
+                className={
+                  id === tab
+                    ? "label-mono inline-flex min-h-11 items-center bg-signal px-3 text-primary-foreground md:min-h-9"
+                    : "label-mono inline-flex min-h-11 items-center px-3 text-muted-foreground hover:text-signal md:min-h-9"
+                }
+              >
+                {tr(label)}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div className="mt-10">{children}</div>
+    </div>
+  );
+}
+
+/** One "next stop" card on the Calls overview, linking to a tab. */
+export function CallsNextCard({
+  to,
+  label,
+  title,
+  text,
+}: {
+  to: "/calls/board" | "/calls/finds" | "/calls/record" | "/calls/method";
+  label: string;
+  title: string;
+  text: string;
+}) {
+  return (
+    <li>
+      <Link
+        to={to}
+        className="group flex h-full min-h-32 flex-col border border-border bg-background p-5 hover:border-signal/60"
+      >
+        <span className="label-mono text-signal">// {label}</span>
+        <span className="mt-2 font-display text-xl font-bold uppercase group-hover:text-signal">
+          {title} →
+        </span>
+        <span className="mt-2 text-sm text-muted-foreground">{text}</span>
+      </Link>
+    </li>
+  );
+}

@@ -143,7 +143,7 @@ export const GLOSSARY = {
   },
   hitRate: {
     title: msg("Hit rate"),
-    body: 'The share of checked calls that came true: +10% stars within 7 days, or +25% within 30 days. The two are graded separately and always shown with how many calls were checked. It says msg("Warming up") until calls are old enough.',
+    body: 'The share of checked calls that came true: +10% stars within 7 days, or +25% within 30 days. The two are graded separately and always shown with how many calls were checked. It says “Warming up” until calls are old enough.',
     anchor: "called-it",
   },
   qday: {

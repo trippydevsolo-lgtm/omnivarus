@@ -1,41 +1,29 @@
 import { RouteError } from "@/components/route-states";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+import { useEffect, useState } from "react";
 import { z } from "zod";
 
-import {
-  DocsLink,
-  Breadcrumbs,
-  PageHeader,
-  Panel,
-  StateBox,
-  T,
-  Tile,
-  TileGrid,
-} from "@/components/kit";
-import { CallBoard, type BoardSearch } from "@/components/call-board";
-import { CallsProof } from "@/components/calls-proof";
-import { RepoLine } from "@/components/repo-bits";
+import { T } from "@/components/kit";
+import { CallsNextCard, CallsShell } from "@/components/calls-shell";
 import {
   CALL_MIN_CONFIDENCE,
   CALL_THRESHOLD,
   HIT_30D,
   HIT_7D,
   WARMUP_DAYS,
-  callOutcome,
-  callProgress,
+  untilWarm,
 } from "@/lib/early";
 import { shareImage } from "@/lib/feeds";
-import { callBoardQuery, callsQuery } from "@/lib/radar.queries";
-import { SweepFinds } from "@/components/sweep-finds";
-import { DAY, Outcome, Receipt, day, daysUntil, type CallRow } from "@/components/call-receipt";
+import { callsQuery } from "@/lib/radar.queries";
+import { DAY, Outcome, Receipt, day, type CallRow } from "@/components/call-receipt";
 import { formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
 import { msg, useT } from "@/i18n";
-const searchSchema = z.object({
+// Links from before the split (board and finds were sections of this page) still land in the right place.
+const legacySearch = z.object({
   page: z.number().int().min(1).max(2000).optional().catch(undefined),
   sector: z.string().max(40).optional().catch(undefined),
   q: z
@@ -45,29 +33,18 @@ const searchSchema = z.object({
     .optional()
     .catch(undefined),
   view: z.enum(["all", "near", "over"]).optional().catch(undefined),
-  /** Page of the sweep finds list. */
   fp: z.number().int().min(1).max(500).optional().catch(undefined),
 });
 
-const boardFrom = (s: z.infer<typeof searchSchema>): BoardSearch => ({
-  page: s.page ?? 1,
-  sector: s.sector ?? "",
-  q: s.q ?? "",
-  view: s.view ?? "all",
-});
-
 export const Route = createFileRoute("/calls")({
-  validateSearch: searchSchema,
-  loaderDeps: ({ search }) => boardFrom(search),
-  loader: async ({ context, deps }) => {
-    // The board's page is fetched alongside so it is in the first HTML, but it never blocks the
-    // track record: if it fails, the board loads in the browser instead.
-    const [calls] = await Promise.all([
-      context.queryClient.ensureQueryData(callsQuery),
-      context.queryClient.prefetchQuery(callBoardQuery(deps)),
-    ]);
-    return calls;
+  validateSearch: legacySearch,
+  beforeLoad: ({ search }) => {
+    const { page, sector, q, view, fp } = search;
+    if (page || sector || q || view)
+      throw redirect({ to: "/calls/board", search: { page, sector, q, view }, statusCode: 301 });
+    if (fp) throw redirect({ to: "/calls/finds", search: { page: fp }, statusCode: 301 });
   },
+  loader: ({ context }) => context.queryClient.ensureQueryData(callsQuery),
   head: () => ({
     meta: [
       { title: "Called it — Omnivarus's public track record" },
@@ -116,12 +93,6 @@ type Nearest = {
   early_conf: number | null;
   early_days: number;
 };
-
-/** "About 3 h" / "About 2 days": how far a repo is from its own 7 days of readings. */
-function untilWarm(days: number): { n: number; unit: "h" | "days" } {
-  const hours = Math.max(1, Math.ceil((WARMUP_DAYS - days) * 24));
-  return hours < 48 ? { n: hours, unit: "h" } : { n: Math.round(hours / 24), unit: "days" };
-}
 
 function WarmingCalls({ since, nearest = [] }: { since?: string | null; nearest?: Nearest[] }) {
   const tr = useT();
@@ -216,13 +187,14 @@ function WarmingCalls({ since, nearest = [] }: { since?: string | null; nearest?
             </p>
           </div>
         ) : null}
-        <a
-          href="#closest"
+        <Link
+          to="/calls/board"
+          search={{ view: "near" }}
           className="label-mono mt-4 inline-flex items-center gap-1.5 text-foreground underline underline-offset-4 hover:text-signal"
         >
           {tr("See the repos closest to a call")}{" "}
-          <ArrowDown className="size-3.5" aria-hidden="true" />
-        </a>
+          <ArrowRight className="size-3.5" aria-hidden="true" />
+        </Link>
       </div>
       <figure className="border border-dashed border-border p-6">
         <p className="label-mono text-muted-foreground">
@@ -259,178 +231,33 @@ function WarmingCalls({ since, nearest = [] }: { since?: string | null; nearest?
 
 const RECEIPTS = 6;
 
+/** Old links to sections of the single long page (#board, #finds…) move to that part's own page. */
+const HASH_TO_PAGE = {
+  board: "/calls/board",
+  closest: "/calls/board",
+  finds: "/calls/finds",
+  proof: "/calls/record",
+  how: "/calls/method",
+  evidence: "/calls/method",
+} as const;
+
 function Calls() {
   const tr = useT();
   const { data } = useSuspenseQuery({ ...callsQuery, initialData: Route.useLoaderData() });
   const calls = data.calls as CallRow[];
-  const search = boardFrom(Route.useSearch());
-  const navigate = useNavigate({ from: Route.fullPath });
-  const onSearch = useCallback(
-    (next: Partial<BoardSearch>) =>
-      void navigate({
-        search: (prev) => {
-          const b = { ...boardFrom(prev), ...next };
-          return {
-            page: b.page === 1 ? undefined : b.page,
-            sector: b.sector || undefined,
-            q: b.q || undefined,
-            view: b.view === "all" ? undefined : b.view,
-            fp: prev.fp,
-          };
-        },
-        resetScroll: false,
-        replace: true,
-      }),
-    [navigate],
-  );
-  const findsPage = Route.useSearch().fp ?? 1;
-  const onFindsPage = useCallback(
-    (p: number) =>
-      void navigate({
-        search: (prev) => ({ ...prev, fp: p === 1 ? undefined : p }),
-        resetScroll: false,
-        replace: true,
-      }),
-    [navigate],
-  );
-  const called = useMemo(() => {
-    const m = new Map<string, string>();
-    for (const c of calls) if (!m.has(c.full_name)) m.set(c.full_name, c.called_at);
-    return m;
-  }, [calls]);
-  const rate = (pick: (c: CallRow) => "hit" | "miss" | "pending") => {
-    const done = calls.map(pick).filter((r) => r !== "pending");
-    return done.length === 0
-      ? null
-      : {
-          pct: Math.round((done.filter((r) => r === "hit").length / done.length) * 100),
-          n: done.length,
-        };
-  };
-  const rate7 = rate((c) => callOutcome(c.stars_at_call, c.stars_7d, HIT_7D));
-  const rate30 = rate((c) => callOutcome(c.stars_at_call, c.stars_30d, HIT_30D));
-  const firstAt = data.since ? new Date(data.since).getTime() + WARMUP_DAYS * DAY : null;
-  const firstPossible = firstAt !== null && firstAt > Date.now() ? day(firstAt) : null;
-  const next = data.nearest?.[0];
-  // The soonest grade still to come: a call's 7-day or 30-day reading that hasn't landed yet.
-  const nextDue = calls
-    .flatMap((c) => {
-      const t = new Date(c.called_at).getTime();
-      return [c.stars_7d === null ? t + 7 * DAY : null, c.stars_30d === null ? t + 30 * DAY : null];
-    })
-    .filter((t): t is number => t !== null)
-    .sort((a, b) => a - b)[0];
+  const navigate = useNavigate();
+  useEffect(() => {
+    const to = HASH_TO_PAGE[window.location.hash.slice(1) as keyof typeof HASH_TO_PAGE];
+    if (to) void navigate({ to, replace: true });
+  }, [navigate]);
   const repoLink = (fullName: string) => {
     const [owner = "", name = ""] = fullName.split("/");
     return { owner, name };
   };
-  const sections = [
-    ["calls-heading", tr("The calls")],
-    ["board", tr("Call board")],
-    ["proof", tr("Tamper-proof record")],
-    ["how", tr("How a call is made")],
-    ["evidence", tr("Early evidence")],
-    ["finds", tr("Sweep finds")],
-  ] as const;
 
   return (
-    <div className="mx-auto max-w-[100rem] px-4 py-10 sm:px-6">
-      <PageHeader
-        crumbs={
-          <Breadcrumbs>
-            <Link to="/">{tr("Radar")}</Link>
-            <span>{tr("Called it")}</span>
-          </Breadcrumbs>
-        }
-        label={tr("Track record")}
-        title={tr("Called it")}
-        intro={tr(
-          "Every time a repo's Early Signal crosses the line, Omnivarus logs a dated call here and records what happened 7 and 30 days later. Hits and misses both stay on the page.",
-        )}
-      />
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <DocsLink to="called-it">
-          {tr("How calls and hit rates work / what they don't prove")}
-        </DocsLink>
-        <a
-          href="#proof"
-          className="label-mono inline-flex min-h-6 items-center text-muted-foreground underline underline-offset-4 hover:text-signal"
-        >
-          {tr("Check that calls weren't edited")}
-        </a>
-      </div>
-
-      <TileGrid className="mt-10 grid-cols-2 md:grid-cols-4">
-        <Tile
-          label={tr("Calls made")}
-          info="call"
-          value={calls.length}
-          pending={calls.length === 0}
-          hint={
-            calls.length > 0
-              ? tr("{n} repos past warm-up", { n: data.scored.toLocaleString("en-US") })
-              : firstPossible
-                ? tr("First possible {firstPossible}", { firstPossible })
-                : next
-                  ? untilWarm(next.early_days).unit === "h"
-                    ? tr("Closest qualifies in about {n} h", { n: untilWarm(next.early_days).n })
-                    : tr("Closest qualifies in about {n} days", {
-                        n: untilWarm(next.early_days).n,
-                      })
-                  : tr("Waiting for a repo to cross the line")
-          }
-        />
-        <Tile
-          label={tr("7-day hit rate")}
-          info="hitRate"
-          value={rate7 ? `${rate7.pct}%` : null}
-          pending={!rate7}
-          hint={rate7 ? tr("Of {n} checked calls", { n: rate7.n }) : tr("Needs calls 7 days old")}
-          tone="signal"
-        />
-        <Tile
-          label={tr("30-day hit rate")}
-          info="hitRate"
-          value={rate30 ? `${rate30.pct}%` : null}
-          pending={!rate30}
-          hint={
-            rate30 ? tr("Of {n} checked calls", { n: rate30.n }) : tr("Needs calls 30 days old")
-          }
-          tone="signal"
-        />
-        <Tile
-          label={tr("Next result")}
-          value={nextDue ? day(nextDue) : null}
-          pending={!nextDue}
-          hint={
-            nextDue
-              ? daysUntil(nextDue, Date.now()) > 0
-                ? tr("In {n} days", { n: daysUntil(nextDue, Date.now()) })
-                : tr("At the next reading")
-              : tr("Comes 7 days after the first call")
-          }
-        />
-      </TileGrid>
-
-      <nav
-        aria-label={tr("On this page")}
-        className="sticky top-(--header-h) z-30 -mx-4 mt-10 border-y border-border bg-background/95 px-4 backdrop-blur-md sm:-mx-6 sm:px-6"
-      >
-        <ul className="flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
-          {sections.map(([id, label]) => (
-            <li key={id} className="shrink-0">
-              <a
-                href={`#${id}`}
-                className="label-mono inline-flex min-h-11 items-center px-3 text-muted-foreground hover:text-signal md:min-h-9"
-              >
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <section className="mt-10" aria-labelledby="calls-heading">
+    <CallsShell data={data} tab="calls">
+      <section aria-labelledby="calls-heading">
         <h2
           id="calls-heading"
           className="scroll-mt-32 font-display text-2xl font-bold uppercase sm:text-3xl"
@@ -530,173 +357,48 @@ function Calls() {
         )}
       </section>
 
-      <section id="board" className="mt-16 scroll-mt-32" aria-labelledby="board-heading">
-        {/* Old links to #closest land here too */}
-        <span id="closest" className="block scroll-mt-32" aria-hidden="true" />
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="label-mono text-signal">// {tr("Next in line")}</p>
-            <h2
-              id="board-heading"
-              className="mt-1 font-display text-2xl font-bold uppercase sm:text-3xl"
-            >
-              {tr("Call board")}
-            </h2>
-          </div>
-          <DocsLink to="early-signal">{tr("What goes into the score")}</DocsLink>
-        </div>
-        <p className="mt-3 max-w-3xl text-muted-foreground">
-          {tr(
-            "Every repo past its {days} days of warm-up, ranked by Early Signal. A repo is called at the hourly reading where its score is {threshold} or more and its confidence {conf}% or more. The pink mark on each bar is that line.",
-            { days: WARMUP_DAYS, threshold: CALL_THRESHOLD, conf: CALL_MIN_CONFIDENCE },
-          )}
-        </p>
-        <div className="mt-6">
-          <CallBoard search={search} onSearch={onSearch} called={called} />
-        </div>
-        <p className="mt-3 text-xs text-muted-foreground">
-          {tr(
-            "Not a forecast. Scores move every hour, flagged and adult-content repos are left out, and community votes never change a score.",
-          )}
-        </p>
+      <section className="mt-16" aria-labelledby="calls-more">
+        <h2 id="calls-more" className="label-mono text-muted-foreground">
+          {tr("More on Called it")}
+        </h2>
+        <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <CallsNextCard
+            to="/calls/board"
+            label={tr("Next in line")}
+            title={tr("Call board")}
+            text={tr(
+              "All {n} repos past warm-up, ranked by Early Signal, with how far each is from the line.",
+              {
+                n: data.scored.toLocaleString("en-US"),
+              },
+            )}
+          />
+          <CallsNextCard
+            to="/calls/finds"
+            label={tr("Discovery sweep")}
+            title={tr("Sweep finds")}
+            text={tr(
+              "Every new repo the daily sweep found, with the time Omnivarus first read it.",
+            )}
+          />
+          <CallsNextCard
+            to="/calls/record"
+            label={tr("Proof")}
+            title={tr("Tamper-proof record")}
+            text={tr(
+              "A daily fingerprint of every call on GitHub, and a button to check it yourself.",
+            )}
+          />
+          <CallsNextCard
+            to="/calls/method"
+            label={tr("Method")}
+            title={tr("How it works")}
+            text={tr(
+              "The fixed rules for a call and a hit, and the early evidence behind the scores.",
+            )}
+          />
+        </ul>
       </section>
-
-      <CallsProof rows={data.ledger} />
-
-      <div className="mt-16 grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2">
-        <div id="how" className="scroll-mt-32">
-          <Panel
-            title={tr("How a call is made")}
-            info="call"
-            note={tr(
-              "The score is a signal, not advice. The rules are fixed in advance so a call can't be picked after the fact.",
-            )}
-          >
-            <ol className="divide-y divide-border border border-border text-sm">
-              {[
-                [
-                  "The line",
-                  tr(
-                    "Early Signal of {callThreshold} or more, with confidence of {callMinConfidence}% or more.",
-                    { callThreshold: CALL_THRESHOLD, callMinConfidence: CALL_MIN_CONFIDENCE },
-                  ),
-                ],
-                [
-                  "Warm-up",
-                  tr("No call before a repo has {warmupDays} days of readings.", {
-                    warmupDays: WARMUP_DAYS,
-                  }),
-                ],
-                [
-                  "The receipt",
-                  "The date, score and star count are stored at that moment and never edited.",
-                ],
-                [
-                  "The outcome",
-                  tr(
-                    "A hit is at least +{hit7d}% stars after 7 days, or +{hit30d}% after 30. Anything less is a miss.",
-                    { hit7d: HIT_7D * 100, hit30d: HIT_30D * 100 },
-                  ),
-                ],
-                ["No repeats", "The same repo isn't called again within 30 days."],
-              ].map(([title, text]) => (
-                <li key={title} className="bg-background p-4">
-                  <p className="label-mono text-signal">{title}</p>
-                  <p className="mt-1 text-muted-foreground">{text}</p>
-                </li>
-              ))}
-            </ol>
-            <Link
-              to="/docs"
-              hash="early-signal"
-              className="label-mono mt-4 inline-flex items-center gap-1.5 text-foreground underline underline-offset-4 hover:text-signal"
-            >
-              {tr("Read the full method")} <ArrowUpRight className="size-3.5" aria-hidden="true" />
-            </Link>
-          </Panel>
-        </div>
-
-        <div id="evidence" className="scroll-mt-32">
-          <Panel
-            title={tr("Early evidence")}
-            note={tr(
-              "Gathered from Hacker News and each repo's public activity while scores warm up. About ten repos are checked an hour.",
-            )}
-          >
-            {data.evidence.length === 0 ? (
-              <StateBox kind="warming">
-                {tr("Gathering — the first findings appear within a few hours.")}
-              </StateBox>
-            ) : (
-              <ul className="divide-y divide-border border border-border">
-                {data.evidence.map(({ repo, ext }) => (
-                  <li
-                    key={repo.id}
-                    className="row-tap grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 bg-background p-4 hover:bg-surface/60"
-                  >
-                    <span className="min-w-0">
-                      <Link
-                        to="/repo/$owner/$name"
-                        params={{ owner: repo.owner, name: repo.name }}
-                        className="row-link block truncate font-mono text-sm hover:text-signal"
-                      >
-                        <span className="text-muted-foreground">{repo.owner}/</span>
-                        {repo.name}
-                      </Link>
-                      {ext?.hn?.top_title ? (
-                        <span className="mt-1 block truncate text-sm text-muted-foreground">
-                          “{ext.hn.top_title}”
-                        </span>
-                      ) : null}
-                    </span>
-                    <span className="flex flex-col items-end gap-1 text-right">
-                      {ext?.hn && ext.hn.points > 0 ? (
-                        <span className="label-mono text-signal">
-                          {ext.hn.points.toLocaleString("en-US")} {tr("HN points")}
-                        </span>
-                      ) : null}
-                      {ext?.notable && ext.notable.count > 0 ? (
-                        <span className="label-mono text-foreground/85">
-                          {tr("{count} notable stargazer", { count: ext.notable.count })}
-                          {ext.notable.count === 1 ? "" : "s"}
-                        </span>
-                      ) : null}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </Panel>
-        </div>
-      </div>
-
-      <section id="finds" className="mt-16 scroll-mt-32" aria-labelledby="finds-heading">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="label-mono text-signal">// {tr("Discovery sweep")}</p>
-            <h2
-              id="finds-heading"
-              className="mt-1 font-display text-2xl font-bold uppercase sm:text-3xl"
-            >
-              {tr("Sweep finds")}
-            </h2>
-          </div>
-          <DocsLink to="called-it">{tr("How finds are dated")}</DocsLink>
-        </div>
-        <p className="mt-3 max-w-3xl text-muted-foreground">
-          {tr(
-            "Once a day the sweep looks for new repos already picking up stars, whatever their sector. Every find stays listed here, newest first, with the time of its first reading on Omnivarus.",
-          )}
-        </p>
-        <div className="mt-6">
-          <SweepFinds page={findsPage} onPage={onFindsPage} />
-        </div>
-        <p className="mt-3 text-xs text-muted-foreground">
-          {tr(
-            "The found time is accurate to the hourly reading. Repos that are later flagged, made private or deleted drop out of the list.",
-          )}
-        </p>
-      </section>
-    </div>
+    </CallsShell>
   );
 }

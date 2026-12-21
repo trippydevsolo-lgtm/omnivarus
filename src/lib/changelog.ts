@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-21",
+    title: msg("Called it, split into five pages"),
+    body: msg(
+      "Called it is now five pages with tabs instead of one long scroll: The calls (/calls), Call board (/calls/board), Sweep finds (/calls/finds), Tamper-proof record (/calls/record) and How it works (/calls/method). Old links to the board, its filters, the finds pages and each section still land in the right place. Also fixed: the Call board no longer makes the browser redraw the page as it loads, the record says when a call is newer than the latest daily file, and Docs and Help show \"Warming up\" instead of raw code.",
+    ),
+  },
+  {
+    date: "2026-12-21",
     title: msg("A page for every Call"),
     body: msg(
       "Each Call now has its own receipt page, such as omnivarus.dev/calls/1, with a copy-link button, a Post on X link and its own link preview picture showing the score and stars at the call. Receipts on the Calls page link to it, and Call pages are in the sitemap.",

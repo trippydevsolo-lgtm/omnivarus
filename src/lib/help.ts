@@ -199,7 +199,7 @@ export const FAQ: HelpEntry[] = [
     pages: ["/", "/screener"],
   },
   {
-    q: 'What does msg("Warming up") or ≈ mean next to a number?',
+    q: 'What does “Warming up” or ≈ mean next to a number?',
     a: msg(
       "Warming up means Omnivarus does not have enough of its own readings yet. ≈ marks an estimate from the lifetime star rate, not observed growth. Neither is ever shown as a velocity of 0. A repo with zero stars and no readings has a momentum of 0, because there is no growth to estimate.",
     ),

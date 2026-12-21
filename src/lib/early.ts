@@ -450,3 +450,9 @@ export function callProgress(atCall: number, now: number | null, needed: number)
   const change = (now - atCall) / atCall;
   return { change, toTarget: Math.max(0, Math.min(1, change / needed)) };
 }
+
+/** "About 3 h" / "About 2 days": how far a repo is from its own 7 days of readings. */
+export function untilWarm(days: number): { n: number; unit: "h" | "days" } {
+  const hours = Math.max(1, Math.ceil((WARMUP_DAYS - days) * 24));
+  return hours < 48 ? { n: hours, unit: "h" } : { n: Math.round(hours / 24), unit: "days" };
+}

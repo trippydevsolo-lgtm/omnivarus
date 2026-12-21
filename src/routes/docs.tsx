@@ -303,7 +303,7 @@ const SECTIONS: {
     id: "warming",
     title: msg("Warming up and ≈ estimates"),
     body: [
-      'Omnivarus only calls a number measured when it took the readings itself. msg("Warming up") means there are not enough readings yet: a 24-hour window needs a reading at least a day old, the Early Signal needs 7 days, and hit rates need calls that are 7 or 30 days old. A warming number is never shown as 0 or 0%.',
+      'Omnivarus only calls a number measured when it took the readings itself. “Warming up” means there are not enough readings yet: a 24-hour window needs a reading at least a day old, the Early Signal needs 7 days, and hit rates need calls that are 7 or 30 days old. A warming number is never shown as 0 or 0%.',
       msg(
         "A ≈ prefix marks an estimate worked out from a repo's lifetime star rate. It is not observed growth. Estimates never earn a Breakout label, never count as Cooling and are replaced by the measured value as soon as one exists. In the screener, in both list and grid view, windows that are not measured yet read “warming” instead of showing the estimate.",
       ),

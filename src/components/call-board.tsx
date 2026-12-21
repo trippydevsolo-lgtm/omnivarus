@@ -2,7 +2,7 @@
 // far each one is from the call line. Page, sector, search and view live in the URL so a page can
 // be shared or bookmarked.
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { Link } from "@tanstack/react-router";
+import { Link, useHydrated } from "@tanstack/react-router";
 import { Search, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 
@@ -88,7 +88,13 @@ export function CallBoard({
   const tr = useT();
   const searchId = useId();
   const top = useRef<HTMLDivElement>(null);
-  const { data, isFetching, isPending } = useQuery({
+  // "updating" and the fade wait for hydration: the first browser render must match the server HTML.
+  const hydrated = useHydrated();
+  const {
+    data,
+    isFetching: fetching,
+    isPending,
+  } = useQuery({
     ...callBoardQuery(search),
     placeholderData: keepPreviousData,
   });
@@ -101,6 +107,7 @@ export function CallBoard({
     return () => clearTimeout(id);
   }, [draft, search.q, onSearch]);
 
+  const isFetching = hydrated && fetching;
   const now = Date.now();
   const total = data?.total ?? 0;
   const size = data?.size ?? 25;
