@@ -29,6 +29,7 @@ import {
 } from "@/lib/early";
 import { shareImage } from "@/lib/feeds";
 import { callBoardQuery, callsQuery } from "@/lib/radar.queries";
+import { SweepFinds } from "@/components/sweep-finds";
 import { formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
@@ -43,6 +44,8 @@ const searchSchema = z.object({
     .optional()
     .catch(undefined),
   view: z.enum(["all", "near", "over"]).optional().catch(undefined),
+  /** Page of the sweep finds list. */
+  fp: z.number().int().min(1).max(500).optional().catch(undefined),
 });
 
 const boardFrom = (s: z.infer<typeof searchSchema>): BoardSearch => ({
@@ -443,8 +446,19 @@ function Calls() {
             sector: b.sector || undefined,
             q: b.q || undefined,
             view: b.view === "all" ? undefined : b.view,
+            fp: prev.fp,
           };
         },
+        resetScroll: false,
+        replace: true,
+      }),
+    [navigate],
+  );
+  const findsPage = Route.useSearch().fp ?? 1;
+  const onFindsPage = useCallback(
+    (p: number) =>
+      void navigate({
+        search: (prev) => ({ ...prev, fp: p === 1 ? undefined : p }),
         resetScroll: false,
         replace: true,
       }),
@@ -487,6 +501,7 @@ function Calls() {
     ["proof", tr("Tamper-proof record")],
     ["how", tr("How a call is made")],
     ["evidence", tr("Early evidence")],
+    ["finds", tr("Sweep finds")],
   ] as const;
 
   return (
@@ -710,7 +725,7 @@ function Calls() {
 
       <CallsProof rows={data.ledger} />
 
-      <div className="mt-16 grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2 xl:grid-cols-3">
+      <div className="mt-16 grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2">
         <div id="how" className="scroll-mt-32">
           <Panel
             title={tr("How a call is made")}
@@ -815,23 +830,35 @@ function Calls() {
             )}
           </Panel>
         </div>
-
-        <Panel
-          title={tr("Found by the discovery sweep")}
-          note={tr("New repos already picking up stars, found once a day whatever their sector.")}
-          className="md:col-span-2 xl:col-span-1"
-        >
-          {data.discovered.length === 0 ? (
-            <StateBox kind="warming">{tr("The first discovery sweep hasn't run yet.")}</StateBox>
-          ) : (
-            <div className="border border-border">
-              {data.discovered.map((r) => (
-                <RepoLine key={r.id} repo={r} />
-              ))}
-            </div>
-          )}
-        </Panel>
       </div>
+
+      <section id="finds" className="mt-16 scroll-mt-32" aria-labelledby="finds-heading">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="label-mono text-signal">// {tr("Discovery sweep")}</p>
+            <h2
+              id="finds-heading"
+              className="mt-1 font-display text-2xl font-bold uppercase sm:text-3xl"
+            >
+              {tr("Sweep finds")}
+            </h2>
+          </div>
+          <DocsLink to="called-it">{tr("How finds are dated")}</DocsLink>
+        </div>
+        <p className="mt-3 max-w-3xl text-muted-foreground">
+          {tr(
+            "Once a day the sweep looks for new repos already picking up stars, whatever their sector. Every find stays listed here, newest first, with the time of its first reading on Omnivarus.",
+          )}
+        </p>
+        <div className="mt-6">
+          <SweepFinds page={findsPage} onPage={onFindsPage} />
+        </div>
+        <p className="mt-3 text-xs text-muted-foreground">
+          {tr(
+            "The found time is accurate to the hourly reading. Repos that are later flagged, made private or deleted drop out of the list.",
+          )}
+        </p>
+      </section>
     </div>
   );
 }

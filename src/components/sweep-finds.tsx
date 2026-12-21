@@ -1,0 +1,153 @@
+// Everything the discovery sweep found on /calls, newest find first, 20 a page, with the time of
+// each repo's first reading so anyone can see when Omnivarus found it. The page lives in the URL.
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
+
+import { StateBox, T } from "@/components/kit";
+import { Pager } from "@/components/pager";
+import { SectorChip } from "@/components/repo-bits";
+import { sweepFindsQuery } from "@/lib/radar.queries";
+import { formatCompact } from "@/lib/signals";
+import { cn } from "@/lib/utils";
+
+import { useT } from "@/i18n";
+
+const when = (iso: string) =>
+  new Date(iso).toLocaleString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "UTC",
+  });
+const dayOnly = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
+export function SweepFinds({ page, onPage }: { page: number; onPage: (p: number) => void }) {
+  const tr = useT();
+  const { data, isPending, isFetching } = useQuery({
+    ...sweepFindsQuery(page),
+    placeholderData: keepPreviousData,
+  });
+  const rows = data?.rows ?? [];
+  const total = data?.total ?? 0;
+  const size = data?.size ?? 20;
+  const pages = Math.max(1, Math.ceil(total / size));
+  const offset = ((data?.page ?? page) - 1) * size;
+  const go = (p: number) => {
+    onPage(p);
+    document.getElementById("finds")?.scrollIntoView({ block: "start" });
+  };
+  const failed = data && "failed" in data;
+
+  return (
+    <div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="label-mono text-muted-foreground" aria-live="polite">
+          {isPending
+            ? tr("Loading…")
+            : total === 0
+              ? tr("No finds yet")
+              : tr("{from}–{to} of {total} finds", {
+                  from: (offset + 1).toLocaleString("en-US"),
+                  to: Math.min(offset + size, total).toLocaleString("en-US"),
+                  total: total.toLocaleString("en-US"),
+                })}
+          {isFetching && !isPending ? ` · ${tr("updating")}` : ""}
+        </p>
+        <Pager page={page} pages={pages} onPage={go} label={tr("Sweep finds pages, top")} compact />
+      </div>
+
+      {failed ? (
+        <StateBox kind="error" className="mt-3">
+          {tr("The finds could not load just now. Try again in a minute.")}
+        </StateBox>
+      ) : !isPending && rows.length === 0 ? (
+        <StateBox kind="warming" className="mt-3">
+          {tr("The first discovery sweep hasn't run yet.")}
+        </StateBox>
+      ) : (
+        <div className={cn(T.wrap, "mt-3", isFetching && !isPending && "opacity-70")}>
+          <table className={T.table}>
+            <caption className="sr-only">{tr("Repos found by the discovery sweep")}</caption>
+            <thead className={T.head}>
+              <tr className={T.headRow}>
+                <th scope="col" className={cn(T.th, "w-12")}>
+                  #
+                </th>
+                <th scope="col" className={T.th}>
+                  {tr("Repository")}
+                </th>
+                <th scope="col" className={T.th}>
+                  {tr("Found (UTC)")}
+                </th>
+                <th scope="col" className={cn(T.th, "hidden md:table-cell")}>
+                  {tr("Repo created")}
+                </th>
+                <th scope="col" className={T.thNum}>
+                  {tr("Stars")}
+                </th>
+                <th scope="col" className={cn(T.thNum, "hidden sm:table-cell")}>
+                  {tr("Early Signal")}
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r, i) => (
+                <tr key={r.id} className={cn(T.row, "row-tap")}>
+                  <td className={cn(T.td, "num text-muted-foreground")}>
+                    {String(offset + i + 1).padStart(2, "0")}
+                  </td>
+                  <td className={cn(T.td, "max-w-[20rem]")}>
+                    <Link
+                      to="/repo/$owner/$name"
+                      params={{ owner: r.owner, name: r.name }}
+                      className="block truncate font-mono hover:text-signal"
+                    >
+                      <span className="text-muted-foreground">{r.owner}/</span>
+                      {r.name}
+                    </Link>
+                    <SectorChip sector={r.sector} />
+                  </td>
+                  <td className={cn(T.td, "whitespace-nowrap font-mono text-xs tabular-nums")}>
+                    {r.found_at ? when(r.found_at) : "—"}
+                  </td>
+                  <td
+                    className={cn(
+                      T.td,
+                      "hidden whitespace-nowrap font-mono text-xs text-muted-foreground tabular-nums md:table-cell",
+                    )}
+                  >
+                    {r.repo_created_at ? dayOnly(r.repo_created_at) : "—"}
+                  </td>
+                  <td className={T.tdNum}>{formatCompact(r.stars)}</td>
+                  <td className={cn(T.tdNum, "hidden sm:table-cell")}>
+                    {r.early_score === null ? (
+                      <span className="text-muted-foreground">{tr("warming up")}</span>
+                    ) : (
+                      r.early_score
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      <Pager
+        page={page}
+        pages={pages}
+        onPage={go}
+        label={tr("Sweep finds pages")}
+        className="mt-4"
+      />
+    </div>
+  );
+}

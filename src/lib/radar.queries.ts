@@ -5,6 +5,7 @@ import {
   getAuthor,
   getAuthors,
   getCallBoard,
+  getSweepFinds,
   getCalls,
   getOverview,
   getRepo,
@@ -102,6 +103,13 @@ export const callBoardQuery = (input: {
   queryOptions({
     queryKey: ["radar", "call-board", input],
     queryFn: () => getCallBoard({ data: input }),
+    staleTime: 60_000,
+  });
+
+export const sweepFindsQuery = (page: number) =>
+  queryOptions({
+    queryKey: ["radar", "sweep-finds", page],
+    queryFn: () => getSweepFinds({ data: { page } }),
     staleTime: 60_000,
   });
 

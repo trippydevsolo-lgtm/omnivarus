@@ -569,7 +569,7 @@ const CALL_COLS =
 export async function loadCalls() {
   const db = publicDb();
   // The top of the ranking now lives on the Call board (loadCallBoard), one page at a time.
-  const [calls, first, evidence, discovered, scored, ledger, nearest] = await Promise.all([
+  const [calls, first, evidence, scored, ledger, nearest] = await Promise.all([
     db.from("calls").select(CALL_COLS).order("called_at", { ascending: false }).limit(200),
     db.from("repo_snapshots").select("taken_at").order("taken_at", { ascending: true }).limit(1),
     db
@@ -582,16 +582,6 @@ export async function loadCalls() {
       .not("ext", "is", null)
       .order("ext_at", { ascending: false })
       .limit(60),
-    db
-      .from("repos")
-      .select(LIST_COLS)
-      .eq("flagged", false)
-      .not("full_name", "imatch", ADULT_FILTER.name)
-      .or(ADULT_FILTER.description)
-      .not("topics", "ov", ADULT_FILTER.topics)
-      .eq("found_by", "discovery")
-      .order("repo_created_at", { ascending: false })
-      .limit(8),
     db
       .from("repos")
       .select("id", { count: "exact", head: true })
@@ -639,7 +629,6 @@ export async function loadCalls() {
     since: first.data?.[0]?.taken_at ?? null,
     scored: scored.count ?? 0,
     evidence: withEvidence,
-    discovered: await withSparks(discovered.data ?? []),
     nearest: nearest.data ?? [],
     ledger,
   };
@@ -680,4 +669,53 @@ export async function loadCallBoard(input: BoardInput) {
     throw new Error("Call board unavailable");
   }
   return { rows: res.data ?? [], total: res.count ?? 0, page, size };
+}
+
+export const FINDS_SIZE = 20;
+
+/** Every repo the discovery sweep found, newest find first, one page at a time. A find's date is its
+ * first reading: the time of its latest score minus the days of readings behind that score, so it
+ * is accurate to the hourly reading. A repo found but not scored yet falls back to its last fetch. */
+export async function loadSweepFinds(input: { page: number }) {
+  const db = publicDb();
+  const all = await db
+    .from("repos")
+    .select("id, early_at, early_days, fetched_at")
+    .eq("flagged", false)
+    .not("full_name", "imatch", ADULT_FILTER.name)
+    .or(ADULT_FILTER.description)
+    .not("topics", "ov", ADULT_FILTER.topics)
+    .eq("found_by", "discovery")
+    .range(0, 4999);
+  if (all.error) throw new Error("Sweep finds unavailable");
+  const found = (all.data ?? [])
+    .map((r) => {
+      const base = r.early_at ?? r.fetched_at;
+      const t = base ? new Date(base).getTime() - (r.early_days ?? 0) * 86_400_000 : 0;
+      return { id: r.id as number, t };
+    })
+    .sort((a, b) => b.t - a.t || b.id - a.id);
+  const total = found.length;
+  const pages = Math.max(1, Math.ceil(total / FINDS_SIZE));
+  const page = Math.min(pages, Math.max(1, input.page));
+  const slice = found.slice((page - 1) * FINDS_SIZE, page * FINDS_SIZE);
+  if (slice.length === 0) return { rows: [], total, page, size: FINDS_SIZE };
+  const rows = await db
+    .from("repos")
+    .select(LIST_COLS)
+    .in(
+      "id",
+      slice.map((f) => f.id),
+    );
+  if (rows.error) throw new Error("Sweep finds unavailable");
+  const byId = new Map((rows.data ?? []).map((r) => [r.id, r]));
+  return {
+    rows: slice.flatMap((f) => {
+      const r = byId.get(f.id);
+      return r ? [{ ...r, found_at: f.t > 0 ? new Date(f.t).toISOString() : null }] : [];
+    }),
+    total,
+    page,
+    size: FINDS_SIZE,
+  };
 }

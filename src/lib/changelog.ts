@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-21",
+    title: msg("Every sweep find, with when we found it"),
+    body: msg(
+      "The Called it page now lists every repo the discovery sweep has found, newest first, 20 a page, with Next, Previous and Go to page. Each find shows the date and time of its first reading on Omnivarus, accurate to the hour, next to the date the repo was created on GitHub. This replaces the short list of eight recent finds.",
+    ),
+  },
+  {
+    date: "2026-12-21",
     title: msg("Called it, rebuilt: receipts and the Call board"),
     body: msg(
       "Each call now shows as a receipt with the stars at call, the stars now and how far it has come toward the 7-day target, which is progress, not a grade. A new Call board lists every repo past warm-up by Early Signal, 25 a page, with Next, Previous and Go to page, sector and name filters, and what each repo still needs to be called. A repo that was already called shows its call instead of appearing as a candidate. A new tile shows when the next result is due, and a bar of section links stays at the top while you scroll. The count of repos with a score now leaves out flagged and adult-content repos, like the board. The call rules are unchanged.",

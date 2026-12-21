@@ -407,6 +407,9 @@ const SECTIONS: {
       msg(
         "The Call board lists every repo past its 7 days of warm-up, ranked by Early Signal, 25 a page, with Next, Previous and Go to page. Each row shows the score and confidence against the call line and what is missing: points to go, confidence to go, over the line (it is called at the next hourly reading if it still qualifies), or called, with no repeat call for 30 days. You can filter by sector, show only repos within 10 points of the line, or search by name. Flagged and adult-content repos are left out, the board can lag the hourly reading by up to two minutes, and community votes never change a score. It is not a forecast.",
       ),
+      msg(
+        "Sweep finds lists every repo the daily discovery sweep has found, newest first, 20 a page. The found time is the repo's first reading on Omnivarus, worked out from its latest score and the days of readings behind it, so it is accurate to the hourly reading. The repo's own creation date on GitHub sits beside it. Repos that are later flagged, made private or deleted drop out of the list.",
+      ),
     ],
   },
   {
