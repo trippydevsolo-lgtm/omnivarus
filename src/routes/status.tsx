@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Breadcrumbs, DocsLink, PageHeader, Panel, StateBox } from "@/components/kit";
-import { useT } from "@/i18n";
+import { msg, useI18n, useT } from "@/i18n";
 import { UPTIME_WINDOWS, type Overall, type StatusView } from "@/lib/status";
 import { getStatus } from "@/lib/status.functions";
 import { cn } from "@/lib/utils";
@@ -26,12 +26,12 @@ export const Route = createFileRoute("/status")({
 
 const WRAP = "mx-auto max-w-[100rem] px-4 py-12 sm:px-6";
 const WINDOW_LABEL: Record<(typeof UPTIME_WINDOWS)[number], string> = {
-  "24h": "Last 24 hours",
-  "7d": "Last 7 days",
-  "30d": "Last 30 days",
+  "24h": msg("Last 24 hours"),
+  "7d": msg("Last 7 days"),
+  "30d": msg("Last 30 days"),
 };
-const time = (iso: string) =>
-  new Date(iso).toLocaleString("en-GB", {
+const time = (iso: string, tag: string) =>
+  new Date(iso).toLocaleString(tag, {
     day: "numeric",
     month: "short",
     hour: "2-digit",
@@ -157,11 +157,11 @@ function Board({ view }: { view: StatusView }) {
 }
 
 function Headline({ overall, checkedAt }: { overall: Overall; checkedAt: string }) {
-  const tr = useT();
+  const { t: tr, tag } = useI18n();
   const text: Record<Overall, string> = {
-    up: "All systems normal",
-    down: "The site is having trouble",
-    unknown: "Status unknown right now",
+    up: msg("All systems normal"),
+    down: msg("The site is having trouble"),
+    unknown: msg("Status unknown right now"),
   };
   return (
     <section
@@ -186,7 +186,7 @@ function Headline({ overall, checkedAt }: { overall: Overall; checkedAt: string 
         {tr(text[overall])}
       </p>
       <p className="label-mono mt-2 text-muted-foreground">
-        {tr("Updated {time}. Refreshes every five minutes.", { time: time(checkedAt) })}
+        {tr("Updated {time}. Refreshes every five minutes.", { time: time(checkedAt, tag) })}
       </p>
     </section>
   );

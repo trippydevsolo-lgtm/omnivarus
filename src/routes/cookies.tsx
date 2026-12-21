@@ -16,8 +16,10 @@ export const Route = createFileRoute("/cookies")({
 function Cookies() {
   return (
     <LegalPage
-      title="Cookie policy"
-      intro="Omnivarus sets no advertising or tracking cookies. This is everything it keeps in your browser."
+      title={msg("Cookie policy")}
+      intro={msg(
+        "Omnivarus sets no advertising or tracking cookies. This is everything it keeps in your browser.",
+      )}
       sections={[
         {
           heading: msg("The two cookies"),

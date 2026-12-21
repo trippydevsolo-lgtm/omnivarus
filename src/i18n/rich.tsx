@@ -8,9 +8,18 @@ import { useT } from "./index";
  * in that order, and each gets the translated words inside its tag as children.
  * Translators move the tags with the words, so word order can change per language.
  */
-export function Rich({ text, parts }: { text: string; parts: ReactElement[] }) {
+export function Rich({
+  text,
+  parts,
+  vars,
+}: {
+  text: string;
+  parts: ReactElement[];
+  /** {name} values filled in after translation, before the tags are split. */
+  vars?: Record<string, string | number>;
+}) {
   const tr = useT();
-  return <>{renderRich(tr(text), parts)}</>;
+  return <>{renderRich(tr(text, vars), parts)}</>;
 }
 
 /** Splits "a <0>b</0> c" into text and the cloned elements. Unknown or broken tags stay as text. */

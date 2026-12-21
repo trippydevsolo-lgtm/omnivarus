@@ -94,7 +94,7 @@ function Profile() {
 
         {!hydrated ? (
           <StateBox kind="loading" className="mt-10">
-            Loading profile…
+            {tr("Loading profile…")}
           </StateBox>
         ) : (
           <>
@@ -122,13 +122,16 @@ function Profile() {
                     {account?.name ?? "Member"}
                   </p>
                   <p className="truncate text-sm text-muted-foreground">
-                    {user.email ?? "No email on this account"}
+                    {user.email ?? tr("No email on this account")}
                   </p>
                   {account ? (
                     <p className="label-mono mt-2 text-muted-foreground">
-                      Signed in with{" "}
-                      {account.providers.map((p) => PROVIDER[p] ?? p).join(", ") || "your account"}{" "}
-                      · member since {account.since.slice(0, 10)}
+                      {tr("Signed in with {providers} · member since {date}", {
+                        providers:
+                          account.providers.map((p) => PROVIDER[p] ?? p).join(", ") ||
+                          tr("your account"),
+                        date: account.since.slice(0, 10),
+                      })}
                     </p>
                   ) : null}
                 </div>
@@ -147,7 +150,7 @@ function Profile() {
                   to="/auth"
                   className="label-mono mt-4 inline-flex min-h-11 items-center bg-signal px-5 font-bold text-primary-foreground"
                 >
-                  Sign in
+                  {tr("Sign in")}
                 </Link>
               </div>
             )}
@@ -183,13 +186,17 @@ function Profile() {
               >
                 {account?.github ? (
                   <p className="border border-signal p-4 text-sm">
-                    Verified as <span className="font-mono text-signal">{account.github}</span> on
-                    GitHub.
+                    <Rich
+                      text={msg("Verified as <0>{login}</0> on GitHub.")}
+                      vars={{ login: account.github }}
+                      parts={[<span className="font-mono text-signal" />]}
+                    />
                   </p>
                 ) : (
                   <StateBox>
-                    Coming later: sign in with GitHub to prove you own a repository or builder page
-                    on Omnivarus.
+                    {tr(
+                      "Coming later: sign in with GitHub to prove you own a repository or builder page on Omnivarus.",
+                    )}
                   </StateBox>
                 )}
               </Panel>
@@ -229,7 +236,7 @@ function Profile() {
                       onClick={() => void supabase.auth.signOut()}
                       className="btn-danger mt-5"
                     >
-                      Sign out
+                      {tr("Sign out")}
                     </button>
                   </>
                 ) : null}
@@ -243,6 +250,7 @@ function Profile() {
 }
 
 function MyDataDownload() {
+  const tr = useT();
   const download = useMutation({
     mutationFn: async () => {
       const text = await downloadMyData();
@@ -259,8 +267,9 @@ function MyDataDownload() {
   return (
     <div className="mt-6 border-t border-border pt-5">
       <p className="text-sm text-muted-foreground">
-        Download a copy of everything we store for your account: sign-in details, watchlist,
-        followed builders, votes, posts, suggestions and reports, as one JSON file.
+        {tr(
+          "Download a copy of everything we store for your account: sign-in details, watchlist, followed builders, votes, posts, suggestions and reports, as one JSON file.",
+        )}
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <button
@@ -269,17 +278,17 @@ function MyDataDownload() {
           onClick={() => download.mutate()}
           disabled={download.isPending}
         >
-          {download.isPending ? "Preparing your file" : "Download my data"}
+          {download.isPending ? tr("Preparing your file") : tr("Download my data")}
         </button>
-        <DocsLink to="your-data">What's in the file</DocsLink>
+        <DocsLink to="your-data">{tr("What's in the file")}</DocsLink>
       </div>
       <p role="status" className="mt-2 text-sm text-muted-foreground">
         {download.isError
           ? download.error instanceof Error && download.error.message.startsWith("Too many")
-            ? download.error.message
-            : "The file could not be made. Try again in a minute."
+            ? tr(download.error.message)
+            : tr("The file could not be made. Try again in a minute.")
           : download.isSuccess
-            ? "Downloaded. Check your downloads folder."
+            ? tr("Downloaded. Check your downloads folder.")
             : ""}
       </p>
     </div>

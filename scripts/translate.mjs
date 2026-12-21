@@ -47,8 +47,15 @@ function extract(keyed) {
         if (name !== "test" && name !== "ui") walk(new URL(`${name}/`, dir));
       } else if (/\.tsx?$/.test(name) && !/\.test\./.test(name)) {
         const src = readFileSync(path, "utf8");
-        for (const m of src.matchAll(/\b(?:tr|t|msg)\(\s*("(?:[^"\\\n]|\\.)*")/g)) {
-          const text = JSON.parse(m[1]);
+        // Double- or single-quoted: Prettier single-quotes a string that holds a double quote.
+        for (const m of src.matchAll(
+          /\b(?:tr|t|msg)\(\s*("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')/g,
+        )) {
+          const lit = m[1];
+          const text =
+            lit[0] === "'"
+              ? JSON.parse(`"${lit.slice(1, -1).replace(/\\'/g, "'").replace(/"/g, '\\"')}"`)
+              : JSON.parse(lit);
           if (!(text in keyed) && /\p{L}/u.test(text)) found[text] = text;
         }
       }

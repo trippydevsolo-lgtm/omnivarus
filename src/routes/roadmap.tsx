@@ -356,7 +356,7 @@ function Roadmap() {
               <StateBox kind="loading">{tr("Loading requests")}</StateBox>
             ) : requests.isError ? (
               <StateBox kind="error" onRetry={() => void requests.refetch()}>
-                Requests couldn't be loaded.
+                {tr("Requests couldn't be loaded.")}
               </StateBox>
             ) : shown.length === 0 ? (
               <StateBox>{tr("No approved requests yet. Yours could be the first.")}</StateBox>
@@ -478,10 +478,10 @@ function PhaseTabs({ totals }: { totals: Totals }) {
                   : "border-transparent text-foreground/80 hover:text-signal",
               )}
             >
-              <span className="num block text-xs">Phase {i + 1}</span>
+              <span className="num block text-xs">{tr("Phase {n}", { n: i + 1 })}</span>
               <span className="label-mono block">{phase.name}</span>
               <span className="label-mono block text-muted-foreground">
-                {done}/{phase.items.length} shipped
+                {tr("{done}/{total} shipped", { done, total: phase.items.length })}
               </span>
             </button>
           );
@@ -498,7 +498,7 @@ function PhaseTabs({ totals }: { totals: Totals }) {
         >
           {/* Keeps the old #phase links working: the id sits on the panel heading. */}
           <div id={phase.id} className={cn(ANCHOR, "min-w-0")}>
-            <p className="num text-sm text-signal">Phase {i + 1}</p>
+            <p className="num text-sm text-signal">{tr("Phase {n}", { n: i + 1 })}</p>
             <h3 className="mt-1 font-display text-2xl font-bold uppercase">{phase.name}</h3>
             <p className="label-mono mt-2 text-foreground/80">{phase.when}</p>
             <p className="mt-3 text-sm text-muted-foreground">{phase.aim}</p>
@@ -664,12 +664,19 @@ function SuggestForm({ requests, totals }: { requests: Request[]; totals: Totals
               <div className="border border-signal p-3">
                 <p className="font-bold text-signal">{tr("Already planned")}</p>
                 <p className="mt-1 text-muted-foreground">
-                  This looks like{" "}
-                  <a href={`#item-${planned.id}`} className={A}>
-                    {tr(planned.title)}
-                  </a>{" "}
-                  on the {planned.where === "main" ? "main" : "future"} roadmap. Upvote it instead
-                  of sending a duplicate.
+                  <Rich
+                    text={
+                      planned.where === "main"
+                        ? msg(
+                            "This looks like <0>{title}</0> on the main roadmap. Upvote it instead of sending a duplicate.",
+                          )
+                        : msg(
+                            "This looks like <0>{title}</0> on the future roadmap. Upvote it instead of sending a duplicate.",
+                          )
+                    }
+                    vars={{ title: tr(planned.title) }}
+                    parts={[<a href={`#item-${planned.id}`} className={A} />]}
+                  />
                 </p>
                 <div className="mt-2">
                   <VoteButton target={`item:${planned.id}`} totals={totals} label={planned.title} />
@@ -678,11 +685,13 @@ function SuggestForm({ requests, totals }: { requests: Request[]; totals: Totals
             ) : null}
             {!result && dupId ? (
               <p className="border border-border p-3 text-muted-foreground">
-                A similar request already exists:{" "}
-                <a href={`#req-${dupId}`} className={A}>
-                  {preview?.kind === "duplicate" ? preview.requestTitle : ""}
-                </a>
-                . Sending this adds your upvote to it.
+                <Rich
+                  text={msg(
+                    "A similar request already exists: <0>{title}</0>. Sending this adds your upvote to it.",
+                  )}
+                  vars={{ title: preview?.kind === "duplicate" ? preview.requestTitle : "" }}
+                  parts={[<a href={`#req-${dupId}`} className={A} />]}
+                />
               </p>
             ) : null}
             {!result && blocked ? (
@@ -692,16 +701,18 @@ function SuggestForm({ requests, totals }: { requests: Request[]; totals: Totals
             ) : null}
             {result?.outcome === "blocked" ? (
               <p role="alert" className="border border-warn p-3 text-warn">
-                Not sent. {result.reason}
+                {tr("Not sent.")} {tr(result.reason)}
               </p>
             ) : null}
             {result?.outcome === "merged" ? (
               <p className="border border-signal p-3 text-foreground">
-                Someone already asked for this:{" "}
-                <a href={`#req-${result.requestId}`} className={A}>
-                  {result.requestTitle}
-                </a>
-                . Your upvote was added to it.
+                <Rich
+                  text={msg(
+                    "Someone already asked for this: <0>{title}</0>. Your upvote was added to it.",
+                  )}
+                  vars={{ title: result.requestTitle }}
+                  parts={[<a href={`#req-${result.requestId}`} className={A} />]}
+                />
               </p>
             ) : null}
             {result?.outcome === "approved" ? (
@@ -737,13 +748,15 @@ function SuggestForm({ requests, totals }: { requests: Request[]; totals: Totals
               "mt-4 w-full border-signal text-signal hover:bg-signal hover:text-primary-foreground",
             )}
           >
-            {submit.isPending ? "Checking" : dupId ? "Add my upvote" : "Check and send"}
+            {submit.isPending ? tr("Checking") : dupId ? tr("Add my upvote") : tr("Check and send")}
           </button>
           <p className="mt-3 text-xs text-muted-foreground">
-            Checked automatically by keyword and word matching, no AI. Up to {MAX_PER_DAY} a day.
-            Accounts under {MIN_ACCOUNT_DAYS} days old go to review first.{" "}
+            {tr(
+              "Checked automatically by keyword and word matching, no AI. Up to {max} a day. Accounts under {days} days old go to review first.",
+              { max: MAX_PER_DAY, days: MIN_ACCOUNT_DAYS },
+            )}{" "}
             <Link to="/docs" hash="roadmap" className={A}>
-              House rules and limits
+              {tr("House rules and limits")}
             </Link>
           </p>
         </form>
@@ -955,10 +968,12 @@ function AdminRow({
         {r.reason ? ` · ${r.reason}` : ""}
       </p>
       {overlap ? (
-        <p className="mt-2 text-xs text-warn">Overlaps the roadmap item "{overlap.title}".</p>
+        <p className="mt-2 text-xs text-warn">
+          {tr('Overlaps the roadmap item "{title}".', { title: tr(overlap.title) })}
+        </p>
       ) : null}
       <label className="sr-only" htmlFor={`reason-${r.id}`}>
-        Reason for {r.title}
+        {tr("Reason for {title}", { title: r.title })}
       </label>
       <input
         id={`reason-${r.id}`}
@@ -996,7 +1011,7 @@ function AdminRow({
             "border-border text-muted-foreground hover:border-warn hover:text-warn",
           )}
         >
-          Remove
+          {tr("Remove")}
         </button>
       </div>
     </li>

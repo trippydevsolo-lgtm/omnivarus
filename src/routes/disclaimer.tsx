@@ -20,8 +20,10 @@ const A = "text-signal underline underline-offset-4";
 function Disclaimer() {
   return (
     <LegalPage
-      title="Disclaimer"
-      intro="Omnivarus measures public activity around open-source code. Please read what that does and does not mean."
+      title={msg("Disclaimer")}
+      intro={msg(
+        "Omnivarus measures public activity around open-source code. Please read what that does and does not mean.",
+      )}
       sections={[
         {
           heading: msg("Signals are not advice"),

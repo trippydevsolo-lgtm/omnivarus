@@ -54,11 +54,12 @@ function RoomLink({
   room: string;
   className?: string;
 }) {
+  const tr = useT();
   if (room.startsWith("sector:")) {
     const name = room.slice(7);
     return (
       <Link to="/sector/$name" params={{ name }} hash="discussion" className={className}>
-        {name} room
+        {tr("{name} room", { name })}
       </Link>
     );
   }
@@ -177,8 +178,8 @@ function CommunityPage() {
           aria-hidden="true"
           className="size-1.5 animate-pulse rounded-full bg-signal motion-reduce:animate-none"
         />
-        Live · refreshes every 30 seconds.
-        {capped ? ` Counts come from the latest ${SAMPLE} posts.` : ""}
+        {tr("Live · refreshes every 30 seconds.")}
+        {capped ? ` ${tr("Counts come from the latest {n} posts.", { n: SAMPLE })}` : ""}
       </p>
 
       <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
@@ -206,7 +207,7 @@ function CommunityPage() {
               <StateBox kind="loading">{tr("Tuning in…")}</StateBox>
             ) : isError ? (
               <StateBox kind="error" onRetry={() => void refetch()}>
-                Posts couldn't load.
+                {tr("Posts couldn't load.")}
               </StateBox>
             ) : feed.length === 0 ? (
               <StateBox>
@@ -305,7 +306,7 @@ function CommunityPage() {
                         {r ? (
                           r.day > 0 ? (
                             <>
-                              <span className="text-signal">●</span> {r.day} today
+                              <span className="text-signal">●</span> {tr("{n} today", { n: r.day })}
                             </>
                           ) : (
                             ago(r.last, now)

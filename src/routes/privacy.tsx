@@ -19,8 +19,10 @@ const A = "text-signal underline underline-offset-4";
 function Privacy() {
   return (
     <LegalPage
-      title="Privacy policy"
-      intro="Omnivarus can be browsed without an account. This page says what is collected when you visit, and what is stored when you sign in."
+      title={msg("Privacy policy")}
+      intro={msg(
+        "Omnivarus can be browsed without an account. This page says what is collected when you visit, and what is stored when you sign in.",
+      )}
       sections={[
         {
           heading: msg("Who is responsible for your data"),

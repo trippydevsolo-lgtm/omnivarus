@@ -84,7 +84,8 @@ Buttons, small links and status labels use the shared classes in `src/styles.css
 - Write visible text as `tr("Plain English")` with `const tr = useT()` in the component; the English is the key. Use `{placeholders}` for values: `tr("page {page} of {pages}", { page, pages })`, never split a sentence around a value. Text in lists or constants outside a component is wrapped in `msg("…")` and translated where it renders with `tr(text)`. A few chrome strings use keys from `src/i18n/en.ts`.
 - Never translate repo names, code, commands, file names, user posts or GitHub descriptions (those keep the Translate button).
 - After changing English text, run `node scripts/translate.mjs` (needs `LOVABLE_API_KEY`, billed to workspace AI usage). It finds every `tr`/`t`/`msg` string, sends only new or changed text, drops removed text, and rejects any translation whose placeholders differ (English then shows). `COUNT=1` prints the size without calling the model.
-- Docs, FAQ, glossary, Method, Roadmap and legal pages are not translated yet (Wave B). The English Terms and Privacy policy stay authoritative.
+- A sentence with a link or emphasis inside uses `<Rich text={msg("… <0>words</0> …")} parts={[<a … />]} />`; values go in `vars` (filled after translation). Never split a sentence into several `tr` calls around an element.
+- Wave B text (Docs, FAQ, glossary, Method, Roadmap, changelog, Profile, Status, Takedown and legal page titles) is all marked; most of it has no translation yet and shows in English until `scripts/translate.mjs` runs. The English Terms and Privacy policy stay authoritative.
 
 ## Badges, embeds and the public API
 - Badges (`/api/public/badge`), repo cards (`/api/public/card`), widgets (`/api/public/embed`) and API v1 (`/api/public/v1/...`) read stored rows only: never call GitHub from them. Shapes live in `src/lib/embed.ts` and `src/lib/public-api.ts` (pure, tested in `src/test/embed.test.ts`).

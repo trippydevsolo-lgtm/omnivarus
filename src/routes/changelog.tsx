@@ -126,19 +126,19 @@ function Changelog() {
           className="label-mono mt-6 flex flex-wrap gap-x-5 gap-y-2"
         >
           <a href="#whats-new" className={A}>
-            What's new
+            {tr("What's new")}
           </a>
           <a href="#method" className={A}>
-            Method changes
+            {tr("Method changes")}
           </a>
           <Link to="/roadmap" className={A}>
-            What's next
+            {tr("What's next")}
           </Link>
           <a href="/feeds/changelog.xml" className={A}>
-            RSS: changelog
+            {tr("RSS: changelog")}
           </a>
           <a href="/feeds/calls.xml" className={A}>
-            RSS: calls
+            {tr("RSS: calls")}
           </a>
         </nav>
         <section

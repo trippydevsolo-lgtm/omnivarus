@@ -19,8 +19,10 @@ const A = "text-signal underline underline-offset-4";
 function Terms() {
   return (
     <LegalPage
-      title="Terms of use"
-      intro="By using Omnivarus you agree to these terms. If you do not agree, please do not use the site."
+      title={msg("Terms of use")}
+      intro={msg(
+        "By using Omnivarus you agree to these terms. If you do not agree, please do not use the site.",
+      )}
       sections={[
         {
           heading: msg("What Omnivarus is"),

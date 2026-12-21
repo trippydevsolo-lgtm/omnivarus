@@ -1045,9 +1045,10 @@ function Docs() {
           )}
         />
         <p className="mt-4 text-sm text-muted-foreground">
-          {SECTIONS.length} short sections in {GROUPS.length} topics. Each one is folded: open the
-          ones you need, use Open all sections, or search the page with your browser's find (Chrome
-          and Edge open the matching section).
+          {tr(
+            "{sections} short sections in {topics} topics. Each one is folded: open the ones you need, use Open all sections, or search the page with your browser's find (Chrome and Edge open the matching section).",
+            { sections: SECTIONS.length, topics: GROUPS.length },
+          )}
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-2">
           <OpenAll group="docs" />
