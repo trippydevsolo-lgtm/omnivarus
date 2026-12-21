@@ -2,7 +2,7 @@
 import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react";
 
 import { DocsLink, InfoTip, Panel, StateBox } from "@/components/kit";
-import { PARTS, WARMUP_DAYS, earlyView, type Parts } from "@/lib/early";
+import { PARTS, WARMUP_DAYS, YOUNG_DAYS, earlyView, type Facts, type Parts } from "@/lib/early";
 import { cn } from "@/lib/utils";
 
 import { msg, useT } from "@/i18n";
@@ -16,6 +16,8 @@ const DIRECTION = {
 export function EarlyPanel({
   repo,
   parts,
+  facts = null,
+  ageDays = null,
 }: {
   repo: {
     early_score: number | null;
@@ -24,6 +26,10 @@ export function EarlyPanel({
     early_conf: number | null;
   };
   parts: Parts | null;
+  /** Stored facts of the latest reading; youngMedian7 is set when it was scored as a young repo. */
+  facts?: Facts | null;
+  /** Days since the repo was created on GitHub. */
+  ageDays?: number | null;
 }) {
   const tr = useT();
   const view = earlyView(repo);
@@ -73,6 +79,23 @@ export function EarlyPanel({
           </div>
         </div>
       )}
+      {facts?.youngMedian7 != null ? (
+        <p className="mt-4 border-l-2 border-signal pl-3 text-sm text-muted-foreground">
+          <span className="label-mono mr-2 text-signal">{tr("Age group")}</span>
+          {tr(
+            "Compared with repos under {days} days old. Star and fork growth only count for how far they beat a typical young repo, which grew {pct}% in its last 7 days.",
+            { days: YOUNG_DAYS, pct: Math.round(facts.youngMedian7 * 100) },
+          )}
+        </p>
+      ) : ageDays !== null && ageDays < YOUNG_DAYS ? (
+        <p className="mt-4 border-l-2 border-border pl-3 text-sm text-muted-foreground">
+          <span className="label-mono mr-2">{tr("Age group")}</span>
+          {tr(
+            "This repo is under {days} days old, so its growth is compared with other young repos once enough of them have readings.",
+            { days: YOUNG_DAYS },
+          )}
+        </p>
+      ) : null}
       <p className="label-mono mt-5 text-muted-foreground">
         {view.state === "warming" ? tr("Evidence so far") : tr("What the score is made of")}
       </p>

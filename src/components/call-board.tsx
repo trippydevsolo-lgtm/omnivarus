@@ -208,11 +208,13 @@ export function CallBoard({
             ? tr("Loading the board…")
             : total === 0
               ? tr("No repos match")
-              : tr("{from}–{to} of {total} repos", {
-                  from: (offset + 1).toLocaleString("en-US"),
-                  to: Math.min(offset + size, total).toLocaleString("en-US"),
-                  total: total.toLocaleString("en-US"),
-                })}
+              : total === 1
+                ? tr("1 repo matches")
+                : tr("{from}–{to} of {total} repos", {
+                    from: (offset + 1).toLocaleString("en-US"),
+                    to: Math.min(offset + size, total).toLocaleString("en-US"),
+                    total: total.toLocaleString("en-US"),
+                  })}
           {isFetching && !isPending ? <span> · {tr("updating")}</span> : null}
         </p>
         <Pager

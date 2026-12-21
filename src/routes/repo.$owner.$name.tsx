@@ -733,7 +733,12 @@ function RepoPage() {
 
         <div className="mt-12">
           <SwipeRow>
-            <EarlyPanel repo={repo} parts={early?.p ?? null} />
+            <EarlyPanel
+              repo={repo}
+              parts={early?.p ?? null}
+              facts={early?.f ?? null}
+              ageDays={ageDays}
+            />
 
             <Panel
               docs="early-signal"

@@ -54,11 +54,13 @@ export function SweepFinds({ page, onPage }: { page: number; onPage: (p: number)
             ? tr("Loading…")
             : total === 0
               ? tr("No finds yet")
-              : tr("{from}–{to} of {total} finds", {
-                  from: (offset + 1).toLocaleString("en-US"),
-                  to: Math.min(offset + size, total).toLocaleString("en-US"),
-                  total: total.toLocaleString("en-US"),
-                })}
+              : total === 1
+                ? tr("1 find")
+                : tr("{from}–{to} of {total} finds", {
+                    from: (offset + 1).toLocaleString("en-US"),
+                    to: Math.min(offset + size, total).toLocaleString("en-US"),
+                    total: total.toLocaleString("en-US"),
+                  })}
           {isFetching && !isPending ? ` · ${tr("updating")}` : ""}
         </p>
         <Pager page={page} pages={pages} onPage={go} label={tr("Sweep finds pages, top")} compact />

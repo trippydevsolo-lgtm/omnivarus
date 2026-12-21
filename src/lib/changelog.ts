@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-21",
+    title: msg("Clearer record, counts and age groups"),
+    body: msg(
+      'The Tamper-proof record now shows calls covered as "0 of 1" and explains that a call made after the daily file was written goes in the next one, so nothing is missing. The Call board and Sweep finds say "1 repo matches" and "1 find" instead of "1–1 of 1". Dossiers of repos under 30 days old now say in the Early Signal panel that they are compared with other young repos, and how much a typical young repo grew.',
+    ),
+  },
+  {
+    date: "2026-12-21",
     title: msg("Called it, split into five pages"),
     body: msg(
       'Called it is now five pages with tabs instead of one long scroll: The calls (/calls), Call board (/calls/board), Sweep finds (/calls/finds), Tamper-proof record (/calls/record) and How it works (/calls/method). Old links to the board, its filters, the finds pages and each section still land in the right place. Also fixed: the Call board no longer makes the browser redraw the page as it loads, the record says when a call is newer than the latest daily file, and Docs and Help show "Warming up" instead of raw code.',

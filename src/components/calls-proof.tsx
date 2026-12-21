@@ -96,10 +96,21 @@ export function CallsProof({
             </div>
             <div>
               <dt className="label-mono text-muted-foreground">{tr("Calls covered")}</dt>
-              <dd className="mt-1 font-mono text-sm tabular-nums">{latest.call_count}</dd>
+              <dd className="mt-1 font-mono text-sm tabular-nums">
+                {callsMade !== undefined && callsMade > latest.call_count
+                  ? tr("{covered} of {made}", { covered: latest.call_count, made: callsMade })
+                  : latest.call_count}
+              </dd>
               {callsMade !== undefined && callsMade > latest.call_count ? (
                 <dd className="mt-1 text-xs text-muted-foreground">
-                  {tr("Calls made after this file go in the next daily file.")}
+                  {callsMade - latest.call_count === 1
+                    ? tr(
+                        "1 call was made after this file was written. Nothing is missing: it goes in the next daily file, published between 01:00 and 02:00 UTC.",
+                      )
+                    : tr(
+                        "{newer} calls were made after this file was written. Nothing is missing: they go in the next daily file, published between 01:00 and 02:00 UTC.",
+                        { newer: callsMade - latest.call_count },
+                      )}
                 </dd>
               ) : null}
             </div>
