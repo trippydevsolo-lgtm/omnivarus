@@ -41,10 +41,15 @@ import { Route as CallsBoardRouteImport } from './routes/calls_.board'
 import { Route as CallsFindsRouteImport } from './routes/calls_.finds'
 import { Route as CallsMethodRouteImport } from './routes/calls_.method'
 import { Route as CallsRecordRouteImport } from './routes/calls_.record'
+import { Route as ChangelogMethodRouteImport } from './routes/changelog_.method'
+import { Route as CommunityRoomsRouteImport } from './routes/community_.rooms'
+import { Route as DocsTopicRouteImport } from './routes/docs_.$topic'
 import { Route as FeedsCallsDotxmlRouteImport } from './routes/feeds.calls[.]xml'
 import { Route as FeedsChangelogDotxmlRouteImport } from './routes/feeds.changelog[.]xml'
 import { Route as QdayIndexRouteImport } from './routes/qday.index'
 import { Route as QdayLeaderboardRouteImport } from './routes/qday.leaderboard'
+import { Route as RoadmapIdeasRouteImport } from './routes/roadmap_.ideas'
+import { Route as RoadmapRequestsRouteImport } from './routes/roadmap_.requests'
 import { Route as SectorNameRouteImport } from './routes/sector.$name'
 import { Route as ApiPublicCallsDotjsonRouteImport } from './routes/api.public.calls[.]json'
 import { Route as ApiPublicInboundEmailRouteImport } from './routes/api.public.inbound-email'
@@ -55,6 +60,7 @@ import { Route as ApiPublicV1IndexRouteImport } from './routes/api.public.v1.ind
 import { Route as ApiPublicV1CallsRouteImport } from './routes/api.public.v1.calls'
 import { Route as ApiPublicV1SignalsRouteImport } from './routes/api.public.v1.signals'
 import { Route as ApiWorkflowsWorkflowIdStepsRouteImport } from './routes/api/workflows/$workflowId/steps'
+import { Route as RepoOwnerNameTabRouteImport } from './routes/repo.$owner.$name_.$tab'
 import { Route as ApiPublicBadgeOwnerNameRouteImport } from './routes/api.public.badge.$owner.$name'
 import { Route as ApiPublicCardOwnerNameRouteImport } from './routes/api.public.card.$owner.$name'
 import { Route as ApiPublicEmbedOwnerNameRouteImport } from './routes/api.public.embed.$owner.$name'
@@ -223,6 +229,21 @@ const CallsRecordRoute = CallsRecordRouteImport.update({
   path: '/calls/record',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChangelogMethodRoute = ChangelogMethodRouteImport.update({
+  id: '/changelog_/method',
+  path: '/changelog/method',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CommunityRoomsRoute = CommunityRoomsRouteImport.update({
+  id: '/community_/rooms',
+  path: '/community/rooms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsTopicRoute = DocsTopicRouteImport.update({
+  id: '/docs_/$topic',
+  path: '/docs/$topic',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FeedsCallsDotxmlRoute = FeedsCallsDotxmlRouteImport.update({
   id: '/feeds/calls.xml',
   path: '/feeds/calls.xml',
@@ -241,6 +262,16 @@ const QdayIndexRoute = QdayIndexRouteImport.update({
 const QdayLeaderboardRoute = QdayLeaderboardRouteImport.update({
   id: '/qday/leaderboard',
   path: '/qday/leaderboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoadmapIdeasRoute = RoadmapIdeasRouteImport.update({
+  id: '/roadmap_/ideas',
+  path: '/roadmap/ideas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoadmapRequestsRoute = RoadmapRequestsRouteImport.update({
+  id: '/roadmap_/requests',
+  path: '/roadmap/requests',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SectorNameRoute = SectorNameRouteImport.update({
@@ -294,6 +325,11 @@ const ApiWorkflowsWorkflowIdStepsRoute =
     path: '/api/workflows/$workflowId/steps',
     getParentRoute: () => rootRouteImport,
   } as any)
+const RepoOwnerNameTabRoute = RepoOwnerNameTabRouteImport.update({
+  id: '/repo/$owner/$name_/$tab',
+  path: '/repo/$owner/$name/$tab',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicBadgeOwnerNameRoute = ApiPublicBadgeOwnerNameRouteImport.update({
   id: '/api/public/badge/$owner/$name',
   path: '/api/public/badge/$owner/$name',
@@ -360,9 +396,14 @@ export interface FileRoutesByFullPath {
   '/calls/finds': typeof CallsFindsRoute
   '/calls/method': typeof CallsMethodRoute
   '/calls/record': typeof CallsRecordRoute
+  '/changelog/method': typeof ChangelogMethodRoute
+  '/community/rooms': typeof CommunityRoomsRoute
+  '/docs/$topic': typeof DocsTopicRoute
   '/feeds/calls.xml': typeof FeedsCallsDotxmlRoute
   '/feeds/changelog.xml': typeof FeedsChangelogDotxmlRoute
   '/qday/leaderboard': typeof QdayLeaderboardRoute
+  '/roadmap/ideas': typeof RoadmapIdeasRoute
+  '/roadmap/requests': typeof RoadmapRequestsRoute
   '/sector/$name': typeof SectorNameRoute
   '/qday/': typeof QdayIndexRoute
   '/api/public/calls.json': typeof ApiPublicCallsDotjsonRoute
@@ -373,6 +414,7 @@ export interface FileRoutesByFullPath {
   '/api/public/v1/calls': typeof ApiPublicV1CallsRoute
   '/api/public/v1/signals': typeof ApiPublicV1SignalsRoute
   '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
+  '/repo/$owner/$name/$tab': typeof RepoOwnerNameTabRoute
   '/api/public/v1/': typeof ApiPublicV1IndexRoute
   '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
   '/api/public/card/$owner/$name': typeof ApiPublicCardOwnerNameRoute
@@ -414,9 +456,14 @@ export interface FileRoutesByTo {
   '/calls/finds': typeof CallsFindsRoute
   '/calls/method': typeof CallsMethodRoute
   '/calls/record': typeof CallsRecordRoute
+  '/changelog/method': typeof ChangelogMethodRoute
+  '/community/rooms': typeof CommunityRoomsRoute
+  '/docs/$topic': typeof DocsTopicRoute
   '/feeds/calls.xml': typeof FeedsCallsDotxmlRoute
   '/feeds/changelog.xml': typeof FeedsChangelogDotxmlRoute
   '/qday/leaderboard': typeof QdayLeaderboardRoute
+  '/roadmap/ideas': typeof RoadmapIdeasRoute
+  '/roadmap/requests': typeof RoadmapRequestsRoute
   '/sector/$name': typeof SectorNameRoute
   '/qday': typeof QdayIndexRoute
   '/api/public/calls.json': typeof ApiPublicCallsDotjsonRoute
@@ -427,6 +474,7 @@ export interface FileRoutesByTo {
   '/api/public/v1/calls': typeof ApiPublicV1CallsRoute
   '/api/public/v1/signals': typeof ApiPublicV1SignalsRoute
   '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
+  '/repo/$owner/$name/$tab': typeof RepoOwnerNameTabRoute
   '/api/public/v1': typeof ApiPublicV1IndexRoute
   '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
   '/api/public/card/$owner/$name': typeof ApiPublicCardOwnerNameRoute
@@ -469,9 +517,14 @@ export interface FileRoutesById {
   '/calls_/finds': typeof CallsFindsRoute
   '/calls_/method': typeof CallsMethodRoute
   '/calls_/record': typeof CallsRecordRoute
+  '/changelog_/method': typeof ChangelogMethodRoute
+  '/community_/rooms': typeof CommunityRoomsRoute
+  '/docs_/$topic': typeof DocsTopicRoute
   '/feeds/calls.xml': typeof FeedsCallsDotxmlRoute
   '/feeds/changelog.xml': typeof FeedsChangelogDotxmlRoute
   '/qday/leaderboard': typeof QdayLeaderboardRoute
+  '/roadmap_/ideas': typeof RoadmapIdeasRoute
+  '/roadmap_/requests': typeof RoadmapRequestsRoute
   '/sector/$name': typeof SectorNameRoute
   '/qday/': typeof QdayIndexRoute
   '/api/public/calls.json': typeof ApiPublicCallsDotjsonRoute
@@ -482,6 +535,7 @@ export interface FileRoutesById {
   '/api/public/v1/calls': typeof ApiPublicV1CallsRoute
   '/api/public/v1/signals': typeof ApiPublicV1SignalsRoute
   '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
+  '/repo/$owner/$name_/$tab': typeof RepoOwnerNameTabRoute
   '/api/public/v1/': typeof ApiPublicV1IndexRoute
   '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
   '/api/public/card/$owner/$name': typeof ApiPublicCardOwnerNameRoute
@@ -525,9 +579,14 @@ export interface FileRouteTypes {
     | '/calls/finds'
     | '/calls/method'
     | '/calls/record'
+    | '/changelog/method'
+    | '/community/rooms'
+    | '/docs/$topic'
     | '/feeds/calls.xml'
     | '/feeds/changelog.xml'
     | '/qday/leaderboard'
+    | '/roadmap/ideas'
+    | '/roadmap/requests'
     | '/sector/$name'
     | '/qday/'
     | '/api/public/calls.json'
@@ -538,6 +597,7 @@ export interface FileRouteTypes {
     | '/api/public/v1/calls'
     | '/api/public/v1/signals'
     | '/api/workflows/$workflowId/steps'
+    | '/repo/$owner/$name/$tab'
     | '/api/public/v1/'
     | '/api/public/badge/$owner/$name'
     | '/api/public/card/$owner/$name'
@@ -579,9 +639,14 @@ export interface FileRouteTypes {
     | '/calls/finds'
     | '/calls/method'
     | '/calls/record'
+    | '/changelog/method'
+    | '/community/rooms'
+    | '/docs/$topic'
     | '/feeds/calls.xml'
     | '/feeds/changelog.xml'
     | '/qday/leaderboard'
+    | '/roadmap/ideas'
+    | '/roadmap/requests'
     | '/sector/$name'
     | '/qday'
     | '/api/public/calls.json'
@@ -592,6 +657,7 @@ export interface FileRouteTypes {
     | '/api/public/v1/calls'
     | '/api/public/v1/signals'
     | '/api/workflows/$workflowId/steps'
+    | '/repo/$owner/$name/$tab'
     | '/api/public/v1'
     | '/api/public/badge/$owner/$name'
     | '/api/public/card/$owner/$name'
@@ -633,9 +699,14 @@ export interface FileRouteTypes {
     | '/calls_/finds'
     | '/calls_/method'
     | '/calls_/record'
+    | '/changelog_/method'
+    | '/community_/rooms'
+    | '/docs_/$topic'
     | '/feeds/calls.xml'
     | '/feeds/changelog.xml'
     | '/qday/leaderboard'
+    | '/roadmap_/ideas'
+    | '/roadmap_/requests'
     | '/sector/$name'
     | '/qday/'
     | '/api/public/calls.json'
@@ -646,6 +717,7 @@ export interface FileRouteTypes {
     | '/api/public/v1/calls'
     | '/api/public/v1/signals'
     | '/api/workflows/$workflowId/steps'
+    | '/repo/$owner/$name_/$tab'
     | '/api/public/v1/'
     | '/api/public/badge/$owner/$name'
     | '/api/public/card/$owner/$name'
@@ -688,9 +760,14 @@ export interface RootRouteChildren {
   CallsFindsRoute: typeof CallsFindsRoute
   CallsMethodRoute: typeof CallsMethodRoute
   CallsRecordRoute: typeof CallsRecordRoute
+  ChangelogMethodRoute: typeof ChangelogMethodRoute
+  CommunityRoomsRoute: typeof CommunityRoomsRoute
+  DocsTopicRoute: typeof DocsTopicRoute
   FeedsCallsDotxmlRoute: typeof FeedsCallsDotxmlRoute
   FeedsChangelogDotxmlRoute: typeof FeedsChangelogDotxmlRoute
   QdayLeaderboardRoute: typeof QdayLeaderboardRoute
+  RoadmapIdeasRoute: typeof RoadmapIdeasRoute
+  RoadmapRequestsRoute: typeof RoadmapRequestsRoute
   SectorNameRoute: typeof SectorNameRoute
   QdayIndexRoute: typeof QdayIndexRoute
   ApiPublicCallsDotjsonRoute: typeof ApiPublicCallsDotjsonRoute
@@ -701,6 +778,7 @@ export interface RootRouteChildren {
   ApiPublicV1CallsRoute: typeof ApiPublicV1CallsRoute
   ApiPublicV1SignalsRoute: typeof ApiPublicV1SignalsRoute
   ApiWorkflowsWorkflowIdStepsRoute: typeof ApiWorkflowsWorkflowIdStepsRoute
+  RepoOwnerNameTabRoute: typeof RepoOwnerNameTabRoute
   ApiPublicV1IndexRoute: typeof ApiPublicV1IndexRoute
   ApiPublicBadgeOwnerNameRoute: typeof ApiPublicBadgeOwnerNameRoute
   ApiPublicCardOwnerNameRoute: typeof ApiPublicCardOwnerNameRoute
@@ -936,6 +1014,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CallsRecordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/changelog_/method': {
+      id: '/changelog_/method'
+      path: '/changelog/method'
+      fullPath: '/changelog/method'
+      preLoaderRoute: typeof ChangelogMethodRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/community_/rooms': {
+      id: '/community_/rooms'
+      path: '/community/rooms'
+      fullPath: '/community/rooms'
+      preLoaderRoute: typeof CommunityRoomsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs_/$topic': {
+      id: '/docs_/$topic'
+      path: '/docs/$topic'
+      fullPath: '/docs/$topic'
+      preLoaderRoute: typeof DocsTopicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/feeds/calls.xml': {
       id: '/feeds/calls.xml'
       path: '/feeds/calls.xml'
@@ -962,6 +1061,20 @@ declare module '@tanstack/react-router' {
       path: '/qday/leaderboard'
       fullPath: '/qday/leaderboard'
       preLoaderRoute: typeof QdayLeaderboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roadmap_/ideas': {
+      id: '/roadmap_/ideas'
+      path: '/roadmap/ideas'
+      fullPath: '/roadmap/ideas'
+      preLoaderRoute: typeof RoadmapIdeasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roadmap_/requests': {
+      id: '/roadmap_/requests'
+      path: '/roadmap/requests'
+      fullPath: '/roadmap/requests'
+      preLoaderRoute: typeof RoadmapRequestsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sector/$name': {
@@ -1032,6 +1145,13 @@ declare module '@tanstack/react-router' {
       path: '/api/workflows/$workflowId/steps'
       fullPath: '/api/workflows/$workflowId/steps'
       preLoaderRoute: typeof ApiWorkflowsWorkflowIdStepsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/repo/$owner/$name_/$tab': {
+      id: '/repo/$owner/$name_/$tab'
+      path: '/repo/$owner/$name/$tab'
+      fullPath: '/repo/$owner/$name/$tab'
+      preLoaderRoute: typeof RepoOwnerNameTabRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/badge/$owner/$name': {
@@ -1112,9 +1232,14 @@ const rootRouteChildren: RootRouteChildren = {
   CallsFindsRoute: CallsFindsRoute,
   CallsMethodRoute: CallsMethodRoute,
   CallsRecordRoute: CallsRecordRoute,
+  ChangelogMethodRoute: ChangelogMethodRoute,
+  CommunityRoomsRoute: CommunityRoomsRoute,
+  DocsTopicRoute: DocsTopicRoute,
   FeedsCallsDotxmlRoute: FeedsCallsDotxmlRoute,
   FeedsChangelogDotxmlRoute: FeedsChangelogDotxmlRoute,
   QdayLeaderboardRoute: QdayLeaderboardRoute,
+  RoadmapIdeasRoute: RoadmapIdeasRoute,
+  RoadmapRequestsRoute: RoadmapRequestsRoute,
   SectorNameRoute: SectorNameRoute,
   QdayIndexRoute: QdayIndexRoute,
   ApiPublicCallsDotjsonRoute: ApiPublicCallsDotjsonRoute,
@@ -1125,6 +1250,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicV1CallsRoute: ApiPublicV1CallsRoute,
   ApiPublicV1SignalsRoute: ApiPublicV1SignalsRoute,
   ApiWorkflowsWorkflowIdStepsRoute: ApiWorkflowsWorkflowIdStepsRoute,
+  RepoOwnerNameTabRoute: RepoOwnerNameTabRoute,
   ApiPublicV1IndexRoute: ApiPublicV1IndexRoute,
   ApiPublicBadgeOwnerNameRoute: ApiPublicBadgeOwnerNameRoute,
   ApiPublicCardOwnerNameRoute: ApiPublicCardOwnerNameRoute,

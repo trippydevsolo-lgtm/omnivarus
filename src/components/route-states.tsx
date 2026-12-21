@@ -1,6 +1,7 @@
 // Shared page states: the error panel with a real retry, the skeleton shown while a page loads,
 // and the slim progress bar at the top of the screen during navigation.
 import { Link, useRouter, useRouterState } from "@tanstack/react-router";
+import { docsTo } from "@/lib/docs-topics";
 import { RotateCw, WifiOff } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 
@@ -67,7 +68,7 @@ export function RouteError({ children, reset }: { children: ReactNode; reset?: (
           <Link to="/" className="btn-line">
             {tr("Go home")}
           </Link>
-          <Link to="/docs" hash="limitations" className="btn-ghost">
+          <Link {...docsTo("limitations")} className="btn-ghost">
             {tr("Known limits")}
           </Link>
         </div>

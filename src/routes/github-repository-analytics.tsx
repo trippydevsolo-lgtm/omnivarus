@@ -1,4 +1,5 @@
 import { msg } from "@/i18n/messages";
+import { docsTo } from "@/lib/docs-topics";
 import { Rich } from "@/i18n/rich";
 import { useT } from "@/i18n";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -34,7 +35,7 @@ const SECTIONS: { heading: string; body: ReactNode[] }[] = [
         text={msg(
           "Every number about growth comes from those stored readings. The star chart on a dossier draws only readings that were actually taken; a stretch with no readings is hatched, never filled in. See <0>Snapshots</0> in the Method.",
         )}
-        parts={[<Link to="/docs" hash="snapshots" className={A} />]}
+        parts={[<Link {...docsTo("snapshots")} className={A} />]}
       />,
     ],
   },
@@ -47,8 +48,8 @@ const SECTIONS: { heading: string; body: ReactNode[] }[] = [
           'Until such a reading exists, the window is not measured. A ≈ prefix marks an estimate from the repository\'s lifetime star rate; it is not observed growth and the measured value replaces it automatically. A value still building reads "warming up", never 0. See <0>Velocity</0> and <1>Warming up and ≈ estimates</1> .',
         )}
         parts={[
-          <Link to="/docs" hash="velocity" className={A} />,
-          <Link to="/docs" hash="warming" className={A} />,
+          <Link {...docsTo("velocity")} className={A} />,
+          <Link {...docsTo("warming")} className={A} />,
         ]}
       />,
     ],
@@ -61,7 +62,7 @@ const SECTIONS: { heading: string; body: ReactNode[] }[] = [
         text={msg(
           "Labels follow fixed rules. Breakout needs the measured windows alone to add up to 25 or more; estimates count for nothing there. Climbing is momentum of 5 or more, Steady is below 5, and Cooling is a measured 24-hour window in which stars went down. See <0>Signal labels</0> .",
         )}
-        parts={[<Link to="/docs" hash="labels" className={A} />]}
+        parts={[<Link {...docsTo("labels")} className={A} />]}
       />,
     ],
   },
@@ -92,7 +93,7 @@ const SECTIONS: { heading: string; body: ReactNode[] }[] = [
           "Signals are statistical readings, not advice, and the security panels and scans are first-pass readings, not security audits. See <0>Limitations</0> and the <1>Disclaimer</1> .",
         )}
         parts={[
-          <Link to="/docs" hash="limitations" className={A} />,
+          <Link {...docsTo("limitations")} className={A} />,
           <Link to="/disclaimer" className={A} />,
         ]}
       />,

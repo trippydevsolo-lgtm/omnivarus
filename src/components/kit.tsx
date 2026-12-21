@@ -1,5 +1,6 @@
 // The shared building blocks every page uses: tiles, panels, tables, states, breadcrumbs.
 import { Link } from "@tanstack/react-router";
+import { docsTo } from "@/lib/docs-topics";
 import { ChevronRight, CircleHelp } from "lucide-react";
 import { Children, type ReactNode } from "react";
 
@@ -32,8 +33,7 @@ export function InfoTip({ term, className }: { term: GlossaryKey; className?: st
         <p className="label-mono text-signal">{tr(g.title)}</p>
         <p className="mt-2 leading-relaxed text-popover-foreground">{tr(g.body)}</p>
         <Link
-          to="/docs"
-          hash={g.anchor}
+          {...docsTo(g.anchor)}
           className="label-mono mt-3 inline-block text-foreground underline underline-offset-4 hover:text-signal"
         >
           {tr("Read the method")}
@@ -106,8 +106,7 @@ export function DocsLink({
   const tr = useT();
   return (
     <Link
-      to="/docs"
-      hash={to}
+      {...docsTo(to)}
       className={cn(
         "label-mono inline-flex min-h-6 items-center text-muted-foreground underline underline-offset-4 hover:text-signal",
         className,

@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { docsTo } from "@/lib/docs-topics";
 import { ArrowUpRight, Languages } from "lucide-react";
 import { useState } from "react";
 
@@ -106,8 +107,7 @@ export function TranslateControl({
         )}
         {compact ? null : (
           <Link
-            to="/docs"
-            hash="translate"
+            {...docsTo("translate")}
             className="label-mono text-muted-foreground underline underline-offset-4 hover:text-foreground"
           >
             {tr("How this works / where the text goes")}

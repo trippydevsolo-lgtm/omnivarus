@@ -1,6 +1,7 @@
 // /calls/method: the fixed rules for a call and a hit, and the early evidence gathered while
 // scores warm up.
 import { useSuspenseQuery } from "@tanstack/react-query";
+import { docsTo } from "@/lib/docs-topics";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
@@ -88,8 +89,7 @@ function Method() {
               ))}
             </ol>
             <Link
-              to="/docs"
-              hash="early-signal"
+              {...docsTo("early-signal")}
               className="label-mono mt-4 inline-flex items-center gap-1.5 text-foreground underline underline-offset-4 hover:text-signal"
             >
               {tr("Read the full method")} <ArrowUpRight className="size-3.5" aria-hidden="true" />

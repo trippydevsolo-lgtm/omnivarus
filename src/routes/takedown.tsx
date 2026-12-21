@@ -1,4 +1,5 @@
 import { Rich } from "@/i18n/rich";
+import { docsTo } from "@/lib/docs-topics";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { LEGAL_EMAIL, LegalPage, legalHead } from "@/components/legal";
@@ -44,7 +45,7 @@ function Takedown() {
               text={msg(
                 "Malware flags and Needs review notices are never removed for payment or on request alone. A flag is cleared when a recheck no longer matches, or when the rule that matched was wrong; the <0>Method page</0> says what each check looks at.",
               )}
-              parts={[<Link to="/docs" hash="malware-guard" className={A} />]}
+              parts={[<Link {...docsTo("malware-guard")} className={A} />]}
             />,
           ],
         },

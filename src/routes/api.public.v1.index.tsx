@@ -1,3 +1,4 @@
+import { docsHref } from "@/lib/docs-topics";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { SITE_ORIGIN } from "@/lib/feeds";
@@ -11,7 +12,7 @@ export const Route = createFileRoute("/api/public/v1/")({
         Response.json(
           {
             v: API_VERSION,
-            docs: `${SITE_ORIGIN}/docs#api`,
+            docs: `${SITE_ORIGIN}${docsHref("api")}`,
             endpoints: {
               repo: `${SITE_ORIGIN}/api/public/v1/repos/{owner}/{name}`,
               signals: `${SITE_ORIGIN}/api/public/v1/signals?sort=${API_SORTS.join("|")}&limit=1..${API_LIMIT_MAX}&sector={name}`,

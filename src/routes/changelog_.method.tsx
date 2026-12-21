@@ -1,0 +1,21 @@
+import { createFileRoute } from "@tanstack/react-router";
+
+import { ChangelogPage } from "@/components/changelog-page";
+
+const DESCRIPTION =
+  "Every dated change to how Omnivarus scores, labels and filters repos, and to its data sources.";
+
+// /changelog/method: the dated changes to scoring rules, thresholds and data sources.
+export const Route = createFileRoute("/changelog_/method")({
+  head: () => ({
+    meta: [
+      { title: "Method changes — Changelog — Omnivarus" },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: "Method changes — Omnivarus" },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
+  component: () => <ChangelogPage tab="method" />,
+});

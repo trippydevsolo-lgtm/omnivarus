@@ -1,4 +1,5 @@
 import { SHORTCUT_LIST } from "@/lib/shortcuts";
+import { docsTo } from "@/lib/docs-topics";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronDown, CircleHelp } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
@@ -77,8 +78,7 @@ function Answer({
       <div id={id} hidden={!open} className="pb-4">
         <p className="leading-relaxed text-muted-foreground">{tr(r.body)}</p>
         <Link
-          to="/docs"
-          hash={r.anchor}
+          {...docsTo(r.anchor)}
           onClick={onLeave}
           className="label-mono mt-2 inline-block text-signal underline-offset-4 hover:underline"
         >
@@ -176,8 +176,7 @@ export function HelpHelper() {
               </p>
               <p className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
                 <Link
-                  to="/docs"
-                  hash="faq"
+                  {...docsTo("faq")}
                   onClick={close}
                   className="text-signal underline-offset-4 hover:underline"
                 >
