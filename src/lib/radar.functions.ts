@@ -3,7 +3,7 @@ import { CALLS_CACHE_MS, NotCached, pageCache } from "./memo-cache";
 import { z } from "zod";
 
 import { hitRecord } from "./early";
-import { loadCalls, runSignals } from "./early.server";
+import { loadCallBoard, loadCalls, runSignals } from "./early.server";
 import { loadBuilder } from "./builders.server";
 import { rankAuthors, type AuthorRepoRow } from "./builders";
 import { LIST_COLS, SEED_STEPS, loadRepo, publicDb, runSweep, withSparks } from "./radar.server";
@@ -301,6 +301,30 @@ export const sweepRadar = createServerFn({ method: "POST" }).handler(async () =>
 export const getCalls = createServerFn({ method: "GET" }).handler(async () =>
   pageCache.get("calls", () => loadCalls(), CALLS_CACHE_MS),
 );
+
+export const boardInput = z.object({
+  page: z.number().int().min(1).max(2000).default(1),
+  sector: z.string().max(40).default(""),
+  /** Part of a repo name: letters, digits and . _ - / only, so it can't change the query. */
+  q: z
+    .string()
+    .max(80)
+    .regex(/^[A-Za-z0-9._/-]*$/)
+    .default(""),
+  view: z.enum(["all", "near", "over"]).default("all"),
+});
+
+/** The Call board: every repo past warm-up, by Early Signal, 25 a page. Same 2-minute cache. */
+export const getCallBoard = createServerFn({ method: "GET" })
+  .inputValidator((d) => boardInput.parse(d ?? {}))
+  .handler(async ({ data }) => {
+    try {
+      return await pageCache.get(`board:${JSON.stringify(data)}`, () => loadCallBoard(data));
+    } catch (e) {
+      if (!(e instanceof NotCached)) console.error(e);
+      return { rows: [], total: 0, page: data.page, size: 25, failed: true as const };
+    }
+  });
 
 export type Author = {
   owner: string;

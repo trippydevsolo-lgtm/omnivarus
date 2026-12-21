@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-21",
+    title: msg("Called it, rebuilt: receipts and the Call board"),
+    body: msg(
+      "Each call now shows as a receipt with the stars at call, the stars now and how far it has come toward the 7-day target, which is progress, not a grade. A new Call board lists every repo past warm-up by Early Signal, 25 a page, with Next, Previous and Go to page, sector and name filters, and what each repo still needs to be called. A repo that was already called shows its call instead of appearing as a candidate. A new tile shows when the next result is due, and a bar of section links stays at the top while you scroll. The count of repos with a score now leaves out flagged and adult-content repos, like the board. The call rules are unchanged.",
+    ),
+  },
+  {
+    date: "2026-12-21",
     title: msg("Polish and speed pass"),
     body: msg(
       "The home page reuses its opening numbers for 90 seconds instead of 20, and loads a smaller heading font and the open-source section only when you get near it. The Screener's first HTML holds 10 rows per layout, and once the page runs it keeps only the layout on your screen. The Calls page no longer shows a first-call date that has passed: it lists the repos closest to qualifying, with their score and how long until they have 7 days of readings. On phones, the back-to-top button shows only while you scroll up, messages sit above the tab bar, and the Watchlist no longer jumps while loading. Small standalone links have a larger tap area. Scores, signals and rankings are unchanged.",

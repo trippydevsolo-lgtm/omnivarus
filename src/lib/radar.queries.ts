@@ -4,6 +4,7 @@ import { queryOptions } from "@tanstack/react-query";
 import {
   getAuthor,
   getAuthors,
+  getCallBoard,
   getCalls,
   getOverview,
   getRepo,
@@ -91,6 +92,18 @@ export const callsQuery = queryOptions({
   queryFn: () => getCalls(),
   staleTime: 60_000,
 });
+
+export const callBoardQuery = (input: {
+  page: number;
+  sector: string;
+  q: string;
+  view: "all" | "near" | "over";
+}) =>
+  queryOptions({
+    queryKey: ["radar", "call-board", input],
+    queryFn: () => getCallBoard({ data: input }),
+    staleTime: 60_000,
+  });
 
 export const buildersQuery = queryOptions({
   queryKey: ["radar", "builders"],

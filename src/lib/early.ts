@@ -416,3 +416,37 @@ export function firstCallDay(firstReading: string | null): string | null {
     { day: "numeric", month: "short", timeZone: "UTC" },
   );
 }
+
+/** Where a scored repo stands against the call rules, for the Call board. Pure, so it's tested. */
+export type BoardStatus =
+  | { kind: "called"; at: string; again: string }
+  | { kind: "over" }
+  | { kind: "conf"; need: number }
+  | { kind: "score"; need: number };
+
+const NO_REPEAT_DAYS = 30;
+
+export function boardStatus(
+  repo: { early_score: number | null; early_conf: number | null },
+  lastCallAt: string | null,
+  now: number,
+): BoardStatus {
+  if (lastCallAt) {
+    const again = new Date(lastCallAt).getTime() + NO_REPEAT_DAYS * 86_400_000;
+    if (again > now)
+      return { kind: "called", at: lastCallAt, again: new Date(again).toISOString() };
+  }
+  const score = repo.early_score ?? 0;
+  const conf = repo.early_conf ?? 0;
+  if (score < CALL_THRESHOLD) return { kind: "score", need: CALL_THRESHOLD - score };
+  if (conf < CALL_MIN_CONFIDENCE) return { kind: "conf", need: CALL_MIN_CONFIDENCE - conf };
+  return { kind: "over" };
+}
+
+/** Progress of a call that isn't graded yet: stars now against stars at call, and the share of the
+ * 7-day target reached so far (0–1, capped). Never a grade: only the 7- and 30-day readings grade. */
+export function callProgress(atCall: number, now: number | null, needed: number) {
+  if (now === null || atCall <= 0) return null;
+  const change = (now - atCall) / atCall;
+  return { change, toTarget: Math.max(0, Math.min(1, change / needed)) };
+}

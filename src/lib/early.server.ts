@@ -568,19 +568,10 @@ const CALL_COLS =
 /** The public track record, plus what there is to show while scores warm up. */
 export async function loadCalls() {
   const db = publicDb();
-  const [calls, first, close, evidence, discovered, scored, ledger, nearest] = await Promise.all([
+  // The top of the ranking now lives on the Call board (loadCallBoard), one page at a time.
+  const [calls, first, evidence, discovered, scored, ledger, nearest] = await Promise.all([
     db.from("calls").select(CALL_COLS).order("called_at", { ascending: false }).limit(200),
     db.from("repo_snapshots").select("taken_at").order("taken_at", { ascending: true }).limit(1),
-    db
-      .from("repos")
-      .select(LIST_COLS)
-      .eq("flagged", false)
-      .not("full_name", "imatch", ADULT_FILTER.name)
-      .or(ADULT_FILTER.description)
-      .not("topics", "ov", ADULT_FILTER.topics)
-      .gte("early_days", 7)
-      .order("early_score", { ascending: false, nullsFirst: false })
-      .limit(8),
     db
       .from("repos")
       .select(`${LIST_COLS}, ext`)
@@ -604,6 +595,11 @@ export async function loadCalls() {
     db
       .from("repos")
       .select("id", { count: "exact", head: true })
+      // Same filters as the Call board, so the two counts always agree.
+      .eq("flagged", false)
+      .not("full_name", "imatch", ADULT_FILTER.name)
+      .or(ADULT_FILTER.description)
+      .not("topics", "ov", ADULT_FILTER.topics)
       .gte("early_days", 7)
       .not("early_score", "is", null),
     loadLedgerRows(),
@@ -631,14 +627,57 @@ export async function loadCalls() {
         ((a.ext?.hn?.points ?? 0) + 100 * (a.ext?.notable?.count ?? 0)),
     )
     .slice(0, 8);
+  // Stars right now for each called repo, so an ungraded call can show how it's doing so far.
+  const callRows = calls.data ?? [];
+  const ids = [...new Set(callRows.map((c) => c.repo_id))];
+  const live = ids.length
+    ? await db.from("repos").select("id, stars").in("id", ids)
+    : { data: [] as { id: number; stars: number }[] };
+  const starsNow = new Map((live.data ?? []).map((r) => [r.id, r.stars]));
   return {
-    calls: calls.data ?? [],
+    calls: callRows.map((c) => ({ ...c, stars_now: starsNow.get(c.repo_id) ?? null })),
     since: first.data?.[0]?.taken_at ?? null,
     scored: scored.count ?? 0,
-    close: await withSparks(close.data ?? []),
     evidence: withEvidence,
     discovered: await withSparks(discovered.data ?? []),
     nearest: nearest.data ?? [],
     ledger,
   };
+}
+
+export const BOARD_SIZE = 25;
+export type BoardView = "all" | "near" | "over";
+export type BoardInput = { page: number; sector: string; q: string; view: BoardView };
+
+/** Every repo past warm-up, ranked by Early Signal: the full Call board, one page at a time. */
+export async function loadCallBoard(input: BoardInput) {
+  const db = publicDb();
+  const size = BOARD_SIZE;
+  let q = db
+    .from("repos")
+    .select(LIST_COLS, { count: "exact" })
+    .eq("flagged", false)
+    .not("full_name", "imatch", ADULT_FILTER.name)
+    .or(ADULT_FILTER.description)
+    .not("topics", "ov", ADULT_FILTER.topics)
+    .gte("early_days", 7)
+    .not("early_score", "is", null);
+  if (input.sector) q = q.eq("sector", input.sector);
+  if (input.q) q = q.ilike("full_name", `%${input.q.replace(/[%_\\]/g, (m) => `\\${m}`)}%`);
+  if (input.view === "near") q = q.gte("early_score", CALL_THRESHOLD - 10);
+  if (input.view === "over") q = q.gte("early_score", CALL_THRESHOLD);
+  const page = Math.min(2000, Math.max(1, input.page));
+  const from = (page - 1) * size;
+  const res = await q
+    .order("early_score", { ascending: false, nullsFirst: false })
+    .order("early_conf", { ascending: false, nullsFirst: false })
+    .order("stars", { ascending: false })
+    .order("id")
+    .range(from, from + size - 1);
+  if (res.error) {
+    // Asking past the last page returns an error from PostgREST: answer with an empty page.
+    if (res.error.code === "PGRST103") return { rows: [], total: 0, page, size };
+    throw new Error("Call board unavailable");
+  }
+  return { rows: res.data ?? [], total: res.count ?? 0, page, size };
 }

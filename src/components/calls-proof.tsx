@@ -63,7 +63,7 @@ export function CallsProof({ rows }: { rows: Row[] }) {
     <Panel
       id="proof"
       level={2}
-      className="mt-12"
+      className="mt-16 scroll-mt-32"
       title={tr("Tamper-proof record")}
       info="fingerprint"
     >
