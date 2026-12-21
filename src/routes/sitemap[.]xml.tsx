@@ -38,17 +38,26 @@ export const Route = createFileRoute("/sitemap.xml")({
     handlers: {
       GET: async ({ request }) => {
         const origin = originOf(request);
-        const { data } = await publicDb()
-          .from("repos")
-          .select("full_name, fetched_at")
-          .eq("flagged", false)
-          .not("full_name", "imatch", ADULT_FILTER.name)
-          .or(ADULT_FILTER.description)
-          .not("topics", "ov", ADULT_FILTER.topics)
-          .order("momentum", { ascending: false })
-          .limit(2000);
+        const db = publicDb();
+        const [{ data }, { count: calls }] = await Promise.all([
+          db
+            .from("repos")
+            .select("full_name, fetched_at")
+            .eq("flagged", false)
+            .not("full_name", "imatch", ADULT_FILTER.name)
+            .or(ADULT_FILTER.description)
+            .not("topics", "ov", ADULT_FILTER.topics)
+            .order("momentum", { ascending: false })
+            .limit(2000),
+          db.from("calls").select("id", { count: "exact", head: true }),
+        ]);
         const urls = [
           ...PAGES.map((p) => ({ loc: `${origin}${p}`, lastmod: null as string | null })),
+          // Each Call's receipt page, /calls/1 onward.
+          ...Array.from({ length: Math.min(calls ?? 0, 5000) }, (_, i) => ({
+            loc: `${origin}/calls/${i + 1}`,
+            lastmod: null as string | null,
+          })),
           ...SECTOR_NAMES.map((s) => ({
             loc: `${origin}/sector/${encodeURIComponent(s)}`,
             lastmod: null,

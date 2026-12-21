@@ -36,6 +36,7 @@ import { Route as WatchlistRouteImport } from './routes/watchlist'
 import { Route as AdminReportsRouteImport } from './routes/admin.reports'
 import { Route as AdminSiteRouteImport } from './routes/admin.site'
 import { Route as AuthorLoginRouteImport } from './routes/author.$login'
+import { Route as CallsNRouteImport } from './routes/calls_.$n'
 import { Route as FeedsCallsDotxmlRouteImport } from './routes/feeds.calls[.]xml'
 import { Route as FeedsChangelogDotxmlRouteImport } from './routes/feeds.changelog[.]xml'
 import { Route as QdayIndexRouteImport } from './routes/qday.index'
@@ -53,6 +54,7 @@ import { Route as ApiWorkflowsWorkflowIdStepsRouteImport } from './routes/api/wo
 import { Route as ApiPublicBadgeOwnerNameRouteImport } from './routes/api.public.badge.$owner.$name'
 import { Route as ApiPublicCardOwnerNameRouteImport } from './routes/api.public.card.$owner.$name'
 import { Route as ApiPublicEmbedOwnerNameRouteImport } from './routes/api.public.embed.$owner.$name'
+import { Route as ApiPublicOgCallNRouteImport } from './routes/api.public.og.call.$n'
 import { Route as ApiPublicOgRepoOwnerNameRouteImport } from './routes/api.public.og.repo.$owner.$name'
 import { Route as ApiPublicV1ReposOwnerNameRouteImport } from './routes/api.public.v1.repos.$owner.$name'
 
@@ -192,6 +194,11 @@ const AuthorLoginRoute = AuthorLoginRouteImport.update({
   path: '/author/$login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CallsNRoute = CallsNRouteImport.update({
+  id: '/calls_/$n',
+  path: '/calls/$n',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FeedsCallsDotxmlRoute = FeedsCallsDotxmlRouteImport.update({
   id: '/feeds/calls.xml',
   path: '/feeds/calls.xml',
@@ -278,6 +285,11 @@ const ApiPublicEmbedOwnerNameRoute = ApiPublicEmbedOwnerNameRouteImport.update({
   path: '/api/public/embed/$owner/$name',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicOgCallNRoute = ApiPublicOgCallNRouteImport.update({
+  id: '/api/public/og/call/$n',
+  path: '/api/public/og/call/$n',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicOgRepoOwnerNameRoute =
   ApiPublicOgRepoOwnerNameRouteImport.update({
     id: '/api/public/og/repo/$owner/$name',
@@ -319,6 +331,7 @@ export interface FileRoutesByFullPath {
   '/admin/reports': typeof AdminReportsRoute
   '/admin/site': typeof AdminSiteRoute
   '/author/$login': typeof AuthorLoginRoute
+  '/calls/$n': typeof CallsNRoute
   '/feeds/calls.xml': typeof FeedsCallsDotxmlRoute
   '/feeds/changelog.xml': typeof FeedsChangelogDotxmlRoute
   '/qday/leaderboard': typeof QdayLeaderboardRoute
@@ -336,6 +349,7 @@ export interface FileRoutesByFullPath {
   '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
   '/api/public/card/$owner/$name': typeof ApiPublicCardOwnerNameRoute
   '/api/public/embed/$owner/$name': typeof ApiPublicEmbedOwnerNameRoute
+  '/api/public/og/call/$n': typeof ApiPublicOgCallNRoute
   '/api/public/og/repo/$owner/$name': typeof ApiPublicOgRepoOwnerNameRoute
   '/api/public/v1/repos/$owner/$name': typeof ApiPublicV1ReposOwnerNameRoute
 }
@@ -367,6 +381,7 @@ export interface FileRoutesByTo {
   '/admin/reports': typeof AdminReportsRoute
   '/admin/site': typeof AdminSiteRoute
   '/author/$login': typeof AuthorLoginRoute
+  '/calls/$n': typeof CallsNRoute
   '/feeds/calls.xml': typeof FeedsCallsDotxmlRoute
   '/feeds/changelog.xml': typeof FeedsChangelogDotxmlRoute
   '/qday/leaderboard': typeof QdayLeaderboardRoute
@@ -384,6 +399,7 @@ export interface FileRoutesByTo {
   '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
   '/api/public/card/$owner/$name': typeof ApiPublicCardOwnerNameRoute
   '/api/public/embed/$owner/$name': typeof ApiPublicEmbedOwnerNameRoute
+  '/api/public/og/call/$n': typeof ApiPublicOgCallNRoute
   '/api/public/og/repo/$owner/$name': typeof ApiPublicOgRepoOwnerNameRoute
   '/api/public/v1/repos/$owner/$name': typeof ApiPublicV1ReposOwnerNameRoute
 }
@@ -416,6 +432,7 @@ export interface FileRoutesById {
   '/admin/reports': typeof AdminReportsRoute
   '/admin/site': typeof AdminSiteRoute
   '/author/$login': typeof AuthorLoginRoute
+  '/calls_/$n': typeof CallsNRoute
   '/feeds/calls.xml': typeof FeedsCallsDotxmlRoute
   '/feeds/changelog.xml': typeof FeedsChangelogDotxmlRoute
   '/qday/leaderboard': typeof QdayLeaderboardRoute
@@ -433,6 +450,7 @@ export interface FileRoutesById {
   '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
   '/api/public/card/$owner/$name': typeof ApiPublicCardOwnerNameRoute
   '/api/public/embed/$owner/$name': typeof ApiPublicEmbedOwnerNameRoute
+  '/api/public/og/call/$n': typeof ApiPublicOgCallNRoute
   '/api/public/og/repo/$owner/$name': typeof ApiPublicOgRepoOwnerNameRoute
   '/api/public/v1/repos/$owner/$name': typeof ApiPublicV1ReposOwnerNameRoute
 }
@@ -466,6 +484,7 @@ export interface FileRouteTypes {
     | '/admin/reports'
     | '/admin/site'
     | '/author/$login'
+    | '/calls/$n'
     | '/feeds/calls.xml'
     | '/feeds/changelog.xml'
     | '/qday/leaderboard'
@@ -483,6 +502,7 @@ export interface FileRouteTypes {
     | '/api/public/badge/$owner/$name'
     | '/api/public/card/$owner/$name'
     | '/api/public/embed/$owner/$name'
+    | '/api/public/og/call/$n'
     | '/api/public/og/repo/$owner/$name'
     | '/api/public/v1/repos/$owner/$name'
   fileRoutesByTo: FileRoutesByTo
@@ -514,6 +534,7 @@ export interface FileRouteTypes {
     | '/admin/reports'
     | '/admin/site'
     | '/author/$login'
+    | '/calls/$n'
     | '/feeds/calls.xml'
     | '/feeds/changelog.xml'
     | '/qday/leaderboard'
@@ -531,6 +552,7 @@ export interface FileRouteTypes {
     | '/api/public/badge/$owner/$name'
     | '/api/public/card/$owner/$name'
     | '/api/public/embed/$owner/$name'
+    | '/api/public/og/call/$n'
     | '/api/public/og/repo/$owner/$name'
     | '/api/public/v1/repos/$owner/$name'
   id:
@@ -562,6 +584,7 @@ export interface FileRouteTypes {
     | '/admin/reports'
     | '/admin/site'
     | '/author/$login'
+    | '/calls_/$n'
     | '/feeds/calls.xml'
     | '/feeds/changelog.xml'
     | '/qday/leaderboard'
@@ -579,6 +602,7 @@ export interface FileRouteTypes {
     | '/api/public/badge/$owner/$name'
     | '/api/public/card/$owner/$name'
     | '/api/public/embed/$owner/$name'
+    | '/api/public/og/call/$n'
     | '/api/public/og/repo/$owner/$name'
     | '/api/public/v1/repos/$owner/$name'
   fileRoutesById: FileRoutesById
@@ -611,6 +635,7 @@ export interface RootRouteChildren {
   AdminReportsRoute: typeof AdminReportsRoute
   AdminSiteRoute: typeof AdminSiteRoute
   AuthorLoginRoute: typeof AuthorLoginRoute
+  CallsNRoute: typeof CallsNRoute
   FeedsCallsDotxmlRoute: typeof FeedsCallsDotxmlRoute
   FeedsChangelogDotxmlRoute: typeof FeedsChangelogDotxmlRoute
   QdayLeaderboardRoute: typeof QdayLeaderboardRoute
@@ -628,6 +653,7 @@ export interface RootRouteChildren {
   ApiPublicBadgeOwnerNameRoute: typeof ApiPublicBadgeOwnerNameRoute
   ApiPublicCardOwnerNameRoute: typeof ApiPublicCardOwnerNameRoute
   ApiPublicEmbedOwnerNameRoute: typeof ApiPublicEmbedOwnerNameRoute
+  ApiPublicOgCallNRoute: typeof ApiPublicOgCallNRoute
   ApiPublicOgRepoOwnerNameRoute: typeof ApiPublicOgRepoOwnerNameRoute
   ApiPublicV1ReposOwnerNameRoute: typeof ApiPublicV1ReposOwnerNameRoute
 }
@@ -823,6 +849,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthorLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/calls_/$n': {
+      id: '/calls_/$n'
+      path: '/calls/$n'
+      fullPath: '/calls/$n'
+      preLoaderRoute: typeof CallsNRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/feeds/calls.xml': {
       id: '/feeds/calls.xml'
       path: '/feeds/calls.xml'
@@ -942,6 +975,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicEmbedOwnerNameRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/og/call/$n': {
+      id: '/api/public/og/call/$n'
+      path: '/api/public/og/call/$n'
+      fullPath: '/api/public/og/call/$n'
+      preLoaderRoute: typeof ApiPublicOgCallNRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/og/repo/$owner/$name': {
       id: '/api/public/og/repo/$owner/$name'
       path: '/api/public/og/repo/$owner/$name'
@@ -987,6 +1027,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminReportsRoute: AdminReportsRoute,
   AdminSiteRoute: AdminSiteRoute,
   AuthorLoginRoute: AuthorLoginRoute,
+  CallsNRoute: CallsNRoute,
   FeedsCallsDotxmlRoute: FeedsCallsDotxmlRoute,
   FeedsChangelogDotxmlRoute: FeedsChangelogDotxmlRoute,
   QdayLeaderboardRoute: QdayLeaderboardRoute,
@@ -1004,6 +1045,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicBadgeOwnerNameRoute: ApiPublicBadgeOwnerNameRoute,
   ApiPublicCardOwnerNameRoute: ApiPublicCardOwnerNameRoute,
   ApiPublicEmbedOwnerNameRoute: ApiPublicEmbedOwnerNameRoute,
+  ApiPublicOgCallNRoute: ApiPublicOgCallNRoute,
   ApiPublicOgRepoOwnerNameRoute: ApiPublicOgRepoOwnerNameRoute,
   ApiPublicV1ReposOwnerNameRoute: ApiPublicV1ReposOwnerNameRoute,
 }

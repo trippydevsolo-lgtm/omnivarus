@@ -30,6 +30,7 @@ import {
 import { shareImage } from "@/lib/feeds";
 import { callBoardQuery, callsQuery } from "@/lib/radar.queries";
 import { SweepFinds } from "@/components/sweep-finds";
+import { DAY, Outcome, Receipt, day, daysUntil, type CallRow } from "@/components/call-receipt";
 import { formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
@@ -93,19 +94,6 @@ export const Route = createFileRoute("/calls")({
   ),
   notFoundComponent: () => null,
 });
-
-const DAY = 86_400_000;
-const day = (iso: string | number) =>
-  new Date(iso).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-const growth = (from: number, to: number) => {
-  const pct = from > 0 ? ((to - from) / from) * 100 : 0;
-  return `${pct >= 0 ? "+" : "−"}${Math.abs(pct).toFixed(1)}%`;
-};
 
 /** The current time, ticking each minute, only after the page has loaded (so server and browser render the same first). */
 function useMinuteClock(active: boolean) {
@@ -266,165 +254,6 @@ function WarmingCalls({ since, nearest = [] }: { since?: string | null; nearest?
         </figcaption>
       </figure>
     </div>
-  );
-}
-
-/** One outcome cell: the star count later with Hit or Miss, or the date the reading is due. */
-function Outcome({
-  at,
-  later,
-  needed,
-  calledAt,
-  afterDays,
-}: {
-  at: number;
-  later: number | null;
-  needed: number;
-  calledAt: string;
-  afterDays: number;
-}) {
-  const tr = useT();
-  const result = callOutcome(at, later, needed);
-  if (result === "pending" || later === null) {
-    return (
-      <span className="label-mono text-muted-foreground">
-        {tr("Due")} {day(new Date(calledAt).getTime() + afterDays * DAY)}
-      </span>
-    );
-  }
-  return (
-    <span className="inline-flex flex-wrap items-center justify-end gap-2">
-      <span className="font-mono tabular-nums">
-        {formatCompact(later)} <span className="text-muted-foreground">({growth(at, later)})</span>
-      </span>
-      <span
-        className={cn(
-          "tag",
-          result === "hit" ? "border-signal text-signal" : "border-border text-muted-foreground",
-        )}
-      >
-        {result === "hit" ? tr("Hit") : tr("Miss")}
-      </span>
-    </span>
-  );
-}
-
-type CallRow = {
-  id: number;
-  full_name: string;
-  called_at: string;
-  score: number;
-  stars_at_call: number;
-  stars_7d: number | null;
-  stars_30d: number | null;
-  stars_now: number | null;
-};
-
-const daysUntil = (t: number, now: number) => Math.max(0, Math.ceil((t - now) / DAY));
-
-/** One call as a receipt: what was stored at the call, how it's doing so far, and both grades. */
-function Receipt({ c, n }: { c: CallRow; n: number }) {
-  const tr = useT();
-  const calledAt = new Date(c.called_at).getTime();
-  const due7 = calledAt + 7 * DAY;
-  const graded7 = callOutcome(c.stars_at_call, c.stars_7d, HIT_7D) !== "pending";
-  const progress = graded7 ? null : callProgress(c.stars_at_call, c.stars_now, HIT_7D);
-  const left = daysUntil(due7, Date.now());
-  const [owner = "", name = ""] = c.full_name.split("/");
-  return (
-    <li className="row-tap flex flex-col border border-border bg-background p-5 hover:border-signal/60">
-      <div className="flex items-center justify-between gap-3">
-        <p className="label-mono text-muted-foreground">
-          {tr("Call #{n}", { n })} · {day(c.called_at)}
-        </p>
-        <span className="tag border-signal text-signal">
-          {tr("Early {score}", { score: c.score })}
-        </span>
-      </div>
-      <Link
-        to="/repo/$owner/$name"
-        params={{ owner, name }}
-        className="row-link mt-3 block break-words font-mono text-lg hover:text-signal"
-      >
-        <span className="text-muted-foreground">{owner}/</span>
-        {name}
-      </Link>
-      <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-border pt-4 text-sm">
-        <div>
-          <dt className="label-mono text-muted-foreground">{tr("Stars at call")}</dt>
-          <dd className="num mt-1 text-2xl">{formatCompact(c.stars_at_call)}</dd>
-        </div>
-        <div>
-          <dt className="label-mono text-muted-foreground">{tr("Stars now")}</dt>
-          <dd className="mt-1 flex items-baseline gap-2">
-            <span className="num text-2xl">
-              {c.stars_now === null ? "—" : formatCompact(c.stars_now)}
-            </span>
-            {c.stars_now !== null ? (
-              <span className="font-mono text-xs text-muted-foreground">
-                {growth(c.stars_at_call, c.stars_now)}
-              </span>
-            ) : null}
-          </dd>
-        </div>
-      </dl>
-      {progress ? (
-        <div className="mt-4">
-          <div className="flex items-center justify-between gap-3">
-            <p className="label-mono text-muted-foreground">
-              {tr("Toward the 7-day target (+{pct}%)", { pct: HIT_7D * 100 })}
-            </p>
-            <p className="label-mono text-foreground/85">{Math.round(progress.toTarget * 100)}%</p>
-          </div>
-          <span
-            className="mt-2 block h-1.5 bg-border/60"
-            role="img"
-            aria-label={tr("{pct}% of the way to the 7-day target", {
-              pct: Math.round(progress.toTarget * 100),
-            })}
-          >
-            <span
-              className={cn(
-                "block h-full",
-                progress.toTarget >= 1 ? "bg-signal" : "bg-foreground/60",
-              )}
-              style={{ width: `${Math.max(2, progress.toTarget * 100)}%` }}
-            />
-          </span>
-          <p className="mt-2 text-xs text-muted-foreground">
-            {left > 0
-              ? tr("So far, not a grade. Graded on {d}, in {n} days.", { d: day(due7), n: left })
-              : tr("So far, not a grade. Graded at the next reading.")}
-          </p>
-        </div>
-      ) : null}
-      <dl className="mt-auto grid grid-cols-1 gap-2 border-t border-border pt-4 text-sm [&:not(:first-child)]:mt-4">
-        <div className="flex items-center justify-between gap-3">
-          <dt className="label-mono text-muted-foreground">{tr("7 days later")}</dt>
-          <dd>
-            <Outcome
-              at={c.stars_at_call}
-              later={c.stars_7d}
-              needed={HIT_7D}
-              calledAt={c.called_at}
-              afterDays={7}
-            />
-          </dd>
-        </div>
-        <div className="flex items-center justify-between gap-3">
-          <dt className="label-mono text-muted-foreground">{tr("30 days later")}</dt>
-          <dd>
-            <Outcome
-              at={c.stars_at_call}
-              later={c.stars_30d}
-              needed={HIT_30D}
-              calledAt={c.called_at}
-              afterDays={30}
-            />
-          </dd>
-        </div>
-      </dl>
-    </li>
   );
 }
 

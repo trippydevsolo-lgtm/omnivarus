@@ -634,6 +634,25 @@ export async function loadCalls() {
   };
 }
 
+/** One Call by its number (Call #1 is the first ever made), with the repo's stars right now. */
+export async function loadCall(n: number) {
+  const db = publicDb();
+  const [row, total] = await Promise.all([
+    db
+      .from("calls")
+      .select(CALL_COLS)
+      .order("called_at", { ascending: true })
+      .order("id", { ascending: true })
+      .range(n - 1, n - 1),
+    db.from("calls").select("id", { count: "exact", head: true }),
+  ]);
+  if (row.error || total.error) throw new Error("Call unavailable");
+  const c = row.data?.[0];
+  if (!c) return { call: null, n, total: total.count ?? 0 };
+  const live = await db.from("repos").select("stars").eq("id", c.repo_id).maybeSingle();
+  return { call: { ...c, stars_now: live.data?.stars ?? null }, n, total: total.count ?? 0 };
+}
+
 export const BOARD_SIZE = 25;
 export type BoardView = "all" | "near" | "over";
 export type BoardInput = { page: number; sector: string; q: string; view: BoardView };

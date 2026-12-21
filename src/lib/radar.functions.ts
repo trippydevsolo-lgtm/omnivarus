@@ -3,7 +3,7 @@ import { CALLS_CACHE_MS, NotCached, pageCache } from "./memo-cache";
 import { z } from "zod";
 
 import { hitRecord } from "./early";
-import { loadCallBoard, loadSweepFinds, loadCalls, runSignals } from "./early.server";
+import { loadCall, loadCallBoard, loadSweepFinds, loadCalls, runSignals } from "./early.server";
 import { loadBuilder } from "./builders.server";
 import { rankAuthors, type AuthorRepoRow } from "./builders";
 import { LIST_COLS, SEED_STEPS, loadRepo, publicDb, runSweep, withSparks } from "./radar.server";
@@ -325,6 +325,13 @@ export const getCallBoard = createServerFn({ method: "GET" })
       return { rows: [], total: 0, page: data.page, size: 25, failed: true as const };
     }
   });
+
+/** One Call by its number, for its own receipt page. Same 1-minute cache as the Calls page. */
+export const getCall = createServerFn({ method: "GET" })
+  .inputValidator((d) => z.object({ n: z.number().int().min(1).max(100000) }).parse(d))
+  .handler(async ({ data }) =>
+    pageCache.get(`call:${data.n}`, () => loadCall(data.n), CALLS_CACHE_MS),
+  );
 
 /** Everything the discovery sweep found, newest find first, 20 a page. Same 2-minute cache. */
 export const getSweepFinds = createServerFn({ method: "GET" })

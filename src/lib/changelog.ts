@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-21",
+    title: msg("A page for every Call"),
+    body: msg(
+      "Each Call now has its own receipt page, such as omnivarus.dev/calls/1, with a copy-link button, a Post on X link and its own link preview picture showing the score and stars at the call. Receipts on the Calls page link to it, and Call pages are in the sitemap.",
+    ),
+  },
+  {
+    date: "2026-12-21",
     title: msg("Every sweep find, with when we found it"),
     body: msg(
       "The Called it page now lists every repo the discovery sweep has found, newest first, 20 a page, with Next, Previous and Go to page. Each find shows the date and time of its first reading on Omnivarus, accurate to the hour, next to the date the repo was created on GitHub. This replaces the short list of eight recent finds.",

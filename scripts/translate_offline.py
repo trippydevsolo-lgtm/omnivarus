@@ -135,11 +135,16 @@ def main():
         seen = sources.setdefault(code, {})
         for k in [k for k in cur if k in en and CODE_RE.search(en[k])]: cur.pop(k); seen.pop(k, None)
         todo = [k for k, v in en.items() if (k not in cur or seen.get(k) != h(v)) and not CODE_RE.search(v)]
+        # SKIP=<file>: keys that already failed this run, so chunked runs move on instead of retrying them.
+        skip_file = os.environ.get("SKIP")
+        skipped = set(json.load(open(skip_file))) if skip_file and os.path.exists(skip_file) else set()
+        todo = [k for k in todo if k not in skipped]
+        if os.environ.get("LIMIT"): todo = todo[:int(os.environ["LIMIT"])]  # small chunks save progress on slow models
         eng = Engine(code)
         res = translate_all(eng, [en[k] for k in todo])
         ok = 0
         for k, t in zip(todo, res):
-            if t is None: continue
+            if t is None: skipped.add(k); continue
             cur[k] = t; seen[k] = h(en[k]); ok += 1
         for k in list(cur):
             if k not in en: cur.pop(k); seen.pop(k, None)
@@ -148,6 +153,8 @@ def main():
             if v in fx: cur[k] = fx[v]; seen[k] = h(v)
         with open(f, "w") as fh:
             fh.write(json.dumps({k: cur[k] for k in en if k in cur}, ensure_ascii=False, indent=2) + "\n")
+        if skip_file:
+            json.dump(sorted(skipped), open(skip_file, "w"))
         print(f"{code}: {ok}/{len(todo)} translated, {sum(1 for k in en if k in cur)}/{len(en)} keys", flush=True)
     with open(hash_file, "w") as fh:
         fh.write(json.dumps(sources, ensure_ascii=False, indent=1) + "\n")

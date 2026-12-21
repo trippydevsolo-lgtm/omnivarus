@@ -137,3 +137,30 @@ ${stat(608, 420, "30-day hit rate", rate(c.hits30, c.checked30))}
 ${stat(880, 420, "Graded so far", String(c.checked7))}`;
   return frame(inner, "TRACK RECORD");
 }
+
+export type CallCard = {
+  n: number;
+  fullName: string;
+  calledAt: string;
+  score: number;
+  starsAtCall: string;
+  starsNow: string | null;
+  result7: string;
+};
+
+/** One Call's link preview: which repo, when, the score at the call and how it's graded. */
+export function callCardSvg(c: CallCard): string {
+  const [owner = "", name] = drawable(c.fullName).split("/");
+  const title = fitLine((name ?? owner).toUpperCase(), 68, OG_W - 128, 36, "display");
+  const top = 176;
+  const titleY = top + 26 + title.size;
+  const inner = `
+<text x="64" y="${top}" font-family="JetBrains Mono Medium" font-size="26" fill="${GREEN}">${esc(owner)} /</text>
+<text x="64" y="${titleY}" font-family="Unbounded ExtraBold" font-size="${title.size}" fill="#ffffff">${esc(title.text)}</text>
+<text x="64" y="${titleY + 56}" font-family="Space Grotesk Medium" font-size="30" fill="#c9ccd1">Called ${esc(drawable(c.calledAt))}. Graded 7 and 30 days later, hit or miss.</text>
+${stat(64, 420, "Early Signal", String(c.score), true)}
+${stat(336, 420, "Stars at call", drawable(c.starsAtCall))}
+${stat(608, 420, "Stars now", c.starsNow ? drawable(c.starsNow) : "—")}
+${stat(880, 420, "7-day result", drawable(c.result7))}`;
+  return frame(inner, `CALL #${c.n}`);
+}
