@@ -2,14 +2,14 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 
+import { AdminGate } from "@/components/admin-gate";
 import { Breadcrumbs, DocsLink, PageHeader, Panel, StateBox } from "@/components/kit";
 import { supabase } from "@/integrations/supabase/client";
-import { useSessionUser } from "@/lib/session";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/admin/reports")({
   head: () => ({
-    meta: [{ title: "Repo reports — Omnivarus admin" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: "Omnivarus" }, { name: "robots", content: "noindex" }],
   }),
   component: AdminReports,
 });
@@ -27,48 +27,24 @@ type Status = "open" | "reviewed" | "dismissed";
 
 // Access is enforced by the database: only admins can read reports and the guard log. This check only decides what to draw.
 function AdminReports() {
-  const user = useSessionUser();
-  const admin = useQuery({
-    queryKey: ["admin", "is", user?.id],
-    enabled: Boolean(user),
-    queryFn: async () => {
-      if (!user) return false;
-      const { data } = await supabase.rpc("has_role", { _user_id: user.id, _role: "admin" });
-      return data === true;
-    },
-  });
-
   return (
-    <div className={WRAP}>
-      <PageHeader
-        crumbs={
-          <Breadcrumbs>
-            <Link to="/">Radar</Link>
-            <Link to="/roadmap">Roadmap</Link>
-            <span>Repo reports</span>
-          </Breadcrumbs>
-        }
-        label="Admin"
-        title="Repo reports"
-        intro="Reports sent with “Report this repo”, and the malware guard's decision log. A report never flags a repo on its own."
-      />
-      {!user ? (
-        <StateBox className="mt-8">
-          <Link to="/auth" className="text-signal underline underline-offset-4">
-            Sign in
-          </Link>{" "}
-          with an admin account to see this page.
-        </StateBox>
-      ) : admin.isPending ? (
-        <StateBox kind="loading" className="mt-8">
-          Checking access
-        </StateBox>
-      ) : admin.data !== true ? (
-        <StateBox className="mt-8">This page is for Omnivarus admins.</StateBox>
-      ) : (
+    <AdminGate>
+      <div className={WRAP}>
+        <PageHeader
+          crumbs={
+            <Breadcrumbs>
+              <Link to="/">Radar</Link>
+              <Link to="/roadmap">Roadmap</Link>
+              <span>Repo reports</span>
+            </Breadcrumbs>
+          }
+          label="Admin"
+          title="Repo reports"
+          intro="Reports sent with “Report this repo”, and the malware guard's decision log. A report never flags a repo on its own."
+        />
         <Review />
-      )}
-    </div>
+      </div>
+    </AdminGate>
   );
 }
 

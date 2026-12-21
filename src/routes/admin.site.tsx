@@ -2,10 +2,10 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
+import { AdminGate } from "@/components/admin-gate";
 import { Breadcrumbs, DocsLink, PageHeader, Panel, StateBox } from "@/components/kit";
 import { Switch } from "@/components/ui/switch";
 import { supabase } from "@/integrations/supabase/client";
-import { useSessionUser } from "@/lib/session";
 import {
   MAINTENANCE_DEFAULT,
   MAINTENANCE_MAX,
@@ -17,58 +17,34 @@ import { siteStatusQuery } from "@/lib/site-status.queries";
 
 export const Route = createFileRoute("/admin/site")({
   head: () => ({
-    meta: [{ title: "Site controls — Omnivarus admin" }, { name: "robots", content: "noindex" }],
+    meta: [{ title: "Omnivarus" }, { name: "robots", content: "noindex" }],
   }),
   component: AdminSite,
 });
 
 // Access is enforced by the database: only admins can change site settings. This check only decides what to draw.
 function AdminSite() {
-  const user = useSessionUser();
-  const admin = useQuery({
-    queryKey: ["admin", "is", user?.id],
-    enabled: Boolean(user),
-    queryFn: async () => {
-      if (!user) return false;
-      const { data } = await supabase.rpc("has_role", { _user_id: user.id, _role: "admin" });
-      return data === true;
-    },
-  });
-
   return (
-    <div className="mx-auto max-w-[100rem] px-4 py-10 sm:px-6">
-      <PageHeader
-        crumbs={
-          <Breadcrumbs>
-            <Link to="/">Radar</Link>
-            <Link to="/roadmap">Roadmap</Link>
-            <span>Site controls</span>
-          </Breadcrumbs>
-        }
-        label="Admin"
-        title="Site controls"
-        intro="Switch the site-wide maintenance banner on or off, and see how much of GitHub's hourly allowance is left. The banner is only a notice: every page keeps working while it shows."
-      />
-      {!user ? (
-        <StateBox className="mt-8">
-          <Link to="/auth" className="text-signal underline underline-offset-4">
-            Sign in
-          </Link>{" "}
-          with an admin account to see this page.
-        </StateBox>
-      ) : admin.isPending ? (
-        <StateBox kind="loading" className="mt-8">
-          Checking access
-        </StateBox>
-      ) : admin.data !== true ? (
-        <StateBox className="mt-8">This page is for Omnivarus admins.</StateBox>
-      ) : (
+    <AdminGate>
+      <div className="mx-auto max-w-[100rem] px-4 py-10 sm:px-6">
+        <PageHeader
+          crumbs={
+            <Breadcrumbs>
+              <Link to="/">Radar</Link>
+              <Link to="/roadmap">Roadmap</Link>
+              <span>Site controls</span>
+            </Breadcrumbs>
+          }
+          label="Admin"
+          title="Site controls"
+          intro="Switch the site-wide maintenance banner on or off, and see how much of GitHub's hourly allowance is left. The banner is only a notice: every page keeps working while it shows."
+        />
         <>
           <Maintenance />
           <GithubRateLimit />
         </>
-      )}
-    </div>
+      </div>
+    </AdminGate>
   );
 }
 
