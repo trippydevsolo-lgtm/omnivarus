@@ -4,6 +4,13 @@
 [![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-3df58a?labelColor=000000)](LICENSE)
 [![Live app](https://img.shields.io/badge/live-omnivarus.dev-3df58a?labelColor=000000)](https://omnivarus.dev)
 
+<a href="https://omnivarus.dev/repo/trippydevsolo-lgtm/omnivarus">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="https://omnivarus.dev/api/public/card/trippydevsolo-lgtm/omnivarus?theme=light">
+    <img alt="Omnivarus card for trippydevsolo-lgtm/omnivarus" src="https://omnivarus.dev/api/public/card/trippydevsolo-lgtm/omnivarus">
+  </picture>
+</a>
+
 **The intelligence behind what's next.** Omnivarus (formerly FirstBlip) watches public GitHub repositories, takes its own star and fork readings every hour, and shows which projects are really picking up speed, with its limits stated next to every number.
 
 **Live app:** https://omnivarus.dev
