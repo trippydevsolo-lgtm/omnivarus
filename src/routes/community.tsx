@@ -109,7 +109,8 @@ function CommunityPage() {
       if (error) throw error;
       return data;
     },
-    refetchInterval: 30_000,
+    // Live pings refresh this on every post; this is only a fallback.
+    refetchInterval: 2 * 60_000,
   });
 
   const now = dataUpdatedAt || Date.now();

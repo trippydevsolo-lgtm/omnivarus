@@ -19,12 +19,12 @@ export const overviewQuery = queryOptions({
   staleTime: 30_000,
 });
 
-/** Refetched every minute so the landing label counts follow new readings. */
+/** Refetched every five minutes as a fallback; live pings refresh it when new readings land. */
 export const signalCountsQuery = queryOptions({
   queryKey: ["radar", "signal-counts"],
   queryFn: () => getSignalCounts(),
   staleTime: 30_000,
-  refetchInterval: 60_000,
+  refetchInterval: 5 * 60_000,
 });
 
 export type ListParams = {

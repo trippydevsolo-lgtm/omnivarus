@@ -69,11 +69,18 @@ function WatchlistAlertDot({ className }: { className?: string }) {
   );
 }
 
-/** Keeps the catalogue fresh: on a fixed timer, asks the server for a sweep when the stored data is stale. */
+/**
+ * Safety net only: the hourly schedule on /api/public/jobs/tick keeps the catalogue fresh. A browser
+ * asks for a sweep only while the catalogue is still seeding or when the stored data is over
+ * 75 minutes old (a missed schedule run). Live pings refresh open tabs, so polling stays slow.
+ */
+/** Past this age the hourly schedule has missed a run, so a visitor's tab may start one. */
+const STALE_FALLBACK_MS = 75 * 60_000;
+
 function useAutoSweep() {
   const queryClient = useQueryClient();
   const sweep = useServerFn(sweepRadar);
-  const { data } = useQuery({ ...overviewQuery, refetchInterval: 60_000 });
+  const { data } = useQuery({ ...overviewQuery, refetchInterval: 5 * 60_000 });
   const { mutate, isPending } = useMutation({
     mutationFn: () => sweep(),
     onSuccess: (result) => {
@@ -88,14 +95,14 @@ function useAutoSweep() {
     const check = () => {
       const { overview: o, isPending: busy } = latest.current;
       if (!o || busy) return;
-      const maxAge = o.state.step < o.seedSteps ? 30_000 : 300_000;
+      const maxAge = o.state.step < o.seedSteps ? 30_000 : STALE_FALLBACK_MS;
       const age = o.state.refreshed_at
         ? Date.now() - new Date(o.state.refreshed_at).getTime()
         : Infinity;
       if (age > maxAge) mutate();
     };
     const first = setTimeout(check, 2_000);
-    const timer = setInterval(check, 30_000);
+    const timer = setInterval(check, 5 * 60_000);
     return () => {
       clearTimeout(first);
       clearInterval(timer);

@@ -1,0 +1,5 @@
+Contact: mailto:security@omnivarus.dev
+Expires: 2027-12-20T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://omnivarus.dev/.well-known/security.txt
+Policy: https://github.com/trippydevsolo-lgtm/omnivarus/blob/main/SECURITY.md

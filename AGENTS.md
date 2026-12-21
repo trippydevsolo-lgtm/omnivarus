@@ -32,7 +32,7 @@ use the editor.
 ## Project rules
 
 - GitHub data: all GitHub calls go through `gh()` in `src/lib/radar.server.ts`, which uses the linked GitHub connection via the connector gateway. Why: one place for auth, limits and error logging.
-- Catalogue freshness: pages read only the database; `sweepRadar` (lease-guarded, called by the client when data is stale) is the only thing that pulls from GitHub in bulk. Why: page loads must never depend on GitHub being up.
+- Catalogue freshness: pages read only the database; the hourly `/api/public/jobs/tick` schedule and `sweepRadar` (lease-guarded) are the only things that pull from GitHub in bulk. Browsers call `sweepRadar` only while seeding or when data is over 75 minutes old (missed schedule). Polling is a 2 to 5 minute fallback; live pings drive refreshes. Why: page loads must never depend on GitHub being up, and each browser poll is a billed worker request.
 - Signals (velocity, momentum) are computed in SQL inside `ingest_repos`; `src/lib/signals.ts` holds the display rules and mirrors the momentum formula for tests. Why: the database owns snapshot maths.
 - Route files use flat dot names (`repo.$owner.$name.tsx`). Why: one convention per project.
 - Loaders return `ensureQueryData(...)` and components pass it as `initialData` to `useSuspenseQuery`. Why: the router has no query dehydration, so this avoids a refetch during hydration.

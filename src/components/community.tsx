@@ -48,7 +48,8 @@ export function Discussion({ room, title, intro }: { room: string; title: string
       if (error) throw error;
       return data;
     },
-    refetchInterval: 20_000,
+    // Live pings refresh the room the moment someone posts; this is only a fallback.
+    refetchInterval: 2 * 60_000,
   });
 
   const done = () => {

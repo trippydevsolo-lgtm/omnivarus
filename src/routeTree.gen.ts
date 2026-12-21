@@ -42,6 +42,7 @@ import { Route as QdayIndexRouteImport } from './routes/qday.index'
 import { Route as QdayLeaderboardRouteImport } from './routes/qday.leaderboard'
 import { Route as SectorNameRouteImport } from './routes/sector.$name'
 import { Route as ApiPublicCallsDotjsonRouteImport } from './routes/api.public.calls[.]json'
+import { Route as ApiPublicInboundEmailRouteImport } from './routes/api.public.inbound-email'
 import { Route as RepoOwnerNameRouteImport } from './routes/repo.$owner.$name'
 import { Route as ApiPublicJobsTickRouteImport } from './routes/api.public.jobs.tick'
 import { Route as ApiPublicOgCallsRouteImport } from './routes/api.public.og.calls'
@@ -221,6 +222,11 @@ const ApiPublicCallsDotjsonRoute = ApiPublicCallsDotjsonRouteImport.update({
   path: '/api/public/calls.json',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicInboundEmailRoute = ApiPublicInboundEmailRouteImport.update({
+  id: '/api/public/inbound-email',
+  path: '/api/public/inbound-email',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RepoOwnerNameRoute = RepoOwnerNameRouteImport.update({
   id: '/repo/$owner/$name',
   path: '/repo/$owner/$name',
@@ -319,6 +325,7 @@ export interface FileRoutesByFullPath {
   '/sector/$name': typeof SectorNameRoute
   '/qday/': typeof QdayIndexRoute
   '/api/public/calls.json': typeof ApiPublicCallsDotjsonRoute
+  '/api/public/inbound-email': typeof ApiPublicInboundEmailRoute
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
   '/api/public/jobs/tick': typeof ApiPublicJobsTickRoute
   '/api/public/og/calls': typeof ApiPublicOgCallsRoute
@@ -366,6 +373,7 @@ export interface FileRoutesByTo {
   '/sector/$name': typeof SectorNameRoute
   '/qday': typeof QdayIndexRoute
   '/api/public/calls.json': typeof ApiPublicCallsDotjsonRoute
+  '/api/public/inbound-email': typeof ApiPublicInboundEmailRoute
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
   '/api/public/jobs/tick': typeof ApiPublicJobsTickRoute
   '/api/public/og/calls': typeof ApiPublicOgCallsRoute
@@ -414,6 +422,7 @@ export interface FileRoutesById {
   '/sector/$name': typeof SectorNameRoute
   '/qday/': typeof QdayIndexRoute
   '/api/public/calls.json': typeof ApiPublicCallsDotjsonRoute
+  '/api/public/inbound-email': typeof ApiPublicInboundEmailRoute
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
   '/api/public/jobs/tick': typeof ApiPublicJobsTickRoute
   '/api/public/og/calls': typeof ApiPublicOgCallsRoute
@@ -463,6 +472,7 @@ export interface FileRouteTypes {
     | '/sector/$name'
     | '/qday/'
     | '/api/public/calls.json'
+    | '/api/public/inbound-email'
     | '/repo/$owner/$name'
     | '/api/public/jobs/tick'
     | '/api/public/og/calls'
@@ -510,6 +520,7 @@ export interface FileRouteTypes {
     | '/sector/$name'
     | '/qday'
     | '/api/public/calls.json'
+    | '/api/public/inbound-email'
     | '/repo/$owner/$name'
     | '/api/public/jobs/tick'
     | '/api/public/og/calls'
@@ -557,6 +568,7 @@ export interface FileRouteTypes {
     | '/sector/$name'
     | '/qday/'
     | '/api/public/calls.json'
+    | '/api/public/inbound-email'
     | '/repo/$owner/$name'
     | '/api/public/jobs/tick'
     | '/api/public/og/calls'
@@ -605,6 +617,7 @@ export interface RootRouteChildren {
   SectorNameRoute: typeof SectorNameRoute
   QdayIndexRoute: typeof QdayIndexRoute
   ApiPublicCallsDotjsonRoute: typeof ApiPublicCallsDotjsonRoute
+  ApiPublicInboundEmailRoute: typeof ApiPublicInboundEmailRoute
   RepoOwnerNameRoute: typeof RepoOwnerNameRoute
   ApiPublicJobsTickRoute: typeof ApiPublicJobsTickRoute
   ApiPublicOgCallsRoute: typeof ApiPublicOgCallsRoute
@@ -852,6 +865,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicCallsDotjsonRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/inbound-email': {
+      id: '/api/public/inbound-email'
+      path: '/api/public/inbound-email'
+      fullPath: '/api/public/inbound-email'
+      preLoaderRoute: typeof ApiPublicInboundEmailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/repo/$owner/$name': {
       id: '/repo/$owner/$name'
       path: '/repo/$owner/$name'
@@ -973,6 +993,7 @@ const rootRouteChildren: RootRouteChildren = {
   SectorNameRoute: SectorNameRoute,
   QdayIndexRoute: QdayIndexRoute,
   ApiPublicCallsDotjsonRoute: ApiPublicCallsDotjsonRoute,
+  ApiPublicInboundEmailRoute: ApiPublicInboundEmailRoute,
   RepoOwnerNameRoute: RepoOwnerNameRoute,
   ApiPublicJobsTickRoute: ApiPublicJobsTickRoute,
   ApiPublicOgCallsRoute: ApiPublicOgCallsRoute,

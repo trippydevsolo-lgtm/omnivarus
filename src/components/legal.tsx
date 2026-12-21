@@ -5,7 +5,10 @@ import { Breadcrumbs, PageHeader } from "@/components/kit";
 import { useI18n } from "@/i18n";
 
 export const LEGAL_UPDATED = "21 December 2026";
-export const LEGAL_EMAIL = "trippydevsolo@gmail.com";
+/** Received by Resend for omnivarus.dev and forwarded to the owner's inbox. */
+export const LEGAL_EMAIL = "legal@omnivarus.dev";
+export const PRIVACY_EMAIL = "privacy@omnivarus.dev";
+export const SECURITY_EMAIL = "security@omnivarus.dev";
 /** Who runs Omnivarus, exactly as the operator gave it. Change both with the Terms and changelog. */
 export const LEGAL_OPERATOR = "MA AMOD";
 export const LEGAL_COUNTRY = "South Africa";
@@ -85,11 +88,23 @@ export function LegalPage({
               })}
             </p>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              {tr("Questions, data requests and reports:")}{" "}
+              {tr("Legal questions, corrections and takedowns:")}{" "}
               <a href={`mailto:${LEGAL_EMAIL}`} className={A}>
                 {LEGAL_EMAIL}
+              </a>
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              {tr("Privacy and data requests:")}{" "}
+              <a href={`mailto:${PRIVACY_EMAIL}`} className={A}>
+                {PRIVACY_EMAIL}
+              </a>
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              {tr("Security problems:")}{" "}
+              <a href={`mailto:${SECURITY_EMAIL}`} className={A}>
+                {SECURITY_EMAIL}
               </a>{" "}
-              {tr("or the")}{" "}
+              {tr("Anything else:")}{" "}
               <Link to="/contact" className={A}>
                 {tr("Contact form")}
               </Link>

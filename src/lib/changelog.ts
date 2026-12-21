@@ -6,6 +6,20 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-21",
+    title: msg("Our own email addresses"),
+    body: msg(
+      "You can now write to privacy@omnivarus.dev for data requests, legal@omnivarus.dev for corrections and takedowns, and security@omnivarus.dev for security problems. The Privacy policy, Terms, Takedown page, security policy and a new /.well-known/security.txt list them. The Contact form still works as before.",
+    ),
+  },
+  {
+    date: "2026-12-21",
+    title: msg("Lighter background refreshing"),
+    body: msg(
+      "Open pages now wait for the live update that follows each new reading instead of checking every 20 to 60 seconds, and fall back to a check every two to five minutes. The hourly schedule keeps the catalogue fresh; a visitor's tab only starts a refresh if that schedule has missed a run. Numbers, scores and reading times are unchanged.",
+    ),
+  },
+  {
+    date: "2026-12-21",
     title: msg("The whole site in 12 languages"),
     body: msg(
       "Pick a language in the header and the whole site switches, Docs, the FAQ, the glossary, the Roadmap and the changelog included. The translations are made by free open-source models, not a translator, so some wording will be clumsy; anything not translated shows in English. Discussion posts now have a Translate button too, and every Translate button uses the language you picked.",

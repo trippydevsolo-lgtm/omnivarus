@@ -2,7 +2,7 @@
 
 ## Reporting a problem
 
-Email **trippydevsolo@gmail.com** with what you found, where, and how to reproduce it.
+Email **security@omnivarus.dev** with what you found, where, and how to reproduce it.
 Please do not open a public issue or post in the community rooms for anything that could put users at risk.
 
 You will get a reply as soon as the maintainer can read it. Omnivarus is run by one person, so there is no guaranteed response time.
