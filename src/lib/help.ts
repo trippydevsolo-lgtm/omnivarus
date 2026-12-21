@@ -207,6 +207,14 @@ export const FAQ: HelpEntry[] = [
     pages: ["/calls"],
   },
   {
+    q: msg("Why are some numbers an hour or two older than usual?"),
+    a: msg(
+      "GitHub allows only so many requests an hour. If Omnivarus uses up a limit, the requests that hit it are skipped and tried again on a later hourly run, so a few readings can lag for an hour or two. We get a warning before that happens, and nothing is guessed to fill the gap.",
+    ),
+    anchor: "rate-limit",
+    pages: ["/", "/screener"],
+  },
+  {
     q: msg("What does the maintenance banner mean?"),
     a: msg(
       "An admin has switched on a notice that the site is being worked on. Pages keep working while it shows, but some numbers may be out of date for a short while. It is switched off by hand when the work is done.",

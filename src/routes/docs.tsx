@@ -458,6 +458,18 @@ const SECTIONS: {
     ],
   },
   {
+    id: "rate-limit",
+    title: msg("GitHub rate-limit watch"),
+    body: [
+      msg(
+        "Readings, discovery and the evidence panels all ask GitHub, and GitHub allows only so many requests an hour. Every hour the scheduled job asks GitHub how much is left, which costs nothing, and admins can see the same numbers on the Site controls page. When less than 20% of a limit is left, or it is used up, one warning goes to our error tracking for that limit until it resets.",
+      ),
+      msg(
+        "The watch only tells us; it does not slow anything down or change a reading. While a limit is used up, the requests that hit it are skipped and tried again on a later hourly run, so some numbers can be up to an hour or two older than usual. The warnings hold only GitHub's counts and reset time, nothing about visitors.",
+      ),
+    ],
+  },
+  {
     id: "error-tracking",
     title: msg("Error tracking and uptime"),
     body: [

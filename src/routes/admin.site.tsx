@@ -12,6 +12,7 @@ import {
   cleanMessage,
   maintenanceView,
 } from "@/lib/site-status";
+import { getGithubRateLimit } from "@/lib/rate-limit.functions";
 import { siteStatusQuery } from "@/lib/site-status.queries";
 
 export const Route = createFileRoute("/admin/site")({
@@ -46,7 +47,7 @@ function AdminSite() {
         }
         label="Admin"
         title="Site controls"
-        intro="Switch the site-wide maintenance banner on or off. The banner is only a notice: every page keeps working while it shows."
+        intro="Switch the site-wide maintenance banner on or off, and see how much of GitHub's hourly allowance is left. The banner is only a notice: every page keeps working while it shows."
       />
       {!user ? (
         <StateBox className="mt-8">
@@ -62,7 +63,10 @@ function AdminSite() {
       ) : admin.data !== true ? (
         <StateBox className="mt-8">This page is for Omnivarus admins.</StateBox>
       ) : (
-        <Maintenance />
+        <>
+          <Maintenance />
+          <GithubRateLimit />
+        </>
       )}
     </div>
   );
@@ -179,6 +183,104 @@ function Maintenance() {
             </DocsLink>
           </div>
         </form>
+      )}
+    </Panel>
+  );
+}
+
+const RESOURCE_NAME = { core: "Core API", search: "Search", graphql: "GraphQL" } as const;
+const LEVEL_TAG = {
+  ok: { text: "OK", className: "tag" },
+  low: { text: "Low", className: "tag border-warn text-warn" },
+  out: { text: "Used up", className: "tag border-destructive text-destructive" },
+} as const;
+
+function GithubRateLimit() {
+  const limits = useQuery({
+    queryKey: ["admin", "github-rate-limit"],
+    queryFn: () => getGithubRateLimit(),
+    refetchOnWindowFocus: false,
+  });
+  return (
+    <Panel
+      className="mt-8 max-w-3xl"
+      level={2}
+      title="GitHub rate limit"
+      note="How much of GitHub's hourly allowance the readings have left. Checking does not use any of it."
+    >
+      {limits.isPending ? (
+        <StateBox kind="loading">Asking GitHub</StateBox>
+      ) : limits.isError ? (
+        <StateBox kind="error" onRetry={() => void limits.refetch()}>
+          The limits could not be loaded.
+        </StateBox>
+      ) : limits.data.buckets.length === 0 ? (
+        <StateBox kind="error" onRetry={() => void limits.refetch()}>
+          GitHub did not answer with its limits. Try again in a minute.
+        </StateBox>
+      ) : (
+        <div className="grid gap-4">
+          <table className="w-full text-left text-sm">
+            <caption className="sr-only">GitHub rate limits</caption>
+            <thead className="label-mono text-muted-foreground">
+              <tr>
+                <th scope="col" className="py-2 pr-3 font-normal">
+                  Limit
+                </th>
+                <th scope="col" className="py-2 pr-3 font-normal">
+                  Left
+                </th>
+                <th scope="col" className="py-2 pr-3 font-normal">
+                  Resets
+                </th>
+                <th scope="col" className="py-2 font-normal">
+                  State
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {limits.data.buckets.map((b) => (
+                <tr key={b.resource} className="border-t border-border">
+                  <th scope="row" className="py-2 pr-3 font-normal">
+                    {RESOURCE_NAME[b.resource]}
+                  </th>
+                  <td className="py-2 pr-3 tabular-nums">
+                    {b.remaining.toLocaleString()} of {b.limit.toLocaleString()}
+                  </td>
+                  <td className="py-2 pr-3 tabular-nums">
+                    {new Date(b.reset * 1000).toLocaleTimeString([], {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })}
+                  </td>
+                  <td className="py-2">
+                    <span className={LEVEL_TAG[b.level].className}>{LEVEL_TAG[b.level].text}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="text-sm text-muted-foreground">
+            {limits.data.viaConnection
+              ? "Readings use the Omnivarus GitHub connection."
+              : "No GitHub connection is set, so GitHub's lower public limits apply."}{" "}
+            Checked {new Date(limits.data.checkedAt).toLocaleTimeString()}. Below 20% left, the
+            hourly job sends one warning to Sentry per limit until it resets.
+          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              className="btn-ghost"
+              onClick={() => void limits.refetch()}
+              disabled={limits.isFetching}
+            >
+              {limits.isFetching ? "Checking" : "Check again"}
+            </button>
+            <DocsLink to="rate-limit" className="sm:ml-auto">
+              How this works / what it doesn't do
+            </DocsLink>
+          </div>
+        </div>
       )}
     </Panel>
   );

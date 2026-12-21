@@ -38,6 +38,7 @@ const ANCHORS = [
   "licenses",
   "calls-proof",
   "maintenance",
+  "rate-limit",
   "badges",
   "api",
 ];

@@ -25,6 +25,7 @@ import {
 import { isPublicRepo } from "./visibility";
 import { loadLedgerRows } from "./calls-ledger.server";
 import { postDiscordAlerts } from "./discord-alerts.server";
+import { watchGithubRateLimit } from "./rate-limit.server";
 import { ADULT_FILTER } from "./adult";
 import { guessSector } from "./sectors";
 import { guardFlags, isListFlag, lureFlag, type GuardFlag } from "./guard";
@@ -557,7 +558,8 @@ export async function runJob(job: string, part: number) {
   const scored = await recompute();
   // Only after a real scoring run (it holds a 50-minute lease), so alerts go out at most hourly.
   const discord = scored ? await postDiscordAlerts() : null;
-  return { sweep, discovered, enriched, guarded, scored, discord };
+  const rateLimit = await watchGithubRateLimit();
+  return { sweep, discovered, enriched, guarded, scored, discord, rateLimit };
 }
 
 const CALL_COLS =

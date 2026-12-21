@@ -9,6 +9,7 @@ import { isPublicRepo } from "./visibility";
 import { ADULT_FILTER } from "./adult";
 import { SWEEP_TARGETS } from "./sectors";
 import { withoutStarlessEstimates } from "./signals";
+import { fromHeaders } from "./rate-limit";
 
 export const LIST_COLS =
   "id, full_name, owner, name, avatar_url, description, language, topics, license, sector, stars, forks, open_issues, repo_created_at, pushed_at, fetched_at, v1h, v24h, v7d, v1h_measured, v24h_measured, v7d_measured, gain_24h, momentum, stars_per_day, early_score, early_prev, early_days, early_conf, flagged" as const;
@@ -119,6 +120,14 @@ export async function gh<T>(path: string, post?: unknown): Promise<T | null> {
       if (next && !path.startsWith("/repositories/")) return await gh<T>(next);
     }
     if (!res.ok) {
+      const rate = fromHeaders(res.headers);
+      if ((res.status === 403 || res.status === 429) && rate && rate.remaining === 0) {
+        // Skipped, not broken: the next hourly run picks it up after the reset.
+        console.error(
+          `GitHub ${rate.resource} rate limit used up; skipped ${path} until ${new Date(rate.reset * 1000).toISOString()}`,
+        );
+        return null;
+      }
       console.error(
         `GitHub request failed [${res.status}] for ${path}: ${(await res.text()).slice(0, 300)}`,
       );

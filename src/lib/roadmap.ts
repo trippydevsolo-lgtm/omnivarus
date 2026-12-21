@@ -49,6 +49,15 @@ export const PHASES: Phase[] = [
         status: "shipped",
       },
       {
+        id: "rate-limit-watch",
+        title: msg("GitHub rate-limit watch"),
+        text: msg(
+          "The hourly job checks how much of GitHub's allowance is left and warns us before readings stall. Admins see it on Site controls. Shipped 21 Dec 2026.",
+        ),
+        match: ["rate limit", "github limit", "api limit", "readings stalled", "rate-limit watch"],
+        status: "shipped",
+      },
+      {
         id: "discord-alerts",
         title: msg("Discord alerts"),
         text: msg(
