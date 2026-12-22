@@ -14,6 +14,7 @@ import { DocsLink, StateBox, Tile, TileGrid } from "@/components/kit";
 import { HeroFeed } from "@/components/hero-feed";
 import { LazyInView } from "@/components/lazy-in-view";
 import { HeroDossier } from "@/components/hero-dossier";
+import { TopThree } from "@/components/top-three";
 import { hueStyle, RepoLine, SectionLabel } from "@/components/repo-bits";
 import {
   Accordion,
@@ -440,6 +441,18 @@ function Index() {
           </div>
         </div>
       </section>
+
+      {/* Top 3 blips: the three loudest repos from the rows the hero already loaded */}
+      <TopThree
+        repos={top.slice(0, 3)}
+        readAt={
+          top
+            .slice(0, 3)
+            .map((r) => r.fetched_at)
+            .sort()
+            .at(-1) ?? null
+        }
+      />
 
       <RecentStrip className={`${WRAP} pt-8`} />
 
