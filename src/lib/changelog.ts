@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-22",
+    title: msg("A fuller Status page"),
+    body: msg(
+      "The Status page now lists each part of Omnivarus and when it last did its work: the website, hourly star readings, Q-Day scans, the daily tamper-proof Calls file and how much of our GitHub allowance is left. It adds 90 daily uptime bars, where grey means no data rather than a guess, and the home page's typical and slowest answer times from Sentry's checks. The maintenance notice shows there too. The page now arrives whole from the server, so it no longer jumps while loading. Incident write-ups are not built yet.",
+    ),
+  },
+  {
+    date: "2026-12-22",
     title: msg("Share images that carry the receipt"),
     body: msg(
       "A dossier's link preview now shows stars, 7-day star growth, Early Signal and momentum, all from stored readings. A repo that has been called also gets a Call stamp: its Call number and date, the stars it had at the call and its 7-day grade, or the day the grade is due. README cards and the widget share the same signature, a green top edge and the // OMNIVARUS line with the Call number when there is one. Badges stay small. Early Signal reads Warming up until a repo has 7 days of readings, and hidden or untracked repos still get a plain card.",

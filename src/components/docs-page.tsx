@@ -760,6 +760,12 @@ const SECTIONS: {
       msg(
         "It shows counts only. No error message, page address, account or anything about a visitor leaves Sentry for this page. The numbers refresh every five minutes, so a short outage can take a few minutes to show. If the page says live status isn't connected, the site itself is still answering.",
       ),
+      msg(
+        "Parts of Omnivarus lists when each of our own jobs last ran: the hourly star readings, Q-Day scans and the daily tamper-proof Calls file, read from tables anyone can already read. Running late means a job is behind its usual rhythm (readings over 2 hours old, scans over 6, the Calls file over 26); Stopped means far behind (6, 24 and 50 hours). GitHub API headroom is the share of our hourly GitHub allowance left across the limits we watch, never the raw counts; GitHub doesn't charge for reading it.",
+      ),
+      msg(
+        "The daily bars cover the last 90 UTC days. A grey bar means no data: the check didn't exist yet or Sentry had nothing for that day. We never paint a day green we didn't measure. Answer time is how long the home page took to answer Sentry's checks from US regions over the last 24 hours, middle and slowest 5%; failed checks are left out. There is no incident history yet: that needs a place to store write-ups, which isn't built.",
+      ),
     ],
   },
   {
