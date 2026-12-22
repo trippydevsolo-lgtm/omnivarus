@@ -121,7 +121,7 @@ export const FAQ: HelpEntry[] = [
   {
     q: msg("Which name shows on my discussion posts?"),
     a: msg(
-      "The name and picture from your Google or GitHub sign-in. If it has no name you show as Member plus a short code; your email is never used. You can post 5 times a minute and 30 times a day.",
+      "The name from your Google or GitHub sign-in, and the picture from Google. A GitHub name is fetched by the Omnivarus server from the sign-in service after you sign in with GitHub, so sign in again if you still show as Member plus a short code. Your email is never used. You can post 5 times a minute and 30 times a day.",
     ),
     anchor: "community",
     pages: ["/community", "/profile"],
@@ -199,7 +199,7 @@ export const FAQ: HelpEntry[] = [
     pages: ["/", "/screener"],
   },
   {
-    q: 'What does “Warming up” or ≈ mean next to a number?',
+    q: "What does “Warming up” or ≈ mean next to a number?",
     a: msg(
       "Warming up means Omnivarus does not have enough of its own readings yet. ≈ marks an estimate from the lifetime star rate, not observed growth. Neither is ever shown as a velocity of 0. A repo with zero stars and no readings has a momentum of 0, because there is no growth to estimate.",
     ),

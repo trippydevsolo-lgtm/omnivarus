@@ -254,6 +254,28 @@ export type Database = {
         }
         Relationships: []
       }
+      member_names: {
+        Row: {
+          name: string
+          provider: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          name: string
+          provider?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          name?: string
+          provider?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       messages: {
         Row: {
           author_avatar: string | null

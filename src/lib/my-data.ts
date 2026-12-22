@@ -12,6 +12,7 @@ export const MEMBER_TABLES = [
   "request_log",
   "repo_reports",
   "user_roles",
+  "member_names",
 ] as const;
 export type MemberTable = (typeof MEMBER_TABLES)[number];
 

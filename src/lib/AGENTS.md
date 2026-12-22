@@ -82,3 +82,7 @@
 - Inbound mail: Resend receives all `@omnivarus.dev` mail (MX at the root). Its signed `email.received` webhook hits `/api/public/inbound-email` (Svix check with `RESEND_WEBHOOK_SECRET`; 503 until set), which reads the message and forwards a copy to Gmail (`inbound-mail.ts` pure + tested, `inbound-mail.server.ts`). `dmarc@` reports and mail from our own senders are not forwarded; attachments stay in Resend. Why: one inbox for the owner, no stored mail.
 
 - Public API, badge, card, widget and Calls-export reads go through `publicApiCache` (src/lib/memo-cache.ts): 2 min per server instance (Calls 1 min), shared in-flight reads, errors never cached, 500 entries max. Keep cache keys lowercase owner/name plus every option that changes the answer. Docs #api states the delay.
+
+## GitHub names in discussions (22 Dec 2026)
+
+- `member_names` is service-role only (RLS on, no policies, no grants to members). `syncGithubName` (`github-name.functions.ts`, signed-in) is called from the root auth listener after a GitHub sign-in with the session `provider_token`; `saveGithubName` asks WorkOS userinfo at the issuer in the member's own `custom:app-oidc` identity and saves the name only when the answer's `sub` matches that identity. Never accept a name from the browser, never store or log the token, never widen the OAuth scopes. `stamp_message_author` (migration 0029) uses it only when the identity has no name, so Google stays first; no picture. Why: WorkOS identity records carry no name, and members must not be able to pick one.

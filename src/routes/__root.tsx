@@ -34,6 +34,7 @@ import { readLocale } from "@/i18n/read-locale";
 import { uploadLocalFollows } from "@/hooks/use-follows";
 import { uploadLocalWatchlist } from "@/hooks/use-watchlist";
 import { getSupabase } from "@/integrations/supabase/lazy";
+import { syncGithubName } from "@/lib/github-name.functions";
 import { setSessionUser } from "@/lib/session";
 import { NotFound as NotFoundComponent } from "@/components/not-found";
 import spaceGroteskFont from "@/assets/fonts/space-grotesk.woff2?url";
@@ -205,6 +206,7 @@ function RootComponent() {
       u ? { id: u.id, email: u.email ?? null } : null;
     // The client loads on demand (lazy.ts); until it arrives the header shows signed-out.
     let cancelled = false;
+    let sentNameToken = "";
     let unsubscribe = () => {};
     void getSupabase().then((supabase) => {
       if (cancelled) return;
@@ -217,6 +219,15 @@ function RootComponent() {
         void router.invalidate();
         if (event === "SIGNED_OUT") return;
         const userId = session?.user.id;
+        // GitHub sign-in (WorkOS) carries no name in the sign-in record: hand the provider's own
+        // token to the server once, which asks WorkOS for the name. Google sign-in has no such token.
+        const providerToken = session?.provider_token;
+        if (event === "SIGNED_IN" && providerToken && providerToken !== sentNameToken) {
+          sentNameToken = providerToken;
+          setTimeout(() => {
+            void syncGithubName({ data: { token: providerToken } }).catch(() => {});
+          }, 0);
+        }
         // Deferred: Supabase calls inside this callback would deadlock on the auth lock.
         setTimeout(() => {
           void (

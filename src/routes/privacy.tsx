@@ -47,7 +47,7 @@ function Privacy() {
           heading: msg("If you sign in"),
           body: [
             msg(
-              "You can sign in with Google or GitHub. We receive your email address, and from Google also your display name and profile picture, and store them with your account. Your sign-in is kept in your browser's storage so you stay signed in.",
+              "You can sign in with Google or GitHub. We receive your email address and display name, and from Google also your profile picture, and store them with your account. Your sign-in is kept in your browser's storage so you stay signed in.",
             ),
             'With an account we also store your watchlist, the builders you follow, your votes and your discussion posts. Posts are public and shown with the name and picture from your sign-in provider (or "Member" plus a short code if it has no name). Your email address is never shown or used as a name.',
             msg(
@@ -98,7 +98,7 @@ function Privacy() {
               "Google: if you sign in with Google, Google handles that sign-in. The site's fonts are served from Omnivarus itself, so no request goes to Google for them.",
             ),
             msg(
-              "GitHub and WorkOS: if you sign in with GitHub, the sign-in runs through WorkOS (WorkOS, Inc., United States), which asks GitHub who you are and passes your email address on to us. We get no name or picture from a GitHub sign-in, so your posts show the name and picture of another sign-in you use, or Member plus a short code. GitHub and WorkOS each handle that sign-in under their own policies.",
+              "GitHub and WorkOS: if you sign in with GitHub, the sign-in runs through WorkOS (WorkOS, Inc., United States), which asks GitHub who you are and passes your email address and display name on to us. Right after a GitHub sign-in our server asks WorkOS for that name and stores it where only the server can read or change it; it is used as the name on your discussion posts, unless you also sign in with Google, whose name comes first. We get no picture from a GitHub sign-in, and if WorkOS has no name for you, you show as Member plus a short code. GitHub and WorkOS each handle that sign-in under their own policies.",
             ),
             msg(
               "GitHub: profile pictures of repositories and builders, and the home page's star count and contributor list for the Omnivarus repo, are loaded from GitHub, so your browser contacts GitHub, which sees your IP address and browser details. On the Called it page, pressing Check it now makes your browser download that day's Calls fingerprint file from GitHub (raw.githubusercontent.com); nothing is sent to GitHub until you press it. Links to GitHub, Gitpod and other sites take you to services with their own policies.",

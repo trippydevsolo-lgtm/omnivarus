@@ -5,6 +5,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
+    date: "2026-12-22",
+    title: msg("GitHub names in discussions"),
+    body: msg(
+      "Members who sign in with GitHub now post under their name instead of Member plus a short code. GitHub sign-in runs through WorkOS, whose sign-in record has no name, so right after a GitHub sign-in the Omnivarus server asks WorkOS for it and stores it where members cannot edit it. The browser never supplies the name. A Google name still comes first if you use both, a GitHub sign-in still has no picture, and your email is never used. Sign in with GitHub once more to pick up your name; earlier posts keep the name they were posted with. The Privacy policy now says GitHub sign-in passes on your name as well as your email.",
+    ),
+  },
+  {
     date: "2026-12-21",
     title: msg("PageSpeed fixes: Builders searchable, steadier and lighter pages"),
     body: msg(
