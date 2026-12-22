@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-22",
+    title: msg("Q-Day top 3 on the home page, and a clearer tablet menu"),
+    body: msg(
+      "The Q-Day chapter on the home page now ends with the three highest readings from the Q-Day leaderboard, as the same 2 · 1 · 3 podium as Top 3 blips, and as a slider on phones and tablets that opens on #1. Each card shows the score, the reading, which new standards were found and how far the evidence goes (Mentioned or Implemented), so a high score from mentions alone is not mistaken for proof. These are first-pass readings, not a security audit. The band loads only when you scroll near it, from a cached read. On tablets the menu row now fades at the edge with an arrow when more links sit off screen, its links are taller to tap, and a few small links on the home page got bigger tap areas.",
+    ),
+  },
+  {
+    date: "2026-12-22",
     title: msg("Top 3 blips on the home page"),
     body: msg(
       "A new band under the hero shows the three repos with the highest measured momentum right now, as a 2 · 1 · 3 podium. On phones and tablets it keeps the same 2 · 1 · 3 order as a slider that opens on #1 in the middle, moved by swiping, the arrows or the dots. Nothing rotates on its own. Each card shows the repo's own recent star readings, its 24h change, momentum, stars, forks, license, malware check and Early Signal, with a link to its dossier. Flagged repos never appear. It uses the same rows the home page already loads, so it adds no extra request.",

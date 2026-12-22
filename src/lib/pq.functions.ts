@@ -5,6 +5,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { REPORTS_PAGE_SIZE, storedScore } from "./pq";
 import { readScan, runScan } from "./pq.server";
 import { loadBoard } from "./qday.server";
+import { NotCached, pageCache } from "./memo-cache";
 import { publicDb } from "./radar.server";
 
 const input = z.object({ owner: z.string().max(100), name: z.string().max(100) });
@@ -48,3 +49,20 @@ export const getRecentScans = createServerFn({ method: "GET" })
 
 /** The Q-Day leaderboard: every listed library with its latest reading, ranked. Public. */
 export const getBoard = createServerFn({ method: "GET" }).handler(async () => loadBoard());
+
+/**
+ * The top 3 scored libraries for the home page's Q-Day band. Cached like other public page
+ * reads; an empty answer (read failed or nothing scored yet) is never kept.
+ */
+export const getBoardTop = createServerFn({ method: "GET" }).handler(async () => {
+  try {
+    return await pageCache.get("qday-top3", async () => {
+      const top = (await loadBoard()).filter((r) => r.score !== null && r.scannedAt).slice(0, 3);
+      if (top.length === 0) throw new NotCached("no scored libraries");
+      return top;
+    });
+  } catch (e) {
+    if (!(e instanceof NotCached)) console.error(e);
+    return [];
+  }
+});
