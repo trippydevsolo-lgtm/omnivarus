@@ -4,6 +4,7 @@ import type { Json } from "@/integrations/supabase/types";
 import {
   CALL_MIN_CONFIDENCE,
   CALL_THRESHOLD,
+  NO_REPEAT_DAYS,
   NOTABLE_FOLLOWERS,
   computeEarly,
   type EarlyInput,
@@ -679,11 +680,17 @@ export async function loadCalls() {
   const callRows = calls.data ?? [];
   const ids = [...new Set(callRows.map((c) => c.repo_id))];
   const live = ids.length
-    ? await db.from("repos").select("id, stars").in("id", ids)
-    : { data: [] as { id: number; stars: number }[] };
+    ? await db.from("repos").select("id, stars, early_score").in("id", ids)
+    : { data: [] as { id: number; stars: number; early_score: number | null }[] };
   const starsNow = new Map((live.data ?? []).map((r) => [r.id, r.stars]));
+  // Today's Early Signal, shown beside the score at the call. Display only: it never grades a call.
+  const scoreNow = new Map((live.data ?? []).map((r) => [r.id, r.early_score]));
   return {
-    calls: callRows.map((c) => ({ ...c, stars_now: starsNow.get(c.repo_id) ?? null })),
+    calls: callRows.map((c) => ({
+      ...c,
+      stars_now: starsNow.get(c.repo_id) ?? null,
+      score_now: scoreNow.get(c.repo_id) ?? null,
+    })),
     since: first.data?.[0]?.taken_at ?? null,
     scored: scored.count ?? 0,
     evidence: withEvidence,
@@ -732,6 +739,15 @@ export async function loadCallBoard(input: BoardInput) {
   if (input.q) q = q.ilike("full_name", `%${input.q.replace(/[%_\\]/g, (m) => `\\${m}`)}%`);
   if (input.view === "near") q = q.gte("early_score", CALL_THRESHOLD - 10);
   if (input.view === "over") q = q.gte("early_score", CALL_THRESHOLD);
+  // Repos called in the last 30 days can't be called again yet: they are listed in Already called
+  // above the board instead, so they never take a candidate's place or count.
+  const recent = await db
+    .from("calls")
+    .select("repo_id")
+    .gte("called_at", new Date(Date.now() - NO_REPEAT_DAYS * 86_400_000).toISOString());
+  if (recent.error) throw new Error("Call board unavailable");
+  const held = [...new Set((recent.data ?? []).map((c) => c.repo_id as number))];
+  if (held.length) q = q.not("id", "in", `(${held.join(",")})`);
   const page = Math.min(2000, Math.max(1, input.page));
   const from = (page - 1) * size;
   const res = await q

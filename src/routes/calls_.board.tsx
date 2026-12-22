@@ -5,6 +5,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useCallback, useMemo } from "react";
 import { z } from "zod";
 
+import { AlreadyCalled } from "@/components/already-called";
 import { CallBoard, type BoardSearch } from "@/components/call-board";
 import type { CallRow } from "@/components/call-receipt";
 import { CallsShell } from "@/components/calls-shell";
@@ -126,6 +127,7 @@ function Board() {
             { days: WARMUP_DAYS, threshold: CALL_THRESHOLD, conf: CALL_MIN_CONFIDENCE },
           )}
         </p>
+        <AlreadyCalled calls={calls} now={Date.now()} />
         <div className="mt-6">
           <CallBoard
             search={search}
