@@ -23,13 +23,32 @@ import {
 
 let cache: { at: number; view: StatusView } | null = null;
 
-async function get(path: string, token: string): Promise<unknown> {
+async function get(path: string, token: string, timeoutMs = 5000): Promise<unknown> {
   const res = await fetch(`${SENTRY_REGION}/api/0${path}`, {
     headers: { Authorization: `Bearer ${token}` },
-    signal: AbortSignal.timeout(5000),
+    signal: AbortSignal.timeout(timeoutMs),
   });
-  if (!res.ok) throw new Error(`Sentry ${res.status}`);
+  if (!res.ok) {
+    // Only the path and status code: never the token or a response body.
+    console.warn(`status: Sentry ${res.status} for ${path.split("?")[0]}`);
+    throw new Error(`Sentry ${res.status}`);
+  }
   return res.json();
+}
+
+/**
+ * Daily uptime counts. Ninety days of checks is a heavier query than the rest, so it gets
+ * more time; if it still fails we ask for 30 days, and the older bars stay "no data".
+ */
+async function dayStats(token: string): Promise<unknown> {
+  const path = (days: number) =>
+    `/organizations/${SENTRY_ORG}/uptime-stats/?uptimeDetectorId=${UPTIME_MONITOR_ID}&statsPeriod=${days}d&resolution=1d`;
+  try {
+    return await get(path(BAR_DAYS), token, 9000);
+  } catch (e) {
+    console.warn(`status: ${BAR_DAYS}-day uptime bars failed (${String(e)}), trying 30 days`);
+    return get(path(30), token, 6000);
+  }
 }
 
 /** Last run of each of our own jobs, from tables anyone can already read. Never throws. */
@@ -108,10 +127,7 @@ export async function loadStatus(): Promise<StatusView> {
       `/organizations/${SENTRY_ORG}/stats_v2/?field=sum(quantity)&category=error&outcome=accepted&interval=1d&statsPeriod=14d`,
       token,
     ),
-    get(
-      `/organizations/${SENTRY_ORG}/uptime-stats/?uptimeDetectorId=${UPTIME_MONITOR_ID}&statsPeriod=${BAR_DAYS}d&resolution=1d`,
-      token,
-    ),
+    dayStats(token),
     get(`${monitor}/checks/?statsPeriod=24h&per_page=100`, token),
   ]);
   const val = (i: number) => {
