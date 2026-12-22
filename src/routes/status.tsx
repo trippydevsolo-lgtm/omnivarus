@@ -1,14 +1,31 @@
-import { useQuery } from "@tanstack/react-query";
+import { queryOptions, useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Breadcrumbs, DocsLink, PageHeader, Panel, StateBox } from "@/components/kit";
 import { msg, useI18n, useT } from "@/i18n";
-import { UPTIME_WINDOWS, type Overall, type StatusView } from "@/lib/status";
+import { siteStatusQuery } from "@/lib/site-status.queries";
+import {
+  BAR_DAYS,
+  UPTIME_WINDOWS,
+  type Component,
+  type DayBar,
+  type Health,
+  type Overall,
+  type ResponseTimes,
+  type StatusView,
+} from "@/lib/status";
 import { getStatus } from "@/lib/status.functions";
 import { cn } from "@/lib/utils";
 
 const DESCRIPTION =
-  "Is Omnivarus up? Live uptime from a check every five minutes, and how many errors the site caught each day.";
+  "Is Omnivarus up? Live uptime from a check every five minutes, 90 days of daily uptime, answer times, when our data jobs last ran and how many errors the site caught each day.";
+
+const statusQuery = queryOptions({
+  queryKey: ["status"],
+  queryFn: () => getStatus(),
+  staleTime: 5 * 60 * 1000,
+  refetchInterval: 5 * 60 * 1000,
+});
 
 export const Route = createFileRoute("/status")({
   head: () => ({
@@ -21,6 +38,8 @@ export const Route = createFileRoute("/status")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
+  // Loaded on the server so the page arrives whole: no loading box swapping for the board (layout jump).
+  loader: ({ context }) => context.queryClient.ensureQueryData(statusQuery).catch(() => undefined),
   component: Status,
 });
 
@@ -30,22 +49,21 @@ const WINDOW_LABEL: Record<(typeof UPTIME_WINDOWS)[number], string> = {
   "7d": msg("Last 7 days"),
   "30d": msg("Last 30 days"),
 };
-const time = (iso: string, tag: string) =>
-  new Date(iso).toLocaleString(tag, {
-    day: "numeric",
-    month: "short",
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZone: "UTC",
-  }) + " UTC";
+// Built by hand, not with toLocaleString: the server and the browser can format dates differently,
+// and this page is rendered on the server, so any difference breaks hydration.
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const time = (iso: string, _tag?: string) => {
+  const d = new Date(iso);
+  const hm = d.toISOString().slice(11, 16);
+  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}, ${hm} UTC`;
+};
 
 function Status() {
   const tr = useT();
-  const q = useQuery({
-    queryKey: ["status"],
-    queryFn: () => getStatus(),
-    refetchInterval: 5 * 60 * 1000,
-  });
+  // The loader's answer travels with the page; without initialData the browser would start from
+  // a loading box and not match the server's HTML.
+  const loaded = Route.useLoaderData();
+  const q = useQuery(loaded ? { ...statusQuery, initialData: loaded } : statusQuery);
   return (
     <div className={WRAP}>
       <div className="max-w-3xl">
@@ -59,7 +77,7 @@ function Status() {
           label={tr("Live")}
           title={tr("Status")}
           intro={tr(
-            "Whether omnivarus.dev is up, from a check every five minutes, and how many errors the site caught each day. Counts only: no error details and nothing about visitors.",
+            "Whether omnivarus.dev is up, from a check every five minutes, when each of our data jobs last ran, and how many errors the site caught each day. Counts only: no error details and nothing about visitors.",
           )}
         />
         <p className="mt-3 text-sm">
@@ -67,7 +85,7 @@ function Status() {
         </p>
       </div>
       {q.isPending ? (
-        <StateBox kind="loading" className="mt-8">
+        <StateBox kind="loading" className="mt-8 min-h-[60rem]">
           {tr("Loading status")}
         </StateBox>
       ) : q.isError ? (
@@ -92,67 +110,270 @@ function Status() {
   );
 }
 
-function Board({ view }: { view: StatusView }) {
+export function Board({ view }: { view: StatusView }) {
   const tr = useT();
-  if (!view.connected) {
-    return (
-      <StateBox className="mt-8">
-        {tr(
-          "Live status isn't connected yet. The site is answering, since you can read this page; uptime and error counts appear here once the status link to Sentry is set up.",
-        )}
-      </StateBox>
-    );
-  }
   const max = Math.max(1, ...view.errorsByDay.map((d) => d.count));
   return (
     <>
-      <Headline overall={view.overall} checkedAt={view.checkedAt} />
+      {view.connected ? (
+        <Headline overall={view.overall} checkedAt={view.checkedAt} />
+      ) : (
+        <StateBox className="mt-8 max-w-3xl">
+          {tr(
+            "Uptime from Sentry isn't connected right now. The site is answering, since you can read this page, and our own jobs are listed below.",
+          )}
+        </StateBox>
+      )}
+      <Maintenance />
       <Panel
         level={2}
         className="mt-8"
-        title={tr("Uptime")}
-        note={tr("Share of five-minute checks of the home page that got an answer in time.")}
-      >
-        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          {UPTIME_WINDOWS.map((w) => (
-            <li key={w} className="border border-border p-4">
-              <p className="label-mono text-muted-foreground">{tr(WINDOW_LABEL[w])}</p>
-              <p className="mt-1 font-display text-3xl font-black">
-                {view.uptime[w] === null ? "—" : `${view.uptime[w]}%`}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </Panel>
-      <Panel
-        level={2}
-        className="mt-8"
-        title={tr("Errors caught per day")}
+        title={tr("Parts of Omnivarus")}
         note={tr(
-          "Every error a page or our server reported, last 14 days, in UTC days. One broken visit can report several. A spike means we're looking at it.",
+          "Each part and when it last did its work. Slow means a job is running late; nothing is lost, numbers are just older than usual.",
         )}
       >
-        {view.errorsByDay.length === 0 ? (
-          <StateBox>{tr("No error counts yet.")}</StateBox>
+        {view.components.length === 0 ? (
+          <StateBox>{tr("No parts could be read right now.")}</StateBox>
         ) : (
-          <ol className="flex h-40 items-end gap-1" aria-label={tr("Errors caught per day")}>
-            {view.errorsByDay.map((d) => (
-              <li key={d.day} className="flex h-full min-w-0 flex-1 flex-col justify-end">
-                <span className="sr-only">
-                  {d.day}: {d.count}
-                </span>
-                <span
-                  aria-hidden="true"
-                  title={`${d.day}: ${d.count}`}
-                  className={cn("block w-full", d.count > 0 ? "bg-warn" : "bg-border")}
-                  style={{ height: `${Math.max(3, (d.count / max) * 100)}%` }}
-                />
-              </li>
+          <ul className="divide-y divide-border border border-border">
+            {view.components.map((c) => (
+              <PartRow key={c.id} part={c} now={Date.parse(view.checkedAt)} />
             ))}
-          </ol>
+          </ul>
         )}
       </Panel>
+      {view.connected ? (
+        <>
+          <Panel
+            level={2}
+            className="mt-8"
+            title={tr("Uptime")}
+            note={tr("Share of five-minute checks of the home page that got an answer in time.")}
+          >
+            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {UPTIME_WINDOWS.map((w) => (
+                <li key={w} className="border border-border p-4">
+                  <p className="label-mono text-muted-foreground">{tr(WINDOW_LABEL[w])}</p>
+                  <p className="mt-1 font-display text-3xl font-black">
+                    {view.uptime[w] === null ? "—" : `${view.uptime[w]}%`}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <DayBars days={view.days} />
+          </Panel>
+          <Panel
+            level={2}
+            className="mt-8"
+            title={tr("Answer time")}
+            note={tr(
+              "How long the home page took to answer Sentry's checks from US regions, last 24 hours. Failed checks are left out. Visitors near a Cloudflare edge usually get it faster.",
+            )}
+          >
+            <Answer response={view.response} />
+          </Panel>
+          <Panel
+            level={2}
+            className="mt-8"
+            title={tr("Errors caught per day")}
+            note={tr(
+              "Every error a page or our server reported, last 14 days, in UTC days. One broken visit can report several. A spike means we're looking at it.",
+            )}
+          >
+            {view.errorsByDay.length === 0 ? (
+              <StateBox>{tr("No error counts yet.")}</StateBox>
+            ) : (
+              <ol className="flex h-40 items-end gap-1" aria-label={tr("Errors caught per day")}>
+                {view.errorsByDay.map((d) => (
+                  <li key={d.day} className="flex h-full min-w-0 flex-1 flex-col justify-end">
+                    <span className="sr-only">
+                      {d.day}: {d.count}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      title={`${d.day}: ${d.count}`}
+                      className={cn("block w-full", d.count > 0 ? "bg-warn" : "bg-border")}
+                      style={{ height: `${Math.max(3, (d.count / max) * 100)}%` }}
+                    />
+                  </li>
+                ))}
+              </ol>
+            )}
+          </Panel>
+        </>
+      ) : null}
     </>
+  );
+}
+
+const PART_NAME: Record<Component["id"], string> = {
+  site: msg("Website"),
+  data: msg("Hourly star readings"),
+  scans: msg("Q-Day scans"),
+  record: msg("Tamper-proof Calls record"),
+  github: msg("GitHub API headroom"),
+};
+const PART_WHAT: Record<Component["id"], string> = {
+  site: msg("omnivarus.dev answering Sentry's five-minute check"),
+  data: msg("Last sweep that pulled fresh numbers from GitHub"),
+  scans: msg("Last post-quantum scan of a repo's files"),
+  record: msg("Last daily fingerprint file of every Call"),
+  github: msg("Share of our hourly GitHub allowance left"),
+};
+const HEALTH_LABEL: Record<Health, string> = {
+  ok: msg("Normal"),
+  slow: msg("Running late"),
+  down: msg("Stopped"),
+  unknown: msg("No reading"),
+};
+const HEALTH_DOT: Record<Health, string> = {
+  ok: "bg-signal",
+  slow: "bg-warn",
+  down: "bg-destructive",
+  unknown: "bg-muted-foreground",
+};
+
+function ago(iso: string, now: number, tr: ReturnType<typeof useT>): string {
+  const mins = Math.max(0, Math.round((now - Date.parse(iso)) / 60_000));
+  if (mins < 1) return tr("just now");
+  if (mins < 60) return tr("{n} min ago", { n: mins });
+  const hours = Math.round(mins / 60);
+  if (hours < 48) return tr("{n} h ago", { n: hours });
+  return tr("{n} days ago", { n: Math.round(hours / 24) });
+}
+
+/** `now` is when the status was read, the same on server and browser, so the page hydrates cleanly. */
+function PartRow({ part, now }: { part: Component; now: number }) {
+  const { t: tr, tag } = useI18n();
+  const when =
+    part.id === "github"
+      ? part.headroom == null
+        ? "—"
+        : tr("{n}% left", { n: part.headroom })
+      : part.at
+        ? part.id === "site"
+          ? tr("Checked {when}", { when: ago(part.at, now, tr) })
+          : ago(part.at, now, tr)
+        : "—";
+  return (
+    <li className="flex flex-col gap-1 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+      <div className="min-w-0">
+        <p className="font-semibold">{tr(PART_NAME[part.id])}</p>
+        <p className="text-sm text-muted-foreground">{tr(PART_WHAT[part.id])}</p>
+      </div>
+      <p className="label-mono flex shrink-0 items-center gap-2 sm:text-right">
+        <span
+          aria-hidden="true"
+          className={cn("inline-block size-2.5 rounded-full", HEALTH_DOT[part.health])}
+        />
+        <span>{tr(HEALTH_LABEL[part.health])}</span>
+        <span className="text-muted-foreground" title={part.at ? time(part.at, tag) : undefined}>
+          · {when}
+        </span>
+      </p>
+    </li>
+  );
+}
+
+const BAR_CLASS: Record<DayBar["state"], string> = {
+  up: "bg-signal",
+  partial: "bg-warn",
+  down: "bg-destructive",
+  none: "bg-border",
+};
+
+function DayBars({ days }: { days: DayBar[] }) {
+  const tr = useT();
+  if (days.length === 0) return null;
+  const measured = days.filter((d) => d.state !== "none").length;
+  return (
+    <figure className="mt-6">
+      <figcaption className="label-mono flex flex-wrap justify-between gap-2 text-muted-foreground">
+        <span>{tr("Each bar is one UTC day, last {n} days", { n: BAR_DAYS })}</span>
+        <span>{tr("{n} days measured", { n: measured })}</span>
+      </figcaption>
+      <ol
+        className="mt-2 grid h-10 gap-px"
+        style={{ gridTemplateColumns: `repeat(${days.length}, minmax(0, 1fr))` }}
+        aria-label={tr("Daily uptime")}
+      >
+        {days.map((d) => {
+          const label =
+            d.state === "none" ? tr("{day}: no data", { day: d.day }) : `${d.day}: ${d.pct ?? 0}%`;
+          return (
+            <li key={d.day} className={cn("h-full", BAR_CLASS[d.state])} title={label}>
+              <span className="sr-only">{label}</span>
+            </li>
+          );
+        })}
+      </ol>
+      <p className="label-mono mt-2 flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground">
+        <Key cls="bg-signal" text={tr("Every check passed")} />
+        <Key cls="bg-warn" text={tr("Some failed")} />
+        <Key cls="bg-destructive" text={tr("Down most of the day")} />
+        <Key cls="bg-border" text={tr("No data: before the check began or not measured")} />
+      </p>
+    </figure>
+  );
+}
+
+function Key({ cls, text }: { cls: string; text: string }) {
+  return (
+    <span className="flex items-center gap-1.5">
+      <span aria-hidden="true" className={cn("inline-block size-2.5", cls)} />
+      {text}
+    </span>
+  );
+}
+
+const sec = (ms: number) => `${(ms / 1000).toFixed(1)}s`;
+
+function Answer({ response }: { response: ResponseTimes | null }) {
+  const tr = useT();
+  if (!response) return <StateBox>{tr("No answer times yet.")}</StateBox>;
+  const top = Math.max(1, ...response.recent);
+  return (
+    <>
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <li className="border border-border p-4">
+          <p className="label-mono text-muted-foreground">{tr("Typical")}</p>
+          <p className="mt-1 font-display text-3xl font-black">{sec(response.p50)}</p>
+        </li>
+        <li className="border border-border p-4">
+          <p className="label-mono text-muted-foreground">{tr("Slowest 5%")}</p>
+          <p className="mt-1 font-display text-3xl font-black">{sec(response.p95)}</p>
+        </li>
+        <li className="border border-border p-4">
+          <p className="label-mono text-muted-foreground">{tr("Checks counted")}</p>
+          <p className="mt-1 font-display text-3xl font-black">{response.checks}</p>
+        </li>
+      </ul>
+      <ol className="mt-4 flex h-16 items-end gap-px" aria-label={tr("Latest answer times")}>
+        {response.recent.map((ms, i) => (
+          <li key={i} className="flex h-full min-w-0 flex-1 flex-col justify-end">
+            <span className="sr-only">{sec(ms)}</span>
+            <span
+              aria-hidden="true"
+              className="block w-full bg-signal/70"
+              style={{ height: `${Math.max(4, (ms / top) * 100)}%` }}
+            />
+          </li>
+        ))}
+      </ol>
+    </>
+  );
+}
+
+function Maintenance() {
+  const tr = useT();
+  const q = useQuery(siteStatusQuery);
+  if (!q.data?.on) return null;
+  return (
+    <p role="status" className="mt-4 max-w-3xl border border-warn bg-warn/10 p-4 text-sm">
+      <span className="label-mono mr-2 text-warn">{tr("Maintenance")}</span>
+      {q.data.message}
+    </p>
   );
 }
 

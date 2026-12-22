@@ -1,4 +1,7 @@
+import { publicDb } from "./radar.server";
+import { readGithubRateLimit } from "./rate-limit.server";
 import {
+  BAR_DAYS,
   SENTRY_ORG,
   SENTRY_PROJECT,
   SENTRY_REGION,
@@ -6,9 +9,15 @@ import {
   UPTIME_MONITOR_ID,
   UPTIME_WINDOWS,
   errorsByDay,
+  freshness,
+  githubHeadroom,
   offlineView,
   overallFrom,
+  responseTimes,
+  siteHealth,
+  uptimeDays,
   uptimePercent,
+  type Component,
   type StatusView,
 } from "./status";
 
@@ -17,24 +26,78 @@ let cache: { at: number; view: StatusView } | null = null;
 async function get(path: string, token: string): Promise<unknown> {
   const res = await fetch(`${SENTRY_REGION}/api/0${path}`, {
     headers: { Authorization: `Bearer ${token}` },
-    signal: AbortSignal.timeout(8000),
+    signal: AbortSignal.timeout(5000),
   });
   if (!res.ok) throw new Error(`Sentry ${res.status}`);
   return res.json();
 }
 
+/** Last run of each of our own jobs, from tables anyone can already read. Never throws. */
+async function ownParts(now: Date): Promise<Component[]> {
+  const db = publicDb();
+  const [state, scan, ledger, rate] = await Promise.allSettled([
+    db.from("radar_state").select("refreshed_at").eq("id", 1).maybeSingle(),
+    db
+      .from("pq_scans")
+      .select("scanned_at")
+      .order("scanned_at", { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+    db
+      .from("calls_ledger")
+      .select("published_at")
+      .order("published_at", { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+    readGithubRateLimit(),
+  ]);
+  const time = (
+    r: PromiseSettledResult<{ data: Record<string, unknown> | null; error: unknown }>,
+    key: string,
+  ): string | null => {
+    if (r.status !== "fulfilled" || r.value.error || !r.value.data) return null;
+    const v = r.value.data[key];
+    return typeof v === "string" ? v : null;
+  };
+  const dataAt = time(state, "refreshed_at");
+  const scanAt = time(scan, "scanned_at");
+  const recordAt = time(ledger, "published_at");
+  const gh = githubHeadroom(rate.status === "fulfilled" ? rate.value.buckets : []);
+  return [
+    { id: "data", health: freshness(dataAt, "data", now), at: dataAt },
+    { id: "scans", health: freshness(scanAt, "scans", now), at: scanAt },
+    { id: "record", health: freshness(recordAt, "record", now), at: recordAt },
+    {
+      id: "github",
+      health: gh.health,
+      at: rate.status === "fulfilled" ? rate.value.checkedAt : null,
+      headroom: gh.headroom,
+    },
+  ];
+}
+
 /**
- * Status for the public page, cached five minutes so visitors never cost more than a few Sentry
- * calls. Needs SENTRY_STATUS_TOKEN, a read-only Sentry token entered as a project secret.
+ * Status for the public page, cached five minutes per worker so visitors never cost more than a
+ * few Sentry, database and GitHub reads (GitHub's /rate_limit is free). Sentry parts need
+ * SENTRY_STATUS_TOKEN, a read-only token entered as a project secret; without it the page still
+ * shows our own jobs.
  */
 export async function loadStatus(): Promise<StatusView> {
-  const now = Date.now();
-  if (cache && now - cache.at < STATUS_CACHE_MS) return cache.view;
+  const nowMs = Date.now();
+  if (cache && nowMs - cache.at < STATUS_CACHE_MS) return cache.view;
+  const now = new Date(nowMs);
   const token = process.env["SENTRY_STATUS_TOKEN"];
-  if (!token) return offlineView(new Date(now));
+  const partsP = ownParts(now);
 
+  if (!token) {
+    const view: StatusView = { ...offlineView(now), components: await partsP };
+    cache = { at: nowMs, view };
+    return view;
+  }
+
+  const monitor = `/projects/${SENTRY_ORG}/${SENTRY_PROJECT}/uptime/${UPTIME_MONITOR_ID}`;
   const settled = await Promise.allSettled([
-    get(`/projects/${SENTRY_ORG}/${SENTRY_PROJECT}/uptime/${UPTIME_MONITOR_ID}/`, token),
+    get(`${monitor}/`, token),
     ...UPTIME_WINDOWS.map((w) =>
       get(
         `/organizations/${SENTRY_ORG}/uptime-summary/?uptimeDetectorId=${UPTIME_MONITOR_ID}&statsPeriod=${w}`,
@@ -45,27 +108,39 @@ export async function loadStatus(): Promise<StatusView> {
       `/organizations/${SENTRY_ORG}/stats_v2/?field=sum(quantity)&category=error&outcome=accepted&interval=1d&statsPeriod=14d`,
       token,
     ),
+    get(
+      `/organizations/${SENTRY_ORG}/uptime-stats/?uptimeDetectorId=${UPTIME_MONITOR_ID}&statsPeriod=${BAR_DAYS}d&resolution=1d`,
+      token,
+    ),
+    get(`${monitor}/checks/?statsPeriod=24h&per_page=100`, token),
   ]);
   const val = (i: number) => {
     const r = settled[i];
     return r?.status === "fulfilled" ? r.value : null;
   };
+  const parts = await partsP;
   if (settled.every((r) => r.status === "rejected")) {
     console.error("status: Sentry unreachable");
-    return offlineView(new Date(now));
+    const view: StatusView = { ...offlineView(now), components: parts };
+    cache = { at: nowMs, view };
+    return view;
   }
   const detector = val(0) as { uptimeStatus?: unknown } | null;
+  const overall = overallFrom(detector?.uptimeStatus);
   const view: StatusView = {
     connected: true,
-    overall: overallFrom(detector?.uptimeStatus),
+    overall,
+    components: [{ id: "site", health: siteHealth(overall), at: now.toISOString() }, ...parts],
+    days: uptimeDays(val(5), now),
+    response: responseTimes(val(6)),
     uptime: {
       "24h": uptimePercent(val(1)),
       "7d": uptimePercent(val(2)),
       "30d": uptimePercent(val(3)),
     },
     errorsByDay: errorsByDay(val(4)),
-    checkedAt: new Date(now).toISOString(),
+    checkedAt: now.toISOString(),
   };
-  cache = { at: now, view };
+  cache = { at: nowMs, view };
   return view;
 }
