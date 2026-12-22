@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-22",
+    title: msg("Top 3 blips on the home page"),
+    body: msg(
+      "A new band under the hero shows the three repos with the highest measured momentum right now, as a 2 · 1 · 3 podium on desktop and one card at a time on phones, moved by swiping, the arrows or the dots. Nothing rotates on its own. Each card shows the repo's own recent star readings, its 24h change, momentum, stars, forks, license, malware check and Early Signal, with a link to its dossier. Flagged repos never appear. It uses the same rows the home page already loads, so it adds no extra request.",
+    ),
+  },
+  {
+    date: "2026-12-22",
     title: msg("Screener cards show the number you sorted by"),
     body: msg(
       "Sort the Screener by Forks, 1h, 7d, Stars per day or Newest and every card's middle number now shows that value, marked in green, instead of always showing 24h. Stars and Momentum stay where they were. In the table the sorted column stays visible on smaller screens and is lightly shaded, and Stars per day and Newest get a column of their own while picked. Most watched and the community sorts mark the matching count on each row, shown even at 0. This only changes what is displayed: community counts still never feed momentum, Early Signal, Called it or any label. Also fixed several machine-translated community labels, such as Best docs reading as best doctors.",

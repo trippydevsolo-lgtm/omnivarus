@@ -895,3 +895,93 @@ main section[data-chapter] {
   position: absolute;
   inset: -4px -2px;
 }
+
+/* Top 3 blips band: CSS-only neon streaks, dot patches and a plinth glow (no images). */
+.top3-band {
+  background:
+    radial-gradient(
+      60% 45% at 50% 100%,
+      color-mix(in oklab, var(--signal) 16%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      115deg,
+      transparent 7.6%,
+      color-mix(in oklab, var(--signal) 45%, transparent) 8%,
+      transparent 8.5%
+    ),
+    linear-gradient(
+      115deg,
+      transparent 13.8%,
+      color-mix(in oklab, var(--signal) 15%, transparent) 14.2%,
+      transparent 15%
+    ),
+    linear-gradient(
+      65deg,
+      transparent 90.8%,
+      color-mix(in oklab, var(--signal) 45%, transparent) 91.2%,
+      transparent 91.7%
+    ),
+    linear-gradient(
+      65deg,
+      transparent 84.8%,
+      color-mix(in oklab, var(--hot) 22%, transparent) 85.2%,
+      transparent 86%
+    ),
+    var(--background);
+}
+.top3-band::before,
+.top3-band::after {
+  content: "";
+  position: absolute;
+  width: 10rem;
+  height: 7.5rem;
+  pointer-events: none;
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--signal) 35%, transparent) 1.2px,
+    transparent 1.5px
+  );
+  background-size: 14px 14px;
+  opacity: 0.7;
+}
+.top3-band::before {
+  left: 4%;
+  top: 14%;
+}
+.top3-band::after {
+  right: 4%;
+  bottom: 12%;
+}
+.top3-card {
+  box-shadow:
+    0 0 24px color-mix(in oklab, var(--signal) 14%, transparent) inset,
+    0 0 28px color-mix(in oklab, var(--signal) 14%, transparent);
+}
+.top3-first {
+  box-shadow:
+    0 0 28px color-mix(in oklab, var(--signal) 18%, transparent) inset,
+    var(--glow-signal);
+}
+.top3-crown {
+  position: absolute;
+  left: 50%;
+  top: -1.6rem;
+  width: 2.75rem;
+  height: 1.6rem;
+  transform: translateX(-50%);
+  background: var(--signal);
+  clip-path: polygon(0 100%, 0 25%, 25% 60%, 50% 0, 75% 60%, 100% 25%, 100% 100%);
+  filter: drop-shadow(0 0 10px var(--signal));
+}
+.top3-plinth {
+  position: relative;
+  height: 2rem;
+  margin: -0.5rem -2% 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--signal) 10%, var(--background)),
+    var(--background)
+  );
+  border-top: 2px solid color-mix(in oklab, var(--signal) 70%, transparent);
+  box-shadow: 0 -10px 40px color-mix(in oklab, var(--signal) 30%, transparent);
+}
