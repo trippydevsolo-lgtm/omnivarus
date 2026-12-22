@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-22",
+    title: msg("Already called, above the Call board"),
+    body: msg(
+      "Repos called in the last 30 days now sit in their own Already called strip above the Call board instead of in the ranking, since they can't be called again until those 30 days pass. They no longer count toward the board's total or take a candidate's place on a page. Each shows its score at the call next to today's score, its stars against the 7-day target (+10%) and a link to its receipt. Today's score is context only: a call is graded on its stars 7 and 30 days later and nothing else, so a score that drops after a call never changes the grade.",
+    ),
+  },
+  {
+    date: "2026-12-22",
     title: msg("Sector heat on the home page"),
     body: msg(
       "Section 04 is now Where it's moving: sectors are ranked by their median momentum, the typical repo rather than the loudest, so one breakout can't carry a whole sector. Each tile shows how many of its repos gained stars in the last 24 hours and names its loudest repo. Before, the tiles were sorted by how many repos Omnivarus tracks in each sector, which says more about the sweep than about activity, and showed an unlabelled average. Flagged and adult repos are left out, and Omnivarus's own repo is never put forward as a sector's loudest; wherever it does appear it carries an ours tag. On phones each sector gets its own full-width row. The heat is read only when the section comes into view and kept for two minutes.",

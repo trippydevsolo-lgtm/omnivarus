@@ -455,7 +455,8 @@ export type BoardStatus =
   | { kind: "conf"; need: number }
   | { kind: "score"; need: number };
 
-const NO_REPEAT_DAYS = 30;
+/** A called repo is not called again for this many days; it sits in Already called meanwhile. */
+export const NO_REPEAT_DAYS = 30;
 
 export function boardStatus(
   repo: { early_score: number | null; early_conf: number | null },

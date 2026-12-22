@@ -71,6 +71,8 @@ export type CallRow = {
   stars_7d: number | null;
   stars_30d: number | null;
   stars_now: number | null;
+  /** Today's Early Signal for the repo. Display only: a call is graded on stars, never on this. */
+  score_now?: number | null;
 };
 
 export const daysUntil = (t: number, now: number) => Math.max(0, Math.ceil((t - now) / DAY));
