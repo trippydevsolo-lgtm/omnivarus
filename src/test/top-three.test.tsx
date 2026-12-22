@@ -54,8 +54,9 @@ async function show(repos: RepoLike[]) {
   return screen.findByRole("heading", { name: "Top 3 blips" });
 }
 
-describe("Top 3 blips band", () => {
-  it("keeps reading order 1, 2, 3 and shows the podium 2 · 1 · 3 only through CSS order", async () => {
+// The first render imports the router, which is slow when the whole suite runs at once.
+describe("Top 3 blips band", { timeout: 20_000 }, () => {
+  it("keeps reading order 1, 2, 3 and shows the podium 2 · 1 · 3 only through CSS order, on every size", async () => {
     await show([repo(1), repo(2), repo(3), repo(4)]);
     const items = screen.getAllByRole("listitem");
     expect(items).toHaveLength(3);
@@ -64,9 +65,9 @@ describe("Top 3 blips band", () => {
       "o2/r2",
       "o3/r3",
     ]);
-    expect(items[0]?.className).toContain("lg:order-2");
-    expect(items[1]?.className).toContain("lg:order-1");
-    expect(items[2]?.className).toContain("lg:order-3");
+    expect(items[0]?.className).toMatch(/(^| )order-2( |$)/);
+    expect(items[1]?.className).toMatch(/(^| )order-1( |$)/);
+    expect(items[2]?.className).toMatch(/(^| )order-3( |$)/);
   });
 
   it("has arrows and one dot per card, and never says No flags for a flagged repo", async () => {
@@ -74,6 +75,16 @@ describe("Top 3 blips band", () => {
     expect(screen.getByRole("button", { name: "Next repo" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Show #2" })).toBeInTheDocument();
     expect(screen.getAllByText("No flags")).toHaveLength(1);
+  });
+
+  it("puts the dots in screen order #2, #1, #3", async () => {
+    await show([repo(1), repo(2), repo(3)]);
+    const dots = screen.getAllByRole("button", { name: /^Show #/ });
+    expect(dots.map((d) => d.getAttribute("aria-label"))).toEqual([
+      "Show #2",
+      "Show #1",
+      "Show #3",
+    ]);
   });
 
   it("renders nothing without repos", async () => {
