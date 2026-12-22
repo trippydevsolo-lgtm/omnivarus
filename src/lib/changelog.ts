@@ -8,7 +8,7 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
     date: "2026-12-22",
     title: msg("Top 3 blips on the home page"),
     body: msg(
-      "A new band under the hero shows the three repos with the highest measured momentum right now, as a 2 · 1 · 3 podium on desktop and one card at a time on phones, moved by swiping, the arrows or the dots. Nothing rotates on its own. Each card shows the repo's own recent star readings, its 24h change, momentum, stars, forks, license, malware check and Early Signal, with a link to its dossier. Flagged repos never appear. It uses the same rows the home page already loads, so it adds no extra request.",
+      "A new band under the hero shows the three repos with the highest measured momentum right now, as a 2 · 1 · 3 podium. On phones and tablets it keeps the same 2 · 1 · 3 order as a slider that opens on #1 in the middle, moved by swiping, the arrows or the dots. Nothing rotates on its own. Each card shows the repo's own recent star readings, its 24h change, momentum, stars, forks, license, malware check and Early Signal, with a link to its dossier. Flagged repos never appear. It uses the same rows the home page already loads, so it adds no extra request.",
     ),
   },
   {

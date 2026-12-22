@@ -10,8 +10,10 @@ import { cn } from "@/lib/utils";
 
 import { useT, useTimeAgo } from "@/i18n";
 
-/** Desktop shows 2 · 1 · 3 like a podium; the DOM (and screen readers) keep the order 1, 2, 3. */
-const PODIUM_ORDER = ["lg:order-2", "lg:order-1", "lg:order-3"] as const;
+/** Every size shows 2 · 1 · 3 like a podium; the DOM (and screen readers) keep the order 1, 2, 3. */
+const PODIUM_ORDER = ["order-2", "order-1", "order-3"] as const;
+/** Ranks (0-based) in the order they sit on screen: #2, #1, #3. */
+const SCREEN_ORDER = [1, 0, 2] as const;
 
 function TopCard({ repo, rank }: { repo: RepoLike; rank: number }) {
   const tr = useT();
@@ -139,7 +141,8 @@ function TopCard({ repo, rank }: { repo: RepoLike; rank: number }) {
 /**
  * Full-width "Top 3 blips" band under the hero. Uses the rows the home page already loaded
  * (flagged repos are excluded there), so it costs no extra request. Desktop: a 2 · 1 · 3 podium.
- * Below lg: one card at a time, swiped or moved with the arrows; nothing rotates on its own.
+ * Below lg: the same 2 · 1 · 3 order as a slider, one card at a time, opening on #1 in the middle;
+ * swiped or moved with the arrows; nothing rotates on its own.
  */
 export function TopThree({ repos, readAt }: { repos: RepoLike[]; readAt: string | null }) {
   const tr = useT();
@@ -150,38 +153,69 @@ export function TopThree({ repos, readAt }: { repos: RepoLike[]; readAt: string 
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => setNow(Date.now()), []);
 
-  // Which card is in view on the phone slider.
+  // Which card is in view on the slider: the one closest to its middle.
   useEffect(() => {
     const el = track.current;
-    if (!el || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset["i"] ?? 0));
+    if (!el) return;
+    let frame = 0;
+    const pick = () => {
+      frame = 0;
+      const box = el.getBoundingClientRect();
+      const mid = box.left + box.width / 2;
+      let best = -1;
+      let dist = Infinity;
+      el.querySelectorAll<HTMLElement>("[data-i]").forEach((c) => {
+        const r = c.getBoundingClientRect();
+        const d = Math.abs(r.left + r.width / 2 - mid);
+        if (d < dist) {
+          dist = d;
+          best = Number(c.dataset["i"] ?? 0);
         }
-      },
-      { root: el, threshold: 0.6 },
-    );
-    el.querySelectorAll<HTMLElement>("[data-i]").forEach((c) => io.observe(c));
-    return () => io.disconnect();
+      });
+      if (best >= 0) setActive(best);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(pick);
+    };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      el.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, [list.length]);
 
-  const go = useCallback(
-    (i: number) => {
-      const el = track.current;
-      const n = list.length;
-      if (!el || n === 0) return;
-      const next = (i + n) % n;
-      const card = el.querySelector<HTMLElement>(`[data-i="${next}"]`);
-      if (!card) return;
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const left =
-        el.scrollLeft + card.getBoundingClientRect().left - el.getBoundingClientRect().left;
-      el.scrollTo({ left, behavior: reduce ? "auto" : "smooth" });
-      setActive(next);
-    },
-    [list.length],
-  );
+  const screen = SCREEN_ORDER.filter((i) => i < list.length);
+
+  // Put a card (by rank index) in the middle of the slider.
+  const show = useCallback((i: number, smooth: boolean) => {
+    const el = track.current;
+    const card = el?.querySelector<HTMLElement>(`[data-i="${i}"]`);
+    if (!el || !card) return;
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    const box = el.getBoundingClientRect();
+    const c = card.getBoundingClientRect();
+    const left = el.scrollLeft + c.left - box.left - (box.width - c.width) / 2;
+    if (typeof el.scrollTo === "function") {
+      el.scrollTo({ left, behavior: smooth && !reduce ? "smooth" : "auto" });
+    } else {
+      el.scrollLeft = left;
+    }
+    setActive(i);
+  }, []);
+
+  // #1 sits in the middle and is the card in view when the page opens.
+  useEffect(() => {
+    if (list.length > 1) show(0, false);
+  }, [list.length, show]);
+
+  // Arrows move one place left or right on screen (#2 ← #1 → #3), wrapping at the ends.
+  const step = (d: number) => {
+    const n = screen.length;
+    if (n === 0) return;
+    const pos = Math.max(0, screen.indexOf(active as 0 | 1 | 2));
+    const next = screen[(pos + d + n) % n];
+    if (next !== undefined) show(next, true);
+  };
 
   if (list.length === 0) return null;
 
@@ -208,7 +242,7 @@ export function TopThree({ repos, readAt }: { repos: RepoLike[]; readAt: string 
         <div className="relative mx-auto mt-10 max-w-6xl lg:mt-12">
           <ol
             ref={track}
-            className="no-scrollbar flex snap-x pt-7 lg:pt-0 snap-mandatory gap-4 overflow-x-auto lg:grid lg:snap-none lg:grid-cols-[1fr_1.12fr_1fr] lg:items-end lg:gap-7 lg:overflow-visible"
+            className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pt-7 before:shrink-0 before:content-[''] before:w-[calc(7%-1rem)] after:order-last after:shrink-0 after:content-[''] after:w-[calc(7%-1rem)] sm:before:w-[calc(20%-1rem)] sm:after:w-[calc(20%-1rem)] lg:pt-0 lg:before:hidden lg:after:hidden lg:grid lg:snap-none lg:grid-cols-[1fr_1.12fr_1fr] lg:items-end lg:gap-7 lg:overflow-visible"
           >
             {list.map((repo, i) => (
               <li
@@ -216,7 +250,7 @@ export function TopThree({ repos, readAt }: { repos: RepoLike[]; readAt: string 
                 data-i={i}
                 aria-label={tr("{n} of {total}", { n: i + 1, total: list.length })}
                 className={cn(
-                  "w-[86%] shrink-0 snap-start sm:w-[60%] lg:w-auto",
+                  "w-[86%] shrink-0 snap-center sm:w-[60%] lg:w-auto",
                   PODIUM_ORDER[i],
                   i === 0 ? "lg:-translate-y-6" : "",
                 )}
@@ -231,18 +265,18 @@ export function TopThree({ repos, readAt }: { repos: RepoLike[]; readAt: string 
             <div className="mt-6 flex items-center justify-center gap-4 lg:hidden">
               <button
                 type="button"
-                onClick={() => go(active - 1)}
+                onClick={() => step(-1)}
                 aria-label={tr("Previous repo")}
                 className="grid size-11 place-items-center rounded-full border border-signal text-signal"
               >
                 <ChevronLeft className="size-5" aria-hidden="true" />
               </button>
               <div className="flex gap-2">
-                {list.map((r, i) => (
+                {screen.map((i) => (
                   <button
-                    key={r.id}
+                    key={list[i]?.id ?? i}
                     type="button"
-                    onClick={() => go(i)}
+                    onClick={() => show(i, true)}
                     aria-label={tr("Show #{n}", { n: i + 1 })}
                     aria-current={i === active ? "true" : undefined}
                     className="grid min-h-11 min-w-6 place-items-center"
@@ -258,7 +292,7 @@ export function TopThree({ repos, readAt }: { repos: RepoLike[]; readAt: string 
               </div>
               <button
                 type="button"
-                onClick={() => go(active + 1)}
+                onClick={() => step(1)}
                 aria-label={tr("Next repo")}
                 className="grid size-11 place-items-center rounded-full border border-signal text-signal"
               >
