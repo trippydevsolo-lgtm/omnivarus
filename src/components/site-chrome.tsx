@@ -1,4 +1,4 @@
-import { ChevronDown, UserRound } from "lucide-react";
+import { ChevronDown, ChevronRight, UserRound } from "lucide-react";
 import { useLiveStatus } from "@/hooks/use-live";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useHydrated } from "@tanstack/react-router";
@@ -262,10 +262,43 @@ export function SiteHeader() {
         </div>
         <AccountControl />
       </div>
-      <nav
-        aria-label={t("Main")}
-        className="no-scrollbar hidden overflow-x-auto border-t border-border px-3 md:flex xl:hidden"
-      >
+      <TabletNav />
+      <div className="border-t border-border bg-surface">
+        <div className="mx-auto max-w-[100rem] px-4 py-1.5 sm:px-6">
+          <StatusStrip />
+        </div>
+      </div>
+    </header>
+  );
+}
+
+/**
+ * Tablet nav (md to xl): one scrolling row. When links run past the edge, a fade and an arrow
+ * show there is more; the arrow scrolls the rest into view. The current page is scrolled into view.
+ */
+function TabletNav() {
+  const t = useT();
+  const ref = useRef<HTMLElement>(null);
+  const [more, setMore] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const check = () => setMore(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+    el.querySelector<HTMLElement>('[aria-current="page"]')?.scrollIntoView({
+      block: "nearest",
+      inline: "center",
+    });
+    check();
+    el.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      el.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, []);
+  return (
+    <div className="relative hidden border-t border-border md:block xl:hidden">
+      <nav ref={ref} aria-label={t("Main")} className="no-scrollbar flex overflow-x-auto px-3">
         {NAV.map((n) => (
           <Link
             key={n.to}
@@ -273,19 +306,25 @@ export function SiteHeader() {
             activeOptions={{ exact: n.to === "/" }}
             activeProps={{ className: "text-signal" }}
             inactiveProps={{ className: "text-foreground/85 hover:text-signal" }}
-            className="inline-flex shrink-0 items-center gap-1 px-3 py-2.5 font-mono text-xs font-medium uppercase tracking-widest"
+            className="inline-flex min-h-11 shrink-0 items-center gap-1 px-3 font-mono text-xs font-medium uppercase tracking-widest"
           >
             {t(n.label)}
             {n.to === "/watchlist" ? <WatchlistAlertDot /> : null}
           </Link>
         ))}
       </nav>
-      <div className="border-t border-border bg-surface">
-        <div className="mx-auto max-w-[100rem] px-4 py-1.5 sm:px-6">
-          <StatusStrip />
-        </div>
-      </div>
-    </header>
+      {more ? (
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-hidden="true"
+          onClick={() => ref.current?.scrollBy({ left: 240, behavior: "smooth" })}
+          className="absolute inset-y-0 right-0 flex w-14 items-center justify-end bg-gradient-to-l from-background via-background/90 to-transparent pr-2 text-signal"
+        >
+          <ChevronRight className="size-4" />
+        </button>
+      ) : null}
+    </div>
   );
 }
 

@@ -1,6 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 
-import { getBoard, getRecentScans, getScan } from "./pq.functions";
+import { getBoard, getBoardTop, getRecentScans, getScan } from "./pq.functions";
 
 export const scanQuery = (owner: string, name: string) =>
   queryOptions({
@@ -23,4 +23,10 @@ export const boardQuery = queryOptions({
   queryKey: ["pq", "board"],
   queryFn: () => getBoard(),
   staleTime: 60_000,
+});
+
+export const boardTopQuery = queryOptions({
+  queryKey: ["pq", "board-top"],
+  queryFn: () => getBoardTop(),
+  staleTime: 120_000,
 });

@@ -84,7 +84,7 @@ export function HeroDossier({ repo }: { repo: RepoRow }) {
           <Link
             to="/repo/$owner/$name"
             params={{ owner: repo.owner, name: repo.name }}
-            className="label-mono text-muted-foreground underline underline-offset-4 hover:text-signal"
+            className="label-mono inline-flex min-h-8 items-center text-muted-foreground underline underline-offset-4 hover:text-signal"
           >
             {tr("Full history")}
           </Link>

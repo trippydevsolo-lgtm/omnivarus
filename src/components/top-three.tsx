@@ -1,7 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
+import {
+  PODIUM_TRACK,
+  podiumItemClass,
+  usePodiumSlider,
+  type PodiumSlider,
+} from "@/hooks/use-podium-slider";
 import { EarlyChip, SignalBadge, Velocity } from "@/components/repo-bits";
 import { starPath } from "@/lib/hero-dossier";
 import type { RepoLike } from "@/lib/radar.queries";
@@ -9,11 +15,6 @@ import { classifySignal, formatCompact, licenseShort } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
 import { useT, useTimeAgo } from "@/i18n";
-
-/** Every size shows 2 · 1 · 3 like a podium; the DOM (and screen readers) keep the order 1, 2, 3. */
-const PODIUM_ORDER = ["order-2", "order-1", "order-3"] as const;
-/** Ranks (0-based) in the order they sit on screen: #2, #1, #3. */
-const SCREEN_ORDER = [1, 0, 2] as const;
 
 function TopCard({ repo, rank }: { repo: RepoLike; rank: number }) {
   const tr = useT();
@@ -144,78 +145,68 @@ function TopCard({ repo, rank }: { repo: RepoLike; rank: number }) {
  * Below lg: the same 2 · 1 · 3 order as a slider, one card at a time, opening on #1 in the middle;
  * swiped or moved with the arrows; nothing rotates on its own.
  */
+/** Arrows and dots under a podium slider (hidden from lg, where all three show). */
+export function PodiumControls({
+  slider,
+  keys,
+  prevLabel,
+  nextLabel,
+}: {
+  slider: PodiumSlider;
+  keys: string[];
+  prevLabel: string;
+  nextLabel: string;
+}) {
+  const tr = useT();
+  if (keys.length < 2) return null;
+  return (
+    <div className="mt-6 flex items-center justify-center gap-4 lg:hidden">
+      <button
+        type="button"
+        onClick={() => slider.step(-1)}
+        aria-label={prevLabel}
+        className="grid size-11 place-items-center rounded-full border border-signal text-signal"
+      >
+        <ChevronLeft className="size-5" aria-hidden="true" />
+      </button>
+      <div className="flex gap-2">
+        {slider.screen.map((i) => (
+          <button
+            key={keys[i] ?? i}
+            type="button"
+            onClick={() => slider.show(i, true)}
+            aria-label={tr("Show #{n}", { n: i + 1 })}
+            aria-current={i === slider.active ? "true" : undefined}
+            className="grid min-h-11 min-w-6 place-items-center"
+          >
+            <span
+              className={cn(
+                "block h-2.5 rounded-full transition-all",
+                i === slider.active ? "w-6 bg-signal" : "w-2.5 bg-border",
+              )}
+            />
+          </button>
+        ))}
+      </div>
+      <button
+        type="button"
+        onClick={() => slider.step(1)}
+        aria-label={nextLabel}
+        className="grid size-11 place-items-center rounded-full border border-signal text-signal"
+      >
+        <ChevronRight className="size-5" aria-hidden="true" />
+      </button>
+    </div>
+  );
+}
+
 export function TopThree({ repos, readAt }: { repos: RepoLike[]; readAt: string | null }) {
   const tr = useT();
   const ago = useTimeAgo();
   const list = repos.slice(0, 3);
-  const track = useRef<HTMLOListElement>(null);
-  const [active, setActive] = useState(0);
+  const slider = usePodiumSlider(list.length);
   const [now, setNow] = useState<number | null>(null);
   useEffect(() => setNow(Date.now()), []);
-
-  // Which card is in view on the slider: the one closest to its middle.
-  useEffect(() => {
-    const el = track.current;
-    if (!el) return;
-    let frame = 0;
-    const pick = () => {
-      frame = 0;
-      const box = el.getBoundingClientRect();
-      const mid = box.left + box.width / 2;
-      let best = -1;
-      let dist = Infinity;
-      el.querySelectorAll<HTMLElement>("[data-i]").forEach((c) => {
-        const r = c.getBoundingClientRect();
-        const d = Math.abs(r.left + r.width / 2 - mid);
-        if (d < dist) {
-          dist = d;
-          best = Number(c.dataset["i"] ?? 0);
-        }
-      });
-      if (best >= 0) setActive(best);
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(pick);
-    };
-    el.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      el.removeEventListener("scroll", onScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, [list.length]);
-
-  const screen = SCREEN_ORDER.filter((i) => i < list.length);
-
-  // Put a card (by rank index) in the middle of the slider.
-  const show = useCallback((i: number, smooth: boolean) => {
-    const el = track.current;
-    const card = el?.querySelector<HTMLElement>(`[data-i="${i}"]`);
-    if (!el || !card) return;
-    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
-    const box = el.getBoundingClientRect();
-    const c = card.getBoundingClientRect();
-    const left = el.scrollLeft + c.left - box.left - (box.width - c.width) / 2;
-    if (typeof el.scrollTo === "function") {
-      el.scrollTo({ left, behavior: smooth && !reduce ? "smooth" : "auto" });
-    } else {
-      el.scrollLeft = left;
-    }
-    setActive(i);
-  }, []);
-
-  // #1 sits in the middle and is the card in view when the page opens.
-  useEffect(() => {
-    if (list.length > 1) show(0, false);
-  }, [list.length, show]);
-
-  // Arrows move one place left or right on screen (#2 ← #1 → #3), wrapping at the ends.
-  const step = (d: number) => {
-    const n = screen.length;
-    if (n === 0) return;
-    const pos = Math.max(0, screen.indexOf(active as 0 | 1 | 2));
-    const next = screen[(pos + d + n) % n];
-    if (next !== undefined) show(next, true);
-  };
 
   if (list.length === 0) return null;
 
@@ -240,66 +231,25 @@ export function TopThree({ repos, readAt }: { repos: RepoLike[]; readAt: string 
         </p>
 
         <div className="relative mx-auto mt-10 max-w-6xl lg:mt-12">
-          <ol
-            ref={track}
-            className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pt-7 before:shrink-0 before:content-[''] before:w-[calc(7%-1rem)] after:order-last after:shrink-0 after:content-[''] after:w-[calc(7%-1rem)] sm:before:w-[calc(20%-1rem)] sm:after:w-[calc(20%-1rem)] lg:pt-0 lg:before:hidden lg:after:hidden lg:grid lg:snap-none lg:grid-cols-[1fr_1.12fr_1fr] lg:items-end lg:gap-7 lg:overflow-visible"
-          >
+          <ol ref={slider.track} className={PODIUM_TRACK}>
             {list.map((repo, i) => (
               <li
                 key={repo.id}
                 data-i={i}
                 aria-label={tr("{n} of {total}", { n: i + 1, total: list.length })}
-                className={cn(
-                  "w-[86%] shrink-0 snap-center sm:w-[60%] lg:w-auto",
-                  PODIUM_ORDER[i],
-                  i === 0 ? "lg:-translate-y-6" : "",
-                )}
+                className={podiumItemClass(i)}
               >
                 <TopCard repo={repo} rank={i + 1} />
               </li>
             ))}
           </ol>
           <div className="top3-plinth hidden lg:block" aria-hidden="true" />
-
-          {list.length > 1 ? (
-            <div className="mt-6 flex items-center justify-center gap-4 lg:hidden">
-              <button
-                type="button"
-                onClick={() => step(-1)}
-                aria-label={tr("Previous repo")}
-                className="grid size-11 place-items-center rounded-full border border-signal text-signal"
-              >
-                <ChevronLeft className="size-5" aria-hidden="true" />
-              </button>
-              <div className="flex gap-2">
-                {screen.map((i) => (
-                  <button
-                    key={list[i]?.id ?? i}
-                    type="button"
-                    onClick={() => show(i, true)}
-                    aria-label={tr("Show #{n}", { n: i + 1 })}
-                    aria-current={i === active ? "true" : undefined}
-                    className="grid min-h-11 min-w-6 place-items-center"
-                  >
-                    <span
-                      className={cn(
-                        "block h-2.5 rounded-full transition-all",
-                        i === active ? "w-6 bg-signal" : "w-2.5 bg-border",
-                      )}
-                    />
-                  </button>
-                ))}
-              </div>
-              <button
-                type="button"
-                onClick={() => step(1)}
-                aria-label={tr("Next repo")}
-                className="grid size-11 place-items-center rounded-full border border-signal text-signal"
-              >
-                <ChevronRight className="size-5" aria-hidden="true" />
-              </button>
-            </div>
-          ) : null}
+          <PodiumControls
+            slider={slider}
+            keys={list.map((r) => String(r.id))}
+            prevLabel={tr("Previous repo")}
+            nextLabel={tr("Next repo")}
+          />
         </div>
 
         <p className="mt-8 text-center lg:mt-8">

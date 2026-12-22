@@ -13,6 +13,7 @@ import { firstCallDay } from "@/lib/early";
 import { DocsLink, StateBox, Tile, TileGrid } from "@/components/kit";
 import { HeroFeed } from "@/components/hero-feed";
 import { LazyInView } from "@/components/lazy-in-view";
+import { QdayTopThree } from "@/components/qday-top-three";
 import { HeroDossier } from "@/components/hero-dossier";
 import { TopThree } from "@/components/top-three";
 import { hueStyle, RepoLine, SectionLabel } from "@/components/repo-bits";
@@ -365,29 +366,38 @@ function Index() {
               {tr("Rising GitHub projects, measured every hour.")}
             </p>
             <HeroSearch />
-            <p className="label-mono mt-3 hidden flex-wrap items-center gap-x-4 gap-y-2 text-muted-foreground sm:flex">
+            <p className="label-mono mt-3 hidden flex-wrap items-center gap-x-4 gap-y-0 text-muted-foreground sm:flex">
               <span>{tr("Or jump in:")}</span>
-              <Link to="/screener" className="text-foreground/85 hover:text-signal">
+              <Link
+                to="/screener"
+                className="inline-flex min-h-8 items-center text-foreground/85 hover:text-signal"
+              >
                 {tr("Full screener")}
               </Link>
               <Link
                 to="/sector/$name"
                 params={{ name: "AI & Agents" }}
-                className="text-foreground/85 hover:text-signal"
+                className="inline-flex min-h-8 items-center text-foreground/85 hover:text-signal"
               >
                 {tr("AI & Agents")}
               </Link>
               <Link
                 to="/sector/$name"
                 params={{ name: "Rust" }}
-                className="text-foreground/85 hover:text-signal"
+                className="inline-flex min-h-8 items-center text-foreground/85 hover:text-signal"
               >
                 {tr("Rust")}
               </Link>
-              <Link to="/calls" className="text-foreground/85 hover:text-signal">
+              <Link
+                to="/calls"
+                className="inline-flex min-h-8 items-center text-foreground/85 hover:text-signal"
+              >
                 {tr("Track record")}
               </Link>
-              <Link to="/scanner" className="text-foreground/85 hover:text-signal">
+              <Link
+                to="/scanner"
+                className="inline-flex min-h-8 items-center text-foreground/85 hover:text-signal"
+              >
                 {tr("Post-quantum scanner")}
               </Link>
             </p>
@@ -642,7 +652,7 @@ function Index() {
             </div>
             <Link
               to="/screener"
-              className="label-mono mt-4 inline-flex items-center gap-2 text-signal hover:text-foreground"
+              className="label-mono mt-4 inline-flex min-h-11 items-center gap-2 text-signal hover:text-foreground"
             >
               {tr("View full screener")} <ArrowUpRight className="size-3.5" />
             </Link>
@@ -812,6 +822,9 @@ function Index() {
           >
             <ShieldCheck className="size-4" /> {tr("Open the scanner")}
           </Link>
+          <LazyInView fallback={<div className="mt-16 min-h-[44rem]" aria-hidden="true" />}>
+            <QdayTopThree />
+          </LazyInView>
         </div>
       </section>
 
