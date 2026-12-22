@@ -37,12 +37,18 @@ async function get(path: string, token: string, timeoutMs = 5000): Promise<unkno
 }
 
 /**
- * Daily uptime counts. Ninety days of checks is a heavier query than the rest, so it gets
- * more time; if it still fails we ask for 30 days, and the older bars stay "no data".
+ * Daily uptime counts. This endpoint ignores statsPeriod and reads its window from `since` and
+ * `until` (Unix seconds), defaulting to one day minus a second, which Sentry rejects for daily
+ * buckets. So we pass the window ourselves: from the start of the oldest UTC day to now. Ninety
+ * days is a heavier query, so it gets more time; if it fails we ask for 30 days.
  */
-async function dayStats(token: string): Promise<unknown> {
-  const path = (days: number) =>
-    `/organizations/${SENTRY_ORG}/uptime-stats/?uptimeDetectorId=${UPTIME_MONITOR_ID}&statsPeriod=${days}d&resolution=1d`;
+async function dayStats(token: string, now: Date): Promise<unknown> {
+  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const until = Math.floor(now.getTime() / 1000);
+  const path = (days: number) => {
+    const since = Math.floor((today - (days - 1) * 86_400_000) / 1000);
+    return `/organizations/${SENTRY_ORG}/uptime-stats/?uptimeDetectorId=${UPTIME_MONITOR_ID}&since=${since}&until=${until}&resolution=1d`;
+  };
   try {
     return await get(path(BAR_DAYS), token, 9000);
   } catch (e) {
@@ -127,7 +133,7 @@ export async function loadStatus(): Promise<StatusView> {
       `/organizations/${SENTRY_ORG}/stats_v2/?field=sum(quantity)&category=error&outcome=accepted&interval=1d&statsPeriod=14d`,
       token,
     ),
-    dayStats(token),
+    dayStats(token, now),
     get(`${monitor}/checks/?statsPeriod=24h&per_page=100`, token),
   ]);
   const val = (i: number) => {
