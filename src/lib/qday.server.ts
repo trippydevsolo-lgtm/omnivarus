@@ -46,7 +46,9 @@ export async function loadBoard() {
         scannedAt: s?.scanned_at ?? null,
         mlkem: has(s?.pqc, "mlkem"),
         mldsa: has(s?.pqc, "mldsa"),
-        evidence: s ? pqcEvidence({ pqc: asList(s.pqc), crypto: asList(s.crypto) }).level : null,
+        evidence: s
+          ? pqcEvidence({ repo: l.repo, pqc: asList(s.pqc), crypto: asList(s.crypto) }).level
+          : null,
         curve: s ? curveWatch({ families: asList(s.families), crypto: asList(s.crypto) }) : null,
       };
     }),

@@ -573,7 +573,7 @@ const SECTIONS: {
         "Verified means independently tested, and nothing reaches it yet: Omnivarus has no independent test source, so the step stays empty rather than being filled with a guess. Adopted means measurable use across the ecosystem and is not measured yet.",
       ),
       msg(
-        "What it does not check: Omnivarus does not read source code, so a library that writes its own ML-KEM (rather than depending on one) stays at Mentioned. The levels are labels beside the score; the score formula above is unchanged. A README naming a standard is never treated as proof that a project is secure or uses it.",
+        "What it does not check: Omnivarus does not read source code, so a library that writes its own ML-KEM (rather than depending on one) stays at Mentioned, unless it is one of the few known post-quantum libraries Omnivarus already recognises as dependencies (liboqs and its Go and Python bindings, noble-post-quantum, CIRCL), which count as Implemented. The levels are labels beside the score; the score formula above is unchanged. A README naming a standard is never treated as proof that a project is secure or uses it.",
       ),
     ],
   },

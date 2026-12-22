@@ -73,7 +73,7 @@ export function PqReport({
   const pqcDeps = result.deps.crypto.filter((d) => d.kind === "pqc");
   const advisories = result.advisories;
   const affected = result.vulnerablePackages;
-  const evidence = pqcEvidence({ pqc: result.pqc, crypto: result.deps.crypto });
+  const evidence = pqcEvidence({ repo: fullName, pqc: result.pqc, crypto: result.deps.crypto });
   const curve = curveWatch({ families: result.families, crypto: result.deps.crypto });
   const cap = score === null ? "none" : pqCap(result);
   // The age depends on the clock, so it is added after the page has loaded in the browser.
@@ -162,7 +162,9 @@ export function PqReport({
                   ? evidence.implemented
                   : false;
             const status = reached
-              ? "Reached"
+              ? step.id === "implemented" && evidence.knownLibrary
+                ? "Reached · known post-quantum library"
+                : "Reached"
               : step.id === "verified"
                 ? "No independent test yet"
                 : step.id === "adopted"

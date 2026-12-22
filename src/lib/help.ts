@@ -329,7 +329,7 @@ export const FAQ: HelpEntry[] = [
   {
     q: msg("A library says it supports ML-KEM. Why is it only Mentioned?"),
     a: msg(
-      "Mentioned means the names appear in its files, which includes docs and comments. Implemented needs a dependency on a known post-quantum library. Omnivarus does not read source code, so a library that writes its own ML-KEM stays at Mentioned, and nothing is Verified until there is an independent test source.",
+      "Mentioned means the names appear in its files, which includes docs and comments. Implemented needs a dependency on a known post-quantum library, or the repo being one of those known libraries itself. Omnivarus does not read source code, so any other library that writes its own ML-KEM stays at Mentioned, and nothing is Verified until there is an independent test source.",
     ),
     anchor: "evidence-levels",
     pages: ["/qday", "/scanner"],

@@ -10,6 +10,7 @@ import type { RepoLike } from "@/lib/radar.queries";
 import { sectorHue } from "@/lib/sectors";
 import { earlyView } from "@/lib/early";
 import { classifySignal, formatCompact, formatVelocity, licenseLabel } from "@/lib/signals";
+import { isOwnRepo } from "@/lib/sector-heat";
 import { cn } from "@/lib/utils";
 
 import { useT, useTimeAgo } from "@/i18n";
@@ -268,6 +269,20 @@ export function RepoHover({ repo, children }: { repo: RepoLike; children: React.
 }
 
 /** One ranked repository line: used for top lists everywhere. Breakouts glow. */
+/** Marks Omnivarus's own repo wherever it shows up, so the site never looks like it grades itself unmarked. */
+export function OursTag({ owner, name }: { owner: string; name: string }) {
+  const tr = useT();
+  if (!isOwnRepo(owner, name)) return null;
+  return (
+    <span
+      className="label-mono shrink-0 border border-border px-1.5 py-0.5 text-muted-foreground"
+      title={tr("This is Omnivarus's own repo")}
+    >
+      {tr("ours")}
+    </span>
+  );
+}
+
 export function RepoLine({ repo, rank }: { repo: RepoLike; rank?: number }) {
   const hot = classifySignal(repo) === "BREAKOUT";
   return (
@@ -305,6 +320,7 @@ export function RepoLine({ repo, rank }: { repo: RepoLike; rank?: number }) {
               <span className="text-muted-foreground max-sm:sr-only">{repo.owner}/</span>
               {repo.name}
             </span>
+            <OursTag owner={repo.owner} name={repo.name} />
           </span>
           <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
             <SectorChip sector={repo.sector} />

@@ -8,6 +8,8 @@ import { loadBuilder } from "./builders.server";
 import { rankAuthors, type AuthorRepoRow } from "./builders";
 import { LIST_COLS, SEED_STEPS, loadRepo, publicDb, runSweep, withSparks } from "./radar.server";
 import { ADULT_FILTER } from "./adult";
+import { SECTOR_NAMES } from "./sectors";
+import { sectorHeat, type HeatInput, type SectorHeat } from "./sector-heat";
 
 export type Overview = {
   repos: number;
@@ -433,3 +435,41 @@ export const getSector = createServerFn({ method: "GET" })
 export const getAuthor = createServerFn({ method: "GET" })
   .inputValidator((d) => z.object({ login: z.string().max(100) }).parse(d))
   .handler(async ({ data }) => loadBuilder(data.login));
+
+const HEAT_PAGE = 1000;
+const HEAT_MAX_PAGES = 10;
+
+/**
+ * Sector heat for the home page, read lazily when the section comes into view and kept for
+ * two minutes. Flagged and adult repos are never read. An empty answer is never kept.
+ */
+export const getSectorHeat = createServerFn({ method: "GET" }).handler(
+  async (): Promise<SectorHeat[]> => {
+    try {
+      return await pageCache.get("sector-heat", async () => {
+        const db = publicDb();
+        const rows: HeatInput[] = [];
+        for (let page = 0; page < HEAT_MAX_PAGES; page++) {
+          const { data, error } = await db
+            .from("repos")
+            .select("sector, owner, name, momentum, gain_24h, v24h_measured")
+            .eq("flagged", false)
+            .not("full_name", "imatch", ADULT_FILTER.name)
+            .or(ADULT_FILTER.description)
+            .not("topics", "ov", ADULT_FILTER.topics)
+            .order("id", { ascending: true })
+            .range(page * HEAT_PAGE, page * HEAT_PAGE + HEAT_PAGE - 1);
+          if (error) throw new NotCached(error.message);
+          rows.push(...((data ?? []) as HeatInput[]));
+          if (!data || data.length < HEAT_PAGE) break;
+        }
+        const heat = sectorHeat(rows, SECTOR_NAMES);
+        if (heat.length === 0) throw new NotCached("no sector readings");
+        return heat;
+      });
+    } catch (e) {
+      if (!(e instanceof NotCached)) console.error(e);
+      return [];
+    }
+  },
+);
