@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-22",
+    title: msg("Screener cards show the number you sorted by"),
+    body: msg(
+      "Sort the Screener by Forks, 1h, 7d, Stars per day or Newest and every card's middle number now shows that value, marked in green, instead of always showing 24h. Stars and Momentum stay where they were. In the table the sorted column stays visible on smaller screens and is lightly shaded, and Stars per day and Newest get a column of their own while picked. Most watched and the community sorts mark the matching count on each row, shown even at 0. This only changes what is displayed: community counts still never feed momentum, Early Signal, Called it or any label. Also fixed several machine-translated community labels, such as Best docs reading as best doctors.",
+    ),
+  },
+  {
+    date: "2026-12-22",
     title: msg("GitHub names in discussions"),
     body: msg(
       "Members who sign in with GitHub now post under their name instead of Member plus a short code. GitHub sign-in runs through WorkOS, whose sign-in record has no name, so right after a GitHub sign-in the Omnivarus server asks WorkOS for it and stores it where members cannot edit it. The browser never supplies the name. A Google name still comes first if you use both, a GitHub sign-in still has no picture, and your email is never used. Sign in with GitHub once more to pick up your name; earlier posts keep the name they were posted with. The Privacy policy now says GitHub sign-in passes on your name as well as your email.",

@@ -12,7 +12,8 @@ import { earlyView } from "@/lib/early";
 import { classifySignal, formatCompact, formatVelocity, licenseLabel } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
-import { useT } from "@/i18n";
+import { useT, useTimeAgo } from "@/i18n";
+import { msg } from "@/i18n/messages";
 export const hueStyle = (sector: string) => ({ "--hue": sectorHue(sector) }) as CSSProperties;
 
 export function BrandMark({ className }: { className?: string }) {
@@ -334,6 +335,7 @@ export function RepoCard({
   description,
   hideEstimates,
   footer,
+  sort,
 }: {
   repo: RepoLike;
   rank?: number;
@@ -341,9 +343,14 @@ export function RepoCard({
   hideEstimates?: boolean;
   /** Extra line under the description, such as the Screener's watch and signal totals. */
   footer?: React.ReactNode;
+  /** The list's active sort (Screener). The middle stat shows the number the list is sorted by. */
+  sort?: string | undefined;
 }) {
   const tr = useT();
+  const ago = useTimeAgo();
   const hot = classifySignal(repo) === "BREAKOUT";
+  const mid = sortStat(repo, sort, hideEstimates, ago);
+  const statLabel = (on: boolean) => cn("label-mono", on ? "text-signal" : "text-muted-foreground");
   return (
     <article
       className={cn(
@@ -402,21 +409,19 @@ export function RepoCard({
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3 border-t border-border/60 pt-3">
         <dl className="grid grid-cols-3 gap-3">
           <div>
-            <dt className="label-mono text-muted-foreground">{tr("Stars")}</dt>
+            <dt className={statLabel(sort === "stars")}>{tr("Stars")}</dt>
             <dd className="font-mono text-sm tabular-nums">{formatCompact(repo.stars)}</dd>
           </div>
           <div>
-            <dt className="label-mono text-muted-foreground">24h</dt>
-            <dd className="text-sm">
-              <Velocity
-                value={repo.v24h}
-                measured={repo.v24h_measured}
-                estimate={hideEstimates ? "hide" : "show"}
-              />
-            </dd>
+            <dt className={statLabel(mid.active)}>
+              {mid.label === "24h" || mid.label === "1h" || mid.label === "7d"
+                ? mid.label
+                : tr(mid.label)}
+            </dt>
+            <dd className="text-sm">{mid.value}</dd>
           </div>
           <div>
-            <dt className="label-mono text-muted-foreground">{tr("Momentum")}</dt>
+            <dt className={statLabel(sort === "momentum")}>{tr("Momentum")}</dt>
             <dd className="num text-sm">{repo.momentum.toFixed(1)}</dd>
           </div>
         </dl>
@@ -424,4 +429,63 @@ export function RepoCard({
       </div>
     </article>
   );
+}
+
+/**
+ * The card's middle stat: the number the list is sorted by when it isn't already on the card
+ * (Stars and Momentum always are), otherwise 24h. Display only; it changes no ranking.
+ */
+function sortStat(
+  repo: RepoLike,
+  sort: string | undefined,
+  hideEstimates: boolean | undefined,
+  ago: (iso: string | null, now: number) => string,
+): { label: string; value: React.ReactNode; active: boolean } {
+  const estimate = hideEstimates ? "hide" : "show";
+  switch (sort) {
+    case "forks":
+      return {
+        label: msg("Forks"),
+        value: <span className="font-mono tabular-nums">{formatCompact(repo.forks)}</span>,
+        active: true,
+      };
+    case "v1h":
+      return {
+        label: "1h",
+        value: <Velocity value={repo.v1h} measured={repo.v1h_measured} estimate={estimate} />,
+        active: true,
+      };
+    case "v7d":
+      return {
+        label: "7d",
+        value: <Velocity value={repo.v7d} measured={repo.v7d_measured} estimate={estimate} />,
+        active: true,
+      };
+    case "stars_per_day":
+      return {
+        label: msg("Stars/day"),
+        value: (
+          <span className="font-mono tabular-nums">
+            {formatCompact(Number(repo.stars_per_day ?? 0))}
+          </span>
+        ),
+        active: true,
+      };
+    case "repo_created_at":
+      return {
+        label: msg("Created"),
+        value: (
+          <span className="font-mono tabular-nums">
+            {repo.repo_created_at ? ago(repo.repo_created_at, Date.now()) : "—"}
+          </span>
+        ),
+        active: true,
+      };
+    default:
+      return {
+        label: "24h",
+        value: <Velocity value={repo.v24h} measured={repo.v24h_measured} estimate={estimate} />,
+        active: sort === "v24h",
+      };
+  }
 }
