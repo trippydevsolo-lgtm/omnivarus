@@ -197,6 +197,13 @@
       "when": 1797811803448,
       "tag": "0027_apply_screener_signal_sort",
       "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1797898253240,
+      "tag": "0028_reflag_activity_lure",
+      "breakpoints": true
     }
   ]
 }
