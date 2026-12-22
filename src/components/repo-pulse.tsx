@@ -14,11 +14,26 @@ import {
   topSignals,
   watchedLabel,
   type PublicCounts,
+  type SignalKind,
 } from "@/lib/pulse";
 import { useSessionUser } from "@/lib/session";
 import { cn } from "@/lib/utils";
 
 import { useT } from "@/i18n";
+/** Puts the sorted-by signal first among the chips, even when it has no votes yet. */
+function pinSignal(
+  top: ReturnType<typeof topSignals>,
+  counts: PublicCounts,
+  highlight: "watchers" | SignalKind | undefined,
+) {
+  if (!highlight || highlight === "watchers") return top;
+  const label = SIGNAL_KINDS.find(([k]) => k === highlight)?.[1] ?? highlight;
+  return [
+    { kind: highlight, label, votes: counts[highlight] },
+    ...top.filter((s) => s.kind !== highlight),
+  ].slice(0, 2);
+}
+
 const COUNTS_KEY = ["community", "public-counts"] as const;
 
 /** Watch totals and 7-day signal totals for one page of repos (up to 100). Works signed out. */
@@ -48,26 +63,34 @@ export function RepoPulse({
   counts,
   loading,
   className,
+  highlight,
 }: {
   fullName: string;
   counts: PublicCounts | undefined;
   loading?: boolean;
   className?: string;
+  /** The count the list is sorted by: always shown and marked, even at 0. Display only. */
+  highlight?: "watchers" | SignalKind | undefined;
 }) {
   const tr = useT();
   const [open, setOpen] = useState(false);
   const c = counts ?? EMPTY_COUNTS;
-  const top = topSignals(c);
+  const top = pinSignal(topSignals(c), c, highlight);
   return (
     <div className={cn("flex min-h-8 flex-wrap items-center gap-x-3 gap-y-1.5", className)}>
-      <span className="label-mono inline-flex items-center gap-1.5 text-muted-foreground">
+      <span
+        className={cn(
+          "label-mono inline-flex items-center gap-1.5",
+          highlight === "watchers" ? "text-signal" : "text-muted-foreground",
+        )}
+      >
         <Eye className="size-3.5" aria-hidden="true" />
         {loading ? tr("Watched by …") : watchedLabel(c.watchers)}
       </span>
       {top.map((s) => (
         <span
           key={s.kind}
-          className="tag"
+          className={cn("tag", s.kind === highlight && "border-signal text-signal")}
           title={tr("{label}: {votes} in the last 7 days", { label: s.label, votes: s.votes })}
         >
           {s.label} · {s.votes}

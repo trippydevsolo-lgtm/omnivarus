@@ -2514,5 +2514,7 @@
   "Nobody followed yet. Tap Follow on any": "Personne n'a encore suivi. Appuyez sur Suivre n'importe lequel",
   "to keep them here.": "Pour les garder ici.",
   "npm trusted publishing": "Publication de confiance npm",
-  "docker compose file": "fichier docker compose"
+  "docker compose file": "fichier docker compose",
+  "Stars/day": "Étoiles/jour",
+  "Created": "Créé"
 }

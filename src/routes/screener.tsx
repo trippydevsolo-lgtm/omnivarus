@@ -34,7 +34,7 @@ import { SECTOR_NAMES } from "@/lib/sectors";
 import { classifySignal, formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
-import { msg, useT } from "@/i18n";
+import { msg, useT, useTimeAgo } from "@/i18n";
 /** Rows per layout in the server HTML; the rest appear once the page is running. */
 const SSR_ROWS = 10;
 
@@ -137,6 +137,22 @@ const COMMUNITY_SORT_LABELS: Record<string, string> = {
   sig_docs: msg("Best docs"),
 };
 
+/** Which pulse count to mark for a sort (Most watched and the community sorts). */
+const PULSE_HIGHLIGHT: Record<string, "watchers" | "boost" | "prod" | "docs"> = {
+  watched: "watchers",
+  sig_boost: "boost",
+  sig_prod: "prod",
+  sig_docs: "docs",
+};
+
+/** Sorts with no column of their own: the table adds one while they're picked. */
+const EXTRA_SORT_COLUMN: Record<string, string> = {
+  stars_per_day: msg("Stars/day"),
+  repo_created_at: msg("Created"),
+};
+
+const SORTED_CELL = "bg-signal/5";
+
 const ALL_SORT_LABELS: Record<string, string> = { ...SORT_LABELS, ...COMMUNITY_SORT_LABELS };
 
 function Screener() {
@@ -147,6 +163,10 @@ function Screener() {
   const { view, ...query } = search;
   const { data } = useSuspenseQuery({ ...listQuery(query), initialData: loaded.list });
   const grid = view === "grid";
+  const ago = useTimeAgo();
+  const extraCol = EXTRA_SORT_COLUMN[search.sort];
+  // The sorted column is never hidden on narrower tables, and its cells get a light tint.
+  const cell = (key: string, hidden: string) => (search.sort === key ? SORTED_CELL : hidden);
   const { data: overviewData } = useSuspenseQuery({
     ...overviewQuery,
     initialData: loaded.overview,
@@ -158,6 +178,7 @@ function Screener() {
       fullName={fullName}
       counts={pulse.data?.[fullName.toLowerCase()]}
       loading={pulse.isPending}
+      highlight={PULSE_HIGHLIGHT[search.sort]}
     />
   );
   const [drawer, setDrawer] = useState(false);
@@ -718,6 +739,7 @@ function Screener() {
                   rank={(data.page - 1) * data.size + i + 1}
                   description={grid}
                   hideEstimates
+                  sort={search.sort}
                   footer={pulseFor(r.full_name)}
                 />
               ))}
@@ -744,6 +766,22 @@ function Screener() {
                         {tr("Trend")} <InfoTip term="trend" />
                       </span>
                     </th>
+                    {extraCol ? (
+                      <th
+                        scope="col"
+                        aria-sort={search.asc ? "ascending" : "descending"}
+                        className="px-3 py-3 text-right"
+                      >
+                        <span className="label-mono inline-flex items-center gap-1 text-signal">
+                          {tr(extraCol)}
+                          {search.asc ? (
+                            <ArrowUp className="size-3" />
+                          ) : (
+                            <ArrowDown className="size-3" />
+                          )}
+                        </span>
+                      </th>
+                    ) : null}
                     {COLUMNS.map((c) => {
                       const active = search.sort === c.key;
                       return (
@@ -751,7 +789,7 @@ function Screener() {
                           key={c.key}
                           scope="col"
                           aria-sort={active ? (search.asc ? "ascending" : "descending") : "none"}
-                          className={cn("px-3 py-3 text-right", c.className)}
+                          className={cn("px-3 py-3 text-right", !active && c.className)}
                         >
                           <Link
                             from="/screener"
@@ -859,20 +897,37 @@ function Screener() {
                         <td className={T.td}>
                           <Spark points={r.spark} hot={hot} />
                         </td>
-                        <td className={T.tdNum}>{formatCompact(r.stars)}</td>
-                        <td className={cn(T.tdNum, "hidden text-muted-foreground xl:table-cell")}>
+                        {extraCol ? (
+                          <td className={cn(T.tdNum, SORTED_CELL)}>
+                            {search.sort === "stars_per_day"
+                              ? formatCompact(Number(r.stars_per_day ?? 0))
+                              : r.repo_created_at
+                                ? ago(r.repo_created_at, Date.now())
+                                : "—"}
+                          </td>
+                        ) : null}
+                        <td className={cn(T.tdNum, cell("stars", ""))}>{formatCompact(r.stars)}</td>
+                        <td
+                          className={cn(
+                            T.tdNum,
+                            "text-muted-foreground",
+                            cell("forks", "hidden xl:table-cell"),
+                          )}
+                        >
                           {formatCompact(r.forks)}
                         </td>
-                        <td className={cn(T.tdNum, "hidden lg:table-cell")}>
+                        <td className={cn(T.tdNum, cell("v1h", "hidden lg:table-cell"))}>
                           <Velocity value={r.v1h} measured={r.v1h_measured} estimate="hide" />
                         </td>
-                        <td className={T.tdNum}>
+                        <td className={cn(T.tdNum, cell("v24h", ""))}>
                           <Velocity value={r.v24h} measured={r.v24h_measured} estimate="hide" />
                         </td>
-                        <td className={cn(T.tdNum, "hidden lg:table-cell")}>
+                        <td className={cn(T.tdNum, cell("v7d", "hidden lg:table-cell"))}>
                           <Velocity value={r.v7d} measured={r.v7d_measured} estimate="hide" />
                         </td>
-                        <td className={cn(T.td, "num text-right")}>{r.momentum.toFixed(1)}</td>
+                        <td className={cn(T.td, "num text-right", cell("momentum", ""))}>
+                          {r.momentum.toFixed(1)}
+                        </td>
                         <td className={cn(T.td, "hidden lg:table-cell")}>
                           <SignalBadge repo={r} />
                         </td>
