@@ -14,9 +14,10 @@ import { DocsLink, StateBox, Tile, TileGrid } from "@/components/kit";
 import { HeroFeed } from "@/components/hero-feed";
 import { LazyInView } from "@/components/lazy-in-view";
 import { QdayTopThree } from "@/components/qday-top-three";
+import { SectorHeatBoard, SectorHeatGrid } from "@/components/sector-heat";
 import { HeroDossier } from "@/components/hero-dossier";
 import { TopThree } from "@/components/top-three";
-import { hueStyle, RepoLine, SectionLabel } from "@/components/repo-bits";
+import { RepoLine, SectionLabel } from "@/components/repo-bits";
 import {
   Accordion,
   AccordionContent,
@@ -275,7 +276,6 @@ function Index() {
   const leader = top[0];
   const measuredShare = overview.repos > 0 ? overview.measured / overview.repos : 0;
   const sectorMap = new Map(overview.sectors.map((s) => [s.sector, s]));
-  const maxSector = Math.max(1, ...overview.sectors.map((s) => s.count));
   // Counted in the database across every tracked repo, refreshed every minute.
   const { data: counts } = useQuery({ ...signalCountsQuery, initialData: data.signals });
   const signalCount = (label: string) => {
@@ -288,7 +288,10 @@ function Index() {
   const rankedSectors = [...SECTOR_NAMES].sort(
     (a, b) => (sectorMap.get(b)?.count ?? 0) - (sectorMap.get(a)?.count ?? 0),
   );
-  const shownSectors = allSectors ? rankedSectors : rankedSectors.slice(0, 8);
+  const countSectors = rankedSectors.map((name) => ({
+    sector: name,
+    count: sectorMap.get(name)?.count ?? 0,
+  }));
   useLandingFx();
   const hitRate = (
     <>
@@ -666,8 +669,10 @@ function Index() {
           <ChapterHead id="sectors" />
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <SectionLabel>{tr("{SECTOR_COUNT}-sector ecosystem", { SECTOR_COUNT })}</SectionLabel>
-              <h2 className={H2}>{tr("Pick your band")}</h2>
+              <SectionLabel>
+                {tr("Sector heat · {SECTOR_COUNT} sectors", { SECTOR_COUNT })}
+              </SectionLabel>
+              <h2 className={H2}>{tr("Where it's moving")}</h2>
             </div>
             <p className="label-mono text-muted-foreground">
               {overview.repos.toLocaleString("en-US")} {tr("repos tracked")}
@@ -675,39 +680,14 @@ function Index() {
           </div>
           <p className={LEAD}>
             {tr(
-              "The busiest sectors right now. Each has its own page: the loudest repos, languages, licenses, topics and a room to talk.",
+              "Sectors ranked by their median momentum, the typical repo rather than the loudest one, so a single breakout can't carry a whole sector. Each tile names its loudest repo and opens the sector's own page. Flagged repos are left out.",
             )}
           </p>
-          <div
-            id="sector-grid"
-            className="mt-8 grid grid-cols-2 border-l border-t border-border md:grid-cols-4"
+          <LazyInView
+            fallback={<SectorHeatGrid heat={[]} fallback={countSectors} showAll={allSectors} />}
           >
-            {shownSectors.map((name, i) => {
-              const s = sectorMap.get(name);
-              return (
-                <Link
-                  key={name}
-                  to="/sector/$name"
-                  params={{ name }}
-                  style={hueStyle(name)}
-                  className={`fx-spot group relative border-b border-r border-border bg-background p-4 transition-colors hover:bg-accent sm:p-5 ${!allSectors && i >= 6 ? "max-md:hidden" : ""}`}
-                >
-                  <span
-                    className="hue-bg absolute inset-y-0 left-0 w-1"
-                    style={{ opacity: 0.25 + ((s?.count ?? 0) / maxSector) * 0.75 }}
-                  />
-                  <span className="hue-text block truncate font-display text-sm font-bold uppercase">
-                    {name}
-                  </span>
-                  <span className="num mt-3 block text-2xl">{s?.count ?? 0}</span>
-                  <span className="label-mono text-muted-foreground">
-                    {tr("repos")}
-                    {s && s.momentum >= 0.05 ? ` · avg ${s.momentum.toFixed(1)}` : ""}
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
+            <SectorHeatBoard fallback={countSectors} showAll={allSectors} />
+          </LazyInView>
           <button
             type="button"
             aria-expanded={allSectors}

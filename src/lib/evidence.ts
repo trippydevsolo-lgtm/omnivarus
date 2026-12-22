@@ -18,7 +18,7 @@ export const EVIDENCE_STEPS = [
     id: "implemented",
     label: "Implemented",
     rule: msg(
-      "The repo depends on a known post-quantum library, read from GitHub's dependency list. A library that writes its own ML-KEM stays at Mentioned here, because Omnivarus does not read source code.",
+      "The repo depends on a known post-quantum library, read from GitHub's dependency list, or is one of those known libraries itself (a short curated list). Any other library that writes its own ML-KEM stays at Mentioned here, because Omnivarus does not read source code.",
     ),
   },
   {
@@ -39,24 +39,45 @@ export type PqcEvidence = {
   level: EvidenceLevel;
   mentioned: boolean;
   implemented: boolean;
+  /** True when Implemented comes from the repo being a known post-quantum library. */
+  knownLibrary: boolean;
   /** Always false until an independent test source exists. */
   verified: false;
   /** Always null until ecosystem use is measured. */
   adopted: null;
 };
 
+/**
+ * Repos that are themselves the post-quantum libraries pq.ts recognises as dependencies.
+ * Curated by hand and kept short: a repo is added only when its packages are on that list.
+ */
+export const KNOWN_PQC_LIBRARY_REPOS: ReadonlySet<string> = new Set([
+  "open-quantum-safe/liboqs",
+  "open-quantum-safe/liboqs-go",
+  "open-quantum-safe/liboqs-python",
+  "paulmillr/noble-post-quantum",
+  "cloudflare/circl",
+]);
+
+export const isKnownPqcLibrary = (repo: string | null | undefined) =>
+  !!repo && KNOWN_PQC_LIBRARY_REPOS.has(repo.toLowerCase());
+
 type EvidenceInput = {
+  /** owner/name, so a known post-quantum library counts as implementing the standards itself. */
+  repo?: string | null;
   pqc?: { hits: number }[] | null | undefined;
   crypto?: { kind: string }[] | null | undefined;
 };
 
 export function pqcEvidence(r: EvidenceInput): PqcEvidence {
-  const implemented = (r.crypto ?? []).some((d) => d.kind === "pqc");
+  const knownLibrary = isKnownPqcLibrary(r.repo);
+  const implemented = knownLibrary || (r.crypto ?? []).some((d) => d.kind === "pqc");
   const mentioned = implemented || (r.pqc ?? []).some((f) => f.hits > 0);
   return {
     level: implemented ? "implemented" : mentioned ? "mentioned" : "none",
     mentioned,
     implemented,
+    knownLibrary,
     verified: false,
     adopted: null,
   };

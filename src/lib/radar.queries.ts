@@ -14,6 +14,7 @@ import {
   getSector,
   listRepos,
   getSignalCounts,
+  getSectorHeat,
 } from "./radar.functions";
 
 export const overviewQuery = queryOptions({
@@ -137,4 +138,11 @@ export const followersQuery = queryOptions({
   queryKey: ["radar", "followers"],
   queryFn: () => getFollowTotals(),
   staleTime: 60_000,
+});
+
+/** Read only when section 04 comes into view; the server keeps it for two minutes. */
+export const sectorHeatQuery = queryOptions({
+  queryKey: ["radar", "sector-heat"],
+  queryFn: () => getSectorHeat(),
+  staleTime: 120_000,
 });

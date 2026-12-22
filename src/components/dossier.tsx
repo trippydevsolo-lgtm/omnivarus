@@ -24,7 +24,14 @@ import {
   TileGrid,
 } from "@/components/kit";
 import { dedupeTags } from "@/lib/tags";
-import { RepoLine, SectorChip, SignalBadge, Velocity, WatchButton } from "@/components/repo-bits";
+import {
+  OursTag,
+  RepoLine,
+  SectorChip,
+  SignalBadge,
+  Velocity,
+  WatchButton,
+} from "@/components/repo-bits";
 import { EarlyPanel } from "@/components/early-panel";
 import { EmbedPanel } from "@/components/embed-panel";
 import { StarChart } from "@/components/star-chart";
@@ -431,6 +438,7 @@ export function Dossier({
               <span className="text-muted-foreground">{repo.owner}/</span>
               {repo.name}
             </h1>
+            <OursTag owner={repo.owner} name={repo.name} />
           </div>
           {tab === "signal" ? (
             <p className="mt-4 max-w-3xl break-words text-muted-foreground">

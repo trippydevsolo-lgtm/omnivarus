@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-22",
+    title: msg("Sector heat on the home page"),
+    body: msg(
+      "Section 04 is now Where it's moving: sectors are ranked by their median momentum, the typical repo rather than the loudest, so one breakout can't carry a whole sector. Each tile shows how many of its repos gained stars in the last 24 hours and names its loudest repo. Before, the tiles were sorted by how many repos Omnivarus tracks in each sector, which says more about the sweep than about activity, and showed an unlabelled average. Flagged and adult repos are left out, and Omnivarus's own repo is never put forward as a sector's loudest; wherever it does appear it carries an ours tag. On phones each sector gets its own full-width row. The heat is read only when the section comes into view and kept for two minutes.",
+    ),
+  },
+  {
+    date: "2026-12-22",
     title: msg("Q-Day top 3 on the home page, and a clearer tablet menu"),
     body: msg(
       "The Q-Day chapter on the home page now ends with the three highest readings from the Q-Day leaderboard, as the same 2 · 1 · 3 podium as Top 3 blips, and as a slider on phones and tablets that opens on #1. Each card shows the score, the reading, which new standards were found and how far the evidence goes (Mentioned or Implemented), so a high score from mentions alone is not mistaken for proof. These are first-pass readings, not a security audit. The band loads only when you scroll near it, from a cached read. On tablets the menu row now fades at the edge with an arrow when more links sit off screen, its links are taller to tap, and a few small links on the home page got bigger tap areas.",
@@ -638,6 +645,13 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 ];
 
 export const METHOD_CHANGES: ChangeEntry[] = [
+  {
+    date: "2026-12-22",
+    title: msg("Known post-quantum libraries count as Implemented"),
+    body: msg(
+      "A repo that is itself one of the post-quantum libraries Omnivarus already recognises as a dependency (liboqs and its Go and Python bindings, noble-post-quantum, CIRCL) now reaches Implemented on the evidence ladder. Before, those libraries stayed at Mentioned because they do not depend on a post-quantum library, they are one. Other libraries that write their own ML-KEM still stay at Mentioned, because Omnivarus does not read source code. The PQ score is unchanged; this is only the evidence label beside it.",
+    ),
+  },
   {
     date: "2026-12-21",
     title: msg("Early Signal: young repos compared with young repos"),
