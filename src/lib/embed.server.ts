@@ -1,3 +1,4 @@
+import { callDay, loadRepoCall } from "@/lib/call-stamp.server";
 import { readScan } from "@/lib/pq.server";
 import { publicDb, withSparks } from "@/lib/radar.server";
 import type { EmbedRepo } from "@/lib/embed";
@@ -41,7 +42,14 @@ async function readEmbedRepo(
     const scan = await readScan(owner, name);
     pq = scan ? scan.score : undefined;
   }
-  return { ...data, flagged: !!data.flagged, spark, pq };
+  const call = data.flagged ? null : await loadRepoCall(data.id);
+  return {
+    ...data,
+    flagged: !!data.flagged,
+    spark,
+    pq,
+    call: call && { n: call.n, at: callDay(call.called_at) },
+  };
 }
 
 export const embedHeaders = (type: string, maxAge = 300) => ({

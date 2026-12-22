@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { callDay, loadRepoCall } from "@/lib/call-stamp.server";
 import { repoCardSvg } from "@/lib/og-card";
 import { pngResponse, svgToPng } from "@/lib/og-image.server";
 import { publicDb } from "@/lib/radar.server";
@@ -22,21 +23,37 @@ export const Route = createFileRoute("/api/public/og/repo/$owner/$name")({
           const { data } = await publicDb()
             .from("repos")
             .select(
-              "full_name, description, language, stars, forks, momentum, v24h, v1h_measured, v24h_measured, v7d_measured, flagged",
+              "id, full_name, description, stars, momentum, v7d, v24h, v1h_measured, v24h_measured, v7d_measured, early_score, early_days, flagged",
             )
             .ilike("full_name", full)
             .maybeSingle();
           if (data && !data.flagged) {
             const growth = hasGrowthEvidence(data);
+            const call = await loadRepoCall(data.id);
+            // Measured facts only. Early Signal shows once the repo has its 7 days of readings.
+            const scored = data.early_score !== null && (data.early_days ?? 0) >= 7;
             card = repoCardSvg({
               fullName: data.full_name,
               description: data.description,
               stats: [
-                ["Momentum", growth ? data.momentum.toFixed(1) : "Warming up"],
                 ["Stars", formatCompact(data.stars)],
-                ["Stars 24h", data.v24h_measured ? formatVelocity(data.v24h, true) : "Not yet"],
-                ["Language", data.language ?? "—"],
+                ["7-day growth", data.v7d_measured ? formatVelocity(data.v7d, true) : "Warming up"],
+                ["Early Signal", scored ? String(data.early_score) : "Warming up"],
+                ["Momentum", growth ? data.momentum.toFixed(1) : "Warming up"],
               ],
+              call: call && {
+                n: call.n,
+                calledAt: callDay(call.called_at),
+                starsAtCall: formatCompact(call.stars_at_call),
+                sinceCall:
+                  call.stars_at_call > 0
+                    ? `${data.stars >= call.stars_at_call ? "+" : "−"}${(
+                        (Math.abs(data.stars - call.stars_at_call) / call.stars_at_call) *
+                        100
+                      ).toFixed(1)}%`
+                    : null,
+                result7: call.result7,
+              },
             });
           }
         }

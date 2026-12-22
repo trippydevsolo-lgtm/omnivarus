@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-22",
+    title: msg("Share images that carry the receipt"),
+    body: msg(
+      "A dossier's link preview now shows stars, 7-day star growth, Early Signal and momentum, all from stored readings. A repo that has been called also gets a Call stamp: its Call number and date, the stars it had at the call and its 7-day grade, or the day the grade is due. README cards and the widget share the same signature, a green top edge and the // OMNIVARUS line with the Call number when there is one. Badges stay small. Early Signal reads Warming up until a repo has 7 days of readings, and hidden or untracked repos still get a plain card.",
+    ),
+  },
+  {
+    date: "2026-12-22",
     title: msg("Already called, above the Call board"),
     body: msg(
       "Repos called in the last 30 days now sit in their own Already called strip above the Call board instead of in the ranking, since they can't be called again until those 30 days pass. They no longer count toward the board's total or take a candidate's place on a page. Each shows its score at the call next to today's score, its stars against the 7-day target (+10%) and a link to its receipt. Today's score is context only: a call is graded on its stars 7 and 30 days later and nothing else, so a score that drops after a call never changes the grade.",
