@@ -166,7 +166,12 @@ function Screener() {
   const ago = useTimeAgo();
   const extraCol = EXTRA_SORT_COLUMN[search.sort];
   // The sorted column is never hidden on narrower tables, and its cells get a light tint.
-  const cell = (key: string, hidden: string) => (search.sort === key ? SORTED_CELL : hidden);
+  const cell = (key: string, hidden: string) =>
+    search.sort === key ? SORTED_CELL : colHidden(key, hidden);
+  // An extra sort column (Stars/day, Created) would push the table past a 1280px laptop: drop 1H there.
+  function colHidden(key: string, hidden: string) {
+    return extraCol && key === "v1h" ? "hidden 2xl:table-cell" : hidden;
+  }
   const { data: overviewData } = useSuspenseQuery({
     ...overviewQuery,
     initialData: loaded.overview,
@@ -789,7 +794,10 @@ function Screener() {
                           key={c.key}
                           scope="col"
                           aria-sort={active ? (search.asc ? "ascending" : "descending") : "none"}
-                          className={cn("px-3 py-3 text-right", !active && c.className)}
+                          className={cn(
+                            "px-3 py-3 text-right",
+                            !active && colHidden(c.key, c.className),
+                          )}
                         >
                           <Link
                             from="/screener"
@@ -851,6 +859,7 @@ function Screener() {
                           className={cn(
                             T.td,
                             "max-w-[13rem] py-4 lg:max-w-[18rem] xl:max-w-[15rem] 2xl:max-w-[30rem]",
+                            extraCol && "xl:max-w-[14rem]",
                           )}
                         >
                           <RepoHover repo={r}>
