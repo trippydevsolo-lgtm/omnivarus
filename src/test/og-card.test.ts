@@ -49,3 +49,31 @@ describe("share images", () => {
     expect(tags).toContainEqual({ name: "twitter:card", content: "summary_large_image" });
   });
 });
+
+describe("dossier share image with a Call", () => {
+  const base = {
+    fullName: "tiann/iDroid",
+    description: "An Android tool",
+    stats: [["Stars", "18.8K"]] as [string, string][],
+  };
+  it("stamps the Call number, date and grade from stars", () => {
+    const svg = repoCardSvg({
+      ...base,
+      call: {
+        n: 1,
+        calledAt: "21 Dec 2026",
+        starsAtCall: "18.0K",
+        sinceCall: "+4.4%",
+        result7: "Due 28 Dec",
+      },
+    });
+    expect(svg).toContain("CALLED #1 · 21 DEC 2026");
+    expect(svg).toContain("Called at 18.0K stars · +4.4% since · 7-day grade: Due 28 Dec");
+    expect(svg).not.toContain(">DOSSIER<");
+  });
+  it("keeps the plain DOSSIER label without a Call", () => {
+    const svg = repoCardSvg(base);
+    expect(svg).toContain(">DOSSIER<");
+    expect(svg).not.toContain("CALLED #");
+  });
+});

@@ -63,7 +63,28 @@ export function wrap(s: string, size: number, maxW: number, lines: number, font:
   return out;
 }
 
-function frame(inner: string, label: string) {
+/** A Call stamp: the dated proof that makes a preview worth sharing. Green, never magenta. */
+export type CallStamp = {
+  n: number;
+  /** "21 Dec 2026" */
+  calledAt: string;
+  starsAtCall: string;
+  /** Star growth since the call, "+4.4%", when it can be measured. */
+  sinceCall?: string | null;
+  /** "Hit", "Miss" or "Due 28 Dec": graded on stars only, never on today's score. */
+  result7: string;
+};
+
+function stampSvg(c: CallStamp) {
+  const text = `CALLED #${c.n} · ${drawable(c.calledAt).toUpperCase()}`;
+  const w = Math.round(width(text, 20, "mono")) + 40;
+  return `<g transform="translate(${OG_W - 64 - w} 58)">
+  <rect width="${w}" height="46" rx="4" fill="#07110b" stroke="${GREEN}" stroke-width="2"/>
+  <text x="${w / 2}" y="30" text-anchor="middle" font-family="JetBrains Mono Medium" font-size="20" fill="${GREEN}" letter-spacing="1">${esc(text)}</text>
+</g>`;
+}
+
+function frame(inner: string, label: string | CallStamp) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${OG_W}" height="${OG_H}" viewBox="0 0 ${OG_W} ${OG_H}">
 <rect width="${OG_W}" height="${OG_H}" fill="${INK}"/>
 <g stroke="${LINE}" stroke-width="1">${Array.from({ length: 11 }, (_, i) => `<line x1="${i * 120}" y1="0" x2="${i * 120}" y2="${OG_H}"/>`).join("")}${Array.from({ length: 6 }, (_, i) => `<line x1="0" y1="${i * 126}" x2="${OG_W}" y2="${i * 126}"/>`).join("")}</g>
@@ -75,7 +96,7 @@ function frame(inner: string, label: string) {
   <ellipse cx="18" cy="18" rx="16.3" ry="4.5" transform="rotate(-28 18 18)" fill="none" stroke="${GREEN}" stroke-width="1.8"/>
   <text x="50" y="29" font-family="Unbounded ExtraBold" font-size="28" fill="#ffffff">OMNI<tspan fill="${GREEN}">VARUS</tspan></text>
 </g>
-<text x="${OG_W - 64}" y="92" text-anchor="end" font-family="JetBrains Mono Medium" font-size="20" fill="${MUTED}" letter-spacing="2">${esc(label)}</text>
+${typeof label === "string" ? `<text x="${OG_W - 64}" y="92" text-anchor="end" font-family="JetBrains Mono Medium" font-size="20" fill="${MUTED}" letter-spacing="2">${esc(label)}</text>` : stampSvg(label)}
 ${inner}
 <text x="64" y="${OG_H - 48}" font-family="JetBrains Mono Medium" font-size="22" fill="${MUTED}">omnivarus.dev · measured every hour</text>
 </svg>`;
@@ -94,12 +115,17 @@ export type RepoCard = {
   fullName: string;
   description: string | null;
   stats: [label: string, value: string][];
+  /** The repo's latest Call, when it has one. */
+  call?: CallStamp | null;
 };
 
 export function repoCardSvg(r: RepoCard): string {
   const [owner = "", name] = drawable(r.fullName).split("/");
   const title = fitLine((name ?? owner).toUpperCase(), 72, OG_W - 128, 40, "display");
-  const desc = r.description ? wrap(drawable(r.description), 30, OG_W - 128, 2, "body") : [];
+  // A called repo trades its second description line for the receipt line.
+  const desc = r.description
+    ? wrap(drawable(r.description), 30, OG_W - 128, r.call ? 1 : 2, "body")
+    : [];
   const top = 176;
   const titleY = top + 30 + title.size;
   const descY = titleY + 54;
@@ -111,8 +137,13 @@ export function repoCardSvg(r: RepoCard): string {
 <text x="64" y="${top}" font-family="JetBrains Mono Medium" font-size="26" fill="${GREEN}">${esc(owner)} /</text>
 <text x="64" y="${titleY}" font-family="Unbounded ExtraBold" font-size="${title.size}" fill="#ffffff">${esc(title.text)}</text>
 ${desc.map((l, i) => `<text x="64" y="${descY + i * 40}" font-family="Space Grotesk Medium" font-size="30" fill="#c9ccd1">${esc(l)}</text>`).join("")}
+${
+  r.call
+    ? `<text x="64" y="${descY + desc.length * 40 + (desc.length ? 4 : 0)}" font-family="JetBrains Mono Medium" font-size="24" fill="${GREEN}">${esc(`Called at ${drawable(r.call.starsAtCall)} stars${r.call.sinceCall ? ` · ${drawable(r.call.sinceCall)} since` : ""} · 7-day grade: ${drawable(r.call.result7)}`)}</text>`
+    : ""
+}
 ${stats}`;
-  return frame(inner, "DOSSIER");
+  return frame(inner, r.call ?? "DOSSIER");
 }
 
 export type CallsCard = {

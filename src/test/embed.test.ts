@@ -135,3 +135,17 @@ describe("public API", () => {
     expect(parseListParams(new URLSearchParams("")).limit).toBe(25);
   });
 });
+
+describe("shared signature", () => {
+  it("adds the Call stamp to cards and widgets, never on hidden repos", async () => {
+    const { signature, repoCardEmbedSvg, widgetHtml } = await import("@/lib/embed");
+    const called = repo({ call: { n: 1, at: "21 Dec 2026" } });
+    expect(signature(called)).toBe("// OMNIVARUS · CALLED #1 · 21 DEC 2026");
+    expect(signature(repo())).toBe("// OMNIVARUS");
+    expect(signature(repo({ flagged: true, call: { n: 1, at: "21 Dec 2026" } }))).toBe(
+      "// OMNIVARUS",
+    );
+    expect(repoCardEmbedSvg("a/b", called, "dark")).toContain("CALLED #1");
+    expect(widgetHtml("a/b", called, "dark", "https://omnivarus.dev")).toContain("CALLED #1");
+  });
+});
