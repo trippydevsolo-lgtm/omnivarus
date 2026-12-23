@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronRight, UserRound } from "lucide-react";
+import { ChevronDown, UserRound } from "lucide-react";
 import { useLiveStatus } from "@/hooks/use-live";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useHydrated } from "@tanstack/react-router";
@@ -17,6 +17,13 @@ import { useEffect, useRef, useState } from "react";
 
 import { openPalette } from "@/components/command-palette";
 import { HelpButton } from "@/components/help-helper";
+import {
+  GroupMenus,
+  isCurrent,
+  NAV_GROUPS,
+  NavPageLink,
+  useNavLocation,
+} from "@/components/site-nav";
 import { BrandMark } from "@/components/repo-bits";
 import {
   Sheet,
@@ -35,19 +42,6 @@ import { cn } from "@/lib/utils";
 import { LanguagePicker } from "@/components/language-picker";
 import { useWatchlistAlerts } from "@/hooks/use-watchlist-alerts";
 import { useI18n, useT, type MessageKey, useTimeAgo } from "@/i18n";
-
-const NAV = [
-  { to: "/", label: "nav.radar" },
-  { to: "/screener", label: "nav.screener" },
-  { to: "/calls", label: "nav.calls" },
-  { to: "/authors", label: "nav.builders" },
-  { to: "/scanner", label: "nav.scanner" },
-  { to: "/community", label: "nav.community" },
-  { to: "/compare", label: "nav.compare" },
-  { to: "/watchlist", label: "nav.watchlist" },
-  { to: "/roadmap", label: "nav.roadmap" },
-  { to: "/docs", label: "nav.method" },
-] as const satisfies readonly { to: string; label: MessageKey }[];
 
 /** Small count on the Watchlist link when watched repos changed signal label (Docs #watchlist-alerts). */
 function WatchlistAlertDot({ className }: { className?: string }) {
@@ -228,20 +222,8 @@ export function SiteHeader() {
             OMNI<span className="text-signal">VARUS</span>
           </span>
         </Link>
-        <nav aria-label={t("Main")} className="hidden items-center xl:flex 2xl:gap-1">
-          {NAV.map((n) => (
-            <Link
-              key={n.to}
-              to={n.to}
-              activeOptions={{ exact: n.to === "/" }}
-              activeProps={{ className: "bg-signal text-primary-foreground" }}
-              inactiveProps={{ className: "text-foreground/85 hover:text-signal" }}
-              className="inline-flex items-center gap-1 whitespace-nowrap px-1.5 py-2 font-mono text-xs font-medium uppercase tracking-wider transition-colors 2xl:px-2.5"
-            >
-              {t(n.label)}
-              {n.to === "/watchlist" ? <WatchlistAlertDot /> : null}
-            </Link>
-          ))}
+        <nav aria-label={t("Main")} className="hidden xl:block">
+          <GroupMenus alert={<WatchlistAlertDot />} />
         </nav>
         <div className="ml-auto flex shrink-0 items-center gap-1.5 min-[24rem]:gap-2">
           <LanguagePicker />
@@ -272,59 +254,13 @@ export function SiteHeader() {
   );
 }
 
-/**
- * Tablet nav (md to xl): one scrolling row. When links run past the edge, a fade and an arrow
- * show there is more; the arrow scrolls the rest into view. The current page is scrolled into view.
- */
+/** Tablet nav (md to xl): the same six menus as desktop, sharing one row so nothing scrolls off. */
 function TabletNav() {
   const t = useT();
-  const ref = useRef<HTMLElement>(null);
-  const [more, setMore] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const check = () => setMore(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
-    el.querySelector<HTMLElement>('[aria-current="page"]')?.scrollIntoView({
-      block: "nearest",
-      inline: "center",
-    });
-    check();
-    el.addEventListener("scroll", check, { passive: true });
-    window.addEventListener("resize", check);
-    return () => {
-      el.removeEventListener("scroll", check);
-      window.removeEventListener("resize", check);
-    };
-  }, []);
   return (
-    <div className="relative hidden border-t border-border md:block xl:hidden">
-      <nav ref={ref} aria-label={t("Main")} className="no-scrollbar flex overflow-x-auto px-3">
-        {NAV.map((n) => (
-          <Link
-            key={n.to}
-            to={n.to}
-            activeOptions={{ exact: n.to === "/" }}
-            activeProps={{ className: "text-signal" }}
-            inactiveProps={{ className: "text-foreground/85 hover:text-signal" }}
-            className="inline-flex min-h-11 shrink-0 items-center gap-1 px-3 font-mono text-xs font-medium uppercase tracking-widest"
-          >
-            {t(n.label)}
-            {n.to === "/watchlist" ? <WatchlistAlertDot /> : null}
-          </Link>
-        ))}
-      </nav>
-      {more ? (
-        <button
-          type="button"
-          tabIndex={-1}
-          aria-hidden="true"
-          onClick={() => ref.current?.scrollBy({ left: 240, behavior: "smooth" })}
-          className="absolute inset-y-0 right-0 flex w-14 items-center justify-end bg-gradient-to-l from-background via-background/90 to-transparent pr-2 text-signal"
-        >
-          <ChevronRight className="size-4" />
-        </button>
-      ) : null}
-    </div>
+    <nav aria-label={t("Main")} className="hidden border-t border-border px-3 md:block xl:hidden">
+      <GroupMenus size="row" alert={<WatchlistAlertDot />} />
+    </nav>
   );
 }
 
@@ -369,30 +305,56 @@ export function MobileTabBar() {
           <Menu className="size-5" aria-hidden="true" />
           <span>{t("nav.more")}</span>
         </SheetTrigger>
-        <SheetContent side="bottom" className="border-border bg-background">
+        <SheetContent
+          side="bottom"
+          className="max-h-[85dvh] overflow-y-auto border-border bg-background pb-[calc(1.5rem+env(safe-area-inset-bottom))]"
+        >
           <SheetHeader>
             <SheetTitle className="font-display uppercase">{t("nav.allPages")}</SheetTitle>
             <SheetDescription className="sr-only">{t("nav.allPagesHint")}</SheetDescription>
           </SheetHeader>
-          <ul className="grid grid-cols-2 gap-px border border-border bg-border">
-            {NAV.map((n) => (
-              <li key={n.to} className="bg-background">
-                <Link
-                  to={n.to}
-                  onClick={() => setOpen(false)}
-                  activeOptions={{ exact: n.to === "/" }}
-                  activeProps={{ className: "text-signal" }}
-                  className="flex items-center gap-1.5 p-4 font-mono text-sm uppercase tracking-widest"
-                >
-                  {t(n.label)}
-                  {n.to === "/watchlist" ? <WatchlistAlertDot /> : null}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <AllPages onPick={() => setOpen(false)} />
         </SheetContent>
       </Sheet>
     </nav>
+  );
+}
+
+/** Phone More sheet: every page, in the same six groups as the desktop menus. */
+function AllPages({ onPick }: { onPick: () => void }) {
+  const t = useT();
+  const { pathname, tab } = useNavLocation();
+  return (
+    <div className="space-y-5">
+      {NAV_GROUPS.map((g) => (
+        <section key={g.id} aria-labelledby={`nav-sheet-${g.id}`}>
+          <h3 id={`nav-sheet-${g.id}`} className="label-mono mb-2 text-muted-foreground">
+            {t(g.label)}
+          </h3>
+          <ul className="grid grid-cols-2 gap-px border border-border bg-border [&>li:last-child:nth-child(odd)]:col-span-2">
+            {g.pages.map((p) => {
+              const current = isCurrent(p, pathname, tab);
+              return (
+                <li key={`${p.to}${p.search?.tab ?? ""}`} className="bg-background">
+                  <NavPageLink
+                    page={p}
+                    current={current}
+                    onClick={onPick}
+                    className={cn(
+                      "flex min-h-12 items-center gap-1.5 px-3 py-2 font-mono text-xs uppercase tracking-wider",
+                      current ? "text-signal" : "text-foreground",
+                    )}
+                  >
+                    {t(p.label)}
+                    {p.to === "/watchlist" ? <WatchlistAlertDot /> : null}
+                  </NavPageLink>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
   );
 }
 

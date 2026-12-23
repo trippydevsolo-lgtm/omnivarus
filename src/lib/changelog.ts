@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-23",
+    title: msg("Every page in the main menu"),
+    body: msg(
+      "The top menu now has six groups: Discover, Calls, Builders, Safety, Community and About. Each opens a list of its pages with a line on what each is for, so Weekly movers, the Call board, Sweep finds, Builder graph, Q-Day, Status, Changelog and Get your badge no longer live only in the footer. Tablets show the same six menus in one row. On phones, More now lists every page in the same six groups. Search finds the newer pages too.",
+    ),
+  },
+  {
+    date: "2026-12-23",
     title: msg("Weekly movers, and Calls on the star chart"),
     body: msg(
       "A new Weekly movers page (omnivarus.dev/movers) ranks repos by real stars gained in the last 7 days, from our own readings only: a repo whose week isn't fully measured is left out, never estimated. Filter by sector, and Called repos carry their Call number. On dossiers, a repo with a Call now shows it on the star chart: a marker at the Call, the +10% bar its 7-day grade needs, and the result once it's graded. Busy repos' charts also keep showing their newest readings instead of stopping at an old cap.",
