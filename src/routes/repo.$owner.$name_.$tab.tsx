@@ -2,7 +2,8 @@
 // risk, Code, Rivals, Community). The overview stays at /repo/<owner>/<name>.
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 
-import { DOSSIER_TABS, Dossier, type DossierTab } from "@/components/dossier";
+import { Dossier } from "@/components/dossier";
+import { DOSSIER_TABS, type DossierTab } from "@/lib/dossier-tabs";
 import { RouteError } from "@/components/route-states";
 import { shareImage } from "@/lib/feeds";
 import { repoQuery } from "@/lib/radar.queries";

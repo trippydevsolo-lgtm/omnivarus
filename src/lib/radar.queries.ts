@@ -5,7 +5,7 @@ import { getMovers } from "./movers.functions";
 
 import {
   getAuthor,
-  getAuthors,
+  getAuthorsPage,
   getCall,
   getCallBoard,
   getSweepFinds,
@@ -71,10 +71,10 @@ export type RepoRow = Awaited<ReturnType<typeof listRepos>>["rows"][number];
 export type RepoLike = Omit<RepoRow, "spark"> & { spark?: number[] };
 export type RepoFull = NonNullable<Awaited<ReturnType<typeof getRepo>>>;
 
-export const authorsQuery = (adult = false) =>
+export const authorsQuery = (adult = false, page = 1, asc = false) =>
   queryOptions({
-    queryKey: ["radar", "authors", adult],
-    queryFn: () => getAuthors({ data: { adult } }),
+    queryKey: ["radar", "authors", adult, page, asc],
+    queryFn: () => getAuthorsPage({ data: { adult, page, asc } }),
     staleTime: 60_000,
   });
 
