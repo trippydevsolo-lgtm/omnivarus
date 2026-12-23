@@ -18,7 +18,7 @@ const CALL_COLS =
 
 const admin = async () => (await import("@/integrations/supabase/client.server")).supabaseAdmin;
 
-async function post(url: string, content: string): Promise<"ok" | "stop"> {
+export async function post(url: string, content: string): Promise<"ok" | "stop"> {
   try {
     const res = await fetch(url, {
       method: "POST",
@@ -96,4 +96,30 @@ async function save(db: Awaited<ReturnType<typeof admin>>, value: AlertState) {
   await db
     .from("site_settings")
     .upsert({ key: STATE_KEY, value: value as never, updated_at: new Date().toISOString() });
+}
+
+/** Cool-down for the admin test button, per server instance. */
+export const TEST_ALERT_COOLDOWN_MS = 60_000;
+let lastTestAt = 0;
+
+export type TestAlertResult =
+  | { result: "sent"; at: string }
+  | { result: "no webhook" }
+  | { result: "discord refused" }
+  | { result: "too soon"; retryInSeconds: number };
+
+/** Posts one clearly labelled test line, so an admin can see alerts reach the channel. */
+export async function sendTestAlert(now = Date.now()): Promise<TestAlertResult> {
+  const url = process.env["DISCORD_ALERTS_WEBHOOK_URL"]?.trim();
+  if (!validWebhook(url)) return { result: "no webhook" };
+  const wait = lastTestAt + TEST_ALERT_COOLDOWN_MS - now;
+  if (wait > 0) return { result: "too soon", retryInSeconds: Math.ceil(wait / 1000) };
+  lastTestAt = now;
+  const at = new Date(now).toISOString();
+  const text = `🧪 TEST alert from omnivarus.dev site controls, ${at.slice(0, 16).replace("T", " ")} UTC. Not a Call or a Breakout: nothing to act on.`;
+  return (await post(url, text)) === "ok" ? { result: "sent", at } : { result: "discord refused" };
+}
+
+export function resetTestAlertCooldown(): void {
+  lastTestAt = 0;
 }

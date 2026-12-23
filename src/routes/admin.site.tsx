@@ -12,6 +12,7 @@ import {
   cleanMessage,
   maintenanceView,
 } from "@/lib/site-status";
+import { sendDiscordTestAlert } from "@/lib/discord-test.functions";
 import { getGithubRateLimit } from "@/lib/rate-limit.functions";
 import { siteStatusQuery } from "@/lib/site-status.queries";
 
@@ -37,11 +38,12 @@ function AdminSite() {
           }
           label="Admin"
           title="Site controls"
-          intro="Switch the site-wide maintenance banner on or off, and see how much of GitHub's hourly allowance is left. The banner is only a notice: every page keeps working while it shows."
+          intro="Switch the site-wide maintenance banner on or off, see how much of GitHub's hourly allowance is left, and send a test line to the Discord alerts channel. The banner is only a notice: every page keeps working while it shows."
         />
         <>
           <Maintenance />
           <GithubRateLimit />
+          <DiscordTest />
         </>
       </div>
     </AdminGate>
@@ -258,6 +260,48 @@ function GithubRateLimit() {
           </div>
         </div>
       )}
+    </Panel>
+  );
+}
+
+const TEST_RESULT: Record<string, string> = {
+  sent: "Sent. Check the alerts channel in Discord for a line starting with TEST.",
+  "no webhook": "No Discord webhook is set on the server, so nothing was sent.",
+  "discord refused":
+    "Discord did not accept the message. The webhook may have been deleted or rate limited.",
+};
+
+function DiscordTest() {
+  const send = useMutation({ mutationFn: () => sendDiscordTestAlert() });
+  const r = send.data;
+  return (
+    <Panel
+      className="mt-8 max-w-3xl"
+      level={2}
+      title="Discord alerts"
+      note="Sends one line marked TEST to the alerts channel, to check Calls and Breakouts will reach it. No pings, and at most one test a minute."
+    >
+      <div className="grid gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            className="btn-ghost"
+            onClick={() => send.mutate()}
+            disabled={send.isPending}
+          >
+            {send.isPending ? "Sending" : "Send test alert"}
+          </button>
+        </div>
+        <p className="text-sm text-muted-foreground" role="status" aria-live="polite">
+          {send.isError
+            ? "The test could not be sent. Try again in a minute."
+            : !r
+              ? ""
+              : r.result === "too soon"
+                ? `One test a minute. Try again in ${r.retryInSeconds} s.`
+                : TEST_RESULT[r.result]}
+        </p>
+      </div>
     </Panel>
   );
 }
