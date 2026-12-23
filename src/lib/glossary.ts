@@ -4,7 +4,7 @@ export const GLOSSARY = {
   momentum: {
     title: msg("Momentum"),
     body: msg(
-      "One score for how fast a repo is gaining stars right now: 3 × the 1-hour change + 1.5 × the 24-hour change + 0.5 × the 7-day change. Recent movement counts most.",
+      "One score for how fast a repo is gaining stars right now: 3 × the 1-hour change + 1.5 × the 24-hour change + 0.5 × the 7-day change, measured windows only, each capped at +100%. Recent movement counts most.",
     ),
     anchor: "momentum",
   },

@@ -29,7 +29,8 @@ function Row({ c, n, now }: { c: CallRow; n: number; now: number }) {
   const tr = useT();
   const [owner = "", name = ""] = c.full_name.split("/");
   const calledAt = new Date(c.called_at).getTime();
-  const graded7 = callOutcome(c.stars_at_call, c.stars_7d, HIT_7D) !== "pending";
+  const graded7 =
+    callOutcome(c.stars_at_call, c.stars_7d, HIT_7D, c.checked_7d_at ?? null) !== "pending";
   const progress = graded7 ? null : callProgress(c.stars_at_call, c.stars_now, HIT_7D);
   const left = daysUntil(calledAt + 7 * DAY, now);
   const pct = progress ? Math.round(progress.toTarget * 100) : 0;

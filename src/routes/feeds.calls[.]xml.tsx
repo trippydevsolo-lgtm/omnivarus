@@ -16,7 +16,7 @@ export const Route = createFileRoute("/feeds/calls.xml")({
         const { data } = await db
           .from("calls")
           .select(
-            "id, repo_id, full_name, called_at, score, confidence, stars_at_call, stars_7d, stars_30d",
+            "id, repo_id, full_name, called_at, score, confidence, stars_at_call, stars_7d, stars_30d, checked_7d_at, checked_30d_at",
           )
           .order("called_at", { ascending: false })
           .limit(50);
@@ -32,11 +32,15 @@ export const Route = createFileRoute("/feeds/calls.xml")({
             const base = c.stars_at_call;
             const week =
               c.stars_7d == null
-                ? "7-day check: pending"
+                ? c.checked_7d_at
+                  ? "7-day check: miss (repo gone from GitHub)"
+                  : "7-day check: pending"
                 : `7-day check: ${c.stars_7d.toLocaleString("en-US")} stars${pct(c.stars_7d, base)}`;
             const month =
               c.stars_30d == null
-                ? "30-day check: pending"
+                ? c.checked_30d_at
+                  ? "30-day check: miss (repo gone from GitHub)"
+                  : "30-day check: pending"
                 : `30-day check: ${c.stars_30d.toLocaleString("en-US")} stars${pct(c.stars_30d, base)}`;
             return {
               title: `Called: ${c.full_name}`,

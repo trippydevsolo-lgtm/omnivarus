@@ -113,7 +113,7 @@ const SECTIONS: {
     title: "Velocity %",
     body: [
       msg(
-        "Velocity over a window compares today's star count with the most recent snapshot taken at least that long ago.",
+        "Velocity over a window compares today's star count with the most recent snapshot taken at least that long ago (55 minutes for the 1-hour window, 23½ hours for 24 hours, 6 days 23 hours for 7 days, so an hourly reading a second early still counts). A snapshot more than 3 hours, 30 hours or 8 days old is too stale to count, and the window shows as an estimate.",
       ),
       msg(
         "Until such a snapshot exists, a ≈ prefix marks an estimate from the lifetime star rate (window hours ÷ repository age). It is not observed growth, and no fake history is ever created. A repo with zero stars gets no estimate at all: its windows show warming up and its momentum counts as 0 until it gets a star or a real reading. The measured value replaces it automatically.",
@@ -126,10 +126,11 @@ const SECTIONS: {
     title: msg("Momentum score"),
     body: [
       msg(
-        "A weighted blend that rewards acceleration: short windows carry more weight so breakouts surface early. Estimates can contribute and are labelled. Momentum is not a percentage and not an investment recommendation.",
+        "A weighted blend that rewards acceleration: short windows carry more weight so breakouts surface early. Only measured windows count: a window that is still an ≈ estimate adds 0. Each window adds at most +100% (doubling), so one huge jump can't swamp the ranking; the growth figure itself is shown uncapped. Momentum is not a percentage and not an investment recommendation.",
       ),
     ],
-    formula: "momentum = 3·v_1h + 1.5·v_24h + 0.5·v_7d",
+    formula:
+      "momentum = 3·min(v_1h, 100) + 1.5·min(v_24h, 100) + 0.5·min(v_7d, 100), measured windows only",
   },
   {
     id: "labels",
@@ -586,7 +587,7 @@ const SECTIONS: {
         "Followers trending is a tab on the Builders page. It ranks builders by follows made on Omnivarus while signed in: new follows in the last 7 days first, then total follows. Only totals are shown, never who follows whom. A builder's GitHub follower count is a separate number, shown on their page and labelled GitHub followers.",
       ),
       msg(
-        "The Builders page has a Table view and a Cards view (phones always show cards). A card's \"vs top 10%\" bar is that builder's combined momentum as a percent of the top-10% mark on the same list (the 90th percentile), capped at 100%, so the top 10% all show a full bar. Omnivarus uses that mark rather than #1 so one runaway repo can't shrink every other bar to nothing. It compares positions on this list only: it is not a quality score, and it moves every hour as readings change.",
+        "The Builders page has a Table view and a Cards view (phones always show cards). Builders are ranked by Trending momentum: the momentum of their best 3 repos above zero added together, so owning many small repos doesn't add up and a repo losing stars never pulls a builder down. A card's \"vs top 10%\" bar is that builder's Trending momentum as a percent of the top-10% mark on the same list (the 90th percentile), capped at 100%, so the top 10% all show a full bar. Omnivarus uses that mark rather than #1 so one runaway repo can't shrink every other bar to nothing. It compares positions on this list only: it is not a quality score, and it moves every hour as readings change.",
       ),
       msg(
         "What the Builders lists leave out: the same repos the Screener hides by default. A repo flagged by the malware guard (#malware-guard) or matched by the adult-content filter (#adult-content) is not counted in a builder's repos, stars, momentum, top repo or top sector, and is left out of rising builders, builder moves, the builder graph and a builder's contributions and collaborators. A builder with no remaining repos drops off the ranking, and off Followers trending too. The adult filter is on by default; untick \"Hide adult content\" on Builders to rank every builder, including adult ones. The momentum ranking lists every builder, 25 a page, with numbered pages and a page jump. These are the same wording and topic rules as the Screener, so they can miss things and can be wrong; they are filters, not safety ratings.",

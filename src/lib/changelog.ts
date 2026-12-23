@@ -794,6 +794,27 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 export const METHOD_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-24",
+    title: msg("Momentum counts measured growth only, capped at doubling"),
+    body: msg(
+      "Momentum now adds up measured windows only: an ≈ estimate is still shown but adds nothing, so a repo a few days old no longer looks like it doubles every week. Each window adds at most +100%, so one huge jump still ranks near the top without drowning out everything else (one repo had scored 546.7). The 1-hour window was often comparing with a reading two hours old, because hourly readings land a second more than an hour apart; it now uses a reading at least 55 minutes old. A window whose reading is too old (over 3 hours, 30 hours or 8 days) counts as an estimate. Breakout, Featured, Early Signal and Calls already used measured growth only.",
+    ),
+  },
+  {
+    date: "2026-12-24",
+    title: msg("Builders Trending counts each builder's best 3 repos"),
+    body: msg(
+      "A builder's Trending momentum used to add up every repo they own, including estimates and repos losing stars, so owners of many small repos climbed on numbers alone. It now adds the momentum of their best 3 repos above zero.",
+    ),
+  },
+  {
+    date: "2026-12-24",
+    title: msg("A Call on a repo that's gone counts as a miss"),
+    body: msg(
+      "If GitHub no longer serves a called repo when its 7-day or 30-day grade is due, the Call is graded a miss and marked Repo gone, with no star reading made up for it. Before, it would have stayed pending forever and never counted against the hit rate.",
+    ),
+  },
+  {
+    date: "2026-12-24",
     title: msg("Calls stay on the record when a repo disappears"),
     body: msg(
       "When a called repo went private, its Call used to be deleted with it, which would have quietly removed a possible miss from the hit rate. Calls are now never deleted. Repos that GitHub no longer serves at all (deleted, or blocked for legal reasons) used to stay listed with frozen numbers; each hourly reading now double-checks any repo GitHub stopped answering for and stops tracking it only when GitHub confirms it is gone.",

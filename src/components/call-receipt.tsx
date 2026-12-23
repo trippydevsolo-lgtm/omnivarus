@@ -28,15 +28,25 @@ export function Outcome({
   needed,
   calledAt,
   afterDays,
+  checkedAt = null,
 }: {
   at: number;
   later: number | null;
   needed: number;
   calledAt: string;
   afterDays: number;
+  checkedAt?: string | null;
 }) {
   const tr = useT();
-  const result = callOutcome(at, later, needed);
+  const result = callOutcome(at, later, needed, checkedAt);
+  if (result === "miss" && later === null) {
+    return (
+      <span className="inline-flex flex-wrap items-center justify-end gap-2">
+        <span className="text-muted-foreground">{tr("Repo gone")}</span>
+        <span className="tag border-border text-muted-foreground">{tr("Miss")}</span>
+      </span>
+    );
+  }
   if (result === "pending" || later === null) {
     return (
       <span className="label-mono text-muted-foreground">
@@ -69,6 +79,9 @@ export type CallRow = {
   stars_at_call: number;
   stars_7d: number | null;
   stars_30d: number | null;
+  /** Set when the grade was recorded; with no stars it means the repo was gone at the mark. */
+  checked_7d_at?: string | null;
+  checked_30d_at?: string | null;
   stars_now: number | null;
   /** Today's Early Signal for the repo. Display only: a call is graded on stars, never on this. */
   score_now?: number | null;
@@ -97,7 +110,8 @@ export function Receipt({
   const tr = useT();
   const calledAt = new Date(c.called_at).getTime();
   const due7 = calledAt + 7 * DAY;
-  const graded7 = callOutcome(c.stars_at_call, c.stars_7d, HIT_7D) !== "pending";
+  const graded7 =
+    callOutcome(c.stars_at_call, c.stars_7d, HIT_7D, c.checked_7d_at ?? null) !== "pending";
   const progress = graded7 ? null : callProgress(c.stars_at_call, c.stars_now, HIT_7D);
   const left = daysUntil(due7, Date.now());
   const [owner = "", name = ""] = c.full_name.split("/");
@@ -189,6 +203,7 @@ export function Receipt({
             <Outcome
               at={c.stars_at_call}
               later={c.stars_7d}
+              checkedAt={c.checked_7d_at ?? null}
               needed={HIT_7D}
               calledAt={c.called_at}
               afterDays={7}
@@ -201,6 +216,7 @@ export function Receipt({
             <Outcome
               at={c.stars_at_call}
               later={c.stars_30d}
+              checkedAt={c.checked_30d_at ?? null}
               needed={HIT_30D}
               calledAt={c.called_at}
               afterDays={30}

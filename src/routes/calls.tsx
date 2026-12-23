@@ -335,6 +335,7 @@ function Calls() {
                           <Outcome
                             at={c.stars_at_call}
                             later={c.stars_7d}
+                            checkedAt={c.checked_7d_at ?? null}
                             needed={HIT_7D}
                             calledAt={c.called_at}
                             afterDays={7}
@@ -344,6 +345,7 @@ function Calls() {
                           <Outcome
                             at={c.stars_at_call}
                             later={c.stars_30d}
+                            checkedAt={c.checked_30d_at ?? null}
                             needed={HIT_30D}
                             calledAt={c.called_at}
                             afterDays={30}

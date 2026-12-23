@@ -628,7 +628,7 @@ export async function runJob(job: string, part: number) {
 }
 
 const CALL_COLS =
-  "id, repo_id, full_name, called_at, score, confidence, stars_at_call, stars_7d, stars_30d" as const;
+  "id, repo_id, full_name, called_at, score, confidence, stars_at_call, stars_7d, stars_30d, checked_7d_at, checked_30d_at" as const;
 
 /** The public track record, plus what there is to show while scores warm up. */
 export async function loadCalls() {

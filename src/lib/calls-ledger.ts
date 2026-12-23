@@ -92,9 +92,10 @@ export function callLine(c: CallRecord): string {
 /** The text that is fingerprinted for a result, or null while that result is not recorded. */
 export function outcomeLine(c: CallRecord, days: 7 | 30): string | null {
   const stars = days === 7 ? c.stars_7d : c.stars_30d;
-  if (stars === null) return null;
   const checked = days === 7 ? c.checked_7d_at : c.checked_30d_at;
-  return [`v${LEDGER_VERSION}`, c.id, `${days}d`, stars, ms(checked)].join("|");
+  if (stars === null && !checked) return null;
+  // A Call graded with no reading (repo gone at the mark) is fingerprinted as "gone", a miss.
+  return [`v${LEDGER_VERSION}`, c.id, `${days}d`, stars ?? "gone", ms(checked)].join("|");
 }
 
 export async function sha256Hex(text: string): Promise<string> {
