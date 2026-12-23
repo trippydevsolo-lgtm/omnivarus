@@ -195,6 +195,13 @@ export const GLOSSARY = {
     ),
     anchor: "dependency-safety",
   },
+  infraSafety: {
+    title: msg("Containers and infrastructure"),
+    body: msg(
+      "Read live when a dossier opens: Dockerfiles, Compose files, Kubernetes manifests and Terraform outside tests and examples are read as text for common risky patterns: base images not pinned, containers running as root, downloads piped into a shell, privileged containers, firewall rules open to the whole internet, public storage, encryption switched off and secrets typed into the files. Counts only: files and lines are not named. Findings are things to look at, not confirmed problems. It never changes a score or a flag.",
+    ),
+    anchor: "infra-safety",
+  },
   buildIntegrity: {
     title: msg("CI/CD and build integrity"),
     body: msg(

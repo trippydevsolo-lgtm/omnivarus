@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-23",
+    title: msg("Container and infrastructure checks on every dossier"),
+    body: msg(
+      "The People & risk tab has a new Containers and infrastructure panel. It reads a repo's Dockerfiles, Compose files, Kubernetes workloads and Terraform, outside tests and examples, and counts common risky patterns: base images on latest, containers running as root, downloads piped into a shell, privileged containers or a mounted Docker socket, firewall rules open to the whole internet, public databases or storage, encryption switched off, and secrets typed into the files. Counts only, as with every security finding: files and lines are not named. Nothing is built or run, it is read live and kept in memory for six hours, and it never changes a score or flags a repo.",
+    ),
+  },
+  {
+    date: "2026-12-23",
     title: msg("Dependency safety on every dossier"),
     body: msg(
       "The People & risk tab has a new Dependency safety panel. It checks the exact dependency versions in GitHub's dependency list against the free OSV database, up to 1,000 per repo, and counts those with a published advisory. It also counts dependencies on OSV's malicious-packages list, install-time scripts in the root package.json or setup.py that download, contact the web or run hidden code, and npm or PyPI names one letter or one dash away from a widely used package. Counts only, as with every security finding: affected packages are not named. Everything is read live and kept in memory for six hours. Findings are things to look at, not confirmed problems, and the panel never changes a score or flags a repo.",
