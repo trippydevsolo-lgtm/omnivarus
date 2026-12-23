@@ -53,14 +53,16 @@ export function EmbedPanel({
   owner,
   name,
   fullName,
+  initialMetric = "momentum",
 }: {
   owner: string;
   name: string;
   fullName: string;
+  initialMetric?: BadgeMetric;
 }) {
   const tr = useT();
   const [kind, setKind] = useState<Kind>("badge");
-  const [metric, setMetric] = useState<BadgeMetric>("momentum");
+  const [metric, setMetric] = useState<BadgeMetric>(initialMetric);
   const [flat, setFlat] = useState(false);
   const [theme, setTheme] = useState<Theme>("dark");
   const path = `${encodeURIComponent(owner)}/${encodeURIComponent(name)}`;

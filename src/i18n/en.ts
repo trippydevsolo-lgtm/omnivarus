@@ -66,6 +66,7 @@ export const en = {
   "footer.roadmap": "Roadmap",
   "footer.changelog": "Changelog",
   "footer.status": "Status",
+  "footer.badge": "Get your badge",
   "footer.suggest": "Suggest a feature",
   "footer.limitations": "Limitations",
   "footer.profile": "Your profile",

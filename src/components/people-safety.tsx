@@ -212,11 +212,11 @@ function SectorCoverageBlock({
       docsLabel={tr("Coverage by sector")}
     >
       {!sector || !c ? (
-        <StateBox>
+        <p className="border border-border bg-background p-3 text-sm text-muted-foreground">
           {tr(
             "This repo isn't in a sector yet, so it has no coverage label. The checks every repo gets still apply, and the panels below are matched to its own files.",
           )}
-        </StateBox>
+        </p>
       ) : (
         <div className="space-y-3 border border-border bg-background p-3 text-sm">
           <div className="flex flex-wrap items-center gap-2">

@@ -429,10 +429,13 @@ const SECTIONS: {
     title: msg("Badges, cards and widgets"),
     body: [
       msg(
-        "Every dossier has a Badges and embeds panel with three ways to show a repo elsewhere. A README badge (omnivarus.dev/api/public/badge/owner/name) shows one number: momentum (the default), 7-day growth, the signal label, or the Q-Day grade; add ?metric=growth, signal or qday to pick one and ?style=flat for square corners. A repo card (/api/public/card/owner/name) is a small picture with stars, 7-day growth, momentum, the Q-Day grade and a 7-day star line, for READMEs where scripts can't run; add ?theme=light for a light card. A widget (/api/public/embed/owner/name) is the same card as a small web page for an iframe on your own site or docs, with a link to the dossier.",
+        "Every dossier has a Badges and embeds panel with three ways to show a repo elsewhere. A README badge (omnivarus.dev/api/public/badge/owner/name) shows one number: momentum (the default), 7-day growth, the signal label, the Q-Day grade, or Featured; add ?metric=growth, signal, qday or featured to pick one and ?style=flat for square corners. A repo card (/api/public/card/owner/name) is a small picture with stars, 7-day growth, momentum, the Q-Day grade and a 7-day star line, for READMEs where scripts can't run; add ?theme=light for a light card. A widget (/api/public/embed/owner/name) is the same card as a small web page for an iframe on your own site or docs, with a link to the dossier.",
       ),
       msg(
         "They are drawn from the readings Omnivarus already has stored, so loading one never calls GitHub, and they are kept for a few minutes before being drawn again. The same rules as the site apply: no measured growth reads Warming up instead of a number, a repo never scanned reads Not scanned, and a repo hidden by the malware rules shows its name only. The widget runs no scripts, sets no cookies and records nothing about who views it. Anyone can embed any tracked repo; a badge is not an endorsement of the repo, by us or by its owner.",
+      ),
+      msg(
+        "The Featured badge is earned, never bought, requested or switched on by hand. It reads called #n once a repo has a Call on the public record, and the Call stays on it whether that Call was graded a hit or a miss. Otherwise it reads breakout while the repo's measured growth alone reaches Breakout, and drops back to tracked when that growth does. Community boosts never count. omnivarus.dev/badge finds the badge for any tracked repo and lists every repo that has earned Featured right now.",
       ),
     ],
   },

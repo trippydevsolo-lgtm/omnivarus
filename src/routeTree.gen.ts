@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthorsRouteImport } from './routes/authors'
+import { Route as BadgeRouteImport } from './routes/badge'
 import { Route as BuildersRouteImport } from './routes/builders'
 import { Route as CallsRouteImport } from './routes/calls'
 import { Route as ChangelogRouteImport } from './routes/changelog'
@@ -82,6 +83,11 @@ const AuthRoute = AuthRouteImport.update({
 const AuthorsRoute = AuthorsRouteImport.update({
   id: '/authors',
   path: '/authors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BadgeRoute = BadgeRouteImport.update({
+  id: '/badge',
+  path: '/badge',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BuildersRoute = BuildersRouteImport.update({
@@ -373,6 +379,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/authors': typeof AuthorsRoute
+  '/badge': typeof BadgeRoute
   '/builders': typeof BuildersRoute
   '/calls': typeof CallsRoute
   '/changelog': typeof ChangelogRoute
@@ -434,6 +441,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/authors': typeof AuthorsRoute
+  '/badge': typeof BadgeRoute
   '/builders': typeof BuildersRoute
   '/calls': typeof CallsRoute
   '/changelog': typeof ChangelogRoute
@@ -496,6 +504,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/authors': typeof AuthorsRoute
+  '/badge': typeof BadgeRoute
   '/builders': typeof BuildersRoute
   '/calls': typeof CallsRoute
   '/changelog': typeof ChangelogRoute
@@ -559,6 +568,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/authors'
+    | '/badge'
     | '/builders'
     | '/calls'
     | '/changelog'
@@ -620,6 +630,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/authors'
+    | '/badge'
     | '/builders'
     | '/calls'
     | '/changelog'
@@ -681,6 +692,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/authors'
+    | '/badge'
     | '/builders'
     | '/calls'
     | '/changelog'
@@ -743,6 +755,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRoute
   AuthorsRoute: typeof AuthorsRoute
+  BadgeRoute: typeof BadgeRoute
   BuildersRoute: typeof BuildersRoute
   CallsRoute: typeof CallsRoute
   ChangelogRoute: typeof ChangelogRoute
@@ -822,6 +835,13 @@ declare module '@tanstack/react-router' {
       path: '/authors'
       fullPath: '/authors'
       preLoaderRoute: typeof AuthorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/badge': {
+      id: '/badge'
+      path: '/badge'
+      fullPath: '/badge'
+      preLoaderRoute: typeof BadgeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/builders': {
@@ -1223,6 +1243,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRoute,
   AuthorsRoute: AuthorsRoute,
+  BadgeRoute: BadgeRoute,
   BuildersRoute: BuildersRoute,
   CallsRoute: CallsRoute,
   ChangelogRoute: ChangelogRoute,
