@@ -1,6 +1,10 @@
 import { useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 
+import { Link } from "@tanstack/react-router";
+
 import { StateBox } from "@/components/kit";
+import { HIT_7D } from "@/lib/early";
+import { callMarker } from "@/lib/movers";
 import { cn } from "@/lib/utils";
 
 import { useT } from "@/i18n";
@@ -43,12 +47,23 @@ const span = (ms: number) =>
  * stored snapshot: its time, star count, change since the window start and since the previous
  * reading. The stretch before the first stored snapshot is hatched as unobserved, never drawn in.
  */
+export type ChartCall = {
+  n: number;
+  called_at: string;
+  stars_at_call: number;
+  /** "Hit", "Miss" or "Due 28 Dec". */
+  result7: string;
+};
+
 export function StarChart({
   points,
   now,
+  call,
 }: {
   points: { taken_at: string; stars: number }[];
   now: number;
+  /** The repo's latest Call: drawn as a marker at its time, with the 7-day grade once it is in. */
+  call?: ChartCall | null;
 }) {
   const tr = useT();
   const [range, setRange] = useState<RangeKey>("7D");
@@ -116,6 +131,13 @@ export function StarChart({
   };
 
   const left = pt ? (x(pt.t) / W) * 100 : 0;
+  const mark = call ? callMarker(call, HIT_7D) : null;
+  const markIn = mark && mark.t >= start && mark.t <= now ? (x(mark.t) / W) * 100 : null;
+  const gradeIn =
+    mark && !call!.result7.startsWith("Due") && mark.gradeAt >= start && mark.gradeAt <= now
+      ? (x(mark.gradeAt) / W) * 100
+      : null;
+  const barIn = mark && mark.bar >= minY && mark.bar <= maxY ? (y(mark.bar) / H) * 100 : null;
 
   return (
     <div>
@@ -260,6 +282,39 @@ export function StarChart({
                 vectorEffect="non-scaling-stroke"
                 strokeLinejoin="round"
               />
+              {barIn != null ? (
+                <line
+                  x1="0"
+                  x2={W}
+                  y1={y(mark!.bar)}
+                  y2={y(mark!.bar)}
+                  className="stroke-hot/50"
+                  strokeDasharray="6 4"
+                  vectorEffect="non-scaling-stroke"
+                />
+              ) : null}
+              {markIn != null ? (
+                <line
+                  x1={x(mark!.t)}
+                  x2={x(mark!.t)}
+                  y1="0"
+                  y2={H}
+                  className="stroke-hot"
+                  strokeWidth="1.5"
+                  vectorEffect="non-scaling-stroke"
+                />
+              ) : null}
+              {gradeIn != null ? (
+                <line
+                  x1={x(mark!.gradeAt)}
+                  x2={x(mark!.gradeAt)}
+                  y1="0"
+                  y2={H}
+                  className="stroke-hot/70"
+                  strokeDasharray="2 3"
+                  vectorEffect="non-scaling-stroke"
+                />
+              ) : null}
               {pt ? (
                 <line
                   x1={x(pt.t)}
@@ -278,6 +333,39 @@ export function StarChart({
             <span className="label-mono pointer-events-none absolute bottom-1 right-2 bg-surface/80 px-1 text-muted-foreground">
               {fmt(minY)}
             </span>
+            {markIn != null ? (
+              <span
+                aria-hidden
+                className={cn(
+                  "label-mono pointer-events-none absolute top-1 bg-surface/90 px-1 text-hot",
+                  markIn > 70 ? "-translate-x-[calc(100%+4px)]" : "translate-x-1",
+                )}
+                style={{ left: `${markIn}%` }}
+              >
+                {tr("Call #{n}", { n: call!.n })}
+              </span>
+            ) : null}
+            {gradeIn != null ? (
+              <span
+                aria-hidden
+                className={cn(
+                  "label-mono pointer-events-none absolute top-6 bg-surface/90 px-1 text-hot",
+                  gradeIn > 70 ? "-translate-x-[calc(100%+4px)]" : "translate-x-1",
+                )}
+                style={{ left: `${gradeIn}%` }}
+              >
+                {tr("7-day: {result}", { result: call!.result7 })}
+              </span>
+            ) : null}
+            {barIn != null ? (
+              <span
+                aria-hidden
+                className="label-mono pointer-events-none absolute left-2 -translate-y-full bg-surface/80 px-1 text-hot/80"
+                style={{ top: `${barIn}%` }}
+              >
+                {tr("+10% bar {stars}", { stars: fmt(mark!.bar) })}
+              </span>
+            ) : null}
             {pt ? (
               <span
                 aria-hidden
@@ -330,6 +418,25 @@ export function StarChart({
           </p>
         </div>
       )}
+
+      {call && mark ? (
+        <p className="label-mono mt-2 text-muted-foreground">
+          <Link
+            to="/calls/$n"
+            params={{ n: String(call.n) }}
+            className="text-hot underline underline-offset-4 hover:text-signal"
+          >
+            {tr("Call #{n}", { n: call.n })}
+          </Link>{" "}
+          {tr("on {day} at {stars} ★ · 7-day bar {bar} ★ (+10%) · {result}", {
+            day: when(mark.t, false),
+            stars: fmt(mark.stars),
+            bar: fmt(mark.bar),
+            result: call.result7,
+          })}
+          {markIn == null ? ` · ${tr("outside this range")}` : ""}
+        </p>
+      ) : null}
 
       <p className="label-mono mt-2 flex justify-between text-muted-foreground">
         <span>{when(start, range === "24H")}</span>

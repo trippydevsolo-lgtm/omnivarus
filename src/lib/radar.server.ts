@@ -572,13 +572,21 @@ export async function loadRepo(owner: string, name: string, opts: { addUnknown?:
     }
   }
 
-  const [snapshots, siblings, alternatives, scan, aliases] = await Promise.all([
+  // Newest readings first, so a busy repo's chart never stops at an old cap; plus its very first
+  // stored reading for "Found at". Readings are kept 30 days.
+  const [snapshots, firstSnap, siblings, alternatives, scan, aliases, call] = await Promise.all([
+    db
+      .from("repo_snapshots")
+      .select("taken_at, stars, forks")
+      .eq("repo_id", repo.id)
+      .order("taken_at", { ascending: false })
+      .limit(1000),
     db
       .from("repo_snapshots")
       .select("taken_at, stars, forks")
       .eq("repo_id", repo.id)
       .order("taken_at", { ascending: true })
-      .limit(600),
+      .limit(1),
     db.from("repos").select("stars").eq("owner", repo.owner).neq("id", repo.id).limit(200),
     // A repo pulled in on demand has no sector, so it has no sector rivals.
     db
@@ -594,9 +602,12 @@ export async function loadRepo(owner: string, name: string, opts: { addUnknown?:
       .limit(5),
     db.from("pq_scans").select("score, scanned_at, result").eq("repo_id", repo.id).maybeSingle(),
     db.from("repo_aliases").select("old_name").eq("repo_id", repo.id).limit(5),
+    import("./call-stamp.server").then((m) => m.loadRepoCall(repo.id)).catch(() => null),
   ]);
 
-  const points = snapshots.data ?? [];
+  const points = [...(snapshots.data ?? [])].reverse();
+  const oldest = firstSnap.data?.[0];
+  if (oldest && (!points.length || oldest.taken_at < points[0]!.taken_at)) points.unshift(oldest);
   const dayAgo = Date.now() - 86_400_000;
   const base = [...points].reverse().find((p) => new Date(p.taken_at).getTime() <= dayAgo);
   const scanResult = scan.data?.result as
@@ -620,6 +631,8 @@ export async function loadRepo(owner: string, name: string, opts: { addUnknown?:
     /** Earlier GitHub names of this repo (lowercase), when it moved or was renamed. */
     formerNames: (aliases.data ?? []).map((a) => a.old_name),
     snapshots: points,
+    /** The repo's latest Call on the public record, for the marker on its star chart. */
+    call,
     forkGain24h: base ? repo.forks - base.forks : null,
     ownerRepos: {
       count: siblings.data?.length ?? 0,

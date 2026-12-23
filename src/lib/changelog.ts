@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-23",
+    title: msg("Weekly movers, and Calls on the star chart"),
+    body: msg(
+      "A new Weekly movers page (omnivarus.dev/movers) ranks repos by real stars gained in the last 7 days, from our own readings only: a repo whose week isn't fully measured is left out, never estimated. Filter by sector, and Called repos carry their Call number. On dossiers, a repo with a Call now shows it on the star chart: a marker at the Call, the +10% bar its 7-day grade needs, and the result once it's graded. Busy repos' charts also keep showing their newest readings instead of stopping at an old cap.",
+    ),
+  },
+  {
+    date: "2026-12-23",
     title: msg("Get your badge page and a Featured badge"),
     body: msg(
       "omnivarus.dev/badge finds the README badge for any tracked repo: paste owner/name or a GitHub link, pick what it shows and copy one line of markdown. A new Featured badge (?metric=featured) is earned, never bought or granted: it reads called #n for a repo with a Call on the public record, hit or miss, or breakout while its measured growth alone reaches Breakout, and tracked otherwise. The page lists every repo that has earned it right now. Stored readings only; flagged and adult-content repos are left out, and community boosts never count. The note on dossiers for repos with no sector now reads in normal case.",

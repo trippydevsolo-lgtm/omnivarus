@@ -91,6 +91,21 @@ const SECTIONS: {
       msg(
         "The star chart on each dossier draws only these stored snapshots. Hover, tap or use the arrow keys to read one: its time, star count, change since the window began and change since the previous reading. Ranges longer than the readings so far are marked with a dot and the untracked stretch is hatched, never filled in.",
       ),
+      msg(
+        "A repo with a Call on the public record gets a marker on its chart at the moment of the Call, a dashed line at the +10% bar its 7-day grade needs, and, once graded, a second marker with the result. The marker uses the Call's stored time and star count, so it can't be moved after the fact.",
+      ),
+    ],
+  },
+  {
+    id: "movers",
+    title: msg("Weekly movers"),
+    body: [
+      msg(
+        "omnivarus.dev/movers ranks tracked repos by real stars gained in the last 7 days, worked out from Omnivarus's own snapshots: the current count compared with the reading from a week ago. Only repos whose 7-day window is measured count; a repo tracked for less than a week is left out rather than estimated. Each row shows the count a week ago, the count now, the gain and the percentage, and a Called #n tag when the repo has a Call.",
+      ),
+      msg(
+        "It shows what gained stars, not why, and it isn't a quality ranking: big, already-popular repos gain the most raw stars, and a repo that bought or farmed stars can show up until the malware guard flags it. Flagged and adult-content repos are always left out, community boosts and watches never count, and the list changes nothing about any score, label or Call.",
+      ),
     ],
   },
   {

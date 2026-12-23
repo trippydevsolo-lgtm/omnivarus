@@ -1,6 +1,8 @@
 import { getBuilders, getFollowTotals, getGraph } from "./builders.functions";
 import { queryOptions } from "@tanstack/react-query";
 
+import { getMovers } from "./movers.functions";
+
 import {
   getAuthor,
   getAuthors,
@@ -146,3 +148,10 @@ export const sectorHeatQuery = queryOptions({
   queryFn: () => getSectorHeat(),
   staleTime: 120_000,
 });
+
+export const moversQuery = (sector: string | null) =>
+  queryOptions({
+    queryKey: ["radar", "movers", sector ?? "all"],
+    queryFn: () => getMovers({ data: { sector } }),
+    staleTime: 60_000,
+  });

@@ -30,6 +30,7 @@ const PAGES = [
   "/changelog/method",
   "/status",
   "/badge",
+  "/movers",
   "/docs",
   "/docs/signals",
   "/docs/dossier",

@@ -25,6 +25,7 @@ import { Route as DocsRouteImport } from './routes/docs'
 import { Route as FollowersRouteImport } from './routes/followers'
 import { Route as GithubRepositoryAnalyticsRouteImport } from './routes/github-repository-analytics'
 import { Route as GraphRouteImport } from './routes/graph'
+import { Route as MoversRouteImport } from './routes/movers'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
@@ -149,6 +150,11 @@ const GithubRepositoryAnalyticsRoute =
 const GraphRoute = GraphRouteImport.update({
   id: '/graph',
   path: '/graph',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MoversRoute = MoversRouteImport.update({
+  id: '/movers',
+  path: '/movers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -392,6 +398,7 @@ export interface FileRoutesByFullPath {
   '/followers': typeof FollowersRoute
   '/github-repository-analytics': typeof GithubRepositoryAnalyticsRoute
   '/graph': typeof GraphRoute
+  '/movers': typeof MoversRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/roadmap': typeof RoadmapRoute
@@ -454,6 +461,7 @@ export interface FileRoutesByTo {
   '/followers': typeof FollowersRoute
   '/github-repository-analytics': typeof GithubRepositoryAnalyticsRoute
   '/graph': typeof GraphRoute
+  '/movers': typeof MoversRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/roadmap': typeof RoadmapRoute
@@ -517,6 +525,7 @@ export interface FileRoutesById {
   '/followers': typeof FollowersRoute
   '/github-repository-analytics': typeof GithubRepositoryAnalyticsRoute
   '/graph': typeof GraphRoute
+  '/movers': typeof MoversRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/roadmap': typeof RoadmapRoute
@@ -581,6 +590,7 @@ export interface FileRouteTypes {
     | '/followers'
     | '/github-repository-analytics'
     | '/graph'
+    | '/movers'
     | '/privacy'
     | '/profile'
     | '/roadmap'
@@ -643,6 +653,7 @@ export interface FileRouteTypes {
     | '/followers'
     | '/github-repository-analytics'
     | '/graph'
+    | '/movers'
     | '/privacy'
     | '/profile'
     | '/roadmap'
@@ -705,6 +716,7 @@ export interface FileRouteTypes {
     | '/followers'
     | '/github-repository-analytics'
     | '/graph'
+    | '/movers'
     | '/privacy'
     | '/profile'
     | '/roadmap'
@@ -768,6 +780,7 @@ export interface RootRouteChildren {
   FollowersRoute: typeof FollowersRoute
   GithubRepositoryAnalyticsRoute: typeof GithubRepositoryAnalyticsRoute
   GraphRoute: typeof GraphRoute
+  MoversRoute: typeof MoversRoute
   PrivacyRoute: typeof PrivacyRoute
   ProfileRoute: typeof ProfileRoute
   RoadmapRoute: typeof RoadmapRoute
@@ -926,6 +939,13 @@ declare module '@tanstack/react-router' {
       path: '/graph'
       fullPath: '/graph'
       preLoaderRoute: typeof GraphRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/movers': {
+      id: '/movers'
+      path: '/movers'
+      fullPath: '/movers'
+      preLoaderRoute: typeof MoversRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -1256,6 +1276,7 @@ const rootRouteChildren: RootRouteChildren = {
   FollowersRoute: FollowersRoute,
   GithubRepositoryAnalyticsRoute: GithubRepositoryAnalyticsRoute,
   GraphRoute: GraphRoute,
+  MoversRoute: MoversRoute,
   PrivacyRoute: PrivacyRoute,
   ProfileRoute: ProfileRoute,
   RoadmapRoute: RoadmapRoute,
