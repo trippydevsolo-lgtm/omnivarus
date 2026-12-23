@@ -307,6 +307,25 @@ export type Database = {
         }
         Relationships: []
       }
+      page_snapshots: {
+        Row: {
+          built_at: string
+          key: string
+          value: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          built_at?: string
+          key: string
+          value: NonNullable<Json>
+        }
+        Update: {
+          built_at?: string
+          key?: string
+          value?: NonNullable<Json>
+        }
+        Relationships: []
+      }
       pq_scans: {
         Row: {
           full_name: string

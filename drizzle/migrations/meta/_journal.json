@@ -239,6 +239,13 @@
       "when": 1798020513603,
       "tag": "0033_dmca_blocked_vodka",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1798032496143,
+      "tag": "0034_page_snapshots",
+      "breakpoints": true
     }
   ]
 }
