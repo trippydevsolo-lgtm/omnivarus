@@ -137,6 +137,39 @@ export function classifySignal(r: {
   return "STEADY";
 }
 
+/** Stars gained over a window, from the current count and that window's growth in percent. */
+export function starsGained(stars: number, pct: number): number {
+  return pct <= -100 ? 0 : Math.max(0, Math.round(stars - stars / (1 + pct / 100)));
+}
+
+export const FEATURED_MIN_MOMENTUM = 50;
+export const FEATURED_MIN_GAIN_7D = 250;
+export const FEATURED_MIN_GAIN_24H = 25;
+
+/**
+ * Featured badge Breakout: stricter than the Breakout label, so a tiny repo can't earn it on percentages alone.
+ * All three windows measured, measured momentum 50+, and at least 250 real stars in 7 days and 25 in 24 hours.
+ * Returns the stars gained in 7 days (for ranking), or null when the repo doesn't qualify.
+ */
+export function featuredBreakout(r: {
+  stars: number;
+  momentum: number;
+  v1h: number;
+  v1h_measured: boolean;
+  v24h: number;
+  v24h_measured: boolean;
+  v7d: number;
+  v7d_measured: boolean;
+}): number | null {
+  if (!r.v1h_measured || !r.v24h_measured || !r.v7d_measured) return null;
+  if (classifySignal(r) !== "BREAKOUT") return null;
+  if (measuredMomentum(r) < FEATURED_MIN_MOMENTUM) return null;
+  const gain7d = starsGained(r.stars, r.v7d);
+  if (gain7d < FEATURED_MIN_GAIN_7D) return null;
+  if (starsGained(r.stars, r.v24h) < FEATURED_MIN_GAIN_24H) return null;
+  return gain7d;
+}
+
 /** Velocity as text. Estimates (no stored snapshot old enough yet) carry a ≈ prefix. */
 export function formatVelocity(value: number, measured: boolean): string {
   const abs = Math.abs(value);

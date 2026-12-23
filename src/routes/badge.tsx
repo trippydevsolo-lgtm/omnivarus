@@ -194,13 +194,16 @@ function BadgePage() {
           id="featured-breakout"
           title={tr("Featured: Breakout now")}
           note={tr(
-            "Repos whose measured growth alone reaches Breakout. The badge drops back to Tracked when the growth does.",
+            "Repos whose measured growth alone reaches Breakout, with at least 250 real stars in 7 days and 25 in the last day, ranked by stars gained. The badge drops back to Tracked when the growth does.",
           )}
         >
           <FeaturedList
             rows={featured.data?.breakout.map((b) => ({
               full_name: b.full_name,
-              meta: tr("Momentum {m}", { m: b.momentum.toFixed(1) }),
+              meta: tr("+{n} stars in 7 days · momentum {m}", {
+                n: b.gain7d.toLocaleString("en-US"),
+                m: b.momentum.toFixed(1),
+              }),
             }))}
             loading={featured.isPending}
             empty={tr("No repo is in Breakout right now.")}

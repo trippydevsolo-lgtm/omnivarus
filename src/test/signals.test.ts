@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   classifySignal,
+  featuredBreakout,
   formatVelocity,
   hasGrowthEvidence,
   licenseLabel,
@@ -99,5 +100,27 @@ describe("licenseLabel", () => {
     expect(licenseShort(null)).toBe("None found");
     expect(licenseShort("MIT")).toBe("MIT");
     expect(licenseLabel("AGPL-3.0")).toBe("Declared license: AGPL-3.0");
+  });
+});
+
+describe("featuredBreakout", () => {
+  const base = {
+    momentum: 80,
+    v1h: 2,
+    v1h_measured: true,
+    v24h_measured: true,
+    v7d_measured: true,
+  };
+  it("needs real star gains, not just percentages", () => {
+    expect(featuredBreakout({ ...base, stars: 60, v24h: 100, v7d: 361 })).toBeNull();
+  });
+  it("needs every window measured", () => {
+    expect(
+      featuredBreakout({ ...base, stars: 5000, v24h: 10, v7d: 60, v1h_measured: false }),
+    ).toBeNull();
+  });
+  it("returns stars gained in 7 days when it qualifies", () => {
+    const g = featuredBreakout({ ...base, stars: 5000, v24h: 10, v7d: 100 });
+    expect(g).toBe(2500);
   });
 });

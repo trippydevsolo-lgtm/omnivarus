@@ -738,6 +738,13 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 export const METHOD_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-23",
+    title: msg("Featured Breakout needs real star gains"),
+    body: msg(
+      "The Featured badge's breakout now needs all three growth windows measured, momentum of 50 or more, and at least 250 real stars gained in 7 days and 25 in the last day. Before, a repo going from 13 to 437 stars could earn it on percentages alone. The list on omnivarus.dev/badge is ranked by stars gained in 7 days. The Breakout label on the Screener and dossiers is unchanged, and Called badges are unchanged.",
+    ),
+  },
+  {
+    date: "2026-12-23",
     title: msg("Broad topics need backing up to place a repo"),
     body: msg(
       "When a language sweep places a new repo by its topics, broad topics (react, android, ios, docker, security, database, encryption, tls) now only count when another topic points at the same sector. Checked against the 138 stored repos the old rule would move: it keeps the 116 we moved and stops 11 of the 22 wrong moves we left out, such as Bun, Caddy, Vaultwarden and rclone. Repos already stored keep their sector, and sectors never change a score, a label or a Call.",

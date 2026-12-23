@@ -5,10 +5,10 @@ import { callDay } from "@/lib/call-stamp.server";
 import { loadEmbedRepo, validName } from "@/lib/embed.server";
 import { publicApiCache } from "@/lib/memo-cache";
 import { publicDb } from "@/lib/radar.server";
-import { classifySignal, measuredMomentum } from "@/lib/signals";
+import { featuredBreakout, measuredMomentum } from "@/lib/signals";
 
 export type FeaturedCall = { full_name: string; n: number; day: string };
-export type FeaturedBreakout = { full_name: string; momentum: number };
+export type FeaturedBreakout = { full_name: string; momentum: number; gain7d: number };
 export type Featured = { called: FeaturedCall[]; breakout: FeaturedBreakout[] };
 
 const COLS =
@@ -53,9 +53,14 @@ async function readFeatured(): Promise<Featured> {
   const calledNames = new Set(called.map((c) => c.full_name.toLowerCase()));
   const breakout = (top.data ?? [])
     .filter((r) => isListedRepo({ ...r, flagged: !!r.flagged }))
-    .filter((r) => classifySignal(r) === "BREAKOUT" && !calledNames.has(r.full_name.toLowerCase()))
-    .map((r) => ({ full_name: r.full_name, momentum: Math.round(measuredMomentum(r) * 10) / 10 }))
-    .sort((a, b) => b.momentum - a.momentum)
+    .filter((r) => !calledNames.has(r.full_name.toLowerCase()))
+    .flatMap((r) => {
+      const gain7d = featuredBreakout(r);
+      return gain7d === null
+        ? []
+        : [{ full_name: r.full_name, momentum: Math.round(measuredMomentum(r) * 10) / 10, gain7d }];
+    })
+    .sort((a, b) => b.gain7d - a.gain7d)
     .slice(0, 12);
   return { called, breakout };
 }
@@ -90,7 +95,7 @@ export async function lookupBadgeRepo(input: string): Promise<BadgeLookup> {
   const [owner = p.owner, name = p.name] = repo.full_name.split("/");
   const featured = repo.call
     ? `called #${repo.call.n}`
-    : classifySignal(repo) === "BREAKOUT"
+    : featuredBreakout(repo) !== null
       ? "breakout"
       : null;
   return { state: "tracked", owner, name, full_name: repo.full_name, featured };

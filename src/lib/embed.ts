@@ -4,7 +4,13 @@
  */
 import { msg } from "@/i18n/messages";
 import { pqGrade } from "@/lib/pq";
-import { classifySignal, formatCompact, formatVelocity, hasGrowthEvidence } from "@/lib/signals";
+import {
+  classifySignal,
+  featuredBreakout,
+  formatCompact,
+  formatVelocity,
+  hasGrowthEvidence,
+} from "@/lib/signals";
 
 export const BADGE_METRICS = ["momentum", "growth", "signal", "qday", "featured"] as const;
 export type BadgeMetric = (typeof BADGE_METRICS)[number];
@@ -77,7 +83,7 @@ export function badgeValue(
       // Earned, never bought or granted: a Call on the public record, or a measured Breakout now.
       // A Call stays (it is dated and graded in public); Breakout drops when the growth does.
       if (repo.call) return { text: `called #${repo.call.n}`, tone: "good" };
-      return classifySignal(repo) === "BREAKOUT"
+      return featuredBreakout(repo) !== null
         ? { text: "breakout", tone: "good" }
         : { text: "tracked", tone: "muted" };
     }
