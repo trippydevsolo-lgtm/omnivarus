@@ -216,6 +216,13 @@ export const GLOSSARY = {
     ),
     anchor: "mobile-safety",
   },
+  adaptivePanels: {
+    title: msg("Built for this repo"),
+    body: msg(
+      "The People & risk tab puts the safety panels that match a repo first, from evidence in its own files and dependency list: Dockerfiles or Terraform turn on Containers and infrastructure, C or C++ sources turn on memory safety, an Android manifest or Info.plist turns on Mobile app safety, an agent framework or MCP SDK turns on AI and agent security, and sign-in or passkey libraries turn on Identity. Supply chain, build integrity and secrets are checked for every repo. Panels that don't apply are grouped and closed. Not found doesn't mean safe. It never changes a score or a flag.",
+    ),
+    anchor: "adaptive-panels",
+  },
   buildIntegrity: {
     title: msg("CI/CD and build integrity"),
     body: msg(

@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-23",
+    title: msg("Dossiers now adapt to the repo"),
+    body: msg(
+      "The People & risk tab now puts the safety panels that match a repo first. A new Built for this repo block lists what was found in the repo's own files and dependency list (for example Dockerfiles, C and C++ sources, an Android manifest, an MCP SDK or a sign-in library) and links to each matching panel. Supply chain, build integrity and secrets still show for every repo. Panels that don't apply are grouped under one closed line with what each looked for, and only load when opened. Crypto libraries link to Q-Day readiness. Library families only, never package names or file paths; nothing is saved, and it never changes a score or flags a repo. Not found doesn't mean safe.",
+    ),
+  },
+  {
+    date: "2026-12-23",
     title: msg("Mobile app safety on dossiers"),
     body: msg(
       "Repos with their own Android or iOS app have a new Mobile app safety panel on the People & risk tab. It reads the app's manifests, network security configs, Gradle files, Info.plist and entitlements, outside tests, examples and dependencies, and shows whether plain http is allowed, debug switches are on in release, app data can be backed up, other apps can open its screens or content providers without a permission, release builds are signed with the debug key, and which Android API level it targets. Counts only, as with every security finding: files and screens are not named. Nothing is built or run, it is read live and kept in memory for six hours, and it never changes a score or flags a repo. Repos without a mobile app show one line saying it doesn't apply.",

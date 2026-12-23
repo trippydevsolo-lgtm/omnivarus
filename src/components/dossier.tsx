@@ -37,14 +37,7 @@ import { EmbedPanel } from "@/components/embed-panel";
 import { StarChart } from "@/components/star-chart";
 import { PageTabs } from "@/components/page-tabs";
 import { hashId } from "@/lib/fold";
-import { AgentSecurityPanel } from "@/components/agent-security";
-import { BuildIntegrityPanel, SecretsHygienePanel } from "@/components/build-security";
-import { DependencySafetyPanel } from "@/components/dependency-safety";
-import { InfraSafetyPanel } from "@/components/infra-safety";
-import { CppSafetyPanel } from "@/components/cpp-safety";
-import { MobileSafetyPanel } from "@/components/mobile-safety";
-import { IdentityPasskeysPanel } from "@/components/identity-passkeys";
-import { SupplyChainPanel } from "@/components/supply-chain";
+import { PeopleSafetyPanels } from "@/components/people-safety";
 import { TranslateControl } from "@/components/translate-control";
 import { repoQuery, type RepoFull } from "@/lib/radar.queries";
 import {
@@ -1115,15 +1108,7 @@ export function Dossier({
             </Link>
           </Panel>
 
-          <SupplyChainPanel owner={repo.owner} name={repo.name} />
-          <DependencySafetyPanel owner={repo.owner} name={repo.name} />
-          <InfraSafetyPanel owner={repo.owner} name={repo.name} />
-          <CppSafetyPanel owner={repo.owner} name={repo.name} />
-          <MobileSafetyPanel owner={repo.owner} name={repo.name} />
-          <BuildIntegrityPanel owner={repo.owner} name={repo.name} />
-          <SecretsHygienePanel owner={repo.owner} name={repo.name} />
-          <AgentSecurityPanel owner={repo.owner} name={repo.name} />
-          <IdentityPasskeysPanel owner={repo.owner} name={repo.name} />
+          <PeopleSafetyPanels owner={repo.owner} name={repo.name} full={repo.full_name} />
         </SwipeRow>
       </Group>
 
