@@ -23,7 +23,7 @@ describe("sector coverage", () => {
 
   it("keeps the counts the Docs and changelog state", () => {
     const n = (l: string) => Object.values(SECTOR_COVERAGE).filter((c) => c.level === l).length;
-    expect([n("deep"), n("standard"), n("basic")]).toEqual([10, 10, 3]);
+    expect([n("deep"), n("standard"), n("basic")]).toEqual([12, 10, 3]);
   });
 
   it("is honest about Web3 and returns nothing for repos without a sector", () => {
