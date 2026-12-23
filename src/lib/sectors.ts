@@ -102,6 +102,26 @@ const TOPIC_ALIASES: Record<string, string> = {
   "github-actions": "DevOps",
   "ci-cd": "DevOps",
   aws: "Cloud & Infra",
+  angular: "Frontend",
+  "design-systems": "Frontend",
+  "ui-library": "Frontend",
+  "ui-components": "Frontend",
+  "component-library": "Frontend",
+  containers: "DevOps",
+  "full-text-search": "Databases",
+  "search-engine": "Databases",
+  "database-client": "Databases",
+  "database-management": "Databases",
+  postgres: "Databases",
+  mysql: "Databases",
+  sqlite: "Databases",
+  mongodb: "Databases",
+  firebase: "Databases",
+  "security-tools": "Cybersecurity",
+  cybersecurity: "Cybersecurity",
+  infosec: "Cybersecurity",
+  pentesting: "Cybersecurity",
+  "agent-skills": "AI & Agents",
 };
 
 /** Languages that place a repo when no topic does. Only languages with one clear home; JavaScript, Java and C# stay unplaced. */
@@ -126,12 +146,42 @@ const LANGUAGE_ALIASES: Record<string, string> = {
   GDScript: "GameDev",
 };
 
-/** Sector named by a repo's own topics (a sector's sweep topic first, then an alias). Null when no topic fits. */
+/**
+ * Broad topics that many unrelated projects carry: a web server tagged `security`, a password manager tagged `docker`,
+ * a remote-desktop app tagged `android`, a JavaScript runtime tagged `react`. One of these only counts when another of
+ * the repo's topics points at the same sector.
+ */
+const WEAK_TOPICS: ReadonlySet<string> = new Set([
+  "react",
+  "android",
+  "ios",
+  "docker",
+  "security",
+  "database",
+  "encryption",
+  "tls",
+]);
+
+function sectorOfTopic(t: string): string | undefined {
+  return SECTORS.find((s) => s.queries.some((q) => q === `topic:${t}`))?.name ?? TOPIC_ALIASES[t];
+}
+
+/**
+ * Sector named by a repo's own topics: a sector's sweep topic first, then an alias. A broad topic (WEAK_TOPICS)
+ * only counts when another topic backs up its sector. Null when no topic fits.
+ */
 export function topicSector(topics: readonly string[]): string | null {
+  const unique = [...new Set(topics)];
+  const counted = unique.filter((t) => {
+    if (!WEAK_TOPICS.has(t)) return true;
+    const sector = sectorOfTopic(t);
+    return !!sector && unique.some((o) => o !== t && sectorOfTopic(o) === sector);
+  });
   for (const s of SECTORS) {
-    if (s.queries.some((q) => q.startsWith("topic:") && topics.includes(q.slice(6)))) return s.name;
+    if (s.queries.some((q) => q.startsWith("topic:") && counted.includes(q.slice(6))))
+      return s.name;
   }
-  for (const t of topics) {
+  for (const t of counted) {
     const alias = TOPIC_ALIASES[t];
     if (alias) return alias;
   }

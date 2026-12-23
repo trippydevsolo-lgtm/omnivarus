@@ -39,7 +39,9 @@ describe("sweepSector", () => {
     expect(sweepSector({ sector: "Go", query: "language:Go" }, ["kubernetes"])).toBe(
       "Cloud & Infra",
     );
-    expect(sweepSector({ sector: "Systems", query: "language:C" }, ["database"])).toBe("Databases");
+    expect(sweepSector({ sector: "Systems", query: "language:C" }, ["database", "sqlite"])).toBe(
+      "Databases",
+    );
   });
   it("keeps the language sector when no topic fits", () => {
     expect(sweepSector({ sector: "Rust", query: "language:Rust" }, ["rust", "windows"])).toBe(
@@ -60,5 +62,24 @@ describe("topicSector", () => {
   it("ignores language", () => {
     expect(topicSector(["golang"])).toBeNull();
     expect(topicSector(["rag"])).toBe("LLMs");
+  });
+});
+
+describe("broad topics", () => {
+  it("don't place a repo on their own", () => {
+    expect(topicSector(["bun", "javascript", "react", "rust"])).toBeNull();
+    expect(topicSector(["bitwarden", "docker", "rust"])).toBeNull();
+    expect(topicSector(["caddy", "http-server", "https", "tls", "security"])).toBeNull();
+    expect(topicSector(["cloud-storage", "encryption", "go"])).toBeNull();
+  });
+  it("count when another topic backs them up", () => {
+    expect(topicSector(["ai", "components", "nextjs", "react"])).toBe("Frontend");
+    expect(topicSector(["containers", "docker", "go"])).toBe("DevOps");
+    expect(topicSector(["ai", "database", "full-text-search"])).toBe("Databases");
+    expect(topicSector(["security", "security-tools", "observability"])).toBe("Cybersecurity");
+  });
+  it("leave specific topics alone", () => {
+    expect(topicSector(["cli", "git", "terminal"])).toBe("DevTools");
+    expect(topicSector(["kubernetes", "docker"])).toBe("Cloud & Infra");
   });
 });
