@@ -738,6 +738,13 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 export const METHOD_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-23",
+    title: msg("Language sweeps place new repos by topic"),
+    body: msg(
+      "New repos found by the Rust, Go, Python, TypeScript and Systems (C) sweeps now go to the sector their GitHub topics name, for example AI & Agents or Cloud & Infra, and stay in the language sector only when no topic fits. Repos already stored keep their sector. Sectors never change a score, a label or a Call; they only change which lists, rivals and heat-board rows a repo appears in.",
+    ),
+  },
+  {
+    date: "2026-12-23",
     title: msg("Suggestions only match public requests"),
     body: msg(
       "A new suggestion is now compared only with requests that are already public and with your own. Before, it could be merged into another member's request that was still waiting for review, which showed that request's title early. Also tightened: a member can check only their own role, visitors can read only the maintenance banner setting, and mail forwarded from our inbox is plain text only.",

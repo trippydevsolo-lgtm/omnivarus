@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { guessSector } from "@/lib/sectors";
+import { guessSector, sweepSector, topicSector } from "@/lib/sectors";
 import { goTarget } from "@/lib/shortcuts";
 
 describe("guessSector", () => {
@@ -28,5 +28,37 @@ describe("goTarget", () => {
     expect(goTarget("s")?.to).toBe("/screener");
     expect(goTarget("C")?.to).toBe("/calls");
     expect(goTarget("z")).toBeNull();
+  });
+});
+
+describe("sweepSector", () => {
+  it("lets topics place a repo a language sweep found", () => {
+    expect(sweepSector({ sector: "Python", query: "language:Python" }, ["mcp", "python"])).toBe(
+      "AI & Agents",
+    );
+    expect(sweepSector({ sector: "Go", query: "language:Go" }, ["kubernetes"])).toBe(
+      "Cloud & Infra",
+    );
+    expect(sweepSector({ sector: "Systems", query: "language:C" }, ["database"])).toBe("Databases");
+  });
+  it("keeps the language sector when no topic fits", () => {
+    expect(sweepSector({ sector: "Rust", query: "language:Rust" }, ["rust", "windows"])).toBe(
+      "Rust",
+    );
+    expect(sweepSector({ sector: "TypeScript", query: "language:TypeScript" }, [])).toBe(
+      "TypeScript",
+    );
+  });
+  it("never moves a repo a topic sweep found", () => {
+    expect(sweepSector({ sector: "Cybersecurity", query: "topic:security" }, ["llm"])).toBe(
+      "Cybersecurity",
+    );
+  });
+});
+
+describe("topicSector", () => {
+  it("ignores language", () => {
+    expect(topicSector(["golang"])).toBeNull();
+    expect(topicSector(["rag"])).toBe("LLMs");
   });
 });
