@@ -41,6 +41,7 @@ export const DOCS_TOPICS: { slug: DocsTopic; title: string; text: string; ids: s
       "supply-chain",
       "dependency-safety",
       "infra-safety",
+      "cpp-safety",
       "agent-security",
       "build-integrity",
       "secrets-hygiene",

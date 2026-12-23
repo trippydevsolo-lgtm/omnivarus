@@ -149,7 +149,7 @@ export const PHASES: Phase[] = [
         id: "evidence-panels",
         title: msg("Security evidence panels"),
         text: msg(
-          "Dossier panels for supply chain (OpenSSF Scorecard), dependency safety (OSV advisories, malicious packages, install scripts, lookalike names), containers and infrastructure (Dockerfiles, Compose, Kubernetes, Terraform), AI and agent security, identity and passkeys, CI/CD and build integrity, and secrets hygiene. They show what public sources mention, never a verdict.",
+          "Dossier panels for supply chain (OpenSSF Scorecard), dependency safety (OSV advisories, malicious packages, install scripts, lookalike names), containers and infrastructure (Dockerfiles, Compose, Kubernetes, Terraform), C and C++ memory safety (sanitizers, fuzzing, static analysis, hardening flags, unchecked calls), AI and agent security, identity and passkeys, CI/CD and build integrity, and secrets hygiene. They show what public sources mention, never a verdict.",
         ),
         match: [
           "supply chain",
@@ -165,6 +165,9 @@ export const PHASES: Phase[] = [
           "osv",
           "typosquat",
           "install scripts",
+          "memory safety",
+          "sanitizers",
+          "fuzzing",
         ],
         status: "shipped",
       },

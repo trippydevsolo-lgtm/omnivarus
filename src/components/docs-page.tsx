@@ -735,6 +735,39 @@ const SECTIONS: {
     ],
   },
   {
+    id: "cpp-safety",
+    title: msg("C and C++ memory safety"),
+    body: [
+      msg(
+        "The People & risk part of a dossier has a C and C++ memory safety panel. It applies when a repo has at least 3 C or C++ source files (.c, .cc, .cpp, .cxx) outside tests, examples, vendored and generated code; other repos show one line saying it doesn't apply, and nothing is opened. When it applies, Omnivarus uses the repo's file list (the same one the build and infrastructure panels read) and opens, as text from raw.githubusercontent.com, up to 20 build files (CMake, Make, Autotools, Meson, Bazel, SCons, xmake, premake, Zig, Conan and vcpkg, shallowest first), up to 25 GitHub Actions workflows and up to 40 of the repo's own source files picked evenly across the tree. Nothing is compiled or run. The answer is kept in memory for up to six hours and never saved in the database.",
+      ),
+      msg(
+        "Six checks. Sanitizers: -fsanitize=address, undefined, memory, thread, leak or hwaddress, or an ASan, UBSan, MSan or TSan switch, in a build file or workflow. Fuzzing: a fuzz, fuzzers, oss-fuzz or .clusterfuzzlite folder, a fuzz target file, LLVMFuzzerTestOneInput, or OSS-Fuzz, ClusterFuzzLite, AFL or honggfuzz in a workflow or build file. Static analysis: CodeQL set up for C or C++, or clang-tidy, cppcheck, the Clang analyzer (scan-build), Coverity, Infer, Flawfinder, PVS-Studio, CodeChecker, SonarCloud or Semgrep configured or run. Compiler hardening: which of seven options the build files set (stack protector, _FORTIFY_SOURCE, PIE, RELRO or immediate binding, control-flow protection, stack clash protection, standard-library assertions); 3 or more read Evidence found, 1 or 2 read Partly. Compiler warnings: -Wall with -Wextra or warnings as errors read Evidence found, fewer read Partly. Calls with no length limit: gets, strcpy, strcat and sprintf (and their wide and Windows forms) in the sampled files, with comments and quoted text skipped; any gets, or 1 or more per 1,000 lines, is a pattern to review, fewer read Partly.",
+      ),
+      msg(
+        "No evidence found means Omnivarus didn't see the practice in the files it reads. Many projects are fuzzed from a separate repo or by OSS-Fuzz's own project files, get hardening options from the distro or toolchain that packages them, or run analysis outside GitHub Actions, so it is not a vulnerability finding. A counted call is not a confirmed bug either: strcpy into a buffer sized for it is safe. Counts only: the panel never names files, quotes lines or points to call sites. Owners can check the details with tools such as clang-tidy, cppcheck or CodeQL.",
+      ),
+      msg(
+        "What it does not check: the compiled binaries and the flags they were really built with, compiler defaults, CI outside GitHub Actions, headers, files past the limits above, and anything in tests, examples or vendored code. It is pattern matching on text, not a compiler or an analyzer, and it is not a security audit. The panel never changes momentum, Early Signal, Called it or the Q-Day score, and never flags or hides a repo.",
+      ),
+    ],
+    sources: [
+      {
+        label: msg("OpenSSF: compiler options hardening guide for C and C++"),
+        url: "https://best.openssf.org/Compiler-Hardening-Guides/Compiler-Options-Hardening-Guide-for-C-and-C++.html",
+      },
+      {
+        label: msg("Clang: AddressSanitizer"),
+        url: "https://clang.llvm.org/docs/AddressSanitizer.html",
+      },
+      { label: msg("OSS-Fuzz"), url: "https://google.github.io/oss-fuzz/" },
+      {
+        label: msg("SEI CERT C Coding Standard"),
+        url: "https://wiki.sei.cmu.edu/confluence/display/c/SEI+CERT+C+Coding+Standard",
+      },
+    ],
+  },
+  {
     id: "build-integrity",
     title: msg("CI/CD and build integrity"),
     body: [

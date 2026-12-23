@@ -79,6 +79,7 @@
 - [x] Malware guard: wording, file, activity and OSV malicious-package checks; flagged repos hidden from home, radar, sector tops, Called it, Early Signal; dossier banner; Report button; "Hide flagged repos" in the screener
 - [x] Dependency safety panel (23 Dec): OSV advisories and malicious packages for exact versions (first 1,000), install-time scripts in root package.json/setup.py, lookalike npm/PyPI names; counts only, read live, never scored
 - [x] Containers and infrastructure panel (23 Dec): Dockerfile base pins, non-root user, risky build steps; Compose/Kubernetes privileges; Terraform open ingress, public storage/DBs, encryption off; secrets in infra files; counts only, read live, never scored
+- [x] C and C++ memory safety panel (23 Dec): sanitizers, fuzzing, static analysis, compiler hardening, strict warnings, gets/strcpy/strcat/sprintf density in a 40-file sample; only for repos with 3+ C/C++ sources; counts only, read live, never scored
 - [ ] Credits ran out before the final check: the last typecheck entry and the three-size browser run after the screener checkbox was moved were not re-read; the warning banner has not been seen on a real flagged repo (none of the 1,975 tracked repos trips a wording check)
 - [ ] Not excluded yet: flagged repos in builder pages, sector counts and compare suggestions; reports have no review screen (they sit in the backend)
 - [ ] Owner to confirm the made-up guard numbers: 50 stars a day, account under 30 days, 3 or fewer commits, near-empty = 8 top-level entries or fewer

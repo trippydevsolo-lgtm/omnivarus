@@ -202,6 +202,13 @@ export const GLOSSARY = {
     ),
     anchor: "infra-safety",
   },
+  cppSafety: {
+    title: msg("C and C++ memory safety"),
+    body: msg(
+      "For repos with at least 3 C or C++ source files outside tests and examples. Read live when a dossier opens: up to 20 build files (CMake, Make, Meson, Bazel and others), up to 25 GitHub workflows and an even sample of up to 40 of the repo's own source files. It looks for sanitizers, fuzzing, static analysis, compiler hardening options and strict warnings, and counts calls to gets, strcpy, strcat and sprintf. Counts only: files and lines are not named. Missing evidence is not a vulnerability and a counted call is not a confirmed bug. It never changes a score or a flag.",
+    ),
+    anchor: "cpp-safety",
+  },
   buildIntegrity: {
     title: msg("CI/CD and build integrity"),
     body: msg(
