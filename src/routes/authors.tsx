@@ -12,6 +12,7 @@ import { FollowButton } from "@/components/follow-button";
 import { FollowersBoard } from "@/components/followers-board";
 import { Breadcrumbs, DocsLink, PageHeader, Panel, StateBox, T } from "@/components/kit";
 import { PageTabs } from "@/components/page-tabs";
+import { OrderToggle } from "@/components/order-toggle";
 import { Pager } from "@/components/pager";
 import { SectorChip } from "@/components/repo-bits";
 import { RISING_RATIO, momentumYardstick } from "@/lib/builders";
@@ -39,6 +40,8 @@ export const Route = createFileRoute("/authors")({
     tab: z.string().optional(),
     view: z.enum(["list", "cards"]).optional().catch(undefined),
     page: z.number().int().min(1).optional().catch(undefined),
+    /** True lists the ranking lowest momentum first. Order only; ranks stay the same. */
+    asc: z.boolean().optional().catch(undefined),
     /** True brings back builders whose repos are all adult content; hidden by default. */
     adult: z.boolean().optional().catch(undefined),
   }),
@@ -95,7 +98,11 @@ function Authors() {
   const pages = Math.max(1, Math.ceil(data.length / PAGE_SIZE));
   const page = Math.min(search.page ?? 1, pages);
   const offset = (page - 1) * PAGE_SIZE;
-  const shown = data.slice(offset, offset + PAGE_SIZE);
+  const asc = !!search.asc;
+  // Lowest first only flips the order; each builder keeps their momentum rank.
+  const ordered = asc ? [...data].reverse() : data;
+  const shown = ordered.slice(offset, offset + PAGE_SIZE);
+  const rankOf = (i: number) => (asc ? data.length - (offset + i) : offset + i + 1);
   const listTop = useRef<HTMLDivElement>(null);
   const goPage = (p: number) => {
     void navigate({
@@ -270,6 +277,15 @@ function Authors() {
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
+                  <OrderToggle
+                    asc={asc}
+                    onChange={(next) =>
+                      void navigate({
+                        search: (prev) => ({ ...prev, asc: next || undefined, page: undefined }),
+                        resetScroll: false,
+                      })
+                    }
+                  />
                   <label className="label-mono inline-flex min-h-11 items-center gap-2 text-muted-foreground md:min-h-9">
                     <input
                       type="checkbox"
@@ -380,7 +396,7 @@ function Authors() {
                       className="list-fade mt-6 border-t border-border md:hidden"
                     >
                       {shown.map((a, i) => (
-                        <BuilderRow key={a.owner} author={a} rank={offset + i + 1} />
+                        <BuilderRow key={a.owner} author={a} rank={rankOf(i)} />
                       ))}
                     </ol>
                   ) : null}
@@ -397,7 +413,7 @@ function Authors() {
                       <BuilderCard
                         key={a.owner}
                         author={a}
-                        rank={offset + i + 1}
+                        rank={rankOf(i)}
                         yardstick={yardstick}
                       />
                     ))}
@@ -435,7 +451,7 @@ function Authors() {
                         {shown.map((a, i) => (
                           <tr key={a.owner} className={T.row}>
                             <td className={`${T.td} font-mono tabular-nums text-muted-foreground`}>
-                              {offset + i + 1}
+                              {rankOf(i)}
                             </td>
                             <td className={`${T.td} max-w-[14rem]`}>
                               <Link

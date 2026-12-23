@@ -1,7 +1,14 @@
 // Weekly movers from stored rows only; never calls GitHub. Flagged and adult-content repos are left out, as on the Screener.
 import { isListedRepo } from "@/lib/builders";
 import { publicApiCache } from "@/lib/memo-cache";
-import { callNumbers, moverSectors, rankMovers } from "@/lib/movers";
+import { clampPage } from "@/lib/pager";
+import {
+  callNumbers,
+  MOVERS_PAGE_SIZE,
+  moverSectors,
+  rankMovers,
+  type MoverSort,
+} from "@/lib/movers";
 import { LIST_COLS, publicDb, withSparks } from "@/lib/radar.server";
 
 type Row = Awaited<ReturnType<typeof readRows>>["rows"][number];
@@ -32,15 +39,28 @@ async function readRows() {
 
 const base = () => publicApiCache.get("movers:base", readRows);
 
-export async function loadMovers(sector: string | null) {
-  return publicApiCache.get(`movers:${sector ?? "all"}`, async () => {
-    const { rows, calls } = await base();
-    const ranked = rankMovers<Row>(rows, calls, { sector });
-    return {
-      movers: await withSparks(ranked),
-      sectors: moverSectors(rows),
-      measured: rows.length,
-      at: new Date().toISOString(),
-    };
-  });
+type Opts = { sector: string | null; sort: MoverSort; asc: boolean; page: number };
+
+/** One page of movers in the chosen order. Ranks follow that order; sparks are read for the shown page only. */
+export async function loadMovers({ sector, sort, asc, page }: Opts) {
+  return publicApiCache.get(
+    `movers:${sector ?? "all"}:${sort}:${asc ? 1 : 0}:${page}`,
+    async () => {
+      const { rows, calls } = await base();
+      const all = rankMovers<Row>(rows, calls, { sector, sort, asc, limit: Infinity });
+      const pages = Math.max(1, Math.ceil(all.length / MOVERS_PAGE_SIZE));
+      const p = clampPage(page, pages);
+      const offset = (p - 1) * MOVERS_PAGE_SIZE;
+      return {
+        movers: await withSparks(all.slice(offset, offset + MOVERS_PAGE_SIZE)),
+        offset,
+        page: p,
+        pages,
+        total: all.length,
+        sectors: moverSectors(rows),
+        measured: rows.length,
+        at: new Date().toISOString(),
+      };
+    },
+  );
 }

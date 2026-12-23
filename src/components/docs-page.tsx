@@ -101,7 +101,7 @@ const SECTIONS: {
     title: msg("Weekly movers"),
     body: [
       msg(
-        "omnivarus.dev/movers ranks tracked repos by real stars gained in the last 7 days, worked out from Omnivarus's own snapshots: the current count compared with the reading from a week ago. Only repos whose 7-day window is measured count; a repo tracked for less than a week is left out rather than estimated. Each row shows the count a week ago, the count now, the gain and the percentage, and a Called #n tag when the repo has a Call.",
+        "omnivarus.dev/movers ranks tracked repos by real stars gained in the last 7 days, worked out from Omnivarus's own snapshots: the current count compared with the reading from a week ago. Only repos whose 7-day window is measured count; a repo tracked for less than a week is left out rather than estimated. Each row shows the count a week ago, the count now, the gain and the percentage, and a Called #n tag when the repo has a Call. Sort by stars gained (the default) or by % growth, highest or lowest first; % growth favours small repos, where a few stars is a big jump. The list runs 25 a page with a jump-to-page box.",
       ),
       msg(
         "It shows what gained stars, not why, and it isn't a quality ranking: big, already-popular repos gain the most raw stars, and a repo that bought or farmed stars can show up until the malware guard flags it. Flagged and adult-content repos are always left out, community boosts and watches never count, and the list changes nothing about any score, label or Call.",

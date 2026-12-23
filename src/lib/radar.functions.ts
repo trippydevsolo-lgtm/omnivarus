@@ -359,11 +359,18 @@ export const getCall = createServerFn({ method: "GET" })
 /** Everything the discovery sweep found, newest find first, 20 a page. Same 2-minute cache. */
 export const getSweepFinds = createServerFn({ method: "GET" })
   .inputValidator((d) =>
-    z.object({ page: z.number().int().min(1).max(500).default(1) }).parse(d ?? {}),
+    z
+      .object({
+        page: z.number().int().min(1).max(500).default(1),
+        oldest: z.boolean().default(false),
+      })
+      .parse(d ?? {}),
   )
   .handler(async ({ data }) => {
     try {
-      return await pageCache.get(`finds:${data.page}`, () => loadSweepFinds(data));
+      return await pageCache.get(`finds:${data.oldest ? "old:" : ""}${data.page}`, () =>
+        loadSweepFinds(data),
+      );
     } catch (e) {
       if (!(e instanceof NotCached)) console.error(e);
       return { rows: [], total: 0, page: data.page, size: 20, failed: true as const };

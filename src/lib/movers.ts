@@ -3,6 +3,12 @@
 import { starsGained } from "@/lib/signals";
 
 export const MOVERS_LIMIT = 50;
+/** Rows per page on /movers. */
+export const MOVERS_PAGE_SIZE = 25;
+
+/** What /movers can be ordered by: real stars gained, or growth as a share of the week-ago count. */
+export const MOVER_SORTS = ["gain", "pct"] as const;
+export type MoverSort = (typeof MOVER_SORTS)[number];
 
 export type MoverInput = {
   id: number;
@@ -29,9 +35,11 @@ export type Mover<T extends MoverInput = MoverInput> = T & {
 export function rankMovers<T extends MoverInput>(
   rows: T[],
   calls: Map<number, number>,
-  opts: { sector?: string | null; limit?: number } = {},
+  opts: { sector?: string | null; limit?: number; sort?: MoverSort; asc?: boolean } = {},
 ): Mover<T>[] {
   const limit = opts.limit ?? MOVERS_LIMIT;
+  const sort = opts.sort ?? "gain";
+  const dir = opts.asc ? -1 : 1;
   return rows
     .filter((r) => r.v7d_measured && Number.isFinite(r.v7d))
     .filter((r) => !opts.sector || r.sector === opts.sector)
@@ -45,7 +53,13 @@ export function rankMovers<T extends MoverInput>(
       };
     })
     .filter((r) => r.gain7d > 0)
-    .sort((a, b) => b.gain7d - a.gain7d || b.v7d - a.v7d || a.full_name.localeCompare(b.full_name))
+    .sort(
+      (a, b) =>
+        dir *
+          (sort === "pct"
+            ? b.v7d - a.v7d || b.gain7d - a.gain7d
+            : b.gain7d - a.gain7d || b.v7d - a.v7d) || a.full_name.localeCompare(b.full_name),
+    )
     .slice(0, limit);
 }
 

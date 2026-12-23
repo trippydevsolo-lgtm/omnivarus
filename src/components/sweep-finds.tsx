@@ -4,6 +4,7 @@ import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 
 import { StateBox, T } from "@/components/kit";
+import { OrderToggle } from "@/components/order-toggle";
 import { Pager } from "@/components/pager";
 import { SectorChip } from "@/components/repo-bits";
 import { sweepFindsQuery } from "@/lib/radar.queries";
@@ -34,16 +35,21 @@ type FindsPage = Awaited<ReturnType<NonNullable<ReturnType<typeof sweepFindsQuer
 export function SweepFinds({
   page,
   onPage,
+  oldest = false,
+  onOrder,
   initial,
 }: {
   page: number;
   onPage: (p: number) => void;
+  /** Oldest find first. Order only. */
+  oldest?: boolean;
+  onOrder?: (oldest: boolean) => void;
   /** This page as the server read it, so the first render matches the HTML. */
   initial?: FindsPage | undefined;
 }) {
   const tr = useT();
   const { data, isPending, isFetching } = useQuery({
-    ...sweepFindsQuery(page),
+    ...sweepFindsQuery(page, oldest),
     ...(initial ? { initialData: initial } : {}),
     placeholderData: keepPreviousData,
   });
@@ -75,7 +81,22 @@ export function SweepFinds({
                   })}
           {isFetching && !isPending ? ` · ${tr("updating")}` : ""}
         </p>
-        <Pager page={page} pages={pages} onPage={go} label={tr("Sweep finds pages, top")} compact />
+        <div className="flex flex-wrap items-center gap-3">
+          {onOrder ? (
+            <OrderToggle
+              asc={oldest}
+              onChange={onOrder}
+              labels={["Newest first", "Oldest first"]}
+            />
+          ) : null}
+          <Pager
+            page={page}
+            pages={pages}
+            onPage={go}
+            label={tr("Sweep finds pages, top")}
+            compact
+          />
+        </div>
       </div>
 
       {failed ? (
