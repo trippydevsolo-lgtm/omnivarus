@@ -77,20 +77,56 @@ export type GhRepo = {
 };
 
 /** Removes repos that turned out to be private, with their readings, snapshots, scans and calls. */
-export async function removeRepos(ids: number[]) {
+export type RemoveReason = "private" | "gone";
+
+const REMOVE_REASON: Record<RemoveReason, { action: string; reason: string }> = {
+  private: {
+    action: "removed-private",
+    reason: "GitHub marks this repository private; Omnivarus tracks public repositories only.",
+  },
+  gone: {
+    action: "removed-gone",
+    reason: "GitHub no longer serves this repository (deleted, or blocked for legal reasons).",
+  },
+};
+
+/**
+ * Stops tracking repos GitHub no longer shows publicly. Calls are never deleted: a Call is a dated
+ * public record, and erasing the ones whose repo vanished would hide misses from the hit rate.
+ */
+export async function removeRepos(ids: number[], why: RemoveReason = "private") {
   if (ids.length === 0) return;
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  await supabaseAdmin.from("calls").delete().in("repo_id", ids);
   const { error } = await supabaseAdmin.from("repos").delete().in("id", ids);
-  if (error) console.error("Removing private repos failed", error.message);
+  if (error) console.error(`Removing ${why} repos failed`, error.message);
   else
-    await supabaseAdmin.from("guard_log").insert(
-      ids.map((id) => ({
-        repo_id: id,
-        action: "removed-private",
-        reason: "GitHub marks this repository private; Omnivarus tracks public repositories only.",
-      })),
-    );
+    await supabaseAdmin
+      .from("guard_log")
+      .insert(ids.map((id) => ({ repo_id: id, ...REMOVE_REASON[why] })));
+}
+
+/** At most this many missing repos are double-checked per readings part, to keep GitHub calls bounded. */
+export const GONE_CHECKS_PER_RUN = 20;
+
+/**
+ * Which of these repos GitHub really no longer serves. A missing GraphQL answer can be a hiccup, so
+ * each one is looked up again by its permanent id: only 404 (deleted) or 451 (legal block) count.
+ */
+export async function confirmGone(
+  ids: number[],
+  lookup: (id: number) => Promise<number> = async (id) =>
+    (await ghSend("GET", `/repositories/${id}`)).status,
+): Promise<number[]> {
+  const gone: number[] = [];
+  for (const id of ids.slice(0, GONE_CHECKS_PER_RUN)) {
+    try {
+      const status = await lookup(id);
+      if (status === 404 || status === 451) gone.push(id);
+    } catch (error) {
+      console.error("Checking a missing repo failed", error);
+    }
+  }
+  return gone;
 }
 
 // Uses the owner's GitHub connection when linked; otherwise GitHub's lower public limits apply.

@@ -794,6 +794,13 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 export const METHOD_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-24",
+    title: msg("Calls stay on the record when a repo disappears"),
+    body: msg(
+      "When a called repo went private, its Call used to be deleted with it, which would have quietly removed a possible miss from the hit rate. Calls are now never deleted. Repos that GitHub no longer serves at all (deleted, or blocked for legal reasons) used to stay listed with frozen numbers; each hourly reading now double-checks any repo GitHub stopped answering for and stops tracking it only when GitHub confirms it is gone.",
+    ),
+  },
+  {
+    date: "2026-12-24",
     title: msg("Hit rates wait for five graded calls"),
     body: msg(
       "Until five calls have been graded, Called it, the home page, builder pages and the share image show a hit rate as a count, such as 1 of 1, and say it is too few to judge, instead of a percentage like 100%. From the fifth graded call on, the percentage returns. Grading itself is unchanged: a call is a hit at 7 days when its stars grew by at least 10% since the call.",

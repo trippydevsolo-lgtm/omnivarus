@@ -20,6 +20,7 @@ import {
   daysAgo,
   gh,
   publicDb,
+  confirmGone,
   removeRepos,
   runSweep,
   toRow,
@@ -81,6 +82,8 @@ export async function refreshReadings(part: number, minGapSeconds = 50 * 60): Pr
   const chunks: (typeof repos)[] = [];
   for (let i = 0; i < repos.length; i += 100) chunks.push(repos.slice(i, i + 100));
   const wentPrivate: number[] = [];
+  // Repos GitHub answered nothing for, in a request that otherwise worked.
+  const missing: number[] = [];
   // GitHub answers under the current name when a repo moved or was renamed.
   const renamed: { id: number; full_name: string }[] = [];
   const counts = (
@@ -94,6 +97,7 @@ export async function refreshReadings(part: number, minGapSeconds = 50 * 60): Pr
       const res = await gh<{ data: Record<string, GqlRepo | null> | null }>("/graphql", { query });
       return chunk.flatMap((r, i) => {
         const g = res?.data?.[`r${i}`];
+        if (res?.data && g === null) missing.push(r.id);
         // A tracked repo that GitHub now marks private is removed, not refreshed.
         if (g && g.databaseId === r.id && g.isPrivate !== false) {
           wentPrivate.push(r.id);
@@ -121,7 +125,8 @@ export async function refreshReadings(part: number, minGapSeconds = 50 * 60): Pr
       });
     })
   ).flat();
-  await removeRepos(wentPrivate);
+  await removeRepos(wentPrivate, "private");
+  await removeRepos(await confirmGone(missing), "gone");
   if (renamed.length > 0) {
     const { error: renameError } = await db.rpc("rename_repos", {
       payload: renamed as unknown as Json,
