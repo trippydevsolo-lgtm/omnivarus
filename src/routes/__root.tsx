@@ -114,6 +114,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "theme-color", content: "#000000" },
       { name: "apple-mobile-web-app-title", content: "Omnivarus" },
     ],
+    // Runs before any app script: tells zod to skip its `new Function` probe, which our CSP
+    // (no 'unsafe-eval') blocks and Chrome then logs as an issue, costing Lighthouse Best Practices.
+    // Validation is unchanged, it just uses zod's non-JIT path.
+    scripts: [{ children: "globalThis.__zod_globalConfig={jitless:true};" }],
     links: [
       {
         rel: "stylesheet",
