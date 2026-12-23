@@ -543,17 +543,17 @@ function Screener() {
                 search: (prev) => ({ ...prev, sort: e.target.value, asc: false, page: 1 }),
               })
             }
-            className="label-mono h-11 w-full border border-border bg-background px-3 text-foreground"
+            className="label-mono h-11 w-full truncate border border-border bg-background px-3 text-foreground"
           >
             {Object.entries(SORT_LABELS).map(([key, label]) => (
               <option key={key} value={key}>
-                {tr("Sort:")} {tr(label)}
+                {tr(label)}
               </option>
             ))}
             <optgroup label={tr("Community signals")}>
               {Object.entries(COMMUNITY_SORT_LABELS).map(([key, label]) => (
                 <option key={key} value={key}>
-                  {tr("Sort:")} {tr(label)}
+                  {tr(label)}
                 </option>
               ))}
             </optgroup>
@@ -809,7 +809,7 @@ function Screener() {
                               page: 1,
                             })}
                             className={cn(
-                              "label-mono inline-flex min-h-6 items-center gap-1 py-1",
+                              "label-mono inline-flex min-h-6 min-w-6 items-center justify-center gap-1 py-1",
                               active
                                 ? "text-signal"
                                 : "text-muted-foreground hover:text-foreground",

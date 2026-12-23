@@ -212,3 +212,28 @@ export function guessSector(topics: readonly string[], language: string | null):
   }
   return null;
 }
+
+/** Folds a typed sector address ("rust", "ai-agents", "AI and Agents") to a comparable key. */
+function sectorKey(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/&/g, " ")
+    .replace(/[^a-z0-9+#]+/g, " ")
+    .replace(/\band\b/g, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+/** The real sector name a loosely typed address means, or null when none matches exactly once. */
+export function matchSectorName(raw: string): string | null {
+  let typed: string;
+  try {
+    typed = decodeURIComponent(raw);
+  } catch {
+    typed = raw;
+  }
+  const key = sectorKey(typed);
+  if (!key) return null;
+  const hits = SECTOR_NAMES.filter((n) => sectorKey(n) === key);
+  return hits.length === 1 ? hits[0]! : null;
+}

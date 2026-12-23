@@ -80,7 +80,7 @@ export function Breadcrumbs({ children }: { children: ReactNode }) {
         {items.map((item, i) => (
           <li
             key={i}
-            className="inline-flex min-w-0 items-center gap-1.5 [&_a:hover]:text-signal [&_a]:text-foreground/80"
+            className="inline-flex min-w-0 items-center gap-1.5 [&_a:hover]:text-signal [&_a]:inline-flex [&_a]:min-h-6 [&_a]:items-center [&_a]:text-foreground/80"
           >
             {i > 0 ? <ChevronRight className="size-3 shrink-0" aria-hidden="true" /> : null}
             <span className="truncate" aria-current={i === items.length - 1 ? "page" : undefined}>

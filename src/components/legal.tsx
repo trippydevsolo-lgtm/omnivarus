@@ -43,7 +43,7 @@ export function LegalPage({
         />
         <nav
           aria-label={tr("Legal pages")}
-          className="label-mono mt-6 flex flex-wrap gap-x-5 gap-y-2"
+          className="label-mono mt-6 flex flex-wrap gap-x-5 gap-y-1 [&_a]:inline-flex [&_a]:min-h-6 [&_a]:items-center"
         >
           <Link to="/terms" className={A}>
             {tr("Terms")}

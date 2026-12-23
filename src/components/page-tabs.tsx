@@ -2,7 +2,7 @@
 // Changelog, Roadmap, Community). Each tab is its own address, so each part gets the whole
 // screen, a shared link opens the same part, and Back works between them.
 import { Link } from "@tanstack/react-router";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -41,6 +41,32 @@ export function PageTabs({
     const left = on.offsetLeft - (ul.clientWidth - on.offsetWidth) / 2;
     ul.scrollLeft = Math.max(0, left);
   }, [current]);
+  // Fade the edge a tab is cut off at, so a half-visible label reads as "scroll for more".
+  const [edges, setEdges] = useState({ start: false, end: false });
+  useEffect(() => {
+    const ul = strip.current;
+    if (!ul) return;
+    const read = () =>
+      setEdges({
+        start: ul.scrollLeft > 4,
+        end: ul.scrollLeft + ul.clientWidth < ul.scrollWidth - 4,
+      });
+    read();
+    ul.addEventListener("scroll", read, { passive: true });
+    window.addEventListener("resize", read);
+    return () => {
+      ul.removeEventListener("scroll", read);
+      window.removeEventListener("resize", read);
+    };
+  }, [current]);
+  const fade =
+    edges.start && edges.end
+      ? "[mask-image:linear-gradient(to_right,transparent,black_28px,black_calc(100%-28px),transparent)]"
+      : edges.start
+        ? "[mask-image:linear-gradient(to_right,transparent,black_28px)]"
+        : edges.end
+          ? "[mask-image:linear-gradient(to_left,transparent,black_28px)]"
+          : "";
   return (
     <nav
       aria-label={label}
@@ -49,7 +75,10 @@ export function PageTabs({
         className,
       )}
     >
-      <ul ref={strip} className="relative flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
+      <ul
+        ref={strip}
+        className={cn("relative flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]", fade)}
+      >
         {tabs.map((t) => (
           <li key={t.id} className="shrink-0">
             <Link

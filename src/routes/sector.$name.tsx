@@ -1,19 +1,24 @@
 import { RouteError } from "@/components/route-states";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
 import { Discussion, sectorRoom } from "@/components/community";
 import { Bars, Breadcrumbs, PageHeader, StateBox, Tile, TileGrid } from "@/components/kit";
 import { hueStyle, RepoLine, SectionLabel } from "@/components/repo-bits";
 import { sectorQuery } from "@/lib/radar.queries";
-import { SECTOR_NAMES } from "@/lib/sectors";
+import { matchSectorName, SECTOR_NAMES } from "@/lib/sectors";
 import { formatCompact, LICENSE_TIERS, licenseTier } from "@/lib/signals";
 
 import { msg, useT } from "@/i18n";
 export const Route = createFileRoute("/sector/$name")({
   loader: ({ context, params }) => {
-    if (!SECTOR_NAMES.includes(params.name)) throw notFound();
+    if (!SECTOR_NAMES.includes(params.name)) {
+      // /sector/rust or /sector/ai-agents: send to the sector's real address instead of a dead end.
+      const match = matchSectorName(params.name);
+      if (match) throw redirect({ to: "/sector/$name", params: { name: match }, statusCode: 301 });
+      throw notFound();
+    }
     return context.queryClient.ensureQueryData(sectorQuery(params.name));
   },
   head: ({ params }) => ({
@@ -41,12 +46,20 @@ export const Route = createFileRoute("/sector/$name")({
         <h1 className="mt-2 font-display text-3xl font-bold">
           {tr("That sector isn't on the radar")}
         </h1>
-        <Link
-          to="/"
-          className="label-mono mt-6 inline-block border border-signal px-4 py-2 text-signal"
-        >
-          {tr("Back to the radar")}
-        </Link>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link
+            to="/"
+            className="label-mono inline-flex min-h-11 items-center border border-signal px-4 text-signal"
+          >
+            {tr("Back to the radar")}
+          </Link>
+          <Link
+            to="/screener"
+            className="label-mono inline-flex min-h-11 items-center border border-border px-4 text-foreground hover:text-signal"
+          >
+            {tr("Browse every sector in the Screener")}
+          </Link>
+        </div>
       </div>
     );
   },
