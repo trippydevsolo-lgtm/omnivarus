@@ -455,6 +455,28 @@ const SECTIONS: {
     ],
   },
   {
+    id: "from-oss-insight",
+    title: msg("Coming from OSS Insight"),
+    body: [
+      msg(
+        "OSS Insight shut down on 4 December 2026. Its site is now a read-only archive, its API returns 410 Gone and its README widgets show their last snapshot. Here is where each part you may have used lives on Omnivarus, and what we don't have.",
+      ),
+      msg(
+        "Repo analytics: open a repo's dossier at omnivarus.dev/repo/owner/name for stars, forks, 1-hour, 24-hour and 7-day growth, Early Signal, licence, safety checks and the Q-Day grade. Compare: /compare puts up to four repos side by side. Trending: the Screener, the homepage and the Call board rank by measured growth. Collections: each of our sectors has its own page at /sector/<name>. Developer analytics: Builders at /authors. README widgets: badges, repo cards and iframe widgets, all at omnivarus.dev/badge. API: the free public API at /api/public/v1, with no key.",
+      ),
+      msg(
+        "What we don't have: star history from before we started tracking a repo (our figures start at our first reading, and we keep 30 days of readings), pull request, issue and commit history, contributor locations and companies, the plain-English Data Explorer, and GitHub events back to 2011. Old OSS Insight links and widget URLs don't forward to us; swap them for ours by hand. For deep history, OSS Insight's own dataset (GitHub events up to 30 November 2026) is free to download.",
+      ),
+    ],
+    sources: [
+      {
+        label: "OSS Insight shutdown announcement",
+        url: "https://ossinsight.io/blog/ossinsight-is-shutting-down",
+      },
+      { label: "OSS Insight dataset downloads", url: "https://ossinsight.io/data" },
+    ],
+  },
+  {
     id: "your-data",
     title: msg("Download your data"),
     body: [

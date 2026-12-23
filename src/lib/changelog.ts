@@ -738,6 +738,13 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 export const METHOD_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-23",
+    title: msg("Coming from OSS Insight"),
+    body: msg(
+      "OSS Insight shut down on 4 December 2026. A new Docs section, Coming from OSS Insight, shows where each of its parts lives on Omnivarus (dossiers, Compare, sectors, Builders, badges and the public API) and says plainly what we don't have, such as star history from before we tracked a repo, contributor locations and a query explorer.",
+    ),
+  },
+  {
+    date: "2026-12-23",
     title: msg("Featured Breakout needs real star gains"),
     body: msg(
       "The Featured badge's breakout now needs all three growth windows measured, momentum of 50 or more, and at least 250 real stars gained in 7 days and 25 in the last day. Before, a repo going from 13 to 437 stars could earn it on percentages alone. The list on omnivarus.dev/badge is ranked by stars gained in 7 days. The Breakout label on the Screener and dossiers is unchanged, and Called badges are unchanged.",
