@@ -660,7 +660,9 @@ function Compare() {
       {missing.length > 0 ? (
         <StateBox kind="error" className="mt-6">
           {missing.map((m) => `“${m}”`).join(", ")}{" "}
-          {tr("wasn’t found. Check the owner/name spelling.")}
+          {tr(
+            "isn’t tracked yet or wasn’t found. Check the spelling, or open its dossier to add it (sign-in needed).",
+          )}
         </StateBox>
       ) : null}
 

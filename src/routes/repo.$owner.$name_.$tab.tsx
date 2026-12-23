@@ -24,7 +24,12 @@ export const Route = createFileRoute("/repo/$owner/$name_/$tab")({
     const tab = SUB.find(([id]) => id === params.tab);
     if (!tab) throw notFound();
     const repo = await context.queryClient.ensureQueryData(repoQuery(params.owner, params.name));
-    if (!repo) throw notFound();
+    // Not on file: the dossier's front page explains and offers to add it.
+    if (!repo)
+      throw redirect({
+        to: "/repo/$owner/$name",
+        params: { owner: params.owner, name: params.name },
+      });
     // A repo that moved or was renamed on GitHub lives at its current name; old links forward there.
     if (repo.full_name.toLowerCase() !== `${params.owner}/${params.name}`.toLowerCase())
       throw redirect({

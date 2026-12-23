@@ -469,8 +469,13 @@ export async function saveFlags(
   });
 }
 
-/** A repository with its snapshots and context. Unknown repositories are fetched from GitHub on demand. */
-export async function loadRepo(owner: string, name: string) {
+/**
+ * A repository with its snapshots and context. A repository not yet on file is looked up on
+ * GitHub and added only when `addUnknown` is set, which callers do for signed-in visitors only
+ * (`addRepo`, the scanner). Signed-out reads never reach GitHub for a new name, so nobody can
+ * fill the catalogue or spend the GitHub quota without an account.
+ */
+export async function loadRepo(owner: string, name: string, opts: { addUnknown?: boolean } = {}) {
   if (!NAME_RE.test(owner) || !NAME_RE.test(name)) return null;
   const db = publicDb();
   const rows = () =>
@@ -494,6 +499,7 @@ export async function loadRepo(owner: string, name: string) {
     if (alias) ({ data: repo } = await rows().eq("id", alias.repo_id).maybeSingle());
   }
   if (!repo) {
+    if (!opts.addUnknown) return null;
     const fresh = await gh<GhRepo>(`/repos/${owner}/${name}`);
     // Private repos the GitHub connection happens to see are never stored or shown.
     if (!fresh || !isPublicRepo(fresh)) return null;

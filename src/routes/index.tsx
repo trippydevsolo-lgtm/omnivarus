@@ -154,7 +154,7 @@ const FAQ = [
   [
     msg("Is every GitHub repository tracked?"),
     msg(
-      "No. Omnivarus keeps a discovery catalogue across {sectors} sectors. Any other public repository can be pulled in on demand from search or Compare.",
+      "No. Omnivarus keeps a discovery catalogue across {sectors} sectors. Signed-in members can add any other public repository from its dossier page.",
     ),
   ],
   [

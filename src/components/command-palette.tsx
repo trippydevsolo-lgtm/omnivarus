@@ -89,7 +89,9 @@ export function CommandPalette() {
       <DialogContent className="overflow-hidden border-signal p-0">
         <DialogTitle className="sr-only">{tr("Search repositories")}</DialogTitle>
         <DialogDescription className="sr-only">
-          {tr("Search the monitored catalogue or type owner/name to fetch any public repository.")}
+          {tr(
+            "Search the monitored catalogue or type owner/name to open any repository. Adding a new one needs sign-in.",
+          )}
         </DialogDescription>
         <Command shouldFilter={false}>
           <CommandInput
@@ -114,7 +116,7 @@ export function CommandPalette() {
                     )
                   }
                 >
-                  {tr("Open")} {direct[0]} {tr("(fetched from GitHub if new)")}
+                  {tr("Open")} {direct[0]} {tr("(sign in to add if new)")}
                 </CommandItem>
               </CommandGroup>
             ) : null}
