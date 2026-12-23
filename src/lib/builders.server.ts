@@ -1,6 +1,13 @@
 // Server-only: reads for builder profiles, rising builders, builder moves and the builder graph.
 // `repo_builders` is not readable from the browser, so these go through the admin client and return plain rows.
-import { hitRate, isListedRepo, risingRatio, type FollowTotal } from "./builders";
+import {
+  graphPositions,
+  hitRate,
+  isListedRepo,
+  peopleOnly,
+  risingRatio,
+  type FollowTotal,
+} from "./builders";
 import { loadAuthor } from "./radar.server";
 
 const admin = async () => (await import("@/integrations/supabase/client.server")).supabaseAdmin;
@@ -127,10 +134,31 @@ export type BuilderGraph = {
   links: { login: string; repo_id: number; commits: number }[];
 };
 
-export async function loadGraph(): Promise<BuilderGraph> {
-  const { data, error } = await (await admin()).rpc("builder_graph", { max_builders: 30 });
+/**
+ * The builder graph: reads the 60 most connected accounts (the most the database function gives),
+ * takes out AI co-author tags and bots, and keeps the most connected people.
+ */
+export async function loadGraph(): Promise<BuilderGraph & { left_out: string[] }> {
+  const { data, error } = await (await admin()).rpc("builder_graph", { max_builders: 60 });
   if (error) console.error("Builder graph failed", error.message);
-  return (data as unknown as BuilderGraph | null) ?? { builders: [], repos: [], links: [] };
+  const g = (data as unknown as BuilderGraph | null) ?? { builders: [], repos: [], links: [] };
+  return peopleOnly(g);
+}
+
+/** Saved builder graph row in `page_snapshots`. Bump the version when the answer's shape changes. */
+export const GRAPH_SNAPSHOT_KEY = "graph:v2";
+/** The graph is refreshed by the hourly tick; a row older than this is rebuilt by the next visitor. */
+export const GRAPH_SNAPSHOT_MAX_AGE = 70 * 60_000;
+
+/**
+ * The builder graph with node positions worked out. Laying out ~250 nodes takes about a second,
+ * so it runs in the hourly refresh and the answer is saved, not on every visit. Throws on an
+ * empty graph so an empty answer is never saved.
+ */
+export async function buildGraph() {
+  const g = await loadGraph();
+  if (g.builders.length === 0) throw new Error("empty graph");
+  return { ...g, pos: graphPositions(g) };
 }
 
 /** Follows made on Omnivarus per builder: totals only, never who follows whom. */

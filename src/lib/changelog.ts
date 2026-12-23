@@ -5,7 +5,14 @@ export type ChangeEntry = { date: string; title: string; body: string };
 
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
-    date: "2026-12-23",
+    date: "2026-12-24",
+    title: msg("A builder graph you can explore"),
+    body: msg(
+      'The Builder graph now leaves out AI co-author tags and bots: claude, the busiest "builder" before, was a Co-authored-by line, not a person, and the graph says how many such accounts it left out. It shows 45 people instead of 30. Search for a builder or repo to jump to it, pick a sector to see only its repos and the builders behind them, and zoom with the buttons, Ctrl + scroll or a pinch. Tapping a node opens a panel with its connections and a link to the builder page or dossier, so it works on phones without hovering. Squares grow with stars, and owner accounts with no commits of their own are drawn hollow.',
+    ),
+  },
+  {
+    date: "2026-12-24",
     title: msg("Two new sectors: Coding Agents and Observability"),
     body: msg(
       "Coding Agents gathers Claude Code, Codex and Cursor tools, skills and plugins that used to sit inside AI & Agents and DevTools. Observability gathers monitoring, tracing and metrics tools that used to sit inside DevOps. Both start with the repos we already track, both get their own sector page and room, and both show deeper safety checks. Omnivarus now sweeps 25 sectors.",

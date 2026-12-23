@@ -580,6 +580,9 @@ const SECTIONS: {
         "The builder graph links builders to the repos they committed to in the last 90 days. Omnivarus reads commits for a few repos every hour, so the graph fills in over days.",
       ),
       msg(
+        "The graph shows the 45 most connected people, ranked by how many tracked repos they commit to. Accounts that show up in commit data but aren't people building the repo are left out and counted under the graph: AI co-author tags such as claude (from \"Co-authored-by: Claude\" lines), copilot and codex, GitHub's web-commit account web-flow, and any account ending in [bot]. A hollow circle is an owner account, usually an organisation, with no commits of its own in what we read. Squares grow with stars. Search jumps to a builder or repo on the map, the sector picker keeps only that sector's repos and the builders who commit to them, and the zoom buttons, Ctrl + scroll or a pinch read the crowded middle. Picking a node never changes a score; the graph is display only.",
+      ),
+      msg(
         "Followers trending is a tab on the Builders page. It ranks builders by follows made on Omnivarus while signed in: new follows in the last 7 days first, then total follows. Only totals are shown, never who follows whom. A builder's GitHub follower count is a separate number, shown on their page and labelled GitHub followers.",
       ),
       msg(

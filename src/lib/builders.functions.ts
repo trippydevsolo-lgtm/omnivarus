@@ -1,35 +1,34 @@
 import { createServerFn } from "@tanstack/react-start";
 
-import { graphPositions } from "./builders";
-import { loadBuilders, loadFollowTotals, loadGraph } from "./builders.server";
-import { NotCached, pageCache } from "./memo-cache";
+import {
+  buildGraph,
+  GRAPH_SNAPSHOT_KEY,
+  GRAPH_SNAPSHOT_MAX_AGE,
+  loadBuilders,
+  loadFollowTotals,
+} from "./builders.server";
+import { pageCache } from "./memo-cache";
+import { snapshotGet } from "./page-snapshots.server";
 
 /** Rising builders and recent builder moves. Public. */
 export const getBuilders = createServerFn({ method: "GET" }).handler(async () => loadBuilders());
 
-const withPositions = (g: Awaited<ReturnType<typeof loadGraph>>) => ({
-  ...g,
-  pos: graphPositions(g),
-});
+type Graph = Awaited<ReturnType<typeof buildGraph>>;
+const EMPTY: Graph = { builders: [], repos: [], links: [], left_out: [], pos: {} };
 
 /**
  * Who commits where, for the builder graph, with node positions already worked out. Public.
- * One read and one layout per server instance every 2 minutes; an empty graph isn't kept.
+ * Read from the saved row the hourly tick keeps fresh; per server instance it's also kept for
+ * 2 minutes. An empty graph or a failed read is never kept.
  */
-export const getGraph = createServerFn({ method: "GET" }).handler(async () => {
-  let empty: ReturnType<typeof withPositions> | undefined;
+export const getGraph = createServerFn({ method: "GET" }).handler(async (): Promise<Graph> => {
   try {
-    return await pageCache.get("graph", async () => {
-      const g = withPositions(await loadGraph());
-      if (g.builders.length === 0) {
-        empty = g;
-        throw new NotCached("empty graph");
-      }
-      return g;
-    });
+    return await pageCache.get("graph", () =>
+      snapshotGet(GRAPH_SNAPSHOT_KEY, GRAPH_SNAPSHOT_MAX_AGE, buildGraph),
+    );
   } catch (e) {
-    if (!(e instanceof NotCached)) console.error(e);
-    return empty ?? { builders: [], repos: [], links: [], pos: {} };
+    if (!(e instanceof Error && e.message === "empty graph")) console.error(e);
+    return EMPTY;
   }
 });
 
