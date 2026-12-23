@@ -738,6 +738,13 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 export const METHOD_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-23",
+    title: msg("Broad topics need backing up to place a repo"),
+    body: msg(
+      "When a language sweep places a new repo by its topics, broad topics (react, android, ios, docker, security, database, encryption, tls) now only count when another topic points at the same sector. Checked against the 138 stored repos the old rule would move: it keeps the 116 we moved and stops 11 of the 22 wrong moves we left out, such as Bun, Caddy, Vaultwarden and rclone. Repos already stored keep their sector, and sectors never change a score, a label or a Call.",
+    ),
+  },
+  {
+    date: "2026-12-23",
     title: msg("Language sweeps place new repos by topic"),
     body: msg(
       "New repos found by the Rust, Go, Python, TypeScript and Systems (C) sweeps now go to the sector their GitHub topics name, for example AI & Agents or Cloud & Infra, and stay in the language sector only when no topic fits. Repos already stored keep their sector. Sectors never change a score, a label or a Call; they only change which lists, rivals and heat-board rows a repo appears in.",
