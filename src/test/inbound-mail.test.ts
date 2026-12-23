@@ -64,4 +64,15 @@ describe("inbound mail", () => {
     expect(m.subject).toBe("[privacy@omnivarus.dev] Delete my account");
     expect(m.text).toContain("id.pdf");
   });
+  it("never passes an outside sender's HTML on", () => {
+    const m = buildForward({
+      from: "x@example.com",
+      to: ["hello@omnivarus.dev"],
+      subject: "Hi",
+      html: '<p>Hello <a href="https://evil.example">click</a></p><script>alert(1)</script>',
+    });
+    expect(m).not.toHaveProperty("html");
+    expect(m.text).toContain("Hello click");
+    expect(m.text).not.toMatch(/<|alert\(1\)/);
+  });
 });

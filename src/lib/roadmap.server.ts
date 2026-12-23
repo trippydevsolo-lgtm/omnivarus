@@ -1,4 +1,4 @@
-import { autoApprove, checkRequest, normalise } from "./roadmap";
+import { autoApprove, checkRequest, matchableRequests, normalise } from "./roadmap";
 
 const admin = async () => (await import("@/integrations/supabase/client.server")).supabaseAdmin;
 
@@ -32,7 +32,7 @@ export async function submitSuggestion(
       .limit(100),
     db
       .from("feature_requests")
-      .select("id, title")
+      .select("id, title, status, user_id")
       .neq("status", "rejected")
       .order("created_at", { ascending: false })
       .limit(500),
@@ -42,7 +42,7 @@ export async function submitSuggestion(
   const saved = recent.data.filter(
     (r) => r.decision === "auto-approved" || r.decision === "queued",
   );
-  const verdict = checkRequest(title, body, existing.data, {
+  const verdict = checkRequest(title, body, matchableRequests(existing.data, userId), {
     // Blocked attempts may be retried after a fix; only posts that went through count as repeats.
     recentTitles: recent.data
       .filter(

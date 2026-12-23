@@ -667,6 +667,13 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 
 export const METHOD_CHANGES: ChangeEntry[] = [
   {
+    date: "2026-12-23",
+    title: msg("Suggestions only match public requests"),
+    body: msg(
+      "A new suggestion is now compared only with requests that are already public and with your own. Before, it could be merged into another member's request that was still waiting for review, which showed that request's title early. Also tightened: a member can check only their own role, visitors can read only the maintenance banner setting, and mail forwarded from our inbox is plain text only.",
+    ),
+  },
+  {
     date: "2026-12-22",
     title: msg("Known post-quantum libraries count as Implemented"),
     body: msg(

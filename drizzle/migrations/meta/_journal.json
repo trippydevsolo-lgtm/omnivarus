@@ -211,6 +211,13 @@
       "when": 1797898400239,
       "tag": "0029_github_member_names",
       "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1797995090305,
+      "tag": "0030_role_check_own_account_and_settings_read",
+      "breakpoints": true
     }
   ]
 }

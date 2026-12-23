@@ -695,6 +695,21 @@ export function matchRoadmap(
 
 export type ExistingRequest = { id: string; title: string };
 
+/** Statuses the public Roadmap shows. */
+export const PUBLIC_REQUEST_STATUSES = ["approved", "planned", "shipped"];
+
+/**
+ * The requests a sender's suggestion may be matched against: public ones and their own.
+ * Someone else's request that is still waiting for review is private, so it must never be
+ * matched, named or linked.
+ */
+export function matchableRequests<T extends { status: string; user_id: string }>(
+  rows: T[],
+  userId: string,
+): T[] {
+  return rows.filter((r) => PUBLIC_REQUEST_STATUSES.includes(r.status) || r.user_id === userId);
+}
+
 export type Verdict =
   | { kind: "blocked"; rule: string; reason: string }
   | { kind: "planned"; itemId: string; itemTitle: string; where: "main" | "future"; reason: string }

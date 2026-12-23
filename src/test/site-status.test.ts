@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { MAINTENANCE_DEFAULT, MAINTENANCE_MAX, maintenanceView } from "@/lib/site-status";
 
-import { latestMigrationWith } from "./sql";
+import { latestFunction, latestMigrationWith } from "./sql";
 
 describe("maintenance banner", () => {
   it("shows only when the setting is clearly on", () => {
@@ -22,7 +22,7 @@ describe("maintenance banner", () => {
     expect(long.length).toBe(MAINTENANCE_MAX);
   });
 
-  it("only admins can change the setting; everyone can read it", () => {
+  it("only admins can change the setting", () => {
     const sql = latestMigrationWith("CREATE TABLE public.site_settings") ?? "";
     const writes = [...sql.matchAll(/ON public\.site_settings FOR (INSERT|UPDATE)[^;]*;/g)];
     expect(writes.map((m) => m[1])).toEqual(["INSERT", "UPDATE"]);
@@ -32,5 +32,13 @@ describe("maintenance banner", () => {
     }
     expect(sql).not.toMatch(/ON public\.site_settings FOR (DELETE|ALL)/);
     expect(sql).not.toMatch(/GRANT[^;]*(INSERT|UPDATE|DELETE|ALL)[^;]*site_settings TO[^;]*anon/);
+  });
+  it("visitors can read only the maintenance setting", () => {
+    const sql = latestMigrationWith("on public.site_settings\n  for select to anon") ?? "";
+    expect(sql).toMatch(/drop policy if exists "Anyone can read site settings"/);
+    expect(sql).toMatch(/for select to anon\s+using \(key = 'maintenance'\)/);
+  });
+  it("a member can only check their own role", () => {
+    expect(latestFunction("has_role")).toMatch(/_user_id = \(select auth\.uid\(\)\)/);
   });
 });

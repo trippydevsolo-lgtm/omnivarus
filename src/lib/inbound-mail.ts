@@ -45,16 +45,28 @@ export function buildForward(e: ReceivedEmail) {
     to: [FORWARD_TO],
     reply_to: e.from,
     subject: `[${to}] ${subject}`.slice(0, 400),
-    text: `${note}\n\n${e.text ?? ""}`.slice(0, 200_000),
-    ...(e.html ? { html: `<p>${escapeHtml(note)}</p><hr>${e.html}`.slice(0, 400_000) } : {}),
+    // Plain text only: an outside sender's HTML is never passed on, so a forwarded copy can't
+    // carry markup that looks like it came from Omnivarus.
+    text: `${note}\n\n${e.text?.trim() ? e.text : htmlToText(e.html ?? "")}`.slice(0, 200_000),
   };
 }
 
-function escapeHtml(s: string) {
-  return s.replace(
-    /[&<>"]/g,
-    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!,
-  );
+/** The readable words of an HTML message, for mail that has no text part. No markup survives. */
+export function htmlToText(html: string): string {
+  return html
+    .replace(/<(script|style|head)\b[\s\S]*?<\/\1\s*>/gi, " ")
+    .replace(/<br\s*\/?>|<\/(p|div|tr|li|h[1-6])\s*>/gi, "\n")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'")
+    .replace(/&amp;/gi, "&")
+    .replace(/[ \t]+/g, " ")
+    .replace(/ ?\n ?/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
 }
 
 const b64 = (bytes: ArrayBuffer | Uint8Array) =>

@@ -5,6 +5,7 @@ import {
   PHASES,
   autoApprove,
   checkRequest,
+  matchableRequests,
   matchRoadmap,
   similarity,
 } from "@/lib/roadmap";
@@ -134,5 +135,16 @@ describe("roadmap shipped items", () => {
     expect(matchRoadmap("Hide adult content by default")?.id).toBe("adult-filter");
     expect(matchRoadmap("Export watchlist to a file")?.id).toBe("watchlist-tools");
     expect(PHASES[0]?.items.find((i) => i.id === "malware-guard")?.status).toBe("shipped");
+  });
+});
+
+describe("which requests a suggestion is matched against", () => {
+  it("leaves out other members' requests that are still waiting for review", () => {
+    const rows = [
+      { id: "1", title: "Dark mode", status: "pending", user_id: "other" },
+      { id: "2", title: "CSV export", status: "approved", user_id: "other" },
+      { id: "3", title: "Mine", status: "pending", user_id: "me" },
+    ];
+    expect(matchableRequests(rows, "me").map((r) => r.id)).toEqual(["2", "3"]);
   });
 });
