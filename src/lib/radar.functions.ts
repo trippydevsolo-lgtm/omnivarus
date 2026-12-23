@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { CALLS_CACHE_MS, NotCached, pageCache } from "./memo-cache";
+import { mark, timed } from "./server-timing";
 import { sharedGet } from "./shared-cache";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
@@ -107,6 +108,7 @@ let overviewCache: { at: number; value: Awaited<ReturnType<typeof loadOverview>>
 export const getOverview = createServerFn({ method: "GET" }).handler(async () => {
   const now = Date.now();
   if (overviewCache && now - overviewCache.at <= OVERVIEW_TTL_MS) {
+    mark("mem", 0, "overview");
     return overviewCache.value;
   }
   // Shared by every server instance nearby; this instance then keeps it 90 seconds too.
@@ -447,7 +449,7 @@ export const getAuthorsPage = createServerFn({ method: "GET" })
       .parse(d ?? {}),
   )
   .handler(async ({ data }) => {
-    const ranked = await allAuthors(data.adult);
+    const ranked = await timed("authors", () => allAuthors(data.adult));
     return authorsPage(ranked, data.page, data.asc, AUTHORS_PAGE_SIZE);
   });
 

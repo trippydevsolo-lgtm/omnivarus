@@ -9,6 +9,8 @@
  */
 
 /** Never served to anyone: a private address used only as a cache key. */
+import { mark } from "./server-timing";
+
 const ORIGIN = "https://omnivarus.dev/__shared-cache/";
 
 type CacheLike = {
@@ -37,19 +39,28 @@ export async function sharedGet<T>(
   load: () => Promise<T>,
   store: CacheLike | null = sharedStore(),
 ): Promise<T> {
-  if (!store) return load();
+  const t0 = performance.now();
+  if (!store) {
+    const v = await load();
+    mark("shared", performance.now() - t0, `${key} none`);
+    return v;
+  }
   const req = new Request(ORIGIN + encodeURIComponent(key));
   try {
     const hit = await store.match(req);
     if (hit) {
       sharedStats.hits++;
-      return (await hit.json()) as T;
+      const v = (await hit.json()) as T;
+      mark("shared", performance.now() - t0, `${key} hit`);
+      return v;
     }
   } catch {
     sharedStats.errors++;
   }
   sharedStats.misses++;
+  const t1 = performance.now();
   const value = await load();
+  mark("db", performance.now() - t1, key);
   try {
     const seconds = Math.max(1, Math.floor(ttlMs / 1000));
     await store.put(
@@ -64,5 +75,6 @@ export async function sharedGet<T>(
   } catch {
     sharedStats.errors++;
   }
+  mark("shared", performance.now() - t0, `${key} miss`);
   return value;
 }
