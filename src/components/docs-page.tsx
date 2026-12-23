@@ -702,6 +702,39 @@ const SECTIONS: {
     ],
   },
   {
+    id: "infra-safety",
+    title: msg("Containers and infrastructure"),
+    body: [
+      msg(
+        "The People & risk part of a dossier has a Containers and infrastructure panel. When the dossier opens, Omnivarus uses the repo's file list (the same one the build and secrets panels read) to find Dockerfiles and Containerfiles, Docker Compose files, Kubernetes manifests and Helm templates that declare a workload (Pod, Deployment, StatefulSet, DaemonSet, ReplicaSet, Job, CronJob), and Terraform (.tf) files. Folders for tests, examples, samples, fixtures, demos and vendored code are left out, because they are often unsafe on purpose. At most 15 Dockerfiles, 10 Compose files, 25 Kubernetes files and 40 Terraform files are opened, as text from raw.githubusercontent.com. Nothing is built, run, planned or applied. The answer is kept in memory for up to six hours and never saved in the database.",
+      ),
+      msg(
+        "Seven checks. Base images pinned: FROM lines pinned by digest (@sha256:) read Pinned, tags read Partly, and latest or no tag is a pattern to review; scratch and earlier build stages are skipped. Runs as a non-root user: the final stage of each Dockerfile sets USER to someone other than root. Risky build steps: curl or wget piped into a shell, ADD from a web address without --checksum, and chmod 777. Container privileges: privileged: true, the host's network, processes or IPC shared, the Docker socket mounted, allowPrivilegeEscalation: true, or all or SYS_ADMIN capabilities added, in Compose files and Kubernetes workloads. Open to the internet: AWS ingress rules, GCP firewalls or Azure inbound allow rules open to 0.0.0.0/0, databases with publicly_accessible = true, public-read bucket ACLs, public-access blocks turned off, and allUsers or allAuthenticatedUsers members. Encryption switched off: encrypted, storage_encrypted and similar set to false. Secrets written into infra files: a Dockerfile ENV or ARG, or a Terraform password, token or key setting, with a literal value that isn't a variable or an obvious placeholder, and AWS access key IDs. Counts only: the panel never names files, quotes lines or shows values. Owners can check the details with tools such as Trivy, Checkov or Hadolint.",
+      ),
+      msg(
+        "A pattern is something to look at, not a confirmed problem. A web server or load balancer is meant to be open to the internet, a local-development Compose file may be privileged on purpose, a tag may be updated on purpose, and a value that looks like a secret may be a placeholder. Not seen means none showed up in what Omnivarus reads, never that the setup is safe.",
+      ),
+      msg(
+        "What it does not check: Terraform modules from other repos and variables' real values, CloudFormation, Pulumi, Ansible and other tools, Helm values files, Kubernetes RBAC and network policies, images' own contents and known vulnerabilities inside them, files past the limits above, and anything in tests and examples. It is pattern matching on text, not a parser for every syntax, and it is not a security audit. The panel never changes momentum, Early Signal, Called it or the Q-Day score, and never flags or hides a repo.",
+      ),
+    ],
+    sources: [
+      {
+        label: msg("Docker: building best practices"),
+        url: "https://docs.docker.com/build/building/best-practices/",
+      },
+      {
+        label: msg("Kubernetes: Pod Security Standards"),
+        url: "https://kubernetes.io/docs/concepts/security/pod-security-standards/",
+      },
+      { label: msg("CIS Benchmarks"), url: "https://www.cisecurity.org/cis-benchmarks" },
+      {
+        label: msg("Checkov policy index"),
+        url: "https://www.checkov.io/5.Policy%20Index/all.html",
+      },
+    ],
+  },
+  {
     id: "build-integrity",
     title: msg("CI/CD and build integrity"),
     body: [
