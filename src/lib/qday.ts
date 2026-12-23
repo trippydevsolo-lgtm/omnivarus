@@ -61,7 +61,7 @@ export const QDAY_LIBRARIES = [
     "aws/aws-lc-rs",
   ]),
   ...lib("Rust", "auth", ["Keats/jsonwebtoken"]),
-  ...lib("Java", "crypto", ["bcgit/bc-java", "google/tink"]),
+  ...lib("Java", "crypto", ["bcgit/bc-java", "tink-crypto/tink-java"]),
   ...lib("Java", "auth", [
     "jwtk/jjwt",
     "auth0/java-jwt",
@@ -86,7 +86,7 @@ export const QDAY_LIBRARIES = [
   ...lib("C#", "crypto", ["bcgit/bc-csharp"]),
   ...lib("Ruby", "auth", ["jwt/ruby-jwt", "heartcombo/devise"]),
   ...lib("PHP", "crypto", ["phpseclib/phpseclib"]),
-  ...lib("PHP", "auth", ["firebase/php-jwt"]),
+  ...lib("PHP", "auth", ["googleapis/php-jwt"]),
   ...lib("Swift", "crypto", ["apple/swift-crypto", "krzyzanowskim/CryptoSwift"]),
 ];
 

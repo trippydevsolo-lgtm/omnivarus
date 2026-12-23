@@ -116,7 +116,15 @@ export function Board({ view }: { view: StatusView }) {
   return (
     <>
       {view.connected ? (
-        <Headline overall={view.overall} checkedAt={view.checkedAt} />
+        <Headline
+          overall={view.overall}
+          checkedAt={view.checkedAt}
+          late={
+            view.components.filter(
+              (c) => c.id !== "site" && (c.health === "slow" || c.health === "down"),
+            ).length
+          }
+        />
       ) : (
         <StateBox className="mt-8 max-w-3xl">
           {tr(
@@ -158,6 +166,7 @@ export function Board({ view }: { view: StatusView }) {
                   <p className="mt-1 font-display text-3xl font-black">
                     {view.uptime[w] === null ? "—" : `${view.uptime[w]}%`}
                   </p>
+                  <Measured days={view.days} window={w} />
                 </li>
               ))}
             </ul>
@@ -377,8 +386,38 @@ function Maintenance() {
   );
 }
 
-function Headline({ overall, checkedAt }: { overall: Overall; checkedAt: string }) {
+/** Under a 7- or 30-day figure while the check is younger than the window, so 100% isn't read as a full month. */
+function Measured({
+  days,
+  window: w,
+}: {
+  days: DayBar[];
+  window: (typeof UPTIME_WINDOWS)[number];
+}) {
+  const tr = useT();
+  const span = w === "7d" ? 7 : w === "30d" ? 30 : 0;
+  if (!span || days.length === 0) return null;
+  const n = days.slice(-span).filter((d) => d.state !== "none").length;
+  if (n >= span) return null;
+  return (
+    <p className="label-mono mt-1 text-muted-foreground">
+      {tr("{n} of {span} days measured", { n, span })}
+    </p>
+  );
+}
+
+function Headline({
+  overall,
+  checkedAt,
+  late,
+}: {
+  overall: Overall;
+  checkedAt: string;
+  /** Our own jobs running late or stopped. The site can be up while one of them is behind. */
+  late: number;
+}) {
   const { t: tr, tag } = useI18n();
+  const behind = overall === "up" && late > 0;
   const text: Record<Overall, string> = {
     up: msg("All systems normal"),
     down: msg("The site is having trouble"),
@@ -389,11 +428,13 @@ function Headline({ overall, checkedAt }: { overall: Overall; checkedAt: string 
       role="status"
       className={cn(
         "mt-8 max-w-3xl border-2 p-5",
-        overall === "up"
-          ? "border-signal"
-          : overall === "down"
-            ? "border-warn bg-warn/10"
-            : "border-border",
+        behind
+          ? "border-warn"
+          : overall === "up"
+            ? "border-signal"
+            : overall === "down"
+              ? "border-warn bg-warn/10"
+              : "border-border",
       )}
     >
       <p className="flex items-center gap-3 font-display text-2xl font-black">
@@ -401,10 +442,20 @@ function Headline({ overall, checkedAt }: { overall: Overall; checkedAt: string 
           aria-hidden="true"
           className={cn(
             "inline-block size-3 rounded-full",
-            overall === "up" ? "bg-signal" : overall === "down" ? "bg-warn" : "bg-muted-foreground",
+            behind
+              ? "bg-warn"
+              : overall === "up"
+                ? "bg-signal"
+                : overall === "down"
+                  ? "bg-warn"
+                  : "bg-muted-foreground",
           )}
         />
-        {tr(text[overall])}
+        {behind
+          ? late === 1
+            ? tr("Site up, 1 part running late")
+            : tr("Site up, {n} parts running late", { n: late })
+          : tr(text[overall])}
       </p>
       <p className="label-mono mt-2 text-muted-foreground">
         {tr("Updated {time}. Refreshes every five minutes.", { time: time(checkedAt, tag) })}

@@ -54,11 +54,14 @@ export function EmbedPanel({
   name,
   fullName,
   initialMetric = "momentum",
+  level = 3,
 }: {
   owner: string;
   name: string;
   fullName: string;
   initialMetric?: BadgeMetric;
+  /** 2 when it is a top-level section of its page, as on /badge; 3 inside a dossier section. */
+  level?: 2 | 3;
 }) {
   const tr = useT();
   const [kind, setKind] = useState<Kind>("badge");
@@ -84,6 +87,7 @@ export function EmbedPanel({
 
   return (
     <Panel
+      level={level}
       id="embeds"
       title={tr("Badges and embeds")}
       note={tr("Shows stored readings only; loading one never calls GitHub.")}

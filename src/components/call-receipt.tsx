@@ -4,7 +4,6 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
 import { HIT_30D, HIT_7D, callOutcome, callProgress } from "@/lib/early";
-import { formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
 import { useT } from "@/i18n";
@@ -48,7 +47,7 @@ export function Outcome({
   return (
     <span className="inline-flex flex-wrap items-center justify-end gap-2">
       <span className="font-mono tabular-nums">
-        {formatCompact(later)} <span className="text-muted-foreground">({growth(at, later)})</span>
+        {stars(later)} <span className="text-muted-foreground">({growth(at, later)})</span>
       </span>
       <span
         className={cn(
@@ -75,7 +74,14 @@ export type CallRow = {
   score_now?: number | null;
 };
 
-export const daysUntil = (t: number, now: number) => Math.max(0, Math.ceil((t - now) / DAY));
+/**
+ * Whole UTC calendar days from `now` to `t`: a grade due on 28 Dec reads "in 5 days" all of 23 Dec,
+ * the way a person counts, instead of jumping to 6 because a few hours are left over.
+ */
+export const daysUntil = (t: number, now: number) =>
+  Math.max(0, Math.floor(t / DAY) - Math.floor(now / DAY));
+/** Exact star count for receipts: a Call is graded on these numbers, so "1.9K" hides too much. */
+export const stars = (n: number) => n.toLocaleString("en-US");
 
 /** One call as a receipt: what was stored at the call, how it's doing so far, and both grades. */
 export function Receipt({
@@ -128,14 +134,12 @@ export function Receipt({
       <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-border pt-4 text-sm">
         <div>
           <dt className="label-mono text-muted-foreground">{tr("Stars at call")}</dt>
-          <dd className="num mt-1 text-2xl">{formatCompact(c.stars_at_call)}</dd>
+          <dd className="num mt-1 text-2xl">{stars(c.stars_at_call)}</dd>
         </div>
         <div>
           <dt className="label-mono text-muted-foreground">{tr("Stars now")}</dt>
           <dd className="mt-1 flex items-baseline gap-2">
-            <span className="num text-2xl">
-              {c.stars_now === null ? "—" : formatCompact(c.stars_now)}
-            </span>
+            <span className="num text-2xl">{c.stars_now === null ? "—" : stars(c.stars_now)}</span>
             {c.stars_now !== null ? (
               <span className="font-mono text-xs text-muted-foreground">
                 {growth(c.stars_at_call, c.stars_now)}
@@ -168,9 +172,13 @@ export function Receipt({
             />
           </span>
           <p className="mt-2 text-xs text-muted-foreground">
-            {left > 0
+            {left > 1
               ? tr("So far, not a grade. Graded on {d}, in {n} days.", { d: day(due7), n: left })
-              : tr("So far, not a grade. Graded at the next reading.")}
+              : left === 1
+                ? tr("So far, not a grade. Graded tomorrow, {d}.", { d: day(due7) })
+                : due7 > Date.now()
+                  ? tr("So far, not a grade. Graded later today.")
+                  : tr("So far, not a grade. Graded at the next reading.")}
           </p>
         </div>
       ) : null}

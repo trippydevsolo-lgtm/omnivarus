@@ -147,9 +147,13 @@ export function CallsShell({
             pending={!nextDue}
             hint={
               nextDue
-                ? daysUntil(nextDue, Date.now()) > 0
+                ? daysUntil(nextDue, Date.now()) > 1
                   ? tr("In {n} days", { n: daysUntil(nextDue, Date.now()) })
-                  : tr("At the next reading")
+                  : daysUntil(nextDue, Date.now()) === 1
+                    ? tr("Tomorrow")
+                    : nextDue > Date.now()
+                      ? tr("Later today")
+                      : tr("At the next reading")
                 : tr("Comes 7 days after the first call")
             }
           />

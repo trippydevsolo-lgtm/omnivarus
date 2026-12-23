@@ -855,7 +855,7 @@ function Index() {
             </div>
             <Link
               to="/docs"
-              className="label-mono mt-4 inline-flex items-center gap-2 text-signal hover:text-foreground"
+              className="label-mono mt-4 inline-flex min-h-6 items-center gap-2 text-signal hover:text-foreground"
             >
               {tr("Full methodology")} <ArrowUpRight className="size-3.5" />
             </Link>
