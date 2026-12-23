@@ -64,18 +64,23 @@ type GqlRepo = {
 /** The hourly readings are split into this many parts, one scheduled call each, so every call finishes in seconds. */
 export const READING_PARTS = 8;
 
+/** The UTC hour each day when the readings also cover archived repos. */
+export const ARCHIVED_READ_HOUR = 3;
+export function includeArchived(now: Date): boolean {
+  return now.getUTCHours() === ARCHIVED_READ_HOUR;
+}
+
 /** Fresh star and fork counts for one part of the tracked repos, 100 per GitHub request. */
 export async function refreshReadings(part: number, minGapSeconds = 50 * 60): Promise<number> {
   if (!(await claim(`readings:${part}`, minGapSeconds))) return 0;
   const db = await admin();
   const repos: { id: number; owner: string; name: string }[] = [];
+  // Archived repos are read once a day, so a repo that's deleted, renamed or unarchived doesn't stay frozen.
+  const withArchived = includeArchived(new Date());
   for (let from = 0; ; from += 1000) {
-    const { data } = await db
-      .from("repos")
-      .select("id, owner, name")
-      .eq("archived", false)
-      .order("id")
-      .range(from, from + 999);
+    let q = db.from("repos").select("id, owner, name");
+    if (!withArchived) q = q.eq("archived", false);
+    const { data } = await q.order("id").range(from, from + 999);
     repos.push(...(data ?? []).filter((r) => r.id % READING_PARTS === part));
     if (!data || data.length < 1000) break;
   }
