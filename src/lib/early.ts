@@ -424,6 +424,16 @@ export type HitRecord = {
   hits30: number;
 };
 
+/** Below this many graded calls a percentage overstates what we know, so we show "1 of 1" instead. */
+export const MIN_RATE_CALLS = 5;
+
+/** "60%" once enough calls are graded, "1 of 1" before that, null while nothing is graded. */
+export function rateText(hits: number, checked: number): string | null {
+  if (checked <= 0) return null;
+  if (checked < MIN_RATE_CALLS) return `${hits} of ${checked}`;
+  return `${Math.round((hits / checked) * 100)}%`;
+}
+
 /** The running track record: only calls old enough to have been checked count toward a rate. */
 export function hitRecord(
   calls: { stars_at_call: number; stars_7d: number | null; stars_30d: number | null }[],

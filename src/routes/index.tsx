@@ -9,7 +9,7 @@ import { ArrowRight, ArrowUpRight, Check, Search, ShieldCheck } from "lucide-rea
 import { lazy, useState, type ReactNode } from "react";
 
 import heroImage from "@/assets/hero-monolith.webp";
-import { firstCallDay } from "@/lib/early";
+import { firstCallDay, rateText } from "@/lib/early";
 import { DocsLink, StateBox, Tile, TileGrid } from "@/components/kit";
 import { HeroFeed } from "@/components/hero-feed";
 import { LazyInView } from "@/components/lazy-in-view";
@@ -271,7 +271,6 @@ function Index() {
   const warmupOver =
     data.since !== null && Date.parse(data.since) + WARMUP_DAYS * 86_400_000 <= Date.now();
   const firstCall = warmupOver ? null : firstCallDay(data.since);
-  const pct = (hits: number, checked: number) => `${Math.round((hits / checked) * 100)}%`;
   const empty = overview.repos === 0;
   const leader = top[0];
   const measuredShare = overview.repos > 0 ? overview.measured / overview.repos : 0;
@@ -312,7 +311,7 @@ function Index() {
           <>
             <span className="text-sm">
               <span className="num text-base text-foreground">
-                {record.checked7 > 0 ? pct(record.hits7, record.checked7) : tr("Warming up")}
+                {rateText(record.hits7, record.checked7) ?? tr("Warming up")}
               </span>{" "}
               <span className="text-muted-foreground">
                 {tr("7-day · {checked7} checked", { checked7: record.checked7 })}
@@ -320,7 +319,7 @@ function Index() {
             </span>
             <span className="text-sm">
               <span className="num text-base text-foreground">
-                {record.checked30 > 0 ? pct(record.hits30, record.checked30) : tr("Warming up")}
+                {rateText(record.hits30, record.checked30) ?? tr("Warming up")}
               </span>{" "}
               <span className="text-muted-foreground">
                 {tr("30-day · {checked30} checked", { checked30: record.checked30 })}

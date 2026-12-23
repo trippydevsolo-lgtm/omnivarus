@@ -36,7 +36,10 @@ describe("share images", () => {
     expect(svg).toContain("Pending");
     expect(svg).not.toContain("NaN");
     expect(callsCardSvg({ calls: 4, checked7: 4, hits7: 1, checked30: 0, hits30: 0 })).toContain(
-      "25%",
+      "1 of 4",
+    );
+    expect(callsCardSvg({ calls: 5, checked7: 5, hits7: 1, checked30: 0, hits30: 0 })).toContain(
+      "20%",
     );
   });
 

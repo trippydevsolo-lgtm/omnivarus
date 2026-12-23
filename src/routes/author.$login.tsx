@@ -1,3 +1,4 @@
+import { rateText } from "@/lib/early";
 import { RouteError } from "@/components/route-states";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
@@ -168,7 +169,7 @@ function AuthorPage() {
             label={tr("Call hit rate")}
             info="hitRate"
             pending={record.rate === null}
-            value={record.rate === null ? null : `${Math.round(record.rate * 100)}%`}
+            value={rateText(record.hits, record.resolved)}
             hint={
               record.rate === null
                 ? record.calls === 0
