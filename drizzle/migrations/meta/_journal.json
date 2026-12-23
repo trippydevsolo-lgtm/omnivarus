@@ -218,6 +218,13 @@
       "when": 1797995090305,
       "tag": "0030_role_check_own_account_and_settings_read",
       "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1798016240968,
+      "tag": "0031_0031_language_bucket_sectors",
+      "breakpoints": true
     }
   ]
 }
