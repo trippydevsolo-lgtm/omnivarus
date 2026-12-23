@@ -751,7 +751,7 @@ export function Dossier({
                   href={`https://news.ycombinator.com/item?id=${early.f.hnId}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="label-mono mt-3 inline-flex items-center gap-1.5 text-foreground underline underline-offset-4 hover:text-signal"
+                  className="label-mono mt-3 inline-flex min-h-6 items-center gap-1.5 text-foreground underline underline-offset-4 hover:text-signal"
                 >
                   {tr("Read the Hacker News thread")}{" "}
                   <ArrowUpRight className="size-3.5" aria-hidden="true" />

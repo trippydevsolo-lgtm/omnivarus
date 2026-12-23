@@ -71,7 +71,7 @@ export function HeroFeed({
       <Link
         to="/screener"
         search={{ sort: "repo_created_at" }}
-        className="label-mono mt-5 inline-block text-muted-foreground underline underline-offset-4 hover:text-signal"
+        className="label-mono mt-5 inline-flex min-h-6 items-center text-muted-foreground underline underline-offset-4 hover:text-signal"
       >
         {tr("All launches")}
       </Link>

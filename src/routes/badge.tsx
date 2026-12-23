@@ -135,7 +135,7 @@ function BadgePage() {
             <Link
               to="/repo/$owner/$name"
               params={{ owner: lookup.data.owner, name: lookup.data.name }}
-              className="text-signal underline-offset-2 hover:underline"
+              className="text-signal underline underline-offset-2"
             >
               {tr("Open it to add it")}
             </Link>
@@ -168,6 +168,7 @@ function BadgePage() {
               name={lookup.data.name}
               fullName={lookup.data.full_name}
               initialMetric={lookup.data.featured ? "featured" : "momentum"}
+              level={2}
             />
           </div>
         )}
@@ -176,6 +177,7 @@ function BadgePage() {
       <div className="mt-12 grid gap-6 lg:grid-cols-2">
         <Panel
           id="featured-called"
+          level={2}
           title={tr("Featured: Called")}
           note={tr(
             "Repos Omnivarus called on the public record. The Call stays on the badge, hit or miss.",
@@ -192,6 +194,7 @@ function BadgePage() {
         </Panel>
         <Panel
           id="featured-breakout"
+          level={2}
           title={tr("Featured: Breakout now")}
           note={tr(
             "Repos whose measured growth alone reaches Breakout, with at least 250 real stars in 7 days and 25 in the last day, ranked by stars gained. The badge drops back to Tracked when the growth does.",

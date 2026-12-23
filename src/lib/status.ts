@@ -1,5 +1,7 @@
 // Public status page: turns Sentry's uptime and error-count answers into a few plain numbers.
 // Pure and tested. Only counts leave Sentry: never an error message, a page path or anything about a visitor.
+import { QDAY_LIBRARIES, RESCAN_DAYS } from "./qday";
+
 export const SENTRY_ORG = "omnivarus";
 export const SENTRY_PROJECT = "omnivarus";
 export const SENTRY_REGION = "https://us.sentry.io";
@@ -175,6 +177,41 @@ export function responseTimes(checks: unknown, keep = 48): ResponseTimes | null 
     checks: rows.length,
     recent: rows.slice(-keep).map((r) => Math.round(r.ms)),
   };
+}
+
+/** The newest Q-Day scan time, for the "last ran" note. */
+export function newestScan(rows: { scanned_at: string }[]): string | null {
+  let best: string | null = null;
+  for (const r of rows)
+    if (!best || Date.parse(r.scanned_at) > Date.parse(best)) best = r.scanned_at;
+  return best;
+}
+
+/**
+ * Q-Day health from the scan queue, not from the newest scan. Once every library has a reading
+ * under RESCAN_DAYS old, the job rightly has nothing to scan, so a quiet few hours is normal.
+ * It runs late when a library is overdue for its rescan (6 h grace), stops after 24 h overdue,
+ * and a library that has never been scanned keeps it at Running late.
+ */
+export function scanQueueHealth(
+  rows: { full_name: string; scanned_at: string }[],
+  now: Date,
+): Health {
+  const at = new Map(rows.map((r) => [r.full_name.toLowerCase(), Date.parse(r.scanned_at)]));
+  const [slow, down] = FRESH_HOURS.scans;
+  let worst = -Infinity;
+  let missing = false;
+  for (const l of QDAY_LIBRARIES) {
+    const t = at.get(l.repo.toLowerCase());
+    if (t === undefined || Number.isNaN(t)) {
+      missing = true;
+      continue;
+    }
+    worst = Math.max(worst, (now.getTime() - t) / 3_600_000 - RESCAN_DAYS * 24);
+  }
+  if (worst > down) return "down";
+  if (worst > slow || missing) return "slow";
+  return "ok";
 }
 
 /** How old a part's last run may be before it shows Slow, then Down. In hours. */

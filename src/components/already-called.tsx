@@ -4,9 +4,16 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
-import { DAY, Outcome, daysUntil, day, growth, type CallRow } from "@/components/call-receipt";
+import {
+  DAY,
+  Outcome,
+  daysUntil,
+  day,
+  growth,
+  stars,
+  type CallRow,
+} from "@/components/call-receipt";
 import { HIT_30D, HIT_7D, NO_REPEAT_DAYS, callOutcome, callProgress } from "@/lib/early";
-import { formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
 import { useT } from "@/i18n";
@@ -61,8 +68,7 @@ function Row({ c, n, now }: { c: CallRow; n: number; now: number }) {
       <div className="min-w-0 text-sm">
         <p className="flex flex-wrap items-baseline justify-between gap-x-3 font-mono tabular-nums">
           <span>
-            {formatCompact(c.stars_at_call)} →{" "}
-            {c.stars_now === null ? "—" : formatCompact(c.stars_now)} ⭐
+            {stars(c.stars_at_call)} → {c.stars_now === null ? "—" : stars(c.stars_now)} ⭐
           </span>
           {c.stars_now !== null ? (
             <span className="text-xs text-muted-foreground">
@@ -86,16 +92,20 @@ function Row({ c, n, now }: { c: CallRow; n: number; now: number }) {
               />
             </span>
             <p className="mt-1.5 text-xs text-muted-foreground">
-              {left > 0
+              {left > 1
                 ? tr("{pct}% toward +{need}% · graded in {n} days", {
                     pct,
                     need: HIT_7D * 100,
                     n: left,
                   })
-                : tr("{pct}% toward +{need}% · graded at the next reading", {
-                    pct,
-                    need: HIT_7D * 100,
-                  })}
+                : left === 1
+                  ? tr("{pct}% toward +{need}% · graded tomorrow", { pct, need: HIT_7D * 100 })
+                  : calledAt + 7 * DAY > now
+                    ? tr("{pct}% toward +{need}% · graded later today", { pct, need: HIT_7D * 100 })
+                    : tr("{pct}% toward +{need}% · graded at the next reading", {
+                        pct,
+                        need: HIT_7D * 100,
+                      })}
             </p>
           </>
         ) : (

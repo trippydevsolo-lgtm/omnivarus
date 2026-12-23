@@ -246,13 +246,16 @@ function MoversPage() {
                 <span className="flex flex-col items-end gap-1 text-right">
                   <span className="num text-base text-signal">+{fmt(r.gain7d)} ★</span>
                   <span className="label-mono text-muted-foreground">
-                    +{r.v7d >= 100 ? Math.round(r.v7d) : r.v7d.toFixed(1)}%
+                    {r.v7d > 0 && r.v7d < 0.05
+                      ? "<0.1"
+                      : `+${r.v7d >= 100 ? Math.round(r.v7d) : r.v7d.toFixed(1)}`}
+                    %
                   </span>
                   {r.callN ? (
                     <Link
                       to="/calls/$n"
                       params={{ n: String(r.callN) }}
-                      className="label-mono border border-signal/50 px-1.5 text-signal hover:bg-signal/10"
+                      className="label-mono inline-flex min-h-6 items-center border border-signal/50 px-1.5 text-signal hover:bg-signal/10"
                     >
                       {tr("Called #{n}", { n: r.callN })}
                     </Link>

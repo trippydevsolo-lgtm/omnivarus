@@ -128,21 +128,24 @@ function CallPage() {
           <Link
             to="/calls/$n"
             params={{ n: String(num - 1) }}
-            className="label-mono hover:text-signal"
+            className="label-mono inline-flex min-h-6 items-center hover:text-signal"
           >
             ← {tr("Call #{n}", { n: num - 1 })}
           </Link>
         ) : (
           <span />
         )}
-        <Link to="/calls" className="label-mono text-muted-foreground hover:text-signal">
+        <Link
+          to="/calls"
+          className="label-mono inline-flex min-h-6 items-center text-muted-foreground hover:text-signal"
+        >
           {tr("All calls ({n})", { n: data.total })}
         </Link>
         {num < data.total ? (
           <Link
             to="/calls/$n"
             params={{ n: String(num + 1) }}
-            className="label-mono hover:text-signal"
+            className="label-mono inline-flex min-h-6 items-center hover:text-signal"
           >
             {tr("Call #{n}", { n: num + 1 })} →
           </Link>

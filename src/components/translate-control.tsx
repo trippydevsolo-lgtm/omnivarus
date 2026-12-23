@@ -108,7 +108,7 @@ export function TranslateControl({
         {compact ? null : (
           <Link
             {...docsTo("translate")}
-            className="label-mono text-muted-foreground underline underline-offset-4 hover:text-foreground"
+            className="label-mono inline-flex min-h-6 items-center text-muted-foreground underline underline-offset-4 hover:text-foreground"
           >
             {tr("How this works / where the text goes")}
           </Link>

@@ -10,10 +10,12 @@ import {
   UPTIME_WINDOWS,
   errorsByDay,
   freshness,
+  newestScan,
   githubHeadroom,
   offlineView,
   overallFrom,
   responseTimes,
+  scanQueueHealth,
   siteHealth,
   uptimeDays,
   uptimePercent,
@@ -62,12 +64,7 @@ async function ownParts(now: Date): Promise<Component[]> {
   const db = publicDb();
   const [state, scan, ledger, rate] = await Promise.allSettled([
     db.from("radar_state").select("refreshed_at").eq("id", 1).maybeSingle(),
-    db
-      .from("pq_scans")
-      .select("scanned_at")
-      .order("scanned_at", { ascending: false })
-      .limit(1)
-      .maybeSingle(),
+    db.from("pq_scans").select("full_name, scanned_at").limit(2000),
     db
       .from("calls_ledger")
       .select("published_at")
@@ -85,12 +82,13 @@ async function ownParts(now: Date): Promise<Component[]> {
     return typeof v === "string" ? v : null;
   };
   const dataAt = time(state, "refreshed_at");
-  const scanAt = time(scan, "scanned_at");
+  const scans = scan.status === "fulfilled" && !scan.value.error ? (scan.value.data ?? []) : null;
+  const scanAt = scans ? newestScan(scans) : null;
   const recordAt = time(ledger, "published_at");
   const gh = githubHeadroom(rate.status === "fulfilled" ? rate.value.buckets : []);
   return [
     { id: "data", health: freshness(dataAt, "data", now), at: dataAt },
-    { id: "scans", health: freshness(scanAt, "scans", now), at: scanAt },
+    { id: "scans", health: scans ? scanQueueHealth(scans, now) : "unknown", at: scanAt },
     { id: "record", health: freshness(recordAt, "record", now), at: recordAt },
     {
       id: "github",

@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-23",
+    title: msg("Second polish pass, on the newest pages"),
+    body: msg(
+      "Call receipts and the Already called strip show exact star counts (1,892, not 1.9K), since a Call is graded on those numbers, and count down in calendar days, so a grade due on 28 Dec reads in 5 days all of 23 Dec. The Status page no longer says all systems normal while one of our jobs is running late, marks a 7- or 30-day uptime figure that rests on fewer days of checks, and judges Q-Day scans by whether any library is overdue for its weekly rescan, not by the hours since the last scan. Two Q-Day libraries that moved on GitHub, Tink and php-jwt, now point at their new homes so they get scanned. Smaller links on Call receipts, dossiers and the home page are easier to tap, and Weekly movers shows <0.1% instead of +0.0% for a tiny gain.",
+    ),
+  },
+  {
+    date: "2026-12-23",
     title: msg("Polish pass"),
     body: msg(
       "Breadcrumb and legal links are easier to tap, sliding tab rows fade at the edge to show there's more, the Screener sort box on phones no longer cuts off its label, and a sector address typed in lower case, like /sector/rust, now opens the sector instead of a dead end.",
