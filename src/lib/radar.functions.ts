@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { CALLS_CACHE_MS, NotCached, pageCache } from "./memo-cache";
 import { mark, timed } from "./server-timing";
-import { sharedGet } from "./shared-cache";
+import { snapshotGet } from "./page-snapshots.server";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { createAddLimit } from "./add-limit";
@@ -50,7 +50,7 @@ export const getSignalCounts = createServerFn({ method: "GET" }).handler(
   },
 );
 
-async function loadOverview() {
+export async function loadOverview() {
   const db = publicDb();
   const monthAgo = new Date(Date.now() - 30 * 86_400_000).toISOString();
   const [overview, signals, top, fresh, calls, first] = await Promise.all([
@@ -103,6 +103,9 @@ async function loadOverview() {
 // Reuse only a completed public result for 90 seconds (readings land hourly; live pings refetch). A pending promise must never cross
 // requests: Workers cannot perform another request's I/O if its original request has ended.
 const OVERVIEW_TTL_MS = 90_000;
+export const OVERVIEW_SNAPSHOT_KEY = "overview:v1";
+/** A saved Homepage or Builders answer older than this is rebuilt by the visitor; the tick refreshes them every few minutes. */
+const SNAPSHOT_MAX_AGE_MS = 10 * 60 * 1000;
 let overviewCache: { at: number; value: Awaited<ReturnType<typeof loadOverview>> } | null = null;
 
 export const getOverview = createServerFn({ method: "GET" }).handler(async () => {
@@ -111,8 +114,8 @@ export const getOverview = createServerFn({ method: "GET" }).handler(async () =>
     mark("mem", 0, "overview");
     return overviewCache.value;
   }
-  // Shared by every server instance nearby; this instance then keeps it 90 seconds too.
-  const value = await sharedGet("overview:v1", OVERVIEW_TTL_MS, loadOverview);
+  // Saved in the database by the hourly tick; this instance then keeps it 90 seconds too.
+  const value = await snapshotGet(OVERVIEW_SNAPSHOT_KEY, SNAPSHOT_MAX_AGE_MS, loadOverview);
   overviewCache = { at: Date.now(), value };
   return value;
 });
@@ -403,34 +406,36 @@ const AUTHORS_CACHE_MS = 300_000;
  * arrive together share one read; errors are never kept.
  */
 function allAuthors(adult: boolean): Promise<Author[]> {
-  const key = `authors:v1:${adult ? "adult" : "listed"}`;
+  const key = authorsSnapshotKey(adult);
   return pageCache.get(
     key,
-    // The full read is the slow part, so it is also shared by every server instance nearby.
-    () => sharedGet(key, AUTHORS_CACHE_MS, readAllAuthors),
+    // The full read is the slow part, so its answer is saved in the database for every instance.
+    () => snapshotGet(key, SNAPSHOT_MAX_AGE_MS, () => readAllAuthors(adult)),
     AUTHORS_CACHE_MS,
   );
+}
 
-  async function readAllAuthors(): Promise<Author[]> {
-    const db = publicDb();
-    const rows: AuthorRepoRow[] = [];
-    for (let from = 0; from < 20_000; from += 1000) {
-      let q = db
-        .from("repos")
-        .select("owner, name, avatar_url, sector, stars, momentum, full_name, description, topics")
-        .eq("flagged", false);
-      if (!adult)
-        q = q
-          .not("full_name", "imatch", ADULT_FILTER.name)
-          .or(ADULT_FILTER.description)
-          .not("topics", "ov", ADULT_FILTER.topics);
-      const page = await q.order("id").range(from, from + 999);
-      if (page.error) throw new Error("Authors unavailable");
-      rows.push(...((page.data ?? []) as AuthorRepoRow[]));
-      if ((page.data ?? []).length < 1000) break;
-    }
-    return rankAuthors(rows);
+export const authorsSnapshotKey = (adult: boolean) => `authors:v1:${adult ? "adult" : "listed"}`;
+
+export async function readAllAuthors(adult: boolean): Promise<Author[]> {
+  const db = publicDb();
+  const rows: AuthorRepoRow[] = [];
+  for (let from = 0; from < 20_000; from += 1000) {
+    let q = db
+      .from("repos")
+      .select("owner, name, avatar_url, sector, stars, momentum, full_name, description, topics")
+      .eq("flagged", false);
+    if (!adult)
+      q = q
+        .not("full_name", "imatch", ADULT_FILTER.name)
+        .or(ADULT_FILTER.description)
+        .not("topics", "ov", ADULT_FILTER.topics);
+    const page = await q.order("id").range(from, from + 999);
+    if (page.error) throw new Error("Authors unavailable");
+    rows.push(...((page.data ?? []) as AuthorRepoRow[]));
+    if ((page.data ?? []).length < 1000) break;
   }
+  return rankAuthors(rows);
 }
 
 /**

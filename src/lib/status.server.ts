@@ -1,6 +1,6 @@
 import { publicDb } from "./radar.server";
 import { mark } from "./server-timing";
-import { sharedGet } from "./shared-cache";
+import { snapshotGet } from "./page-snapshots.server";
 import { readGithubRateLimit } from "./rate-limit.server";
 import {
   BAR_DAYS,
@@ -112,11 +112,17 @@ export async function loadStatus(): Promise<StatusView> {
     mark("mem", 0, "status");
     return cache.view;
   }
-  // Shared by every server instance nearby, so most visitors skip the Sentry round trips.
-  return sharedGet("status:v1", STATUS_CACHE_MS, buildStatus);
+  // Saved in the database by the hourly tick, so most visitors skip the Sentry round trips.
+  const view = await snapshotGet(STATUS_SNAPSHOT_KEY, STATUS_SNAPSHOT_MAX_AGE_MS, buildStatus);
+  cache = { at: Date.now(), view };
+  return view;
 }
 
-async function buildStatus(): Promise<StatusView> {
+export const STATUS_SNAPSHOT_KEY = "status:v1";
+/** A saved Status older than this is rebuilt by the visitor (the tick normally refreshes it every few minutes). */
+const STATUS_SNAPSHOT_MAX_AGE_MS = 10 * 60 * 1000;
+
+export async function buildStatus(): Promise<StatusView> {
   const nowMs = Date.now();
   const now = new Date(nowMs);
   const token = process.env["SENTRY_STATUS_TOKEN"];
