@@ -1,6 +1,7 @@
 // Share-image layouts (1200×630 link previews). Pure SVG strings, so they test without the
 // renderer; og-image.server.ts turns them into PNG. Only measured numbers are printed: a repo
 // without growth evidence says "Warming up", never an estimate.
+import { rateText } from "@/lib/early";
 
 export const OG_W = 1200;
 export const OG_H = 630;
@@ -154,8 +155,7 @@ export type CallsCard = {
   hits30: number;
 };
 
-const rate = (hits: number, checked: number) =>
-  checked > 0 ? `${Math.round((hits / checked) * 100)}%` : "Pending";
+const rate = (hits: number, checked: number) => rateText(hits, checked) ?? "Pending";
 
 export function callsCardSvg(c: CallsCard): string {
   const inner = `

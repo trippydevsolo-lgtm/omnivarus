@@ -793,6 +793,13 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 
 export const METHOD_CHANGES: ChangeEntry[] = [
   {
+    date: "2026-12-24",
+    title: msg("Hit rates wait for five graded calls"),
+    body: msg(
+      "Until five calls have been graded, Called it, the home page, builder pages and the share image show a hit rate as a count, such as 1 of 1, and say it is too few to judge, instead of a percentage like 100%. From the fifth graded call on, the percentage returns. Grading itself is unchanged: a call is a hit at 7 days when its stars grew by at least 10% since the call.",
+    ),
+  },
+  {
     date: "2026-12-23",
     title: msg("How repos land in Coding Agents and Observability"),
     body: msg(

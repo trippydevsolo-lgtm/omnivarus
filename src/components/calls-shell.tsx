@@ -6,7 +6,15 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 import { Breadcrumbs, DocsLink, PageHeader, Tile, TileGrid } from "@/components/kit";
 import { DAY, day, daysUntil, type CallRow } from "@/components/call-receipt";
-import { HIT_30D, HIT_7D, WARMUP_DAYS, callOutcome, untilWarm } from "@/lib/early";
+import {
+  HIT_30D,
+  HIT_7D,
+  WARMUP_DAYS,
+  callOutcome,
+  untilWarm,
+  MIN_RATE_CALLS,
+  rateText,
+} from "@/lib/early";
 
 import { useT } from "@/i18n";
 
@@ -53,10 +61,18 @@ export function CallsShell({
     return done.length === 0
       ? null
       : {
-          pct: Math.round((done.filter((r) => r === "hit").length / done.length) * 100),
+          text: rateText(done.filter((r) => r === "hit").length, done.length)!,
           n: done.length,
         };
   };
+  const rateHint = (r: { n: number } | null, none: string) =>
+    r === null
+      ? none
+      : r.n < MIN_RATE_CALLS
+        ? r.n === 1
+          ? tr("1 call graded: too few to judge yet")
+          : tr("{n} calls graded: too few to judge yet", { n: r.n })
+        : tr("Of {n} checked calls", { n: r.n });
   const rate7 = rate((c) => callOutcome(c.stars_at_call, c.stars_7d, HIT_7D));
   const rate30 = rate((c) => callOutcome(c.stars_at_call, c.stars_30d, HIT_30D));
   const firstAt = data.since ? new Date(data.since).getTime() + WARMUP_DAYS * DAY : null;
@@ -126,19 +142,17 @@ export function CallsShell({
           <Tile
             label={tr("7-day hit rate")}
             info="hitRate"
-            value={rate7 ? `${rate7.pct}%` : null}
+            value={rate7 ? rate7.text : null}
             pending={!rate7}
-            hint={rate7 ? tr("Of {n} checked calls", { n: rate7.n }) : tr("Needs calls 7 days old")}
+            hint={rateHint(rate7, tr("Needs calls 7 days old"))}
             tone="signal"
           />
           <Tile
             label={tr("30-day hit rate")}
             info="hitRate"
-            value={rate30 ? `${rate30.pct}%` : null}
+            value={rate30 ? rate30.text : null}
             pending={!rate30}
-            hint={
-              rate30 ? tr("Of {n} checked calls", { n: rate30.n }) : tr("Needs calls 30 days old")
-            }
+            hint={rateHint(rate30, tr("Needs calls 30 days old"))}
             tone="signal"
           />
           <Tile
