@@ -25,6 +25,9 @@ const PAGES = [
   { label: msg("Radar home"), to: "/" },
   { label: msg("Screener"), to: "/screener" },
   { label: msg("Called it — track record"), to: "/calls" },
+  { label: msg("Call board"), to: "/calls/board" },
+  { label: msg("Sweep finds"), to: "/calls/finds" },
+  { label: msg("Weekly movers"), to: "/movers" },
   { label: msg("Builders"), to: "/authors" },
   { label: msg("Builder graph"), to: "/graph" },
   { label: msg("Followers trending"), to: "/followers" },
@@ -38,6 +41,9 @@ const PAGES = [
   { label: msg("Watchlist"), to: "/watchlist" },
   { label: msg("Methodology and quick answers"), to: "/docs" },
   { label: msg("Changelog"), to: "/changelog" },
+  { label: msg("Status"), to: "/status" },
+  { label: msg("Get your badge"), to: "/badge" },
+  { label: msg("Contact"), to: "/contact" },
   { label: msg("Takedown and corrections"), to: "/takedown" },
 ] as const;
 
