@@ -29,6 +29,14 @@ import { getRepoFit } from "@/lib/fit.functions";
 import { getInfraSafety } from "@/lib/infrasec.functions";
 import { getMobileSafety } from "@/lib/mobilesec.functions";
 import { getPasskeys } from "@/lib/passkeys.functions";
+import {
+  LEVEL_LABEL,
+  LEVEL_MEANS,
+  UNIVERSAL,
+  sectorCoverage,
+  type CoveragePanel,
+} from "@/lib/sector-coverage";
+import { cn } from "@/lib/utils";
 import { useT } from "@/i18n";
 
 const HOUR = 60 * 60 * 1000;
@@ -177,6 +185,107 @@ function FitBlock({
   );
 }
 
+/**
+ * How deep the checks go for the repo's sector: a hand-written label per sector, so people know what
+ * a dossier can't tell them before they read the panels. Display only.
+ */
+function SectorCoverageBlock({
+  sector,
+  full,
+  rows,
+}: {
+  sector: string | null;
+  full: string;
+  /** Null until every panel has answered; a chip only says "doesn't apply" once its panel said so. */
+  rows: FitRow[] | null;
+}) {
+  const state = (p: FitId) => rows?.find((r) => r.id === p)?.state ?? "unknown";
+  const tr = useT();
+  const c = sectorCoverage(sector);
+  const title = (p: CoveragePanel) => (p === "qday" ? tr("Q-Day readiness") : tr(FIT_TITLE[p]));
+  return (
+    <Panel
+      id="sector-coverage"
+      title={tr("Coverage for this sector")}
+      info="sectorCoverage"
+      docs="sector-coverage"
+      docsLabel={tr("Coverage by sector")}
+    >
+      {!sector || !c ? (
+        <StateBox>
+          {tr(
+            "This repo isn't in a sector yet, so it has no coverage label. The checks every repo gets still apply, and the panels below are matched to its own files.",
+          )}
+        </StateBox>
+      ) : (
+        <div className="space-y-3 border border-border bg-background p-3 text-sm">
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              to="/sector/$name"
+              params={{ name: sector }}
+              className="label-mono inline-flex min-h-11 items-center text-foreground hover:text-signal"
+            >
+              {sector}
+            </Link>
+            <span
+              className={cn(
+                "label-mono border px-2 py-0.5",
+                c.level === "deep" && "border-signal text-signal",
+                c.level === "standard" && "border-border text-foreground",
+                c.level === "basic" && "border-warn text-warn",
+              )}
+            >
+              {tr(LEVEL_LABEL[c.level])}
+            </span>
+          </div>
+          <p className="text-muted-foreground">{tr(LEVEL_MEANS[c.level])}</p>
+          {c.adds ? (
+            <p>
+              <span className="label-mono text-foreground">{tr("Goes deeper")}</span>{" "}
+              <span className="text-muted-foreground">{tr(c.adds)}</span>
+            </p>
+          ) : null}
+          {c.panels.length ? (
+            <ul className="flex flex-wrap gap-1.5">
+              {c.panels.map((p) => (
+                <li key={p}>
+                  {p === "qday" ? (
+                    <Link
+                      to="/scanner"
+                      search={{ repo: full }}
+                      className="inline-flex min-h-11 items-center border border-border px-2 text-xs hover:border-signal"
+                    >
+                      {title(p)}
+                    </Link>
+                  ) : state(p) === "match" ? (
+                    <a
+                      href={`#panel-${p}`}
+                      className="inline-flex min-h-11 items-center border border-signal px-2 text-xs text-signal"
+                    >
+                      {title(p)}
+                    </a>
+                  ) : (
+                    <span className="inline-flex min-h-11 items-center border border-border px-2 text-xs text-muted-foreground">
+                      {state(p) === "none"
+                        ? tr("{panel}: doesn't apply to this repo", { panel: title(p) })
+                        : title(p)}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          <p>
+            <span className="label-mono text-warn">{tr("Not checked")}</span>{" "}
+            <span className="text-muted-foreground">{tr(c.notChecked)}</span>
+          </p>
+          <p className="text-xs text-muted-foreground">{tr(UNIVERSAL)}</p>
+        </div>
+      )}
+    </Panel>
+  );
+}
+
 /** Panels that don't apply sit in one closed group and only mount (and read) when it's opened. */
 function NotApplicable({ count, children }: { count: number; children: ReactNode }) {
   const tr = useT();
@@ -209,10 +318,12 @@ export function PeopleSafetyPanels({
   owner,
   name,
   full,
+  sector,
 }: {
   owner: string;
   name: string;
   full: string;
+  sector: string | null;
 }) {
   const readings = useFitReadings(owner, name);
   const settled = fitSettled(readings);
@@ -237,12 +348,14 @@ export function PeopleSafetyPanels({
     <BuildIntegrityPanel key="build" owner={owner} name={name} />,
     <SecretsHygienePanel key="secrets" owner={owner} name={name} />,
   ];
+  const coverage = <SectorCoverageBlock key="coverage" sector={sector} full={full} rows={rows} />;
   const block = <FitBlock key="fit" rows={rows} cryptoLibs={fit?.cryptoLibs ?? 0} full={full} />;
 
   if (!rows) {
     // Default order while readings arrive (the order before adaptive panels).
     return (
       <>
+        {coverage}
         {block}
         {always[0]}
         {wrap("deps")}
@@ -261,6 +374,7 @@ export function PeopleSafetyPanels({
   const none = by("none");
   return (
     <>
+      {coverage}
       {block}
       {by("match").map(wrap)}
       {always}
