@@ -444,6 +444,7 @@ const FOOTER: { title: MessageKey; links: FooterLink[] }[] = [
       { label: "footer.qdayClock", to: "/qday" },
       { label: "footer.qdayBoard", to: "/qday/leaderboard" },
       { label: "footer.community", to: "/community" },
+      { label: "footer.movers", to: "/movers" },
       { label: "footer.compare", to: "/compare" },
       { label: "footer.watchlist", to: "/watchlist" },
     ],

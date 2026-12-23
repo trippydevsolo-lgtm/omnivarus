@@ -774,7 +774,7 @@ export function Dossier({
                 },
               )}
             >
-              <StarChart points={repo.snapshots} now={now} />
+              <StarChart points={repo.snapshots} now={now} call={repo.call} />
             </Panel>
 
             <Panel
