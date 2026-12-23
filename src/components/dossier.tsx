@@ -42,6 +42,7 @@ import { BuildIntegrityPanel, SecretsHygienePanel } from "@/components/build-sec
 import { DependencySafetyPanel } from "@/components/dependency-safety";
 import { InfraSafetyPanel } from "@/components/infra-safety";
 import { CppSafetyPanel } from "@/components/cpp-safety";
+import { MobileSafetyPanel } from "@/components/mobile-safety";
 import { IdentityPasskeysPanel } from "@/components/identity-passkeys";
 import { SupplyChainPanel } from "@/components/supply-chain";
 import { TranslateControl } from "@/components/translate-control";
@@ -1118,6 +1119,7 @@ export function Dossier({
           <DependencySafetyPanel owner={repo.owner} name={repo.name} />
           <InfraSafetyPanel owner={repo.owner} name={repo.name} />
           <CppSafetyPanel owner={repo.owner} name={repo.name} />
+          <MobileSafetyPanel owner={repo.owner} name={repo.name} />
           <BuildIntegrityPanel owner={repo.owner} name={repo.name} />
           <SecretsHygienePanel owner={repo.owner} name={repo.name} />
           <AgentSecurityPanel owner={repo.owner} name={repo.name} />
