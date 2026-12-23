@@ -78,6 +78,18 @@ describe("broad topics", () => {
     expect(topicSector(["ai", "database", "full-text-search"])).toBe("Databases");
     expect(topicSector(["security", "security-tools", "observability"])).toBe("Cybersecurity");
   });
+  it("send coding-agent and monitoring repos to their own sectors", () => {
+    expect(topicSector(["ai-agents", "claude-code", "cli"])).toBe("Coding Agents");
+    expect(topicSector(["agent-skills", "cursor"])).toBe("Coding Agents");
+    expect(topicSector(["developer-tools", "codex"])).toBe("Coding Agents");
+    expect(topicSector(["devops", "monitoring", "prometheus"])).toBe("Observability");
+    expect(topicSector(["apm", "distributed-tracing"])).toBe("Observability");
+  });
+  it("keep a 'works with Claude Code' tag from pulling repos out of their own sector", () => {
+    expect(topicSector(["claude-code", "cybersecurity", "pentesting"])).toBe("Cybersecurity");
+    expect(topicSector(["claude-code", "godot", "game-development"])).toBe("GameDev");
+    expect(topicSector(["llm", "codex", "algorithmic-trading"])).toBe("LLMs");
+  });
   it("leave specific topics alone", () => {
     expect(topicSector(["cli", "git", "terminal"])).toBe("DevTools");
     expect(topicSector(["kubernetes", "docker"])).toBe("Cloud & Infra");

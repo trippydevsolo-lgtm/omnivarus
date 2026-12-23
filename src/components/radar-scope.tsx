@@ -29,13 +29,16 @@ import { cn } from "@/lib/utils";
 import { msg, useT } from "@/i18n";
 const GROUPS: { label: string; sectors: string[] | null }[] = [
   { label: msg("All"), sectors: null },
-  { label: "AI", sectors: ["AI & Agents", "LLMs", "Data & Analytics"] },
+  { label: "AI", sectors: ["AI & Agents", "Coding Agents", "LLMs", "Data & Analytics"] },
   { label: msg("Languages"), sectors: ["Rust", "Go", "Python", "TypeScript", "Systems"] },
   {
     label: msg("Web"),
     sectors: ["Frontend", "Frameworks", "Mobile", "DevTools", "Creative Coding", "GameDev"],
   },
-  { label: msg("Infra"), sectors: ["Cloud & Infra", "DevOps", "Databases", "Self-hosted"] },
+  {
+    label: msg("Infra"),
+    sectors: ["Cloud & Infra", "DevOps", "Observability", "Databases", "Self-hosted"],
+  },
   {
     label: msg("Security"),
     sectors: ["Cybersecurity", "Web3", "Supply Chain", "AppSec & Scanners", "Identity & Crypto"],

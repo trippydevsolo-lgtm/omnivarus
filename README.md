@@ -17,7 +17,7 @@
 
 ## What it does
 
-- **Discovery radar and screener.** A catalogue of public repos across 23 sectors, plus a daily sweep for new repos already gaining stars. Filter and sort by sector, language, stars and growth.
+- **Discovery radar and screener.** A catalogue of public repos across 25 sectors, plus a daily sweep for new repos already gaining stars. Filter and sort by sector, language, stars and growth.
 - **Repo dossiers.** One page per repo: star history, velocity windows, maintainers and commit sample, license tier, setup readiness, anomaly indicators, alternatives and a README badge.
 - **Early Signal and measured-only Breakout.** A 0–100 score for what may break out next, shown with its confidence. The Breakout label is given only from growth Omnivarus measured itself, never from estimates.
 - **Called it receipts.** When a repo crosses the Early Signal threshold, Omnivarus logs a dated call and records what happened 7 and 30 days later. Misses stay on the page.

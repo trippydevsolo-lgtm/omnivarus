@@ -52,6 +52,16 @@ export const SECTOR_COVERAGE: Record<string, SectorCoverage> = {
       "Whether those defences work: Omnivarus never runs an agent or tests it against attacks.",
     ),
   },
+  "Coding Agents": {
+    level: "deep",
+    panels: ["agent", "deps"],
+    adds: msg(
+      "Agent frameworks and MCP SDKs, plus evidence of tool permissions, sandboxing, prompt-injection defence, audit trails and human approval.",
+    ),
+    notChecked: msg(
+      "What a coding agent, skill or plugin does on your machine with the access you give it: Omnivarus never runs one.",
+    ),
+  },
   LLMs: {
     level: "basic",
     panels: ["agent"],
@@ -176,6 +186,16 @@ export const SECTOR_COVERAGE: Record<string, SectorCoverage> = {
     adds: msg("Containers and infrastructure files, on top of the CI/CD checks every repo gets."),
     notChecked: msg(
       "CI systems other than GitHub Actions, repo settings Omnivarus can't see, and live deployments.",
+    ),
+  },
+  Observability: {
+    level: "deep",
+    panels: ["infra"],
+    adds: msg(
+      "Containers and infrastructure files, such as root containers, mounted Docker sockets and open ports, on top of the CI/CD checks every repo gets.",
+    ),
+    notChecked: msg(
+      "What data an agent or collector gathers and where it sends it, and dashboards left open without sign-in.",
     ),
   },
   "Self-hosted": {

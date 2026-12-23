@@ -1,6 +1,8 @@
 // The sectors the radar sweeps. Each query is a GitHub search qualifier; a sector can have several.
 export const SECTORS = [
   { name: "AI & Agents", queries: ["topic:ai-agents"] },
+  // Only takes repos the broad AI & Agents or DevTools sectors would get, or nothing would: see topicSector.
+  { name: "Coding Agents", queries: ["topic:claude-code", "topic:codex"] },
   { name: "LLMs", queries: ["topic:llm"] },
   { name: "DevTools", queries: ["topic:developer-tools"] },
   { name: "Frameworks", queries: ["topic:framework"] },
@@ -19,7 +21,9 @@ export const SECTORS = [
   { name: "Mobile", queries: ["topic:android"] },
   { name: "GameDev", queries: ["topic:game-engine"] },
   { name: "Data & Analytics", queries: ["topic:data-science"] },
-  { name: "DevOps", queries: ["topic:devops", "topic:observability", "topic:monitoring"] },
+  // Before DevOps, so a monitoring tool tagged devops lands here.
+  { name: "Observability", queries: ["topic:observability", "topic:monitoring"] },
+  { name: "DevOps", queries: ["topic:devops"] },
   { name: "Self-hosted", queries: ["topic:self-hosted"] },
   { name: "Systems", queries: ["language:C"] },
   { name: "Creative Coding", queries: ["topic:creative-coding"] },
@@ -65,8 +69,19 @@ const TOPIC_ALIASES: Record<string, string> = {
   nextjs: "Frontend",
   ios: "Mobile",
   gamedev: "GameDev",
-  "claude-code": "AI & Agents",
-  codex: "AI & Agents",
+  cursor: "Coding Agents",
+  "coding-agent": "Coding Agents",
+  "coding-agents": "Coding Agents",
+  "ai-coding": "Coding Agents",
+  "claude-code-plugin": "Coding Agents",
+  "claude-skills": "Coding Agents",
+  opencode: "Coding Agents",
+  opentelemetry: "Observability",
+  prometheus: "Observability",
+  grafana: "Observability",
+  apm: "Observability",
+  tracing: "Observability",
+  "distributed-tracing": "Observability",
   chatbot: "LLMs",
   "machine-learning": "Data & Analytics",
   "deep-learning": "Data & Analytics",
@@ -171,6 +186,19 @@ function sectorOfTopic(t: string): string | undefined {
  * only counts when another topic backs up its sector. Null when no topic fits.
  */
 export function topicSector(topics: readonly string[]): string | null {
+  const broad = broadTopicSector(topics);
+  // `claude-code`, `codex` and `cursor` are often just a "works with" tag: a security tool or a game that ships a
+  // Claude Code skill stays in its own sector. Coding Agents only takes repos the broad sectors would have got.
+  if (broad === null || CODING_AGENTS_TAKES_FROM.has(broad)) {
+    if (topics.some((t) => sectorOfTopic(t) === CODING_AGENTS)) return CODING_AGENTS;
+  }
+  return broad;
+}
+
+const CODING_AGENTS = "Coding Agents";
+const CODING_AGENTS_TAKES_FROM: ReadonlySet<string> = new Set(["AI & Agents", "DevTools"]);
+
+function broadTopicSector(topics: readonly string[]): string | null {
   const unique = [...new Set(topics)];
   const counted = unique.filter((t) => {
     if (!WEAK_TOPICS.has(t)) return true;
@@ -178,12 +206,13 @@ export function topicSector(topics: readonly string[]): string | null {
     return !!sector && unique.some((o) => o !== t && sectorOfTopic(o) === sector);
   });
   for (const s of SECTORS) {
+    if (s.name === CODING_AGENTS) continue;
     if (s.queries.some((q) => q.startsWith("topic:") && counted.includes(q.slice(6))))
       return s.name;
   }
   for (const t of counted) {
     const alias = TOPIC_ALIASES[t];
-    if (alias) return alias;
+    if (alias && alias !== CODING_AGENTS) return alias;
   }
   return null;
 }

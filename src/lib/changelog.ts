@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-23",
+    title: msg("Two new sectors: Coding Agents and Observability"),
+    body: msg(
+      "Coding Agents gathers Claude Code, Codex and Cursor tools, skills and plugins that used to sit inside AI & Agents and DevTools. Observability gathers monitoring, tracing and metrics tools that used to sit inside DevOps. Both start with the repos we already track, both get their own sector page and room, and both show deeper safety checks. Omnivarus now sweeps 25 sectors.",
+    ),
+  },
+  {
+    date: "2026-12-23",
     title: msg("Speed pass"),
     body: msg(
       "Every page downloads about 44 KB less code: the dossier was sneaking into every page through its tab list. Builders now sends only the 25 builders on the page you're viewing instead of all of them. Status, the home page and Builders keep their slowest reads in a cache shared by our servers nearby, so most visits skip the database and Sentry round trips.",
@@ -778,6 +785,13 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 ];
 
 export const METHOD_CHANGES: ChangeEntry[] = [
+  {
+    date: "2026-12-23",
+    title: msg("How repos land in Coding Agents and Observability"),
+    body: msg(
+      'A repo goes to Coding Agents when it carries a claude-code, codex, cursor or similar topic and would otherwise have landed in AI & Agents, DevTools, a language bucket or no sector. A security tool or a game that only ships a Claude Code skill stays in its own sector, since that tag often just means "works with". Observability takes the monitoring and observability topics DevOps used to sweep. Repos we already tracked moved once, by the same rule; repos whose sector came from another sweep stayed where they were. Moving a repo changes its sector only: scores, labels, Calls and flags are untouched.',
+    ),
+  },
   {
     date: "2026-12-23",
     title: msg("Coming from OSS Insight"),
