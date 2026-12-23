@@ -1,0 +1,22 @@
+{
+ "format": "omnivarus-calls-ledger",
+ "v": 1,
+ "day": "2026-12-23",
+ "generated_at": "2026-12-23T01:51:54.421Z",
+ "count": 1,
+ "root": "4d10f1e4ffff6966d51852735dce9c1f9a8c7b5b336cc2b6ed83a9f66df47660",
+ "prev": {
+  "day": "2026-12-22",
+  "root": "4d10f1e4ffff6966d51852735dce9c1f9a8c7b5b336cc2b6ed83a9f66df47660"
+ },
+ "entries": [
+  {
+   "id": 1,
+   "repo": "tiann/iDroid",
+   "called_at": "2026-12-21T11:41:12.579Z",
+   "call": "13eed1102fc68974221e4fa574fa3c2609522e5308da9b3b24c7a5565b79d7b2",
+   "d7": null,
+   "d30": null
+  }
+ ]
+}
