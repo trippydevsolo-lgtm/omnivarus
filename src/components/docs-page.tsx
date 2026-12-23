@@ -768,6 +768,21 @@ const SECTIONS: {
     ],
   },
   {
+    id: "adaptive-panels",
+    title: msg("Built for this repo: adaptive panels"),
+    body: [
+      msg(
+        "The safety panels on a dossier's People & risk tab are ordered for the repo in front of you. When the tab opens, each panel reads the repo live as before, and a short block called Built for this repo lists the panels whose evidence was found, with what was found: for example 3 Dockerfiles, 87 C and C++ source files, 2 Android manifests, MCP in the dependency list, or a JSON Web Tokens library in the dependency list. Those panels come first. Supply chain, CI/CD and build integrity and secrets hygiene follow, because they apply to every repo. Panels that were checked and don't apply are grouped under one closed line, with what each one looked for; they only load if you open the group. A panel that couldn't be read stays in place instead of being hidden.",
+      ),
+      msg(
+        "What turns a panel on: exact versions in GitHub's dependency list (Dependency safety); Dockerfiles, Compose files, Kubernetes workloads or Terraform files (Containers and infrastructure); 3 or more C or C++ source files (C and C++ memory safety); an Android manifest, Info.plist or entitlements file (Mobile app safety); an agent framework, MCP SDK or agent topic (AI and agent security); a passkey or WebAuthn library, passkeys in the README, or a token, OAuth or sign-in library (Identity and passkeys). Crypto libraries the Q-Day scanner knows add a link to Q-Day readiness rather than a passkey claim. The rules are the same ones the panels use, so the block and the panels never disagree.",
+      ),
+      msg(
+        "Library families are named (such as JSON Web Tokens), never individual packages or file paths. The order is worked out in your browser from the panels' own answers and one extra read of the dependency list the panels already fetched; nothing is saved in the database. It changes the order once, after every panel has answered, never panel by panel. Not found doesn't mean safe: it only means Omnivarus didn't see it in the files it reads. The order never changes momentum, Early Signal, Called it or the Q-Day score, and never flags or hides a repo. Omnivarus does not yet record when a repo gains a new kind of code (such as adding an agent); that needs saved history and is not built.",
+      ),
+    ],
+  },
+  {
     id: "mobile-safety",
     title: msg("Mobile app safety"),
     body: [

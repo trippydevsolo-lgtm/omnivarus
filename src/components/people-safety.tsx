@@ -1,0 +1,275 @@
+import { useQueries } from "@tanstack/react-query";
+import { useState, type ReactNode } from "react";
+import { Link } from "@tanstack/react-router";
+import { ArrowDown, ArrowUpRight, Check, ChevronRight, Minus } from "lucide-react";
+
+import { Panel, StateBox } from "@/components/kit";
+import { AgentSecurityPanel } from "@/components/agent-security";
+import { BuildIntegrityPanel, SecretsHygienePanel } from "@/components/build-security";
+import { CppSafetyPanel } from "@/components/cpp-safety";
+import { DependencySafetyPanel } from "@/components/dependency-safety";
+import { IdentityPasskeysPanel } from "@/components/identity-passkeys";
+import { InfraSafetyPanel } from "@/components/infra-safety";
+import { MobileSafetyPanel } from "@/components/mobile-safety";
+import { SupplyChainPanel } from "@/components/supply-chain";
+import { getAgentSecurity } from "@/lib/agentsec.functions";
+import { getCppSafety } from "@/lib/cppsec.functions";
+import { getDependencySafety } from "@/lib/depsec.functions";
+import {
+  FIT_ORDER,
+  FIT_SEARCHED,
+  FIT_TITLE,
+  fitRows,
+  fitSettled,
+  type FitId,
+  type FitReadings,
+  type FitRow,
+} from "@/lib/fit";
+import { getRepoFit } from "@/lib/fit.functions";
+import { getInfraSafety } from "@/lib/infrasec.functions";
+import { getMobileSafety } from "@/lib/mobilesec.functions";
+import { getPasskeys } from "@/lib/passkeys.functions";
+import { useT } from "@/i18n";
+
+const HOUR = 60 * 60 * 1000;
+
+/**
+ * The same queries the panels make (same keys), so React Query shares them: this adds one small
+ * read (sign-in and crypto library families from the dependency list the panels already fetched).
+ */
+function useFitReadings(owner: string, name: string): FitReadings {
+  const k = `${owner}/${name}`.toLowerCase();
+  const data = { data: { owner, name } };
+  const q = { staleTime: HOUR, retry: 1 } as const;
+  const [deps, infra, cpp, mobile, agent, identity, fit] = useQueries({
+    queries: [
+      { ...q, queryKey: ["depsec", k], queryFn: () => getDependencySafety(data) },
+      { ...q, queryKey: ["infrasec", k], queryFn: () => getInfraSafety(data) },
+      { ...q, queryKey: ["cppsec", k], queryFn: () => getCppSafety(data) },
+      { ...q, queryKey: ["mobilesec", k], queryFn: () => getMobileSafety(data) },
+      { ...q, queryKey: ["agentsec", k], queryFn: () => getAgentSecurity(data) },
+      { ...q, queryKey: ["passkeys", k], queryFn: () => getPasskeys(data) },
+      { ...q, queryKey: ["repofit", k], queryFn: () => getRepoFit(data) },
+    ],
+  });
+  // A failed request counts as answered (error), so one slow or broken panel never holds the order back.
+  const done = <T,>(r: { data?: T; isError: boolean }) =>
+    r.isError ? ({ status: "error" } as const) : r.data;
+  return {
+    deps: done(deps),
+    infra: done(infra),
+    cpp: done(cpp),
+    mobile: done(mobile),
+    agent: done(agent),
+    identity: done(identity),
+    fit: done(fit),
+  } as FitReadings;
+}
+
+function FitBlock({
+  rows,
+  cryptoLibs,
+  full,
+}: {
+  rows: FitRow[] | null;
+  cryptoLibs: number;
+  full: string;
+}) {
+  const tr = useT();
+  const matched = rows?.filter((r) => r.state === "match") ?? [];
+  const none = rows?.filter((r) => r.state === "none") ?? [];
+  return (
+    <Panel
+      id="built-for-this-repo"
+      title={tr("Built for this repo")}
+      info="adaptivePanels"
+      docs="adaptive-panels"
+      docsLabel={tr("How panels are matched")}
+      note={tr(
+        "Panels are matched to evidence in the repo's own files and dependency list, read live when the dossier opens. Not found doesn't mean safe: it only means Omnivarus didn't see it in the files it reads. Never changes any Omnivarus score or flag.",
+      )}
+    >
+      {!rows ? (
+        <StateBox kind="loading">{tr("Matching panels to this repo's files…")}</StateBox>
+      ) : (
+        <div className="space-y-4">
+          {matched.length ? (
+            <ul className="divide-y divide-border border border-border">
+              {matched.map((r) => (
+                <li key={r.id} className="bg-background p-3">
+                  <a
+                    href={`#panel-${r.id}`}
+                    className="flex min-h-11 items-center justify-between gap-3 hover:text-signal"
+                  >
+                    <span className="flex min-w-0 items-center gap-2">
+                      <Check className="size-4 shrink-0 text-signal" aria-hidden="true" />
+                      <span className="label-mono text-foreground">{tr(FIT_TITLE[r.id])}</span>
+                    </span>
+                    <ArrowDown
+                      className="size-4 shrink-0 text-muted-foreground"
+                      aria-hidden="true"
+                    />
+                  </a>
+                  <ul className="mt-1 flex flex-wrap gap-1.5 pl-6">
+                    {r.evidence.map((e, i) => (
+                      <li
+                        key={i}
+                        className="border border-border px-2 py-0.5 text-xs text-muted-foreground"
+                      >
+                        {tr(e.text, e.vars)}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <StateBox>
+              {tr("No repo-specific panel matched. The checks every repo gets are below.")}
+            </StateBox>
+          )}
+          <p className="text-xs text-muted-foreground">
+            {tr("Always checked: supply chain, CI/CD and build integrity, secrets hygiene.")}
+          </p>
+          {cryptoLibs > 0 ? (
+            <Link
+              to="/scanner"
+              search={{ repo: full }}
+              className="flex min-h-11 items-center justify-between gap-3 border border-border bg-surface p-3 text-sm hover:border-signal"
+            >
+              <span className="min-w-0">
+                {cryptoLibs === 1
+                  ? tr("1 crypto library in the dependency list: see Q-Day readiness")
+                  : tr("{n} crypto libraries in the dependency list: see Q-Day readiness", {
+                      n: cryptoLibs,
+                    })}
+              </span>
+              <ArrowUpRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+            </Link>
+          ) : null}
+          {none.length ? (
+            <details className="group border border-border">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 p-3 text-sm [&::-webkit-details-marker]:hidden">
+                <ChevronRight
+                  className="size-4 shrink-0 transition-transform group-open:rotate-90"
+                  aria-hidden="true"
+                />
+                {tr("Checked, doesn't apply here ({n})", { n: none.length })}
+              </summary>
+              <ul className="space-y-2 border-t border-border p-3">
+                {none.map((r) => (
+                  <li key={r.id} className="grid grid-cols-[auto_minmax(0,1fr)] gap-2 text-xs">
+                    <Minus className="mt-0.5 size-3.5 text-muted-foreground" aria-hidden="true" />
+                    <span>
+                      <span className="label-mono text-foreground">{tr(FIT_TITLE[r.id])}</span>
+                      <span className="block text-muted-foreground">
+                        {tr("Looked for: {what}", { what: tr(FIT_SEARCHED[r.id]) })}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          ) : null}
+        </div>
+      )}
+    </Panel>
+  );
+}
+
+/** Panels that don't apply sit in one closed group and only mount (and read) when it's opened. */
+function NotApplicable({ count, children }: { count: number; children: ReactNode }) {
+  const tr = useT();
+  const [open, setOpen] = useState(false);
+  return (
+    <details
+      className="group min-w-0 border border-border"
+      onToggle={(e) => setOpen((e.currentTarget as HTMLDetailsElement).open)}
+    >
+      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 p-3 text-sm [&::-webkit-details-marker]:hidden">
+        <ChevronRight
+          className="size-4 shrink-0 transition-transform group-open:rotate-90"
+          aria-hidden="true"
+        />
+        {count === 1
+          ? tr("1 panel that doesn't apply to this repo")
+          : tr("{n} panels that don't apply to this repo", { n: count })}
+      </summary>
+      {open ? <div className="space-y-10 border-t border-border p-4">{children}</div> : null}
+    </details>
+  );
+}
+
+/**
+ * People & risk safety panels in an order that fits the repo: panels with evidence first, then the
+ * ones every repo gets, then a closed group for checks that don't apply. Until every reading has
+ * answered, the default order shows, and it changes once.
+ */
+export function PeopleSafetyPanels({
+  owner,
+  name,
+  full,
+}: {
+  owner: string;
+  name: string;
+  full: string;
+}) {
+  const readings = useFitReadings(owner, name);
+  const settled = fitSettled(readings);
+  const rows = settled ? fitRows(readings) : null;
+  const fit = readings.fit?.status === "ok" ? readings.fit.result : null;
+
+  const panel: Record<FitId, ReactNode> = {
+    deps: <DependencySafetyPanel owner={owner} name={name} />,
+    infra: <InfraSafetyPanel owner={owner} name={name} />,
+    cpp: <CppSafetyPanel owner={owner} name={name} />,
+    mobile: <MobileSafetyPanel owner={owner} name={name} />,
+    agent: <AgentSecurityPanel owner={owner} name={name} />,
+    identity: <IdentityPasskeysPanel owner={owner} name={name} />,
+  };
+  const wrap = (id: FitId) => (
+    <div key={id} id={`panel-${id}`} className="min-w-0 scroll-mt-44">
+      {panel[id]}
+    </div>
+  );
+  const always = [
+    <SupplyChainPanel key="supply" owner={owner} name={name} />,
+    <BuildIntegrityPanel key="build" owner={owner} name={name} />,
+    <SecretsHygienePanel key="secrets" owner={owner} name={name} />,
+  ];
+  const block = <FitBlock key="fit" rows={rows} cryptoLibs={fit?.cryptoLibs ?? 0} full={full} />;
+
+  if (!rows) {
+    // Default order while readings arrive (the order before adaptive panels).
+    return (
+      <>
+        {block}
+        {always[0]}
+        {wrap("deps")}
+        {wrap("infra")}
+        {wrap("cpp")}
+        {wrap("mobile")}
+        {always[1]}
+        {always[2]}
+        {wrap("agent")}
+        {wrap("identity")}
+      </>
+    );
+  }
+  const by = (s: FitRow["state"]) =>
+    FIT_ORDER.filter((id) => rows.find((r) => r.id === id)?.state === s);
+  const none = by("none");
+  return (
+    <>
+      {block}
+      {by("match").map(wrap)}
+      {always}
+      {by("unknown").map(wrap)}
+      {none.length ? (
+        <NotApplicable key="na" count={none.length}>
+          {none.map(wrap)}
+        </NotApplicable>
+      ) : null}
+    </>
+  );
+}
