@@ -5,6 +5,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
+    date: "2026-12-23",
+    title: msg("Security headers on every page"),
+    body: msg(
+      "Every page now sends a Content Security Policy. Other sites can no longer load Omnivarus pages inside a frame, which blocks clickjacking; the embeddable widget is the one page built to be framed and keeps working. The browser may only load scripts from omnivarus.dev itself, never from another site, and only talks to our own servers, our database and our error reporting. Plugins are blocked, and pages tell the browser not to guess file types. One honest limit: the framework hydrates pages with small inline scripts, so scripts from our own pages are allowed to run inline.",
+    ),
+  },
+  {
     date: "2026-12-22",
     title: msg("A fuller Status page"),
     body: msg(
