@@ -126,8 +126,8 @@ const LANGUAGE_ALIASES: Record<string, string> = {
   GDScript: "GameDev",
 };
 
-/** Best-fit sector for a repo found outside the sector sweeps: topics first, then language. Null when nothing fits. */
-export function guessSector(topics: readonly string[], language: string | null): string | null {
+/** Sector named by a repo's own topics (a sector's sweep topic first, then an alias). Null when no topic fits. */
+export function topicSector(topics: readonly string[]): string | null {
   for (const s of SECTORS) {
     if (s.queries.some((q) => q.startsWith("topic:") && topics.includes(q.slice(6)))) return s.name;
   }
@@ -135,6 +135,25 @@ export function guessSector(topics: readonly string[], language: string | null):
     const alias = TOPIC_ALIASES[t];
     if (alias) return alias;
   }
+  return null;
+}
+
+/**
+ * Sector for a repo a sweep found. A language sweep (Rust, Go, Python, TypeScript, C) is only where the repo was
+ * found, not what it is: its topics decide first and the language sector is the fallback. Topic sweeps keep their sector.
+ */
+export function sweepSector(
+  sweep: { sector: string; query: string },
+  topics: readonly string[],
+): string {
+  if (!sweep.query.startsWith("language:")) return sweep.sector;
+  return topicSector(topics) ?? sweep.sector;
+}
+
+/** Best-fit sector for a repo found outside the sector sweeps: topics first, then language. Null when nothing fits. */
+export function guessSector(topics: readonly string[], language: string | null): string | null {
+  const byTopic = topicSector(topics);
+  if (byTopic) return byTopic;
   if (language) {
     for (const s of SECTORS) {
       if (s.queries.some((q) => q === `language:${language}`)) return s.name;

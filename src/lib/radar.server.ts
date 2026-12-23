@@ -7,7 +7,7 @@ import { storedScore } from "./pq";
 import { guardFlags, isHidden, textHits, type GuardFlag } from "./guard";
 import { isPublicRepo } from "./visibility";
 import { ADULT_FILTER } from "./adult";
-import { SWEEP_TARGETS } from "./sectors";
+import { SWEEP_TARGETS, sweepSector } from "./sectors";
 import { withoutStarlessEstimates } from "./signals";
 import { fromHeaders } from "./rate-limit";
 
@@ -235,7 +235,9 @@ export async function runSweep(): Promise<{ ran: boolean; stored: number }> {
         const data = await gh<{ items: GhRepo[] }>(
           `/search/repositories?q=${encodeURIComponent(q)}&sort=stars&order=desc&per_page=${established ? 40 : 60}`,
         );
-        return (data?.items ?? []).filter(isPublicRepo).map((r) => toRow(r, s.sector));
+        return (data?.items ?? [])
+          .filter(isPublicRepo)
+          .map((r) => toRow(r, sweepSector(s, r.topics ?? [])));
       }),
     );
     const rows = results.flat();
