@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-23",
+    title: msg("Polish pass"),
+    body: msg(
+      "Breadcrumb and legal links are easier to tap, sliding tab rows fade at the edge to show there's more, the Screener sort box on phones no longer cuts off its label, and a sector address typed in lower case, like /sector/rust, now opens the sector instead of a dead end.",
+    ),
+  },
+  {
+    date: "2026-12-23",
     title: msg("Pages and sort order on more lists"),
     body: msg(
       "Weekly movers now lists every repo with a measured gain this week, 25 a page, with a jump-to-page box, and sorts by stars gained or % growth, highest or lowest first. The Builders ranking and the Q-Day leaderboard can flip to lowest first, and Sweep finds to oldest first. Flipping the order never changes a rank or a score: each row keeps its place number.",
