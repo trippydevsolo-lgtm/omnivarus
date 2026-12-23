@@ -15,13 +15,12 @@ import { PageTabs } from "@/components/page-tabs";
 import { OrderToggle } from "@/components/order-toggle";
 import { Pager } from "@/components/pager";
 import { SectorChip } from "@/components/repo-bits";
-import { RISING_RATIO, momentumYardstick } from "@/lib/builders";
+import { RISING_RATIO } from "@/lib/builders";
 import { authorsQuery, buildersQuery, followersQuery } from "@/lib/radar.queries";
 import { formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
 import { msg, useT } from "@/i18n";
-const PAGE_SIZE = 25;
 
 /** Builders' pages, each its own address via ?tab= (Ranked has none, so old links still land there). */
 const TABS = [
@@ -45,10 +44,14 @@ export const Route = createFileRoute("/authors")({
     /** True brings back builders whose repos are all adult content; hidden by default. */
     adult: z.boolean().optional().catch(undefined),
   }),
-  loaderDeps: ({ search }) => ({ adult: search.adult ?? false }),
+  loaderDeps: ({ search }) => ({
+    adult: search.adult ?? false,
+    page: search.page ?? 1,
+    asc: search.asc ?? false,
+  }),
   loader: async ({ context, deps }) => {
     const [authors, builders, follows] = await Promise.all([
-      context.queryClient.ensureQueryData(authorsQuery(deps.adult)),
+      context.queryClient.ensureQueryData(authorsQuery(deps.adult, deps.page, deps.asc)),
       context.queryClient.ensureQueryData(buildersQuery),
       // Followers trending is its own tab: if it fails, the momentum list still loads.
       context.queryClient.ensureQueryData(followersQuery).catch(() => {
@@ -88,21 +91,17 @@ function Authors() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const adult = search.adult ?? false;
-  const { data } = useSuspenseQuery({ ...authorsQuery(adult), initialData: loaded.authors });
+  const asc = !!search.asc;
+  // The server sends only this page of the ranking, plus the podium, total and yardstick.
+  const { data: ranking } = useSuspenseQuery({
+    ...authorsQuery(adult, search.page ?? 1, asc),
+    initialData: loaded.authors,
+  });
   const { data: builders } = useSuspenseQuery({ ...buildersQuery, initialData: loaded.builders });
   const { data: follows } = useSuspenseQuery({ ...followersQuery, initialData: loaded.follows });
   const tab = TABS.some(([id]) => id === search.tab) ? (search.tab as BuildersTab) : "ranked";
   const cards = search.view === "cards";
-  const yardstick = momentumYardstick(data.map((a) => a.momentum));
-  const podium = data.slice(0, 3);
-  const pages = Math.max(1, Math.ceil(data.length / PAGE_SIZE));
-  const page = Math.min(search.page ?? 1, pages);
-  const offset = (page - 1) * PAGE_SIZE;
-  const asc = !!search.asc;
-  // Lowest first only flips the order; each builder keeps their momentum rank.
-  const ordered = asc ? [...data].reverse() : data;
-  const shown = ordered.slice(offset, offset + PAGE_SIZE);
-  const rankOf = (i: number) => (asc ? data.length - (offset + i) : offset + i + 1);
+  const { yardstick, podium, pages, page, offset, total, rows: shown } = ranking;
   const listTop = useRef<HTMLDivElement>(null);
   const goPage = (p: number) => {
     void navigate({
@@ -270,7 +269,7 @@ function Authors() {
                 <div>
                   <h2 className="label-mono text-signal">{tr("// Ranked by combined momentum")}</h2>
                   <p className="label-mono mt-1 text-muted-foreground">
-                    {data.length.toLocaleString("en-US")} {tr("builders")}
+                    {total.toLocaleString("en-US")} {tr("builders")}
                     {pages > 1
                       ? ` · ${(offset + 1).toLocaleString("en-US")}–${(offset + shown.length).toLocaleString("en-US")}`
                       : ""}
@@ -344,7 +343,7 @@ function Authors() {
                 compact
               />
 
-              {data.length === 0 ? (
+              {total === 0 ? (
                 <StateBox className="mt-10">{tr("No authors catalogued yet.")}</StateBox>
               ) : (
                 <>
@@ -395,8 +394,8 @@ function Authors() {
                       aria-label={tr("Builders ranked by combined momentum")}
                       className="list-fade mt-6 border-t border-border md:hidden"
                     >
-                      {shown.map((a, i) => (
-                        <BuilderRow key={a.owner} author={a} rank={rankOf(i)} />
+                      {shown.map((a) => (
+                        <BuilderRow key={a.owner} author={a} rank={a.rank} />
                       ))}
                     </ol>
                   ) : null}
@@ -409,13 +408,8 @@ function Authors() {
                       !cards && "hidden",
                     )}
                   >
-                    {shown.map((a, i) => (
-                      <BuilderCard
-                        key={a.owner}
-                        author={a}
-                        rank={rankOf(i)}
-                        yardstick={yardstick}
-                      />
+                    {shown.map((a) => (
+                      <BuilderCard key={a.owner} author={a} rank={a.rank} yardstick={yardstick} />
                     ))}
                   </ol>
 
@@ -448,10 +442,10 @@ function Authors() {
                         </tr>
                       </thead>
                       <tbody className="list-fade">
-                        {shown.map((a, i) => (
+                        {shown.map((a) => (
                           <tr key={a.owner} className={T.row}>
                             <td className={`${T.td} font-mono tabular-nums text-muted-foreground`}>
-                              {rankOf(i)}
+                              {a.rank}
                             </td>
                             <td className={`${T.td} max-w-[14rem]`}>
                               <Link

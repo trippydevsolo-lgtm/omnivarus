@@ -258,3 +258,31 @@ export function rankAuthors(rows: AuthorRepoRow[]) {
     }))
     .sort((x, y) => y.momentum - x.momentum || y.stars - x.stars || x.owner.localeCompare(y.owner));
 }
+
+/** One page of a momentum-ranked list, with what the page needs to show it without the rest. */
+export function authorsPage<T extends { momentum: number }>(
+  ranked: T[],
+  requested: number,
+  asc: boolean,
+  size = 25,
+) {
+  const total = ranked.length;
+  const pages = Math.max(1, Math.ceil(total / size));
+  const page = Math.min(Math.max(1, Math.floor(requested) || 1), pages);
+  const offset = (page - 1) * size;
+  const ordered = asc ? [...ranked].reverse() : ranked;
+  const rows = ordered.slice(offset, offset + size).map((row, i) => ({
+    ...row,
+    // Lowest first flips the order only; each row keeps its momentum rank.
+    rank: asc ? total - (offset + i) : offset + i + 1,
+  }));
+  return {
+    total,
+    page,
+    pages,
+    offset,
+    rows,
+    podium: ranked.slice(0, 3),
+    yardstick: momentumYardstick(ranked.map((a) => a.momentum)),
+  };
+}

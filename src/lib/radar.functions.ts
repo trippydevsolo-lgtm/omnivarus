@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { CALLS_CACHE_MS, NotCached, pageCache } from "./memo-cache";
+import { sharedGet } from "./shared-cache";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { createAddLimit } from "./add-limit";
@@ -7,7 +8,7 @@ import { createAddLimit } from "./add-limit";
 import { hitRecord } from "./early";
 import { loadCall, loadCallBoard, loadSweepFinds, loadCalls, runSignals } from "./early.server";
 import { loadBuilder } from "./builders.server";
-import { rankAuthors, type AuthorRepoRow } from "./builders";
+import { authorsPage, rankAuthors, type AuthorRepoRow } from "./builders";
 import { LIST_COLS, SEED_STEPS, loadRepo, publicDb, runSweep, withSparks } from "./radar.server";
 import { ADULT_FILTER } from "./adult";
 import { SECTOR_NAMES } from "./sectors";
@@ -108,7 +109,8 @@ export const getOverview = createServerFn({ method: "GET" }).handler(async () =>
   if (overviewCache && now - overviewCache.at <= OVERVIEW_TTL_MS) {
     return overviewCache.value;
   }
-  const value = await loadOverview();
+  // Shared by every server instance nearby; this instance then keeps it 90 seconds too.
+  const value = await sharedGet("overview:v1", OVERVIEW_TTL_MS, loadOverview);
   overviewCache = { at: Date.now(), value };
   return value;
 });
@@ -387,19 +389,27 @@ export type Author = {
   top_sector: string;
 };
 
-const authorsCache = new Map<string, { at: number; rows: Author[] }>();
+/** Rows of the Builders ranking sent per page; the rest stay on the server. */
+export const AUTHORS_PAGE_SIZE = 25;
+/** The full ranking reads every listed repo, so it is kept five minutes (sweeps run hourly). */
+const AUTHORS_CACHE_MS = 300_000;
 
 /**
  * Every builder with a listed repo, ranked by combined momentum. Read straight from the repos
  * table (not the 100-row `trending_authors` RPC) so the page can list all of them, and so the
- * adult toggle can bring adult-content builders back. Flagged repos never count. Cached a minute.
+ * adult toggle can bring adult-content builders back. Flagged repos never count. Requests that
+ * arrive together share one read; errors are never kept.
  */
-export const getAuthors = createServerFn({ method: "GET" })
-  .inputValidator((d) => z.object({ adult: z.boolean().default(false) }).parse(d ?? {}))
-  .handler(async ({ data }) => {
-    const key = data.adult ? "adult" : "listed";
-    const hit = authorsCache.get(key);
-    if (hit && Date.now() - hit.at < 60_000) return hit.rows;
+function allAuthors(adult: boolean): Promise<Author[]> {
+  const key = `authors:v1:${adult ? "adult" : "listed"}`;
+  return pageCache.get(
+    key,
+    // The full read is the slow part, so it is also shared by every server instance nearby.
+    () => sharedGet(key, AUTHORS_CACHE_MS, readAllAuthors),
+    AUTHORS_CACHE_MS,
+  );
+
+  async function readAllAuthors(): Promise<Author[]> {
     const db = publicDb();
     const rows: AuthorRepoRow[] = [];
     for (let from = 0; from < 20_000; from += 1000) {
@@ -407,7 +417,7 @@ export const getAuthors = createServerFn({ method: "GET" })
         .from("repos")
         .select("owner, name, avatar_url, sector, stars, momentum, full_name, description, topics")
         .eq("flagged", false);
-      if (!data.adult)
+      if (!adult)
         q = q
           .not("full_name", "imatch", ADULT_FILTER.name)
           .or(ADULT_FILTER.description)
@@ -417,9 +427,28 @@ export const getAuthors = createServerFn({ method: "GET" })
       rows.push(...((page.data ?? []) as AuthorRepoRow[]));
       if ((page.data ?? []).length < 1000) break;
     }
-    const ranked = rankAuthors(rows);
-    authorsCache.set(key, { at: Date.now(), rows: ranked });
-    return ranked;
+    return rankAuthors(rows);
+  }
+}
+
+/**
+ * One page of the Builders ranking: only the rows shown, plus the top three for the podium, the
+ * total and the card yardstick (worked out over everyone, so it matches the full list).
+ * Lowest first flips the order only; each builder keeps their momentum rank.
+ */
+export const getAuthorsPage = createServerFn({ method: "GET" })
+  .inputValidator((d) =>
+    z
+      .object({
+        adult: z.boolean().default(false),
+        page: z.number().int().min(1).max(100_000).default(1),
+        asc: z.boolean().default(false),
+      })
+      .parse(d ?? {}),
+  )
+  .handler(async ({ data }) => {
+    const ranked = await allAuthors(data.adult);
+    return authorsPage(ranked, data.page, data.asc, AUTHORS_PAGE_SIZE);
   });
 
 export type SectorBreakdown = {

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  authorsPage,
   builderMove,
   builderShareText,
   hitRate,
@@ -167,5 +168,32 @@ describe("graphPositions", () => {
     const pos = graphPositions(g);
     expect(Object.keys(pos).sort()).toEqual(["b:a", "b:b", "r:1", "r:2"]);
     expect(graphPositions(g)).toEqual(pos);
+  });
+});
+
+describe("authorsPage", () => {
+  const ranked = Array.from({ length: 60 }, (_, i) => ({ owner: `b${i + 1}`, momentum: 600 - i }));
+
+  it("sends one page with ranks, the total and the top three", () => {
+    const p = authorsPage(ranked, 2, false, 25);
+    expect(p.total).toBe(60);
+    expect(p.pages).toBe(3);
+    expect(p.rows).toHaveLength(25);
+    expect(p.rows[0]).toMatchObject({ owner: "b26", rank: 26 });
+    expect(p.podium.map((a) => a.owner)).toEqual(["b1", "b2", "b3"]);
+    expect(p.yardstick).toBe(momentumYardstick(ranked.map((a) => a.momentum)));
+  });
+
+  it("lowest first flips the order but keeps each rank", () => {
+    const p = authorsPage(ranked, 1, true, 25);
+    expect(p.rows[0]).toMatchObject({ owner: "b60", rank: 60 });
+    expect(p.rows[24]).toMatchObject({ owner: "b36", rank: 36 });
+    expect(p.podium[0]?.owner).toBe("b1");
+  });
+
+  it("clamps a page past the end and handles an empty list", () => {
+    expect(authorsPage(ranked, 99, false, 25)).toMatchObject({ page: 3, offset: 50 });
+    expect(authorsPage(ranked, 3, false, 25).rows).toHaveLength(10);
+    expect(authorsPage([], 4, false, 25)).toMatchObject({ total: 0, page: 1, pages: 1, rows: [] });
   });
 });

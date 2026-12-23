@@ -85,33 +85,10 @@ function Flag({ ok, label, value }: { ok: boolean; label: string; value: string 
 const stamp = (iso: string) => `${iso.slice(0, 16).replace("T", " ")} UTC`;
 const pct = (n: number, total: number) => Math.round((n / Math.max(1, total)) * 100);
 
-/** The dossier's pages: the overview (/repo/<owner>/<name>) and one sub-page per section. */
-export const DOSSIER_TABS = [
-  ["signal", msg("Overview")],
-  ["trust", msg("Trust")],
-  ["people", msg("People & risk")],
-  ["code", msg("Code")],
-  ["rivals", msg("Rivals")],
-  ["community", msg("Community")],
-] as const;
-
-export type DossierTab = (typeof DOSSIER_TABS)[number][0];
+import { DOSSIER_TABS, dossierTo, type DossierTab } from "@/lib/dossier-tabs";
 
 /** Ids inside a section that old links point at (e.g. /repo/o/n#discussion), by the tab holding them. */
 const INNER: Record<string, DossierTab> = { discussion: "community", embeds: "code" };
-
-/** Router props for a link to one dossier page. */
-export function dossierTo(owner: string, name: string, tab: DossierTab, hash?: string) {
-  const props =
-    tab === "signal"
-      ? { to: "/repo/$owner/$name", params: { owner, name } }
-      : { to: "/repo/$owner/$name/$tab", params: { owner, name, tab } };
-  return (hash ? { ...props, hash } : props) as {
-    to: "/repo/$owner/$name/$tab";
-    params: { owner: string; name: string; tab: string };
-    hash?: string;
-  };
-}
 
 /** Old links such as /repo/o/n#trust pointed at a fold on one long page: forward them. */
 function useForwardOldAnchors(owner: string, name: string, tab: DossierTab) {

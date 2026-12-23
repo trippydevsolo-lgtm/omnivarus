@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-23",
+    title: msg("Speed pass"),
+    body: msg(
+      "Every page downloads about 44 KB less code: the dossier was sneaking into every page through its tab list. Builders now sends only the 25 builders on the page you're viewing instead of all of them. Status, the home page and Builders keep their slowest reads in a cache shared by our servers nearby, so most visits skip the database and Sentry round trips.",
+    ),
+  },
+  {
+    date: "2026-12-23",
     title: msg("Second polish pass, on the newest pages"),
     body: msg(
       "Call receipts and the Already called strip show exact star counts (1,892, not 1.9K), since a Call is graded on those numbers, and count down in calendar days, so a grade due on 28 Dec reads in 5 days all of 23 Dec. The Status page no longer says all systems normal while one of our jobs is running late, marks a 7- or 30-day uptime figure that rests on fewer days of checks, and judges Q-Day scans by whether any library is overdue for its weekly rescan, not by the hours since the last scan. Two Q-Day libraries that moved on GitHub, Tink and php-jwt, now point at their new homes so they get scanned. Smaller links on Call receipts, dossiers and the home page are easier to tap, and Weekly movers shows <0.1% instead of +0.0% for a tiny gain.",
