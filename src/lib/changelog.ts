@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-23",
+    title: msg("Mobile app safety on dossiers"),
+    body: msg(
+      "Repos with their own Android or iOS app have a new Mobile app safety panel on the People & risk tab. It reads the app's manifests, network security configs, Gradle files, Info.plist and entitlements, outside tests, examples and dependencies, and shows whether plain http is allowed, debug switches are on in release, app data can be backed up, other apps can open its screens or content providers without a permission, release builds are signed with the debug key, and which Android API level it targets. Counts only, as with every security finding: files and screens are not named. Nothing is built or run, it is read live and kept in memory for six hours, and it never changes a score or flags a repo. Repos without a mobile app show one line saying it doesn't apply.",
+    ),
+  },
+  {
+    date: "2026-12-23",
     title: msg("C and C++ memory safety on dossiers"),
     body: msg(
       "Repos with C or C++ code have a new C and C++ memory safety panel on the People & risk tab. It reads the repo's build files, GitHub workflows and an even sample of up to 40 of its own source files, outside tests and vendored code, and shows whether sanitizers, fuzzing, static analysis, compiler hardening options and strict warnings are set up, plus a count of gets, strcpy, strcat and sprintf calls per 1,000 lines. Counts only, as with every security finding: files and lines are not named. Nothing is compiled or run, it is read live and kept in memory for six hours, and it never changes a score or flags a repo. Repos without C or C++ show one line saying it doesn't apply.",

@@ -209,6 +209,13 @@ export const GLOSSARY = {
     ),
     anchor: "cpp-safety",
   },
+  mobileSafety: {
+    title: msg("Mobile app safety"),
+    body: msg(
+      "For repos with their own Android or iOS app. Read live when a dossier opens: Android manifests, network security configs and Gradle files, and iOS Info.plist and entitlements files, outside tests, examples and dependencies. It looks for plain http allowed, debug switches in release, backup settings, entry points other apps can open, release builds signed with the debug key and the Android target API level. Counts only: files and screens are not named. Missing evidence is not a vulnerability and a pattern is not a confirmed problem. It never changes a score or a flag.",
+    ),
+    anchor: "mobile-safety",
+  },
   buildIntegrity: {
     title: msg("CI/CD and build integrity"),
     body: msg(

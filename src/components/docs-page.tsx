@@ -768,6 +768,43 @@ const SECTIONS: {
     ],
   },
   {
+    id: "mobile-safety",
+    title: msg("Mobile app safety"),
+    body: [
+      msg(
+        "The People & risk part of a dossier has a Mobile app safety panel. It applies when a repo has its own AndroidManifest.xml, Info.plist or .entitlements file outside tests, examples, benchmarks, dependency folders (node_modules, Pods, Carthage, frameworks) and Android build variants other than src/main (debug, canary and similar); other repos show one line saying it doesn't apply, and nothing is opened. When it applies, Omnivarus uses the repo's file list (the same one the other file panels read) and opens, as text from raw.githubusercontent.com, up to 10 Android manifests, 5 network security configs, 12 Gradle files or version catalogs, 10 Info.plist files and 5 entitlements files, shallowest first. Nothing is built, installed or run. The answer is kept in memory for up to six hours and never saved in the database.",
+      ),
+      msg(
+        'Six checks. Plain http traffic: android:usesCleartextTraffic="true", a network security config whose base config permits cleartext, or NSAllowsArbitraryLoads in Info.plist is a pattern to review; cleartext allowed only for listed domains, or iOS exceptions for some domains, web content or media, reads Partly. Debug switches in release: android:debuggable="true" in a manifest or debuggable true in a Gradle release block is a pattern to review; a get-task-allow entitlement checked into the repo reads Partly. App data backup: allowBackup="false" or backup rules (dataExtractionRules or fullBackupContent) read Evidence found, allowBackup="true" with no rules reads Partly, and nothing set reads No evidence found, because Android allows backup by default. Open entry points: activities, services, receivers and providers with android:exported="true" and no permission, leaving out the launcher screen; any content provider is a pattern to review, other components read Partly. Release signed with the debug key: a Gradle release block using signingConfigs.debug is a pattern to review; one that names its own release key and falls back to the debug key only when that key is not set reads Partly. Android target API level: the highest number written in the manifests and Gradle files; 36 or higher reads Evidence found, 35 reads Partly, lower is a pattern to review, matching what Google Play has required for new apps and updates since 31 Aug 2026.',
+      ),
+      msg(
+        "A pattern is not a confirmed problem: http is often allowed only for a local development server, an exported screen may be a deliberate share or deep-link target, and the React Native template signs release builds with the debug key until the owner adds their own. No evidence found means Omnivarus didn't see the setting in the files it reads: it may come from a build plugin, a variable, a build flavor or the store build. Counts only: the panel never names files, screens or components. Owners can check the details with tools such as Android Lint, MobSF or the OWASP MASVS checklist.",
+      ),
+      msg(
+        "What it does not check: the built app (APK, AAB or IPA) and its merged manifest, code, libraries and permissions, components exported implicitly by an intent filter on older Android versions, settings held in variables or build flavors, Xcode build settings, iOS keychain and data protection classes, certificate pinning, and anything in tests, examples or dependencies. It is pattern matching on text, not a mobile security scanner, and it is not a security audit. The panel never changes momentum, Early Signal, Called it or the Q-Day score, and never flags or hides a repo.",
+      ),
+    ],
+    sources: [
+      { label: msg("OWASP MASVS"), url: "https://mas.owasp.org/MASVS/" },
+      {
+        label: msg("Android: network security configuration"),
+        url: "https://developer.android.com/privacy-and-security/security-config",
+      },
+      {
+        label: msg("Android: security checklist"),
+        url: "https://developer.android.com/privacy-and-security/security-tips",
+      },
+      {
+        label: msg("Google Play: target API level requirements"),
+        url: "https://support.google.com/googleplay/android-developer/answer/11926878",
+      },
+      {
+        label: msg("Apple: NSAppTransportSecurity"),
+        url: "https://developer.apple.com/documentation/bundleresources/information-property-list/nsapptransportsecurity",
+      },
+    ],
+  },
+  {
     id: "build-integrity",
     title: msg("CI/CD and build integrity"),
     body: [
