@@ -669,6 +669,39 @@ const SECTIONS: {
     ],
   },
   {
+    id: "dependency-safety",
+    title: msg("Dependency safety"),
+    body: [
+      msg(
+        "The People & risk part of a dossier has a Dependency safety panel. When the dossier opens, Omnivarus asks GitHub for the repo's dependency list (its SBOM, built by GitHub from manifest and lock files on the default branch) and reads the root package.json and setup.py as text. Exact versions, up to the first 1,000, are sent to OSV, the free open-source vulnerability database run by Google. Nothing is installed or run. The answer is kept in memory for up to six hours and never saved in the database.",
+      ),
+      msg(
+        "Four checks. Known vulnerabilities: how many exact versions have a published advisory in OSV. Known malicious packages: dependencies on OSV's malicious-packages list (MAL- entries). Install-time scripts: npm preinstall, install and postinstall scripts in the root package.json, or a custom install step (cmdclass) in setup.py; a script that downloads a file, contacts a web address, pipes into a shell, runs PowerShell or inline code, decodes hidden text or evaluates code is a pattern to review, and other scripts read Present, nothing risky seen. Lookalike names: the direct dependency names in the root package.json and requirements.txt (the names someone typed, not every package underneath), compared with a built-in list of about 300 widely used npm and PyPI packages; a name one letter, one swapped pair or one dash away is a pattern to review, a common way to trick people into installing the wrong package. Like every security finding on Omnivarus, the panel shows counts only: it never names the affected packages or quotes advisory text. Owners can see the details with GitHub's Dependabot alerts or OSV-Scanner.",
+      ),
+      msg(
+        "An advisory or pattern is something to look at, not a confirmed problem. GitHub's list includes lock files from examples, tests and tooling, so a vulnerable version may never ship; an advisory may not apply to how the code uses the package; and a lookalike may be a real, separate package. Not seen means none showed up in what Omnivarus reads, never that the dependencies are safe. Not checked means GitHub's dependency list or OSV wasn't available.",
+      ),
+      msg(
+        "What it does not check: version ranges without a lock file (only exact versions are sent), more than the first 1,000 exact versions, install scripts outside the root folder or inside dependencies, pyproject.toml build hooks, lookalikes among indirect dependencies or in pyproject.toml, scoped npm names (@scope/name), and ecosystems other than npm and PyPI for lookalikes. Omnivarus never opens or runs package code. A malicious package found here does not flag or hide the repo; the malware guard only does that from a full post-quantum scan. The panel never changes momentum, Early Signal, Called it or the Q-Day score, and it is not a security audit.",
+      ),
+    ],
+    sources: [
+      { label: msg("OSV: open source vulnerability database"), url: "https://osv.dev/" },
+      {
+        label: msg("OpenSSF malicious-packages list"),
+        url: "https://github.com/ossf/malicious-packages",
+      },
+      {
+        label: msg("npm: lifecycle scripts"),
+        url: "https://docs.npmjs.com/cli/v10/using-npm/scripts#life-cycle-scripts",
+      },
+      {
+        label: msg("GitHub: exporting a software bill of materials"),
+        url: "https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/exporting-a-software-bill-of-materials-for-your-repository",
+      },
+    ],
+  },
+  {
     id: "build-integrity",
     title: msg("CI/CD and build integrity"),
     body: [

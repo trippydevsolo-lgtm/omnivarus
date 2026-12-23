@@ -39,6 +39,7 @@ export const DOCS_TOPICS: { slug: DocsTopic; title: string; text: string; ids: s
       "moved-repos",
       "evidence-levels",
       "supply-chain",
+      "dependency-safety",
       "agent-security",
       "build-integrity",
       "secrets-hygiene",
