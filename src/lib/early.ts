@@ -254,6 +254,11 @@ export function repoGone(starsLater: number | null, checkedAt: string | null | u
 }
 
 /** How a call turned out: stars later against stars at the call. */
+/** Fewest stars that count as a hit: the grade rule in whole numbers, so float rounding can't move the line up a star. */
+export function targetStars(starsAtCall: number, needed: number): number {
+  return starsAtCall + Math.ceil((Math.round(needed * 100) * starsAtCall) / 100);
+}
+
 export function callOutcome(
   starsAtCall: number,
   starsLater: number | null,

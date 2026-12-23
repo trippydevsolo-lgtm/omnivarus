@@ -1,3 +1,4 @@
+import { targetStars } from "./early";
 // Weekly movers: the most stars gained in the last 7 days, from Omnivarus's own stored readings.
 // Pure and tested. Measured 7-day growth only (never an estimate); display only, never an input to any score.
 import { starsGained } from "@/lib/signals";
@@ -95,7 +96,7 @@ export function callMarker(
   return {
     t,
     stars: call.stars_at_call,
-    bar: Math.ceil(call.stars_at_call * (1 + hit7d)),
+    bar: targetStars(call.stars_at_call, hit7d),
     gradeAt: t + 7 * 86_400_000,
   };
 }
