@@ -188,6 +188,13 @@ export const GLOSSARY = {
     ),
     anchor: "supply-chain",
   },
+  dependencySafety: {
+    title: msg("Dependency safety"),
+    body: msg(
+      "Read live when a dossier opens: exact dependency versions from GitHub's dependency list are checked against the free OSV database for published advisories and known malicious packages, the root package.json and setup.py are read for code that runs at install time, and the direct npm and PyPI names there and in requirements.txt are compared with widely used ones to spot lookalikes. Counts only: affected packages are not named. Findings are things to look at, not confirmed problems. It never changes a score or a flag.",
+    ),
+    anchor: "dependency-safety",
+  },
   buildIntegrity: {
     title: msg("CI/CD and build integrity"),
     body: msg(

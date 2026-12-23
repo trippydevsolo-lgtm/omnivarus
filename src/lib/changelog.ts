@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-23",
+    title: msg("Dependency safety on every dossier"),
+    body: msg(
+      "The People & risk tab has a new Dependency safety panel. It checks the exact dependency versions in GitHub's dependency list against the free OSV database, up to 1,000 per repo, and counts those with a published advisory. It also counts dependencies on OSV's malicious-packages list, install-time scripts in the root package.json or setup.py that download, contact the web or run hidden code, and npm or PyPI names one letter or one dash away from a widely used package. Counts only, as with every security finding: affected packages are not named. Everything is read live and kept in memory for six hours. Findings are things to look at, not confirmed problems, and the panel never changes a score or flags a repo.",
+    ),
+  },
+  {
+    date: "2026-12-23",
     title: msg("Adding a new repo needs sign-in"),
     body: msg(
       "Opening a repository Omnivarus doesn't track used to look it up on GitHub and add it for anyone. Now a signed-out visitor sees a Not tracked yet page with Sign in to add, and only signed-in members can add it, up to 20 new repos an hour per account. This stops scripts from filling the catalogue with junk or spending our GitHub allowance. Every repo already tracked stays free to read without an account, and the post-quantum scanner already needed sign-in.",

@@ -13,6 +13,7 @@
 - [x] Repo dossier rebuilt from the original's data points (owner pasted the old dossier)
 
 ## Polish pass (14 Dec)
+
 - [x] Shared tiles, badges, tables, empty/loading states
 - [x] Landing: promise + search + featured blip in hero, long visual page, restrained colour, warming-up states
 - [x] Phone bottom tab bar, cards instead of tables, swipeable dossier sections; tablet two columns + filter drawer
@@ -22,6 +23,7 @@
 - [x] Owner tried signed in: posting, deleting and following work
 
 ## Polish round 2 (14 Dec)
+
 - [x] True black background and the old site's neon green
 - [x] Radar blips open a pop-up summary with Open full dossier, Compare, Scan, Watch and Previous/Next
 - [x] Info pop-ups for terms (momentum, estimates, signal labels, streak, integrity, anomaly radar, PQ score)
@@ -30,6 +32,7 @@
 - [x] Back-to-top button, visible keyboard focus ring, reduced-motion support
 
 ## Phase 1: predict breakouts (14 Dec)
+
 - [x] Look fixes: radar in the hero, quieter hero art, no empty trend lines
 - [x] Early Signal score with direction and confidence, warming up until 7 days of readings
 - [x] "Called it" track record page with 7- and 30-day outcomes
@@ -40,12 +43,14 @@
 - [ ] Owner to confirm the made-up thresholds: call at score 70 / confidence 60; hit = +10% in 7 days or +25% in 30; notable = 1,000 followers
 
 ## Round 4 (14 Dec)
+
 - [x] Hourly readings split into 8 quick scheduled slices; sweep is fallback only
 - [x] Compare: up to four repos, suggestions, reorder/remove, share link and image, verdicts, overlaid chart, dossier rows
 - [ ] Star-history backfill: blocked. GitHub's dated stargazer list answers 404 through the linked GitHub connection (REST and GraphQL), 401 without an account. Waiting on readings (first scores 21 Dec) unless the owner supplies a GitHub token that can read stargazers. Fork dates are readable but not backfilled (would not unlock the score alone).
 - [ ] Scheduled jobs not seen firing on their own (12:02 and 12:05 slices did not run, no server log lines); recheck after publishing
 
 ## Phase 2 (14 Dec)
+
 - [x] Security: discussions table no longer readable by everyone; public room feed without account ids
 - [x] Builder graph: profiles (hit rate, tracked stars, sectors, recent launches), rising builders, builder moves feeding Early Signal, interactive graph, follow builders (device + account)
 - [ ] Builder graph data fills as the hourly job reads commits (16 repos an hour) — needs the update published
@@ -53,6 +58,7 @@
 - [ ] Owner to confirm the hand-picked library list; averages are by language and category, not by the 23 radar sectors
 
 ## Round 6 (14 Dec)
+
 - Owner tested: posting, deleting and following work. Signed-out follows stay device-saved and move to the account on sign-in.
 - [x] Followers trending page (builders by follower growth)
 - [x] Landing and docs cover everything added (Early Signal, Called it, Compare, Builders, community, scanner, Q-Day)
@@ -62,23 +68,28 @@
 - [ ] Followers trending shows growth only after builders are read on a second day
 
 ## Round 8: landing review polish (15 Dec 2026)
+
 - Done: one live indicator, one-line slogan, stats above Loudest blip, quieter radar with List view and hotspot chooser, quiet trend line beside momentum, sectors trimmed to the busiest 8, phone trimming, "What is Omnivarus" section near the top.
 
 ## Round 9: guard and disclosure (16 Dec 2026)
+
 - [x] Phone dossier no longer scrolls sideways (swipe rows now contain their hidden labels)
 - [x] Called it hit rate strip on the home page ("First call possible 21 Dec" until calls exist)
 - [x] Disclosure rule written into the Method page and followed in code: scans store and show counts and grades only
 - [x] Malware guard: wording, file, activity and OSV malicious-package checks; flagged repos hidden from home, radar, sector tops, Called it, Early Signal; dossier banner; Report button; "Hide flagged repos" in the screener
+- [x] Dependency safety panel (23 Dec): OSV advisories and malicious packages for exact versions (first 1,000), install-time scripts in root package.json/setup.py, lookalike npm/PyPI names; counts only, read live, never scored
 - [ ] Credits ran out before the final check: the last typecheck entry and the three-size browser run after the screener checkbox was moved were not re-read; the warning banner has not been seen on a real flagged repo (none of the 1,975 tracked repos trips a wording check)
 - [ ] Not excluded yet: flagged repos in builder pages, sector counts and compare suggestions; reports have no review screen (they sit in the backend)
 - [ ] Owner to confirm the made-up guard numbers: 50 stars a day, account under 30 days, 3 or fewer commits, near-empty = 8 top-level entries or fewer
 
 ## Round 10: roadmap page (17 Dec 2026)
+
 - [x] Public Roadmap page (main phases with statuses, future ideas, community requests), linked in nav, footer and search
 - [x] Community requests: automatic rule-based check, upvotes, admin review and decision log (admin-only by access rules)
 - [x] Landing label counts cover every tracked repo and refresh each minute
 
 ## 19 Dec build
+
 - [x] A. Screener: "Watched by N", top-signal chips, Vote menu, Most watched sort, desktop Sort menu
 - [x] B. Phone speed pass on the home page (changes made; phone Lighthouse on the published site can only be re-measured after the next publish)
 - [x] C. Formatting cleanup: lint reports 0 errors (generated database types file is excluded from lint)
@@ -88,10 +99,12 @@
 - [ ] At 240px wide one small number still pokes 6px past the edge on the landing page
 
 ## Search setup (19 Dec)
+
 - [x] SEO fixes: fuller Screener and Compare headings, repository analytics explainer page, sitemap on the public address
 - [x] Google Search Console: published site verified and sitemap submitted
 
 ## LCP pass (19 Dec)
+
 - [x] Measure real visitors' p75 and identify the opening image and initial-data dependency chain
 - [x] Preload the opening image; combine home trend-line reads; cache completed results only
 - [x] Build/typecheck passed; 266 tests passed; lint 0 errors (14 existing warnings); full landing and Screener fit at 390/820/1280/1920 with reduced-motion checked

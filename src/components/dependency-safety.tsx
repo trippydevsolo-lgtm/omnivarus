@@ -1,0 +1,110 @@
+import { useQuery } from "@tanstack/react-query";
+import { AlertTriangle, Check, Minus, X } from "lucide-react";
+
+import { NoEvidenceNote, Panel, StateBox, Tile, TileGrid } from "@/components/kit";
+import type { DepCheck } from "@/lib/depsec";
+import { getDependencySafety } from "@/lib/depsec.functions";
+
+import { useT } from "@/i18n";
+const ICON = { good: Check, partial: Minus, review: AlertTriangle, none: X, na: Minus } as const;
+
+function Row({ c }: { c: DepCheck }) {
+  const tr = useT();
+  const Icon = ICON[c.state];
+  return (
+    <li className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 bg-background p-3">
+      <Icon
+        className={`mt-0.5 size-4 ${c.state === "good" ? "text-signal" : c.state === "review" ? "text-warn" : "text-muted-foreground"}`}
+        aria-hidden="true"
+      />
+      <span className="min-w-0">
+        <span className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <span className="label-mono text-foreground">{tr(c.label)}</span>
+          <span
+            className={`label-mono ${c.state === "review" ? "text-warn" : "text-muted-foreground"}`}
+          >
+            {tr(c.word)}
+          </span>
+        </span>
+        <span className="mt-1 block text-xs text-muted-foreground">{tr(c.what)}</span>
+        <span className="label-mono mt-1 block break-words text-foreground/80">{tr(c.detail)}</span>
+      </span>
+    </li>
+  );
+}
+
+/** Dossier panel: OSV advisories and malicious packages, install scripts and lookalike names. */
+export function DependencySafetyPanel({ owner, name }: { owner: string; name: string }) {
+  const tr = useT();
+  const { data, isPending, refetch } = useQuery({
+    queryKey: ["depsec", `${owner}/${name}`.toLowerCase()],
+    queryFn: () => getDependencySafety({ data: { owner, name } }),
+    staleTime: 60 * 60 * 1000,
+    retry: 1,
+  });
+  return (
+    <Panel
+      title={tr("Dependency safety")}
+      info="dependencySafety"
+      docs="dependency-safety"
+      docsLabel={tr("How this works / what it doesn't check")}
+      note={tr(
+        "Read live from GitHub's dependency list, the root package.json and setup.py, and the free OSV database. Nothing is installed or run. Never changes any Omnivarus score or flag.",
+      )}
+    >
+      {isPending ? (
+        <StateBox kind="loading">{tr("Reading dependencies…")}</StateBox>
+      ) : !data || data.status === "error" ? (
+        <StateBox kind="error" onRetry={() => void refetch()}>
+          {tr("Couldn't read this repo from GitHub just now.")}
+        </StateBox>
+      ) : (
+        <>
+          {data.listed !== null ? (
+            <TileGrid className="grid-cols-2">
+              <Tile label={tr("Dependencies listed")} value={data.listed.toLocaleString("en")} />
+              <Tile
+                label={tr("Exact versions checked")}
+                value={data.checked.toLocaleString("en")}
+                hint={
+                  data.pinned > data.checked
+                    ? tr("first {checked} of {pinned}", {
+                        checked: data.checked.toLocaleString("en"),
+                        pinned: data.pinned.toLocaleString("en"),
+                      })
+                    : undefined
+                }
+              />
+            </TileGrid>
+          ) : null}
+          <ul
+            className={`${data.listed !== null ? "mt-4 " : ""}divide-y divide-border border border-border`}
+          >
+            {data.checks.map((c) => (
+              <Row key={c.id} c={c} />
+            ))}
+          </ul>
+          {data.checks.some((c) => c.state === "review") ? (
+            <NoEvidenceNote>
+              {tr(
+                "An advisory or pattern here is something to look at, not a confirmed problem: the version may only be used in tests or examples, the advisory may not apply to how it is used, and a lookalike name may be a real, separate package.",
+              )}
+            </NoEvidenceNote>
+          ) : null}
+          <p className="mt-3 text-xs text-muted-foreground">
+            {tr(
+              "Counts only: which packages are affected stays off public pages, as with every Omnivarus security finding. Owners can see the details with GitHub's Dependabot alerts or OSV-Scanner.",
+            )}
+          </p>
+          {data.checks.some((c) => c.state === "good") ? (
+            <p className="mt-3 text-xs text-muted-foreground">
+              {tr(
+                "Not seen means none showed up in what Omnivarus reads. It doesn't mean the dependencies are safe.",
+              )}
+            </p>
+          ) : null}
+        </>
+      )}
+    </Panel>
+  );
+}

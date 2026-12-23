@@ -39,6 +39,7 @@ import { PageTabs } from "@/components/page-tabs";
 import { hashId } from "@/lib/fold";
 import { AgentSecurityPanel } from "@/components/agent-security";
 import { BuildIntegrityPanel, SecretsHygienePanel } from "@/components/build-security";
+import { DependencySafetyPanel } from "@/components/dependency-safety";
 import { IdentityPasskeysPanel } from "@/components/identity-passkeys";
 import { SupplyChainPanel } from "@/components/supply-chain";
 import { TranslateControl } from "@/components/translate-control";
@@ -1112,6 +1113,7 @@ export function Dossier({
           </Panel>
 
           <SupplyChainPanel owner={repo.owner} name={repo.name} />
+          <DependencySafetyPanel owner={repo.owner} name={repo.name} />
           <BuildIntegrityPanel owner={repo.owner} name={repo.name} />
           <SecretsHygienePanel owner={repo.owner} name={repo.name} />
           <AgentSecurityPanel owner={repo.owner} name={repo.name} />
