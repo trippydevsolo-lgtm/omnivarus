@@ -6,7 +6,7 @@ import { msg } from "@/i18n/messages";
 import { pqGrade } from "@/lib/pq";
 import { classifySignal, formatCompact, formatVelocity, hasGrowthEvidence } from "@/lib/signals";
 
-export const BADGE_METRICS = ["momentum", "growth", "signal", "qday"] as const;
+export const BADGE_METRICS = ["momentum", "growth", "signal", "qday", "featured"] as const;
 export type BadgeMetric = (typeof BADGE_METRICS)[number];
 
 export const BADGE_LABELS: Record<BadgeMetric, string> = {
@@ -14,6 +14,7 @@ export const BADGE_LABELS: Record<BadgeMetric, string> = {
   growth: msg("7-day star growth"),
   signal: msg("Signal"),
   qday: msg("Q-Day readiness"),
+  featured: msg("Featured"),
 };
 
 export type EmbedRepo = {
@@ -71,6 +72,14 @@ export function badgeValue(
         text: SIGNAL_WORDS[s],
         tone: s === "COOLING" ? "warn" : s === "STEADY" ? "muted" : "good",
       };
+    }
+    case "featured": {
+      // Earned, never bought or granted: a Call on the public record, or a measured Breakout now.
+      // A Call stays (it is dated and graded in public); Breakout drops when the growth does.
+      if (repo.call) return { text: `called #${repo.call.n}`, tone: "good" };
+      return classifySignal(repo) === "BREAKOUT"
+        ? { text: "breakout", tone: "good" }
+        : { text: "tracked", tone: "muted" };
     }
     case "qday":
       if (repo.pq === undefined) return { text: "not scanned", tone: "muted" };

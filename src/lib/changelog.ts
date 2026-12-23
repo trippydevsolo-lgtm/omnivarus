@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-23",
+    title: msg("Get your badge page and a Featured badge"),
+    body: msg(
+      "omnivarus.dev/badge finds the README badge for any tracked repo: paste owner/name or a GitHub link, pick what it shows and copy one line of markdown. A new Featured badge (?metric=featured) is earned, never bought or granted: it reads called #n for a repo with a Call on the public record, hit or miss, or breakout while its measured growth alone reaches Breakout, and tracked otherwise. The page lists every repo that has earned it right now. Stored readings only; flagged and adult-content repos are left out, and community boosts never count. The note on dossiers for repos with no sector now reads in normal case.",
+    ),
+  },
+  {
+    date: "2026-12-23",
     title: msg("Coverage label for each sector"),
     body: msg(
       "The People & risk tab now opens with Coverage for this sector: Deeper checks, Standard checks or Basic checks for the repo's sector, what goes deeper there, and what Omnivarus doesn't check for it, such as smart contracts for Web3 or pickled model files for LLMs. 10 sectors have deeper checks, 10 standard and 3 basic. The label describes Omnivarus's checks, not the repo: it is the same for every repo in a sector, never changes a score or flags a repo, and a deeper label doesn't mean a repo is safer.",
