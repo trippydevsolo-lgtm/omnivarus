@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-23",
+    title: msg("C and C++ memory safety on dossiers"),
+    body: msg(
+      "Repos with C or C++ code have a new C and C++ memory safety panel on the People & risk tab. It reads the repo's build files, GitHub workflows and an even sample of up to 40 of its own source files, outside tests and vendored code, and shows whether sanitizers, fuzzing, static analysis, compiler hardening options and strict warnings are set up, plus a count of gets, strcpy, strcat and sprintf calls per 1,000 lines. Counts only, as with every security finding: files and lines are not named. Nothing is compiled or run, it is read live and kept in memory for six hours, and it never changes a score or flags a repo. Repos without C or C++ show one line saying it doesn't apply.",
+    ),
+  },
+  {
+    date: "2026-12-23",
     title: msg("Container and infrastructure checks on every dossier"),
     body: msg(
       "The People & risk tab has a new Containers and infrastructure panel. It reads a repo's Dockerfiles, Compose files, Kubernetes workloads and Terraform, outside tests and examples, and counts common risky patterns: base images on latest, containers running as root, downloads piped into a shell, privileged containers or a mounted Docker socket, firewall rules open to the whole internet, public databases or storage, encryption switched off, and secrets typed into the files. Counts only, as with every security finding: files and lines are not named. Nothing is built or run, it is read live and kept in memory for six hours, and it never changes a score or flags a repo.",
