@@ -1,4 +1,5 @@
 import { publicDb } from "./radar.server";
+import { mark } from "./server-timing";
 import { sharedGet } from "./shared-cache";
 import { readGithubRateLimit } from "./rate-limit.server";
 import {
@@ -107,7 +108,10 @@ async function ownParts(now: Date): Promise<Component[]> {
  * shows our own jobs.
  */
 export async function loadStatus(): Promise<StatusView> {
-  if (cache && Date.now() - cache.at < STATUS_CACHE_MS) return cache.view;
+  if (cache && Date.now() - cache.at < STATUS_CACHE_MS) {
+    mark("mem", 0, "status");
+    return cache.view;
+  }
   // Shared by every server instance nearby, so most visitors skip the Sentry round trips.
   return sharedGet("status:v1", STATUS_CACHE_MS, buildStatus);
 }
