@@ -113,7 +113,7 @@ export function SweepFinds({
                   {tr("Repo created")}
                 </th>
                 <th scope="col" className={T.thNum}>
-                  {tr("Stars")}
+                  {tr("Stars, found → now")}
                 </th>
                 <th scope="col" className={cn(T.thNum, "hidden sm:table-cell")}>
                   {tr("Early Signal")}
@@ -156,7 +156,14 @@ export function SweepFinds({
                   >
                     {r.repo_created_at ? dayOnly(r.repo_created_at) : "—"}
                   </td>
-                  <td className={T.tdNum}>{formatCompact(r.stars)}</td>
+                  <td className={cn(T.tdNum, "whitespace-nowrap")}>
+                    {r.found_stars !== null ? (
+                      <span className="text-muted-foreground">
+                        {formatCompact(r.found_stars)} →{" "}
+                      </span>
+                    ) : null}
+                    {formatCompact(r.stars)}
+                  </td>
                   <td className={cn(T.tdNum, "hidden sm:table-cell")}>
                     {r.early_score === null ? (
                       <span className="text-muted-foreground">{tr("warming up")}</span>

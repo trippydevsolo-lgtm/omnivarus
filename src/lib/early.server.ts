@@ -12,6 +12,7 @@ import {
   type Ext,
 } from "./early";
 import { builderMove } from "./builders";
+import { firstReading } from "./found-at";
 import { isRealLogin } from "./people";
 import { runQday } from "./qday.server";
 import {
@@ -802,10 +803,32 @@ export async function loadSweepFinds(input: { page: number }) {
     );
   if (rows.error) throw new Error("Sweep finds unavailable");
   const byId = new Map((rows.data ?? []).map((r) => [r.id, r]));
+  // Oldest star reading per repo on this page, for "found at X stars" (display only).
+  const oldest = await Promise.all(
+    slice.map((f) =>
+      db
+        .from("repo_snapshots")
+        .select("taken_at, stars")
+        .eq("repo_id", f.id)
+        .order("taken_at", { ascending: true })
+        .limit(1)
+        .maybeSingle()
+        .then((r) => [f.id, r.data] as const),
+    ),
+  );
+  const first = new Map(oldest.map(([id, r]) => [id, firstReading(r)]));
   return {
     rows: slice.flatMap((f) => {
       const r = byId.get(f.id);
-      return r ? [{ ...r, found_at: f.t > 0 ? new Date(f.t).toISOString() : null }] : [];
+      return r
+        ? [
+            {
+              ...r,
+              found_at: f.t > 0 ? new Date(f.t).toISOString() : null,
+              found_stars: first.get(f.id)?.stars ?? null,
+            },
+          ]
+        : [];
     }),
     total,
     page,

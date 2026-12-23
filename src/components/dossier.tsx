@@ -53,6 +53,7 @@ import {
   trendingStreak,
 } from "@/lib/dossier";
 import { earlyView, whyRising, type Facts, type Parts } from "@/lib/early";
+import { firstReading, sourceLabel } from "@/lib/found-at";
 import { pqGrade } from "@/lib/pq";
 import {
   builderRatio,
@@ -465,6 +466,7 @@ export function Dossier({
             {tr("Last reading")} {stamp(repo.fetched_at)}{" "}
             {tr("· kept on file if GitHub is unreachable")}
           </p>
+          <FoundLine repo={repo} />
           {repo.formerNames.length > 0 ? (
             <p className="mt-2 text-sm text-muted-foreground">
               {tr("Moved on GitHub. Formerly")}{" "}
@@ -1349,5 +1351,30 @@ export function Dossier({
         </div>
       </Group>
     </div>
+  );
+}
+
+/** "Found at X stars · now Y", from our own first reading, and where the repo came from. */
+function FoundLine({
+  repo,
+}: {
+  repo: {
+    stars: number;
+    found_by?: string | null;
+    snapshots: { taken_at: string; stars: number }[];
+  };
+}) {
+  const tr = useT();
+  const first = firstReading(repo.snapshots[0]);
+  return (
+    <p className="label-mono mt-2 text-muted-foreground">
+      {first ? (
+        <>
+          {tr("Found at")} {formatCompact(first.stars)} ★ {tr("on")} {first.at.slice(0, 10)} ·{" "}
+          {tr("now")} {formatCompact(repo.stars)} ·{" "}
+        </>
+      ) : null}
+      {tr("Source:")} {tr(sourceLabel(repo.found_by))}
+    </p>
   );
 }

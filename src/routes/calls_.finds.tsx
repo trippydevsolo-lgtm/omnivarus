@@ -101,7 +101,7 @@ function Finds() {
         </div>
         <p className="mt-3 text-xs text-muted-foreground">
           {tr(
-            "The found time is accurate to the hourly reading. Repos that are later flagged, made private or deleted drop out of the list.",
+            "The found time is accurate to the hourly reading. Found stars are the first star reading on file. Star readings are kept for 30 days, so a find older than that shows only today's stars. Repos that are later flagged, made private or deleted drop out of the list.",
           )}
         </p>
       </section>
