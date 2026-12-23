@@ -61,7 +61,8 @@ export async function readScan(owner: string, name: string) {
 }
 
 export async function runScan(owner: string, name: string): Promise<ScanOutcome> {
-  const repo = await loadRepo(owner, name);
+  // Only reached through startScan, which requires sign-in, so a new name may be added.
+  const repo = await loadRepo(owner, name, { addUnknown: true });
   if (!repo) return { status: "not_found" };
   const existing = await readScan(repo.owner, repo.name);
   if (existing && Date.now() - new Date(existing.scannedAt).getTime() < RESCAN_AFTER_MS) {

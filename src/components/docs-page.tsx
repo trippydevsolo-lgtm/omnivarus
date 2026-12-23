@@ -68,7 +68,7 @@ const SECTIONS: {
         "A repository found outside the sector sweeps is placed in a sector by its topics first, then by its language when that language has one clear home (C++ to Systems, Swift and Kotlin to Mobile, HTML and CSS to Frontend, Shell to DevOps). JavaScript, Java and C# repositories with no matching topic stay Uncatalogued rather than being guessed.",
       ),
       msg(
-        "This is a broad discovery catalogue, not every repository on GitHub. Any other public repository is fetched on demand when you open or compare it. Stored data stays available if GitHub is slow or unreachable.",
+        "This is a broad discovery catalogue, not every repository on GitHub. Signed-in members can add any other public repository by opening its dossier and pressing Add; signed-out visitors see a Sign in to add page instead. Each account can add up to 20 new repos an hour. Stored data stays available if GitHub is slow or unreachable.",
       ),
       msg(
         "The home page reuses a completed public catalogue result for up to 90 seconds between visits. Its trend lines are loaded together, and the opening image is preloaded. These loading optimisations do not change rankings, signals or reading times, and do not guarantee a particular load time on every connection.",

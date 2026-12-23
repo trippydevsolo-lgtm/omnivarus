@@ -1,12 +1,13 @@
-import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 
 import { Dossier } from "@/components/dossier";
 import { RouteError } from "@/components/route-states";
+import { UntrackedRepo } from "@/components/untracked-repo";
 import { formatCompact } from "@/lib/signals";
 import { shareImage } from "@/lib/feeds";
 import { repoQuery } from "@/lib/radar.queries";
 
-import { msg, useT } from "@/i18n";
+import { msg } from "@/i18n";
 
 export const Route = createFileRoute("/repo/$owner/$name")({
   loader: async ({ context, params }) => {
@@ -55,27 +56,8 @@ export const Route = createFileRoute("/repo/$owner/$name")({
 });
 
 function NotFound() {
-  const tr = useT();
   const { owner, name } = Route.useParams();
-  return (
-    <div className="mx-auto max-w-3xl px-6 py-24">
-      <p className="label-mono text-hot">{tr("No contact")}</p>
-      <h1 className="mt-2 break-words font-display text-3xl font-bold">
-        {owner}/{name}
-      </h1>
-      <p className="mt-4 text-muted-foreground">
-        {tr(
-          "This repository isn't in the catalogue and GitHub didn't return it. It may be private, renamed or misspelled.",
-        )}
-      </p>
-      <Link
-        to="/screener"
-        className="label-mono mt-6 inline-block border border-signal px-4 py-2 text-signal"
-      >
-        {tr("Back to screener")}
-      </Link>
-    </div>
-  );
+  return <UntrackedRepo owner={owner} name={name} />;
 }
 
 function RepoPage() {

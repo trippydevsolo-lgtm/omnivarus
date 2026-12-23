@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-23",
+    title: msg("Adding a new repo needs sign-in"),
+    body: msg(
+      "Opening a repository Omnivarus doesn't track used to look it up on GitHub and add it for anyone. Now a signed-out visitor sees a Not tracked yet page with Sign in to add, and only signed-in members can add it, up to 20 new repos an hour per account. This stops scripts from filling the catalogue with junk or spending our GitHub allowance. Every repo already tracked stays free to read without an account, and the post-quantum scanner already needed sign-in.",
+    ),
+  },
+  {
+    date: "2026-12-23",
     title: msg("Found at X stars, and where a repo came from"),
     body: msg(
       "Dossiers now show the stars a repo had at Omnivarus's first reading next to today's count, and where it came from: the daily discovery sweep, or a sector sweep or a visitor's search (those two share one record, so we don't split them). Sweep finds shows found stars → now for each find. Star readings are kept for 30 days, so once a repo's first reading is older than that the found count is left out rather than replaced with a later one. Display only: none of it feeds a score.",

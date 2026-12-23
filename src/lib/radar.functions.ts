@@ -1,6 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import { CALLS_CACHE_MS, NotCached, pageCache } from "./memo-cache";
 import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { createAddLimit } from "./add-limit";
 
 import { hitRecord } from "./early";
 import { loadCall, loadCallBoard, loadSweepFinds, loadCalls, runSignals } from "./early.server";
@@ -250,6 +252,25 @@ export const getRepo = createServerFn({ method: "GET" })
       loadRepo(data.owner, data.name),
     ),
   );
+
+const allowAdd = createAddLimit();
+
+/**
+ * Adds a public repository Omnivarus doesn't track yet: looks it up on GitHub, stores it and
+ * returns its current name. Signed-in only, and rate limited per account.
+ */
+export const addRepo = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d) => repoInput.parse(d))
+  .handler(async ({ data, context }) => {
+    if (!allowAdd(context.userId)) return { status: "limited" as const };
+    const repo = await loadRepo(data.owner, data.name, { addUnknown: true });
+    if (!repo) return { status: "not_found" as const };
+    // The page cache may still hold "not on file" for this name, or the old name.
+    for (const n of [`${data.owner}/${data.name}`, repo.full_name])
+      pageCache.forget(`repo:${n.toLowerCase()}`);
+    return { status: "added" as const, owner: repo.owner, name: repo.name };
+  });
 
 export const getReposByNames = createServerFn({ method: "GET" })
   .inputValidator((d) => z.object({ names: z.array(z.string().max(210)).max(60) }).parse(d))

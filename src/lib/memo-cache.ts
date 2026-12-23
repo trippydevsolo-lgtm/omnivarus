@@ -40,7 +40,12 @@ export function createMemoCache(opts: { ttlMs: number; max: number; now?: () => 
     return p;
   }
 
-  return { get, stats, size: () => store.size, clear: () => store.clear() };
+  /** Forget one answer, e.g. after a repo was added, so the next read sees it. */
+  const forget = (key: string) => {
+    store.delete(key);
+  };
+
+  return { get, forget, stats, size: () => store.size, clear: () => store.clear() };
 }
 
 /** Public API answers: 2 minutes. Readings change at most every few minutes. */
