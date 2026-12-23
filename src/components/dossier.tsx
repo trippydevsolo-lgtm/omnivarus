@@ -1108,7 +1108,12 @@ export function Dossier({
             </Link>
           </Panel>
 
-          <PeopleSafetyPanels owner={repo.owner} name={repo.name} full={repo.full_name} />
+          <PeopleSafetyPanels
+            owner={repo.owner}
+            name={repo.name}
+            full={repo.full_name}
+            sector={repo.sector ?? null}
+          />
         </SwipeRow>
       </Group>
 

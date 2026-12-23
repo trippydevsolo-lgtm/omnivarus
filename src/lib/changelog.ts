@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-23",
+    title: msg("Coverage label for each sector"),
+    body: msg(
+      "The People & risk tab now opens with Coverage for this sector: Deeper checks, Standard checks or Basic checks for the repo's sector, what goes deeper there, and what Omnivarus doesn't check for it, such as smart contracts for Web3 or pickled model files for LLMs. 10 sectors have deeper checks, 10 standard and 3 basic. The label describes Omnivarus's checks, not the repo: it is the same for every repo in a sector, never changes a score or flags a repo, and a deeper label doesn't mean a repo is safer.",
+    ),
+  },
+  {
+    date: "2026-12-23",
     title: msg("Dossiers now adapt to the repo"),
     body: msg(
       "The People & risk tab now puts the safety panels that match a repo first. A new Built for this repo block lists what was found in the repo's own files and dependency list (for example Dockerfiles, C and C++ sources, an Android manifest, an MCP SDK or a sign-in library) and links to each matching panel. Supply chain, build integrity and secrets still show for every repo. Panels that don't apply are grouped under one closed line with what each looked for, and only load when opened. Crypto libraries link to Q-Day readiness. Library families only, never package names or file paths; nothing is saved, and it never changes a score or flags a repo. Not found doesn't mean safe.",

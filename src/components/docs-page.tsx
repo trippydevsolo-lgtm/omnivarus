@@ -783,6 +783,27 @@ const SECTIONS: {
     ],
   },
   {
+    id: "sector-coverage",
+    title: msg("Coverage by sector"),
+    body: [
+      msg(
+        "The People & risk tab opens with a Coverage for this sector block: one of three labels for the repo's sector, what goes deeper there, and the sector's main risks that no Omnivarus check reads. Deeper checks means at least one panel is built for the sector's main risk. Standard checks means the checks every repo gets fit the sector, but nothing goes deeper yet. Basic checks means the sector's main risk is something Omnivarus doesn't check yet. Every repo gets malware and adult-content flags, OpenSSF Scorecard, CI/CD and build integrity, secrets hygiene and dependency advisories from OSV, whatever its label.",
+      ),
+      msg(
+        "Deeper checks (10): AI & Agents (AI and agent security), Python (install scripts in setup.py and PyPI lookalike names), TypeScript (npm install scripts and lookalike names), Cloud & Infra, DevOps and Self-hosted (Containers and infrastructure), Mobile (Mobile app safety), Systems (C and C++ memory safety), Supply Chain (the checks every repo gets are this sector's own subject) and Identity & Crypto (Identity and passkeys, and Q-Day readiness).",
+      ),
+      msg(
+        "Standard checks (10): DevTools, Frameworks, Rust, Go, Cybersecurity, Databases, Frontend, GameDev, Creative Coding and AppSec & Scanners. Some of these pick up a deeper panel when the repo's own files match, such as C and C++ memory safety for a C++ game engine or Containers and infrastructure for a database that ships Compose files, but none of those panels is built for the sector's main risk.",
+      ),
+      msg(
+        "Basic checks (3): Web3, because Omnivarus does no smart-contract audits; LLMs, because model weight files and training data are not read; and Data & Analytics, because notebooks, pickled models and data files that can run code when loaded are not read. A repo pulled in on demand that has no sector yet shows no label.",
+      ),
+      msg(
+        "The labels are written by hand from what each panel reads, and each sector names what it doesn't check. A deeper panel still only shows when the repo's own files match it, so a label says what Omnivarus can look at for repos like this one, not what it found in this one. The label is the same for every repo in a sector, nothing is saved, and it never changes momentum, Early Signal, Called it or the Q-Day score, or flags or hides a repo. It is not a security audit, and a deeper label does not mean a repo is safer.",
+      ),
+    ],
+  },
+  {
     id: "mobile-safety",
     title: msg("Mobile app safety"),
     body: [
