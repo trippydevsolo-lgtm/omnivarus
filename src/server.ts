@@ -2,6 +2,7 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { withSecurityHeaders } from "./lib/security-headers";
 import { flushReports, reportError } from "./lib/sentry";
 
 type ServerEntry = {
@@ -70,7 +71,7 @@ function varyHtmlOnCookie(response: Response): Response {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
-      return await handle(request, env, ctx);
+      return withSecurityHeaders(await handle(request, env, ctx));
     } finally {
       // Error reports finish after the response is sent, without delaying it.
       (ctx as { waitUntil?: (p: Promise<unknown>) => void } | undefined)?.waitUntil?.(
