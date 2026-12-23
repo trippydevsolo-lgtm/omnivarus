@@ -1,6 +1,6 @@
 {
   "manifestVersion": 1,
-  "sdkVersion": "1.1.0",
+  "sdkVersion": "1.2.0",
   "workflowId": "calls-ledger",
   "description": "Publishes a daily fingerprint of every Call to a public GitHub branch, so anyone can check that Calls were not edited afterwards.",
   "workflowVersion": "v1",
