@@ -1,9 +1,10 @@
 /**
- * Rebuilds the saved Status, Homepage and Builders answers in `page_snapshots`. Run by the
+ * Rebuilds the saved Status, Homepage, Builders and Builder graph answers in `page_snapshots`. Run by the
  * hourly tick after its job, so visitors read fresh saved rows instead of waiting on Sentry or
  * a full read of the repos table. Each part is independent: one failing never stops the others,
  * and a failed build never overwrites the last good row. Never throws.
  */
+import { buildGraph, GRAPH_SNAPSHOT_KEY } from "./builders.server";
 import { writeSnapshot } from "./page-snapshots.server";
 import {
   authorsSnapshotKey,
@@ -18,6 +19,7 @@ export async function refreshSnapshots(): Promise<Record<string, "ok" | "failed"
     [STATUS_SNAPSHOT_KEY, buildStatus],
     [OVERVIEW_SNAPSHOT_KEY, loadOverview],
     [authorsSnapshotKey(false), () => readAllAuthors(false)],
+    [GRAPH_SNAPSHOT_KEY, buildGraph],
   ];
   const settled = await Promise.allSettled(
     parts.map(async ([key, build]) => writeSnapshot(key, await build())),

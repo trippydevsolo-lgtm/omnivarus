@@ -60,3 +60,54 @@ describe("Builders lists use the Screener's exclusions", () => {
     expect(latestFunction("follow_totals")).toContain("public.repos_listed");
   });
 });
+
+describe("builder graph leaves out tool accounts", () => {
+  it("knows AI co-author tags, GitHub's web account and bots", async () => {
+    const { isToolAccount } = await import("@/lib/builders");
+    for (const l of [
+      "claude",
+      "Claude",
+      "web-flow",
+      "dependabot[bot]",
+      "copilot-swe-agent",
+      "lovable-dev[bot]",
+    ])
+      expect(isToolAccount(l)).toBe(true);
+    for (const l of ["rudycelekli", "thdxr", "claudeville", "botanist"])
+      expect(isToolAccount(l)).toBe(false);
+  });
+
+  it("drops their links and any repo left with nobody, and lists who was left out", async () => {
+    const { peopleOnly } = await import("@/lib/builders");
+    const g = peopleOnly(
+      {
+        builders: [
+          { login: "claude", repos: 2, commits: 9, followers: null },
+          { login: "ana", repos: 1, commits: 3, followers: 5 },
+        ],
+        repos: [{ id: 1 }, { id: 2 }],
+        links: [
+          { login: "claude", repo_id: 1, commits: 5 },
+          { login: "claude", repo_id: 2, commits: 4 },
+          { login: "ana", repo_id: 1, commits: 3 },
+        ],
+      },
+      45,
+    );
+    expect(g.builders.map((b) => b.login)).toEqual(["ana"]);
+    expect(g.repos.map((r) => r.id)).toEqual([1]);
+    expect(g.links).toHaveLength(1);
+    expect(g.left_out).toEqual(["claude"]);
+  });
+
+  it("keeps at most the given number of people", async () => {
+    const { peopleOnly } = await import("@/lib/builders");
+    const builders = Array.from({ length: 60 }, (_, i) => ({
+      login: `u${i}`,
+      repos: 1,
+      commits: 1,
+      followers: null,
+    }));
+    expect(peopleOnly({ builders, repos: [], links: [] }, 45).builders).toHaveLength(45);
+  });
+});

@@ -85,7 +85,9 @@ export function layoutGraph(
     const j = index.get(b);
     if (i !== undefined && j !== undefined && i !== j) edges.push([i, j]);
   }
-  const k = Math.sqrt((w * h) / Math.max(n, 1)) * 0.75;
+  // Bigger graphs get a shorter ideal edge, so leaf repos settle near their builder instead of piling on the frame.
+  const k =
+    Math.sqrt((w * h) / Math.max(n, 1)) * 0.75 * Math.min(1, (120 / Math.max(n, 1)) ** 0.75);
   for (let s = 0; s < steps; s += 1) {
     const limit = (1 - s / steps) * k * 0.5 + 0.5;
     const d = pos.map(() => ({ x: 0, y: 0 }));
@@ -123,9 +125,77 @@ export function layoutGraph(
   return new Map(ids.map((id, i) => [id, { x: Math.round(pos[i]!.x), y: Math.round(pos[i]!.y) }]));
 }
 
+/**
+ * Accounts that show up in commit data but aren't people building the repo: AI co-author tags
+ * (a "Co-authored-by: Claude" line makes "claude" look like the busiest builder on the site),
+ * GitHub's own web-commit account, and bots. The graph leaves them out and says how many.
+ */
+const TOOL_ACCOUNTS = new Set([
+  "claude",
+  "claude-code",
+  "anthropic-claude",
+  "copilot",
+  "copilot-swe-agent",
+  "github-copilot",
+  "web-flow",
+  "github-actions",
+  "dependabot",
+  "renovate",
+  "cursoragent",
+  "cursor-agent",
+  "codex",
+  "chatgpt-codex-connector",
+  "openai-codex",
+  "devin-ai-integration",
+  "gemini-code-assist",
+  "google-labs-jules",
+  "jules",
+  "coderabbitai",
+  "sweep-ai",
+  "openhands",
+  "openhands-agent",
+  "aider",
+  "lovable-dev",
+  "gpt-engineer-app",
+  "v0",
+  "bolt-new",
+]);
+
+/** True for an AI co-author tag, GitHub's web-commit account or a bot, which the builder graph leaves out. */
+export function isToolAccount(login: string): boolean {
+  const l = login.toLowerCase();
+  return TOOL_ACCOUNTS.has(l) || l.endsWith("[bot]") || l.endsWith("-bot[bot]");
+}
+
+/** Most builders the graph draws, after tool accounts are taken out. */
+export const GRAPH_MAX_BUILDERS = 45;
+
+type GraphIn = {
+  builders: { login: string; repos: number; commits: number; followers: number | null }[];
+  repos: { id: number }[];
+  links: { login: string; repo_id: number; commits: number }[];
+};
+
+/**
+ * Takes tool accounts out of a builder graph read, keeps the `max` most connected people and
+ * drops repos left with nobody. `left_out` lists the tool accounts that were taken out.
+ */
+export function peopleOnly<G extends GraphIn>(
+  g: G,
+  max = GRAPH_MAX_BUILDERS,
+): G & { left_out: string[] } {
+  const left_out = g.builders.filter((b) => isToolAccount(b.login)).map((b) => b.login);
+  const builders = g.builders.filter((b) => !isToolAccount(b.login)).slice(0, max);
+  const keep = new Set(builders.map((b) => b.login));
+  const links = g.links.filter((l) => keep.has(l.login));
+  const used = new Set(links.map((l) => l.repo_id));
+  const repos = g.repos.filter((r) => used.has(r.id)) as G["repos"];
+  return { ...g, builders, links, repos, left_out };
+}
+
 /** The builder graph's drawing size. */
 export const GRAPH_W = 1000;
-export const GRAPH_H = 640;
+export const GRAPH_H = 720;
 
 /**
  * Node positions for the builder graph, keyed `b:<login>` and `r:<repo id>`.
