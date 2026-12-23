@@ -16,20 +16,23 @@ import { msg, useT } from "@/i18n";
 
 const searchSchema = z.object({
   page: z.number().int().min(1).max(500).optional().catch(undefined),
+  oldest: z.boolean().optional().catch(undefined),
 });
 
 export const Route = createFileRoute("/calls_/finds")({
   validateSearch: searchSchema,
-  loaderDeps: ({ search }) => ({ page: search.page ?? 1 }),
+  loaderDeps: ({ search }) => ({ page: search.page ?? 1, oldest: !!search.oldest }),
   // The finds page is read with the page itself and returned with the loader data, so the table
   // is in the first HTML instead of growing in after load (it was the page's one layout shift),
   // and the browser's first render matches it. A failed read falls back to loading in the browser.
   loader: async ({ context, deps }) => {
     const [calls, finds] = await Promise.all([
       context.queryClient.ensureQueryData(callsQuery),
-      context.queryClient.ensureQueryData(sweepFindsQuery(deps.page)).catch(() => null),
+      context.queryClient
+        .ensureQueryData(sweepFindsQuery(deps.page, deps.oldest))
+        .catch(() => null),
     ]);
-    return { calls, finds, page: deps.page };
+    return { calls, finds, page: deps.page, oldest: deps.oldest };
   },
   head: () => ({
     meta: [
@@ -60,12 +63,14 @@ function Finds() {
   const tr = useT();
   const loaded = Route.useLoaderData();
   const { data } = useSuspenseQuery({ ...callsQuery, initialData: loaded.calls });
-  const page = Route.useSearch().page ?? 1;
+  const search = Route.useSearch();
+  const page = search.page ?? 1;
+  const oldest = !!search.oldest;
   const navigate = useNavigate({ from: Route.fullPath });
   const onPage = useCallback(
     (p: number) =>
       void navigate({
-        search: { page: p === 1 ? undefined : p },
+        search: (prev) => ({ ...prev, page: p === 1 ? undefined : p }),
         resetScroll: false,
         replace: true,
       }),
@@ -96,7 +101,19 @@ function Finds() {
           <SweepFinds
             page={page}
             onPage={onPage}
-            initial={loaded.page === page ? (loaded.finds ?? undefined) : undefined}
+            oldest={oldest}
+            onOrder={(next) =>
+              void navigate({
+                search: { oldest: next || undefined },
+                resetScroll: false,
+                replace: true,
+              })
+            }
+            initial={
+              loaded.page === page && loaded.oldest === oldest
+                ? (loaded.finds ?? undefined)
+                : undefined
+            }
           />
         </div>
         <p className="mt-3 text-xs text-muted-foreground">

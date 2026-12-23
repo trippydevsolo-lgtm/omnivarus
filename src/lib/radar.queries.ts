@@ -1,5 +1,5 @@
 import { getBuilders, getFollowTotals, getGraph } from "./builders.functions";
-import { queryOptions } from "@tanstack/react-query";
+import { keepPreviousData, queryOptions } from "@tanstack/react-query";
 
 import { getMovers } from "./movers.functions";
 
@@ -117,10 +117,10 @@ export const callQuery = (n: number) =>
     staleTime: 60_000,
   });
 
-export const sweepFindsQuery = (page: number) =>
+export const sweepFindsQuery = (page: number, oldest = false) =>
   queryOptions({
-    queryKey: ["radar", "sweep-finds", page],
-    queryFn: () => getSweepFinds({ data: { page } }),
+    queryKey: ["radar", "sweep-finds", page, oldest],
+    queryFn: () => getSweepFinds({ data: { page, oldest } }),
     staleTime: 60_000,
   });
 
@@ -149,9 +149,15 @@ export const sectorHeatQuery = queryOptions({
   staleTime: 120_000,
 });
 
-export const moversQuery = (sector: string | null) =>
+export const moversQuery = (o: {
+  sector: string | null;
+  sort: "gain" | "pct";
+  asc: boolean;
+  page: number;
+}) =>
   queryOptions({
-    queryKey: ["radar", "movers", sector ?? "all"],
-    queryFn: () => getMovers({ data: { sector } }),
+    queryKey: ["radar", "movers", o.sector ?? "all", o.sort, o.asc, o.page],
+    queryFn: () => getMovers({ data: o }),
+    placeholderData: keepPreviousData,
     staleTime: 60_000,
   });

@@ -17,6 +17,16 @@ const row = (
 });
 
 describe("rankMovers", () => {
+  it("sorts by % growth or flips to lowest first without dropping anyone", () => {
+    const rows = [row(1, 30, 200), row(2, 1100, 10), row(3, 500, 25)];
+    expect(rankMovers(rows, new Map(), { sort: "pct" }).map((r) => r.id)).toEqual([1, 3, 2]);
+    expect(rankMovers(rows, new Map()).map((r) => r.id)).toEqual([3, 2, 1]);
+    expect(rankMovers(rows, new Map(), { asc: true }).map((r) => r.id)).toEqual([1, 2, 3]);
+    expect(rankMovers(rows, new Map(), { sort: "pct", asc: true }).map((r) => r.id)).toEqual([
+      2, 3, 1,
+    ]);
+  });
+
   it("ranks by real stars gained, not percentage", () => {
     // 1,100 stars at +10% gained 100; 30 stars at +200% gained 20.
     const out = rankMovers([row(1, 30, 200), row(2, 1100, 10)], new Map());

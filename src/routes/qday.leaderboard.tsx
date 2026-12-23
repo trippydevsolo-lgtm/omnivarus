@@ -4,6 +4,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useRef } from "react";
 import { z } from "zod";
 
+import { OrderToggle } from "@/components/order-toggle";
 import { Pager } from "@/components/pager";
 
 import {
@@ -33,6 +34,7 @@ const PAGE_SIZE = 25;
 export const Route = createFileRoute("/qday/leaderboard")({
   validateSearch: z.object({
     page: z.number().int().min(1).optional().catch(undefined),
+    asc: z.boolean().optional().catch(undefined),
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(boardQuery),
   head: () => ({
@@ -152,10 +154,17 @@ function Leaderboard() {
   const pages = Math.max(1, Math.ceil(data.length / PAGE_SIZE));
   const page = Math.min(search.page ?? 1, pages);
   const offset = (page - 1) * PAGE_SIZE;
-  const shown = data.slice(offset, offset + PAGE_SIZE);
+  const asc = !!search.asc;
+  // Lowest first only flips the order; each library keeps its rank by reading.
+  const ordered = asc ? [...data].reverse() : data;
+  const shown = ordered.slice(offset, offset + PAGE_SIZE);
+  const rankOf = (i: number) => (asc ? data.length - (offset + i) : offset + i + 1);
   const listTop = useRef<HTMLHeadingElement>(null);
   const goPage = (p: number) => {
-    void navigate({ search: { page: p === 1 ? undefined : p }, resetScroll: false });
+    void navigate({
+      search: (prev) => ({ ...prev, page: p === 1 ? undefined : p }),
+      resetScroll: false,
+    });
     listTop.current?.scrollIntoView({
       block: "start",
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
@@ -243,6 +252,17 @@ function Leaderboard() {
           </span>
         ) : null}
       </h2>
+      <OrderToggle
+        className="mt-4"
+        asc={asc}
+        labels={["Most ready first", "Least ready first"]}
+        onChange={(next) =>
+          void navigate({
+            search: (prev) => ({ ...prev, asc: next || undefined, page: undefined }),
+            resetScroll: false,
+          })
+        }
+      />
       <Pager
         page={page}
         pages={pages}
@@ -263,7 +283,7 @@ function Leaderboard() {
                 className="row-link min-w-0 hover:text-signal"
               >
                 <span className="num mr-2 text-sm text-muted-foreground">
-                  {String(offset + i + 1).padStart(2, "0")}
+                  {String(rankOf(i)).padStart(2, "0")}
                 </span>
                 <span className="break-words font-mono text-sm">{r.repo}</span>
               </Link>
@@ -319,7 +339,7 @@ function Leaderboard() {
             {shown.map((r, i) => (
               <tr key={r.repo} className={T.row}>
                 <td className={`${T.td} font-mono tabular-nums text-muted-foreground`}>
-                  {offset + i + 1}
+                  {rankOf(i)}
                 </td>
                 <td className={`${T.td} max-w-[16rem]`}>
                   <Link

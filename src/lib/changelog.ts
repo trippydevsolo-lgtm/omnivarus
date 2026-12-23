@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-23",
+    title: msg("Pages and sort order on more lists"),
+    body: msg(
+      "Weekly movers now lists every repo with a measured gain this week, 25 a page, with a jump-to-page box, and sorts by stars gained or % growth, highest or lowest first. The Builders ranking and the Q-Day leaderboard can flip to lowest first, and Sweep finds to oldest first. Flipping the order never changes a rank or a score: each row keeps its place number.",
+    ),
+  },
+  {
+    date: "2026-12-23",
     title: msg("Every page in the main menu"),
     body: msg(
       "The top menu now has six groups: Discover, Calls, Builders, Safety, Community and About. Each opens a list of its pages with a line on what each is for, so Weekly movers, the Call board, Sweep finds, Builder graph, Q-Day, Status, Changelog and Get your badge no longer live only in the footer. Tablets show the same six menus in one row. On phones, More now lists every page in the same six groups. Search finds the newer pages too.",

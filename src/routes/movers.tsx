@@ -1,11 +1,14 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { z } from "zod";
 
 import { Breadcrumbs, DocsLink, PageHeader, StateBox } from "@/components/kit";
+import { OrderToggle } from "@/components/order-toggle";
+import { Pager } from "@/components/pager";
 import { RepoHover, SectorChip, Spark } from "@/components/repo-bits";
 import { RouteError } from "@/components/route-states";
 import { msg, useT } from "@/i18n";
+import { MOVER_SORTS } from "@/lib/movers";
 import { moversQuery } from "@/lib/radar.queries";
 import { SECTOR_NAMES } from "@/lib/sectors";
 import { formatCompact } from "@/lib/signals";
@@ -21,14 +24,31 @@ const searchSchema = z.object({
     .optional()
     .catch(undefined)
     .transform((s) => (s && SECTOR_NAMES.includes(s) ? s : undefined)),
+  sort: z.enum(MOVER_SORTS).optional().catch(undefined),
+  asc: z.boolean().optional().catch(undefined),
+  page: z.number().int().min(1).max(10_000).optional().catch(undefined),
 });
+
+const depsOf = (s: z.infer<typeof searchSchema>) => ({
+  sector: s.sector ?? null,
+  sort: s.sort ?? ("gain" as const),
+  asc: !!s.asc,
+  page: s.page ?? 1,
+});
+
+const SORT_LABELS: Record<(typeof MOVER_SORTS)[number], string> = {
+  gain: "Stars gained",
+  pct: "% growth",
+};
 
 export const Route = createFileRoute("/movers")({
   validateSearch: searchSchema,
-  loaderDeps: ({ search }) => ({ sector: search.sector ?? null }),
-  loader: ({ context, deps }) => context.queryClient.ensureQueryData(moversQuery(deps.sector)),
+  loaderDeps: ({ search }) => depsOf(search),
+  loader: ({ context, deps }) => context.queryClient.ensureQueryData(moversQuery(deps)),
   head: ({ match }) => {
-    const sector = (match.search as { sector?: string }).sector;
+    const search = match.search as { sector?: string; sort?: string; asc?: boolean; page?: number };
+    const sector = search.sector;
+    const variant = !!sector || !!search.sort || !!search.asc || (search.page ?? 1) > 1;
     const title = sector
       ? `Weekly movers in ${sector} — Omnivarus`
       : "Weekly movers: most stars gained this week — Omnivarus";
@@ -40,7 +60,7 @@ export const Route = createFileRoute("/movers")({
         { property: "og:description", content: DESCRIPTION },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary" },
-        ...(sector ? [{ name: "robots", content: "noindex, follow" }] : []),
+        ...(variant ? [{ name: "robots", content: "noindex, follow" }] : []),
       ],
     };
   },
@@ -56,8 +76,35 @@ const day = (ms: number) =>
 
 function MoversPage() {
   const tr = useT();
-  const { sector } = Route.useSearch();
-  const { data } = useSuspenseQuery(moversQuery(sector ?? null));
+  const search = Route.useSearch();
+  const deps = depsOf(search);
+  const { sector } = search;
+  const navigate = useNavigate({ from: "/movers" });
+  const { data } = useSuspenseQuery(moversQuery(deps));
+  const go = (page: number) => {
+    void navigate({ search: (prev) => ({ ...prev, page: page > 1 ? page : undefined }) });
+    document.getElementById("movers-list")?.scrollIntoView({ block: "start" });
+  };
+  const set = (next: { sort?: "gain" | "pct"; asc?: boolean }) =>
+    void navigate({
+      search: (prev) => {
+        const sort = next.sort ?? prev.sort;
+        const asc = next.asc ?? prev.asc;
+        return {
+          ...prev,
+          sort: sort === "gain" ? undefined : sort,
+          asc: asc ? true : undefined,
+          page: undefined,
+        };
+      },
+    });
+  const btn = (on: boolean) =>
+    cn(
+      "label-mono inline-flex min-h-11 items-center gap-1.5 border px-3 transition-colors md:min-h-9",
+      on
+        ? "border-signal text-signal"
+        : "border-border text-muted-foreground hover:border-signal hover:text-foreground",
+    );
   const at = new Date(data.at).getTime();
 
   return (
@@ -88,8 +135,7 @@ function MoversPage() {
           <li>
             <Link
               to="/movers"
-              search={{}}
-              activeOptions={{ includeSearch: true, exact: true }}
+              search={{ sort: search.sort, asc: search.asc }}
               aria-current={!sector ? "page" : undefined}
               className={cn(
                 "chip min-h-9 shrink-0 whitespace-nowrap",
@@ -103,8 +149,7 @@ function MoversPage() {
             <li key={s.sector}>
               <Link
                 to="/movers"
-                search={{ sector: s.sector }}
-                activeOptions={{ includeSearch: true }}
+                search={{ sector: s.sector, sort: search.sort, asc: search.asc }}
                 aria-current={sector === s.sector ? "page" : undefined}
                 className={cn(
                   "chip min-h-9 shrink-0 whitespace-nowrap",
@@ -118,7 +163,36 @@ function MoversPage() {
         </ul>
       </nav>
 
-      <div className="mt-6 border border-border">
+      <div
+        id="movers-list"
+        className="mt-4 flex scroll-mt-24 flex-wrap items-center justify-between gap-3"
+      >
+        <div className="flex flex-wrap gap-2">
+          <div className="inline-flex" role="group" aria-label={tr("Sort by")}>
+            {MOVER_SORTS.map((key) => (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={deps.sort === key}
+                onClick={() => set({ sort: key })}
+                className={btn(deps.sort === key)}
+              >
+                {tr(SORT_LABELS[key])}
+              </button>
+            ))}
+          </div>
+          <OrderToggle asc={deps.asc} onChange={(asc) => set({ asc })} />
+        </div>
+        <Pager
+          page={data.page}
+          pages={data.pages}
+          onPage={go}
+          label={tr("Weekly movers pages, top")}
+          compact
+        />
+      </div>
+
+      <div className="mt-3 border border-border">
         {data.movers.length === 0 ? (
           <StateBox className="border-0">
             {tr("No measured gains in this sector this week yet.")}
@@ -130,8 +204,11 @@ function MoversPage() {
                 key={r.id}
                 className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 border-b border-border bg-background px-4 py-3 last:border-b-0 sm:grid-cols-[auto_minmax(0,1fr)_auto_auto]"
               >
-                <span className="num w-7 text-lg text-muted-foreground">
-                  {String(i + 1).padStart(2, "0")}
+                <span className="num min-w-7 text-lg tabular-nums text-muted-foreground">
+                  {String(deps.asc ? data.total - (data.offset + i) : data.offset + i + 1).padStart(
+                    2,
+                    "0",
+                  )}
                 </span>
                 <RepoHover repo={r}>
                   <Link
@@ -186,14 +263,24 @@ function MoversPage() {
           </ol>
         )}
       </div>
+      <Pager
+        page={data.page}
+        pages={data.pages}
+        onPage={go}
+        label={tr("Weekly movers pages, bottom")}
+        className="mt-4"
+      />
       <p className="label-mono mt-3 text-muted-foreground">
-        {tr(
-          "Top {count} of {measured} repos with a measured gain this week · refreshed every few minutes",
-          {
-            count: data.movers.length,
-            measured: fmt(data.measured),
-          },
-        )}
+        {data.total === 0
+          ? tr("Refreshed every few minutes")
+          : tr(
+              "{from}–{to} of {total} repos with a measured gain this week · refreshed every few minutes",
+              {
+                from: fmt(data.offset + 1),
+                to: fmt(data.offset + data.movers.length),
+                total: fmt(data.total),
+              },
+            )}
       </p>
     </div>
   );

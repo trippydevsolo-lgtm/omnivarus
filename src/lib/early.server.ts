@@ -770,7 +770,7 @@ export const FINDS_SIZE = 20;
 /** Every repo the discovery sweep found, newest find first, one page at a time. A find's date is its
  * first reading: the time of its latest score minus the days of readings behind that score, so it
  * is accurate to the hourly reading. A repo found but not scored yet falls back to its last fetch. */
-export async function loadSweepFinds(input: { page: number }) {
+export async function loadSweepFinds(input: { page: number; oldest?: boolean }) {
   const db = publicDb();
   const all = await db
     .from("repos")
@@ -789,6 +789,7 @@ export async function loadSweepFinds(input: { page: number }) {
       return { id: r.id as number, t };
     })
     .sort((a, b) => b.t - a.t || b.id - a.id);
+  if (input.oldest) found.reverse();
   const total = found.length;
   const pages = Math.max(1, Math.ceil(total / FINDS_SIZE));
   const page = Math.min(pages, Math.max(1, input.page));
