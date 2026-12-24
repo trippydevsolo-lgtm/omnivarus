@@ -137,7 +137,9 @@ function ScannerPage() {
         setScanError(
           outcome.status === "busy"
             ? "Another scan is running. Try again in about a minute."
-            : "GitHub didn't return that repository. Check the spelling; private repos can't be scanned.",
+            : outcome.status === "limited"
+              ? "You've added a lot of new repos this hour. Try again later, or scan one Omnivarus already tracks."
+              : "GitHub didn't return that repository. Check the spelling; private repos can't be scanned.",
         );
       } else {
         setScanError(null);
