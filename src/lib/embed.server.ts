@@ -52,9 +52,13 @@ async function readEmbedRepo(
   };
 }
 
-export const embedHeaders = (type: string, maxAge = 300) => ({
+export const embedHeaders = (type: string, maxAge = 300): Record<string, string> => ({
   "content-type": type,
   "cache-control": `public, max-age=${maxAge}, s-maxage=${maxAge}`,
   "access-control-allow-origin": "*",
   "x-content-type-options": "nosniff",
+  // A badge or card opened on its own can never run a script, even if a repo's text slipped past escaping.
+  ...(type.startsWith("image/svg")
+    ? { "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; sandbox" }
+    : {}),
 });

@@ -2,13 +2,14 @@ import { AdultListGate, AdultTag } from "@/components/adult-gate";
 import { RouteError } from "@/components/route-states";
 import { CompareButton } from "@/components/compare-tray";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute, Link, stripSearchParams } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect, stripSearchParams } from "@tanstack/react-router";
 import { ArrowDown, ArrowUp, LayoutGrid, List, Search, SlidersHorizontal, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { z } from "zod";
 
 import { Pager } from "@/components/pager";
+import { clampPage } from "@/lib/pager";
 import { ScreenerViews } from "@/components/screener-views";
 import { RepoPulse, usePublicCounts } from "@/components/repo-pulse";
 import { DocsLink, InfoTip, PageHeader, StateBox, T } from "@/components/kit";
@@ -85,6 +86,22 @@ export const Route = createFileRoute("/screener")({
       context.queryClient.ensureQueryData(listQuery(deps)),
       context.queryClient.ensureQueryData(overviewQuery),
     ]);
+    // A page past the end (or below 1) goes to the nearest real page, as Movers does,
+    // instead of showing "0 matches · page 400 of 1".
+    // A page past the end comes back empty with no count, so page 1 (usually cached) gives the real total.
+    const total =
+      list.total === 0 && deps.page > 1
+        ? (await context.queryClient.ensureQueryData(listQuery({ ...deps, page: 1 }))).total
+        : list.total;
+    const want = clampPage(deps.page, Math.ceil(total / list.size));
+    if (want !== deps.page) {
+      throw redirect({
+        to: "/screener",
+        search: { ...deps, page: want },
+        replace: true,
+        statusCode: 307,
+      });
+    }
     return { list, overview };
   },
   head: () => ({

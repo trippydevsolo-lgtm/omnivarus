@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-24",
+    title: msg("Screener page numbers past the end, and locked-down badges"),
+    body: msg(
+      'A Screener address with a page number past the end now goes to the last real page instead of showing "0 matches · page 400 of 1", the way Weekly movers already did. README badges and repo cards opened on their own now carry a strict content policy, so they can never run a script.',
+    ),
+  },
+  {
+    date: "2026-12-24",
     title: msg("Sweep Finds is adding new repos again"),
     body: msg(
       "The daily sweep for new repos stopped saving after 21 Dec: it ran last in a scheduled call that stops waiting after a few seconds, so it was cut off part-way and then waited a whole day to try again. It now runs first, saves in small batches, and a run that doesn't finish tries again within the hour. The daily gap only counts from a run that finished.",
