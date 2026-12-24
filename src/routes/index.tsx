@@ -197,6 +197,7 @@ function HeroSearch() {
         <Search className="size-5 shrink-0 text-signal" aria-hidden="true" />
         <span className="sr-only">{tr("Search repositories")}</span>
         <input
+          name="q"
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder={tr("Repo, topic or owner")}
