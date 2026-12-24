@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-24",
+    title: msg("Wording and alignment check: tidier sentences and even buttons"),
+    body: msg(
+      'A read of 60 pages on phone and desktop for wording and line-up. Nine sentences had a stray space before a full stop after a link, on the Changelog, Privacy, Cookie, Terms, Takedown and Roadmap pages and the GitHub analytics guide; they are fixed in every language. The daily star list on dossiers read "1 stars"; it now says 1 star. In the dossier header the GitHub and Report buttons were shorter than Watch and Compare beside them; all five are now the same height. New text from this week\'s pages is translated into the 10 languages with the free offline models. Nothing here changes a score, label or Call.',
+    ),
+  },
+  {
+    date: "2026-12-24",
     title: msg("Polish pass 2: one sector view on the home page, and no cut-off labels"),
     body: msg(
       "The home page showed the top six sectors twice, as tiles and again as a chart with the same numbers, so the chart is gone from the home page; it stays on the Sectors page. On sector tiles the loudest repo's score now stays visible when a long repo name is cut short. On phones, long sector names in the Sectors chart, the dossier summary notes and the license names on sector pages now wrap or fit instead of being cut off. Nothing here changes a score, label or Call.",

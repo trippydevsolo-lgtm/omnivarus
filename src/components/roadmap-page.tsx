@@ -738,7 +738,7 @@ function SuggestForm({ requests, totals }: { requests: Request[]; totals: Totals
             {result?.outcome === "approved" ? (
               <p className="border border-signal p-3 text-foreground">
                 <Rich
-                  text={msg("Thanks. Your suggestion passed the checks and is <0>listed now</0> .")}
+                  text={msg("Thanks. Your suggestion passed the checks and is <0>listed now</0>.")}
                   parts={[<a href={`#req-${result.requestId}`} className={A} />]}
                 />
               </p>

@@ -76,7 +76,7 @@ function Takedown() {
             ),
             <Rich
               text={msg(
-                "Code hosted on GitHub has to be taken down at GitHub; see <0>GitHub's DMCA policy</0> . Once GitHub removes a repository, Omnivarus drops it at the next check.",
+                "Code hosted on GitHub has to be taken down at GitHub; see <0>GitHub's DMCA policy</0>. Once GitHub removes a repository, Omnivarus drops it at the next check.",
               )}
               parts={[
                 <a

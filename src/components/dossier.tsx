@@ -485,7 +485,7 @@ export function Dossier({
             href={gh}
             target="_blank"
             rel="noreferrer"
-            className="label-mono inline-flex items-center gap-2 bg-signal px-3 py-1.5 font-bold text-primary-foreground"
+            className="label-mono inline-flex min-h-11 items-center gap-2 bg-signal px-3 py-1.5 font-bold text-primary-foreground"
           >
             {tr("GitHub")} <ArrowUpRight className="size-4" />
           </a>
@@ -804,7 +804,10 @@ export function Dossier({
                       className={`size-4 border ${c.gain > 0 ? "border-signal bg-signal" : "border-border"}`}
                     >
                       <span className="sr-only">
-                        {c.day}: {tr("{gain} stars", { gain: c.gain })}
+                        {c.day}:{" "}
+                        {Math.abs(c.gain) === 1
+                          ? tr("{gain} star", { gain: c.gain })
+                          : tr("{gain} stars", { gain: c.gain })}
                       </span>
                     </li>
                   ))}

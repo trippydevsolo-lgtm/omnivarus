@@ -116,7 +116,7 @@ export function ReportRepo({
     },
   });
   const button =
-    "label-mono inline-flex items-center gap-2 border border-border px-3 py-1.5 text-foreground/80 hover:border-warn hover:text-warn";
+    "label-mono inline-flex min-h-11 items-center gap-2 border border-border px-3 py-1.5 text-foreground/80 hover:border-warn hover:text-warn";
 
   if (send.isSuccess)
     return (
