@@ -363,7 +363,7 @@ function TopCalls({ calls }: { calls: CallRow[] }) {
       </div>
       <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
         {tr(
-          "Every call has the same +{need}% target, so calls are ranked by how far along it they are, not by raw stars, which would always favour the biggest repo. A call still running uses its latest reading and can move until its grade; a graded call keeps its 7-day result.",
+          "Every call has the same +{need}% target, so calls are ranked by how far along it they are, not by raw stars, which would always favour the biggest repo. A call still running uses its latest reading and can move until its grade; a graded call keeps its 7-day result. Reaching the target early is progress, not a hit: only the day-7 reading counts.",
           { need: HIT_7D * 100 },
         )}
       </p>
@@ -437,7 +437,23 @@ function TopCalls({ calls }: { calls: CallRow[] }) {
                     {outcome === "hit" ? tr("7-day hit") : tr("7-day miss")}
                   </span>
                 ) : (
-                  <span className="tag text-muted-foreground">{tr("Live · not graded yet")}</span>
+                  <span
+                    className={cn(
+                      "tag",
+                      p >= 1 ? "border-signal/60 text-signal" : "text-muted-foreground",
+                    )}
+                    title={
+                      p >= 1
+                        ? tr(
+                            "Past the target before grade day. Counts as progress only: the grade is the day-7 reading, which can still fall below.",
+                          )
+                        : undefined
+                    }
+                  >
+                    {p >= 1
+                      ? tr("Target reached early · not graded yet")
+                      : tr("Live · not graded yet")}
+                  </span>
                 )}
               </span>
             </li>

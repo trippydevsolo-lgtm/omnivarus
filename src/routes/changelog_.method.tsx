@@ -1,12 +1,14 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 
 import { ChangelogPage } from "@/components/changelog-page";
+import { changelogSearch } from "@/lib/changelog-filter";
 
 const DESCRIPTION =
   "Every dated change to how Omnivarus scores, labels and filters repos, and to its data sources.";
 
 // /changelog/method: the dated changes to scoring rules, thresholds and data sources.
 export const Route = createFileRoute("/changelog_/method")({
+  validateSearch: changelogSearch,
   head: () => ({
     meta: [
       { title: "Method changes — Changelog — Omnivarus" },
@@ -17,5 +19,19 @@ export const Route = createFileRoute("/changelog_/method")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  component: () => <ChangelogPage tab="method" />,
+  component: Page,
 });
+
+function Page() {
+  const search = Route.useSearch();
+  const navigate = useNavigate({ from: Route.fullPath });
+  return (
+    <ChangelogPage
+      tab="method"
+      search={search}
+      onSearch={(next, replace) =>
+        void navigate({ search: next, replace: !!replace, resetScroll: false })
+      }
+    />
+  );
+}

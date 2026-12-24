@@ -2,15 +2,25 @@
 import { msg } from "@/i18n/messages";
 import { Rich } from "@/i18n/rich";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 
-import { Fold } from "@/components/fold";
-
-import { Breadcrumbs, PageHeader } from "@/components/kit";
+import { Breadcrumbs, PageHeader, StateBox } from "@/components/kit";
+import { Pager } from "@/components/pager";
 import { PageTabs } from "@/components/page-tabs";
 import { hashId } from "@/lib/fold";
 import { METHOD_CHANGES, PRODUCT_CHANGES, type ChangeEntry } from "@/lib/changelog";
-import { byMonth, MONTH_PREVIEW } from "@/lib/changelog-groups";
+import {
+  byDay,
+  CHANGELOG_TOPICS,
+  changelogPage,
+  filterChanges,
+  TOPIC_LABELS,
+  topicCounts,
+  topicsOf,
+  type ChangelogSort,
+  type ChangelogTopic,
+} from "@/lib/changelog-filter";
+import { cn } from "@/lib/utils";
 import { useT } from "@/i18n";
 
 const A = "text-signal underline underline-offset-4";
@@ -23,69 +33,232 @@ const day = (iso: string) =>
     timeZone: "UTC",
   });
 
-function Entries({ items }: { items: ChangeEntry[] }) {
-  const tr = useT();
-  return (
-    <ol className="mt-6 border-l border-border">
-      {items.map((e) => (
-        <li key={`${e.date}-${e.title}`} className="relative pb-8 pl-6 last:pb-0">
-          <span
-            aria-hidden="true"
-            className="absolute -left-[3px] top-2 size-1.5 rounded-full bg-signal"
-          />
-          <p className="label-mono text-muted-foreground">
-            <time dateTime={e.date}>{day(e.date)}</time>
-          </p>
-          <h3 className="mt-1 font-bold text-foreground">{tr(e.title)}</h3>
-          <p className="mt-1 leading-relaxed text-muted-foreground">{tr(e.body)}</p>
-        </li>
-      ))}
-    </ol>
-  );
-}
+const weekday = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { weekday: "long", timeZone: "UTC" });
 
-/** One fold per month, newest open; a long month shows its latest entries first. */
-function Months({ items, prefix }: { items: ChangeEntry[]; prefix: string }) {
+const slug = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 60);
+
+/** Each entry's own anchor, so a single change can be linked to. */
+const entryId = (e: ChangeEntry) => `${e.date}-${slug(e.title)}`;
+
+function Entry({ e, onTopic }: { e: ChangeEntry; onTopic: (t: ChangelogTopic) => void }) {
+  const tr = useT();
+  const id = entryId(e);
   return (
-    <div className="mt-6 border-t border-border">
-      {byMonth(items).map((m, i) => (
-        <Fold
-          key={m.key}
-          id={`${prefix}-${m.key}`}
-          defaultOpen={i === 0}
-          className="border-b border-border"
-          bodyClassName="pb-8"
-          summary={
-            <h3 className="font-display text-xl font-bold">
-              {m.label}{" "}
-              <span className="label-mono font-normal text-muted-foreground">
-                · {m.entries.length} {m.entries.length === 1 ? "entry" : "entries"}
-              </span>
-            </h3>
-          }
+    <li
+      id={id}
+      className="scroll-mt-[calc(var(--header-h)+6.5rem)] border-t border-border py-6 first:border-t-0"
+    >
+      <div className="flex items-start justify-between gap-3">
+        <h4 className="font-bold leading-snug text-foreground">{tr(e.title)}</h4>
+        <a
+          href={`#${id}`}
+          className="label-mono inline-flex min-h-6 shrink-0 items-center text-muted-foreground hover:text-signal"
+          aria-label={tr("Link to this change")}
         >
-          <MonthEntries items={m.entries} label={m.label} />
-        </Fold>
-      ))}
-    </div>
+          #
+        </a>
+      </div>
+      <p className="mt-2 leading-relaxed text-muted-foreground">{tr(e.body)}</p>
+      <ul className="mt-3 flex flex-wrap gap-1" aria-label={tr("Topics")}>
+        {topicsOf(e).map((t) => (
+          <li key={t}>
+            <button type="button" className="chip" onClick={() => onTopic(t)}>
+              {tr(TOPIC_LABELS[t])}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </li>
   );
 }
 
-function MonthEntries({ items, label }: { items: ChangeEntry[]; label: string }) {
+export type ChangelogSearch = {
+  q?: string | undefined;
+  topic?: ChangelogTopic | undefined;
+  sort?: ChangelogSort | undefined;
+  page?: number | undefined;
+};
+
+function Changes({
+  items,
+  search,
+  onSearch,
+  heading,
+}: {
+  items: ChangeEntry[];
+  search: ChangelogSearch;
+  onSearch: (next: ChangelogSearch, replace?: boolean) => void;
+  heading: string;
+}) {
   const tr = useT();
-  const [all, setAll] = useState(false);
-  const hidden = items.length - MONTH_PREVIEW;
+  const inputId = useId();
+  const sortId = useId();
+  const [draft, setDraft] = useState(search.q ?? "");
+  useEffect(() => setDraft(search.q ?? ""), [search.q]);
+  const counts = useMemo(() => topicCounts(items), [items]);
+  const shown = useMemo(
+    () =>
+      filterChanges(items, {
+        q: search.q,
+        topic: search.topic,
+        sort: search.sort,
+        // Search what the visitor reads as well as the English, so it works in every language.
+        text: (e) => `${e.title} ${e.body} ${tr(e.title)} ${tr(e.body)}`,
+      }),
+    [items, search.q, search.topic, search.sort, tr],
+  );
+  const page = changelogPage(shown, search.page ?? 1);
+  const days = byDay(page.rows);
+  const filtered = !!(search.q || search.topic);
+  const setTopic = (t: ChangelogTopic | undefined) =>
+    onSearch({ ...search, topic: t === search.topic ? undefined : t, page: undefined });
+
   return (
-    <>
-      <Entries items={all ? items : items.slice(0, MONTH_PREVIEW)} />
-      {hidden > 0 ? (
-        <button type="button" className="btn-ghost mt-6" onClick={() => setAll((v) => !v)}>
-          {all
-            ? tr("Show the latest {monthPreview} only", { monthPreview: MONTH_PREVIEW })
-            : tr("Show {hidden} more from {label}", { hidden, label })}
-        </button>
-      ) : null}
-    </>
+    <div className="mt-8 grid gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-12">
+      <aside className="min-w-0 lg:sticky lg:top-[calc(var(--header-h)+4.5rem)] lg:self-start">
+        <div className="grid grid-cols-[minmax(0,1fr)_9.5rem] gap-3 lg:block">
+          <form
+            role="search"
+            onSubmit={(ev) => {
+              ev.preventDefault();
+              onSearch({ ...search, q: draft.trim() || undefined, page: undefined });
+            }}
+          >
+            <label htmlFor={inputId} className="label-mono text-muted-foreground">
+              {tr("Search changes")}
+            </label>
+            <input
+              id={inputId}
+              type="search"
+              value={draft}
+              onChange={(ev) => {
+                setDraft(ev.target.value);
+                onSearch(
+                  { ...search, q: ev.target.value.trim() || undefined, page: undefined },
+                  true,
+                );
+              }}
+              placeholder={tr("e.g. calls, compare, speed")}
+              autoComplete="off"
+              className="mt-1 h-11 w-full border border-input bg-background px-3 font-mono text-sm focus:border-signal"
+            />
+          </form>
+          <div className="lg:mt-5">
+            <label htmlFor={sortId} className="label-mono block text-muted-foreground">
+              {tr("Sort")}
+            </label>
+            <select
+              id={sortId}
+              value={search.sort ?? "newest"}
+              onChange={(ev) =>
+                onSearch({
+                  ...search,
+                  sort: ev.target.value === "oldest" ? "oldest" : undefined,
+                  page: undefined,
+                })
+              }
+              className="mt-1 h-11 w-full border border-input bg-background px-3 font-mono text-sm focus:border-signal"
+            >
+              <option value="newest">{tr("Newest first")}</option>
+              <option value="oldest">{tr("Oldest first")}</option>
+            </select>
+          </div>
+        </div>
+        <fieldset className="mt-4 min-w-0 lg:mt-5">
+          <legend className="label-mono text-muted-foreground">{tr("Topic")}</legend>
+          <div className="-mx-4 mt-2 flex gap-1 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 lg:mx-0 lg:flex-col lg:items-stretch lg:overflow-visible lg:px-0">
+            <button
+              type="button"
+              aria-pressed={!search.topic}
+              onClick={() => setTopic(undefined)}
+              className={cn("chip shrink-0 justify-between gap-3", !search.topic && "chip-signal")}
+            >
+              <span>{tr("All")}</span>
+              <span className="tabular-nums opacity-70">{items.length}</span>
+            </button>
+            {CHANGELOG_TOPICS.filter((t) => counts[t] > 0).map((t) => (
+              <button
+                key={t}
+                type="button"
+                aria-pressed={search.topic === t}
+                onClick={() => setTopic(t)}
+                className={cn(
+                  "chip shrink-0 justify-between gap-3",
+                  search.topic === t && "chip-signal",
+                )}
+              >
+                <span>{tr(TOPIC_LABELS[t])}</span>
+                <span className="tabular-nums opacity-70">{counts[t]}</span>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+        {filtered ? (
+          <button
+            type="button"
+            className="btn-ghost mt-5"
+            onClick={() => onSearch({ sort: search.sort })}
+          >
+            {tr("Clear filters")}
+          </button>
+        ) : null}
+      </aside>
+
+      <div className="min-w-0">
+        <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-border pb-3">
+          <h2 className="font-display text-2xl font-bold">{heading}</h2>
+          <p className="label-mono text-muted-foreground" aria-live="polite">
+            {shown.length === 0
+              ? tr("No changes match")
+              : tr("{from}–{to} of {total} changes", {
+                  from: page.from + 1,
+                  to: page.from + page.rows.length,
+                  total: shown.length,
+                })}
+          </p>
+        </div>
+        {shown.length === 0 ? (
+          <StateBox className="mt-6">
+            {tr("Nothing matches these filters. Try fewer words or another topic.")}
+          </StateBox>
+        ) : (
+          <ol className="mt-2">
+            {days.map((d) => (
+              <li key={`${d.date}-${d.entries[0]?.title}`} className="mt-6">
+                <h3 className="label-mono sticky top-[calc(var(--header-h)+2.875rem)] z-10 flex items-center justify-between gap-3 border-y border-border bg-background/95 py-2 text-foreground backdrop-blur">
+                  <time dateTime={d.date}>
+                    {weekday(d.date)} · {day(d.date)}
+                  </time>
+                  <span className="text-muted-foreground">
+                    {d.entries.length === 1
+                      ? tr("1 change")
+                      : tr("{n} changes", { n: d.entries.length })}
+                  </span>
+                </h3>
+                <ol>
+                  {d.entries.map((e) => (
+                    <Entry key={entryId(e)} e={e} onTopic={setTopic} />
+                  ))}
+                </ol>
+              </li>
+            ))}
+          </ol>
+        )}
+        <Pager
+          page={page.page}
+          pages={page.pages}
+          onPage={(p) => onSearch({ ...search, page: p > 1 ? p : undefined })}
+          label={tr("Changelog pages")}
+          className="mt-8"
+        />
+      </div>
+    </div>
   );
 }
 
@@ -111,7 +284,15 @@ function useForwardOldAnchors(tab: ChangelogTab) {
   }, [tab, navigate]);
 }
 
-export function ChangelogPage({ tab }: { tab: ChangelogTab }) {
+export function ChangelogPage({
+  tab,
+  search,
+  onSearch,
+}: {
+  tab: ChangelogTab;
+  search: ChangelogSearch;
+  onSearch: (next: ChangelogSearch, replace?: boolean) => void;
+}) {
   const tr = useT();
   useForwardOldAnchors(tab);
   return (
@@ -165,27 +346,24 @@ export function ChangelogPage({ tab }: { tab: ChangelogTab }) {
         current={tab}
         className="mt-6"
       />
-      <div className="max-w-3xl">
-        {tab === "new" ? (
-          <section id="whats-new" className="mt-10 scroll-mt-[calc(var(--header-h)+4rem)]">
-            <h2 className="font-display text-2xl font-bold">{tr("What's new")}</h2>
-            <Months items={PRODUCT_CHANGES} prefix="new" />
-          </section>
-        ) : (
-          <section id="method" className="mt-10 scroll-mt-[calc(var(--header-h)+4rem)]">
-            <h2 className="font-display text-2xl font-bold">{tr("Method changes")}</h2>
-            <p className="mt-4 leading-relaxed text-muted-foreground">
-              <Rich
-                text={msg(
-                  "Changes to scoring, labels, thresholds, filters and data sources. The current rules are on the <0>Method page</0> .",
-                )}
-                parts={[<Link to="/docs" className={A} />]}
-              />
-            </p>
-            <Months items={METHOD_CHANGES} prefix="method" />
-          </section>
-        )}
-      </div>
+      {tab === "method" ? (
+        <p className="mt-8 max-w-3xl leading-relaxed text-muted-foreground">
+          <Rich
+            text={msg(
+              "Changes to scoring, labels, thresholds, filters and data sources. The current rules are on the <0>Method page</0> .",
+            )}
+            parts={[<Link to="/docs" className={A} />]}
+          />
+        </p>
+      ) : null}
+      <section id={tab === "new" ? "whats-new" : "method"}>
+        <Changes
+          items={tab === "new" ? PRODUCT_CHANGES : METHOD_CHANGES}
+          search={search}
+          onSearch={onSearch}
+          heading={tab === "new" ? tr("What's new") : tr("Method changes")}
+        />
+      </section>
     </div>
   );
 }

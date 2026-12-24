@@ -24,6 +24,8 @@ import {
   measuredMomentum,
 } from "@/lib/signals";
 import { cn } from "@/lib/utils";
+import { isAdult } from "@/lib/adult";
+import { shareImage } from "@/lib/feeds";
 
 import { msg, useT } from "@/i18n";
 const PRESETS = [
@@ -72,24 +74,58 @@ export const Route = createFileRoute("/compare")({
     ]);
     return { a, b, c, d };
   },
-  head: () => ({
-    meta: [
-      { title: "Compare repositories head-to-head — Omnivarus" },
-      {
-        name: "description",
-        content:
-          "Put up to four public GitHub repositories side by side: star growth, momentum, Early Signal, maintainers, licence, post-quantum readiness and setup.",
-      },
-      { property: "og:title", content: "Compare repositories head-to-head — Omnivarus" },
-      {
-        property: "og:description",
-        content:
-          "Side-by-side open-source signals for up to four repositories, with plain verdicts.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: ({ loaderData }) => {
+    // A comparison of two or more tracked repos gets its own title and preview picture, so a
+    // shared link says what it compares. Flagged and adult repos never name the link.
+    const shown = [loaderData?.a, loaderData?.b, loaderData?.c, loaderData?.d].filter(
+      (r): r is RepoFull => !!r && !r.flagged && !isAdult(r),
+    );
+    if (shown.length >= 2) {
+      const vs = shown.map((r) => (r.name.length <= 4 ? r.full_name : r.name)).join(" vs ");
+      const qs = new URLSearchParams(
+        shown.map((r, i) => [KEYS[i] ?? "a", r.full_name] as [string, string]),
+      ).toString();
+      return {
+        meta: [
+          { title: `${vs} — compared on Omnivarus` },
+          {
+            name: "description",
+            content:
+              `${shown.map((r) => r.full_name).join(" vs ")} side by side: star growth, momentum, Early Signal, maintainers, licence, post-quantum readiness and setup.`.slice(
+                0,
+                158,
+              ),
+          },
+          { property: "og:title", content: `${vs} — compared on Omnivarus` },
+          {
+            property: "og:description",
+            content:
+              "Side-by-side open-source signals with plain verdicts. Only measured numbers win.",
+          },
+          { property: "og:type", content: "website" },
+          ...shareImage(`/api/public/og/compare?${qs}`, `${vs}, compared on Omnivarus`),
+        ],
+      };
+    }
+    return {
+      meta: [
+        { title: "Compare repositories head-to-head — Omnivarus" },
+        {
+          name: "description",
+          content:
+            "Put up to four public GitHub repositories side by side: star growth, momentum, Early Signal, maintainers, licence, post-quantum readiness and setup.",
+        },
+        { property: "og:title", content: "Compare repositories head-to-head — Omnivarus" },
+        {
+          property: "og:description",
+          content:
+            "Side-by-side open-source signals for up to four repositories, with plain verdicts.",
+        },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+    };
+  },
   component: Compare,
   errorComponent: ({ reset }) => (
     <RouteError reset={reset}>

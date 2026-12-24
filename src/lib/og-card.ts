@@ -195,3 +195,42 @@ ${stat(608, 420, "Stars now", c.starsNow ? drawable(c.starsNow) : "—")}
 ${stat(880, 420, "7-day result", drawable(c.result7))}`;
   return frame(inner, `CALL #${c.n}`);
 }
+
+export type CompareCard = {
+  /** Two to four tracked repos, in the order of the comparison. */
+  repos: { fullName: string; stars: string; growth7: string }[];
+};
+
+/** A comparison's link preview: the names side by side, with stars and measured 7-day growth. */
+export function compareCardSvg(c: CompareCard): string {
+  const repos = c.repos.slice(0, 4);
+  // Short names like "core" say little alone, so they keep their owner in the title.
+  const names = repos.map((r) => {
+    const full = drawable(r.fullName);
+    const name = full.split("/")[1] ?? full;
+    return name.length <= 4 ? full : name;
+  });
+  const title = fitLine(names.join(" vs ").toUpperCase(), 64, OG_W - 128, 30, "display");
+  const w =
+    repos.length > 0 ? Math.floor((OG_W - 128 - (repos.length - 1) * 22) / repos.length) : 0;
+  const cols = repos
+    .map((r, i) => {
+      const [owner = ""] = drawable(r.fullName).split("/");
+      const x = 64 + i * (w + 22);
+      const name = fitLine(drawable(r.fullName).split("/")[1] ?? "", 30, w - 44, 18, "body");
+      const who = fitLine(`${owner} /`, 18, w - 44, 14, "body");
+      return `<g transform="translate(${x} 330)">
+  <rect width="${w}" height="200" fill="#07110b" stroke="${LINE}"/>
+  <text x="22" y="40" font-family="JetBrains Mono Medium" font-size="${who.size}" fill="${GREEN}">${esc(who.text)}</text>
+  <text x="22" y="78" font-family="Space Grotesk" font-weight="700" font-size="${name.size}" fill="#ffffff">${esc(name.text)}</text>
+  <text x="22" y="128" font-family="JetBrains Mono Medium" font-size="17" fill="${MUTED}" letter-spacing="2">STARS · 7-DAY</text>
+  <text x="22" y="170" font-family="Space Grotesk" font-weight="700" font-size="28" fill="#ffffff">${esc(drawable(r.stars))} <tspan fill="${MUTED}" font-size="22">· ${esc(drawable(r.growth7))}</tspan></text>
+</g>`;
+    })
+    .join("");
+  const inner = `
+<text x="64" y="${176 + title.size}" font-family="Unbounded ExtraBold" font-size="${title.size}" fill="#ffffff">${esc(title.text)}</text>
+<text x="64" y="${176 + title.size + 56}" font-family="Space Grotesk Medium" font-size="30" fill="#c9ccd1">Side by side: growth, safety, maintainers, licence, setup.</text>
+${cols}`;
+  return frame(inner, "HEAD-TO-HEAD");
+}

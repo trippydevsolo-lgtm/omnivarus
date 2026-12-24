@@ -186,13 +186,18 @@ export function Receipt({
             />
           </span>
           <p className="mt-2 text-xs text-muted-foreground">
-            {left > 1
-              ? tr("So far, not a grade. Graded on {d}, in {n} days.", { d: day(due7), n: left })
-              : left === 1
-                ? tr("So far, not a grade. Graded tomorrow, {d}.", { d: day(due7) })
-                : due7 > Date.now()
-                  ? tr("So far, not a grade. Graded later today.")
-                  : tr("So far, not a grade. Graded at the next reading.")}
+            {progress.toTarget >= 1
+              ? tr(
+                  "Target reached early. This is progress, not a hit: the grade is the reading on {d}, and it can still fall below the target before then.",
+                  { d: day(due7) },
+                )
+              : left > 1
+                ? tr("So far, not a grade. Graded on {d}, in {n} days.", { d: day(due7), n: left })
+                : left === 1
+                  ? tr("So far, not a grade. Graded tomorrow, {d}.", { d: day(due7) })
+                  : due7 > Date.now()
+                    ? tr("So far, not a grade. Graded later today.")
+                    : tr("So far, not a grade. Graded at the next reading.")}
           </p>
         </div>
       ) : null}
