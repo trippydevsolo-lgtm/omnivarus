@@ -64,11 +64,11 @@ export function callEvents(
       out.push({ at: c.called_at, e: { kind: "call", call: c } });
       bump(c.called_at);
     }
-    if (c.stars_7d !== null && later(c.checked_7d_at, cursor)) {
+    if (c.checked_7d_at !== null && later(c.checked_7d_at, cursor)) {
       out.push({ at: c.checked_7d_at!, e: { kind: "grade7", call: c } });
       bump(c.checked_7d_at!);
     }
-    if (c.stars_30d !== null && later(c.checked_30d_at, cursor)) {
+    if (c.checked_30d_at !== null && later(c.checked_30d_at, cursor)) {
       out.push({ at: c.checked_30d_at!, e: { kind: "grade30", call: c } });
       bump(c.checked_30d_at!);
     }
@@ -114,9 +114,12 @@ export function eventText(e: AlertEvent): string {
   if (e.kind === "call")
     return `📡 **New Call:** ${esc(c.full_name)} · Early Signal ${c.score}, confidence ${c.confidence}% · ${c.stars_at_call.toLocaleString("en")} stars at the call. Graded at 7 and 30 days.\n${repoUrl(c.full_name)}`;
   const seven = e.kind === "grade7";
-  const later = (seven ? c.stars_7d : c.stars_30d)!;
-  const result = callOutcome(c.stars_at_call, later, seven ? HIT_7D : HIT_30D);
   const need = seven ? "10%" : "25%";
+  const reading = seven ? c.stars_7d : c.stars_30d;
+  if (reading === null)
+    return `❌ Miss at ${seven ? 7 : 30} days: ${esc(c.full_name)} · GitHub no longer serves this repo, so the Call counts as a miss\n<${SITE_ORIGIN}/calls>`;
+  const later = reading;
+  const result = callOutcome(c.stars_at_call, later, seven ? HIT_7D : HIT_30D);
   return `${result === "hit" ? "✅ Hit" : "❌ Miss"} at ${seven ? 7 : 30} days: ${esc(c.full_name)} · ${signed(pct(later, c.stars_at_call))} stars since the call (a hit needs ${need})\n<${SITE_ORIGIN}/calls>`;
 }
 

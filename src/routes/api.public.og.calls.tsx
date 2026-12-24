@@ -12,7 +12,7 @@ export const Route = createFileRoute("/api/public/og/calls")({
       GET: async () => {
         const { data } = await publicDb()
           .from("calls")
-          .select("stars_at_call, stars_7d, stars_30d")
+          .select("stars_at_call, stars_7d, stars_30d, checked_7d_at, checked_30d_at")
           .order("called_at", { ascending: false })
           .limit(1000);
         return pngResponse(await svgToPng(callsCardSvg(hitRecord(data ?? []))));

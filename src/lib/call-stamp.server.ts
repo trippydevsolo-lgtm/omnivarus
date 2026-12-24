@@ -18,7 +18,7 @@ export async function loadRepoCall(repoId: number): Promise<RepoCall | null> {
   const db = publicDb();
   const { data: c } = await db
     .from("calls")
-    .select("id, called_at, stars_at_call, stars_7d")
+    .select("id, called_at, stars_at_call, stars_7d, checked_7d_at")
     .eq("repo_id", repoId)
     .order("called_at", { ascending: false })
     .limit(1)
@@ -34,7 +34,7 @@ export async function loadRepoCall(repoId: number): Promise<RepoCall | null> {
       .lt("id", c.id),
   ]);
   if (before.error || tie.error) return null;
-  const outcome = callOutcome(c.stars_at_call, c.stars_7d, HIT_7D);
+  const outcome = callOutcome(c.stars_at_call, c.stars_7d, HIT_7D, c.checked_7d_at);
   return {
     n: (before.count ?? 0) + (tie.count ?? 0) + 1,
     called_at: c.called_at,

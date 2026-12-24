@@ -73,8 +73,12 @@ export function CallsShell({
           ? tr("1 call graded: too few to judge yet")
           : tr("{n} calls graded: too few to judge yet", { n: r.n })
         : tr("Of {n} checked calls", { n: r.n });
-  const rate7 = rate((c) => callOutcome(c.stars_at_call, c.stars_7d, HIT_7D));
-  const rate30 = rate((c) => callOutcome(c.stars_at_call, c.stars_30d, HIT_30D));
+  const rate7 = rate((c) =>
+    callOutcome(c.stars_at_call, c.stars_7d, HIT_7D, c.checked_7d_at ?? null),
+  );
+  const rate30 = rate((c) =>
+    callOutcome(c.stars_at_call, c.stars_30d, HIT_30D, c.checked_30d_at ?? null),
+  );
   const firstAt = data.since ? new Date(data.since).getTime() + WARMUP_DAYS * DAY : null;
   const firstPossible = firstAt !== null && firstAt > Date.now() ? day(firstAt) : null;
   const next = data.nearest?.[0];
@@ -82,7 +86,10 @@ export function CallsShell({
   const nextDue = calls
     .flatMap((c) => {
       const t = new Date(c.called_at).getTime();
-      return [c.stars_7d === null ? t + 7 * DAY : null, c.stars_30d === null ? t + 30 * DAY : null];
+      return [
+        c.stars_7d === null && !c.checked_7d_at ? t + 7 * DAY : null,
+        c.stars_30d === null && !c.checked_30d_at ? t + 30 * DAY : null,
+      ];
     })
     .filter((t): t is number => t !== null)
     .sort((a, b) => a - b)[0];

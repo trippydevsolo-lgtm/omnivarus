@@ -248,13 +248,25 @@ export function earlyView(r: {
   };
 }
 
+/** A Call graded with no star reading: GitHub no longer served the repo at the mark, so it counts as a miss. */
+export function repoGone(starsLater: number | null, checkedAt: string | null | undefined): boolean {
+  return starsLater === null && !!checkedAt;
+}
+
 /** How a call turned out: stars later against stars at the call. */
+/** Fewest stars that count as a hit: the grade rule in whole numbers, so float rounding can't move the line up a star. */
+export function targetStars(starsAtCall: number, needed: number): number {
+  return starsAtCall + Math.ceil((Math.round(needed * 100) * starsAtCall) / 100);
+}
+
 export function callOutcome(
   starsAtCall: number,
   starsLater: number | null,
   needed: number,
+  /** When the grade was recorded. Graded with no reading means the repo was gone at the mark: a miss. */
+  checkedAt: string | null = null,
 ): "hit" | "miss" | "pending" {
-  if (starsLater === null) return "pending";
+  if (starsLater === null) return checkedAt ? "miss" : "pending";
   return starsAtCall > 0 && (starsLater - starsAtCall) / starsAtCall >= needed ? "hit" : "miss";
 }
 
@@ -436,16 +448,28 @@ export function rateText(hits: number, checked: number): string | null {
 
 /** The running track record: only calls old enough to have been checked count toward a rate. */
 export function hitRecord(
-  calls: { stars_at_call: number; stars_7d: number | null; stars_30d: number | null }[],
+  calls: {
+    stars_at_call: number;
+    stars_7d: number | null;
+    stars_30d: number | null;
+    checked_7d_at?: string | null;
+    checked_30d_at?: string | null;
+  }[],
 ): HitRecord {
-  const tally = (pick: (c: (typeof calls)[number]) => number | null, needed: number) => {
+  const tally = (
+    pick: (c: (typeof calls)[number]) => [number | null, string | null | undefined],
+    needed: number,
+  ) => {
     const done = calls
-      .map((c) => callOutcome(c.stars_at_call, pick(c), needed))
+      .map((c) => {
+        const [later, at] = pick(c);
+        return callOutcome(c.stars_at_call, later, needed, at ?? null);
+      })
       .filter((r) => r !== "pending");
     return [done.length, done.filter((r) => r === "hit").length] as const;
   };
-  const [checked7, hits7] = tally((c) => c.stars_7d, HIT_7D);
-  const [checked30, hits30] = tally((c) => c.stars_30d, HIT_30D);
+  const [checked7, hits7] = tally((c) => [c.stars_7d, c.checked_7d_at], HIT_7D);
+  const [checked30, hits30] = tally((c) => [c.stars_30d, c.checked_30d_at], HIT_30D);
   return { calls: calls.length, checked7, hits7, checked30, hits30 };
 }
 

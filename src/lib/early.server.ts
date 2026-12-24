@@ -20,6 +20,7 @@ import {
   daysAgo,
   gh,
   publicDb,
+  confirmGone,
   removeRepos,
   runSweep,
   toRow,
@@ -63,24 +64,31 @@ type GqlRepo = {
 /** The hourly readings are split into this many parts, one scheduled call each, so every call finishes in seconds. */
 export const READING_PARTS = 8;
 
+/** The UTC hour each day when the readings also cover archived repos. */
+export const ARCHIVED_READ_HOUR = 3;
+export function includeArchived(now: Date): boolean {
+  return now.getUTCHours() === ARCHIVED_READ_HOUR;
+}
+
 /** Fresh star and fork counts for one part of the tracked repos, 100 per GitHub request. */
 export async function refreshReadings(part: number, minGapSeconds = 50 * 60): Promise<number> {
   if (!(await claim(`readings:${part}`, minGapSeconds))) return 0;
   const db = await admin();
   const repos: { id: number; owner: string; name: string }[] = [];
+  // Archived repos are read once a day, so a repo that's deleted, renamed or unarchived doesn't stay frozen.
+  const withArchived = includeArchived(new Date());
   for (let from = 0; ; from += 1000) {
-    const { data } = await db
-      .from("repos")
-      .select("id, owner, name")
-      .eq("archived", false)
-      .order("id")
-      .range(from, from + 999);
+    let q = db.from("repos").select("id, owner, name");
+    if (!withArchived) q = q.eq("archived", false);
+    const { data } = await q.order("id").range(from, from + 999);
     repos.push(...(data ?? []).filter((r) => r.id % READING_PARTS === part));
     if (!data || data.length < 1000) break;
   }
   const chunks: (typeof repos)[] = [];
   for (let i = 0; i < repos.length; i += 100) chunks.push(repos.slice(i, i + 100));
   const wentPrivate: number[] = [];
+  // Repos GitHub answered nothing for, in a request that otherwise worked.
+  const missing: number[] = [];
   // GitHub answers under the current name when a repo moved or was renamed.
   const renamed: { id: number; full_name: string }[] = [];
   const counts = (
@@ -94,6 +102,7 @@ export async function refreshReadings(part: number, minGapSeconds = 50 * 60): Pr
       const res = await gh<{ data: Record<string, GqlRepo | null> | null }>("/graphql", { query });
       return chunk.flatMap((r, i) => {
         const g = res?.data?.[`r${i}`];
+        if (res?.data && g === null) missing.push(r.id);
         // A tracked repo that GitHub now marks private is removed, not refreshed.
         if (g && g.databaseId === r.id && g.isPrivate !== false) {
           wentPrivate.push(r.id);
@@ -121,7 +130,8 @@ export async function refreshReadings(part: number, minGapSeconds = 50 * 60): Pr
       });
     })
   ).flat();
-  await removeRepos(wentPrivate);
+  await removeRepos(wentPrivate, "private");
+  await removeRepos(await confirmGone(missing), "gone");
   if (renamed.length > 0) {
     const { error: renameError } = await db.rpc("rename_repos", {
       payload: renamed as unknown as Json,
@@ -623,7 +633,7 @@ export async function runJob(job: string, part: number) {
 }
 
 const CALL_COLS =
-  "id, repo_id, full_name, called_at, score, confidence, stars_at_call, stars_7d, stars_30d" as const;
+  "id, repo_id, full_name, called_at, score, confidence, stars_at_call, stars_7d, stars_30d, checked_7d_at, checked_30d_at" as const;
 
 /** The public track record, plus what there is to show while scores warm up. */
 export async function loadCalls() {

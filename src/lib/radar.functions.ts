@@ -78,7 +78,7 @@ export async function loadOverview() {
       .limit(6),
     db
       .from("calls")
-      .select("stars_at_call, stars_7d, stars_30d")
+      .select("stars_at_call, stars_7d, stars_30d, checked_7d_at, checked_30d_at")
       .order("called_at", { ascending: false })
       .limit(1000),
     db.from("repo_snapshots").select("taken_at").order("taken_at", { ascending: true }).limit(1),

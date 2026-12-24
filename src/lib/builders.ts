@@ -281,7 +281,22 @@ export type AuthorRepoRow = {
   momentum: number | null;
 };
 
-/** Builders ranked by combined momentum, ties by stars then name: the Builders page's full list. */
+/** How many of a builder's repos count toward their Trending momentum. */
+export const TRENDING_TOP_REPOS = 3;
+
+/**
+ * A builder's Trending momentum: the sum of their best TRENDING_TOP_REPOS repos' momentum, counting only
+ * repos above zero. Owning many small repos no longer adds up, and a falling repo never pulls a builder down.
+ */
+export function trendingMomentum(values: (number | null)[]): number {
+  return values
+    .filter((m): m is number => m !== null && Number.isFinite(m) && m > 0)
+    .sort((a, b) => b - a)
+    .slice(0, TRENDING_TOP_REPOS)
+    .reduce((sum, m) => sum + m, 0);
+}
+
+/** Builders ranked by Trending momentum (best 3 repos above zero), ties by stars then name: the Builders page's full list. */
 export function rankAuthors(rows: AuthorRepoRow[]) {
   const by = new Map<
     string,
@@ -290,7 +305,7 @@ export function rankAuthors(rows: AuthorRepoRow[]) {
       avatar_url: string | null;
       repos: number;
       stars: number;
-      momentum: number;
+      ms: (number | null)[];
       top: AuthorRepoRow;
     }
   >();
@@ -303,14 +318,14 @@ export function rankAuthors(rows: AuthorRepoRow[]) {
         avatar_url: r.avatar_url,
         repos: 1,
         stars: r.stars,
-        momentum: m,
+        ms: [r.momentum],
         top: r,
       });
       continue;
     }
     a.repos += 1;
     a.stars += r.stars;
-    a.momentum += m;
+    a.ms.push(r.momentum);
     if (m > (a.top.momentum ?? 0)) {
       a.top = r;
       a.avatar_url = r.avatar_url ?? a.avatar_url;
@@ -322,7 +337,7 @@ export function rankAuthors(rows: AuthorRepoRow[]) {
       avatar_url: a.avatar_url,
       repos: a.repos,
       stars: a.stars,
-      momentum: Math.round(a.momentum * 10) / 10,
+      momentum: Math.round(trendingMomentum(a.ms) * 10) / 10,
       top_repo: a.top.name,
       top_sector: a.top.sector ?? "Uncatalogued",
     }))

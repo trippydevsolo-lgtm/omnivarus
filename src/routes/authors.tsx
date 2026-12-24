@@ -72,7 +72,7 @@ export const Route = createFileRoute("/authors")({
       { property: "og:title", content: "Builders — Omnivarus" },
       {
         property: "og:description",
-        content: "Builders ranked by the combined momentum of their repositories.",
+        content: "Builders ranked by the momentum of their best 3 repositories.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -125,7 +125,7 @@ function Authors() {
         label={tr("The builders behind the code")}
         title={tr("Builders")}
         intro={tr(
-          "People and organisations ranked by the combined momentum of their tracked repositories. One runaway repo can put an author on top; several steady ones can too.",
+          "People and organisations ranked by the momentum of their best 3 tracked repositories. One runaway repo can put an author on top; up to three strong ones can too.",
         )}
       >
         <Link to="/graph" className="btn-line mt-6">
@@ -267,7 +267,7 @@ function Authors() {
                 className="mt-12 flex scroll-mt-28 flex-wrap items-center justify-between gap-3"
               >
                 <div>
-                  <h2 className="label-mono text-signal">{tr("// Ranked by combined momentum")}</h2>
+                  <h2 className="label-mono text-signal">{tr("// Ranked by top 3 repos")}</h2>
                   <p className="label-mono mt-1 text-muted-foreground">
                     {total.toLocaleString("en-US")} {tr("builders")}
                     {pages > 1
