@@ -1,6 +1,6 @@
 import { RouteError } from "@/components/route-states";
 import { useQuery } from "@tanstack/react-query";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, stripSearchParams } from "@tanstack/react-router";
 import { ArrowLeft, Check, Download, Link2, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { toast } from "sonner";
@@ -60,6 +60,8 @@ const slot = z.string().default("").catch("");
 
 export const Route = createFileRoute("/compare")({
   validateSearch: z.object({ a: slot, b: slot, c: slot, d: slot }),
+  // Empty slots stay out of the address: /compare, not /compare?a=&b=&c=&d=.
+  search: { middlewares: [stripSearchParams({ a: "", b: "", c: "", d: "" })] },
   loaderDeps: ({ search }) => ({ a: search.a, b: search.b, c: search.c, d: search.d }),
   loader: async ({ context, deps }) => {
     const load = async (full: string) => {

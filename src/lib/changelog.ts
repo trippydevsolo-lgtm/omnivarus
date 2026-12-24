@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-24",
+    title: msg("Widget, badge and API fixes from a tool audit"),
+    body: msg(
+      "The iframe widget no longer cuts off its numbers on narrow screens: below 520 pixels wide it drops the sparkline and keeps the four figures on one row. A momentum badge for a falling repo is now amber instead of green. The public API's ?sector= matches a sector whatever its case, so rust finds Rust, and a name that matches no sector returns an error listing the sectors instead of an empty list. An empty Compare page now has a clean address.",
+    ),
+  },
+  {
+    date: "2026-12-24",
     title: msg("Changelog: filter by date and sort by busiest days"),
     body: msg(
       "A When box filters the changelog to the last 7 days, the last 30 days, one month (each listed with its number of changes) or dates you pick. Sort adds Busiest days first, for the days with the most changes. The dates stay in the address, so a filtered view can be shared.",

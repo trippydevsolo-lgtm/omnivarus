@@ -5,6 +5,7 @@
  */
 import { earlyView } from "@/lib/early";
 import { pqGrade } from "@/lib/pq";
+import { SECTOR_NAMES } from "@/lib/sectors";
 import { classifySignal, hasGrowthEvidence } from "@/lib/signals";
 
 export const API_VERSION = 1;
@@ -91,13 +92,21 @@ export function parseListParams(q: URLSearchParams): {
   limit: number;
   sort: ApiSort;
   sector: string | null;
+  /** The sector asked for when it matches no sector, so the route can say so instead of an empty list. */
+  unknownSector?: string;
 } {
   const n = Number.parseInt(q.get("limit") ?? "", 10);
   const limit = Number.isFinite(n) ? Math.min(API_LIMIT_MAX, Math.max(1, n)) : 25;
   const s = q.get("sort");
   const sort = (API_SORTS as readonly string[]).includes(s ?? "") ? (s as ApiSort) : "momentum";
-  const sector = q.get("sector")?.slice(0, 60) || null;
-  return { limit, sort, sector };
+  const asked = q.get("sector")?.trim().slice(0, 60) || null;
+  // Sector names match whatever their case ("rust" finds Rust); one that matches none is reported.
+  const sector = asked
+    ? (SECTOR_NAMES.find((s) => s.toLowerCase() === asked.toLowerCase()) ?? null)
+    : null;
+  return asked && !sector
+    ? { limit, sort, sector: null, unknownSector: asked }
+    : { limit, sort, sector };
 }
 
 export const apiHeaders = (maxAge = 300) => ({
