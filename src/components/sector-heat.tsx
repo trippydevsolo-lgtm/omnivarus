@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 
 import { hueStyle } from "@/components/repo-bits";
+import { SectorBars } from "@/components/sector-bars";
 import { sectorHeatQuery } from "@/lib/radar.queries";
 import type { SectorHeat } from "@/lib/sector-heat";
 import { cn } from "@/lib/utils";
@@ -115,12 +116,15 @@ export function SectorHeatGrid({
   heat,
   fallback,
   showAll,
+  limit: max,
 }: {
   heat: SectorHeat[];
   fallback: Fallback;
   showAll: boolean;
+  /** How many tiles a preview shows; ignored with showAll. */
+  limit?: number | undefined;
 }) {
-  const limit = showAll ? Infinity : 8;
+  const limit = showAll ? Infinity : (max ?? 8);
   if (heat.length === 0) {
     return (
       <ul id="sector-grid" className={GRID}>
@@ -129,7 +133,7 @@ export function SectorHeatGrid({
             key={f.sector}
             sector={f.sector}
             count={f.count}
-            className={!showAll && i >= 6 ? "max-md:hidden" : undefined}
+            className={!showAll && max === undefined && i >= 6 ? "max-md:hidden" : undefined}
           />
         ))}
       </ul>
@@ -144,14 +148,43 @@ export function SectorHeatGrid({
           s={s}
           rank={i + 1}
           maxMedian={maxMedian}
-          className={!showAll && i >= 6 ? "max-md:hidden" : undefined}
+          className={!showAll && max === undefined && i >= 6 ? "max-md:hidden" : undefined}
         />
       ))}
     </ol>
   );
 }
 
-export function SectorHeatBoard({ fallback, showAll }: { fallback: Fallback; showAll: boolean }) {
+export function SectorHeatBoard({
+  fallback,
+  showAll,
+  limit,
+}: {
+  fallback: Fallback;
+  showAll: boolean;
+  limit?: number | undefined;
+}) {
   const { data } = useQuery(sectorHeatQuery);
-  return <SectorHeatGrid heat={data ?? []} fallback={fallback} showAll={showAll} />;
+  return <SectorHeatGrid heat={data ?? []} fallback={fallback} showAll={showAll} limit={limit} />;
+}
+
+/** The home page's short chart: the top sectors by median momentum, read with the heat tiles. */
+export function SectorTopChart({ top }: { top: number }) {
+  const tr = useT();
+  const { data } = useQuery(sectorHeatQuery);
+  const heat = (data ?? []).slice(0, top);
+  if (heat.length === 0) return null;
+  return (
+    <div className="mt-8 border border-border bg-background p-3 sm:p-4">
+      <p className="label-mono mb-3 text-muted-foreground">
+        {tr("Median momentum · top {n}", { n: heat.length })}
+      </p>
+      <SectorBars
+        heat={heat}
+        metric="median"
+        compact
+        label={tr("Median momentum, top {n} sectors", { n: heat.length })}
+      />
+    </div>
+  );
 }

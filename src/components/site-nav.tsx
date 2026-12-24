@@ -35,6 +35,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { label: "nav.radar", hint: "Today's rising repos and signals", to: "/", exact: true },
       { label: "nav.screener", hint: "Filter and sort every tracked repo", to: "/screener" },
       { label: "footer.movers", hint: "Most real stars gained in 7 days", to: "/movers" },
+      { label: "footer.sectors", hint: "Every sector, ranked and charted", to: "/sectors" },
       { label: "nav.compare", hint: "Put repos side by side", to: "/compare" },
       { label: "nav.watchlist", hint: "Repos you follow, with alerts", to: "/watchlist" },
     ],

@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-24",
+    title: msg("New Sectors page, in the menu, with a sector chart on the home page"),
+    body: msg(
+      "omnivarus.dev/sectors shows every sector three ways: heat tiles, a sortable table (repos, median momentum, share up in 24h, loudest repo) and a bar chart you can switch between readings. It sits under Discover in the menu and in the footer. The home page now shows the top six sectors and a short chart of the top ten, with a link to the full page, instead of a long grid. Flagged and adult-content repos stay out of every count, and nothing here changes a score, label or Call.",
+    ),
+  },
+  {
+    date: "2026-12-24",
     title: msg(
       "Accessibility pass: clearer page landmarks and no sideways scroll on narrow screens",
     ),
