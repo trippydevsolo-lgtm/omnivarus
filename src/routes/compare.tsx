@@ -22,6 +22,7 @@ import {
   licenseShort,
   licenseTier,
   measuredMomentum,
+  fixed1,
 } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 import { isAdult } from "@/lib/adult";
@@ -262,7 +263,7 @@ function buildRows(items: Derived[], votes: (number | null)[]): { title: string;
         {
           label: msg("Momentum"),
           info: "momentum",
-          cells: each(({ repo }) => ({ text: repo.momentum.toFixed(1), score: repo.momentum })),
+          cells: each(({ repo }) => ({ text: fixed1(repo.momentum), score: repo.momentum })),
         },
         {
           label: msg("Stars"),
@@ -608,7 +609,7 @@ function Compare() {
         items.map((d) => ({
           name: d.repo.full_name,
           stats: [
-            ["Momentum", d.repo.momentum.toFixed(1)],
+            ["Momentum", fixed1(d.repo.momentum)],
             ["Stars", formatCompact(d.repo.stars)],
             ["24h", formatVelocity(d.repo.v24h, d.repo.v24h_measured)],
             ["Early Signal", d.early.state === "ready" ? String(d.early.score) : "Warming up"],

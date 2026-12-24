@@ -7,7 +7,7 @@ import { FollowButton } from "@/components/follow-button";
 import { SectorChip } from "@/components/repo-bits";
 import { builderShareText, momentumShare } from "@/lib/builders";
 import type { Author } from "@/lib/radar.functions";
-import { formatCompact } from "@/lib/signals";
+import { formatCompact, fixed1 } from "@/lib/signals";
 import { SITE_ORIGIN } from "@/lib/feeds";
 
 import { useT } from "@/i18n";
@@ -69,7 +69,7 @@ export function BuilderCard({
         </div>
         <div>
           <dt className="label-mono text-muted-foreground">{tr("Momentum")}</dt>
-          <dd className="num text-sm text-signal">{author.momentum.toFixed(1)}</dd>
+          <dd className="num text-sm text-signal">{fixed1(author.momentum)}</dd>
         </div>
       </dl>
 
@@ -145,7 +145,7 @@ export function BuilderRow({ author, rank }: { author: Author; rank: number }) {
         </span>
       </span>
       <span className="text-right">
-        <span className="num block text-sm text-signal">{author.momentum.toFixed(1)}</span>
+        <span className="num block text-sm text-signal">{fixed1(author.momentum)}</span>
         <span className="label-mono block text-muted-foreground">{tr("mom.")}</span>
       </span>
       <span className="row-above">

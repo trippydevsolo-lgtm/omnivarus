@@ -1,4 +1,4 @@
-import { licenseShort } from "@/lib/signals";
+import { licenseShort, fixed1 } from "@/lib/signals";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -29,7 +29,7 @@ export function HeroDossier({ repo }: { repo: RepoRow }) {
   const reasons = heroReasons(repo, now ?? Date.now(), tr, tag);
   const accent = hot ? "text-hot" : "text-signal";
   const facts: [string, React.ReactNode][] = [
-    ["Momentum", <span className={`num ${accent}`}>{repo.momentum.toFixed(1)}</span>],
+    ["Momentum", <span className={`num ${accent}`}>{fixed1(repo.momentum)}</span>],
     ["24h", <Velocity value={repo.v24h} measured={repo.v24h_measured} />],
     ["Stars", <span className="num">{formatCompact(repo.stars)}</span>],
     ["Language", repo.language ?? "Not stated"],

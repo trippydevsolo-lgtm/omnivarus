@@ -64,6 +64,7 @@ import {
   creativeCommonsNote,
   licenseLabel,
   licenseTier,
+  fixed1,
 } from "@/lib/signals";
 import { SITE_ORIGIN } from "@/lib/feeds";
 
@@ -373,8 +374,8 @@ export function Dossier({
         ],
         [
           "Momentum",
-          repo.momentum.toFixed(1),
-          rival.momentum.toFixed(1),
+          fixed1(repo.momentum),
+          fixed1(rival.momentum),
           repo.momentum > rival.momentum,
           rival.momentum > repo.momentum,
         ],
@@ -622,7 +623,7 @@ export function Dossier({
             className={`border-b border-r border-border bg-surface p-6 ${signal === "BREAKOUT" ? "hot-row" : ""}`}
           >
             <p className="label-mono text-signal">{tr("Momentum score")}</p>
-            <p className="num mt-2 text-6xl sm:text-7xl">{repo.momentum.toFixed(1)}</p>
+            <p className="num mt-2 text-6xl sm:text-7xl">{fixed1(repo.momentum)}</p>
             <p className="mt-3 text-sm text-muted-foreground">
               {tr("3·v₁ₕ + 1.5·v₂₄ₕ + 0.5·v₇d. Not a percentage and not advice.")}
             </p>

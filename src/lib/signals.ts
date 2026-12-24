@@ -205,3 +205,9 @@ export function timeAgo(iso: string | null, now: number, tag = "en"): string {
   if (s < 86400) return `${Math.floor(s / 3600)}h ago`;
   return `${Math.floor(s / 86400)}d ago`;
 }
+
+/** One decimal place, without a "-0.0": a score that rounds to zero reads 0.0. */
+export function fixed1(n: number): string {
+  const s = n.toFixed(1);
+  return s === "-0.0" ? "0.0" : s;
+}

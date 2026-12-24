@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 
 import type { RepoRow } from "@/lib/radar.queries";
-import { classifySignal, formatCompact } from "@/lib/signals";
+import { classifySignal, formatCompact, fixed1 } from "@/lib/signals";
 
 import { useT } from "@/i18n";
 function Line({ repo, right, hot }: { repo: RepoRow; right: string; hot?: boolean }) {
@@ -50,7 +50,7 @@ export function HeroFeed({
           <Line
             key={r.id}
             repo={r}
-            right={r.momentum.toFixed(1)}
+            right={fixed1(r.momentum)}
             hot={classifySignal(r) === "BREAKOUT"}
           />
         ))}

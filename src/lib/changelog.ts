@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-24",
+    title: msg("Accessibility pass 2: plainer words and no -0.0 scores"),
+    body: msg(
+      'A second check of 31 pages on phone and desktop (axe, WCAG 2.2 AA) came back clean, so this pass looked at what an automated scan misses. Scores that round to zero showed as -0.0 on dossiers, lists, badges and embeds; they now read 0.0. The Watchlist and radar used the word "contacts" for repos; they now say repos. On 320px phones the Early Signal score pushed dossiers 2px sideways, and the link next to each Changelog entry was smaller than a fingertip; both are fixed. Nothing here changes a score, label or Call.',
+    ),
+  },
+  {
+    date: "2026-12-24",
     title: msg("New Sectors page, in the menu, with a sector chart on the home page"),
     body: msg(
       "omnivarus.dev/sectors shows every sector three ways: heat tiles, a sortable table (repos, median momentum, share up in 24h, loudest repo) and a bar chart you can switch between readings. It sits under Discover in the menu and in the footer. The home page now shows the top six sectors and a short chart of the top ten, with a link to the full page, instead of a long grid. Flagged and adult-content repos stay out of every count, and nothing here changes a score, label or Call.",

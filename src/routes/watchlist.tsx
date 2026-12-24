@@ -68,7 +68,7 @@ function Watchlist() {
               <span>{tr("Watchlist")}</span>
             </Breadcrumbs>
           }
-          label={tr("Tracked contacts")}
+          label={tr("Tracked repos")}
           title={tr("Watchlist")}
           intro={
             synced
@@ -105,7 +105,7 @@ function Watchlist() {
           </div>
         ) : isPending ? (
           <StateBox kind="loading" className="mt-10">
-            {tr("Scanning {length} contacts…", { length: sorted.length })}
+            {tr("Loading {length} repos…", { length: sorted.length })}
           </StateBox>
         ) : (
           <>

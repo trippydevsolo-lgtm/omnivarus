@@ -8,6 +8,7 @@ import { Breadcrumbs, DocsLink, PageHeader, Panel, StateBox } from "@/components
 import { useT } from "@/i18n";
 import { getBadgeRepo, getFeatured } from "@/lib/badge-page.functions";
 
+import { fixed1 } from "@/lib/signals";
 const DESCRIPTION =
   "Free README badges for any GitHub repo Omnivarus tracks: momentum, 7-day star growth, signal, Q-Day readiness, and a Featured badge that only Called and Breakout repos earn.";
 
@@ -205,7 +206,7 @@ function BadgePage() {
               full_name: b.full_name,
               meta: tr("+{n} stars in 7 days · momentum {m}", {
                 n: b.gain7d.toLocaleString("en-US"),
-                m: b.momentum.toFixed(1),
+                m: fixed1(b.momentum),
               }),
             }))}
             loading={featured.isPending}

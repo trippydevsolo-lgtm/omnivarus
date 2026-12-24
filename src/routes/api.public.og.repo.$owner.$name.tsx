@@ -4,7 +4,7 @@ import { callDay, loadRepoCall } from "@/lib/call-stamp.server";
 import { repoCardSvg } from "@/lib/og-card";
 import { pngResponse, svgToPng } from "@/lib/og-image.server";
 import { publicDb } from "@/lib/radar.server";
-import { formatCompact, formatVelocity, hasGrowthEvidence } from "@/lib/signals";
+import { formatCompact, formatVelocity, hasGrowthEvidence, fixed1 } from "@/lib/signals";
 
 // Link-preview picture for a dossier. Reads stored readings only; never starts a GitHub lookup.
 // A repo that isn't tracked, or is hidden by the malware or adult rules, gets the plain card.
@@ -39,7 +39,7 @@ export const Route = createFileRoute("/api/public/og/repo/$owner/$name")({
                 ["Stars", formatCompact(data.stars)],
                 ["7-day growth", data.v7d_measured ? formatVelocity(data.v7d, true) : "Warming up"],
                 ["Early Signal", scored ? String(data.early_score) : "Warming up"],
-                ["Momentum", growth ? data.momentum.toFixed(1) : "Warming up"],
+                ["Momentum", growth ? fixed1(data.momentum) : "Warming up"],
               ],
               call: call && {
                 n: call.n,
