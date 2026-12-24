@@ -6,6 +6,20 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-24",
+    title: msg("Changelog: filter by date and sort by busiest days"),
+    body: msg(
+      "A When box filters the changelog to the last 7 days, the last 30 days, one month (each listed with its number of changes) or dates you pick. Sort adds Busiest days first, for the days with the most changes. The dates stay in the address, so a filtered view can be shared.",
+    ),
+  },
+  {
+    date: "2026-12-24",
+    title: msg("Faster Builders page"),
+    body: msg(
+      "Builders now reads only what the open tab shows: the Ranked list no longer waits on the Rising, Builder moves and Followers lists. The saved ranking is packed to about half its size so it reads faster, the other tabs are kept for 2 minutes, and the cards layout is only drawn when you pick it. The ranking itself is unchanged.",
+    ),
+  },
+  {
+    date: "2026-12-24",
     title: msg("Screener: download CSV, copy a link, save views"),
     body: msg(
       "The Screener can download the repos that match your filters as a CSV file, in the same order, up to the top 500, with 1h, 24h and 7d growth each marked measured or estimated. Copy link copies a link to the exact filters and sort. Save view keeps up to 12 filter sets as buttons above the results, in this browser only, with no account needed. Nothing about who watched or voted is in the file, and nothing you save is sent to Omnivarus.",

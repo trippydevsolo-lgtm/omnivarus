@@ -74,7 +74,8 @@ type MoveRow = {
   repos: (RepoRef & HiddenFields) | null;
 };
 
-export async function loadBuilders() {
+/** `report.failed` is set when a read failed, so callers can skip caching a partial answer. */
+export async function loadBuilders(report?: { failed: boolean }) {
   const db = await admin();
   const [rising, moves] = await Promise.all([
     db.rpc("rising_builders", { max_rows: 60 }),
@@ -89,6 +90,7 @@ export async function loadBuilders() {
   ]);
   if (rising.error) console.error("Rising builders failed", rising.error.message);
   if (moves.error) console.error("Builder moves failed", moves.error.message);
+  if (report && (rising.error || moves.error)) report.failed = true;
   return {
     rising: ((rising.data as unknown as RisingRow[] | null) ?? [])
       .flatMap((r) => {
@@ -162,8 +164,9 @@ export async function buildGraph() {
 }
 
 /** Follows made on Omnivarus per builder: totals only, never who follows whom. */
-export async function loadFollowTotals(): Promise<FollowTotal[]> {
+export async function loadFollowTotals(report?: { failed: boolean }): Promise<FollowTotal[]> {
   const { data, error } = await (await admin()).rpc("follow_totals", { max_rows: 100 });
   if (error) console.error("Follow totals failed", error.message);
+  if (report && error) report.failed = true;
   return (data as unknown as FollowTotal[] | null) ?? [];
 }

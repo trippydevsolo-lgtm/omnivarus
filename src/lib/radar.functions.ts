@@ -9,7 +9,13 @@ import { createAddLimit } from "./add-limit";
 import { hitRecord } from "./early";
 import { loadCall, loadCallBoard, loadSweepFinds, loadCalls, runSignals } from "./early.server";
 import { loadBuilder } from "./builders.server";
-import { authorsPage, rankAuthors, type AuthorRepoRow } from "./builders";
+import {
+  authorsPage,
+  packAuthors,
+  rankAuthors,
+  unpackAuthors,
+  type AuthorRepoRow,
+} from "./builders";
 import { LIST_COLS, SEED_STEPS, loadRepo, publicDb, runSweep, withSparks } from "./radar.server";
 import { ADULT_FILTER } from "./adult";
 import { SECTOR_NAMES } from "./sectors";
@@ -409,13 +415,19 @@ function allAuthors(adult: boolean): Promise<Author[]> {
   const key = authorsSnapshotKey(adult);
   return pageCache.get(
     key,
-    // The full read is the slow part, so its answer is saved in the database for every instance.
-    () => snapshotGet(key, SNAPSHOT_MAX_AGE_MS, () => readAllAuthors(adult)),
+    // The full read is the slow part, so its answer is saved in the database for every instance,
+    // packed to about half the size so the saved row reads faster.
+    async () =>
+      unpackAuthors(await snapshotGet(key, SNAPSHOT_MAX_AGE_MS, () => readAllAuthorsPacked(adult))),
     AUTHORS_CACHE_MS,
   );
 }
 
-export const authorsSnapshotKey = (adult: boolean) => `authors:v1:${adult ? "adult" : "listed"}`;
+// v2: packed rows (see packAuthors). Bumped so a new release never reads the old shape.
+export const authorsSnapshotKey = (adult: boolean) => `authors:v2:${adult ? "adult" : "listed"}`;
+
+export const readAllAuthorsPacked = async (adult: boolean) =>
+  packAuthors(await readAllAuthors(adult));
 
 export async function readAllAuthors(adult: boolean): Promise<Author[]> {
   const db = publicDb();

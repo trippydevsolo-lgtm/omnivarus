@@ -13,10 +13,13 @@ import {
   byDay,
   CHANGELOG_TOPICS,
   changelogPage,
+  dateWindow,
   filterChanges,
+  monthsOf,
   TOPIC_LABELS,
   topicCounts,
   topicsOf,
+  utcToday,
   type ChangelogSort,
   type ChangelogTopic,
 } from "@/lib/changelog-filter";
@@ -82,8 +85,18 @@ export type ChangelogSearch = {
   q?: string | undefined;
   topic?: ChangelogTopic | undefined;
   sort?: ChangelogSort | undefined;
+  when?: string | undefined;
+  from?: string | undefined;
+  to?: string | undefined;
   page?: number | undefined;
 };
+
+const monthName = (ym: string) =>
+  new Date(`${ym}-01T00:00:00Z`).toLocaleDateString("en-GB", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
 
 function Changes({
   items,
@@ -99,6 +112,11 @@ function Changes({
   const tr = useT();
   const inputId = useId();
   const sortId = useId();
+  const whenId = useId();
+  const fromId = useId();
+  const toId = useId();
+  const months = useMemo(() => monthsOf(items), [items]);
+  const span = dateWindow(search.when, search.from, search.to, utcToday());
   const [draft, setDraft] = useState(search.q ?? "");
   useEffect(() => setDraft(search.q ?? ""), [search.q]);
   const counts = useMemo(() => topicCounts(items), [items]);
@@ -108,14 +126,16 @@ function Changes({
         q: search.q,
         topic: search.topic,
         sort: search.sort,
+        start: span?.start,
+        end: span?.end,
         // Search what the visitor reads as well as the English, so it works in every language.
         text: (e) => `${e.title} ${e.body} ${tr(e.title)} ${tr(e.body)}`,
       }),
-    [items, search.q, search.topic, search.sort, tr],
+    [items, search.q, search.topic, search.sort, span?.start, span?.end, tr],
   );
   const page = changelogPage(shown, search.page ?? 1);
   const days = byDay(page.rows);
-  const filtered = !!(search.q || search.topic);
+  const filtered = !!(search.q || search.topic || span);
   const setTopic = (t: ChangelogTopic | undefined) =>
     onSearch({ ...search, topic: t === search.topic ? undefined : t, page: undefined });
 
@@ -159,7 +179,10 @@ function Changes({
               onChange={(ev) =>
                 onSearch({
                   ...search,
-                  sort: ev.target.value === "oldest" ? "oldest" : undefined,
+                  sort:
+                    ev.target.value === "oldest" || ev.target.value === "busiest"
+                      ? ev.target.value
+                      : undefined,
                   page: undefined,
                 })
               }
@@ -167,8 +190,76 @@ function Changes({
             >
               <option value="newest">{tr("Newest first")}</option>
               <option value="oldest">{tr("Oldest first")}</option>
+              <option value="busiest">{tr("Busiest days first")}</option>
             </select>
           </div>
+        </div>
+        <div className="mt-3 lg:mt-5">
+          <label htmlFor={whenId} className="label-mono block text-muted-foreground">
+            {tr("When")}
+          </label>
+          <select
+            id={whenId}
+            value={search.when ?? ""}
+            onChange={(ev) =>
+              onSearch({
+                ...search,
+                when: ev.target.value || undefined,
+                from: ev.target.value === "range" ? search.from : undefined,
+                to: ev.target.value === "range" ? search.to : undefined,
+                page: undefined,
+              })
+            }
+            className="mt-1 h-11 w-full border border-input bg-background px-3 font-mono text-sm focus:border-signal"
+          >
+            <option value="">{tr("Any time")}</option>
+            <option value="7d">{tr("Last 7 days")}</option>
+            <option value="30d">{tr("Last 30 days")}</option>
+            {months.map((m) => (
+              <option key={m.month} value={m.month}>
+                {monthName(m.month)} ({m.count})
+              </option>
+            ))}
+            <option value="range">{tr("Pick dates…")}</option>
+          </select>
+          {search.when === "range" ? (
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              <div className="min-w-0">
+                <label htmlFor={fromId} className="label-mono block text-muted-foreground">
+                  {tr("From")}
+                </label>
+                <input
+                  id={fromId}
+                  type="date"
+                  value={search.from ?? ""}
+                  min={months.at(-1) ? `${months.at(-1)!.month}-01` : undefined}
+                  max={search.to}
+                  onChange={(ev) =>
+                    onSearch(
+                      { ...search, from: ev.target.value || undefined, page: undefined },
+                      true,
+                    )
+                  }
+                  className="mt-1 h-11 w-full min-w-0 border border-input bg-background px-2 font-mono text-sm focus:border-signal"
+                />
+              </div>
+              <div className="min-w-0">
+                <label htmlFor={toId} className="label-mono block text-muted-foreground">
+                  {tr("To")}
+                </label>
+                <input
+                  id={toId}
+                  type="date"
+                  value={search.to ?? ""}
+                  min={search.from}
+                  onChange={(ev) =>
+                    onSearch({ ...search, to: ev.target.value || undefined, page: undefined }, true)
+                  }
+                  className="mt-1 h-11 w-full min-w-0 border border-input bg-background px-2 font-mono text-sm focus:border-signal"
+                />
+              </div>
+            </div>
+          ) : null}
         </div>
         <fieldset className="mt-4 min-w-0 lg:mt-5">
           <legend className="label-mono text-muted-foreground">{tr("Topic")}</legend>
@@ -225,7 +316,7 @@ function Changes({
         </div>
         {shown.length === 0 ? (
           <StateBox className="mt-6">
-            {tr("Nothing matches these filters. Try fewer words or another topic.")}
+            {tr("Nothing matches these filters. Try fewer words, another topic or wider dates.")}
           </StateBox>
         ) : (
           <ol className="mt-2">

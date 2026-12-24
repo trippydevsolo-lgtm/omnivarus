@@ -10,7 +10,7 @@ import {
   authorsSnapshotKey,
   loadOverview,
   OVERVIEW_SNAPSHOT_KEY,
-  readAllAuthors,
+  readAllAuthorsPacked,
 } from "./radar.functions";
 import { buildStatus, STATUS_SNAPSHOT_KEY } from "./status.server";
 
@@ -18,7 +18,7 @@ export async function refreshSnapshots(): Promise<Record<string, "ok" | "failed"
   const parts: [string, () => Promise<unknown>][] = [
     [STATUS_SNAPSHOT_KEY, buildStatus],
     [OVERVIEW_SNAPSHOT_KEY, loadOverview],
-    [authorsSnapshotKey(false), () => readAllAuthors(false)],
+    [authorsSnapshotKey(false), () => readAllAuthorsPacked(false)],
     [GRAPH_SNAPSHOT_KEY, buildGraph],
   ];
   const settled = await Promise.allSettled(

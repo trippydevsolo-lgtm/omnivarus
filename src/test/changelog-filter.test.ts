@@ -1,7 +1,16 @@
 import { describe, expect, it } from "vitest";
 
 import { METHOD_CHANGES, PRODUCT_CHANGES, type ChangeEntry } from "@/lib/changelog";
-import { byDay, changelogPage, filterChanges, topicCounts, topicsOf } from "@/lib/changelog-filter";
+import {
+  byDay,
+  changelogPage,
+  changelogSearch,
+  dateWindow,
+  filterChanges,
+  monthsOf,
+  topicCounts,
+  topicsOf,
+} from "@/lib/changelog-filter";
 
 const e = (date: string, title: string, body = ""): ChangeEntry => ({ date, title, body });
 const list = [
@@ -42,5 +51,79 @@ describe("changelog filters", () => {
     const all = [...PRODUCT_CHANGES, ...METHOD_CHANGES];
     const counts = topicCounts(all);
     expect(counts.other).toBeLessThan(all.length * 0.15);
+  });
+});
+
+describe("changelog dates", () => {
+  const E = (date: string, title = date) => ({ date, title, body: "" }) as never;
+  const all = [
+    E("2026-12-24", "a"),
+    E("2026-12-24", "b"),
+    E("2026-12-20"),
+    E("2026-11-30"),
+    E("2026-12-01"),
+  ];
+
+  it("works out rolling windows, months and own dates", () => {
+    expect(dateWindow("7d", undefined, undefined, "2026-12-24")).toEqual({
+      start: "2026-12-18",
+      end: "2026-12-24",
+    });
+    expect(dateWindow("30d", undefined, undefined, "2026-12-24")).toEqual({
+      start: "2026-11-25",
+      end: "2026-12-24",
+    });
+    expect(dateWindow("2026-02", undefined, undefined, "2026-12-24")).toEqual({
+      start: "2026-02-01",
+      end: "2026-02-28",
+    });
+    expect(dateWindow("range", "2026-12-20", "2026-12-01", "x")).toEqual({
+      start: "2026-12-01",
+      end: "2026-12-20",
+    });
+    expect(dateWindow("range", "2026-12-20", undefined, "x")).toEqual({
+      start: "2026-12-20",
+      end: undefined,
+    });
+    expect(dateWindow("range", "nope", undefined, "x")).toBeUndefined();
+    expect(dateWindow(undefined, "2026-12-20", undefined, "x")).toBeUndefined();
+  });
+
+  it("keeps only entries inside the dates", () => {
+    const w = dateWindow("2026-12", undefined, undefined, "2026-12-24")!;
+    expect(filterChanges(all, { start: w.start, end: w.end }).map((e) => e.date)).toEqual([
+      "2026-12-24",
+      "2026-12-24",
+      "2026-12-20",
+      "2026-12-01",
+    ]);
+  });
+
+  it("puts the busiest days first, newer first on a tie, same-day order kept", () => {
+    expect(filterChanges(all, { sort: "busiest" }).map((e) => e.title)).toEqual([
+      "a",
+      "b",
+      "2026-12-20",
+      "2026-12-01",
+      "2026-11-30",
+    ]);
+  });
+
+  it("lists months newest first with counts", () => {
+    expect(monthsOf(all)).toEqual([
+      { month: "2026-12", count: 4 },
+      { month: "2026-11", count: 1 },
+    ]);
+  });
+
+  it("reads and cleans the address bar", () => {
+    expect(
+      changelogSearch.parse({ sort: "busiest", when: "2026-12", from: "bad", to: "2026-12-01" }),
+    ).toEqual({
+      sort: "busiest",
+      when: "2026-12",
+      to: "2026-12-01",
+    });
+    expect(changelogSearch.parse({ when: "2026-13" })).toEqual({});
   });
 });

@@ -371,3 +371,57 @@ export function authorsPage<T extends { momentum: number }>(
     yardstick: momentumYardstick(ranked.map((a) => a.momentum)),
   };
 }
+
+/** A ranked builder as the Builders page uses it. */
+export type RankedAuthor = {
+  owner: string;
+  avatar_url: string | null;
+  repos: number;
+  stars: number;
+  momentum: number;
+  top_repo: string;
+  top_sector: string;
+};
+
+const AVATAR_PREFIX = "https://avatars.githubusercontent.com/";
+
+/**
+ * The saved Builders ranking, packed as rows of values instead of objects with repeated field
+ * names, and with the shared avatar address left off: about half the size, so every visitor's
+ * read of the saved row is faster. `unpackAuthors` gives back exactly what went in.
+ */
+export type PackedAuthors = {
+  v: 2;
+  rows: [string, string | null, number, number, number, string, string][];
+};
+
+export function packAuthors(list: RankedAuthor[]): PackedAuthors {
+  return {
+    v: 2,
+    rows: list.map((a) => [
+      a.owner,
+      a.avatar_url?.startsWith(AVATAR_PREFIX)
+        ? a.avatar_url.slice(AVATAR_PREFIX.length)
+        : a.avatar_url === null
+          ? null
+          : `=${a.avatar_url}`,
+      a.repos,
+      a.stars,
+      a.momentum,
+      a.top_repo,
+      a.top_sector,
+    ]),
+  };
+}
+
+export function unpackAuthors(packed: PackedAuthors): RankedAuthor[] {
+  return packed.rows.map(([owner, av, repos, stars, momentum, top_repo, top_sector]) => ({
+    owner,
+    avatar_url: av === null ? null : av.startsWith("=") ? av.slice(1) : `${AVATAR_PREFIX}${av}`,
+    repos,
+    stars,
+    momentum,
+    top_repo,
+    top_sector,
+  }));
+}
