@@ -57,7 +57,7 @@ export function SectorBars({
               )}
             >
               <span className="flex min-w-0 items-center gap-1.5">
-                <span className="hue-text truncate font-display text-xs font-bold uppercase sm:text-sm">
+                <span className="hue-text font-display leading-tight sm:truncate text-xs font-bold uppercase sm:text-sm">
                   {s.sector}
                 </span>
                 <NewTag sector={s.sector} className="text-signal" />

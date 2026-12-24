@@ -14,7 +14,7 @@ import { DocsLink, StateBox, Tile, TileGrid } from "@/components/kit";
 import { HeroFeed } from "@/components/hero-feed";
 import { LazyInView } from "@/components/lazy-in-view";
 import { QdayTopThree } from "@/components/qday-top-three";
-import { SectorHeatBoard, SectorHeatGrid, SectorTopChart } from "@/components/sector-heat";
+import { SectorHeatBoard, SectorHeatGrid } from "@/components/sector-heat";
 import { HeroDossier } from "@/components/hero-dossier";
 import { TopThree } from "@/components/top-three";
 import { RepoLine, SectionLabel } from "@/components/repo-bits";
@@ -688,7 +688,6 @@ function Index() {
             }
           >
             <SectorHeatBoard fallback={countSectors} showAll={false} limit={6} />
-            <SectorTopChart top={10} />
           </LazyInView>
           <Link to="/sectors" className="btn-line mt-6 gap-2">
             {tr("All {sectorCount} sectors", { sectorCount: SECTOR_COUNT })}{" "}

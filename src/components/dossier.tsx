@@ -186,7 +186,7 @@ function Glance({
         >
           {value}
         </span>
-        <span className="mt-1 block truncate text-xs text-muted-foreground">{hint}</span>
+        <span className="mt-1 block line-clamp-2 text-xs text-muted-foreground">{hint}</span>
       </Link>
     </li>
   );
