@@ -13,6 +13,18 @@ const none: FitReadings = {
     platforms: { android: false, ios: false },
     read: { manifest: 0, plist: 0 },
   },
+  models: {
+    status: "ok",
+    checked: true,
+    applies: false,
+    counts: { pickleFiles: 0, safeFiles: 0, notebooks: 0, sourcesRead: 4 },
+  },
+  contracts: {
+    status: "ok",
+    checked: true,
+    applies: false,
+    counts: { contracts: 0, frameworks: 0 },
+  },
   agent: { status: "ok", result: { isAgent: false, frameworks: [], agentTopics: [] } },
   identity: { status: "ok", result: { implemented: false, mentioned: false } },
   fit: { status: "ok", result: { authFamilies: [], cryptoLibs: 0, depsAvailable: true } },
@@ -44,6 +56,8 @@ describe("fitRows", () => {
       infra: "none",
       cpp: "none",
       mobile: "none",
+      models: "none",
+      contracts: "none",
       agent: "none",
       identity: "none",
     });
@@ -61,6 +75,18 @@ describe("fitRows", () => {
         platforms: { android: true, ios: true },
         read: { manifest: 2, plist: 1 },
       },
+      models: {
+        status: "ok",
+        checked: true,
+        applies: true,
+        counts: { pickleFiles: 2, safeFiles: 1, notebooks: 0, sourcesRead: 12 },
+      },
+      contracts: {
+        status: "ok",
+        checked: true,
+        applies: true,
+        counts: { contracts: 9, frameworks: 1 },
+      },
       agent: { status: "ok", result: { isAgent: true, frameworks: ["MCP"], agentTopics: [] } },
       fit: {
         status: "ok",
@@ -75,6 +101,8 @@ describe("fitRows", () => {
     });
     expect(ev["infra"]).toHaveLength(2);
     expect(ev["mobile"]).toHaveLength(2);
+    expect(ev["models"]).toHaveLength(2);
+    expect(ev["contracts"]?.[0]?.vars).toEqual({ n: 9 });
     expect(ev["agent"]?.[0]?.vars).toEqual({ name: "MCP" });
     expect(ev["identity"]?.[0]?.vars).toEqual({ name: "JSON Web Tokens" });
   });

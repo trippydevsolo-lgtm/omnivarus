@@ -23,11 +23,12 @@ describe("sector coverage", () => {
 
   it("keeps the counts the Docs and changelog state", () => {
     const n = (l: string) => Object.values(SECTOR_COVERAGE).filter((c) => c.level === l).length;
-    expect([n("deep"), n("standard"), n("basic")]).toEqual([12, 10, 3]);
+    expect([n("deep"), n("standard"), n("basic")]).toEqual([14, 11, 0]);
   });
 
   it("is honest about Web3 and returns nothing for repos without a sector", () => {
-    expect(sectorCoverage("Web3")?.level).toBe("basic");
+    // Hygiene checks only: Web3 never reads as deeper, because contracts themselves aren't audited.
+    expect(sectorCoverage("Web3")?.level).toBe("standard");
     expect(sectorCoverage("Web3")?.notChecked).toMatch(/no contract audits/);
     expect(sectorCoverage(null)).toBeNull();
     expect(sectorCoverage("Not a sector")).toBeNull();
