@@ -8,6 +8,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { NewTag } from "@/components/new-tag";
 import { useT, type MessageKey } from "@/i18n";
 import { cn } from "@/lib/utils";
 
@@ -44,6 +45,7 @@ export const NAV_GROUPS: NavGroup[] = [
     pages: [
       { label: "nav.calls", hint: "Every Call, hit or miss", to: "/calls", exact: true },
       { label: "Call board", hint: "Repos closest to a Call", to: "/calls/board" },
+      { label: "Already called", hint: "Every Call so far, sortable", to: "/calls/called" },
       { label: "Sweep finds", hint: "What each sweep found, by date", to: "/calls/finds" },
       { label: "Tamper-proof record", hint: "The signed, dated log", to: "/calls/record" },
       { label: "How it works", hint: "How Calls are made and graded", to: "/calls/method" },
@@ -210,6 +212,7 @@ export function GroupMenus({
                       >
                         {t(p.label)}
                         {p.to === "/watchlist" ? alert : null}
+                        <NewTag path={p.to} className="text-signal" />
                       </span>
                       <span className="text-xs text-muted-foreground">{t(p.hint)}</span>
                     </NavPageLink>

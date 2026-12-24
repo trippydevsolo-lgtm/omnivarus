@@ -1,3 +1,4 @@
+import { NewTag } from "@/components/new-tag";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 
@@ -41,8 +42,11 @@ export function HeatTile({
           style={{ opacity: heat }}
         />
         <span className="flex items-baseline justify-between gap-3">
-          <span className="hue-text truncate font-display text-sm font-bold uppercase">
-            {s.sector}
+          <span className="flex min-w-0 items-center gap-2">
+            <span className="hue-text truncate font-display text-sm font-bold uppercase">
+              {s.sector}
+            </span>
+            <NewTag sector={s.sector} className="text-signal" />
           </span>
           <span className="label-mono shrink-0 text-muted-foreground">#{rank}</span>
         </span>
@@ -94,8 +98,11 @@ function CountTile({
         className="fx-spot block min-h-[13.5rem] p-4 transition-colors hover:bg-accent sm:p-5"
       >
         <span aria-hidden="true" className="hue-bg absolute inset-y-0 left-0 w-1 opacity-40" />
-        <span className="hue-text block truncate font-display text-sm font-bold uppercase">
-          {sector}
+        <span className="flex min-w-0 items-center gap-2">
+          <span className="hue-text truncate font-display text-sm font-bold uppercase">
+            {sector}
+          </span>
+          <NewTag sector={sector} className="text-signal" />
         </span>
         <span className="num mt-3 block text-2xl">{count}</span>
         <span className="label-mono text-muted-foreground">{tr("repos tracked")}</span>

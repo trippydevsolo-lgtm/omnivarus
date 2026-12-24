@@ -1,3 +1,4 @@
+import { AdultListGate, AdultTag } from "@/components/adult-gate";
 import { RouteError } from "@/components/route-states";
 import { CompareButton } from "@/components/compare-tray";
 import { useSuspenseQuery } from "@tanstack/react-query";
@@ -629,6 +630,12 @@ function Screener() {
           {tr("Hide adult content")}
         </label>
         <DocsLink to="adult-content">{tr("How this filter works")}</DocsLink>
+        <AdultListGate
+          active={!!search.adult}
+          onNo={() =>
+            void navigate({ search: (prev) => ({ ...prev, adult: false, page: 1 }), replace: true })
+          }
+        />
       </div>
       <div
         ref={resultsRef}
@@ -883,6 +890,7 @@ function Screener() {
                                   <span className="text-muted-foreground">{r.owner}/</span>
                                   {r.name}
                                 </span>
+                                {search.adult ? <AdultTag repo={r} /> : null}
                               </span>
                               <span className="mt-1 flex items-center gap-3">
                                 <SectorChip sector={r.sector} />

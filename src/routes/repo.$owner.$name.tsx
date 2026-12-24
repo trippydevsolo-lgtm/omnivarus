@@ -3,6 +3,7 @@ import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { Dossier } from "@/components/dossier";
 import { RouteError } from "@/components/route-states";
 import { UntrackedRepo } from "@/components/untracked-repo";
+import { isAdult } from "@/lib/adult";
 import { formatCompact } from "@/lib/signals";
 import { shareImage } from "@/lib/feeds";
 import { repoQuery } from "@/lib/radar.queries";
@@ -41,6 +42,7 @@ export const Route = createFileRoute("/repo/$owner/$name")({
               content: (loaderData.description ?? "Repository signal dossier").slice(0, 158),
             },
             { property: "og:type", content: "article" },
+            ...(isAdult(loaderData) ? [{ name: "robots", content: "noindex" }] : []),
             ...shareImage(
               `/api/public/og/repo/${loaderData.owner}/${loaderData.name}`,
               `${loaderData.full_name} on Omnivarus`,

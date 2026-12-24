@@ -1,6 +1,6 @@
-// Already called, on /calls/board: repos called in the last 30 days. They can't be called again
-// yet, so they sit here instead of on the board and never count as candidates. Each row keeps the
-// score at the call next to today's score, but only stars at the 7- and 30-day readings grade it.
+// Already called (/calls/called): every Call as a row. Repos called in the last 30 days can't be
+// called again yet, so they are not on the Call board and never count as candidates. Each row keeps
+// the score at the call next to today's score, but only stars at the 7- and 30-day readings grade it.
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
@@ -14,6 +14,7 @@ import {
   type CallRow,
 } from "@/components/call-receipt";
 import { HIT_30D, HIT_7D, NO_REPEAT_DAYS, callOutcome, callProgress } from "@/lib/early";
+import { coolingDown } from "@/lib/called-list";
 import { cn } from "@/lib/utils";
 
 import { useT } from "@/i18n";
@@ -25,7 +26,7 @@ export function recentCalls(calls: CallRow[], now: number) {
     .filter(({ c }) => new Date(c.called_at).getTime() + NO_REPEAT_DAYS * DAY > now);
 }
 
-function Row({ c, n, now }: { c: CallRow; n: number; now: number }) {
+export function CalledRow({ c, n, now }: { c: CallRow; n: number; now: number }) {
   const tr = useT();
   const [owner = "", name = ""] = c.full_name.split("/");
   const calledAt = new Date(c.called_at).getTime();
@@ -46,6 +47,12 @@ function Row({ c, n, now }: { c: CallRow; n: number; now: number }) {
             {tr("Call #{n}", { n })}
           </Link>{" "}
           · {day(c.called_at)}
+          {coolingDown(c, now) ? (
+            <>
+              {" · "}
+              {tr("callable again {date}", { date: day(calledAt + NO_REPEAT_DAYS * DAY) })}
+            </>
+          ) : null}
         </p>
         <Link
           to="/repo/$owner/$name"
@@ -148,36 +155,5 @@ function Row({ c, n, now }: { c: CallRow; n: number; now: number }) {
         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
       </Link>
     </li>
-  );
-}
-
-export function AlreadyCalled({ calls, now }: { calls: CallRow[]; now: number }) {
-  const tr = useT();
-  const recent = recentCalls(calls, now);
-  if (recent.length === 0) return null;
-  return (
-    <section aria-labelledby="already-called-heading" className="mt-6">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 id="already-called-heading" className="font-display text-lg font-bold uppercase">
-          {tr("Already called")}
-        </h3>
-        <p className="label-mono text-muted-foreground">
-          {recent.length === 1
-            ? tr("1 repo, not counted on the board")
-            : tr("{n} repos, not counted on the board", { n: recent.length })}
-        </p>
-      </div>
-      <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-        {tr(
-          "Called in the last {days} days, so not called again yet. They sit here instead of on the board. A call is graded only on its stars 7 and 30 days later; today's score is shown for context and never changes the grade.",
-          { days: NO_REPEAT_DAYS },
-        )}
-      </p>
-      <ol className="mt-3 grid gap-2">
-        {recent.map(({ c, n }) => (
-          <Row key={c.id} c={c} n={n} now={now} />
-        ))}
-      </ol>
-    </section>
   );
 }

@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-24",
+    title: msg("Already called page, top 5 Calls, New tags and an 18+ notice"),
+    body: msg(
+      "Every Call now has its own page, Already called, between the Call board and Sweep finds: 25 a page, with Next, Previous, Go to page and six sorts. The main Calls page shows the top 5 calls by progress toward the same +10% target, so a small repo and a big one are judged alike, then the three newest receipts. New pages and sectors carry a New tag that disappears by itself 14 days after they went live; nothing about your visits is stored. Adult-content repos now carry an 18+ tag, and a one-time notice asks whether you are 18 or older before they show in a list or their dossier opens. It's a notice, not age verification, and your answer stays in your browser.",
+    ),
+  },
+  {
+    date: "2026-12-24",
     title: msg("Star check and basic checks on dossiers"),
     body: msg(
       "Dossiers have a new Star check panel: of a repo's latest stargazers (up to 100), how many accounts were brand new when they starred and how many are empty. Counts only, no names, and it is not proof of fake stars. Repos OpenSSF Scorecard hasn't scanned now get basic checks in its place, labelled as Omnivarus's own: security policy, license, Dependabot or Renovate, and last push. Neither one changes any score.",

@@ -3,6 +3,7 @@
 import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 
 import { Dossier } from "@/components/dossier";
+import { isAdult } from "@/lib/adult";
 import { DOSSIER_TABS, type DossierTab } from "@/lib/dossier-tabs";
 import { RouteError } from "@/components/route-states";
 import { shareImage } from "@/lib/feeds";
@@ -58,6 +59,7 @@ export const Route = createFileRoute("/repo/$owner/$name_/$tab")({
               content: (HINTS[loaderData.tab] ?? "Repository signal dossier").slice(0, 158),
             },
             { property: "og:type", content: "article" },
+            ...(isAdult(loaderData.repo) ? [{ name: "robots", content: "noindex" }] : []),
             ...shareImage(
               `/api/public/og/repo/${loaderData.repo.owner}/${loaderData.repo.name}`,
               `${loaderData.repo.full_name} on Omnivarus`,

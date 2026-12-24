@@ -1,3 +1,4 @@
+import { AdultListGate } from "@/components/adult-gate";
 import { RouteError } from "@/components/route-states";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -304,6 +305,15 @@ function Authors() {
                     {tr("Hide adult content")}
                   </label>
                   <DocsLink to="adult-content">{tr("How the adult filter works")}</DocsLink>
+                  <AdultListGate
+                    active={adult}
+                    onNo={() =>
+                      void navigate({
+                        search: (prev) => ({ ...prev, adult: undefined, page: undefined }),
+                        replace: true,
+                      })
+                    }
+                  />
                   <div
                     role="group"
                     aria-label={tr("Layout")}

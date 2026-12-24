@@ -41,6 +41,7 @@ import { Route as AdminSiteRouteImport } from './routes/admin.site'
 import { Route as AuthorLoginRouteImport } from './routes/author.$login'
 import { Route as CallsNRouteImport } from './routes/calls_.$n'
 import { Route as CallsBoardRouteImport } from './routes/calls_.board'
+import { Route as CallsCalledRouteImport } from './routes/calls_.called'
 import { Route as CallsFindsRouteImport } from './routes/calls_.finds'
 import { Route as CallsMethodRouteImport } from './routes/calls_.method'
 import { Route as CallsRecordRouteImport } from './routes/calls_.record'
@@ -232,6 +233,11 @@ const CallsBoardRoute = CallsBoardRouteImport.update({
   path: '/calls/board',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CallsCalledRoute = CallsCalledRouteImport.update({
+  id: '/calls_/called',
+  path: '/calls/called',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CallsFindsRoute = CallsFindsRouteImport.update({
   id: '/calls_/finds',
   path: '/calls/finds',
@@ -414,6 +420,7 @@ export interface FileRoutesByFullPath {
   '/author/$login': typeof AuthorLoginRoute
   '/calls/$n': typeof CallsNRoute
   '/calls/board': typeof CallsBoardRoute
+  '/calls/called': typeof CallsCalledRoute
   '/calls/finds': typeof CallsFindsRoute
   '/calls/method': typeof CallsMethodRoute
   '/calls/record': typeof CallsRecordRoute
@@ -477,6 +484,7 @@ export interface FileRoutesByTo {
   '/author/$login': typeof AuthorLoginRoute
   '/calls/$n': typeof CallsNRoute
   '/calls/board': typeof CallsBoardRoute
+  '/calls/called': typeof CallsCalledRoute
   '/calls/finds': typeof CallsFindsRoute
   '/calls/method': typeof CallsMethodRoute
   '/calls/record': typeof CallsRecordRoute
@@ -541,6 +549,7 @@ export interface FileRoutesById {
   '/author/$login': typeof AuthorLoginRoute
   '/calls_/$n': typeof CallsNRoute
   '/calls_/board': typeof CallsBoardRoute
+  '/calls_/called': typeof CallsCalledRoute
   '/calls_/finds': typeof CallsFindsRoute
   '/calls_/method': typeof CallsMethodRoute
   '/calls_/record': typeof CallsRecordRoute
@@ -606,6 +615,7 @@ export interface FileRouteTypes {
     | '/author/$login'
     | '/calls/$n'
     | '/calls/board'
+    | '/calls/called'
     | '/calls/finds'
     | '/calls/method'
     | '/calls/record'
@@ -669,6 +679,7 @@ export interface FileRouteTypes {
     | '/author/$login'
     | '/calls/$n'
     | '/calls/board'
+    | '/calls/called'
     | '/calls/finds'
     | '/calls/method'
     | '/calls/record'
@@ -732,6 +743,7 @@ export interface FileRouteTypes {
     | '/author/$login'
     | '/calls_/$n'
     | '/calls_/board'
+    | '/calls_/called'
     | '/calls_/finds'
     | '/calls_/method'
     | '/calls_/record'
@@ -796,6 +808,7 @@ export interface RootRouteChildren {
   AuthorLoginRoute: typeof AuthorLoginRoute
   CallsNRoute: typeof CallsNRoute
   CallsBoardRoute: typeof CallsBoardRoute
+  CallsCalledRoute: typeof CallsCalledRoute
   CallsFindsRoute: typeof CallsFindsRoute
   CallsMethodRoute: typeof CallsMethodRoute
   CallsRecordRoute: typeof CallsRecordRoute
@@ -1053,6 +1066,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CallsBoardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/calls_/called': {
+      id: '/calls_/called'
+      path: '/calls/called'
+      fullPath: '/calls/called'
+      preLoaderRoute: typeof CallsCalledRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/calls_/finds': {
       id: '/calls_/finds'
       path: '/calls/finds'
@@ -1292,6 +1312,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthorLoginRoute: AuthorLoginRoute,
   CallsNRoute: CallsNRoute,
   CallsBoardRoute: CallsBoardRoute,
+  CallsCalledRoute: CallsCalledRoute,
   CallsFindsRoute: CallsFindsRoute,
   CallsMethodRoute: CallsMethodRoute,
   CallsRecordRoute: CallsRecordRoute,
