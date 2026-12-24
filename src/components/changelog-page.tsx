@@ -141,7 +141,7 @@ function Changes({
 
   return (
     <div className="mt-8 grid gap-8 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-12">
-      <aside className="min-w-0 lg:sticky lg:top-[calc(var(--header-h)+4.5rem)] lg:self-start">
+      <div className="min-w-0 lg:sticky lg:top-[calc(var(--header-h)+4.5rem)] lg:self-start">
         <div className="grid grid-cols-[minmax(0,1fr)_9.5rem] gap-3 lg:block">
           <form
             role="search"
@@ -299,7 +299,7 @@ function Changes({
             {tr("Clear filters")}
           </button>
         ) : null}
-      </aside>
+      </div>
 
       <div className="min-w-0">
         <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-border pb-3">
@@ -345,7 +345,7 @@ function Changes({
           page={page.page}
           pages={page.pages}
           onPage={(p) => onSearch({ ...search, page: p > 1 ? p : undefined })}
-          label={tr("Changelog pages")}
+          label={tr("Changelog entries, pages")}
           className="mt-8"
         />
       </div>
