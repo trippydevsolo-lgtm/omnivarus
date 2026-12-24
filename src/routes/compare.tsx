@@ -81,7 +81,11 @@ export const Route = createFileRoute("/compare")({
       (r): r is RepoFull => !!r && !r.flagged && !isAdult(r),
     );
     if (shown.length >= 2) {
-      const vs = shown.map((r) => (r.name.length <= 4 ? r.full_name : r.name)).join(" vs ");
+      // Short names alone ("core") or repeated names say too little: then every repo goes by its
+      // full name, so the title never mixes "react" with "vuejs/core".
+      const names = shown.map((r) => r.name.toLowerCase());
+      const full = names.some((n) => n.length <= 4) || new Set(names).size < names.length;
+      const vs = shown.map((r) => (full ? r.full_name : r.name)).join(" vs ");
       const qs = new URLSearchParams(
         shown.map((r, i) => [KEYS[i] ?? "a", r.full_name] as [string, string]),
       ).toString();

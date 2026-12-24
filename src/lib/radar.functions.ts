@@ -537,3 +537,25 @@ export const getSectorHeat = createServerFn({ method: "GET" }).handler(
     }
   },
 );
+
+/**
+ * Screener CSV: the same filters and order as the Screener, up to 500 rows read as 50-row pages.
+ * Each page reuses the Screener's own 2-minute cache, so a download costs no more reads than
+ * paging through the list.
+ */
+export async function loadScreenerExport(
+  f: Omit<z.infer<typeof listInput>, "page" | "size">,
+  maxRows: number,
+) {
+  const size = 50;
+  const rows: Awaited<ReturnType<typeof loadList>>["rows"] = [];
+  let total = 0;
+  for (let page = 1; rows.length < maxRows; page++) {
+    const data = listInput.parse({ ...f, page, size });
+    const res = await pageCache.get(`list:${JSON.stringify(data)}`, () => loadList(data));
+    total = res.total;
+    rows.push(...res.rows);
+    if (res.rows.length < size || rows.length >= total) break;
+  }
+  return { rows: rows.slice(0, maxRows), total };
+}

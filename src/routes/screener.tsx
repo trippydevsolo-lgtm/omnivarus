@@ -9,6 +9,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { z } from "zod";
 
 import { Pager } from "@/components/pager";
+import { ScreenerViews } from "@/components/screener-views";
 import { RepoPulse, usePublicCounts } from "@/components/repo-pulse";
 import { DocsLink, InfoTip, PageHeader, StateBox, T } from "@/components/kit";
 import {
@@ -637,6 +638,19 @@ function Screener() {
           }
         />
       </div>
+      <ScreenerViews
+        filters={{
+          q: search.q,
+          sector: search.sector,
+          lang: search.lang,
+          sort: search.sort,
+          asc: !!search.asc,
+          flagged: !!search.flagged,
+          adult: !!search.adult,
+        }}
+        total={data.total}
+        sortLabel={(k) => tr(ALL_SORT_LABELS[k] ?? msg("Momentum"))}
+      />
       <div
         ref={resultsRef}
         className="mt-2 flex scroll-mt-24 flex-wrap items-center justify-between gap-3"
