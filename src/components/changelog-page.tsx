@@ -61,7 +61,7 @@ function Entry({ e, onTopic }: { e: ChangeEntry; onTopic: (t: ChangelogTopic) =>
         <h4 className="font-bold leading-snug text-foreground">{tr(e.title)}</h4>
         <a
           href={`#${id}`}
-          className="label-mono inline-flex min-h-6 shrink-0 items-center text-muted-foreground hover:text-signal"
+          className="label-mono inline-flex min-h-6 min-w-6 shrink-0 items-center justify-center text-muted-foreground hover:text-signal"
           aria-label={tr("Link to this change")}
         >
           #

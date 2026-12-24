@@ -17,7 +17,7 @@ import {
 } from "@/components/kit";
 import { RepoLine, SectionLabel, SectorChip } from "@/components/repo-bits";
 import { authorQuery } from "@/lib/radar.queries";
-import { formatCompact } from "@/lib/signals";
+import { formatCompact, fixed1 } from "@/lib/signals";
 
 import { msg, useT } from "@/i18n";
 export const Route = createFileRoute("/author/$login")({
@@ -162,7 +162,7 @@ function AuthorPage() {
           <Tile
             label={tr("Combined momentum")}
             info="momentum"
-            value={momentum.toFixed(1)}
+            value={fixed1(momentum)}
             tone="signal"
           />
           <Tile

@@ -8,7 +8,7 @@ import { Bars, Breadcrumbs, PageHeader, StateBox, Tile, TileGrid } from "@/compo
 import { hueStyle, RepoLine, SectionLabel } from "@/components/repo-bits";
 import { sectorQuery } from "@/lib/radar.queries";
 import { matchSectorName, SECTOR_NAMES } from "@/lib/sectors";
-import { formatCompact, LICENSE_TIERS, licenseTier } from "@/lib/signals";
+import { formatCompact, LICENSE_TIERS, licenseTier, fixed1 } from "@/lib/signals";
 
 import { msg, useT } from "@/i18n";
 export const Route = createFileRoute("/sector/$name")({
@@ -130,7 +130,7 @@ function SectorPage() {
         <Tile
           label={tr("Avg momentum")}
           info="avgMomentum"
-          value={b.avg_momentum.toFixed(1)}
+          value={fixed1(b.avg_momentum)}
           pending={b.repos > 0 && b.avg_momentum < 0.05}
         />
         <Tile label={tr("Launched < 30 days")} value={b.fresh} />
@@ -141,7 +141,7 @@ function SectorPage() {
           <SectionLabel>{tr("Loudest signals in {name}", { name })}</SectionLabel>
           <div className="mt-4 border border-border">
             {top.length === 0 ? (
-              <StateBox className="border-0">{tr("No contacts in this band yet.")}</StateBox>
+              <StateBox className="border-0">{tr("No repos in this band yet.")}</StateBox>
             ) : (
               top.map((r, i) => <RepoLine key={r.id} repo={r} rank={i + 1} />)
             )}

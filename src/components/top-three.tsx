@@ -11,7 +11,7 @@ import {
 import { EarlyChip, SignalBadge, Velocity } from "@/components/repo-bits";
 import { starPath } from "@/lib/hero-dossier";
 import type { RepoLike } from "@/lib/radar.queries";
-import { classifySignal, formatCompact, licenseShort } from "@/lib/signals";
+import { classifySignal, formatCompact, licenseShort, fixed1 } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
 import { useT, useTimeAgo } from "@/i18n";
@@ -96,7 +96,7 @@ function TopCard({ repo, rank }: { repo: RepoLike; rank: number }) {
         <div>
           <dt className="label-mono text-muted-foreground">{tr("Momentum")}</dt>
           <dd className={cn("num mt-0.5 text-lg", hot ? "text-hot" : "text-signal")}>
-            {repo.momentum.toFixed(1)}
+            {fixed1(repo.momentum)}
           </dd>
         </div>
         <div>

@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 
 import { useT } from "@/i18n";
 
+import { fixed1 } from "@/lib/signals";
 type Fallback = { sector: string; count: number }[];
 
 const GRID = "mt-8 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 lg:grid-cols-4";
@@ -68,7 +69,7 @@ export function HeatTile({
           {s.loudest ? (
             <span className="mt-1 block truncate font-mono text-sm group-hover:text-signal">
               {s.loudest.owner}/{s.loudest.name}
-              <span className="text-muted-foreground"> · {s.loudest.momentum.toFixed(1)}</span>
+              <span className="text-muted-foreground"> · {fixed1(s.loudest.momentum)}</span>
             </span>
           ) : (
             <span className="mt-1 block text-sm text-muted-foreground">—</span>

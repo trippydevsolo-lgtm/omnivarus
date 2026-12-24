@@ -34,7 +34,7 @@ import {
 } from "@/components/ui/sheet";
 import { listQuery, overviewQuery } from "@/lib/radar.queries";
 import { SECTOR_NAMES } from "@/lib/sectors";
-import { classifySignal, formatCompact } from "@/lib/signals";
+import { classifySignal, formatCompact, fixed1 } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
 import { msg, useT, useTimeAgo } from "@/i18n";
@@ -337,7 +337,7 @@ function Screener() {
           </div>
           <div className="md:text-right">
             <p className="label-mono text-muted-foreground">{tr("Momentum")}</p>
-            <p className="num text-5xl">{leader.momentum.toFixed(1)}</p>
+            <p className="num text-5xl">{fixed1(leader.momentum)}</p>
           </div>
         </div>
       ) : null}
@@ -974,7 +974,7 @@ function Screener() {
                           <Velocity value={r.v7d} measured={r.v7d_measured} estimate="hide" />
                         </td>
                         <td className={cn(T.td, "num text-right", cell("momentum", ""))}>
-                          {r.momentum.toFixed(1)}
+                          {fixed1(r.momentum)}
                         </td>
                         <td className={cn(T.td, "hidden lg:table-cell")}>
                           <SignalBadge repo={r} />

@@ -20,7 +20,7 @@ import { RISING_RATIO } from "@/lib/builders";
 import type { getBuilders } from "@/lib/builders.functions";
 import type { getAuthorsPage } from "@/lib/radar.functions";
 import { authorsQuery, buildersQuery, followersQuery } from "@/lib/radar.queries";
-import { formatCompact } from "@/lib/signals";
+import { formatCompact, fixed1 } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
 import { msg, useT } from "@/i18n";
@@ -422,7 +422,7 @@ function Authors() {
                               <SectorChip sector={a.top_sector} />
                             </div>
                           </div>
-                          <p className="num mt-4 text-3xl text-signal">{a.momentum.toFixed(1)}</p>
+                          <p className="num mt-4 text-3xl text-signal">{fixed1(a.momentum)}</p>
                           <p className="label-mono text-muted-foreground">
                             {tr("combined momentum · {repos}", { repos: a.repos })}{" "}
                             {a.repos === 1 ? "repo" : "repos"}
@@ -520,7 +520,7 @@ function Authors() {
                             </td>
                             <td className={T.tdNum}>{a.repos}</td>
                             <td className={T.tdNum}>{formatCompact(a.stars)}</td>
-                            <td className={`${T.td} num text-right`}>{a.momentum.toFixed(1)}</td>
+                            <td className={`${T.td} num text-right`}>{fixed1(a.momentum)}</td>
                           </tr>
                         ))}
                       </tbody>

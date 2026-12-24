@@ -10,7 +10,7 @@ import { useWatchlist } from "@/hooks/use-watchlist";
 import type { RepoLike } from "@/lib/radar.queries";
 import { sectorHue } from "@/lib/sectors";
 import { earlyView } from "@/lib/early";
-import { classifySignal, formatCompact, formatVelocity, licenseLabel } from "@/lib/signals";
+import { classifySignal, formatCompact, formatVelocity, licenseLabel, fixed1 } from "@/lib/signals";
 import { isOwnRepo } from "@/lib/sector-heat";
 import { cn } from "@/lib/utils";
 
@@ -225,7 +225,7 @@ export function RepoHover({ repo, children }: { repo: RepoLike; children: React.
     ["stars", formatCompact(repo.stars)],
     ["forks", formatCompact(repo.forks)],
     ["24h", <Velocity value={repo.v24h} measured={repo.v24h_measured} estimate="hide" />],
-    ["momentum", repo.momentum.toFixed(1)],
+    ["momentum", fixed1(repo.momentum)],
     ["language", repo.language ?? "not stated"],
     ["license", licenseLabel(repo.license)],
     ["last push", repo.pushed_at ? repo.pushed_at.slice(0, 10) : "unknown"],
@@ -335,7 +335,7 @@ export function RepoLine({ repo, rank }: { repo: RepoLike; rank?: number }) {
         <Spark points={repo.spark} hot={hot} />
       </span>
       <span className="flex flex-col items-end gap-1">
-        <span className="num text-base">{repo.momentum.toFixed(1)}</span>
+        <span className="num text-base">{fixed1(repo.momentum)}</span>
         <SignalBadge repo={repo} />
       </span>
     </div>
@@ -440,7 +440,7 @@ export function RepoCard({
           </div>
           <div>
             <dt className={statLabel(sort === "momentum")}>{tr("Momentum")}</dt>
-            <dd className="num text-sm">{repo.momentum.toFixed(1)}</dd>
+            <dd className="num text-sm">{fixed1(repo.momentum)}</dd>
           </div>
         </dl>
         <Spark points={repo.spark} hot={hot} />

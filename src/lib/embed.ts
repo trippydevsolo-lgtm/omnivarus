@@ -10,6 +10,7 @@ import {
   formatCompact,
   formatVelocity,
   hasGrowthEvidence,
+  fixed1,
 } from "@/lib/signals";
 
 export const BADGE_METRICS = ["momentum", "growth", "signal", "qday", "featured"] as const;
@@ -64,7 +65,7 @@ export function badgeValue(
     case "momentum":
       return hasGrowthEvidence(repo)
         ? {
-            text: `momentum ${repo.momentum.toFixed(1)}`,
+            text: `momentum ${fixed1(repo.momentum)}`,
             tone: repo.momentum < 0 ? "warn" : "good",
           }
         : { text: "warming up", tone: "muted" };
@@ -147,7 +148,7 @@ export function cardStats(repo: EmbedRepo | null): [string, string][] {
   return [
     ["Stars", formatCompact(repo.stars)],
     ["7-day growth", repo.v7d_measured ? formatVelocity(repo.v7d, true) : "Warming up"],
-    ["Momentum", growth ? repo.momentum.toFixed(1) : "Warming up"],
+    ["Momentum", growth ? fixed1(repo.momentum) : "Warming up"],
     [
       "Q-Day",
       repo.pq === undefined ? "Not scanned" : repo.pq === null ? "No PK crypto" : `${repo.pq}/100`,
