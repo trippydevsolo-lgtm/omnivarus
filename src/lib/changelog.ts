@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-24",
+    title: msg("Shared comparisons get their own preview"),
+    body: msg(
+      "A Compare link now shows what it compares when you post it: its own title, like react vs vue, and a picture with each repo's stars and measured 7-day growth. Untracked, flagged and adult repos are left off the picture. Copy link and Download image work as before.",
+    ),
+  },
+  {
+    date: "2026-12-24",
     title: msg("Calls say when a target is reached early"),
     body: msg(
       "A call that passes its +10% target before grade day now says Target reached early on its receipt and in the top 5. That's progress, not a hit: the grade is still the day-7 reading, which can fall below the target before then. The targets themselves don't change.",

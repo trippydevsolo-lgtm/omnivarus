@@ -60,6 +60,7 @@ import { Route as ApiPublicInboundEmailRouteImport } from './routes/api.public.i
 import { Route as RepoOwnerNameRouteImport } from './routes/repo.$owner.$name'
 import { Route as ApiPublicJobsTickRouteImport } from './routes/api.public.jobs.tick'
 import { Route as ApiPublicOgCallsRouteImport } from './routes/api.public.og.calls'
+import { Route as ApiPublicOgCompareRouteImport } from './routes/api.public.og.compare'
 import { Route as ApiPublicV1IndexRouteImport } from './routes/api.public.v1.index'
 import { Route as ApiPublicV1CallsRouteImport } from './routes/api.public.v1.calls'
 import { Route as ApiPublicV1SignalsRouteImport } from './routes/api.public.v1.signals'
@@ -328,6 +329,11 @@ const ApiPublicOgCallsRoute = ApiPublicOgCallsRouteImport.update({
   path: '/api/public/og/calls',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicOgCompareRoute = ApiPublicOgCompareRouteImport.update({
+  id: '/api/public/og/compare',
+  path: '/api/public/og/compare',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicV1IndexRoute = ApiPublicV1IndexRouteImport.update({
   id: '/api/public/v1/',
   path: '/api/public/v1/',
@@ -439,6 +445,7 @@ export interface FileRoutesByFullPath {
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
   '/api/public/jobs/tick': typeof ApiPublicJobsTickRoute
   '/api/public/og/calls': typeof ApiPublicOgCallsRoute
+  '/api/public/og/compare': typeof ApiPublicOgCompareRoute
   '/api/public/v1/calls': typeof ApiPublicV1CallsRoute
   '/api/public/v1/signals': typeof ApiPublicV1SignalsRoute
   '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
@@ -503,6 +510,7 @@ export interface FileRoutesByTo {
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
   '/api/public/jobs/tick': typeof ApiPublicJobsTickRoute
   '/api/public/og/calls': typeof ApiPublicOgCallsRoute
+  '/api/public/og/compare': typeof ApiPublicOgCompareRoute
   '/api/public/v1/calls': typeof ApiPublicV1CallsRoute
   '/api/public/v1/signals': typeof ApiPublicV1SignalsRoute
   '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
@@ -568,6 +576,7 @@ export interface FileRoutesById {
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
   '/api/public/jobs/tick': typeof ApiPublicJobsTickRoute
   '/api/public/og/calls': typeof ApiPublicOgCallsRoute
+  '/api/public/og/compare': typeof ApiPublicOgCompareRoute
   '/api/public/v1/calls': typeof ApiPublicV1CallsRoute
   '/api/public/v1/signals': typeof ApiPublicV1SignalsRoute
   '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
@@ -634,6 +643,7 @@ export interface FileRouteTypes {
     | '/repo/$owner/$name'
     | '/api/public/jobs/tick'
     | '/api/public/og/calls'
+    | '/api/public/og/compare'
     | '/api/public/v1/calls'
     | '/api/public/v1/signals'
     | '/api/workflows/$workflowId/steps'
@@ -698,6 +708,7 @@ export interface FileRouteTypes {
     | '/repo/$owner/$name'
     | '/api/public/jobs/tick'
     | '/api/public/og/calls'
+    | '/api/public/og/compare'
     | '/api/public/v1/calls'
     | '/api/public/v1/signals'
     | '/api/workflows/$workflowId/steps'
@@ -762,6 +773,7 @@ export interface FileRouteTypes {
     | '/repo/$owner/$name'
     | '/api/public/jobs/tick'
     | '/api/public/og/calls'
+    | '/api/public/og/compare'
     | '/api/public/v1/calls'
     | '/api/public/v1/signals'
     | '/api/workflows/$workflowId/steps'
@@ -827,6 +839,7 @@ export interface RootRouteChildren {
   RepoOwnerNameRoute: typeof RepoOwnerNameRoute
   ApiPublicJobsTickRoute: typeof ApiPublicJobsTickRoute
   ApiPublicOgCallsRoute: typeof ApiPublicOgCallsRoute
+  ApiPublicOgCompareRoute: typeof ApiPublicOgCompareRoute
   ApiPublicV1CallsRoute: typeof ApiPublicV1CallsRoute
   ApiPublicV1SignalsRoute: typeof ApiPublicV1SignalsRoute
   ApiWorkflowsWorkflowIdStepsRoute: typeof ApiWorkflowsWorkflowIdStepsRoute
@@ -1199,6 +1212,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicOgCallsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/og/compare': {
+      id: '/api/public/og/compare'
+      path: '/api/public/og/compare'
+      fullPath: '/api/public/og/compare'
+      preLoaderRoute: typeof ApiPublicOgCompareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/v1/': {
       id: '/api/public/v1/'
       path: '/api/public/v1'
@@ -1331,6 +1351,7 @@ const rootRouteChildren: RootRouteChildren = {
   RepoOwnerNameRoute: RepoOwnerNameRoute,
   ApiPublicJobsTickRoute: ApiPublicJobsTickRoute,
   ApiPublicOgCallsRoute: ApiPublicOgCallsRoute,
+  ApiPublicOgCompareRoute: ApiPublicOgCompareRoute,
   ApiPublicV1CallsRoute: ApiPublicV1CallsRoute,
   ApiPublicV1SignalsRoute: ApiPublicV1SignalsRoute,
   ApiWorkflowsWorkflowIdStepsRoute: ApiWorkflowsWorkflowIdStepsRoute,
