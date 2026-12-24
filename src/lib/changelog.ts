@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-24",
+    title: msg("Calls say when a target is reached early"),
+    body: msg(
+      "A call that passes its +10% target before grade day now says Target reached early on its receipt and in the top 5. That's progress, not a hit: the grade is still the day-7 reading, which can fall below the target before then. The targets themselves don't change.",
+    ),
+  },
+  {
+    date: "2026-12-24",
     title: msg("Already called page, top 5 Calls, New tags and an 18+ notice"),
     body: msg(
       "Every Call now has its own page, Already called, between the Call board and Sweep finds: 25 a page, with Next, Previous, Go to page and six sorts. The main Calls page shows the top 5 calls by progress toward the same +10% target, so a small repo and a big one are judged alike, then the three newest receipts. New pages and sectors carry a New tag that disappears by itself 14 days after they went live; nothing about your visits is stored. Adult-content repos now carry an 18+ tag, and a one-time notice asks whether you are 18 or older before they show in a list or their dossier opens. It's a notice, not age verification, and your answer stays in your browser.",
