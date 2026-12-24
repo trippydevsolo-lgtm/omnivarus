@@ -31,6 +31,7 @@ import { isPublicRepo } from "./visibility";
 import { loadLedgerRows } from "./calls-ledger.server";
 import { postDiscordAlerts } from "./discord-alerts.server";
 import { watchGithubRateLimit } from "./rate-limit.server";
+import { reportError } from "./sentry";
 import { ADULT_FILTER } from "./adult";
 import { guessSector } from "./sectors";
 import { guardFlags, isListFlag, lureFlag, type GuardFlag } from "./guard";
@@ -42,6 +43,36 @@ const admin = async () => (await import("@/integrations/supabase/client.server")
 async function claim(job: string, gapSeconds: number): Promise<boolean> {
   const { data } = await (await admin()).rpc("claim_job", { job, min_gap_seconds: gapSeconds });
   return data === true;
+}
+
+/** When a job last finished, from the same lease table; null when it never has. */
+async function lastDone(job: string): Promise<number | null> {
+  const { data } = await (
+    await admin()
+  )
+    .from("job_state")
+    .select("last_run_at")
+    .eq("name", job)
+    .maybeSingle();
+  return data?.last_run_at ? Date.parse(data.last_run_at) : null;
+}
+
+/** The discovery sweep runs once a day, counted from its last finished run. */
+export const DISCOVERY_GAP_SECONDS = 20 * 3600;
+/** A run that was cut off before it finished tries again after this, not a whole day later. */
+export const DISCOVERY_RETRY_SECONDS = 55 * 60;
+/** Repos saved per database call, so each save stays well inside the statement limit. */
+export const DISCOVERY_BATCH = 50;
+
+/** Whether a daily run is due: none has finished yet, or the last one finished a gap ago. */
+export function discoveryDue(lastDoneAt: number | null, now: number): boolean {
+  return lastDoneAt === null || now - lastDoneAt >= DISCOVERY_GAP_SECONDS * 1000;
+}
+
+export function batches<T>(items: T[], size: number): T[][] {
+  const out: T[][] = [];
+  for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
+  return out;
 }
 
 async function pooled<T, R>(items: T[], size: number, fn: (item: T) => Promise<R>): Promise<R[]> {
@@ -146,7 +177,10 @@ export async function refreshReadings(part: number, minGapSeconds = 50 * 60): Pr
 
 /** Daily: newly created repos already picking up stars, whether or not any sector sweep would find them. */
 export async function discover(): Promise<number> {
-  if (!(await claim("discovery", 20 * 3600))) return 0;
+  // The daily gap counts from the last run that finished. An attempt only holds a short lease,
+  // so a run cut off part-way (the scheduler stops waiting after a few seconds) retries within the hour.
+  if (!discoveryDue(await lastDone("discovery:done"), Date.now())) return 0;
+  if (!(await claim("discovery", DISCOVERY_RETRY_SECONDS))) return 0;
   const queries = [
     `created:>${daysAgo(7)} stars:>40`,
     `created:>${daysAgo(30)} stars:>200 pushed:>${daysAgo(3)}`,
@@ -167,19 +201,36 @@ export async function discover(): Promise<number> {
       found.map((r) => [r.id, toRow(r, guessSector(r.topics ?? [], r.language))]),
     ).values(),
   ];
-  if (rows.length === 0) return 0;
+  // An empty answer means GitHub search failed (it always returns new repos): retry next hour.
+  if (rows.length === 0) {
+    console.error("Discovery sweep got no results from GitHub search");
+    return 0;
+  }
   const db = await admin();
   const ids = rows.map((r) => r.id);
   const { data: known } = await db.from("repos").select("id").in("id", ids);
   const knownIds = new Set((known ?? []).map((k) => k.id));
-  const { error } = await db.rpc("ingest_repos", { payload: rows as unknown as Json });
-  if (error) {
-    console.error("Discovery sweep failed", error.message);
-    return 0;
+  let saved = 0;
+  let finished = true;
+  for (const batch of batches(rows, DISCOVERY_BATCH)) {
+    const { error } = await db.rpc("ingest_repos", { payload: batch as unknown as Json });
+    if (error) {
+      reportError(new Error(`Discovery sweep save failed: ${error.message}`), {
+        runtime: "server",
+        url: "https://omnivarus.dev/api/public/jobs/tick",
+        where: "discovery",
+      });
+      finished = false;
+      break;
+    }
+    const fresh = batch.map((r) => r.id).filter((id) => !knownIds.has(id));
+    // Marked per batch, so a run cut off later still labels what it already saved.
+    if (fresh.length > 0) await db.from("repos").update({ found_by: "discovery" }).in("id", fresh);
+    saved += fresh.length;
   }
-  const fresh = ids.filter((id) => !knownIds.has(id));
-  if (fresh.length > 0) await db.from("repos").update({ found_by: "discovery" }).in("id", fresh);
-  return fresh.length;
+  // Only a run that saved every batch starts the daily gap; anything less retries within the hour.
+  if (finished) await claim("discovery:done", 0);
+  return saved;
 }
 
 type GhEvent = { type: string; actor: { login: string } | null };
@@ -621,8 +672,10 @@ export async function runSignals() {
 export async function runJob(job: string, part: number) {
   if (job === "readings") return { readings: await refreshReadings(part) };
   if (job === "qday") return { qday: await runQday() };
-  const sweep = await runSweep();
+  // Discovery goes first: it runs once a day and is quick, and the scheduler stops waiting after
+  // a few seconds, which can cut off whatever runs last.
   const discovered = await discover();
+  const sweep = await runSweep();
   const enriched = await enrich();
   const guarded = await guardSweep();
   const scored = await recompute();

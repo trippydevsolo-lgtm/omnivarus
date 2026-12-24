@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-24",
+    title: msg("Sweep Finds is adding new repos again"),
+    body: msg(
+      "The daily sweep for new repos stopped saving after 21 Dec: it ran last in a scheduled call that stops waiting after a few seconds, so it was cut off part-way and then waited a whole day to try again. It now runs first, saves in small batches, and a run that doesn't finish tries again within the hour. The daily gap only counts from a run that finished.",
+    ),
+  },
+  {
+    date: "2026-12-24",
     title: msg("More of the site translated, and a Trustpilot link"),
     body: msg(
       "About 9,400 more strings are translated across French, Spanish, Portuguese, German, Chinese, Japanese, Korean, Hindi, Arabic and Russian, with a free offline translator and a check that drops any line with broken links, placeholders or repeated words, so it shows in English instead. Each language now covers roughly 85 to 98 percent of the site; the rest stays in English. Afrikaans stays in English for now. The footer has a plain link to leave a review on Trustpilot: the same link for everyone, no widget and no tracking script.",
