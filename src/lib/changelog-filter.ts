@@ -59,32 +59,103 @@ export function topicsOf(e: ChangeEntry): ChangelogTopic[] {
   return found.length > 0 ? found : ["other"];
 }
 
-export type ChangelogSort = "newest" | "oldest";
+export type ChangelogSort = "newest" | "oldest" | "busiest";
+export const CHANGELOG_SORTS = ["newest", "oldest", "busiest"] as const;
+
+/** Date presets for the "When" box: a rolling window, a calendar month (YYYY-MM) or own dates. */
+export type ChangelogWhen = "7d" | "30d" | "range" | `${number}-${number}`;
+const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+const MONTH_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
+
+const addDays = (iso: string, n: number) => {
+  const d = new Date(`${iso}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+};
+const lastOfMonth = (ym: string) => {
+  const [y, m] = ym.split("-").map(Number);
+  return new Date(Date.UTC(y!, m!, 0)).toISOString().slice(0, 10);
+};
+
+/**
+ * The first and last day (inclusive, YYYY-MM-DD, UTC) a "When" choice covers, or undefined for
+ * any time. Rolling windows end today; own dates may leave either end open and are swapped when
+ * given back to front.
+ */
+export function dateWindow(
+  when: string | undefined,
+  from: string | undefined,
+  to: string | undefined,
+  today: string,
+): { start?: string | undefined; end?: string | undefined } | undefined {
+  if (when === "7d") return { start: addDays(today, -6), end: today };
+  if (when === "30d") return { start: addDays(today, -29), end: today };
+  if (when && MONTH_RE.test(when)) return { start: `${when}-01`, end: lastOfMonth(when) };
+  if (when === "range") {
+    let a = from && DAY_RE.test(from) ? from : undefined;
+    let b = to && DAY_RE.test(to) ? to : undefined;
+    if (a && b && a > b) [a, b] = [b, a];
+    return a || b ? { start: a, end: b } : undefined;
+  }
+  return undefined;
+}
+
+/** Months that hold entries, newest first, with how many entries each holds. */
+export function monthsOf(entries: ChangeEntry[]): { month: string; count: number }[] {
+  const by = new Map<string, number>();
+  for (const e of entries) by.set(e.date.slice(0, 7), (by.get(e.date.slice(0, 7)) ?? 0) + 1);
+  return [...by]
+    .sort((a, b) => b[0].localeCompare(a[0]))
+    .map(([month, count]) => ({ month, count }));
+}
+
+/** Today in UTC, the calendar the changelog dates are written in. */
+export const utcToday = (now = new Date()) => now.toISOString().slice(0, 10);
 export const CHANGELOG_PAGE_SIZE = 20;
 
 export type ChangelogQuery = {
   q?: string | undefined;
   topic?: ChangelogTopic | undefined;
   sort?: ChangelogSort | undefined;
+  /** Only entries on or after / on or before these days (YYYY-MM-DD). */
+  start?: string | undefined;
+  end?: string | undefined;
   /** Text an entry is searched by; defaults to its English title and body. */
   text?: (e: ChangeEntry) => string;
 };
 
-/** Entries matching the search and topic, newest or oldest first; one day keeps its written order. */
+/**
+ * Entries matching the search, topic and dates, newest or oldest first, or busiest days first
+ * (days with the most changes, newer first on a tie); one day keeps its written order.
+ */
 export function filterChanges(entries: ChangeEntry[], query: ChangelogQuery): ChangeEntry[] {
   const words = (query.q ?? "").toLowerCase().split(/\s+/).filter(Boolean);
   const text = query.text ?? ((e: ChangeEntry) => `${e.title} ${e.body}`);
   const dir = query.sort === "oldest" ? 1 : -1;
-  return entries
+  const kept = entries
     .map((e, i) => ({ e, i }))
+    .filter(
+      ({ e }) => (!query.start || e.date >= query.start) && (!query.end || e.date <= query.end),
+    )
     .filter(({ e }) => !query.topic || topicsOf(e).includes(query.topic))
     .filter(({ e }) => {
       if (words.length === 0) return true;
       const hay = text(e).toLowerCase();
       return words.every((w) => hay.includes(w));
-    })
-    .sort((x, y) => dir * x.e.date.localeCompare(y.e.date) || x.i - y.i)
-    .map((x) => x.e);
+    });
+  if (query.sort === "busiest") {
+    const perDay = new Map<string, number>();
+    for (const { e } of kept) perDay.set(e.date, (perDay.get(e.date) ?? 0) + 1);
+    return kept
+      .sort(
+        (x, y) =>
+          perDay.get(y.e.date)! - perDay.get(x.e.date)! ||
+          y.e.date.localeCompare(x.e.date) ||
+          x.i - y.i,
+      )
+      .map((x) => x.e);
+  }
+  return kept.sort((x, y) => dir * x.e.date.localeCompare(y.e.date) || x.i - y.i).map((x) => x.e);
 }
 
 /** How many entries each topic holds, for the filter chips. */
@@ -116,10 +187,20 @@ export function changelogPage<T>(rows: T[], page: number, size = CHANGELOG_PAGE_
   return { page: p, pages, rows: rows.slice((p - 1) * size, p * size), from: (p - 1) * size };
 }
 
-/** The Changelog pages' address bar: ?q=&topic=&sort=oldest&page=2, bad values dropped. */
+/**
+ * The Changelog pages' address bar: ?q=&topic=&sort=oldest&when=2026-12&from=&to=&page=2, bad
+ * values dropped.
+ */
 export const changelogSearch = z.object({
   q: z.string().max(100).optional().catch(undefined),
   topic: z.enum(CHANGELOG_TOPICS).optional().catch(undefined),
-  sort: z.enum(["newest", "oldest"]).optional().catch(undefined),
+  sort: z.enum(CHANGELOG_SORTS).optional().catch(undefined),
+  when: z
+    .string()
+    .regex(/^(7d|30d|range|\d{4}-(0[1-9]|1[0-2]))$/)
+    .optional()
+    .catch(undefined),
+  from: z.string().regex(DAY_RE).optional().catch(undefined),
+  to: z.string().regex(DAY_RE).optional().catch(undefined),
   page: z.number().int().min(1).max(500).optional().catch(undefined),
 });

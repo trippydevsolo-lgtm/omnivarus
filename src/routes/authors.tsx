@@ -1,6 +1,6 @@
 import { AdultListGate } from "@/components/adult-gate";
 import { RouteError } from "@/components/route-states";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { LayoutGrid, List } from "lucide-react";
@@ -17,6 +17,8 @@ import { OrderToggle } from "@/components/order-toggle";
 import { Pager } from "@/components/pager";
 import { SectorChip } from "@/components/repo-bits";
 import { RISING_RATIO } from "@/lib/builders";
+import type { getBuilders } from "@/lib/builders.functions";
+import type { getAuthorsPage } from "@/lib/radar.functions";
 import { authorsQuery, buildersQuery, followersQuery } from "@/lib/radar.queries";
 import { formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
@@ -31,6 +33,22 @@ const TABS = [
   ["followers", msg("Followers trending")],
 ] as const;
 type BuildersTab = (typeof TABS)[number][0];
+const tabOf = (t: string | undefined): BuildersTab =>
+  TABS.some(([id]) => id === t) ? (t as BuildersTab) : "ranked";
+
+// What a tab shows when its data is not needed: each tab reads only its own data.
+type Ranking = Awaited<ReturnType<typeof getAuthorsPage>>;
+type BuildersData = Awaited<ReturnType<typeof getBuilders>>;
+const NO_RANKING: Ranking = {
+  total: 0,
+  page: 1,
+  pages: 1,
+  offset: 0,
+  rows: [],
+  podium: [],
+  yardstick: 0,
+};
+const NO_BUILDERS: BuildersData = { rising: [], moves: [] };
 
 const reduceMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -46,19 +64,26 @@ export const Route = createFileRoute("/authors")({
     adult: z.boolean().optional().catch(undefined),
   }),
   loaderDeps: ({ search }) => ({
+    tab: tabOf(search.tab),
     adult: search.adult ?? false,
     page: search.page ?? 1,
     asc: search.asc ?? false,
   }),
   loader: async ({ context, deps }) => {
+    // Each tab reads only what it shows, so the Ranked page no longer waits on the Rising,
+    // Builder moves and Followers reads.
+    const q = context.queryClient;
     const [authors, builders, follows] = await Promise.all([
-      context.queryClient.ensureQueryData(authorsQuery(deps.adult, deps.page, deps.asc)),
-      context.queryClient.ensureQueryData(buildersQuery),
-      // Followers trending is its own tab: if it fails, the momentum list still loads.
-      context.queryClient.ensureQueryData(followersQuery).catch(() => {
-        context.queryClient.setQueryData(followersQuery.queryKey, []);
-        return [];
-      }),
+      deps.tab === "ranked"
+        ? q.ensureQueryData(authorsQuery(deps.adult, deps.page, deps.asc))
+        : null,
+      deps.tab === "rising" || deps.tab === "moves" ? q.ensureQueryData(buildersQuery) : null,
+      deps.tab === "followers"
+        ? q.ensureQueryData(followersQuery).catch(() => {
+            q.setQueryData(followersQuery.queryKey, []);
+            return [];
+          })
+        : null,
     ]);
     return { authors, builders, follows };
   },
@@ -93,14 +118,23 @@ function Authors() {
   const navigate = Route.useNavigate();
   const adult = search.adult ?? false;
   const asc = !!search.asc;
+  const tab = tabOf(search.tab);
   // The server sends only this page of the ranking, plus the podium, total and yardstick.
-  const { data: ranking } = useSuspenseQuery({
+  const { data: ranking = NO_RANKING } = useQuery({
     ...authorsQuery(adult, search.page ?? 1, asc),
-    initialData: loaded.authors,
+    initialData: () => loaded.authors ?? undefined,
+    enabled: tab === "ranked",
   });
-  const { data: builders } = useSuspenseQuery({ ...buildersQuery, initialData: loaded.builders });
-  const { data: follows } = useSuspenseQuery({ ...followersQuery, initialData: loaded.follows });
-  const tab = TABS.some(([id]) => id === search.tab) ? (search.tab as BuildersTab) : "ranked";
+  const { data: builders = NO_BUILDERS } = useQuery({
+    ...buildersQuery,
+    initialData: () => loaded.builders ?? undefined,
+    enabled: tab === "rising" || tab === "moves",
+  });
+  const { data: follows = [] } = useQuery({
+    ...followersQuery,
+    initialData: () => loaded.follows ?? undefined,
+    enabled: tab === "followers",
+  });
   const cards = search.view === "cards";
   const { yardstick, podium, pages, page, offset, total, rows: shown } = ranking;
   const listTop = useRef<HTMLDivElement>(null);
@@ -410,18 +444,17 @@ function Authors() {
                     </ol>
                   ) : null}
 
-                  {/* Cards view, every screen: builder cards */}
-                  <ol
-                    aria-label={tr("Builders ranked by combined momentum")}
-                    className={cn(
-                      "list-fade mt-6 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4",
-                      !cards && "hidden",
-                    )}
-                  >
-                    {shown.map((a) => (
-                      <BuilderCard key={a.owner} author={a} rank={a.rank} yardstick={yardstick} />
-                    ))}
-                  </ol>
+                  {/* Cards view, every screen: builder cards (only drawn when picked) */}
+                  {cards ? (
+                    <ol
+                      aria-label={tr("Builders ranked by combined momentum")}
+                      className="list-fade mt-6 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4"
+                    >
+                      {shown.map((a) => (
+                        <BuilderCard key={a.owner} author={a} rank={a.rank} yardstick={yardstick} />
+                      ))}
+                    </ol>
+                  ) : null}
 
                   {/* Tablet and up in table view */}
                   <div className={cn(T.wrap, "mt-6 hidden", !cards && "md:block")}>
