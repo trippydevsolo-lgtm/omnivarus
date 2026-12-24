@@ -244,6 +244,20 @@ export const GLOSSARY = {
     ),
     anchor: "secrets-hygiene",
   },
+  modelSafety: {
+    title: msg("Model and data files"),
+    body: msg(
+      "For repos with model weights, data files, notebooks or ML code. Read live when a dossier opens from the repo's file list and up to 30 of its Python files, outside tests and dependencies. It counts pickle, joblib and PyTorch checkpoint files (loading one runs any code its author put in it), safer formats such as safetensors, ONNX and GGUF, notebooks, unpickling calls and trust_remote_code=True. Nothing is downloaded, loaded or run. Counts only: files are not named. A pattern is not a confirmed problem. It never changes a score or a flag.",
+    ),
+    anchor: "model-safety",
+  },
+  contractSafety: {
+    title: msg("Smart contract project hygiene"),
+    body: msg(
+      "For repos with Solidity, Vyper, Move or Cairo contracts or a contract framework project. Not a contract audit: it never reads what the contracts do or says one is safe. From file names and up to 15 CI workflows it looks for contract tests, analyzers and fuzzers set up, audit report files (not verified) and wallet key files checked in. Counts only. It never changes a score or a flag.",
+    ),
+    anchor: "contract-safety",
+  },
   agentSecurity: {
     title: msg("AI and agent security"),
     body: msg(

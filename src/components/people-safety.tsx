@@ -11,6 +11,7 @@ import { DependencySafetyPanel } from "@/components/dependency-safety";
 import { IdentityPasskeysPanel } from "@/components/identity-passkeys";
 import { InfraSafetyPanel } from "@/components/infra-safety";
 import { MobileSafetyPanel } from "@/components/mobile-safety";
+import { ContractSafetyPanel, ModelSafetyPanel } from "@/components/model-contract-safety";
 import { StarCheckPanel } from "@/components/star-check";
 import { SupplyChainPanel } from "@/components/supply-chain";
 import type { BasicCheck } from "@/lib/basic-checks";
@@ -30,6 +31,8 @@ import {
 import { getRepoFit } from "@/lib/fit.functions";
 import { getInfraSafety } from "@/lib/infrasec.functions";
 import { getMobileSafety } from "@/lib/mobilesec.functions";
+import { getModelSafety } from "@/lib/modelsec.functions";
+import { getContractSafety } from "@/lib/contractsec.functions";
 import { getPasskeys } from "@/lib/passkeys.functions";
 import {
   LEVEL_LABEL,
@@ -51,12 +54,14 @@ function useFitReadings(owner: string, name: string): FitReadings {
   const k = `${owner}/${name}`.toLowerCase();
   const data = { data: { owner, name } };
   const q = { staleTime: HOUR, retry: 1 } as const;
-  const [deps, infra, cpp, mobile, agent, identity, fit] = useQueries({
+  const [deps, infra, cpp, mobile, models, contracts, agent, identity, fit] = useQueries({
     queries: [
       { ...q, queryKey: ["depsec", k], queryFn: () => getDependencySafety(data) },
       { ...q, queryKey: ["infrasec", k], queryFn: () => getInfraSafety(data) },
       { ...q, queryKey: ["cppsec", k], queryFn: () => getCppSafety(data) },
       { ...q, queryKey: ["mobilesec", k], queryFn: () => getMobileSafety(data) },
+      { ...q, queryKey: ["modelsec", k], queryFn: () => getModelSafety(data) },
+      { ...q, queryKey: ["contractsec", k], queryFn: () => getContractSafety(data) },
       { ...q, queryKey: ["agentsec", k], queryFn: () => getAgentSecurity(data) },
       { ...q, queryKey: ["passkeys", k], queryFn: () => getPasskeys(data) },
       { ...q, queryKey: ["repofit", k], queryFn: () => getRepoFit(data) },
@@ -70,6 +75,8 @@ function useFitReadings(owner: string, name: string): FitReadings {
     infra: done(infra),
     cpp: done(cpp),
     mobile: done(mobile),
+    models: done(models),
+    contracts: done(contracts),
     agent: done(agent),
     identity: done(identity),
     fit: done(fit),
@@ -340,6 +347,8 @@ export function PeopleSafetyPanels({
     infra: <InfraSafetyPanel owner={owner} name={name} />,
     cpp: <CppSafetyPanel owner={owner} name={name} />,
     mobile: <MobileSafetyPanel owner={owner} name={name} />,
+    models: <ModelSafetyPanel owner={owner} name={name} />,
+    contracts: <ContractSafetyPanel owner={owner} name={name} />,
     agent: <AgentSecurityPanel owner={owner} name={name} />,
     identity: <IdentityPasskeysPanel owner={owner} name={name} />,
   };
@@ -368,6 +377,8 @@ export function PeopleSafetyPanels({
         {wrap("infra")}
         {wrap("cpp")}
         {wrap("mobile")}
+        {wrap("models")}
+        {wrap("contracts")}
         {always[1]}
         {always[2]}
         {always[3]}

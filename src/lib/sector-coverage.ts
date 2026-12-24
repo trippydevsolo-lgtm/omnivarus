@@ -63,13 +63,13 @@ export const SECTOR_COVERAGE: Record<string, SectorCoverage> = {
     ),
   },
   LLMs: {
-    level: "basic",
-    panels: ["agent"],
+    level: "deep",
+    panels: ["models", "agent"],
     adds: msg(
-      "AI and agent security only when an agent framework or MCP SDK is in the dependency list.",
+      "Model and data files: pickle-based weights that can run code when loaded, safer formats, unpickling calls and trust_remote_code=True. AI and agent security when an agent framework or MCP SDK is in the dependency list.",
     ),
     notChecked: msg(
-      "Model weight files (including pickled ones that can run code when loaded) and training data.",
+      "What is inside a weight file, the training data and how the model behaves: nothing is downloaded, loaded or run, and weights hosted outside the repo aren't seen.",
     ),
   },
   DevTools: {
@@ -119,11 +119,13 @@ export const SECTOR_COVERAGE: Record<string, SectorCoverage> = {
     ),
   },
   Web3: {
-    level: "basic",
-    panels: [],
-    adds: "",
+    level: "standard",
+    panels: ["contracts"],
+    adds: msg(
+      "Smart contract project hygiene: contract tests, analyzers and fuzzers set up, audit report files (not verified) and wallet key files checked in.",
+    ),
     notChecked: msg(
-      "Smart contracts: Omnivarus does no contract audits. Also wallet and key handling beyond the secrets hygiene file check.",
+      "Whether the contracts are safe: Omnivarus does no contract audits and never reads what a contract does. Also deployed contracts, admin keys and upgrade rights.",
     ),
   },
   Cybersecurity: {
@@ -175,10 +177,14 @@ export const SECTOR_COVERAGE: Record<string, SectorCoverage> = {
     notChecked: msg("C# and scripting-language code, mod and asset loading, and network code."),
   },
   "Data & Analytics": {
-    level: "basic",
-    panels: [],
-    adds: "",
-    notChecked: msg("Notebooks, pickled models and data files that can run code when loaded."),
+    level: "deep",
+    panels: ["models"],
+    adds: msg(
+      "Model and data files: pickled models and data files that can run code when loaded, unpickling calls in the Python sample, and notebooks.",
+    ),
+    notChecked: msg(
+      "What a notebook's cells do, data files outside the repo, and SQL or dashboard access: nothing is loaded or run.",
+    ),
   },
   DevOps: {
     level: "deep",

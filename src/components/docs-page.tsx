@@ -847,13 +847,13 @@ const SECTIONS: {
         "The People & risk tab opens with a Coverage for this sector block: one of three labels for the repo's sector, what goes deeper there, and the sector's main risks that no Omnivarus check reads. Deeper checks means at least one panel is built for the sector's main risk. Standard checks means the checks every repo gets fit the sector, but nothing goes deeper yet. Basic checks means the sector's main risk is something Omnivarus doesn't check yet. Every repo gets malware and adult-content flags, OpenSSF Scorecard, CI/CD and build integrity, secrets hygiene and dependency advisories from OSV, whatever its label.",
       ),
       msg(
-        "Deeper checks (10): AI & Agents (AI and agent security), Python (install scripts in setup.py and PyPI lookalike names), TypeScript (npm install scripts and lookalike names), Cloud & Infra, DevOps and Self-hosted (Containers and infrastructure), Mobile (Mobile app safety), Systems (C and C++ memory safety), Supply Chain (the checks every repo gets are this sector's own subject) and Identity & Crypto (Identity and passkeys, and Q-Day readiness).",
+        "Deeper checks (14): AI & Agents and Coding Agents (AI and agent security), LLMs and Data & Analytics (Model and data files), Observability (Containers and infrastructure), Python (install scripts in setup.py and PyPI lookalike names), TypeScript (npm install scripts and lookalike names), Cloud & Infra, DevOps and Self-hosted (Containers and infrastructure), Mobile (Mobile app safety), Systems (C and C++ memory safety), Supply Chain (the checks every repo gets are this sector's own subject) and Identity & Crypto (Identity and passkeys, and Q-Day readiness).",
       ),
       msg(
-        "Standard checks (10): DevTools, Frameworks, Rust, Go, Cybersecurity, Databases, Frontend, GameDev, Creative Coding and AppSec & Scanners. Some of these pick up a deeper panel when the repo's own files match, such as C and C++ memory safety for a C++ game engine or Containers and infrastructure for a database that ships Compose files, but none of those panels is built for the sector's main risk.",
+        "Standard checks (11): DevTools, Frameworks, Rust, Go, Cybersecurity, Databases, Frontend, GameDev, Creative Coding, AppSec & Scanners and Web3. Web3 gets Smart contract project hygiene, but stays standard on purpose: its main risk is the contracts themselves, and Omnivarus does no smart-contract audits. Some of these pick up a deeper panel when the repo's own files match, such as C and C++ memory safety for a C++ game engine or Containers and infrastructure for a database that ships Compose files, but none of those panels is built for the sector's main risk.",
       ),
       msg(
-        "Basic checks (3): Web3, because Omnivarus does no smart-contract audits; LLMs, because model weight files and training data are not read; and Data & Analytics, because notebooks, pickled models and data files that can run code when loaded are not read. A repo pulled in on demand that has no sector yet shows no label.",
+        "Basic checks: no sector right now. LLMs and Data & Analytics moved up on 24 Dec 2026 when the Model and data files panel arrived. A repo pulled in on demand that has no sector yet shows no label.",
       ),
       msg(
         "The labels are written by hand from what each panel reads, and each sector names what it doesn't check. A deeper panel still only shows when the repo's own files match it, so a label says what Omnivarus can look at for repos like this one, not what it found in this one. The label is the same for every repo in a sector, nothing is saved, and it never changes momentum, Early Signal, Called it or the Q-Day score, or flags or hides a repo. It is not a security audit, and a deeper label does not mean a repo is safer.",
@@ -894,6 +894,60 @@ const SECTIONS: {
       {
         label: msg("Apple: NSAppTransportSecurity"),
         url: "https://developer.apple.com/documentation/bundleresources/information-property-list/nsapptransportsecurity",
+      },
+    ],
+  },
+  {
+    id: "model-safety",
+    title: msg("Model and data files"),
+    body: [
+      msg(
+        "The People & risk part of a dossier has a Model and data files panel, built for the LLMs and Data & Analytics sectors. Many model and data formats are Python pickle underneath: .pkl, .pickle, .joblib, .dill, .sav, PyTorch .pt, .pth, .ckpt and pytorch_model.bin. Loading one runs any code its author put in it, so a model file from someone you don't trust is as risky as running their program. safetensors, ONNX, GGUF and TFLite hold numbers and can't run code when loaded.",
+      ),
+      msg(
+        "It applies when the repo's file list, outside tests, dependencies and virtual environments, has a pickle-based or safer-format file or a notebook, or when its Python files import an ML or data library such as PyTorch, TensorFlow, scikit-learn, joblib, Transformers, NumPy or pandas. Omnivarus uses the shared file list and opens up to 30 Python files as text from raw.githubusercontent.com, names that look like loaders, models, inference or training first, then the shallowest. Nothing is downloaded, loaded or run. The answer is kept in memory for up to six hours and never saved in the database.",
+      ),
+      msg(
+        "Five checks. Files that can run code when loaded: any pickle-based file is a pattern to review. Safer model formats: any safetensors, ONNX, GGUF or TFLite file reads Evidence found. Loaders that unpickle: pickle, cloudpickle, dill or joblib loads, pandas read_pickle, torch.load without weights_only=True and numpy load with allow_pickle=True are a pattern to review; torch.load with weights_only=True and nothing else reads Evidence found. Remote model code: trust_remote_code=True, which runs Python downloaded with a model from the Hugging Face Hub, is a pattern to review. Notebooks: counted and marked Read before running, since running a cell runs its code. Comments and docstrings are ignored.",
+      ),
+      msg(
+        "A pattern is not a confirmed problem: a pickle file the project made itself is as safe as the project, and an unpickling call may only read the project's own files. What it does not check: what is inside a weight or data file, weights hosted outside the repo (such as on the Hugging Face Hub), Python files beyond the 30 read, loaders written another way, training data, and how a model behaves. It is pattern matching on file names and text, not a model scanner, and it is not a security audit. Counts only: files and lines are never named. Owners can scan model files with picklescan, ModelScan or fickling. The panel never changes momentum, Early Signal, Called it or the Q-Day score, and never flags or hides a repo.",
+      ),
+    ],
+    sources: [
+      {
+        label: msg("Python docs: pickle security warning"),
+        url: "https://docs.python.org/3/library/pickle.html",
+      },
+      {
+        label: msg("PyTorch: torch.load and weights_only"),
+        url: "https://pytorch.org/docs/stable/generated/torch.load.html",
+      },
+      {
+        label: msg("Hugging Face: pickle scanning"),
+        url: "https://huggingface.co/docs/hub/security-pickle",
+      },
+    ],
+  },
+  {
+    id: "contract-safety",
+    title: msg("Smart contract project hygiene"),
+    body: [
+      msg(
+        "The People & risk part of a dossier has a Smart contract project hygiene panel for the Web3 sector. It is not a contract audit: Omnivarus never reads what a contract does and never says a contract is safe. It applies when the repo, outside dependencies, build output and examples, has Solidity, Vyper, Move or Cairo sources, or a Foundry, Hardhat, Truffle, Anchor, Move, Scarb, Brownie or Ape project file. It reads the shared file list and, only for those repos, up to 15 GitHub Actions workflows as text. Nothing is compiled, deployed or run. The answer is kept in memory for up to six hours and never saved in the database.",
+      ),
+      msg(
+        "Four checks. Contract tests: Foundry .t.sol files and contract-language files in test folders, plus JavaScript, TypeScript, Rust or Python tests when a contract framework project file is present, read Evidence found. Analyzers and fuzzers set up: a Slither, Solhint, Echidna, Medusa, Aderyn, Halmos, Mythril or Certora config, or a workflow that runs one of them or the contract tests (forge test, anchor test, hardhat test), reads Evidence found. Audit report files: files in an audits folder or named audit read Files present, not verified, because Omnivarus can't check who wrote them, which version they cover or whether findings were fixed. Wallet key files checked in: Ethereum keystore files (UTC--…), Solana keypair JSON (id.json or names with keypair), and files named mnemonic or seed phrase are a pattern to review; the same files only inside test folders read Only in test folders, since they are usually throwaway keys for a local chain; templates and docs don't count. The Secrets hygiene panel already covers .env files and key bundles.",
+      ),
+      msg(
+        "Web3 stays at Standard checks in Coverage for this sector on purpose: the panel shows signs of care, not proof, and the sector's main risk is the contracts themselves. What it does not check: contract logic, access control, upgrade and admin rights, oracles, deployed contracts and their verified source, whether a key file holds a real key, and anything in dependencies. Before trusting a contract with money, read a current audit from a firm you can check, for the exact deployed version. Counts only: files are never named. The panel never changes momentum, Early Signal, Called it or the Q-Day score, and never flags or hides a repo.",
+      ),
+    ],
+    sources: [
+      { label: msg("Slither"), url: "https://github.com/crytic/slither" },
+      {
+        label: msg("Ethereum: smart contract security"),
+        url: "https://ethereum.org/en/developers/docs/smart-contracts/security/",
       },
     ],
   },

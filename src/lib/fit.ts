@@ -76,8 +76,18 @@ export function repoFit(purls: string[] | null): RepoFit {
 }
 
 /** Panels that turn on or off with evidence. Supply chain, build integrity and secrets are always shown. */
-export type FitId = "deps" | "infra" | "cpp" | "mobile" | "agent" | "identity";
-export const FIT_ORDER: FitId[] = ["deps", "infra", "cpp", "mobile", "agent", "identity"];
+export type FitId =
+  "deps" | "infra" | "cpp" | "mobile" | "models" | "contracts" | "agent" | "identity";
+export const FIT_ORDER: FitId[] = [
+  "deps",
+  "infra",
+  "cpp",
+  "mobile",
+  "models",
+  "contracts",
+  "agent",
+  "identity",
+];
 
 /** match: evidence found, shown first. none: checked and doesn't apply, collapsed. unknown: couldn't read, left in place. */
 export type FitState = "match" | "none" | "unknown";
@@ -96,6 +106,16 @@ export type FitReadings = {
     applies: boolean;
     platforms: { android: boolean; ios: boolean };
     read: { manifest: number; plist: number };
+  }>;
+  models: Ok<{
+    checked: boolean;
+    applies: boolean;
+    counts: { pickleFiles: number; safeFiles: number; notebooks: number; sourcesRead: number };
+  }>;
+  contracts: Ok<{
+    checked: boolean;
+    applies: boolean;
+    counts: { contracts: number; frameworks: number };
   }>;
   agent: Wrapped<{ isAgent: boolean; frameworks: string[]; agentTopics: string[] }>;
   identity: Wrapped<{ implemented: boolean; mentioned: boolean }>;
@@ -167,6 +187,53 @@ export function fitRows(r: FitReadings): FitRow[] {
     rows.push({ id: "mobile", state: m.applies ? "match" : "none", evidence: ev });
   }
 
+  const md = r.models;
+  if (!md || md.status !== "ok" || !md.checked) rows.push(unknown("models"));
+  else {
+    const ev: Evidence[] = [];
+    if (md.applies && md.counts.pickleFiles)
+      ev.push(
+        plural(
+          md.counts.pickleFiles,
+          msg("1 pickle-based model or data file"),
+          msg("{n} pickle-based model or data files"),
+        ),
+      );
+    if (md.applies && md.counts.safeFiles)
+      ev.push(
+        plural(
+          md.counts.safeFiles,
+          msg("1 safer-format model file"),
+          msg("{n} safer-format model files"),
+        ),
+      );
+    if (md.applies && md.counts.notebooks)
+      ev.push(plural(md.counts.notebooks, msg("1 notebook"), msg("{n} notebooks")));
+    if (md.applies && !ev.length)
+      ev.push({ text: msg("ML library imports in the Python files read") });
+    rows.push({
+      id: "models",
+      state: md.applies ? "match" : "none",
+      evidence: md.applies ? ev : [],
+    });
+  }
+
+  const ct = r.contracts;
+  if (!ct || ct.status !== "ok" || !ct.checked) rows.push(unknown("contracts"));
+  else {
+    const ev: Evidence[] = [];
+    if (ct.applies && ct.counts.contracts)
+      ev.push(
+        plural(
+          ct.counts.contracts,
+          msg("1 smart contract source file"),
+          msg("{n} smart contract source files"),
+        ),
+      );
+    else if (ct.applies) ev.push({ text: msg("A smart contract framework project file") });
+    rows.push({ id: "contracts", state: ct.applies ? "match" : "none", evidence: ev });
+  }
+
   const a = r.agent;
   if (!a || a.status !== "ok") rows.push(unknown("agent"));
   else {
@@ -213,6 +280,12 @@ export const FIT_SEARCHED: Record<FitId, string> = {
   mobile: msg(
     "An Android manifest, Info.plist or entitlements file outside tests, examples and dependencies",
   ),
+  models: msg(
+    "Pickle, checkpoint, safetensors, ONNX or GGUF files, notebooks, or ML library imports in up to 30 Python files, outside tests",
+  ),
+  contracts: msg(
+    "Solidity, Vyper, Move or Cairo sources, or a Foundry, Hardhat, Truffle, Anchor, Move or Scarb project file, outside dependencies",
+  ),
   agent: msg("An agent framework or MCP SDK in the dependency list, or an agent topic"),
   identity: msg(
     "Passkey, WebAuthn, token, OAuth or sign-in libraries in the dependency list, or passkeys in the README",
@@ -224,6 +297,8 @@ export const FIT_TITLE: Record<FitId, string> = {
   infra: msg("Containers and infrastructure"),
   cpp: msg("C and C++ memory safety"),
   mobile: msg("Mobile app safety"),
+  models: msg("Model and data files"),
+  contracts: msg("Smart contract project hygiene"),
   agent: msg("AI and agent security"),
   identity: msg("Identity and passkeys"),
 };
