@@ -11,6 +11,7 @@ const PAGES = [
   "/screener",
   "/calls",
   "/calls/board",
+  "/calls/called",
   "/calls/finds",
   "/calls/record",
   "/calls/method",

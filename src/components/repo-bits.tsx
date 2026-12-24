@@ -1,3 +1,4 @@
+import { AdultTag } from "@/components/adult-gate";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 import { CompareButton } from "@/components/compare-tray";
 import { Link } from "@tanstack/react-router";
@@ -321,6 +322,7 @@ export function RepoLine({ repo, rank }: { repo: RepoLike; rank?: number }) {
               {repo.name}
             </span>
             <OursTag owner={repo.owner} name={repo.name} />
+            <AdultTag repo={repo} />
           </span>
           <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
             <SectorChip sector={repo.sector} />

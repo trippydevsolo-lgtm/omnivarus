@@ -13,11 +13,13 @@ import {
   HIT_30D,
   HIT_7D,
   WARMUP_DAYS,
+  callOutcome,
   untilWarm,
 } from "@/lib/early";
 import { shareImage } from "@/lib/feeds";
 import { callsQuery } from "@/lib/radar.queries";
-import { DAY, Outcome, Receipt, day, type CallRow } from "@/components/call-receipt";
+import { DAY, Outcome, Receipt, day, stars, type CallRow } from "@/components/call-receipt";
+import { dueAt, judgedStars, pctGain, progress, topCalls } from "@/lib/called-list";
 import { formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
@@ -229,11 +231,13 @@ function WarmingCalls({ since, nearest = [] }: { since?: string | null; nearest?
   );
 }
 
-const RECEIPTS = 6;
+const RECEIPTS = 3;
 
 /** Old links to sections of the single long page (#board, #finds…) move to that part's own page. */
 const HASH_TO_PAGE = {
   board: "/calls/board",
+  "already-called": "/calls/called",
+  called: "/calls/called",
   closest: "/calls/board",
   finds: "/calls/finds",
   proof: "/calls/record",
@@ -270,93 +274,24 @@ function Calls() {
           <WarmingCalls since={data.since} nearest={data.nearest} />
         ) : (
           <>
-            <ol className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <TopCalls calls={calls} />
+            <div className="mt-12 flex flex-wrap items-end justify-between gap-3">
+              <h3 className="font-display text-lg font-bold uppercase">{tr("Newest calls")}</h3>
+              <Link
+                to="/calls/called"
+                className="btn-line inline-flex min-h-11 items-center gap-1.5 md:min-h-9"
+              >
+                {calls.length === 1
+                  ? tr("All calls")
+                  : tr("All {n} calls", { n: calls.length.toLocaleString("en-US") })}
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+            <ol className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
               {calls.slice(0, RECEIPTS).map((c, i) => (
                 <Receipt key={c.id} c={c} n={calls.length - i} />
               ))}
             </ol>
-            {calls.length > RECEIPTS ? (
-              <div className={cn(T.wrap, "mt-8")}>
-                <table className={T.table}>
-                  <caption className="label-mono py-3 text-left text-muted-foreground">
-                    {tr("Every call with its date, score and 7-day and 30-day results")}
-                  </caption>
-                  <thead className={T.head}>
-                    <tr className={T.headRow}>
-                      <th scope="col" className={T.th}>
-                        {tr("Called")}
-                      </th>
-                      <th scope="col" className={T.th}>
-                        {tr("Repository")}
-                      </th>
-                      <th scope="col" className={T.thNum}>
-                        {tr("Score")}
-                      </th>
-                      <th scope="col" className={T.thNum}>
-                        {tr("Stars at call")}
-                      </th>
-                      <th scope="col" className={T.thNum}>
-                        {tr("7 days later")}
-                      </th>
-                      <th scope="col" className={T.thNum}>
-                        {tr("30 days later")}
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {calls.map((c, i) => (
-                      <tr key={c.id} className={T.row}>
-                        <td
-                          className={cn(T.td, "label-mono whitespace-nowrap text-muted-foreground")}
-                        >
-                          <Link
-                            to="/calls/$n"
-                            params={{ n: String(calls.length - i) }}
-                            className="underline decoration-border underline-offset-4 hover:text-signal"
-                            aria-label={tr("Open the receipt for Call #{n}", {
-                              n: calls.length - i,
-                            })}
-                          >
-                            #{calls.length - i} · {day(c.called_at)}
-                          </Link>
-                        </td>
-                        <td className={cn(T.td, "max-w-[18rem]")}>
-                          <Link
-                            to="/repo/$owner/$name"
-                            params={repoLink(c.full_name)}
-                            className="block truncate font-mono hover:text-signal"
-                          >
-                            {c.full_name}
-                          </Link>
-                        </td>
-                        <td className={T.tdNum}>{c.score}</td>
-                        <td className={T.tdNum}>{formatCompact(c.stars_at_call)}</td>
-                        <td className={cn(T.td, "text-right")}>
-                          <Outcome
-                            at={c.stars_at_call}
-                            later={c.stars_7d}
-                            checkedAt={c.checked_7d_at ?? null}
-                            needed={HIT_7D}
-                            calledAt={c.called_at}
-                            afterDays={7}
-                          />
-                        </td>
-                        <td className={cn(T.td, "text-right")}>
-                          <Outcome
-                            at={c.stars_at_call}
-                            later={c.stars_30d}
-                            checkedAt={c.checked_30d_at ?? null}
-                            needed={HIT_30D}
-                            calledAt={c.called_at}
-                            afterDays={30}
-                          />
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : null}
           </>
         )}
       </section>
@@ -365,7 +300,13 @@ function Calls() {
         <h2 id="calls-more" className="label-mono text-muted-foreground">
           {tr("More on Called it")}
         </h2>
-        <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <CallsNextCard
+            to="/calls/called"
+            label={tr("Track record")}
+            title={tr("Already called")}
+            text={tr("Every call so far, 25 a page, sorted the way you want.")}
+          />
           <CallsNextCard
             to="/calls/board"
             label={tr("Next in line")}
@@ -404,5 +345,105 @@ function Calls() {
         </ul>
       </section>
     </CallsShell>
+  );
+}
+
+/** The 5 best calls so far by progress toward the same +10% 7-day target. */
+function TopCalls({ calls }: { calls: CallRow[] }) {
+  const tr = useT();
+  const top = topCalls(calls, 5);
+  if (top.length === 0) return null;
+  return (
+    <section aria-labelledby="top-calls-heading" className="mt-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 id="top-calls-heading" className="font-display text-lg font-bold uppercase">
+          {tr("Top {n} calls so far", { n: top.length })}
+        </h3>
+        <p className="label-mono text-muted-foreground">{tr("By progress to the 7-day target")}</p>
+      </div>
+      <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
+        {tr(
+          "Every call has the same +{need}% target, so calls are ranked by how far along it they are, not by raw stars, which would always favour the biggest repo. A call still running uses its latest reading and can move until its grade; a graded call keeps its 7-day result.",
+          { need: HIT_7D * 100 },
+        )}
+      </p>
+      <ol className="mt-4 grid gap-2">
+        {top.map(({ c, n }, i) => {
+          const [owner = "", name = ""] = c.full_name.split("/");
+          const p = progress(c) ?? 0;
+          const pct = pctGain(c) ?? 0;
+          const graded = dueAt(c) === null;
+          const outcome = callOutcome(c.stars_at_call, c.stars_7d, HIT_7D, c.checked_7d_at ?? null);
+          const bar = Math.round(Math.max(0, Math.min(1, p)) * 100);
+          return (
+            <li
+              key={c.id}
+              className="row-tap relative grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 border border-border bg-background p-4 md:grid-cols-[auto_minmax(0,1.4fr)_minmax(0,1fr)_auto]"
+            >
+              <span className="num w-8 text-2xl text-muted-foreground">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div className="min-w-0">
+                <p className="label-mono text-muted-foreground">
+                  <Link
+                    to="/calls/$n"
+                    params={{ n: String(n) }}
+                    className="row-above underline decoration-border underline-offset-4 hover:text-signal"
+                  >
+                    {tr("Call #{n}", { n })}
+                  </Link>{" "}
+                  · {day(c.called_at)}
+                </p>
+                <Link
+                  to="/repo/$owner/$name"
+                  params={{ owner, name }}
+                  className="row-link mt-1 block truncate font-mono text-base hover:text-signal"
+                >
+                  <span className="text-muted-foreground">{owner}/</span>
+                  {name}
+                </Link>
+              </div>
+              <div className="col-span-2 min-w-0 md:col-span-1">
+                <p className="flex items-baseline justify-between gap-3 font-mono text-sm tabular-nums">
+                  <span>
+                    {stars(c.stars_at_call)} → {stars(judgedStars(c) ?? c.stars_at_call)} ⭐
+                  </span>
+                  <span className={cn(pct >= HIT_7D ? "text-signal" : "text-muted-foreground")}>
+                    {pct >= 0 ? "+" : ""}
+                    {(pct * 100).toFixed(1)}%
+                  </span>
+                </p>
+                <span
+                  className="mt-2 block h-1.5 bg-border/60"
+                  role="img"
+                  aria-label={tr("{pct}% of the way to the 7-day target", {
+                    pct: Math.round(p * 100),
+                  })}
+                >
+                  <span
+                    className={cn("block h-full", p >= 1 ? "bg-signal" : "bg-foreground/60")}
+                    style={{ width: `${Math.max(2, bar)}%` }}
+                  />
+                </span>
+              </div>
+              <span className="col-span-2 justify-self-start md:col-span-1 md:justify-self-end">
+                {graded ? (
+                  <span
+                    className={cn(
+                      "tag",
+                      outcome === "hit" ? "text-signal" : "text-muted-foreground",
+                    )}
+                  >
+                    {outcome === "hit" ? tr("7-day hit") : tr("7-day miss")}
+                  </span>
+                ) : (
+                  <span className="tag text-muted-foreground">{tr("Live · not graded yet")}</span>
+                )}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
   );
 }

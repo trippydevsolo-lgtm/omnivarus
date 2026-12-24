@@ -1,10 +1,11 @@
 // The frame every Called it page shares: the header, the four track-record tiles and the tabs
-// between /calls, /calls/board, /calls/finds, /calls/record and /calls/method. Each tab is its
+// between /calls, /calls/board, /calls/called, /calls/finds, /calls/record and /calls/method. Each tab is its
 // own page, so each part gets the whole screen instead of one long scroll.
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, type ReactNode } from "react";
 
 import { Breadcrumbs, DocsLink, PageHeader, Tile, TileGrid } from "@/components/kit";
+import { NewTag } from "@/components/new-tag";
 import { DAY, day, daysUntil, type CallRow } from "@/components/call-receipt";
 import {
   HIT_30D,
@@ -18,7 +19,7 @@ import {
 
 import { useT } from "@/i18n";
 
-export type CallsTab = "calls" | "board" | "finds" | "record" | "method";
+export type CallsTab = "calls" | "board" | "called" | "finds" | "record" | "method";
 
 export type CallsData = {
   calls: unknown[];
@@ -30,6 +31,7 @@ export type CallsData = {
 const TABS = [
   ["calls", "/calls", "The calls"],
   ["board", "/calls/board", "Call board"],
+  ["called", "/calls/called", "Already called"],
   ["finds", "/calls/finds", "Sweep finds"],
   ["record", "/calls/record", "Tamper-proof record"],
   ["method", "/calls/method", "How it works"],
@@ -200,6 +202,7 @@ export function CallsShell({
                 }
               >
                 {tr(label)}
+                <NewTag path={to} className="ml-1.5" />
               </Link>
             </li>
           ))}
@@ -218,7 +221,7 @@ export function CallsNextCard({
   title,
   text,
 }: {
-  to: "/calls/board" | "/calls/finds" | "/calls/record" | "/calls/method";
+  to: "/calls/board" | "/calls/called" | "/calls/finds" | "/calls/record" | "/calls/method";
   label: string;
   title: string;
   text: string;

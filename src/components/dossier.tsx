@@ -1,6 +1,9 @@
 // One repo's dossier: the overview at /repo/<owner>/<name> and one page per section at
 // /repo/<owner>/<name>/<tab>, sharing the header and the tab strip.
 import { authorLabel, isRealLogin } from "@/lib/people";
+import { AdultDossierGate, AdultTag } from "@/components/adult-gate";
+import { isAdult } from "@/lib/adult";
+import { useAdultOk } from "@/lib/adult-consent";
 import { CompareButton } from "@/components/compare-tray";
 import { recordRecent } from "@/hooks/use-recent";
 import { useSuspenseQuery } from "@tanstack/react-query";
@@ -200,6 +203,7 @@ export function Dossier({
   tab: DossierTab;
 }) {
   const tr = useT();
+  const adultOk = useAdultOk();
   useForwardOldAnchors(owner, name, tab);
   const { data } = useSuspenseQuery({ ...repoQuery(owner, name), initialData: initial });
   const repo = data ?? initial;
@@ -379,6 +383,23 @@ export function Dossier({
     : [];
   const tags = dedupeTags(repo.sector, repo.language, repo.topics);
 
+  // Adult repos: a one-time 18+ notice before the dossier shows (a notice, not age verification).
+  if (isAdult(repo) && !(adultOk.ready && adultOk.ok))
+    return (
+      <div className="mx-auto max-w-[100rem] px-4 py-10 sm:px-6">
+        <Breadcrumbs>
+          <Link to="/">{tr("Radar")}</Link>
+          <Link to="/screener">{tr("Screener")}</Link>
+          <span>{repo.name}</span>
+        </Breadcrumbs>
+        <h1 className="min-w-0 break-words font-display text-2xl font-black sm:text-4xl">
+          <span className="text-muted-foreground">{repo.owner}/</span>
+          {repo.name} <AdultTag repo={repo} className="align-middle" />
+        </h1>
+        <AdultDossierGate repo={repo}>{null}</AdultDossierGate>
+      </div>
+    );
+
   return (
     <div className="mx-auto max-w-[100rem] px-4 py-10 sm:px-6">
       <Breadcrumbs>
@@ -415,6 +436,7 @@ export function Dossier({
               {repo.name}
             </h1>
             <OursTag owner={repo.owner} name={repo.name} />
+            <AdultTag repo={repo} />
           </div>
           {tab === "signal" ? (
             <p className="mt-4 max-w-3xl break-words text-muted-foreground">

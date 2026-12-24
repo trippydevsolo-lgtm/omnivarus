@@ -45,6 +45,9 @@ function Cookies() {
               "Three more things stay in your browser only and are never sent to Omnivarus: the last 10 dossiers you opened (Recently viewed), up to 4 repos in the compare tray, and the numbers your watchlist showed when you last pressed Mark all seen. Each has a Clear or Mark all seen button, and clearing your browser's site data removes them all.",
             ),
             msg(
+              "If you answer I'm 18 or older on the adult-content notice, that answer is kept in your browser only (firstblip:adult-ok) so the notice doesn't ask again. It isn't age verification and is never sent to Omnivarus; clearing your browser's site data removes it.",
+            ),
+            msg(
               "When you press Got it on the first-visit cookie notice, the date is kept so the notice doesn't show again. Clearing your browser's site data brings it back.",
             ),
           ],

@@ -1,11 +1,12 @@
 // /calls/board: every repo past warm-up, ranked by Early Signal, 25 a page, with how far each is
 // from the call line. Its page, sector, search and view live in the URL.
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 import { useCallback, useMemo } from "react";
 import { z } from "zod";
 
-import { AlreadyCalled } from "@/components/already-called";
+import { recentCalls } from "@/components/already-called";
 import { CallBoard, type BoardSearch } from "@/components/call-board";
 import type { CallRow } from "@/components/call-receipt";
 import { CallsShell } from "@/components/calls-shell";
@@ -100,6 +101,7 @@ function Board() {
       }),
     [navigate],
   );
+  const cooling = useMemo(() => recentCalls(calls, Date.now()).length, [calls]);
   const called = useMemo(() => {
     const m = new Map<string, string>();
     for (const c of calls) if (!m.has(c.full_name)) m.set(c.full_name, c.called_at);
@@ -127,7 +129,25 @@ function Board() {
             { days: WARMUP_DAYS, threshold: CALL_THRESHOLD, conf: CALL_MIN_CONFIDENCE },
           )}
         </p>
-        <AlreadyCalled calls={calls} now={Date.now()} />
+        {cooling > 0 ? (
+          <p className="mt-4 text-sm text-muted-foreground">
+            {cooling === 1
+              ? tr(
+                  "1 repo was called in the last 30 days, so it isn't on the board or in its count.",
+                )
+              : tr(
+                  "{n} repos were called in the last 30 days, so they aren't on the board or in its count.",
+                  { n: cooling },
+                )}{" "}
+            <Link
+              to="/calls/called"
+              className="inline-flex min-h-11 items-center gap-1 text-signal underline decoration-signal/40 underline-offset-4 hover:decoration-signal md:min-h-0"
+            >
+              {tr("See them in Already called")}
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </p>
+        ) : null}
         <div className="mt-6">
           <CallBoard
             search={search}

@@ -25,6 +25,7 @@ import {
   useNavLocation,
 } from "@/components/site-nav";
 import { BrandMark } from "@/components/repo-bits";
+import { NewTag } from "@/components/new-tag";
 import {
   Sheet,
   SheetContent,
@@ -347,6 +348,7 @@ function AllPages({ onPick }: { onPick: () => void }) {
                   >
                     {t(p.label)}
                     {p.to === "/watchlist" ? <WatchlistAlertDot /> : null}
+                    <NewTag path={p.to} className="text-signal" />
                   </NavPageLink>
                 </li>
               );
