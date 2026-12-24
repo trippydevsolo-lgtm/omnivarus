@@ -6,6 +6,15 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-24",
+    title: msg(
+      "Accessibility pass: clearer page landmarks and no sideways scroll on narrow screens",
+    ),
+    body: msg(
+      'An automated check (axe, WCAG 2.2 AA) of 28 pages on phone and desktop, plus keyboard, menu and 320px zoom tests, found the site clean apart from three small things, now fixed. Builders and Changelog had two page navigations with the same name, so screen readers couldn\'t tell them apart. The Changelog filter column was marked as a sidebar inside the main content. On very narrow screens the "Target reached early" tag on Calls pushed the page sideways; it now wraps.',
+    ),
+  },
+  {
+    date: "2026-12-24",
     title: msg("Small polish on Calls tabs, sector pages and link cards"),
     body: msg(
       "On phones the Called it tabs now fade at the edge they're cut off at, like the other tab strips, so it's clear there's more to scroll. Sector pages label their arrows Prev and Next, so a sector called Go no longer reads as a button. The Already called section has its own label instead of repeating Track record, and the arrow on link cards stays on the same line as the title.",

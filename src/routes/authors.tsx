@@ -530,7 +530,7 @@ function Authors() {
                     page={page}
                     pages={pages}
                     onPage={goPage}
-                    label={tr("Builders pages")}
+                    label={tr("Builders list pages")}
                     className="mt-6"
                   />
                 </>

@@ -439,7 +439,7 @@ function TopCalls({ calls }: { calls: CallRow[] }) {
                 ) : (
                   <span
                     className={cn(
-                      "tag",
+                      "tag max-w-full whitespace-normal",
                       p >= 1 ? "border-signal/60 text-signal" : "text-muted-foreground",
                     )}
                     title={
