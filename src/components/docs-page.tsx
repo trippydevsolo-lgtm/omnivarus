@@ -110,6 +110,18 @@ const SECTIONS: {
     ],
   },
   {
+    id: "sectors",
+    title: msg("Sectors page"),
+    body: [
+      msg(
+        "omnivarus.dev/sectors shows every sector in three views. Heat is the tile grid from the home page, all sectors at once. Table lists each sector's tracked repos, median momentum, how many of its repos with a measured 24-hour reading gained stars, and its loudest repo; tap a column heading to sort, and tap it again to flip the order. Chart draws one bar per sector for median momentum, share up in 24h or repos tracked. The home page shows the top six sectors and a short chart of the top ten, with a link to the full page.",
+      ),
+      msg(
+        "Sectors are ranked by median momentum, the typical repo rather than the loudest, so one breakout can't carry a sector. A sector with many new repos still warming up can rank low because their momentum counts as 0 until measured. Flagged and adult-content repos are left out of every count, the readings refresh every two minutes at most, and the page changes nothing about any score, label or Call. A sector with no tracked repos yet isn't ranked.",
+      ),
+    ],
+  },
+  {
     id: "velocity",
     title: "Velocity %",
     body: [

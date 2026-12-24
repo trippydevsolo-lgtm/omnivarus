@@ -20,6 +20,7 @@ export const DOCS_TOPICS: { slug: DocsTopic; title: string; text: string; ids: s
       "data-source",
       "snapshots",
       "movers",
+      "sectors",
       "velocity",
       "momentum",
       "labels",

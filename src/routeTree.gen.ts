@@ -31,6 +31,7 @@ import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
 import { Route as ScannerRouteImport } from './routes/scanner'
 import { Route as ScreenerRouteImport } from './routes/screener'
+import { Route as SectorsRouteImport } from './routes/sectors'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as TakedownRouteImport } from './routes/takedown'
@@ -183,6 +184,11 @@ const ScannerRoute = ScannerRouteImport.update({
 const ScreenerRoute = ScreenerRouteImport.update({
   id: '/screener',
   path: '/screener',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SectorsRoute = SectorsRouteImport.update({
+  id: '/sectors',
+  path: '/sectors',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -422,6 +428,7 @@ export interface FileRoutesByFullPath {
   '/roadmap': typeof RoadmapRoute
   '/scanner': typeof ScannerRoute
   '/screener': typeof ScreenerRoute
+  '/sectors': typeof SectorsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/status': typeof StatusRoute
   '/takedown': typeof TakedownRoute
@@ -488,6 +495,7 @@ export interface FileRoutesByTo {
   '/roadmap': typeof RoadmapRoute
   '/scanner': typeof ScannerRoute
   '/screener': typeof ScreenerRoute
+  '/sectors': typeof SectorsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/status': typeof StatusRoute
   '/takedown': typeof TakedownRoute
@@ -555,6 +563,7 @@ export interface FileRoutesById {
   '/roadmap': typeof RoadmapRoute
   '/scanner': typeof ScannerRoute
   '/screener': typeof ScreenerRoute
+  '/sectors': typeof SectorsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/status': typeof StatusRoute
   '/takedown': typeof TakedownRoute
@@ -623,6 +632,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/scanner'
     | '/screener'
+    | '/sectors'
     | '/sitemap.xml'
     | '/status'
     | '/takedown'
@@ -689,6 +699,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/scanner'
     | '/screener'
+    | '/sectors'
     | '/sitemap.xml'
     | '/status'
     | '/takedown'
@@ -755,6 +766,7 @@ export interface FileRouteTypes {
     | '/roadmap'
     | '/scanner'
     | '/screener'
+    | '/sectors'
     | '/sitemap.xml'
     | '/status'
     | '/takedown'
@@ -822,6 +834,7 @@ export interface RootRouteChildren {
   RoadmapRoute: typeof RoadmapRoute
   ScannerRoute: typeof ScannerRoute
   ScreenerRoute: typeof ScreenerRoute
+  SectorsRoute: typeof SectorsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StatusRoute: typeof StatusRoute
   TakedownRoute: typeof TakedownRoute
@@ -1020,6 +1033,13 @@ declare module '@tanstack/react-router' {
       path: '/screener'
       fullPath: '/screener'
       preLoaderRoute: typeof ScreenerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sectors': {
+      id: '/sectors'
+      path: '/sectors'
+      fullPath: '/sectors'
+      preLoaderRoute: typeof SectorsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -1342,6 +1362,7 @@ const rootRouteChildren: RootRouteChildren = {
   RoadmapRoute: RoadmapRoute,
   ScannerRoute: ScannerRoute,
   ScreenerRoute: ScreenerRoute,
+  SectorsRoute: SectorsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StatusRoute: StatusRoute,
   TakedownRoute: TakedownRoute,

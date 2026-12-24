@@ -14,7 +14,7 @@ import { DocsLink, StateBox, Tile, TileGrid } from "@/components/kit";
 import { HeroFeed } from "@/components/hero-feed";
 import { LazyInView } from "@/components/lazy-in-view";
 import { QdayTopThree } from "@/components/qday-top-three";
-import { SectorHeatBoard, SectorHeatGrid } from "@/components/sector-heat";
+import { SectorHeatBoard, SectorHeatGrid, SectorTopChart } from "@/components/sector-heat";
 import { HeroDossier } from "@/components/hero-dossier";
 import { TopThree } from "@/components/top-three";
 import { RepoLine, SectionLabel } from "@/components/repo-bits";
@@ -284,7 +284,6 @@ function Index() {
       : undefined;
     return n === undefined ? "—" : n.toLocaleString("en-US");
   };
-  const [allSectors, setAllSectors] = useState(false);
   const rankedSectors = [...SECTOR_NAMES].sort(
     (a, b) => (sectorMap.get(b)?.count ?? 0) - (sectorMap.get(a)?.count ?? 0),
   );
@@ -684,21 +683,17 @@ function Index() {
             )}
           </p>
           <LazyInView
-            fallback={<SectorHeatGrid heat={[]} fallback={countSectors} showAll={allSectors} />}
+            fallback={
+              <SectorHeatGrid heat={[]} fallback={countSectors} showAll={false} limit={6} />
+            }
           >
-            <SectorHeatBoard fallback={countSectors} showAll={allSectors} />
+            <SectorHeatBoard fallback={countSectors} showAll={false} limit={6} />
+            <SectorTopChart top={10} />
           </LazyInView>
-          <button
-            type="button"
-            aria-expanded={allSectors}
-            aria-controls="sector-grid"
-            onClick={() => setAllSectors((v) => !v)}
-            className="btn-line mt-6 gap-2"
-          >
-            {allSectors
-              ? tr("Show fewer sectors")
-              : tr("Show all {sectorCount} sectors", { sectorCount: SECTOR_COUNT })}
-          </button>
+          <Link to="/sectors" className="btn-line mt-6 gap-2">
+            {tr("All {sectorCount} sectors", { sectorCount: SECTOR_COUNT })}{" "}
+            <ArrowRight className="size-3.5" aria-hidden="true" />
+          </Link>
         </div>
       </section>
 

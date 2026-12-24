@@ -409,6 +409,7 @@ const FOOTER: { title: MessageKey; links: FooterLink[] }[] = [
       { label: "footer.qdayBoard", to: "/qday/leaderboard" },
       { label: "footer.community", to: "/community" },
       { label: "footer.movers", to: "/movers" },
+      { label: "footer.sectors", to: "/sectors" },
       { label: "footer.compare", to: "/compare" },
       { label: "footer.watchlist", to: "/watchlist" },
     ],
