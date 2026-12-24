@@ -63,7 +63,10 @@ export function badgeValue(
   switch (metric) {
     case "momentum":
       return hasGrowthEvidence(repo)
-        ? { text: `momentum ${repo.momentum.toFixed(1)}`, tone: "good" }
+        ? {
+            text: `momentum ${repo.momentum.toFixed(1)}`,
+            tone: repo.momentum < 0 ? "warn" : "good",
+          }
         : { text: "warming up", tone: "muted" };
     case "growth":
       return repo.v7d_measured
@@ -198,6 +201,7 @@ a.card:hover .name,a.card:focus-visible .name{color:${c.accent}}a.card:focus-vis
 .name{font-weight:700;font-size:15px;margin-top:4px;overflow-wrap:anywhere}.desc{color:${c.muted};margin-top:2px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:12px 0 0}dt{color:${c.muted};font-size:10px;letter-spacing:.1em;text-transform:uppercase}dd{margin:2px 0 0;font-weight:700;font-size:13px;white-space:nowrap}
 .foot{color:${c.muted};font-size:10px;margin-top:10px}svg{flex:none}
+@media (max-width:520px){a.card{padding:10px 12px}svg{display:none}dl{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}dt{font-size:9px;letter-spacing:.04em}dd{font-size:12px;white-space:normal;overflow-wrap:anywhere}.foot{margin-top:4px}}
 </style></head><body><a class="card" href="${esc(href)}" target="_blank" rel="noopener"><div class="top"><div><div class="label">${esc(signature(repo))}</div><div class="name">${esc(fullName)}</div>${desc ? `<div class="desc">${esc(desc)}</div>` : ""}</div>${spark ? `<svg width="120" height="32" aria-hidden="true"><polyline points="${spark}" fill="none" stroke="${c.accent}" stroke-width="1.5"/></svg>` : ""}</div>${stats.length ? `<dl>${stats.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}<div class="foot">From stored readings · Open the dossier ↗</div></a></body></html>`;
 }
 

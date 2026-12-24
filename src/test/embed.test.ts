@@ -149,3 +149,23 @@ describe("shared signature", () => {
     expect(widgetHtml("a/b", called, "dark", "https://omnivarus.dev")).toContain("CALLED #1");
   });
 });
+
+describe("tool audit fixes", () => {
+  it("colours a falling repo's momentum badge amber", () => {
+    expect(badgeValue(repo({ momentum: -0.1, v7d: -1 }), "momentum")).toEqual({
+      text: "momentum -0.1",
+      tone: "warn",
+    });
+    expect(badgeValue(repo(), "momentum").tone).toBe("good");
+  });
+  it("matches API sectors whatever their case and reports unknown ones", () => {
+    expect(parseListParams(new URLSearchParams("sector=rust")).sector).toBe("Rust");
+    expect(parseListParams(new URLSearchParams("sector=coding%20agents")).sector).toBe(
+      "Coding Agents",
+    );
+    const bad = parseListParams(new URLSearchParams("sector=Nope"));
+    expect(bad.sector).toBeNull();
+    expect(bad.unknownSector).toBe("Nope");
+    expect(parseListParams(new URLSearchParams("")).unknownSector).toBeUndefined();
+  });
+});
