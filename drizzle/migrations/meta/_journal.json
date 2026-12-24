@@ -246,6 +246,48 @@
       "when": 1798032496143,
       "tag": "0034_page_snapshots",
       "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1798092095676,
+      "tag": "0035_hide_zero_x",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1798092122825,
+      "tag": "0036_calls_grade_at_mark",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1798092133597,
+      "tag": "0037_lossless_scaling_lure_review",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1798092148484,
+      "tag": "0038_explorerpatcher_enhanced_lure",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1798092177929,
+      "tag": "0039_measured_only_momentum",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1798092221455,
+      "tag": "0040_formula_fixes",
+      "breakpoints": true
     }
   ]
 }

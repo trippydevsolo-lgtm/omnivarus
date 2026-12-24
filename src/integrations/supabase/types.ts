@@ -43,6 +43,7 @@ export type Database = {
           full_name: string
           id: number
           reasons: Json | null
+          repo_gone_at: string | null
           repo_id: number
           score: number
           stars_30d: number | null
@@ -59,6 +60,7 @@ export type Database = {
           full_name: string
           id?: never
           reasons?: Json | null
+          repo_gone_at?: string | null
           repo_id: number
           score: number
           stars_30d?: number | null
@@ -74,6 +76,7 @@ export type Database = {
           full_name?: string
           id?: never
           reasons?: Json | null
+          repo_gone_at?: string | null
           repo_id?: number
           score?: number
           stars_30d?: number | null
