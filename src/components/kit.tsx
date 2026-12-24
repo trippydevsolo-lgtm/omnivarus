@@ -311,7 +311,7 @@ export function Bars({
       {rows.map((r) => (
         <li
           key={r.label}
-          className="grid grid-cols-[minmax(0,8rem)_minmax(0,1fr)_3.5rem] items-center gap-3"
+          className="grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)_3.5rem] items-center gap-3"
         >
           <span className="truncate font-mono text-sm">{r.label}</span>
           <span className="h-3 bg-muted">

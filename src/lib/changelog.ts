@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-24",
+    title: msg("Polish pass 2: one sector view on the home page, and no cut-off labels"),
+    body: msg(
+      "The home page showed the top six sectors twice, as tiles and again as a chart with the same numbers, so the chart is gone from the home page; it stays on the Sectors page. On sector tiles the loudest repo's score now stays visible when a long repo name is cut short. On phones, long sector names in the Sectors chart, the dossier summary notes and the license names on sector pages now wrap or fit instead of being cut off. Nothing here changes a score, label or Call.",
+    ),
+  },
+  {
+    date: "2026-12-24",
     title: msg("Accessibility pass 2: plainer words and no -0.0 scores"),
     body: msg(
       'A second check of 31 pages on phone and desktop (axe, WCAG 2.2 AA) came back clean, so this pass looked at what an automated scan misses. Scores that round to zero showed as -0.0 on dossiers, lists, badges and embeds; they now read 0.0. The Watchlist and radar used the word "contacts" for repos; they now say repos. On 320px phones the Early Signal score pushed dossiers 2px sideways, and the link next to each Changelog entry was smaller than a fingertip; both are fixed. Nothing here changes a score, label or Call.',

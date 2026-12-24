@@ -3,7 +3,6 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 
 import { hueStyle } from "@/components/repo-bits";
-import { SectorBars } from "@/components/sector-bars";
 import { sectorHeatQuery } from "@/lib/radar.queries";
 import type { SectorHeat } from "@/lib/sector-heat";
 import { cn } from "@/lib/utils";
@@ -67,9 +66,11 @@ export function HeatTile({
         <span className="mt-3 block border-t border-border pt-3">
           <span className="label-mono block text-muted-foreground">{tr("Loudest")}</span>
           {s.loudest ? (
-            <span className="mt-1 block truncate font-mono text-sm group-hover:text-signal">
-              {s.loudest.owner}/{s.loudest.name}
-              <span className="text-muted-foreground"> · {fixed1(s.loudest.momentum)}</span>
+            <span className="mt-1 flex min-w-0 items-baseline gap-1.5 font-mono text-sm group-hover:text-signal">
+              <span className="min-w-0 truncate">
+                {s.loudest.owner}/{s.loudest.name}
+              </span>
+              <span className="shrink-0 text-muted-foreground">· {fixed1(s.loudest.momentum)}</span>
             </span>
           ) : (
             <span className="mt-1 block text-sm text-muted-foreground">—</span>
@@ -167,25 +168,4 @@ export function SectorHeatBoard({
 }) {
   const { data } = useQuery(sectorHeatQuery);
   return <SectorHeatGrid heat={data ?? []} fallback={fallback} showAll={showAll} limit={limit} />;
-}
-
-/** The home page's short chart: the top sectors by median momentum, read with the heat tiles. */
-export function SectorTopChart({ top }: { top: number }) {
-  const tr = useT();
-  const { data } = useQuery(sectorHeatQuery);
-  const heat = (data ?? []).slice(0, top);
-  if (heat.length === 0) return null;
-  return (
-    <div className="mt-8 border border-border bg-background p-3 sm:p-4">
-      <p className="label-mono mb-3 text-muted-foreground">
-        {tr("Median momentum · top {n}", { n: heat.length })}
-      </p>
-      <SectorBars
-        heat={heat}
-        metric="median"
-        compact
-        label={tr("Median momentum, top {n} sectors", { n: heat.length })}
-      />
-    </div>
-  );
 }
