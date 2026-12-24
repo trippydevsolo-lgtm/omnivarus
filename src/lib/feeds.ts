@@ -11,9 +11,21 @@ export const xmlEsc = (s: string) =>
 export const SITE_ORIGIN = "https://omnivarus.dev";
 
 // The main address of a page, without query string or trailing slash (the home page keeps "/").
+// Each segment is percent-encoded once (a router may hand over "/sector/Coding Agents" decoded),
+// so the canonical matches the sitemap's "/sector/Coding%20Agents" exactly and never holds a raw space.
+const encodeSegment = (seg: string) => {
+  let raw = seg;
+  try {
+    raw = decodeURIComponent(seg);
+  } catch {
+    // Malformed escape: encode it as it stands.
+  }
+  return encodeURIComponent(raw);
+};
 export const canonicalUrl = (pathname: string) => {
   const p = pathname.length > 1 ? pathname.replace(/\/+$/, "") : "/";
-  return `${SITE_ORIGIN}${p || "/"}`;
+  const encoded = (p || "/").split("/").map(encodeSegment).join("/");
+  return `${SITE_ORIGIN}${encoded || "/"}`;
 };
 
 /**
