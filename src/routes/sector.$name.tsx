@@ -105,11 +105,21 @@ function SectorPage() {
         >
           {tr("Open in screener")} <ArrowUpRight className="size-3.5" />
         </Link>
-        <Link to="/sector/$name" params={{ name: prev }} className="btn-ghost">
-          ← {prev}
+        <Link
+          to="/sector/$name"
+          params={{ name: prev }}
+          className="btn-ghost"
+          aria-label={tr("Previous sector: {name}", { name: prev })}
+        >
+          ← <span className="text-muted-foreground">{tr("Prev")}</span> {prev}
         </Link>
-        <Link to="/sector/$name" params={{ name: next }} className="btn-ghost">
-          {next} →
+        <Link
+          to="/sector/$name"
+          params={{ name: next }}
+          className="btn-ghost"
+          aria-label={tr("Next sector: {name}", { name: next })}
+        >
+          <span className="text-muted-foreground">{tr("Next")}</span> {next} →
         </Link>
       </div>
 

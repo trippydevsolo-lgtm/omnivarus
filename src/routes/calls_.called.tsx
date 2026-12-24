@@ -91,7 +91,7 @@ function CalledPage() {
   return (
     <CallsShell data={data} tab="called">
       <section aria-labelledby="called-heading">
-        <p className="label-mono text-signal">// {tr("Track record")}</p>
+        <p className="label-mono text-signal">// {tr("Every call so far")}</p>
         <h2
           id="called-heading"
           className="mt-1 font-display text-2xl font-bold uppercase sm:text-3xl"
