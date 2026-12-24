@@ -49,6 +49,7 @@ export const DOCS_TOPICS: { slug: DocsTopic; title: string; text: string; ids: s
       "agent-security",
       "build-integrity",
       "secrets-hygiene",
+      "star-check",
       "identity-passkeys",
     ],
   },
