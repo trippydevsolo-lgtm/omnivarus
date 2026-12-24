@@ -20,7 +20,7 @@ const PAGES = [
   "/followers",
   "/graph",
   "/scanner",
-  "/qday/",
+  "/qday",
   "/qday/leaderboard",
   "/community",
   "/community/rooms",
