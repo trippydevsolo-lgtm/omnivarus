@@ -219,7 +219,7 @@ export const GLOSSARY = {
   sectorCoverage: {
     title: msg("Coverage for this sector"),
     body: msg(
-      "How deep Omnivarus's safety checks go for repos in this sector. Deeper checks: a panel is built for the sector's main risk. Standard checks: the checks every repo gets fit, nothing goes deeper yet. Basic checks: the sector's main risk isn't checked yet. Each sector lists what isn't checked. It describes Omnivarus, not the repo, and never changes a score or a flag.",
+      "How deep Omnivarus's safety checks go for repos in this sector. Deeper checks: a panel is built for the sector's main risk. Standard checks: the checks every repo gets fit, and no panel is built for the sector's main risk yet. Basic checks: the sector's main risk isn't checked yet. Each sector lists what isn't checked. It describes Omnivarus, not the repo, and never changes a score or a flag.",
     ),
     anchor: "sector-coverage",
   },
