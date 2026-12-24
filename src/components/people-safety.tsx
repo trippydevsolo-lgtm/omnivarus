@@ -11,7 +11,9 @@ import { DependencySafetyPanel } from "@/components/dependency-safety";
 import { IdentityPasskeysPanel } from "@/components/identity-passkeys";
 import { InfraSafetyPanel } from "@/components/infra-safety";
 import { MobileSafetyPanel } from "@/components/mobile-safety";
+import { StarCheckPanel } from "@/components/star-check";
 import { SupplyChainPanel } from "@/components/supply-chain";
+import type { BasicCheck } from "@/lib/basic-checks";
 import { getAgentSecurity } from "@/lib/agentsec.functions";
 import { getCppSafety } from "@/lib/cppsec.functions";
 import { getDependencySafety } from "@/lib/depsec.functions";
@@ -319,11 +321,14 @@ export function PeopleSafetyPanels({
   name,
   full,
   sector,
+  basic,
 }: {
   owner: string;
   name: string;
   full: string;
   sector: string | null;
+  /** Basic file checks, shown in Supply chain when Scorecard has no reading. */
+  basic?: BasicCheck[] | undefined;
 }) {
   const readings = useFitReadings(owner, name);
   const settled = fitSettled(readings);
@@ -344,9 +349,10 @@ export function PeopleSafetyPanels({
     </div>
   );
   const always = [
-    <SupplyChainPanel key="supply" owner={owner} name={name} />,
+    <SupplyChainPanel key="supply" owner={owner} name={name} basic={basic} />,
     <BuildIntegrityPanel key="build" owner={owner} name={name} />,
     <SecretsHygienePanel key="secrets" owner={owner} name={name} />,
+    <StarCheckPanel key="stars" owner={owner} name={name} />,
   ];
   const coverage = <SectorCoverageBlock key="coverage" sector={sector} full={full} rows={rows} />;
   const block = <FitBlock key="fit" rows={rows} cryptoLibs={fit?.cryptoLibs ?? 0} full={full} />;
@@ -364,6 +370,7 @@ export function PeopleSafetyPanels({
         {wrap("mobile")}
         {always[1]}
         {always[2]}
+        {always[3]}
         {wrap("agent")}
         {wrap("identity")}
       </>

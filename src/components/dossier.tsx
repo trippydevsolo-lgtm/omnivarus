@@ -38,6 +38,7 @@ import { StarChart } from "@/components/star-chart";
 import { PageTabs } from "@/components/page-tabs";
 import { hashId } from "@/lib/fold";
 import { PeopleSafetyPanels } from "@/components/people-safety";
+import { basicChecks } from "@/lib/basic-checks";
 import { TranslateControl } from "@/components/translate-control";
 import { repoQuery, type RepoFull } from "@/lib/radar.queries";
 import {
@@ -1090,6 +1091,12 @@ export function Dossier({
             name={repo.name}
             full={repo.full_name}
             sector={repo.sector ?? null}
+            basic={basicChecks({
+              details: d ?? null,
+              license: repo.license ?? null,
+              pushedAt: repo.pushed_at ?? null,
+              now,
+            })}
           />
         </SwipeRow>
       </Group>

@@ -291,6 +291,9 @@ const SECTIONS: {
       msg(
         "File checks look at the top level of near-empty repos (8 entries or fewer) for program files and installers (.exe, .scr, .msi), launcher scripts with no source (.bat, .cmd, .ps1, .vbs), archives, and pre-minified or obfuscated-looking scripts; Omnivarus cannot verify signatures and does not open the files. The activity check fires on 50 or more stars in a day on an owner account under 30 days old with 3 or fewer commits. The fresh-account lure check fires when an owner account and its repo are both under 30 days old, the repo gained 50 or more stars in a day, it has 15 or fewer commits, and its homepage is the owner's own GitHub Pages site (owner.github.io). That is the shape of fake free-download repos for paid desktop software, which avoid the usual wording and keep their files in subfolders. This flag stays once set, even after the account and repo turn 30 days old, so a lure repo cannot wait it out. A real new project can match it too: its owner can email trippydevsolo@gmail.com for a review. The list check fires when a scan finds a dependency in the OSV malicious-packages list.",
       ),
+      msg(
+        'Some repos are hidden by hand after a review, with the same sticky flag: fake free downloads of paid apps (for example "patched" copies of a paid Steam tool), "enhanced" forks of real projects that ship only installers or archives with no source, and repos GitHub has blocked after a takedown notice. Each one is reviewed first and logged, and the same appeal route applies.',
+      ),
       'Needs review: when README wording is the only check that fired and the repo is established, the repo is not flagged or hidden. It stays in every list and its dossier shows a msg("Needs review") notice instead. Established means all three: the owner account is at least a year old; there is a real history (more than 3 commits in the last 90 days, or the repo itself is at least a year old); and there is no program file or archive at the top level. Wording in the description or topics, a file check, the activity check or a malicious dependency always flags, established or not.',
       'A flagged repo is left out of the home page, the radar, sector tops and sector counts, builder pages and builder rankings, the builder graph, Compare suggestions, Called it and Early Signal, and the screener hides it unless you untick msg("Hide flagged repos"). Its dossier shows a warning naming each check that fired. Wording in descriptions and topics is checked hourly for every repo; files, README and activity are checked when a dossier is opened, at most once a day. Every time a flag is set, cleared or changed to Needs review, the change and its reason are logged for admins.',
       msg(
@@ -410,6 +413,9 @@ const SECTIONS: {
       ),
       msg(
         "A call is a hit when stars grew at least 10% in 7 days or 25% in 30 days. Calls are never edited or removed, so misses stay visible next to hits.",
+      ),
+      msg(
+        "Grading uses Omnivarus's own hourly readings: the 7-day grade takes the last reading at or before the moment the call turns 7 days old, and the 30-day grade the same at 30 days, looking back at most 3 hours. If no reading falls in that window, the current stored count is used instead. If GitHub no longer serves the repo when a grade is due (deleted, made private or blocked), the Call is graded a miss and marked Repo gone; no star count is made up for it.",
       ),
       msg(
         "Each call shows as a receipt: the stars stored at the call, the stars now, and how far it has come toward the 7-day target. That progress is live and is not a grade; only the 7-day and 30-day readings grade a call.",
@@ -674,6 +680,9 @@ const SECTIONS: {
       ),
       msg(
         "The panel shows the overall score out of 10, the date Scorecard last scanned the repo, and ten supply-chain checks: safe CI workflows, least-privilege tokens, pinned dependencies, signed releases, branch protection, code review, no checked-in binaries, no open known vulnerabilities, SBOM and publishing from CI. Each check reads Pass at 8 or more, Partial at 4 to 7 and Not met at 0 to 3; Not decided means Scorecard could not tell or did not run that check. The overall band is Strong at 8 or more, Fair at 6, Weak at 4 and Poor below. A reading older than 30 days is marked as possibly out of date.",
+      ),
+      msg(
+        "Repos Scorecard has not scanned get basic checks instead, labelled Omnivarus file check so they are never mistaken for Scorecard grades: whether a security policy exists (the repo's own SECURITY.md or the owner's default), whether GitHub lists a license, whether Dependabot or Renovate is set up, and how long ago the repo was last pushed. They come from the details Omnivarus already reads from GitHub at most once a day, so they add no requests. They are plain facts, not a grade, and never change any score.",
       ),
       msg(
         "What it does not check: the grades are Scorecard's, made by automated heuristics on public repository settings and files, not by Omnivarus and not by a person. They are not a security audit, they say nothing about whether the code itself is safe, and a high score does not mean a project is free of malware. Scorecard scans about a million widely used projects each week, so many new or small repos have no reading; no reading is not a bad grade. The grades never change momentum, Early Signal, Called it or the Q-Day score. The AI and agent security panel (#agent-security) is the second part of this chapter; checks for SCITT transparency statements (RFC 9943) and signed build provenance are not built yet.",
@@ -945,6 +954,21 @@ const SECTIONS: {
         label: msg("OWASP Secrets Management Cheat Sheet"),
         url: "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
       },
+    ],
+  },
+  {
+    id: "star-check",
+    title: msg("Star check: who starred lately"),
+    body: [
+      msg(
+        "The Star check panel in People & risk looks at up to 100 of a repo's most recent stargazers and counts two kinds of account: new ones (under 30 days old on the day they starred) and empty ones (no public repos, no followers and following nobody). It also counts accounts GitHub no longer has. Shares are only shown once at least 10 stars are in the sample.",
+      ),
+      msg(
+        "Where it comes from: GitHub's stargazer list is no longer open to apps, so the latest stars are read from the repo's public activity feed (its star events), and the accounts are looked up in one GitHub request. It is read when the dossier opens, kept in memory for six hours and never stored. The feed only reaches back about 90 days and 300 events, so a quiet repo may show few or none, and a very busy one only its last hours.",
+      ),
+      msg(
+        "What it can't tell: it counts, it does not judge. Research on fake stars (such as the StarScout study) uses signals like these, but plenty of real people make an account to star one project, and GitHub has never said how it finds fake stars. No account is ever named. A high share is a reason to look closer, not proof, and the star check never changes momentum, Early Signal, labels, Calls or flags.",
+      ),
     ],
   },
   {

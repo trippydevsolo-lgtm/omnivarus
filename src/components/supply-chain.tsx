@@ -11,6 +11,7 @@ import {
   type CheckView,
 } from "@/lib/scorecard";
 import { getScorecard } from "@/lib/scorecard.functions";
+import { BASIC_SOURCE, type BasicCheck } from "@/lib/basic-checks";
 
 import { msg, useT } from "@/i18n";
 const ICON = { pass: Check, partial: Minus, fail: X, unknown: CircleHelp } as const;
@@ -45,7 +46,58 @@ function Row({ c }: { c: CheckView }) {
 }
 
 /** Dossier panel: OpenSSF Scorecard supply-chain checks, read live, never stored or scored. */
-export function SupplyChainPanel({ owner, name }: { owner: string; name: string }) {
+/** Plain facts shown when Scorecard has no reading, labelled with where they come from. */
+function BasicChecks({ checks }: { checks: BasicCheck[] }) {
+  const tr = useT();
+  const icon = { found: Check, none: Minus, unknown: CircleHelp } as const;
+  return (
+    <div>
+      <p className="label-mono text-muted-foreground">
+        {tr("Basic checks instead")} · {tr(BASIC_SOURCE)}
+      </p>
+      <ul className="mt-2 divide-y divide-border border border-border">
+        {checks.map((c) => {
+          const Icon = icon[c.state];
+          return (
+            <li
+              key={c.id}
+              className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 bg-background p-3"
+            >
+              <span className="label-mono flex items-center gap-2 text-foreground">
+                <Icon
+                  className={`size-4 ${c.state === "found" ? "text-signal" : "text-muted-foreground"}`}
+                  aria-hidden="true"
+                />
+                {tr(c.label)}
+              </span>
+              <span className="label-mono text-muted-foreground">
+                {c.id === "push" && c.state !== "unknown"
+                  ? tr("{date}d ago", { date: c.value })
+                  : tr(c.value)}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      <NoEvidenceNote>
+        {tr(
+          "Read by Omnivarus from the repo's files and GitHub's metadata, not by Scorecard, and not a grade. No evidence found is not a vulnerability finding.",
+        )}
+      </NoEvidenceNote>
+    </div>
+  );
+}
+
+export function SupplyChainPanel({
+  owner,
+  name,
+  basic,
+}: {
+  owner: string;
+  name: string;
+  /** Shown only when Scorecard has no reading for this repo. */
+  basic?: BasicCheck[] | undefined;
+}) {
   const tr = useT();
   const full = `${owner}/${name}`;
   const { data, isPending, refetch } = useQuery({
@@ -79,6 +131,7 @@ export function SupplyChainPanel({ owner, name }: { owner: string; name: string 
               "Scorecard scans about a million widely used projects each week, so many new or small repos have no reading. No reading is not a bad grade. Owners can add the Scorecard GitHub Action to get one.",
             )}
           </p>
+          {basic && basic.length > 0 ? <BasicChecks checks={basic} /> : null}
         </div>
       ) : (
         <>

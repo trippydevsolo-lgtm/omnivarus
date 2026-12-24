@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-24",
+    title: msg("Star check and basic checks on dossiers"),
+    body: msg(
+      "Dossiers have a new Star check panel: of a repo's latest stargazers (up to 100), how many accounts were brand new when they starred and how many are empty. Counts only, no names, and it is not proof of fake stars. Repos OpenSSF Scorecard hasn't scanned now get basic checks in its place, labelled as Omnivarus's own: security policy, license, Dependabot or Renovate, and last push. Neither one changes any score.",
+    ),
+  },
+  {
+    date: "2026-12-24",
     title: msg("A builder graph you can explore"),
     body: msg(
       'The Builder graph now leaves out AI co-author tags and bots: claude, the busiest "builder" before, was a Co-authored-by line, not a person, and the graph says how many such accounts it left out. It shows 45 people instead of 30. Search for a builder or repo to jump to it, pick a sector to see only its repos and the builders behind them, and zoom with the buttons, Ctrl + scroll or a pinch. Tapping a node opens a panel with its connections and a link to the builder page or dossier, so it works on phones without hovering. Squares grow with stars, and owner accounts with no commits of their own are drawn hollow.',
@@ -792,6 +799,20 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 ];
 
 export const METHOD_CHANGES: ChangeEntry[] = [
+  {
+    date: "2026-12-24",
+    title: msg("Calls are graded from the reading at day 7 and day 30"),
+    body: msg(
+      "A Call's 7-day grade now uses the last hourly reading at or before the moment it turns 7 days old (and the same at 30 days), looking back at most 3 hours, instead of whatever count was stored when the grading job happened to run. If no reading falls in that window, the stored count is used. Thresholds are unchanged: +10% at 7 days, +25% at 30 days.",
+    ),
+  },
+  {
+    date: "2026-12-24",
+    title: msg("Seven more lure repos hidden after review"),
+    body: msg(
+      'Seven repos were hidden with the sticky lure flag after a review of each one: five offering "patched" free copies of a paid Steam app, the last survivor of a network of "enhanced" forks that ship only installers, and one more lure repo. Hidden repos leave every list, ranking and Call. Owners can appeal from the dossier.',
+    ),
+  },
   {
     date: "2026-12-24",
     title: msg("Momentum counts measured growth only, capped at doubling"),
