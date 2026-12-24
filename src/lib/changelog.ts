@@ -6,9 +6,16 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-24",
+    title: msg("Screener: download CSV, copy a link, save views"),
+    body: msg(
+      "The Screener can download the repos that match your filters as a CSV file, in the same order, up to the top 500, with 1h, 24h and 7d growth each marked measured or estimated. Copy link copies a link to the exact filters and sort. Save view keeps up to 12 filter sets as buttons above the results, in this browser only, with no account needed. Nothing about who watched or voted is in the file, and nothing you save is sent to Omnivarus.",
+    ),
+  },
+  {
+    date: "2026-12-24",
     title: msg("Search every Docs page at once"),
     body: msg(
-      "The Docs have one search box that looks through all 62 sections on every Docs page, FAQ answers included, and shows each match with its page and a snippet. Every open section ends with a link to itself, and opened sections no longer hide under the page tabs.",
+      "The Docs have one search box that looks through every section on every Docs page, FAQ answers included, and shows each match with its page and a snippet. Every open section ends with a link to itself, and opened sections no longer hide under the page tabs.",
     ),
   },
   {

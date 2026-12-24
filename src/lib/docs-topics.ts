@@ -73,6 +73,7 @@ export const DOCS_TOPICS: { slug: DocsTopic; title: string; text: string; ids: s
     ids: [
       "compare",
       "compare-tray",
+      "screener-export",
       "builders",
       "community",
       "roadmap",

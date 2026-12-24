@@ -1058,6 +1058,21 @@ const SECTIONS: {
     ],
   },
   {
+    id: "screener-export",
+    title: msg("Screener CSV and saved views"),
+    body: [
+      msg(
+        "Download CSV in the Screener saves the repos that match your current search, sector, language, sort and hide settings, in the same order, as a spreadsheet file. It holds up to the top 500 rows; narrow the filters to get a different set. Each row has the repo, its Omnivarus and GitHub links, sector, language, licence, stars, forks, star growth over 1h, 24h and 7d in percent with whether each was measured or estimated, momentum, stars per day, dates, whether the malware guard flagged it, and its description. Text that a spreadsheet could run as a formula starts with an apostrophe.",
+      ),
+      msg(
+        "The file holds public stored readings only, the same numbers the Screener shows, and nothing about who watched or voted. Each address can download 30 files an hour. The link behind the button is /api/public/screener.csv with the Screener's own filters, so scripts can use it too.",
+      ),
+      msg(
+        "Copy link copies a link to the exact filters and sort, starting from page 1. Save view keeps up to 12 filter sets as buttons above the results, named after their filters. Saved views stay in this browser only and are never sent to Omnivarus; remove one with its × button.",
+      ),
+    ],
+  },
+  {
     id: "compare-tray",
     title: msg("Compare tray and recently viewed"),
     body: [

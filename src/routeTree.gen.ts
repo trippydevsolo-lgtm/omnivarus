@@ -57,6 +57,7 @@ import { Route as RoadmapRequestsRouteImport } from './routes/roadmap_.requests'
 import { Route as SectorNameRouteImport } from './routes/sector.$name'
 import { Route as ApiPublicCallsDotjsonRouteImport } from './routes/api.public.calls[.]json'
 import { Route as ApiPublicInboundEmailRouteImport } from './routes/api.public.inbound-email'
+import { Route as ApiPublicScreenerDotcsvRouteImport } from './routes/api.public.screener[.]csv'
 import { Route as RepoOwnerNameRouteImport } from './routes/repo.$owner.$name'
 import { Route as ApiPublicJobsTickRouteImport } from './routes/api.public.jobs.tick'
 import { Route as ApiPublicOgCallsRouteImport } from './routes/api.public.og.calls'
@@ -314,6 +315,11 @@ const ApiPublicInboundEmailRoute = ApiPublicInboundEmailRouteImport.update({
   path: '/api/public/inbound-email',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicScreenerDotcsvRoute = ApiPublicScreenerDotcsvRouteImport.update({
+  id: '/api/public/screener.csv',
+  path: '/api/public/screener.csv',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RepoOwnerNameRoute = RepoOwnerNameRouteImport.update({
   id: '/repo/$owner/$name',
   path: '/repo/$owner/$name',
@@ -442,6 +448,7 @@ export interface FileRoutesByFullPath {
   '/qday/': typeof QdayIndexRoute
   '/api/public/calls.json': typeof ApiPublicCallsDotjsonRoute
   '/api/public/inbound-email': typeof ApiPublicInboundEmailRoute
+  '/api/public/screener.csv': typeof ApiPublicScreenerDotcsvRoute
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
   '/api/public/jobs/tick': typeof ApiPublicJobsTickRoute
   '/api/public/og/calls': typeof ApiPublicOgCallsRoute
@@ -507,6 +514,7 @@ export interface FileRoutesByTo {
   '/qday': typeof QdayIndexRoute
   '/api/public/calls.json': typeof ApiPublicCallsDotjsonRoute
   '/api/public/inbound-email': typeof ApiPublicInboundEmailRoute
+  '/api/public/screener.csv': typeof ApiPublicScreenerDotcsvRoute
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
   '/api/public/jobs/tick': typeof ApiPublicJobsTickRoute
   '/api/public/og/calls': typeof ApiPublicOgCallsRoute
@@ -573,6 +581,7 @@ export interface FileRoutesById {
   '/qday/': typeof QdayIndexRoute
   '/api/public/calls.json': typeof ApiPublicCallsDotjsonRoute
   '/api/public/inbound-email': typeof ApiPublicInboundEmailRoute
+  '/api/public/screener.csv': typeof ApiPublicScreenerDotcsvRoute
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
   '/api/public/jobs/tick': typeof ApiPublicJobsTickRoute
   '/api/public/og/calls': typeof ApiPublicOgCallsRoute
@@ -640,6 +649,7 @@ export interface FileRouteTypes {
     | '/qday/'
     | '/api/public/calls.json'
     | '/api/public/inbound-email'
+    | '/api/public/screener.csv'
     | '/repo/$owner/$name'
     | '/api/public/jobs/tick'
     | '/api/public/og/calls'
@@ -705,6 +715,7 @@ export interface FileRouteTypes {
     | '/qday'
     | '/api/public/calls.json'
     | '/api/public/inbound-email'
+    | '/api/public/screener.csv'
     | '/repo/$owner/$name'
     | '/api/public/jobs/tick'
     | '/api/public/og/calls'
@@ -770,6 +781,7 @@ export interface FileRouteTypes {
     | '/qday/'
     | '/api/public/calls.json'
     | '/api/public/inbound-email'
+    | '/api/public/screener.csv'
     | '/repo/$owner/$name'
     | '/api/public/jobs/tick'
     | '/api/public/og/calls'
@@ -836,6 +848,7 @@ export interface RootRouteChildren {
   QdayIndexRoute: typeof QdayIndexRoute
   ApiPublicCallsDotjsonRoute: typeof ApiPublicCallsDotjsonRoute
   ApiPublicInboundEmailRoute: typeof ApiPublicInboundEmailRoute
+  ApiPublicScreenerDotcsvRoute: typeof ApiPublicScreenerDotcsvRoute
   RepoOwnerNameRoute: typeof RepoOwnerNameRoute
   ApiPublicJobsTickRoute: typeof ApiPublicJobsTickRoute
   ApiPublicOgCallsRoute: typeof ApiPublicOgCallsRoute
@@ -1191,6 +1204,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicInboundEmailRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/screener.csv': {
+      id: '/api/public/screener.csv'
+      path: '/api/public/screener.csv'
+      fullPath: '/api/public/screener.csv'
+      preLoaderRoute: typeof ApiPublicScreenerDotcsvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/repo/$owner/$name': {
       id: '/repo/$owner/$name'
       path: '/repo/$owner/$name'
@@ -1348,6 +1368,7 @@ const rootRouteChildren: RootRouteChildren = {
   QdayIndexRoute: QdayIndexRoute,
   ApiPublicCallsDotjsonRoute: ApiPublicCallsDotjsonRoute,
   ApiPublicInboundEmailRoute: ApiPublicInboundEmailRoute,
+  ApiPublicScreenerDotcsvRoute: ApiPublicScreenerDotcsvRoute,
   RepoOwnerNameRoute: RepoOwnerNameRoute,
   ApiPublicJobsTickRoute: ApiPublicJobsTickRoute,
   ApiPublicOgCallsRoute: ApiPublicOgCallsRoute,
