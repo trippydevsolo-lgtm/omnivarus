@@ -4,6 +4,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { REPORTS_PAGE_SIZE, storedScore } from "./pq";
 import { readScan, runScan } from "./pq.server";
+import { allowRepoAdd } from "./repo-add-limit";
 import { loadBoard } from "./qday.server";
 import { NotCached, pageCache } from "./memo-cache";
 import { publicDb } from "./radar.server";
@@ -19,7 +20,9 @@ export const getScan = createServerFn({ method: "GET" })
 export const startScan = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d) => input.parse(d))
-  .handler(async ({ data }) => runScan(data.owner, data.name));
+  .handler(async ({ data, context }) =>
+    runScan(data.owner, data.name, () => allowRepoAdd(context.userId)),
+  );
 
 /** One page of the latest scan reports, newest first, with the total for the pager. Public. */
 export const getRecentScans = createServerFn({ method: "GET" })

@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-24",
+    title: msg("Tighter limits on adding repos, the sweep and sign-in links"),
+    body: msg(
+      "The Q-Day scanner now counts a repo Omnivarus didn't track yet against the same 20-an-hour limit as Add repo, so it can't be used to get around it. The background sweep that a visitor's tab can start now checks on the server that the data really is stale before doing anything, so repeated calls cost almost nothing. After signing in you're sent back only to a page on this site; links back to Builders now work too.",
+    ),
+  },
+  {
+    date: "2026-12-24",
     title: msg("Screener page numbers past the end, and locked-down badges"),
     body: msg(
       'A Screener address with a page number past the end now goes to the last real page instead of showing "0 matches · page 400 of 1", the way Weekly movers already did. README badges and repo cards opened on their own now carry a strict content policy, so they can never run a script.',

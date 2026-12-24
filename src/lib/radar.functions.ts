@@ -4,7 +4,8 @@ import { mark, timed } from "./server-timing";
 import { snapshotGet } from "./page-snapshots.server";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { createAddLimit } from "./add-limit";
+import { allowRepoAdd } from "./repo-add-limit";
+import { sweepIsDue } from "./sweep-gate";
 
 import { hitRecord } from "./early";
 import { loadCall, loadCallBoard, loadSweepFinds, loadCalls, runSignals } from "./early.server";
@@ -266,7 +267,7 @@ export const getRepo = createServerFn({ method: "GET" })
     ),
   );
 
-const allowAdd = createAddLimit();
+const allowAdd = allowRepoAdd;
 
 /**
  * Adds a public repository Omnivarus doesn't track yet: looks it up on GitHub, stores it and
@@ -326,6 +327,14 @@ export const getReposByNames = createServerFn({ method: "GET" })
 
 /** Runs one sweep when the stored data is stale. Safe to call often: a lease lets one caller through. */
 export const sweepRadar = createServerFn({ method: "POST" }).handler(async () => {
+  // Anyone's tab may call this, so the server checks staleness itself before any lease claims.
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data: state } = await supabaseAdmin
+    .from("radar_state")
+    .select("refreshed_at, step")
+    .eq("id", 1)
+    .maybeSingle();
+  if (!sweepIsDue(state, SEED_STEPS, Date.now())) return { ran: false, stored: 0 };
   const sweep = await runSweep();
   // Readings, discovery and scores ride along; each holds its own lease, so most calls skip them.
   await runSignals().catch((error) => console.error("Signals run failed", error));

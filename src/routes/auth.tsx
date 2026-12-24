@@ -2,6 +2,8 @@ import { msg } from "@/i18n/messages";
 import { Rich } from "@/i18n/rich";
 import { useT } from "@/i18n";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
+
+import { isSafeReturnPath } from "@/lib/return-path";
 import { useEffect, useState } from "react";
 
 import { BrandMark } from "@/components/repo-bits";
@@ -44,8 +46,7 @@ function AuthPage() {
     try {
       const saved = sessionStorage.getItem("fb:returnTo");
       sessionStorage.removeItem("fb:returnTo");
-      if (saved && saved.startsWith("/") && !saved.startsWith("//") && !saved.startsWith("/auth"))
-        back = saved;
+      if (saved && isSafeReturnPath(saved)) back = saved;
     } catch {
       // Storage blocked: keep the watchlist fallback.
     }

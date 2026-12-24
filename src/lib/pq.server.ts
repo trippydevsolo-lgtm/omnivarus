@@ -30,7 +30,7 @@ export type ScanOutcome =
       scannedAt: string;
       fullName: string;
     }
-  | { status: "busy" | "not_found" };
+  | { status: "busy" | "not_found" | "limited" };
 
 export async function readScan(owner: string, name: string) {
   const db = publicDb();
@@ -60,9 +60,18 @@ export async function readScan(owner: string, name: string) {
   };
 }
 
-export async function runScan(owner: string, name: string): Promise<ScanOutcome> {
-  // Only reached through startScan, which requires sign-in, so a new name may be added.
-  const repo = await loadRepo(owner, name, { addUnknown: true });
+export async function runScan(
+  owner: string,
+  name: string,
+  allowAdd: () => boolean = () => true,
+): Promise<ScanOutcome> {
+  // Only reached through startScan, which requires sign-in, so a new name may be added, within
+  // the same hourly cap as "Add repo".
+  let repo = await loadRepo(owner, name);
+  if (!repo) {
+    if (!allowAdd()) return { status: "limited" };
+    repo = await loadRepo(owner, name, { addUnknown: true });
+  }
   if (!repo) return { status: "not_found" };
   const existing = await readScan(repo.owner, repo.name);
   if (existing && Date.now() - new Date(existing.scannedAt).getTime() < RESCAN_AFTER_MS) {

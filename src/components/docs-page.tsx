@@ -72,7 +72,7 @@ const SECTIONS: {
         "The Rust, Go, Python, TypeScript and Systems (C) sweeps search by language, so the language only says where a repo was found. A new repo they find goes to the sector its topics name, such as AI & Agents for an MCP server written in Go, and stays in the language sector only when no topic fits. Broad topics such as react, android, docker, security or database only count when another topic backs them up, so a JavaScript runtime tagged react or a password manager tagged docker stays put. A repo keeps the sector it was first stored with.",
       ),
       msg(
-        "This is a broad discovery catalogue, not every repository on GitHub. Signed-in members can add any other public repository by opening its dossier and pressing Add; signed-out visitors see a Sign in to add page instead. Each account can add up to 20 new repos an hour. Stored data stays available if GitHub is slow or unreachable.",
+        "This is a broad discovery catalogue, not every repository on GitHub. Signed-in members can add any other public repository by opening its dossier and pressing Add; signed-out visitors see a Sign in to add page instead. Each account can add up to 20 new repos an hour, counting repos first added by a Q-Day scan. Stored data stays available if GitHub is slow or unreachable.",
       ),
       msg(
         "The home page reuses a completed public catalogue result for up to 90 seconds between visits. Its trend lines are loaded together, and the opening image is preloaded. These loading optimisations do not change rankings, signals or reading times, and do not guarantee a particular load time on every connection.",
