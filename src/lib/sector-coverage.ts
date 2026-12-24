@@ -33,7 +33,9 @@ export const LEVEL_LABEL: Record<CoverageLevel, string> = {
 
 export const LEVEL_MEANS: Record<CoverageLevel, string> = {
   deep: msg("At least one panel is built for this sector's main risk."),
-  standard: msg("The checks every repo gets fit this sector, but nothing goes deeper yet."),
+  standard: msg(
+    "The checks every repo gets fit this sector. No panel is built for its main risk yet; any extra panel covers part of it.",
+  ),
   basic: msg("This sector's main risk is something Omnivarus doesn't check yet."),
 };
 

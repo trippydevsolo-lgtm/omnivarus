@@ -250,7 +250,9 @@ function SectorCoverageBlock({
           <p className="text-muted-foreground">{tr(LEVEL_MEANS[c.level])}</p>
           {c.adds ? (
             <p>
-              <span className="label-mono text-foreground">{tr("Goes deeper")}</span>{" "}
+              <span className="label-mono text-foreground">
+                {c.level === "deep" ? tr("Goes deeper") : tr("Also checks")}
+              </span>{" "}
               <span className="text-muted-foreground">{tr(c.adds)}</span>
             </p>
           ) : null}
