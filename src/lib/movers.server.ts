@@ -1,6 +1,7 @@
 // Weekly movers from stored rows only; never calls GitHub. Flagged and adult-content repos are left out, as on the Screener.
 import { isListedRepo } from "@/lib/builders";
 import { publicApiCache } from "@/lib/memo-cache";
+import { snapshotGet } from "@/lib/page-snapshots.server";
 import { clampPage } from "@/lib/pager";
 import {
   callNumbers,
@@ -42,25 +43,39 @@ const base = () => publicApiCache.get("movers:base", readRows);
 type Opts = { sector: string | null; sort: MoverSort; asc: boolean; page: number };
 
 /** One page of movers in the chosen order. Ranks follow that order; sparks are read for the shown page only. */
-export async function loadMovers({ sector, sort, asc, page }: Opts) {
-  return publicApiCache.get(
-    `movers:${sector ?? "all"}:${sort}:${asc ? 1 : 0}:${page}`,
-    async () => {
-      const { rows, calls } = await base();
-      const all = rankMovers<Row>(rows, calls, { sector, sort, asc, limit: Infinity });
-      const pages = Math.max(1, Math.ceil(all.length / MOVERS_PAGE_SIZE));
-      const p = clampPage(page, pages);
-      const offset = (p - 1) * MOVERS_PAGE_SIZE;
-      return {
-        movers: await withSparks(all.slice(offset, offset + MOVERS_PAGE_SIZE)),
-        offset,
-        page: p,
-        pages,
-        total: all.length,
-        sectors: moverSectors(rows),
-        measured: rows.length,
-        at: new Date().toISOString(),
-      };
-    },
+export const MOVERS_SNAPSHOT_MAX_AGE_MS = 10 * 60 * 1000;
+/** Saved key for the unfiltered first page in one order; other pages and sectors build live. */
+export const moversSnapshotKey = (sort: MoverSort, asc: boolean) =>
+  `movers:v1:${sort}:${asc ? "asc" : "desc"}`;
+
+export async function loadMovers(opts: Opts) {
+  const { sector, sort, asc, page } = opts;
+  return publicApiCache.get(`movers:${sector ?? "all"}:${sort}:${asc ? 1 : 0}:${page}`, () =>
+    sector === null && page <= 1
+      ? snapshotGet(moversSnapshotKey(sort, asc), MOVERS_SNAPSHOT_MAX_AGE_MS, () =>
+          buildMovers(opts),
+        )
+      : buildMovers(opts),
   );
+}
+
+/** One page of movers, built from stored rows. */
+export async function buildMovers({ sector, sort, asc, page }: Opts) {
+  return (async () => {
+    const { rows, calls } = await base();
+    const all = rankMovers<Row>(rows, calls, { sector, sort, asc, limit: Infinity });
+    const pages = Math.max(1, Math.ceil(all.length / MOVERS_PAGE_SIZE));
+    const p = clampPage(page, pages);
+    const offset = (p - 1) * MOVERS_PAGE_SIZE;
+    return {
+      movers: await withSparks(all.slice(offset, offset + MOVERS_PAGE_SIZE)),
+      offset,
+      page: p,
+      pages,
+      total: all.length,
+      sectors: moverSectors(rows),
+      measured: rows.length,
+      at: new Date().toISOString(),
+    };
+  })();
 }

@@ -343,8 +343,24 @@ export const sweepRadar = createServerFn({ method: "POST" }).handler(async () =>
 
 /** The "Called it" track record. */
 // Calls change only at an hourly reading: 1 minute keeps a new Call close to instant.
+/**
+ * Saved Calls answers in `page_snapshots`. The hourly tick that makes new Calls rebuilds them
+ * right after (see `refreshSnapshots`), so a new Call shows at once; between ticks a visitor reads
+ * one saved row, at most 5 minutes old, instead of five live reads.
+ */
+export const CALLS_SNAPSHOT_KEY = "calls:v1";
+export const CALLS_SNAPSHOT_MAX_AGE_MS = 5 * 60 * 1000;
+export const BOARD_DEFAULT_SNAPSHOT_KEY = "board:v1:default";
+export const BOARD_DEFAULT_INPUT = { page: 1, sector: "", q: "", view: "all" } as const;
+const isDefaultBoard = (d: z.infer<typeof boardInput>) =>
+  d.page === 1 && d.sector === "" && d.q === "" && d.view === "all";
+
 export const getCalls = createServerFn({ method: "GET" }).handler(async () =>
-  pageCache.get("calls", () => loadCalls(), CALLS_CACHE_MS),
+  pageCache.get(
+    "calls",
+    () => snapshotGet(CALLS_SNAPSHOT_KEY, CALLS_SNAPSHOT_MAX_AGE_MS, loadCalls),
+    CALLS_CACHE_MS,
+  ),
 );
 
 export const boardInput = z.object({
@@ -364,7 +380,14 @@ export const getCallBoard = createServerFn({ method: "GET" })
   .inputValidator((d) => boardInput.parse(d ?? {}))
   .handler(async ({ data }) => {
     try {
-      return await pageCache.get(`board:${JSON.stringify(data)}`, () => loadCallBoard(data));
+      return await pageCache.get(`board:${JSON.stringify(data)}`, () =>
+        // The first page with no filter is what nearly every visitor opens: read it saved.
+        isDefaultBoard(data)
+          ? snapshotGet(BOARD_DEFAULT_SNAPSHOT_KEY, CALLS_SNAPSHOT_MAX_AGE_MS, () =>
+              loadCallBoard(data),
+            )
+          : loadCallBoard(data),
+      );
     } catch (e) {
       if (!(e instanceof NotCached)) console.error(e);
       return { rows: [], total: 0, page: data.page, size: 25, failed: true as const };
