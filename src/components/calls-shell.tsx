@@ -6,6 +6,8 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 import { Breadcrumbs, DocsLink, PageHeader, Tile, TileGrid } from "@/components/kit";
 import { NewTag } from "@/components/new-tag";
+import { useEdgeFade } from "@/lib/use-edge-fade";
+import { cn } from "@/lib/utils";
 import { DAY, day, daysUntil, type CallRow } from "@/components/call-receipt";
 import {
   HIT_30D,
@@ -57,6 +59,7 @@ export function CallsShell({
     const left = on.offsetLeft - (ul.clientWidth - on.offsetWidth) / 2;
     ul.scrollLeft = Math.max(0, left);
   }, [tab]);
+  const fade = useEdgeFade(strip, tab);
   const calls = data.calls as CallRow[];
   const rate = (pick: (c: CallRow) => "hit" | "miss" | "pending") => {
     const done = calls.map(pick).filter((r) => r !== "pending");
@@ -187,7 +190,10 @@ export function CallsShell({
         aria-label={tr("Called it pages")}
         className={`sticky top-(--header-h) z-30 -mx-4 ${tab === "calls" ? "mt-10" : "mt-6"} border-y border-border bg-background/95 px-4 backdrop-blur-md sm:-mx-6 sm:px-6`}
       >
-        <ul ref={strip} className="relative flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
+        <ul
+          ref={strip}
+          className={cn("relative flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]", fade)}
+        >
           {TABS.map(([id, to, label]) => (
             <li key={id} className="shrink-0">
               <Link
@@ -234,7 +240,7 @@ export function CallsNextCard({
       >
         <span className="label-mono text-signal">// {label}</span>
         <span className="mt-2 font-display text-xl font-bold uppercase group-hover:text-signal">
-          {title} →
+          {title}&nbsp;→
         </span>
         <span className="mt-2 text-sm text-muted-foreground">{text}</span>
       </Link>

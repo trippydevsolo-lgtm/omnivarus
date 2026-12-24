@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-24",
+    title: msg("Small polish on Calls tabs, sector pages and link cards"),
+    body: msg(
+      "On phones the Called it tabs now fade at the edge they're cut off at, like the other tab strips, so it's clear there's more to scroll. Sector pages label their arrows Prev and Next, so a sector called Go no longer reads as a button. The Already called section has its own label instead of repeating Track record, and the arrow on link cards stays on the same line as the title.",
+    ),
+  },
+  {
+    date: "2026-12-24",
     title: msg("Faster Calls, Call board and Movers"),
     body: msg(
       "The Calls page, the first page of the Call board and the first page of Movers in each order are now kept ready in the database, like Status, Home and Builders, and rebuilt every hour right after new Calls are made. Most visitors now get them without waiting on several live reads. They are never more than a few minutes old.",

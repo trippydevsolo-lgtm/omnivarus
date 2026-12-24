@@ -1,0 +1,32 @@
+import { useEffect, useState, type RefObject } from "react";
+
+/**
+ * Fade the edge a sideways-scrolling strip is cut off at, so a half-visible label reads as
+ * "scroll for more". Returns the mask class to put on the scrolling element.
+ */
+export function useEdgeFade(strip: RefObject<HTMLElement | null>, dep: unknown): string {
+  const [edges, setEdges] = useState({ start: false, end: false });
+  useEffect(() => {
+    const ul = strip.current;
+    if (!ul) return;
+    const read = () =>
+      setEdges({
+        start: ul.scrollLeft > 4,
+        end: ul.scrollLeft + ul.clientWidth < ul.scrollWidth - 4,
+      });
+    read();
+    ul.addEventListener("scroll", read, { passive: true });
+    window.addEventListener("resize", read);
+    return () => {
+      ul.removeEventListener("scroll", read);
+      window.removeEventListener("resize", read);
+    };
+  }, [strip, dep]);
+  return edges.start && edges.end
+    ? "[mask-image:linear-gradient(to_right,transparent,black_28px,black_calc(100%-28px),transparent)]"
+    : edges.start
+      ? "[mask-image:linear-gradient(to_right,transparent,black_28px)]"
+      : edges.end
+        ? "[mask-image:linear-gradient(to_left,transparent,black_28px)]"
+        : "";
+}
