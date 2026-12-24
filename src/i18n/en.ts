@@ -78,6 +78,8 @@ export const en = {
   "footer.takedown": "Takedown and corrections",
   "footer.contact": "Contact",
   "footer.englishOfficial": "Translated by machine. The English pages are the official version.",
+  "footer.trustpilot": "Review us on Trustpilot",
+  "footer.trustpilotAria": "Review Omnivarus on Trustpilot (opens in a new tab)",
   // Cookie notice
   "notice.label": "Cookies and privacy",
   "notice.title": "No tracking cookies here.",

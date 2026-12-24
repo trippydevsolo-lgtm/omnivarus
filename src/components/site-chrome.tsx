@@ -511,6 +511,18 @@ export function SiteFooter() {
               </li>
             ))}
           </ul>
+          {/* Plain link, no Trustpilot widget or script: nothing loads from Trustpilot until someone clicks. Same link for everyone, no rewards for reviews. */}
+          <p className="mt-3 text-sm">
+            <a
+              href="https://www.trustpilot.com/evaluate/omnivarus.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t("footer.trustpilotAria")}
+              className="inline-flex min-h-11 items-center text-muted-foreground underline-offset-4 hover:text-foreground hover:underline md:min-h-9"
+            >
+              {t("footer.trustpilot")}
+            </a>
+          </p>
           {/* Directory listing badge, as Worth a Tap supplies it. The picture loads from worthatap.com (see Privacy). */}
           <a href="https://worthatap.com/apps/omnivarus" className="mt-5 inline-block">
             <img

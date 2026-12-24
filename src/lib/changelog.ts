@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-24",
+    title: msg("More of the site translated, and a Trustpilot link"),
+    body: msg(
+      "About 9,400 more strings are translated across French, Spanish, Portuguese, German, Chinese, Japanese, Korean, Hindi, Arabic and Russian, with a free offline translator and a check that drops any line with broken links, placeholders or repeated words, so it shows in English instead. Each language now covers roughly 85 to 98 percent of the site; the rest stays in English. Afrikaans stays in English for now. The footer has a plain link to leave a review on Trustpilot: the same link for everyone, no widget and no tracking script.",
+    ),
+  },
+  {
+    date: "2026-12-24",
     title: msg("Model and data files, and smart contract project hygiene"),
     body: msg(
       "Two new panels on the People & risk tab, for the three sectors that had only basic checks. Model and data files counts pickle-based weights and data files that can run code when loaded, safer formats such as safetensors, notebooks, unpickling calls and trust_remote_code=True, from the file list and up to 30 Python files; LLMs and Data & Analytics now have deeper checks. Smart contract project hygiene looks for contract tests, analyzers and fuzzers set up, audit report files (not verified) and wallet key files checked in. It is not a contract audit, so Web3 moves to standard checks, not deeper. Coverage is now 14 deeper, 11 standard and none basic. Both panels show counts only, read live and never change a score or flag.",
