@@ -14,7 +14,10 @@ import { callQuery } from "@/lib/radar.queries";
 
 import { msg, useT } from "@/i18n";
 
-const parseN = (s: string) => (/^[1-9]\d{0,5}$/.test(s) ? Number(s) : null);
+// Same ceiling as getCall's input check, so a too-large number is a 404, not a server error.
+const MAX_CALL = 100_000;
+const parseN = (s: string) =>
+  /^[1-9]\d{0,5}$/.test(s) && Number(s) <= MAX_CALL ? Number(s) : null;
 
 export const Route = createFileRoute("/calls_/$n")({
   loader: async ({ context, params }) => {
