@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-24",
+    title: msg("Search every Docs page at once"),
+    body: msg(
+      "The Docs have one search box that looks through all 62 sections on every Docs page, FAQ answers included, and shows each match with its page and a snippet. Every open section ends with a link to itself, and opened sections no longer hide under the page tabs.",
+    ),
+  },
+  {
+    date: "2026-12-24",
     title: msg("The changelog has search, topics, sorting and pages"),
     body: msg(
       "Search every change, filter by topic such as Calls, Safety or Tools, sort newest or oldest first, and page through 20 at a time. Changes are grouped by day, each has its own link, and the filters stay in the address so you can share a view.",

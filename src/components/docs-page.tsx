@@ -1,12 +1,13 @@
 // The Docs pages: /docs (Start here) and one sub-page per topic at /docs/<topic>. The section
 // text lives here; which topic holds which section lives in src/lib/docs-topics.ts.
 import { Link, useNavigate } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 
 import { Fold, OpenAll } from "@/components/fold";
 import { Breadcrumbs, PageHeader } from "@/components/kit";
 import { NextCard, PageTabs } from "@/components/page-tabs";
 import { DOCS_TOPICS, docsTo, docsTopicOf, docsTopicTo, type DocsTopic } from "@/lib/docs-topics";
+import { searchDocs } from "@/lib/docs-search";
 import { hashId } from "@/lib/fold";
 import { FAQ } from "@/lib/help";
 import { msg } from "@/i18n/messages";
@@ -1137,7 +1138,7 @@ const GROUPS: { slug: DocsTopic; title: string; text: string; sections: Section[
 
 /** First sentence of a section, shown under its heading while it is folded. */
 const teaser = (s: Section, tr: (text: string) => string = (x) => x) => {
-  const first = tr(s.body[0] ?? "");
+  const first = tr(s.body[0] ?? s.faq?.[0]?.[0] ?? "");
   const cut = first.search(/[.:](\s|$)/);
   const line = cut > 0 ? first.slice(0, cut + 1) : first;
   return line.length > 160 ? `${line.slice(0, 157)}…` : line;
@@ -1214,7 +1215,79 @@ function Body({ s }: { s: Section }) {
           {s.formula}
         </code>
       ) : null}
+      <p className="mt-5">
+        <Link
+          {...docsTo(s.id)}
+          className="label-mono inline-flex min-h-6 items-center text-muted-foreground hover:text-signal"
+        >
+          # {tr("Link to this section")}
+        </Link>
+      </p>
     </div>
+  );
+}
+
+const topicTitle = new Map(GROUPS.flatMap((g) => g.sections.map((x) => [x.id, g.title])));
+
+/** One box that searches every section on every Docs page; results replace the page's sections. */
+function DocsSearch({ q, setQ }: { q: string; setQ: (q: string) => void }) {
+  const tr = useT();
+  const id = useId();
+  return (
+    <form role="search" className="mt-6" onSubmit={(e) => e.preventDefault()}>
+      <label htmlFor={id} className="label-mono text-muted-foreground">
+        {tr("Search all Docs")}
+      </label>
+      <input
+        id={id}
+        type="search"
+        value={q}
+        onChange={(e) => setQ(e.target.value)}
+        placeholder={tr("e.g. momentum, grade, star check")}
+        autoComplete="off"
+        className="mt-1 h-11 w-full border border-input bg-background px-3 font-mono text-sm focus:border-signal"
+      />
+    </form>
+  );
+}
+
+function DocsResults({ q, onPick }: { q: string; onPick: () => void }) {
+  const tr = useT();
+  const hits = useMemo(() => searchDocs(SECTIONS, q, tr), [q, tr]);
+  return (
+    <section aria-label={tr("Search results")} className="mt-8">
+      <h2 className="label-mono text-signal" aria-live="polite">
+        //{" "}
+        {hits.length === 0
+          ? tr("No sections match")
+          : hits.length === 1
+            ? tr("1 section matches")
+            : tr("{n} sections match", { n: hits.length })}
+      </h2>
+      {hits.length === 0 ? (
+        <p className="mt-4 text-muted-foreground">
+          {tr("Try fewer or shorter words, or browse the contents.")}
+        </p>
+      ) : (
+        <ol className="mt-3 border-t border-border">
+          {hits.map((h) => (
+            <li key={h.id} className="border-b border-border">
+              <Link {...docsTo(h.id)} onClick={onPick} className="group block py-4">
+                <span className="label-mono text-muted-foreground">
+                  {tr(topicTitle.get(h.id) ?? "")}
+                </span>
+                <span className="mt-1 block font-display text-lg font-bold group-hover:text-signal">
+                  {h.title}
+                </span>
+                <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
+                  {h.snippet}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
   );
 }
 
@@ -1238,6 +1311,8 @@ function useForwardOldAnchors(topic: DocsTopic) {
 
 export function DocsPage({ topic }: { topic: DocsTopic }) {
   const tr = useT();
+  const [q, setQ] = useState("");
+  const searching = q.trim().length > 1;
   useForwardOldAnchors(topic);
   const group = GROUPS.find((g) => g.slug === topic) ?? GROUPS[0]!;
   const tabs = GROUPS.map((g) => ({
@@ -1254,7 +1329,7 @@ export function DocsPage({ topic }: { topic: DocsTopic }) {
           <Contents topic={topic} />
         </div>
       </nav>
-      <article className="min-w-0 max-w-3xl">
+      <article className="min-w-0 max-w-4xl">
         <PageHeader
           crumbs={
             <Breadcrumbs>
@@ -1278,59 +1353,63 @@ export function DocsPage({ topic }: { topic: DocsTopic }) {
           }
         />
         <PageTabs label={tr("Docs pages")} tabs={tabs} current={topic} className="mt-6" />
-        <p className="mt-6 text-sm text-muted-foreground">
-          {tr(
-            "{sections} sections on this page, {all} across the Docs. Each one is folded: open the ones you need or use Open all sections. The contents list every section on every page.",
-            { sections: group.sections.length, all: SECTIONS.length },
-          )}
-        </p>
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          <OpenAll group="docs" />
-        </div>
-        <Fold
-          summary={<span className="label-mono text-signal">{tr("Contents")}</span>}
-          hint={tr("Every section on every Docs page")}
-          className="mt-6 border-y border-border lg:hidden"
-          bodyClassName="pb-6 pt-2"
-        >
-          <nav aria-label={tr("Docs contents")}>
-            <Contents topic={topic} />
-          </nav>
-        </Fold>
-        <section aria-label={tr(group.title)} className="mt-10">
-          <h2 className="label-mono text-signal">// {tr(group.title)}</h2>
-          <div className="mt-3 border-t border-border">
-            {group.sections.map((s) => (
-              <Fold
-                key={s.id}
-                id={s.id}
-                group="docs"
-                className="border-b border-border"
-                summary={<h3 className="font-display text-xl font-bold">{tr(s.title)}</h3>}
-                hint={teaser(s, tr)}
-              >
-                <Body s={s} />
-              </Fold>
-            ))}
+        <DocsSearch q={q} setQ={setQ} />
+        {searching ? <DocsResults q={q.trim()} onPick={() => setQ("")} /> : null}
+        <div hidden={searching}>
+          <p className="mt-6 text-sm text-muted-foreground">
+            {tr(
+              "{sections} sections on this page, {all} across the Docs. Each one is folded: open the ones you need or use Open all sections. The contents list every section on every page.",
+              { sections: group.sections.length, all: SECTIONS.length },
+            )}
+          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <OpenAll group="docs" />
           </div>
-        </section>
-        {topic === "start" ? (
-          <section aria-label={tr("Other Docs pages")} className="mt-12">
-            <h2 className="label-mono text-signal">// {tr("Other Docs pages")}</h2>
-            <ul className="mt-4 grid gap-4 sm:grid-cols-2">
-              {GROUPS.filter((g) => g.slug !== "start").map((g) => (
-                <NextCard
-                  key={g.slug}
-                  to="/docs/$topic"
-                  params={{ topic: g.slug }}
-                  label={tr("{n} sections", { n: g.sections.length })}
-                  title={tr(g.title)}
-                  text={tr(g.text)}
-                />
+          <Fold
+            summary={<span className="label-mono text-signal">{tr("Contents")}</span>}
+            hint={tr("Every section on every Docs page")}
+            className="mt-6 border-y border-border lg:hidden"
+            bodyClassName="pb-6 pt-2"
+          >
+            <nav aria-label={tr("Docs contents")}>
+              <Contents topic={topic} />
+            </nav>
+          </Fold>
+          <section aria-label={tr(group.title)} className="mt-10">
+            <h2 className="label-mono text-signal">// {tr(group.title)}</h2>
+            <div className="mt-3 border-t border-border">
+              {group.sections.map((s) => (
+                <Fold
+                  key={s.id}
+                  id={s.id}
+                  group="docs"
+                  className="border-b border-border"
+                  summary={<h3 className="font-display text-xl font-bold">{tr(s.title)}</h3>}
+                  hint={teaser(s, tr)}
+                >
+                  <Body s={s} />
+                </Fold>
               ))}
-            </ul>
+            </div>
           </section>
-        ) : null}
+          {topic === "start" ? (
+            <section aria-label={tr("Other Docs pages")} className="mt-12">
+              <h2 className="label-mono text-signal">// {tr("Other Docs pages")}</h2>
+              <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+                {GROUPS.filter((g) => g.slug !== "start").map((g) => (
+                  <NextCard
+                    key={g.slug}
+                    to="/docs/$topic"
+                    params={{ topic: g.slug }}
+                    label={tr("{n} sections", { n: g.sections.length })}
+                    title={tr(g.title)}
+                    text={tr(g.text)}
+                  />
+                ))}
+              </ul>
+            </section>
+          ) : null}
+        </div>
       </article>
     </div>
   );
