@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-24",
+    title: msg("Faster Calls, Call board and Movers"),
+    body: msg(
+      "The Calls page, the first page of the Call board and the first page of Movers in each order are now kept ready in the database, like Status, Home and Builders, and rebuilt every hour right after new Calls are made. Most visitors now get them without waiting on several live reads. They are never more than a few minutes old.",
+    ),
+  },
+  {
+    date: "2026-12-24",
     title: msg("Cleaner page addresses for search engines"),
     body: msg(
       'Sector pages with a space or "&" in their name now give search engines the same address the sitemap lists, and the sitemap lists the Q-Day page without a trailing slash, so it no longer points at a redirect.',

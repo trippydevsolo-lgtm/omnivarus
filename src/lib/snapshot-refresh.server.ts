@@ -1,5 +1,5 @@
 /**
- * Rebuilds the saved Status, Homepage, Builders and Builder graph answers in `page_snapshots`. Run by the
+ * Rebuilds the saved Status, Homepage, Builders, Builder graph, Calls, Call board and Movers answers in `page_snapshots`. Run by the
  * hourly tick after its job, so visitors read fresh saved rows instead of waiting on Sentry or
  * a full read of the repos table. Each part is independent: one failing never stops the others,
  * and a failed build never overwrites the last good row. Never throws.
@@ -13,6 +13,14 @@ import {
   readAllAuthorsPacked,
 } from "./radar.functions";
 import { buildStatus, STATUS_SNAPSHOT_KEY } from "./status.server";
+import { loadCallBoard, loadCalls } from "./early.server";
+import { MOVER_SORTS } from "./movers";
+import { buildMovers, moversSnapshotKey } from "./movers.server";
+import {
+  BOARD_DEFAULT_INPUT,
+  BOARD_DEFAULT_SNAPSHOT_KEY,
+  CALLS_SNAPSHOT_KEY,
+} from "./radar.functions";
 
 export async function refreshSnapshots(): Promise<Record<string, "ok" | "failed">> {
   const parts: [string, () => Promise<unknown>][] = [
@@ -20,6 +28,18 @@ export async function refreshSnapshots(): Promise<Record<string, "ok" | "failed"
     [OVERVIEW_SNAPSHOT_KEY, loadOverview],
     [authorsSnapshotKey(false), () => readAllAuthorsPacked(false)],
     [GRAPH_SNAPSHOT_KEY, buildGraph],
+    [CALLS_SNAPSHOT_KEY, loadCalls],
+    [BOARD_DEFAULT_SNAPSHOT_KEY, () => loadCallBoard({ ...BOARD_DEFAULT_INPUT })],
+    // Movers' first page in each order, so the default view and its re-sorts read saved rows.
+    ...MOVER_SORTS.flatMap((sort) =>
+      [false, true].map(
+        (asc) =>
+          [
+            moversSnapshotKey(sort, asc),
+            () => buildMovers({ sector: null, sort, asc, page: 1 }),
+          ] as [string, () => Promise<unknown>],
+      ),
+    ),
   ];
   const settled = await Promise.allSettled(
     parts.map(async ([key, build]) => writeSnapshot(key, await build())),
