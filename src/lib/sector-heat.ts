@@ -37,6 +37,15 @@ function median(values: number[]): number {
   return s.length % 2 ? (s[mid] ?? 0) : ((s[mid - 1] ?? 0) + (s[mid] ?? 0)) / 2;
 }
 
+/** Listed repos not yet placed in a named sector (stored as Uncatalogued, or no sector). */
+export function unsortedCount(rows: HeatInput[], sectors: readonly string[]): number {
+  const known = new Set(sectors);
+  return rows.filter((r) => !r.sector || !known.has(r.sector)).length;
+}
+
+/** What the Sectors page and home tiles read: the ranked sectors plus the repos not sorted yet. */
+export type SectorHeatData = { heat: SectorHeat[]; unsorted: number };
+
 /** One entry per named sector (Uncatalogued and unknown sectors are left out), hottest first. */
 export function sectorHeat(rows: HeatInput[], sectors: readonly string[]): SectorHeat[] {
   const known = new Set(sectors);

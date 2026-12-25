@@ -90,7 +90,8 @@ function SectorsPage() {
   const search = Route.useSearch();
   const view: View = search.view ?? "heat";
   const { data } = useSuspenseQuery(sectorHeatQuery);
-  const heat = data ?? [];
+  const heat = data?.heat ?? [];
+  const unsorted = data?.unsorted ?? 0;
   const missing = SECTOR_NAMES.length - heat.length;
   const tracked = heat.reduce((n, s) => n + s.count, 0);
 
@@ -103,15 +104,36 @@ function SectorsPage() {
             <span>{tr("Sectors")}</span>
           </Breadcrumbs>
         }
-        label={tr("{n} sectors · {repos} repos", {
-          n: SECTOR_NAMES.length,
-          repos: tracked.toLocaleString("en-US"),
-        })}
+        label={
+          unsorted > 0
+            ? tr("{repos} repos in {n} sectors · {m} not sorted yet", {
+                n: SECTOR_NAMES.length,
+                repos: tracked.toLocaleString("en-US"),
+                m: unsorted.toLocaleString("en-US"),
+              })
+            : tr("{repos} repos in {n} sectors", {
+                n: SECTOR_NAMES.length,
+                repos: tracked.toLocaleString("en-US"),
+              })
+        }
         title={tr("Sectors")}
         intro={tr(
           "Every sector Omnivarus tracks, ranked by median momentum: the typical repo rather than the loudest one, so a single breakout can't carry a whole sector. Flagged and adult-content repos are left out of every count.",
         )}
       >
+        {unsorted > 0 ? (
+          <p className="mt-3">
+            <Link
+              to="/screener"
+              search={{ sector: "Uncatalogued" }}
+              className="underline underline-offset-4 hover:text-foreground"
+            >
+              {tr("See the {n} repos not sorted into a sector yet", {
+                n: unsorted.toLocaleString("en-US"),
+              })}
+            </Link>
+          </p>
+        ) : null}
         <p className="mt-3">
           <DocsLink to="sectors">
             {tr("How sectors are sorted / what they don't tell you")}

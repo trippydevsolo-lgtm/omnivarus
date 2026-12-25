@@ -167,5 +167,7 @@ export function SectorHeatBoard({
   limit?: number | undefined;
 }) {
   const { data } = useQuery(sectorHeatQuery);
-  return <SectorHeatGrid heat={data ?? []} fallback={fallback} showAll={showAll} limit={limit} />;
+  return (
+    <SectorHeatGrid heat={data?.heat ?? []} fallback={fallback} showAll={showAll} limit={limit} />
+  );
 }
