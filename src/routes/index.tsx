@@ -11,6 +11,7 @@ import { lazy, useState, type ReactNode } from "react";
 import heroImage from "@/assets/hero-monolith.webp";
 import { firstCallDay, rateText } from "@/lib/early";
 import { DocsLink, StateBox, Tile, TileGrid } from "@/components/kit";
+import { shareImage, previewText } from "@/lib/feeds";
 import { HeroFeed } from "@/components/hero-feed";
 import { LazyInView } from "@/components/lazy-in-view";
 import { QdayTopThree } from "@/components/qday-top-three";
@@ -51,8 +52,8 @@ const EARLY_COPY: Record<PartKey, string> = {
   hn: msg("Points on Hacker News stories that link to the repo."),
 };
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+// The home route draws its own preview picture (/api/public/og/home): the hosting fallback was a
+// shrunken screenshot of the whole page, unreadable in a shared link.
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(overviewQuery),
   head: () => ({
@@ -63,13 +64,21 @@ export const Route = createFileRoute("/")({
         name: "description",
         content: `A live radar for open source. Omnivarus sweeps ${SECTOR_COUNT} developer sectors on GitHub, measures star velocity and ranks the repos gaining momentum right now.`,
       },
-      { property: "og:title", content: "Omnivarus — the intelligence behind what's next" },
+      {
+        property: "og:title",
+        content: previewText("Omnivarus — the intelligence behind what's next"),
+      },
       {
         property: "og:description",
-        content: `A live radar for open source: ${SECTOR_COUNT} sectors, measured momentum, zero noise.`,
+        content: previewText(
+          `A live radar for open source: ${SECTOR_COUNT} sectors, measured momentum, zero noise.`,
+        ),
       },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      ...shareImage(
+        "/api/public/og/home",
+        "Omnivarus: see the next breakout repo before everyone else",
+      ),
     ],
   }),
   component: Index,

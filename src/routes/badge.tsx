@@ -1,4 +1,5 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
+import { previewText } from "@/lib/feeds";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { z } from "zod";
@@ -32,8 +33,8 @@ export const Route = createFileRoute("/badge")({
     meta: [
       { title: "Get your badge — Omnivarus" },
       { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: "Get your badge — Omnivarus" },
-      { property: "og:description", content: DESCRIPTION },
+      { property: "og:title", content: previewText("Get your badge — Omnivarus") },
+      { property: "og:description", content: previewText(DESCRIPTION) },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

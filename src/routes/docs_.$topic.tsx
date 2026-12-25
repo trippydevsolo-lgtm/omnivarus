@@ -1,4 +1,5 @@
 // /docs/<topic>: one Docs topic on its own page. Unknown topics are a normal 404.
+import { previewText } from "@/lib/feeds";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 
 import { DocsPage } from "@/components/docs-page";
@@ -17,8 +18,8 @@ export const Route = createFileRoute("/docs_/$topic")({
       ? [
           { title: `${loaderData.title} — Docs — Omnivarus` },
           { name: "description", content: loaderData.text },
-          { property: "og:title", content: `${loaderData.title} — Omnivarus Docs` },
-          { property: "og:description", content: loaderData.text },
+          { property: "og:title", content: previewText(`${loaderData.title} — Omnivarus Docs`) },
+          { property: "og:description", content: previewText(loaderData.text) },
           { property: "og:type", content: "article" },
           { name: "twitter:card", content: "summary_large_image" },
         ]

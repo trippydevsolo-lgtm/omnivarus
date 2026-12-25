@@ -1,4 +1,5 @@
 import { rateText } from "@/lib/early";
+import { previewText } from "@/lib/feeds";
 import { RouteError } from "@/components/route-states";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
@@ -35,10 +36,12 @@ export const Route = createFileRoute("/author/$login")({
               name: "description",
               content: `${loaderData.owner} has ${loaderData.repos.length} repositories on the Omnivarus radar. Momentum, velocity and trend for each.`,
             },
-            { property: "og:title", content: `${loaderData.owner} on Omnivarus` },
+            { property: "og:title", content: previewText(`${loaderData.owner} on Omnivarus`) },
             {
               property: "og:description",
-              content: `Every tracked repository by ${loaderData.owner}, ranked by momentum.`,
+              content: previewText(
+                `Every tracked repository by ${loaderData.owner}, ranked by momentum.`,
+              ),
             },
             { property: "og:type", content: "profile" },
             { name: "twitter:card", content: "summary" },
@@ -51,10 +54,10 @@ export const Route = createFileRoute("/author/$login")({
               name: "description",
               content: `Omnivarus tracks no repositories by ${params.login} yet.`,
             },
-            { property: "og:title", content: `Builder ${params.login} — Omnivarus` },
+            { property: "og:title", content: previewText(`Builder ${params.login} — Omnivarus`) },
             {
               property: "og:description",
-              content: `Omnivarus tracks no repositories by ${params.login} yet.`,
+              content: previewText(`Omnivarus tracks no repositories by ${params.login} yet.`),
             },
             { name: "robots", content: "noindex" },
           ],

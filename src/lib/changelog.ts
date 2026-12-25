@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-25",
+    title: msg("Clearer shared links and home feed"),
+    body: msg(
+      'A shared omnivarus.dev link now shows its own picture with the headline and live counts, instead of a shrunken screenshot of the whole page. Link previews on X showed apostrophes as "&#x27;" (for example "what&#x27;s next"); preview titles and descriptions now use typographic quotes, so they read correctly everywhere. The home page live feed shows each repo with its owner, so a repo named like its owner no longer reads as the leader beside it. Compare now says that only tracked repositories can be compared without signing in. Display only: no score, label or Call changes.',
+    ),
+  },
+  {
+    date: "2026-12-25",
     title: msg("Evidence step and Early Signal fixed"),
     body: msg(
       "After the hourly job was split, the malware guard ran again, but two steps still did not finish. The step that gathers outside evidence stopped after two repos because GitHub sometimes sends a commit author without a username, and the check let that through and then failed on it. A missing username is now skipped, and one repo that fails is reported and skipped instead of stopping the rest. Early Signal scoring was being cut off after the hourly star readings in the same run, so it now runs first, using the readings already stored. How repos are scored and flagged is unchanged.",

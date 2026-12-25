@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { previewText } from "@/lib/feeds";
 import { useEffect } from "react";
 import { toast } from "sonner";
 import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
@@ -23,8 +24,11 @@ export const Route = createFileRoute("/watchlist")({
         content:
           "Track the open-source repositories you care about and watch their momentum change.",
       },
-      { property: "og:title", content: "Watchlist — Omnivarus" },
-      { property: "og:description", content: "Your tracked repositories, ranked by momentum." },
+      { property: "og:title", content: previewText("Watchlist — Omnivarus") },
+      {
+        property: "og:description",
+        content: previewText("Your tracked repositories, ranked by momentum."),
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

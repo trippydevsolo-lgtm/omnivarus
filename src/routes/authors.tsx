@@ -1,4 +1,5 @@
 import { AdultListGate } from "@/components/adult-gate";
+import { previewText } from "@/lib/feeds";
 import { RouteError } from "@/components/route-states";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -95,10 +96,10 @@ export const Route = createFileRoute("/authors")({
         content:
           "The people and organisations whose open-source repositories carry the most momentum right now.",
       },
-      { property: "og:title", content: "Builders — Omnivarus" },
+      { property: "og:title", content: previewText("Builders — Omnivarus") },
       {
         property: "og:description",
-        content: "Builders ranked by the momentum of their best 3 repositories.",
+        content: previewText("Builders ranked by the momentum of their best 3 repositories."),
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

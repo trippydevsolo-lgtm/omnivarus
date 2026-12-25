@@ -1,4 +1,5 @@
 import { AdultListGate, AdultTag } from "@/components/adult-gate";
+import { previewText } from "@/lib/feeds";
 import { RouteError } from "@/components/route-states";
 import { CompareButton } from "@/components/compare-tray";
 import { useSuspenseQuery } from "@tanstack/react-query";
@@ -112,10 +113,10 @@ export const Route = createFileRoute("/screener")({
         content:
           "Filter and rank monitored GitHub repositories by momentum, star velocity, sector and language.",
       },
-      { property: "og:title", content: "Repository screener — Omnivarus" },
+      { property: "og:title", content: previewText("Repository screener — Omnivarus") },
       {
         property: "og:description",
-        content: "Rank open-source repositories by measured momentum and velocity.",
+        content: previewText("Rank open-source repositories by measured momentum and velocity."),
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

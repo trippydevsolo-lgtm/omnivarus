@@ -26,7 +26,7 @@ import {
 } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 import { isAdult } from "@/lib/adult";
-import { shareImage } from "@/lib/feeds";
+import { shareImage, previewText } from "@/lib/feeds";
 
 import { msg, useT } from "@/i18n";
 const PRESETS = [
@@ -103,11 +103,12 @@ export const Route = createFileRoute("/compare")({
                 158,
               ),
           },
-          { property: "og:title", content: `${vs} — compared on Omnivarus` },
+          { property: "og:title", content: previewText(`${vs} — compared on Omnivarus`) },
           {
             property: "og:description",
-            content:
+            content: previewText(
               "Side-by-side open-source signals with plain verdicts. Only measured numbers win.",
+            ),
           },
           { property: "og:type", content: "website" },
           ...shareImage(`/api/public/og/compare?${qs}`, `${vs}, compared on Omnivarus`),
@@ -122,11 +123,15 @@ export const Route = createFileRoute("/compare")({
           content:
             "Put up to four public GitHub repositories side by side: star growth, momentum, Early Signal, maintainers, licence, post-quantum readiness and setup.",
         },
-        { property: "og:title", content: "Compare repositories head-to-head — Omnivarus" },
+        {
+          property: "og:title",
+          content: previewText("Compare repositories head-to-head — Omnivarus"),
+        },
         {
           property: "og:description",
-          content:
+          content: previewText(
             "Side-by-side open-source signals for up to four repositories, with plain verdicts.",
+          ),
         },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary_large_image" },
@@ -719,7 +724,7 @@ function Compare() {
       {items.length === 0 ? (
         <StateBox className="mt-8">
           {tr(
-            "Pick at least two repositories — a preset above, or type owner/name for any public repository.",
+            "Pick at least two repositories — a preset above, or type owner/name for any tracked repository. Signed-in members can add others from their dossier.",
           )}
         </StateBox>
       ) : (

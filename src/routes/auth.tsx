@@ -1,4 +1,5 @@
 import { msg } from "@/i18n/messages";
+import { previewText } from "@/lib/feeds";
 import { Rich } from "@/i18n/rich";
 import { useT } from "@/i18n";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
@@ -20,8 +21,8 @@ export const Route = createFileRoute("/auth")({
         name: "description",
         content: "Sign in to Omnivarus to keep your watchlist across devices.",
       },
-      { property: "og:title", content: "Sign in — Omnivarus" },
-      { property: "og:description", content: "Keep your watchlist across devices." },
+      { property: "og:title", content: previewText("Sign in — Omnivarus") },
+      { property: "og:description", content: previewText("Keep your watchlist across devices.") },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },

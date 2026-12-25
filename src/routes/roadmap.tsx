@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { previewText } from "@/lib/feeds";
 import { RoadmapPage } from "@/components/roadmap-page";
 
 const DESCRIPTION =
@@ -11,8 +12,8 @@ export const Route = createFileRoute("/roadmap")({
     meta: [
       { title: "Roadmap — Omnivarus" },
       { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: "Omnivarus roadmap" },
-      { property: "og:description", content: DESCRIPTION },
+      { property: "og:title", content: previewText("Omnivarus roadmap") },
+      { property: "og:description", content: previewText(DESCRIPTION) },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

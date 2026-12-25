@@ -9,7 +9,7 @@ import { CallsShell } from "@/components/calls-shell";
 import { DocsLink } from "@/components/kit";
 import { RouteError } from "@/components/route-states";
 import { SweepFinds } from "@/components/sweep-finds";
-import { shareImage } from "@/lib/feeds";
+import { shareImage, previewText } from "@/lib/feeds";
 import { callsQuery, sweepFindsQuery } from "@/lib/radar.queries";
 
 import { msg, useT } from "@/i18n";
@@ -42,10 +42,12 @@ export const Route = createFileRoute("/calls_/finds")({
         content:
           "Every new repo Omnivarus's daily discovery sweep found, newest first, with the time of its first reading.",
       },
-      { property: "og:title", content: "Sweep finds — Omnivarus" },
+      { property: "og:title", content: previewText("Sweep finds — Omnivarus") },
       {
         property: "og:description",
-        content: "New repos the daily sweep found, each with the time Omnivarus first read it.",
+        content: previewText(
+          "New repos the daily sweep found, each with the time Omnivarus first read it.",
+        ),
       },
       { property: "og:type", content: "website" },
       ...shareImage("/api/public/og/calls", "Omnivarus Calls: public track record"),

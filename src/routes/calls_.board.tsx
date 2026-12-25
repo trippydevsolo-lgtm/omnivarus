@@ -13,7 +13,7 @@ import { CallsShell } from "@/components/calls-shell";
 import { DocsLink } from "@/components/kit";
 import { RouteError } from "@/components/route-states";
 import { CALL_MIN_CONFIDENCE, CALL_THRESHOLD, WARMUP_DAYS } from "@/lib/early";
-import { shareImage } from "@/lib/feeds";
+import { shareImage, previewText } from "@/lib/feeds";
 import { callBoardQuery, callsQuery } from "@/lib/radar.queries";
 
 import { msg, useT } from "@/i18n";
@@ -59,11 +59,12 @@ export const Route = createFileRoute("/calls_/board")({
         content:
           "Every repo past its 7-day warm-up, ranked by Early Signal, with how far each one is from a dated call.",
       },
-      { property: "og:title", content: "Call board — Omnivarus" },
+      { property: "og:title", content: previewText("Call board — Omnivarus") },
       {
         property: "og:description",
-        content:
+        content: previewText(
           "Every repo past warm-up, ranked by Early Signal, and how close each is to a call.",
+        ),
       },
       { property: "og:type", content: "website" },
       ...shareImage("/api/public/og/calls", "Omnivarus Calls: public track record"),

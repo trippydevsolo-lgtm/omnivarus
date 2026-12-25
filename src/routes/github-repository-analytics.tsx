@@ -1,4 +1,5 @@
 import { msg } from "@/i18n/messages";
+import { previewText } from "@/lib/feeds";
 import { docsTo } from "@/lib/docs-topics";
 import { Rich } from "@/i18n/rich";
 import { useT } from "@/i18n";
@@ -15,8 +16,8 @@ export const Route = createFileRoute("/github-repository-analytics")({
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: TITLE },
-      { property: "og:description", content: DESCRIPTION },
+      { property: "og:title", content: previewText(TITLE) },
+      { property: "og:description", content: previewText(DESCRIPTION) },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary" },
     ],

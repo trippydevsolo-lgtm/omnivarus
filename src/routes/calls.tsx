@@ -16,7 +16,7 @@ import {
   callOutcome,
   untilWarm,
 } from "@/lib/early";
-import { shareImage } from "@/lib/feeds";
+import { shareImage, previewText } from "@/lib/feeds";
 import { callsQuery } from "@/lib/radar.queries";
 import { DAY, Outcome, Receipt, day, type CallRow } from "@/components/call-receipt";
 import { dueAt, judgedStars, pctGain, progress, topCalls } from "@/lib/called-list";
@@ -55,11 +55,12 @@ export const Route = createFileRoute("/calls")({
         content:
           "Every time a repo's Early Signal crosses the line, Omnivarus logs a dated call and shows what happened 7 and 30 days later. Hits and misses both.",
       },
-      { property: "og:title", content: "Called it — Omnivarus's public track record" },
+      { property: "og:title", content: previewText("Called it — Omnivarus's public track record") },
       {
         property: "og:description",
-        content:
+        content: previewText(
           "Dated calls on open-source repos, with the outcome 7 and 30 days later. Hits and misses both.",
+        ),
       },
       { property: "og:type", content: "website" },
       ...shareImage("/api/public/og/calls", "Omnivarus Calls: public track record"),

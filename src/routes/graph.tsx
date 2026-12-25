@@ -1,4 +1,5 @@
 import { RouteError } from "@/components/route-states";
+import { previewText } from "@/lib/feeds";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -20,10 +21,12 @@ export const Route = createFileRoute("/graph")({
         content:
           "Who builds with whom: a searchable, zoomable map of open-source builders and the repositories they share, with AI co-author tags and bots left out.",
       },
-      { property: "og:title", content: "Builder graph — Omnivarus" },
+      { property: "og:title", content: previewText("Builder graph — Omnivarus") },
       {
         property: "og:description",
-        content: "An interactive map of builders and the repositories that share them.",
+        content: previewText(
+          "An interactive map of builders and the repositories that share them.",
+        ),
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

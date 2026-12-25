@@ -1,4 +1,5 @@
 import { queryOptions, useQuery } from "@tanstack/react-query";
+import { previewText } from "@/lib/feeds";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import { Breadcrumbs, DocsLink, PageHeader, Panel, StateBox } from "@/components/kit";
@@ -32,8 +33,8 @@ export const Route = createFileRoute("/status")({
     meta: [
       { title: "Status — Omnivarus" },
       { name: "description", content: DESCRIPTION },
-      { property: "og:title", content: "Status — Omnivarus" },
-      { property: "og:description", content: DESCRIPTION },
+      { property: "og:title", content: previewText("Status — Omnivarus") },
+      { property: "og:description", content: previewText(DESCRIPTION) },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
