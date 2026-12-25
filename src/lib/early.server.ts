@@ -36,6 +36,10 @@ import { ADULT_FILTER } from "./adult";
 import { guessSector } from "./sectors";
 import { guardFlags, isListFlag, lureFlag, type GuardFlag } from "./guard";
 import { saveFlags } from "./radar.server";
+import { READING_PARTS_COUNT } from "./job-constants";
+import { budgeted, stepsFor, unfinished } from "./job-plan";
+
+const TICK_URL = "https://omnivarus.dev/api/public/jobs/tick";
 
 const admin = async () => (await import("@/integrations/supabase/client.server")).supabaseAdmin;
 
@@ -55,6 +59,27 @@ async function lastDone(job: string): Promise<number | null> {
     .eq("name", job)
     .maybeSingle();
   return data?.last_run_at ? Date.parse(data.last_run_at) : null;
+}
+
+/**
+ * Before a step claims its lease: if its last run started and never finished, say so in Sentry,
+ * so a cut-off run shows up instead of failing silently.
+ */
+async function warnIfUnfinished(job: string): Promise<void> {
+  const [startedAt, doneAt] = await Promise.all([lastDone(job), lastDone(`${job}:done`)]);
+  if (!unfinished(startedAt, doneAt, Date.now())) return;
+  reportError(
+    new Error(
+      `Scheduled step "${job}" did not finish its last run (started ${new Date(startedAt!).toISOString()})`,
+    ),
+    { runtime: "server", url: TICK_URL, where: `job:${job}` },
+  );
+}
+
+/** Marks a step finished and logs how long it took. */
+async function finished(job: string, startedMs: number): Promise<void> {
+  await claim(`${job}:done`, 0);
+  console.log(`[job] ${job} done in ${Date.now() - startedMs}ms`);
 }
 
 /** The discovery sweep runs once a day, counted from its last finished run. */
@@ -93,7 +118,7 @@ type GqlRepo = {
 };
 
 /** The hourly readings are split into this many parts, one scheduled call each, so every call finishes in seconds. */
-export const READING_PARTS = 8;
+export const READING_PARTS = READING_PARTS_COUNT;
 
 /** The UTC hour each day when the readings also cover archived repos. */
 export const ARCHIVED_READ_HOUR = 3;
@@ -414,9 +439,16 @@ async function evidenceFor(repo: {
   };
 }
 
+/** Repos looked at per hourly run, how many at once, and when to stop starting new ones. */
+export const ENRICH_LIMIT = 8;
+export const ENRICH_WIDTH = 4;
+export const ENRICH_BUDGET_MS = 6000;
+
 /** Gathers outside evidence for the most promising repos that have none yet, or whose evidence is 3 days old. */
-export async function enrich(limit = 16): Promise<number> {
+export async function enrich(limit = ENRICH_LIMIT): Promise<number> {
+  await warnIfUnfinished("enrich");
   if (!(await claim("enrich", 50 * 60))) return 0;
+  const startedMs = Date.now();
   const db = await admin();
   const stale = new Date(Date.now() - 3 * 86_400_000).toISOString();
   const due = () =>
@@ -438,23 +470,24 @@ export async function enrich(limit = 16): Promise<number> {
       [...(byScore.data ?? []), ...(byMomentum.data ?? [])].map((r) => [r.id, r]),
     ).values(),
   ].slice(0, limit);
-  await Promise.all(
-    data.map(async (r) => {
-      const { ext, builders } = await evidenceFor(r);
-      await db
-        .from("repos")
-        .update({ ext: ext as unknown as Json, ext_at: new Date().toISOString() })
-        .eq("id", r.id);
-      if (builders.length > 0) {
-        const { error } = await db.rpc("store_builders", {
-          repo: r.id,
-          payload: builders as unknown as Json,
-        });
-        if (error) console.error("Storing builders failed", error.message);
-      }
-    }),
-  );
-  return data.length;
+  // A few at a time, and none started after the budget, so the step ends inside the host's limit.
+  const done = await budgeted(data, ENRICH_WIDTH, ENRICH_BUDGET_MS, async (r) => {
+    const { ext, builders } = await evidenceFor(r);
+    await db
+      .from("repos")
+      .update({ ext: ext as unknown as Json, ext_at: new Date().toISOString() })
+      .eq("id", r.id);
+    if (builders.length > 0) {
+      const { error } = await db.rpc("store_builders", {
+        repo: r.id,
+        payload: builders as unknown as Json,
+      });
+      if (error) console.error("Storing builders failed", error.message);
+    }
+    return r.id;
+  });
+  await finished("enrich", startedMs);
+  return done.length;
 }
 
 type InputRow = {
@@ -549,7 +582,9 @@ function storedLure(r: {
 
 /** Hourly pass of the malware guard: wording in every repo's description and topics, and the fresh-account lure check from stored details. Other deeper flags are kept. */
 export async function guardSweep(): Promise<number | null> {
+  await warnIfUnfinished("guard");
   if (!(await claim("guard", 50 * 60))) return null;
+  const startedMs = Date.now();
   const db = await admin();
   let changed = 0;
   for (let from = 0; ; from += 1000) {
@@ -595,12 +630,15 @@ export async function guardSweep(): Promise<number | null> {
     }
     if (data.length < 1000) break;
   }
+  await finished("guard", startedMs);
   return changed;
 }
 
 /** Recomputes every repo's Early Signal, logs new calls and fills in 7- and 30-day outcomes. */
 export async function recompute(): Promise<{ updated: number; calls: number } | null> {
+  await warnIfUnfinished("early");
   if (!(await claim("early", 50 * 60))) return null;
+  const startedMs = Date.now();
   const db = await admin();
   const { data, error } = await db.rpc("early_inputs");
   if (error) {
@@ -652,6 +690,7 @@ export async function recompute(): Promise<{ updated: number; calls: number } | 
     console.error("Early Signal store failed", stored.error.message);
     return null;
   }
+  await finished("early", startedMs);
   return stored.data as unknown as { updated: number; calls: number };
 }
 
@@ -668,21 +707,45 @@ export async function runSignals() {
   return { discovered, readings, enriched, guarded, scored };
 }
 
-/** One named piece of work for the scheduler, which only waits a few seconds per call. */
+/**
+ * One named piece of work for the scheduler. Each tick is its own short run, so the heavy steps are
+ * spread over separate ticks (see job-plan.ts) rather than chained in one; a step that throws is
+ * reported and the next step still runs.
+ */
 export async function runJob(job: string, part: number) {
-  if (job === "readings") return { readings: await refreshReadings(part) };
-  if (job === "qday") return { qday: await runQday() };
-  // Discovery goes first: it runs once a day and is quick, and the scheduler stops waiting after
-  // a few seconds, which can cut off whatever runs last.
-  const discovered = await discover();
-  const sweep = await runSweep();
-  const enriched = await enrich();
-  const guarded = await guardSweep();
-  const scored = await recompute();
-  // Only after a real scoring run (it holds a 50-minute lease), so alerts go out at most hourly.
-  const discord = scored ? await postDiscordAlerts() : null;
-  const rateLimit = await watchGithubRateLimit();
-  return { sweep, discovered, enriched, guarded, scored, discord, rateLimit };
+  const result: {
+    readings?: number;
+    qday?: unknown;
+    discovered?: number;
+    sweep?: unknown;
+    enriched?: number;
+    guarded?: number | null;
+    scored?: { updated: number; calls: number } | null;
+    discord?: unknown;
+    rateLimit?: unknown;
+    failed?: string[];
+  } = {};
+  for (const step of stepsFor(job, part)) {
+    try {
+      if (step === "readings") result.readings = await refreshReadings(part);
+      else if (step === "qday") result.qday = await runQday();
+      else if (step === "discovery") result.discovered = await discover();
+      else if (step === "sweep") result.sweep = await runSweep();
+      else if (step === "enrich") result.enriched = await enrich();
+      else if (step === "guard") result.guarded = await guardSweep();
+      else if (step === "early") {
+        const scored = await recompute();
+        result.scored = scored;
+        // Only after a real scoring run (it holds a 50-minute lease), so alerts go out at most hourly.
+        result.discord = scored ? await postDiscordAlerts() : null;
+      }
+    } catch (error) {
+      reportError(error, { runtime: "server", url: TICK_URL, where: `job:${step}` });
+      (result.failed ??= []).push(step);
+    }
+  }
+  if (job === "signals") result.rateLimit = await watchGithubRateLimit();
+  return result;
 }
 
 const CALL_COLS =
