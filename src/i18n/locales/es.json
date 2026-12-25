@@ -2941,7 +2941,7 @@
   "Top 5 right now": "Top 5 ahora mismo",
   "Loudest signals": "Señales más fuertes",
   "View full screener": "Ver screener completo",
-  "Sector heat · {SECTOR_COUNT} sectors": "Sector calor · {SECTOR_COUNT} sectores",
+  "Sector heat · {SECTOR_COUNT} sectors": "Calor por sector · {SECTOR_COUNT} sectores",
   "Where it's moving": "Donde se mueve",
   "Sectors ranked by their median momentum, the typical repo rather than the loudest one, so a single breakout can't carry a whole sector. Each tile names its loudest repo and opens the sector's own page. Flagged repos are left out.": "Sectores clasificados por su impulso mediático, el repo típico en lugar de el más alto, por lo que un solo desintegración no puede llevar un sector entero. Cada baldosa denomina su repo más alto y abre la propia página del sector.",
   "All {sectorCount} sectors": "Todos los sectores {sectorCount}",
@@ -3327,5 +3327,7 @@
   "Saved, not tracked by Omnivarus yet, so no momentum reading": "Ahorrado, no rastreado por Omnivarus todavía, por lo que ninguna lectura de impulso",
   "Loading builders…": "Cargando constructores...",
   "Nobody followed yet. Tap Follow on any": "Nadie siguió todavía.",
-  "to keep them here.": "para mantenerlos aquí."
+  "to keep them here.": "para mantenerlos aquí.",
+  "{repos} repos in {n} sectors · {m} not sorted yet": "{repos} repos en {n} sectores · {m} aún sin clasificar",
+  "{repos} repos in {n} sectors": "{repos} repos en {n} sectores"
 }

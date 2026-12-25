@@ -2643,7 +2643,7 @@
   "Top 5 right now": "أفضل 5 الآن",
   "Loudest signals": "أقوى الإشارات",
   "View full screener": "عرض الـ Screener كاملاً",
-  "Sector heat · {SECTOR_COUNT} sectors": "القطاع الحر: {SECTOR_COUNT} قطاع",
+  "Sector heat · {SECTOR_COUNT} sectors": "نشاط القطاعات · {SECTOR_COUNT} قطاعًا",
   "Where it's moving": "حيث يتحرك",
   "Sectors ranked by their median momentum, the typical repo rather than the loudest one, so a single breakout can't carry a whole sector. Each tile names its loudest repo and opens the sector's own page. Flagged repos are left out.": "القطاعات التي صنفها الزخم المتوسط، وعادة التكرير المثالي بدلاً من أعلى قطاع، لذا لا يمكن لقطعة واحدة أن تحمل قطاعاً كاملاً، كلّ بلاط يسمي أعلى ردّ له ويفتح صفحة القطاع الخاص.",
   "All {sectorCount} sectors": "جميع القطاعات {sectorCount}",
@@ -2987,5 +2987,7 @@
   "Saved, not tracked by Omnivarus yet, so no momentum reading": "منقذة، لم يتم تعقبها من قبل Omnivarus حتى الآن، لذلك لا يوجد قوة للقراءة",
   "Loading builders…": "بناة التعبئة...",
   "Nobody followed yet. Tap Follow on any": "لا أحد يتابع بعد إتبع أي",
-  "to keep them here.": "لإبقائهم هنا"
+  "to keep them here.": "لإبقائهم هنا",
+  "{repos} repos in {n} sectors · {m} not sorted yet": "المستودعات: {repos} في {n} قطاعًا · لم تُصنَّف بعد: {m}",
+  "{repos} repos in {n} sectors": "المستودعات: {repos} في {n} قطاعًا"
 }

@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-25",
+    title: msg("Sector counts translated by hand"),
+    body: msg(
+      'The Sectors page line "2,198 repos in 25 sectors · 101 not sorted yet" showed in English in every language. It is now written by hand in all 11 languages. The home page heading "Sector heat" was machine-translated as heat supply or a department in some languages and is corrected too. Text only: no score, label or Call changes.',
+    ),
+  },
+  {
+    date: "2026-12-25",
     title: msg("Malware guard and Early Signal run again"),
     body: msg(
       "The hourly job ran six steps one after another, and the host stops background work about 10 seconds in. The step that gathers outside evidence (Hacker News, contributors) was still working at that point, so the malware guard and the Early Signal scores after it had not run since 24 December, and nothing reported it. The steps now run in separate scheduled runs a few minutes apart: the guard and the scores each get their own, and the evidence step looks at 8 repos at a time and starts no new one after 6 seconds. Each step now records when it finishes, and a step that started but never finished is reported. Error reports from the background run were also being dropped, which is fixed. How repos are scored and flagged is unchanged.",

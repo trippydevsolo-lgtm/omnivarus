@@ -2919,7 +2919,7 @@
   "Top 5 right now": "現在のトップ5",
   "Loudest signals": "最も強いシグナル",
   "View full screener": "Screenerをすべて見る",
-  "Sector heat · {SECTOR_COUNT} sectors": "セクター熱・{SECTOR_COUNT}",
+  "Sector heat · {SECTOR_COUNT} sectors": "セクターの熱量・{SECTOR_COUNT} セクター",
   "Where it's moving": "動く場所",
   "Sectors ranked by their median momentum, the typical repo rather than the loudest one, so a single breakout can't carry a whole sector. Each tile names its loudest repo and opens the sector's own page. Flagged repos are left out.": "彼らのメディアの勢い、最も大きなものではなく、典型的なレポによってランクされているセクターは、単一のブレイクアウトは、セクター全体を運ぶことができません。各タイルは、その最も大きなレポの名前を挙げ、セクターの自身のページを開きます。フラグが残されたレポは残っています。",
   "All {sectorCount} sectors": "すべての {sectorCount} セクター",
@@ -3298,5 +3298,7 @@
   "Saved, not tracked by Omnivarus yet, so no momentum reading": "保存、未追跡のOmnivarusがまだ、従って、時量読書無し",
   "Loading builders…": "ビルダーをロードする...",
   "Nobody followed yet. Tap Follow on any": "誰がまだ続いていません。 タップ フォロー 任意の",
-  "to keep them here.": "ここまで続く。"
+  "to keep them here.": "ここまで続く。",
+  "{repos} repos in {n} sectors · {m} not sorted yet": "{n} セクターに {repos} 件のリポジトリ・未分類 {m} 件",
+  "{repos} repos in {n} sectors": "{n} セクターに {repos} 件のリポジトリ"
 }
