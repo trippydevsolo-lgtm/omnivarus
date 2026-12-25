@@ -3032,7 +3032,7 @@
   "Top 5 right now": "当前 Top 5",
   "Loudest signals": "最强信号",
   "View full screener": "查看完整筛选器",
-  "Sector heat · {SECTOR_COUNT} sectors": "部门热量 · {SECTOR_COUNT}部门",
+  "Sector heat · {SECTOR_COUNT} sectors": "板块热度 · {SECTOR_COUNT} 个板块",
   "Where it's moving": "它移动的地方",
   "Sectors ranked by their median momentum, the typical repo rather than the loudest one, so a single breakout can't carry a whole sector. Each tile names its loudest repo and opens the sector's own page. Flagged repos are left out.": "扇区按其中位动量排名,典型的repo而不是最响亮的,所以一个单块块无法承载一个整块扇区,每个瓦片都命名其最响亮的repo并打开扇区自己的页面,旗下repos被忽略.",
   "All {sectorCount} sectors": "所有{sectorCount}个部门",
@@ -3423,5 +3423,7 @@
   "Saved, not tracked by Omnivarus yet, so no momentum reading": "已保存,尚未由 Omnivarus 跟踪,所以没有读动量",
   "Loading builders…": "正在装入构建者...",
   "Nobody followed yet. Tap Follow on any": "还没有人跟踪 跟踪任何",
-  "to keep them here.": "让他们留在这"
+  "to keep them here.": "让他们留在这",
+  "{repos} repos in {n} sectors · {m} not sorted yet": "{n} 个板块共 {repos} 个仓库 · {m} 个尚未分类",
+  "{repos} repos in {n} sectors": "{n} 个板块共 {repos} 个仓库"
 }

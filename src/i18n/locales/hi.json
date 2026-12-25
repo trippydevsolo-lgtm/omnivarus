@@ -2976,7 +2976,7 @@
   "Top 5 right now": "अभी के शीर्ष 5",
   "Loudest signals": "सबसे तेज़ सिग्नल",
   "View full screener": "पूरा Screener देखें",
-  "Sector heat · {SECTOR_COUNT} sectors": "सेक्टर ताप · {SECTOR_COUNT} क्षेत्र",
+  "Sector heat · {SECTOR_COUNT} sectors": "सेक्टर हीट · {SECTOR_COUNT} सेक्टर",
   "Where it's moving": "जहां यह चल रहा है",
   "Sectors ranked by their median momentum, the typical repo rather than the loudest one, so a single breakout can't carry a whole sector. Each tile names its loudest repo and opens the sector's own page. Flagged repos are left out.": "अपने मध्यकाल के आधार पर सेक्टर, लाउडस्ट वन के बजाय विशिष्ट रेपो, इसलिए एक ब्रेकआउट पूरे क्षेत्र में नहीं ले सकता है। प्रत्येक टाइल में इसका सबसे बड़ा रेपो नाम है और क्षेत्र के अपने पृष्ठ को खोलता है। फ्लैग किए गए रिपो को छोड़ दिया जाता है।",
   "All {sectorCount} sectors": "सभी {sectorCount} क्षेत्रों",
@@ -3358,5 +3358,7 @@
   "Saved, not tracked by Omnivarus yet, so no momentum reading": "सहेजा गया, Omnivarus तक नहीं देखा गया, इसलिए कोई भी क्षणिक रीडिंग नहीं",
   "Loading builders…": "निर्माता लोड हो रहा है...",
   "Nobody followed yet. Tap Follow on any": "अभी तक कोई भी अनुसरण नहीं किया गया है। टैप करें",
-  "to keep them here.": "उन्हें यहां रखने के लिए।"
+  "to keep them here.": "उन्हें यहां रखने के लिए।",
+  "{repos} repos in {n} sectors · {m} not sorted yet": "{n} सेक्टरों में {repos} रिपॉज़िटरी · {m} अभी छांटी नहीं गईं",
+  "{repos} repos in {n} sectors": "{n} सेक्टरों में {repos} रिपॉज़िटरी"
 }

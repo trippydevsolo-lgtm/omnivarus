@@ -4,5 +4,8 @@
   "in progress": "準備中",
   "This page is machine-translated, so some words may be off.": "このページは機械翻訳のため、一部の表現が正しくない場合があります。",
   "Help us improve it": "改善にご協力ください",
-  "Hide this note": "このお知らせを閉じる"
+  "Hide this note": "このお知らせを閉じる",
+  "{repos} repos in {n} sectors · {m} not sorted yet": "{n} セクターに {repos} 件のリポジトリ・未分類 {m} 件",
+  "{repos} repos in {n} sectors": "{n} セクターに {repos} 件のリポジトリ",
+  "Sector heat · {SECTOR_COUNT} sectors": "セクターの熱量・{SECTOR_COUNT} セクター"
 }

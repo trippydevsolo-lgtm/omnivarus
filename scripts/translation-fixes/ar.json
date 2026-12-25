@@ -4,5 +4,8 @@
   "in progress": "قيد الإعداد",
   "This page is machine-translated, so some words may be off.": "هذه الصفحة مترجمة آليًا، لذا قد تكون بعض الكلمات غير دقيقة.",
   "Help us improve it": "ساعدنا في تحسينها",
-  "Hide this note": "إخفاء هذه الملاحظة"
+  "Hide this note": "إخفاء هذه الملاحظة",
+  "{repos} repos in {n} sectors · {m} not sorted yet": "المستودعات: {repos} في {n} قطاعًا · لم تُصنَّف بعد: {m}",
+  "{repos} repos in {n} sectors": "المستودعات: {repos} في {n} قطاعًا",
+  "Sector heat · {SECTOR_COUNT} sectors": "نشاط القطاعات · {SECTOR_COUNT} قطاعًا"
 }

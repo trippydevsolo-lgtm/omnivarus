@@ -2943,7 +2943,7 @@
   "Top 5 right now": "현재 Top 5",
   "Loudest signals": "가장 강한 신호",
   "View full screener": "전체 Screener 보기",
-  "Sector heat · {SECTOR_COUNT} sectors": "분야 열 · {SECTOR_COUNT} 분야",
+  "Sector heat · {SECTOR_COUNT} sectors": "분야별 열기 · {SECTOR_COUNT}개 분야",
   "Where it's moving": "어디 움직이는",
   "Sectors ranked by their median momentum, the typical repo rather than the loudest one, so a single breakout can't carry a whole sector. Each tile names its loudest repo and opens the sector's own page. Flagged repos are left out.": "이 사이트는 좀 더 나은 접속환경을 제공해 드리고자 쿠키를 사용합니다. 이 사이트를 사용함에 있어 당신은 모든 쿠키사용을 동의하는 것입니다.",
   "All {sectorCount} sectors": "모든 {sectorCount} 분야",
@@ -3329,5 +3329,7 @@
   "Saved, not tracked by Omnivarus yet, so no momentum reading": "저장되지 않은, 로 추적 Omnivarus 아직,그래서",
   "Loading builders…": "로딩 ...",
   "Nobody followed yet. Tap Follow on any": "아무도 아직 뒤로. 어떤 것을 따르십시오",
-  "to keep them here.": "그대를 지키는"
+  "to keep them here.": "그대를 지키는",
+  "{repos} repos in {n} sectors · {m} not sorted yet": "{n}개 분야에 저장소 {repos}개 · 아직 분류 안 됨 {m}개",
+  "{repos} repos in {n} sectors": "{n}개 분야에 저장소 {repos}개"
 }

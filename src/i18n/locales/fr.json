@@ -3016,7 +3016,7 @@
   "Top 5 right now": "Top 5 du moment",
   "Loudest signals": "Signaux les plus forts",
   "View full screener": "Voir le screener complet",
-  "Sector heat · {SECTOR_COUNT} sectors": "Secteur chaleur · {SECTOR_COUNT} secteurs",
+  "Sector heat · {SECTOR_COUNT} sectors": "Chaleur des secteurs · {SECTOR_COUNT} secteurs",
   "Where it's moving": "Où il se déplace",
   "Sectors ranked by their median momentum, the typical repo rather than the loudest one, so a single breakout can't carry a whole sector. Each tile names its loudest repo and opens the sector's own page. Flagged repos are left out.": "Les secteurs classés par leur élan médian, le repo typique plutôt que le plus fort, de sorte qu'une seule cassure ne peut pas transporter un secteur entier. Chaque tuile nomme sa repo la plus forte et ouvre la page propre du secteur. Repos marqués sont laissés à l'écart.",
   "All {sectorCount} sectors": "Tous les secteurs {sectorCount}",
@@ -3404,5 +3404,7 @@
   "Saved, not tracked by Omnivarus yet, so no momentum reading": "Sauvé, pas encore suivi par Omnivarus, donc pas de lecture de l'élan",
   "Loading builders…": "Chargement des créateurs…",
   "Nobody followed yet. Tap Follow on any": "Personne n'a encore suivi. Appuyez sur Suivre n'importe lequel",
-  "to keep them here.": "Pour les garder ici."
+  "to keep them here.": "Pour les garder ici.",
+  "{repos} repos in {n} sectors · {m} not sorted yet": "{repos} dépôts dans {n} secteurs · {m} pas encore classés",
+  "{repos} repos in {n} sectors": "{repos} dépôts dans {n} secteurs"
 }

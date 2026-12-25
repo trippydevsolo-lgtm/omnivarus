@@ -3007,7 +3007,7 @@
   "Top 5 right now": "Топ-5 прямо сейчас",
   "Loudest signals": "Самые сильные сигналы",
   "View full screener": "Открыть полный Screener",
-  "Sector heat · {SECTOR_COUNT} sectors": "Сектор теплоснабжения · {SECTOR_COUNT} сектора",
+  "Sector heat · {SECTOR_COUNT} sectors": "Активность по секторам · секторов: {SECTOR_COUNT}",
   "Where it's moving": "Куда он движется",
   "Sectors ranked by their median momentum, the typical repo rather than the loudest one, so a single breakout can't carry a whole sector. Each tile names its loudest repo and opens the sector's own page. Flagged repos are left out.": "Секторы ранжируются по их медианному импульсу, типичному РЕПО, а не самому громкому, поэтому один прорыв не может нести целый сектор. Каждая плитка называет свое самое громкое РЕПО и открывает собственную страницу сектора. Отмеченные репо остаются в стороне.",
   "All {sectorCount} sectors": "Все сектора {sectorCount}",
@@ -3392,5 +3392,7 @@
   "Loading {length} repos…": "Загрузка {length} репозиторий...",
   "Loading builders…": "Загрузка строителей...",
   "Nobody followed yet. Tap Follow on any": "Пока никто не следовал.",
-  "to keep them here.": "Чтобы держать их здесь."
+  "to keep them here.": "Чтобы держать их здесь.",
+  "{repos} repos in {n} sectors · {m} not sorted yet": "Репозиториев: {repos} в {n} секторах · ещё не распределено: {m}",
+  "{repos} repos in {n} sectors": "Репозиториев: {repos} в {n} секторах"
 }

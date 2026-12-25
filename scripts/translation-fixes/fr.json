@@ -184,5 +184,8 @@
  "in progress": "en cours",
  "This page is machine-translated, so some words may be off.": "Cette page est traduite automatiquement, certains mots peuvent donc être inexacts.",
  "Help us improve it": "Aidez-nous à l'améliorer",
- "Hide this note": "Masquer cette note"
+ "Hide this note": "Masquer cette note",
+ "{repos} repos in {n} sectors · {m} not sorted yet": "{repos} dépôts dans {n} secteurs · {m} pas encore classés",
+ "{repos} repos in {n} sectors": "{repos} dépôts dans {n} secteurs",
+ "Sector heat · {SECTOR_COUNT} sectors": "Chaleur des secteurs · {SECTOR_COUNT} secteurs"
 }

@@ -3,5 +3,8 @@
   "in progress": "em andamento",
   "This page is machine-translated, so some words may be off.": "Esta página foi traduzida automaticamente, então algumas palavras podem não estar certas.",
   "Help us improve it": "Ajude-nos a melhorá-la",
-  "Hide this note": "Ocultar esta nota"
+  "Hide this note": "Ocultar esta nota",
+  "{repos} repos in {n} sectors · {m} not sorted yet": "{repos} repos em {n} setores · {m} ainda não classificados",
+  "{repos} repos in {n} sectors": "{repos} repos em {n} setores",
+  "Sector heat · {SECTOR_COUNT} sectors": "Calor por setor · {SECTOR_COUNT} setores"
 }

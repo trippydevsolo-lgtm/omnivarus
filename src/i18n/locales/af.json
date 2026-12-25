@@ -954,5 +954,8 @@
   "New standards · evidence": "Nuwe standaarde · bewyse",
   "In the queue": "In die tou",
   "Leaderboard pages": "Ranglysbladsye",
-  "This dossier could not load. Try again shortly.": "Hierdie dossier kon nie laai nie. Probeer binnekort weer."
+  "This dossier could not load. Try again shortly.": "Hierdie dossier kon nie laai nie. Probeer binnekort weer.",
+  "{repos} repos in {n} sectors · {m} not sorted yet": "{repos} repos in {n} sektore · {m} nog nie gesorteer nie",
+  "{repos} repos in {n} sectors": "{repos} repos in {n} sektore",
+  "Sector heat · {SECTOR_COUNT} sectors": "Sektorhitte · {SECTOR_COUNT} sektore"
 }
