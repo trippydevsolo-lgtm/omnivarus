@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-25",
+    title: msg("Counts written the way your language writes them"),
+    body: msg(
+      "Counts on the site used English digit grouping in every language. They now follow the language you picked: 1.204 in German and Portuguese, 1 204 in French and Russian, 12,04,567 in Hindi, and 1204 in Spanish, which only groups from 10.000. Digits stay 0 to 9 in every language, Arabic included, so every browser shows the same number. Years, Call numbers and decimals are left as they were. Follows arjunbattula17's issue #68. Nothing here changes a score, label or Call.",
+    ),
+  },
+  {
+    date: "2026-12-25",
     title: msg("Admin: a spotter for look-alike repo groups"),
     body: msg(
       "Fake download repos often come in batches: many brand-new accounts, each with one repo made the same week, near-identical star counts, a handful of commits and the same README title. A new admin page groups repos that share at least three of these signals so an admin can look at them together. It only reads: nothing there flags, hides or scores a repo, and any hide still goes through a reviewed change. Its first run found 11 listed repos from a group whose other 56 members were already hidden. Nothing here changes a score, label or Call.",

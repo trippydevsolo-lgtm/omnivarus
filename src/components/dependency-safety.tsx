@@ -5,7 +5,7 @@ import { NoEvidenceNote, Panel, StateBox, Tile, TileGrid } from "@/components/ki
 import type { DepCheck } from "@/lib/depsec";
 import { getDependencySafety } from "@/lib/depsec.functions";
 
-import { useT } from "@/i18n";
+import { useT, useNum } from "@/i18n";
 const ICON = { good: Check, partial: Minus, review: AlertTriangle, none: X, na: Minus } as const;
 
 function Row({ c }: { c: DepCheck }) {
@@ -35,6 +35,7 @@ function Row({ c }: { c: DepCheck }) {
 
 /** Dossier panel: OSV advisories and malicious packages, install scripts and lookalike names. */
 export function DependencySafetyPanel({ owner, name }: { owner: string; name: string }) {
+  const num = useNum();
   const tr = useT();
   const { data, isPending, refetch } = useQuery({
     queryKey: ["depsec", `${owner}/${name}`.toLowerCase()],
@@ -62,15 +63,15 @@ export function DependencySafetyPanel({ owner, name }: { owner: string; name: st
         <>
           {data.listed !== null ? (
             <TileGrid className="grid-cols-2">
-              <Tile label={tr("Dependencies listed")} value={data.listed.toLocaleString("en")} />
+              <Tile label={tr("Dependencies listed")} value={num(data.listed)} />
               <Tile
                 label={tr("Exact versions checked")}
-                value={data.checked.toLocaleString("en")}
+                value={num(data.checked)}
                 hint={
                   data.pinned > data.checked
                     ? tr("first {checked} of {pinned}", {
-                        checked: data.checked.toLocaleString("en"),
-                        pinned: data.pinned.toLocaleString("en"),
+                        checked: num(data.checked),
+                        pinned: num(data.pinned),
                       })
                     : undefined
                 }

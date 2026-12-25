@@ -6,7 +6,7 @@ import { Link } from "@tanstack/react-router";
 import { HIT_30D, HIT_7D, callOutcome, callProgress } from "@/lib/early";
 import { cn } from "@/lib/utils";
 
-import { useT } from "@/i18n";
+import { useT, useNum } from "@/i18n";
 
 export const DAY = 86_400_000;
 export const day = (iso: string | number) =>
@@ -38,6 +38,7 @@ export function Outcome({
   checkedAt?: string | null;
 }) {
   const tr = useT();
+  const num = useNum();
   const result = callOutcome(at, later, needed, checkedAt);
   if (result === "miss" && later === null) {
     return (
@@ -57,7 +58,7 @@ export function Outcome({
   return (
     <span className="inline-flex flex-wrap items-center justify-end gap-2">
       <span className="font-mono tabular-nums">
-        {stars(later)} <span className="text-muted-foreground">({growth(at, later)})</span>
+        {num(later)} <span className="text-muted-foreground">({growth(at, later)})</span>
       </span>
       <span
         className={cn(
@@ -93,7 +94,7 @@ export type CallRow = {
  */
 export const daysUntil = (t: number, now: number) =>
   Math.max(0, Math.floor(t / DAY) - Math.floor(now / DAY));
-/** Exact star count for receipts: a Call is graded on these numbers, so "1.9K" hides too much. */
+/** Exact star count, en-US (feeds and tests). Pages use useNum() so the count follows the page language. */
 export const stars = (n: number) => n.toLocaleString("en-US");
 
 /** One call as a receipt: what was stored at the call, how it's doing so far, and both grades. */
@@ -108,6 +109,7 @@ export function Receipt({
   standalone?: boolean;
 }) {
   const tr = useT();
+  const num = useNum();
   const calledAt = new Date(c.called_at).getTime();
   const due7 = calledAt + 7 * DAY;
   const graded7 =
@@ -148,12 +150,12 @@ export function Receipt({
       <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-border pt-4 text-sm">
         <div>
           <dt className="label-mono text-muted-foreground">{tr("Stars at call")}</dt>
-          <dd className="num mt-1 text-2xl">{stars(c.stars_at_call)}</dd>
+          <dd className="num mt-1 text-2xl">{num(c.stars_at_call)}</dd>
         </div>
         <div>
           <dt className="label-mono text-muted-foreground">{tr("Stars now")}</dt>
           <dd className="mt-1 flex items-baseline gap-2">
-            <span className="num text-2xl">{c.stars_now === null ? "—" : stars(c.stars_now)}</span>
+            <span className="num text-2xl">{c.stars_now === null ? "—" : num(c.stars_now)}</span>
             {c.stars_now !== null ? (
               <span className="font-mono text-xs text-muted-foreground">
                 {growth(c.stars_at_call, c.stars_now)}

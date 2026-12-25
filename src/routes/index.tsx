@@ -29,7 +29,7 @@ import { CALL_THRESHOLD, PARTS, WARMUP_DAYS, type PartKey } from "@/lib/early";
 import { SECTOR_NAMES } from "@/lib/sectors";
 import { formatCompact } from "@/lib/signals";
 
-import { msg, useT } from "@/i18n";
+import { msg, useT, useNum } from "@/i18n";
 const SECTOR_COUNT = SECTOR_NAMES.length;
 
 // The open-source section is near the foot of the page: its code loads only when it is near.
@@ -265,6 +265,7 @@ const OFFERS = [
 ] as const;
 
 function Index() {
+  const num = useNum();
   const tr = useT();
   const { data } = useSuspenseQuery({ ...overviewQuery, initialData: Route.useLoaderData() });
   const { overview, top, fresh, record } = data;
@@ -282,7 +283,7 @@ function Index() {
     const n = counts
       ? counts[label.toLowerCase() as "breakout" | "climbing" | "steady" | "cooling"]
       : undefined;
-    return n === undefined ? "—" : n.toLocaleString("en-US");
+    return n === undefined ? "—" : num(n);
   };
   const rankedSectors = [...SECTOR_NAMES].sort(
     (a, b) => (sectorMap.get(b)?.count ?? 0) - (sectorMap.get(a)?.count ?? 0),
@@ -404,11 +405,7 @@ function Index() {
               </Link>
             </p>
             <TileGrid className="mt-10 grid-cols-2 md:grid-cols-4 lg:grid-cols-2 2xl:grid-cols-4">
-              <Tile
-                label={tr("Repos on the radar")}
-                value={overview.repos.toLocaleString("en-US")}
-                pending={empty}
-              />
+              <Tile label={tr("Repos on the radar")} value={num(overview.repos)} pending={empty} />
               <Tile
                 label={tr("Stars monitored")}
                 value={formatCompact(overview.stars)}
@@ -473,7 +470,7 @@ function Index() {
         <ChapterHead id="what" />
         <Head label={tr("What is Omnivarus")} title={tr("A radar for open-source code")}>
           {tr("Omnivarus is a free website that watches")}{" "}
-          {overview.repos > 0 ? overview.repos.toLocaleString("en-US") : tr("thousands of")}{" "}
+          {overview.repos > 0 ? num(overview.repos) : tr("thousands of")}{" "}
           {tr(
             "public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, before they reach the trending lists. It is made for developers, investors and writers who want to know what is rising while it is still small.",
             { SECTOR_COUNT },
@@ -563,7 +560,7 @@ function Index() {
             <p className="mt-3 text-xs text-muted-foreground">
               {counts
                 ? tr("Counted across all {total} tracked repos, updated as readings come in.", {
-                    total: counts.total.toLocaleString("en-US"),
+                    total: num(counts.total),
                   })
                 : tr("Counted across every tracked repo, updated as readings come in.")}
             </p>
@@ -674,7 +671,7 @@ function Index() {
               <h2 className={H2}>{tr("Where it's moving")}</h2>
             </div>
             <p className="label-mono text-muted-foreground">
-              {overview.repos.toLocaleString("en-US")} {tr("repos tracked")}
+              {num(overview.repos)} {tr("repos tracked")}
             </p>
           </div>
           <p className={LEAD}>

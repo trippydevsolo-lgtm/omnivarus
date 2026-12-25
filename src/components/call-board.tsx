@@ -15,7 +15,7 @@ import { SECTOR_NAMES } from "@/lib/sectors";
 import { formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
-import { useT } from "@/i18n";
+import { useT, useNum } from "@/i18n";
 
 export type BoardSearch = {
   page: number;
@@ -90,6 +90,7 @@ export function CallBoard({
   /** Latest call date per repo name, so a called repo shows its call instead of a gap. */
   called: Map<string, string>;
 }) {
+  const num = useNum();
   const tr = useT();
   const searchId = useId();
   const top = useRef<HTMLDivElement>(null);
@@ -211,9 +212,9 @@ export function CallBoard({
               : total === 1
                 ? tr("1 repo matches")
                 : tr("{from}–{to} of {total} repos", {
-                    from: (offset + 1).toLocaleString("en-US"),
-                    to: Math.min(offset + size, total).toLocaleString("en-US"),
-                    total: total.toLocaleString("en-US"),
+                    from: num(offset + 1),
+                    to: num(Math.min(offset + size, total)),
+                    total: num(total),
                   })}
           {isFetching && !isPending ? <span> · {tr("updating")}</span> : null}
         </p>

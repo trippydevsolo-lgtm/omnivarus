@@ -37,7 +37,7 @@ import { SECTOR_NAMES } from "@/lib/sectors";
 import { classifySignal, formatCompact, fixed1 } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
-import { msg, useT, useTimeAgo } from "@/i18n";
+import { msg, useT, useTimeAgo, useNum } from "@/i18n";
 /** Rows per layout in the server HTML; the rest appear once the page is running. */
 const SSR_ROWS = 10;
 
@@ -175,6 +175,7 @@ const SORTED_CELL = "bg-signal/5";
 const ALL_SORT_LABELS: Record<string, string> = { ...SORT_LABELS, ...COMMUNITY_SORT_LABELS };
 
 function Screener() {
+  const num = useNum();
   const tr = useT();
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
@@ -546,8 +547,7 @@ function Screener() {
                   onClick={() => setDrawer(false)}
                   className="label-mono h-11 bg-signal px-5 font-bold text-primary-foreground"
                 >
-                  {tr("Show")} {data.total.toLocaleString("en-US")}{" "}
-                  {data.total === 1 ? "repo" : "repos"}
+                  {tr("Show")} {num(data.total)} {data.total === 1 ? "repo" : "repos"}
                 </button>
               </div>
             ) : null}
@@ -673,8 +673,7 @@ function Screener() {
         className="mt-2 flex scroll-mt-24 flex-wrap items-center justify-between gap-3"
       >
         <p className="label-mono text-muted-foreground" aria-live="polite">
-          {data.total.toLocaleString("en-US")}{" "}
-          {tr("matches · page {page} of {pages}", { page: data.page, pages })}
+          {num(data.total)} {tr("matches · page {page} of {pages}", { page: data.page, pages })}
           {activeFilters > 0 ? (
             <span className="md:hidden">
               {" "}

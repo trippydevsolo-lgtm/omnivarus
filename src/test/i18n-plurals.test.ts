@@ -64,7 +64,7 @@ describe("plural forms", () => {
     expect(translate(ru, "ru", "status.repos", { count: "1\u00a0201" })).toBe(
       "1\u00a0201 репозиторий",
     );
-    expect(translate(ru, "ru", "status.repos", { count: "3,004" })).toBe("3,004 репозитория");
+    expect(translate(ru, "ru", "status.repos", { count: "3,004" })).toBe("3\u00a0004 репозитория");
     expect(countOf("status.repos", { count: "١٬٢٠٤" })).toBe(1204);
     expect(countOf("{from}–{to} of {total} repos", { from: 1, to: 25, total: 31 })).toBe(31);
     expect(countOf("Plain text", { x: 3 })).toBeNull();
@@ -174,10 +174,14 @@ describe("en-US formatted counts in other languages (issue #68)", () => {
     );
   });
   it("shows the plural text, not the singular, for 1,204 in Portuguese and French", () => {
-    for (const tag of ["pt", "fr"] as const) {
+    for (const [tag, written] of [
+      ["pt", "1.204"],
+      ["fr", "1\u202f204"],
+    ] as const) {
       const msgs = withPlurals(locale(tag), read(tag));
+      // The count is also rewritten in the page language's own grouping.
       expect(translate(msgs, tag, "{count} forks so far", { count: "1,204" })).toBe(
-        read(tag)["{count} forks so far"]!["other"]!.replace("{count}", "1,204"),
+        read(tag)["{count} forks so far"]!["other"]!.replace("{count}", written),
       );
     }
   });

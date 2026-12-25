@@ -18,12 +18,12 @@ import {
 } from "@/lib/early";
 import { shareImage } from "@/lib/feeds";
 import { callsQuery } from "@/lib/radar.queries";
-import { DAY, Outcome, Receipt, day, stars, type CallRow } from "@/components/call-receipt";
+import { DAY, Outcome, Receipt, day, type CallRow } from "@/components/call-receipt";
 import { dueAt, judgedStars, pctGain, progress, topCalls } from "@/lib/called-list";
 import { formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
-import { msg, useT } from "@/i18n";
+import { msg, useT, useNum } from "@/i18n";
 // Links from before the split (board and finds were sections of this page) still land in the right place.
 const legacySearch = z.object({
   page: z.number().int().min(1).max(2000).optional().catch(undefined),
@@ -248,6 +248,7 @@ const HASH_TO_PAGE = {
 } as const;
 
 function Calls() {
+  const num = useNum();
   const tr = useT();
   const { data } = useSuspenseQuery({ ...callsQuery, initialData: Route.useLoaderData() });
   const calls = data.calls as CallRow[];
@@ -283,7 +284,7 @@ function Calls() {
               >
                 {calls.length === 1
                   ? tr("All calls")
-                  : tr("All {n} calls", { n: calls.length.toLocaleString("en-US") })}
+                  : tr("All {n} calls", { n: num(calls.length) })}
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
@@ -314,7 +315,7 @@ function Calls() {
             text={tr(
               "All {n} repos past warm-up, ranked by Early Signal, with how far each is from the line.",
               {
-                n: data.scored.toLocaleString("en-US"),
+                n: num(data.scored),
               },
             )}
           />
@@ -351,6 +352,7 @@ function Calls() {
 /** The 5 best calls so far by progress toward the same +10% 7-day target. */
 function TopCalls({ calls }: { calls: CallRow[] }) {
   const tr = useT();
+  const num = useNum();
   const top = topCalls(calls, 5);
   if (top.length === 0) return null;
   return (
@@ -406,7 +408,7 @@ function TopCalls({ calls }: { calls: CallRow[] }) {
               <div className="col-span-2 min-w-0 md:col-span-1">
                 <p className="flex items-baseline justify-between gap-3 font-mono text-sm tabular-nums">
                   <span>
-                    {stars(c.stars_at_call)} → {stars(judgedStars(c) ?? c.stars_at_call)} ⭐
+                    {num(c.stars_at_call)} → {num(judgedStars(c) ?? c.stars_at_call)} ⭐
                   </span>
                   <span className={cn(pct >= HIT_7D ? "text-signal" : "text-muted-foreground")}>
                     {pct >= 0 ? "+" : ""}

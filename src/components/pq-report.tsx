@@ -23,7 +23,7 @@ import {
   type ScanResult,
 } from "@/lib/pq";
 
-import { useT } from "@/i18n";
+import { useT, useNum } from "@/i18n";
 const gradeColour = (score: number | null) =>
   score === null
     ? "text-muted-foreground"
@@ -67,6 +67,7 @@ export function PqReport({
   result: ScanResult;
   scannedAt: string;
 }) {
+  const num = useNum();
   const tr = useT();
   const guide = migrationGuide(result);
   const classical = result.deps.crypto.filter((d) => d.kind !== "pqc");
@@ -138,7 +139,7 @@ export function PqReport({
               <Row
                 key={f.id}
                 label={tr(f.label)}
-                value={f.hits === 0 ? "Not found" : `${f.hits.toLocaleString("en-US")} files`}
+                value={f.hits === 0 ? "Not found" : `${num(f.hits)} files`}
                 tone={f.hits === 0 ? "muted" : isPqc ? "ok" : "bad"}
               />
             );
@@ -228,7 +229,7 @@ export function PqReport({
           </StateBox>
         ) : result.deps.crypto.length === 0 ? (
           <StateBox className="mt-4">
-            {tr("None of the")} {result.deps.total.toLocaleString("en-US")}{" "}
+            {tr("None of the")} {num(result.deps.total)}{" "}
             {tr("listed dependencies is a known crypto library.")}
           </StateBox>
         ) : (

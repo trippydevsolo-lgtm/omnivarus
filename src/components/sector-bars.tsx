@@ -1,3 +1,5 @@
+import { useI18n } from "@/i18n";
+import { formatNumber } from "@/i18n/number";
 // A plain bar chart of sectors: one row per sector, a bar for the chosen reading and the number
 // written beside it, so the chart reads the same to a screen reader as it does by eye.
 import { Link } from "@tanstack/react-router";
@@ -19,9 +21,9 @@ export function metricValue(s: SectorHeat, m: SectorMetric): number {
   return s.median;
 }
 
-export function metricText(s: SectorHeat, m: SectorMetric): string {
+export function metricText(s: SectorHeat, m: SectorMetric, tag = "en"): string {
   if (m === "rising") return `${risingShare(s)}%`;
-  if (m === "count") return s.count.toLocaleString("en-US");
+  if (m === "count") return formatNumber(s.count, tag);
   return s.median.toFixed(1);
 }
 
@@ -37,6 +39,7 @@ export function SectorBars({
   label: string;
   compact?: boolean;
 }) {
+  const { tag } = useI18n();
   const rows = [...heat].sort(
     (a, b) => metricValue(b, metric) - metricValue(a, metric) || a.sector.localeCompare(b.sector),
   );
@@ -68,7 +71,7 @@ export function SectorBars({
                   style={{ width: `${width}%` }}
                 />
               </span>
-              <span className="num text-right text-sm">{metricText(s, metric)}</span>
+              <span className="num text-right text-sm">{metricText(s, metric, tag)}</span>
             </Link>
           </li>
         );

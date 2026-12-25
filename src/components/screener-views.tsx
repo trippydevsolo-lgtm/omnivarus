@@ -5,7 +5,7 @@ import { Bookmark, Check, Download, Link2, X } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
-import { useT } from "@/i18n";
+import { useT, useNum } from "@/i18n";
 import { sameFilters, useSavedViews, viewName, type ScreenerFilters } from "@/lib/saved-views";
 import { CSV_MAX_ROWS, csvHref } from "@/lib/screener-csv";
 import { cn } from "@/lib/utils";
@@ -36,6 +36,7 @@ export function ScreenerViews({
   total: number;
   sortLabel: (key: string) => string;
 }) {
+  const num = useNum();
   const tr = useT();
   const { views, save, remove } = useSavedViews();
   const [copied, setCopied] = useState(false);
@@ -100,9 +101,9 @@ export function ScreenerViews({
             : capped
               ? tr("CSV holds the top {n} of {total}", {
                   n: CSV_MAX_ROWS,
-                  total: total.toLocaleString("en-US"),
+                  total: num(total),
                 })
-              : tr("CSV holds all {total}", { total: total.toLocaleString("en-US") })}
+              : tr("CSV holds all {total}", { total: num(total) })}
         </span>
       </div>
       {views.length > 0 ? (

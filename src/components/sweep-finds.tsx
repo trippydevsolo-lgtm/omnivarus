@@ -11,7 +11,7 @@ import { sweepFindsQuery } from "@/lib/radar.queries";
 import { formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
-import { useT } from "@/i18n";
+import { useT, useNum } from "@/i18n";
 
 const when = (iso: string) =>
   new Date(iso).toLocaleString("en-GB", {
@@ -47,6 +47,7 @@ export function SweepFinds({
   /** This page as the server read it, so the first render matches the HTML. */
   initial?: FindsPage | undefined;
 }) {
+  const num = useNum();
   const tr = useT();
   const { data, isPending, isFetching } = useQuery({
     ...sweepFindsQuery(page, oldest),
@@ -75,9 +76,9 @@ export function SweepFinds({
               : total === 1
                 ? tr("1 find")
                 : tr("{from}–{to} of {total} finds", {
-                    from: (offset + 1).toLocaleString("en-US"),
-                    to: Math.min(offset + size, total).toLocaleString("en-US"),
-                    total: total.toLocaleString("en-US"),
+                    from: num(offset + 1),
+                    to: num(Math.min(offset + size, total)),
+                    total: num(total),
                   })}
           {isFetching && !isPending ? ` · ${tr("updating")}` : ""}
         </p>

@@ -18,7 +18,7 @@ import { RECENT_SCANS_KEY, recentScansQuery, scanQuery } from "@/lib/pq.queries"
 import { Pager } from "@/components/pager";
 import { useSessionUser } from "@/lib/session";
 
-import { msg, useT } from "@/i18n";
+import { msg, useT, useNum } from "@/i18n";
 const REPO_RE = /^([A-Za-z0-9_.-]{1,100})\/([A-Za-z0-9_.-]{1,100})$/;
 const parseRepo = (value: string | undefined) => {
   const m = REPO_RE.exec(
@@ -97,6 +97,7 @@ const CHECKS = [
 ] as const;
 
 function ScannerPage() {
+  const num = useNum();
   const tr = useT();
   const { repo, reports } = Route.useSearch();
   const loaded = Route.useLoaderData();
@@ -345,7 +346,7 @@ function ScannerPage() {
       >
         <SectionLabel>
           {tr("Latest reports")}
-          {recentPage.total > 0 ? ` · ${recentPage.total.toLocaleString("en-US")} in all` : ""}
+          {recentPage.total > 0 ? ` · ${num(recentPage.total)} in all` : ""}
         </SectionLabel>
         {recent.length === 0 ? (
           <StateBox className="mt-4">{tr("No reports yet. Yours could be the first.")}</StateBox>
