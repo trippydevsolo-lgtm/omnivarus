@@ -122,8 +122,13 @@ describe("public API", () => {
     expect(r.momentum).toBeNull();
   });
   it("shows Early Signal after 7 days", () => {
-    const r = apiRepo(row({ early_days: 8 }), "https://omnivarus.dev");
+    const r = apiRepo(row({ early_days: 8, early_conf: 75 }), "https://omnivarus.dev");
     expect(r.early_signal).toMatchObject({ state: "ready", score: 80, direction: "rising" });
+  });
+  it("says insufficient_evidence when under half the formula has readings", () => {
+    // 8 days watched: 0.5 * 8/14 = 0.29, plus half of 30% coverage = 0.44.
+    const r = apiRepo(row({ early_days: 8, early_conf: 44 }), "https://omnivarus.dev");
+    expect(r.early_signal).toMatchObject({ state: "insufficient_evidence" });
   });
   it("clamps list parameters", () => {
     expect(parseListParams(new URLSearchParams("limit=500&sort=bad"))).toEqual({

@@ -10,6 +10,8 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowUpRight, Check, Copy, Minus, ShieldCheck, Swords } from "lucide-react";
 import { useEffect, useState } from "react";
+import { cn } from "@/lib/utils";
+import { readingStale } from "@/lib/freshness";
 import { toast } from "sonner";
 
 import { CommunitySignals, Discussion, repoRoom } from "@/components/community";
@@ -211,6 +213,10 @@ export function Dossier({
   const repo = data ?? initial;
   // "Now" is the last reading, so the page renders the same on the server and in the browser.
   const now = new Date(repo.fetched_at).getTime();
+  // The real clock, read after hydration so the server and browser render the same first frame.
+  const [clock, setClock] = useState(0);
+  useEffect(() => setClock(Date.now()), [repo.fetched_at]);
+  const stale = clock > 0 && readingStale(repo.fetched_at, clock);
   const ageDays = Math.max(
     1,
     Math.floor((now - new Date(repo.repo_created_at).getTime()) / 86_400_000),
@@ -461,9 +467,13 @@ export function Dossier({
               </span>
             ))}
           </div>
-          <p className="label-mono mt-4 text-muted-foreground">
+          <p className={cn("label-mono mt-4", stale ? "text-warn" : "text-muted-foreground")}>
             {tr("Last reading")} {stamp(repo.fetched_at)}{" "}
-            {tr("· kept on file if GitHub is unreachable")}
+            {stale
+              ? tr(
+                  "· older than usual: readings normally come hourly, so these numbers may be out of date",
+                )
+              : tr("· kept on file if GitHub is unreachable")}
           </p>
           <FoundLine repo={repo} />
           {repo.formerNames.length > 0 ? (
@@ -536,11 +546,17 @@ export function Dossier({
                     hint: `${glanceEarly.band} · confidence ${glanceEarly.confidence.toFixed(0)}`,
                     tone: glanceEarly.band === "Strong" ? ("signal" as const) : undefined,
                   }
-                : {
-                    value: "Warming",
-                    hint: tr("Day {day} of 7 of readings", { day: glanceEarly.day + 1 }),
-                    tone: "muted" as const,
-                  })}
+                : glanceEarly.state === "thin"
+                  ? {
+                      value: "—",
+                      hint: tr("Not enough evidence yet"),
+                      tone: "muted" as const,
+                    }
+                  : {
+                      value: "Warming",
+                      hint: tr("Day {day} of 7 of readings", { day: glanceEarly.day + 1 }),
+                      tone: "muted" as const,
+                    })}
             />
             <Glance
               owner={repo.owner}

@@ -74,13 +74,15 @@ export function apiRepo(
     early_signal:
       early.state === "warming"
         ? { state: "warming_up", day: early.day }
-        : {
-            state: "ready",
-            score: early.score,
-            confidence: early.confidence,
-            direction: early.direction,
-            band: early.band.toLowerCase(),
-          },
+        : early.state === "thin"
+          ? { state: "insufficient_evidence", coverage: round(early.coverage, 2) }
+          : {
+              state: "ready",
+              score: early.score,
+              confidence: early.confidence,
+              direction: early.direction,
+              band: early.band.toLowerCase(),
+            },
     qday: qday
       ? { score: qday.score, grade: pqGrade(qday.score), scanned_at: qday.scanned_at }
       : null,

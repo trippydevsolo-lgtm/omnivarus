@@ -50,6 +50,13 @@ export function EarlyPanel({
             { WARMUP_DAYS },
           )}
         </StateBox>
+      ) : view.state === "thin" ? (
+        <StateBox kind="warming">
+          {tr(
+            "Not enough evidence yet. Only {pct}% of the formula has readings for this repo, under the 50% minimum, so no score is shown.",
+            { pct: Math.round(view.coverage * 100) },
+          )}
+        </StateBox>
       ) : (
         <div
           className={cn(
@@ -97,7 +104,7 @@ export function EarlyPanel({
         </p>
       ) : null}
       <p className="label-mono mt-5 text-muted-foreground">
-        {view.state === "warming" ? tr("Evidence so far") : tr("What the score is made of")}
+        {view.state !== "ready" ? tr("Evidence so far") : tr("What the score is made of")}
       </p>
       <ul className="mt-2 divide-y divide-border border border-border">
         {PARTS.map((p) => {
