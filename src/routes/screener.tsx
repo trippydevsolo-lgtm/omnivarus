@@ -331,7 +331,7 @@ function Screener() {
             >
               {leader.full_name}
             </Link>
-            <p className="mt-2 line-clamp-2 max-w-2xl text-sm text-muted-foreground">
+            <p dir="auto" className="mt-2 line-clamp-2 max-w-2xl text-sm text-muted-foreground">
               {leader.description}
             </p>
           </div>
@@ -933,7 +933,10 @@ function Screener() {
                                 <EarlyChip repo={r} />
                               </span>
                               {r.description ? (
-                                <span className="mt-1.5 hidden truncate text-xs text-muted-foreground xl:block">
+                                <span
+                                  dir="auto"
+                                  className="mt-1.5 hidden truncate text-xs text-muted-foreground xl:block"
+                                >
                                   {r.description}
                                 </span>
                               ) : null}

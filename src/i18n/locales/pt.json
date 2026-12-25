@@ -35,6 +35,10 @@
   "backToTop": "Voltar ao topo",
   "lang.label": "Idioma",
   "lang.more": "Mais idiomas (Google)…",
+  "lang.inProgress": "em andamento",
+  "lang.mtNote": "Esta página foi traduzida automaticamente, então algumas palavras podem não estar certas.",
+  "lang.mtHelp": "Ajude-nos a melhorá-la",
+  "lang.hideNote": "Ocultar esta nota",
   "lang.moreNote": "Abre esta página traduzida pelo Google, no endereço do Google. O login e as atualizações ao vivo podem não funcionar por lá.",
   "footer.tagline": "A inteligência por trás do que vem a seguir. Antigo FirstBlip: mesmo site, mesmos dados, novo nome. Os dados dos repositórios vêm da API pública do GitHub. O Omnivarus é um projeto independente e não é afiliado nem endossado pelo GitHub. Sinais não são recomendações e varreduras não são auditorias de segurança.",
   "footer.explore": "Explorar",
@@ -70,6 +74,7 @@
   "footer.contact": "Contato",
   "footer.englishOfficial": "Traduzido automaticamente. As páginas em inglês são a versão oficial.",
   "footer.trustpilot": "Avalie-nos no Trustpilot",
+  "footer.trustpilotAria": "Avaliar o Omnivarus no Trustpilot (abre em nova aba)",
   "notice.label": "Cookies e privacidade",
   "notice.title": "Sem cookies de rastreamento por aqui.",
   "notice.short": "Apenas o necessário para o site funcionar.",
@@ -1056,7 +1061,7 @@
   "Click to open the dossier": "Clique para abrir o dossiê",
   "ours": "nosso",
   "Stars/day": "Estrelas/dia",
-  "Created": "Criada",
+  "Created": "Criado",
   "Watched by …": "Acompanhado por…",
   "{label}: {votes} in the last 7 days": "{label}: {votes} nos últimos 7 dias",
   "Community signals for {fullName}: view and vote": "Sinais comunitários para {fullName}: visão e voto",
@@ -2972,6 +2977,5 @@
   "Saved, not tracked by Omnivarus yet, so no momentum reading": "Salvo, não rastreado por Omnivarus ainda, então sem leitura momentânea",
   "Loading builders…": "Carregando construtores...",
   "Nobody followed yet. Tap Follow on any": "Ninguém seguiu ainda.",
-  "to keep them here.": "Para mantê-los aqui.",
-  "footer.trustpilotAria": "Avaliar o Omnivarus no Trustpilot (abre em nova aba)"
+  "to keep them here.": "Para mantê-los aqui."
 }

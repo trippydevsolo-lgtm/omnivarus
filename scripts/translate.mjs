@@ -179,6 +179,8 @@ async function run(code) {
   const file = new URL(`locales/${code}.json`, DIR);
   const current = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : {};
   const seen = sources[code] ?? {};
+  // A translation already in the file with no recorded hash was written by hand: keep it, record it.
+  for (const [k, v] of Object.entries(en)) if (k in current && !(k in seen)) seen[k] = hash(v);
   const todo = Object.fromEntries(
     Object.entries(en).filter(([k, v]) => !(k in current) || seen[k] !== hash(v)),
   );

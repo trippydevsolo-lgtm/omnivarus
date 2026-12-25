@@ -4,7 +4,7 @@ import { timeAgo } from "@/lib/signals";
 
 import { interpolate } from "./format";
 import { intlTag, type Locale } from "./locales";
-import { lookup, type Messages, type Text } from "./messages";
+import { countOf, lookup, pluralForm, type Messages, type Text } from "./messages";
 
 export type { MessageKey } from "./en";
 export { msg } from "./messages";
@@ -19,6 +19,30 @@ const I18nContext = createContext<I18n>({
   t: (key, vars) => interpolate(lookup({}, key), vars),
 });
 
+/** Looks a text up in the right plural form for its count, then fills its placeholders. */
+export function translate(
+  messages: Messages,
+  tag: string,
+  key: Text,
+  vars?: Record<string, string | number>,
+): string {
+  const n = countOf(key, vars);
+  const form = n === null ? undefined : pluralForm(tag, n);
+  const out = interpolate(lookup(messages, key, form), vars);
+  // Text with no right-to-left letters (English left untranslated) inside a right-to-left page: an invisible left-to-right mark after
+  // closing punctuation keeps "run." from showing as ".run".
+  if (
+    RTL_TAGS.has(tag.split("-")[0]!) &&
+    !/[\u0590-\u08ff]/.test(out) &&
+    /[^\p{L}\p{N}]$/u.test(out)
+  ) {
+    return `${out}\u200e`;
+  }
+  return out;
+}
+
+const RTL_TAGS = new Set(["ar", "he", "fa", "ur"]);
+
 export function I18nProvider({
   locale,
   messages,
@@ -28,11 +52,12 @@ export function I18nProvider({
   messages: Messages;
   children: ReactNode;
 }) {
+  const tag = intlTag(locale);
   const t = useCallback<Translate>(
-    (key, vars) => interpolate(lookup(messages, key), vars),
-    [messages],
+    (key, vars) => translate(messages, tag, key, vars),
+    [messages, tag],
   );
-  const value = useMemo(() => ({ locale, tag: intlTag(locale), t }), [locale, t]);
+  const value = useMemo(() => ({ locale, tag, t }), [locale, tag, t]);
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
 

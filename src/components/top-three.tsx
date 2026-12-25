@@ -65,7 +65,10 @@ function TopCard({ repo, rank }: { repo: RepoLike; rank: number }) {
           <span className="break-all font-bold">{repo.name}</span>
         </Link>
       </h3>
-      <p className="mx-auto mt-1.5 line-clamp-2 min-h-10 max-w-xs text-sm text-muted-foreground">
+      <p
+        dir="auto"
+        className="mx-auto mt-1.5 line-clamp-2 min-h-10 max-w-xs text-sm text-muted-foreground"
+      >
         {repo.description ?? tr("No description given.")}
       </p>
       <div className="mt-3 flex justify-center">

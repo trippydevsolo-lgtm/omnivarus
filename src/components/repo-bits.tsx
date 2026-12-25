@@ -241,7 +241,7 @@ export function RepoHover({ repo, children }: { repo: RepoLike; children: React.
           $ peek {repo.owner}/{repo.name}
         </p>
         <div className="px-4 py-3">
-          <p className="line-clamp-3 text-sm text-foreground/85">
+          <p dir="auto" className="line-clamp-3 text-sm text-foreground/85">
             {repo.description ?? tr("No description on GitHub.")}
           </p>
           <dl className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 font-mono text-xs">
@@ -420,7 +420,9 @@ export function RepoCard({
         </span>
       </div>
       {description && repo.description ? (
-        <p className="mt-3 line-clamp-2 text-sm text-muted-foreground">{repo.description}</p>
+        <p dir="auto" className="mt-3 line-clamp-2 text-sm text-muted-foreground">
+          {repo.description}
+        </p>
       ) : null}
       {footer ? <div className="mt-3">{footer}</div> : null}
       <div className="mt-auto pt-3" />

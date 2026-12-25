@@ -5,6 +5,15 @@ export type ChangeEntry = { date: string; title: string; body: string };
 
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
+    date: "2026-12-25",
+    title: msg(
+      "Translations: hand-checked words kept, plural forms and a machine-translation note",
+    ),
+    body: msg(
+      'Thanks to a review by arjunbattula17 on GitHub. An earlier translation run had replaced a few hand-checked words, such as "Created" and "Stars/day" in eight languages; they are back, and the translation scripts now never replace a translation they did not write. Common counts such as repos, stars, days and posts now use each language\'s own plural forms in Russian, Arabic, French, Spanish, Portuguese, German and Hindi, so Russian reads 1 день, 3 дня, 5 дней. In any language other than English a one-line note says the page is machine-translated, with a link to suggest a better wording; it can be hidden. Afrikaans is marked in progress in the language menu. Arabic was checked on 14 pages on phone and desktop: nothing spills off the screen, repo descriptions in English now keep their own direction, and English text left untranslated keeps its full stop at the end. Nothing here changes a score, label or Call.',
+    ),
+  },
+  {
     date: "2026-12-24",
     title: msg("Wording and alignment check: tidier sentences and even buttons"),
     body: msg(
