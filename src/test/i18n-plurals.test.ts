@@ -133,3 +133,24 @@ describe("English fallback on right-to-left pages", () => {
     expect(translate({}, "de", "Untranslated text." as never)).toBe("Untranslated text.");
   });
 });
+
+describe("formatted counts pick the right plural form", () => {
+  it("reads each language's own digit grouping, not its group mark as a decimal", () => {
+    expect(countOf("status.repos", { count: "1.204" }, "pt")).toBe(1204);
+    expect(countOf("status.repos", { count: "1.000" }, "de")).toBe(1000);
+    expect(countOf("status.repos", { count: "1,204" }, "en")).toBe(1204);
+    expect(countOf("status.repos", { count: "1\u202f204" }, "fr")).toBe(1204);
+    expect(countOf("status.repos", { count: (2381).toLocaleString("ru") }, "ru")).toBe(2381);
+    expect(countOf("status.repos", { count: "1,5" }, "de")).toBe(1.5);
+  });
+  it("uses the plural for 1,000 and up in Portuguese and German", () => {
+    for (const tag of ["pt", "de"] as const) {
+      for (const n of [1000, 1204, 1999]) {
+        const raw = translate({}, tag, "status.repos", { count: n });
+        expect(countOf("status.repos", { count: n.toLocaleString(tag) }, tag)).toBe(n);
+        expect(pluralForm(tag, n)).toBe("other");
+        expect(raw).toBeTruthy();
+      }
+    }
+  });
+});
