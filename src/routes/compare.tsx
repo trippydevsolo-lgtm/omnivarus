@@ -612,7 +612,14 @@ function Compare() {
             ["Momentum", fixed1(d.repo.momentum)],
             ["Stars", formatCompact(d.repo.stars)],
             ["24h", formatVelocity(d.repo.v24h, d.repo.v24h_measured)],
-            ["Early Signal", d.early.state === "ready" ? String(d.early.score) : "Warming up"],
+            [
+              "Early Signal",
+              d.early.state === "ready"
+                ? String(d.early.score)
+                : d.early.state === "thin"
+                  ? "Not enough evidence"
+                  : "Warming up",
+            ],
           ],
         })),
         verdictList.map(([title, verdict]) => `${title}: ${tr(verdict.text)}`),

@@ -155,7 +155,7 @@ const DIRECTION = {
 export function EarlyChip({ repo, className }: { repo: RepoLike; className?: string }) {
   const tr = useT();
   const view = earlyView(repo);
-  if (view.state === "warming") return null;
+  if (view.state !== "ready") return null;
   const d = DIRECTION[view.direction];
   return (
     <span

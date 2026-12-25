@@ -8,6 +8,8 @@ export const CALL_THRESHOLD = 70;
 export const CALL_MIN_CONFIDENCE = 60;
 /** Scores stay "warming up" until a repo has this many days of readings. */
 export const WARMUP_DAYS = 7;
+/** Below this share of the formula with readings, no number is shown: a score built on one or two signals reads as more certain than it is. */
+export const MIN_COVERAGE = 0.5;
 /** A call counts as a hit when stars grew at least this much after it. */
 export const HIT_7D = 0.1;
 export const HIT_30D = 0.25;
@@ -221,6 +223,7 @@ export function computeEarly(i: EarlyInput): EarlyResult {
 
 export type EarlyView =
   | { state: "warming"; day: number }
+  | { state: "thin"; coverage: number }
   | {
       state: "ready";
       score: number;
@@ -229,7 +232,15 @@ export type EarlyView =
       band: "Strong" | "Building" | "Quiet";
     };
 
-/** What a page may show. The score stays hidden until the repo has 7 days of readings. */
+/** Share of the formula with readings, worked back from the stored confidence (half days watched, half coverage). */
+export function coverageOf(conf: number, days: number): number {
+  return Math.max(0, Math.min(1, 2 * (conf / 100 - 0.5 * Math.min(days / 14, 1))));
+}
+
+/**
+ * What a page may show. The score stays hidden until the repo has 7 days of readings, and while less
+ * than half of the formula has readings (MIN_COVERAGE). Display only: stored scores and Calls are unchanged.
+ */
 export function earlyView(r: {
   early_score: number | null;
   early_prev: number | null;
@@ -238,6 +249,11 @@ export function earlyView(r: {
 }): EarlyView {
   if (r.early_score === null || r.early_days < WARMUP_DAYS)
     return { state: "warming", day: Math.min(WARMUP_DAYS - 1, Math.floor(r.early_days)) };
+  if (r.early_conf !== null) {
+    const coverage = coverageOf(r.early_conf, r.early_days);
+    // Rounding in the stored confidence can put an exact 50% a hair under; allow for it.
+    if (coverage < MIN_COVERAGE - 0.015) return { state: "thin", coverage };
+  }
   const delta = r.early_prev === null ? null : r.early_score - r.early_prev;
   return {
     state: "ready",

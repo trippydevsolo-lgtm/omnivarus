@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-25",
+    title: msg("No Early Signal number on thin evidence, and a warning on old readings"),
+    body: msg(
+      'Early Signal is taken over the signals that have evidence, so a repo with only one or two of them could show a score that looks more certain than it is. Now, while less than half of the formula has evidence, the repo reads "Not enough evidence yet" instead of a number, and the API says insufficient_evidence. No repo is under that line today; it is a guard. A dossier whose last reading is more than three hours old now says so in amber, since readings normally come hourly. The API docs now say that a single adult repo is still returned, with adult: true. Display only: stored scores, labels and Calls are unchanged.',
+    ),
+  },
+  {
+    date: "2026-12-25",
     title: msg("Counts written the way your language writes them"),
     body: msg(
       "Counts on the site used English digit grouping in every language. They now follow the language you picked: 1.204 in German and Portuguese, 1 204 in French and Russian, 12,04,567 in Hindi, and 1204 in Spanish, which only groups from 10.000. Digits stay 0 to 9 in every language, Arabic included, so every browser shows the same number. Years, Call numbers and decimals are left as they were. Follows arjunbattula17's issue #68. Nothing here changes a score, label or Call.",
