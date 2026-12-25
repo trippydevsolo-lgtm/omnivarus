@@ -1940,7 +1940,7 @@
   "Early Signal {score} of 100": "Early Signal {score} de 100",
   "Early Signal warming up: {day} of {total} days read": "Early Signal esquentando: {day} de {total} dias lidos",
   "Code last pushed {when}": "Código último pressionado {when}",
-  "{count} forks so far": "{count} garfos até agora",
+  "{count} forks so far": "{count} forks até agora",
   "Pinned": "Pined",
   "No Dockerfile outside tests and examples.": "Nenhum arquivo Docker fora testes e exemplos.",
   "Base images pinned": "Imagens de base presas",

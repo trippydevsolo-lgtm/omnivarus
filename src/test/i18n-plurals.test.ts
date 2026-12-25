@@ -154,3 +154,31 @@ describe("formatted counts pick the right plural form", () => {
     }
   });
 });
+
+describe("en-US formatted counts in other languages (issue #68)", () => {
+  it('reads "1,204" and "1,000" as whole numbers in pt, fr, ru, de and es', () => {
+    for (const tag of ["pt", "fr", "ru", "de", "es"] as const) {
+      expect(countOf("{count} forks so far", { count: "1,204" }, tag)).toBe(1204);
+      expect(countOf("{count} forks so far", { count: "1,000" }, tag)).toBe(1000);
+      expect(countOf("{count} forks so far", { count: "12,000" }, tag)).toBe(12000);
+    }
+  });
+  it("picks the plural form for those counts", () => {
+    for (const tag of ["pt", "fr", "de", "es"] as const) {
+      expect(pluralForm(tag, countOf("{count} forks so far", { count: "1,204" }, tag)!)).toBe(
+        "other",
+      );
+    }
+    expect(pluralForm("ru", countOf("{count} forks so far", { count: "1,000" }, "ru")!)).toBe(
+      "many",
+    );
+  });
+  it("shows the plural text, not the singular, for 1,204 in Portuguese and French", () => {
+    for (const tag of ["pt", "fr"] as const) {
+      const msgs = withPlurals(locale(tag), read(tag));
+      expect(translate(msgs, tag, "{count} forks so far", { count: "1,204" })).toBe(
+        read(tag)["{count} forks so far"]!["other"]!.replace("{count}", "1,204"),
+      );
+    }
+  });
+});

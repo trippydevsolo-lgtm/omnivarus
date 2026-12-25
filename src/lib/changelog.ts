@@ -13,6 +13,13 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
   },
   {
     date: "2026-12-25",
+    title: msg("Plural fix for counts like 1,204 in other languages"),
+    body: msg(
+      'Since the previous plural fix, counts written like "1,204" were read as 1.204 in Portuguese, French, Russian, German and Spanish, so texts such as "1,204 forks so far" used the singular. Counts written in whole groups are now always read as whole numbers, with tests for these languages. The forks text was also mistranslated in several languages (as cutlery forks) and is corrected. Thanks to arjunbattula17 for issue #68.',
+    ),
+  },
+  {
+    date: "2026-12-25",
     title: msg("Status bar says Hourly instead of Live"),
     body: msg(
       'The status bar said Live right next to "Refreshed 36m ago", which read as a contradiction. Repo data refreshes about once an hour, so the bar now says Hourly. Pages still update on their own when a refresh lands. Thanks to Eric Hans for the feedback.',

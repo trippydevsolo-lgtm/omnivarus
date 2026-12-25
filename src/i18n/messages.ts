@@ -83,14 +83,13 @@ export function countOf(
       .replace(/[\u06f0-\u06f9]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
       .replace(/\u066c/g, ",")
       .replace(/\u066b/g, ".");
-    // Grouped in this language's own way: "1,204" in English, "1.204" in Portuguese and German,
-    // "1 204" in French. A lone mark that is this language's decimal mark ("1,204" in German)
-    // stays a decimal.
-    const { group, decimal } = separators(tag);
+    // Whole-number groups count as whole numbers in every language: "1,204" (formatted en-US
+    // on many pages), "1.204" (Portuguese, German) and "1 204" (French) are all 1204. These
+    // values are counts, so a mark followed by exactly three digits is never a decimal here.
+    // Anything else ("1,5" in German) is read with the language's decimal mark.
+    const { decimal } = separators(tag);
     const grouped = /^-?\d{1,3}([,.'\u00a0\u202f\u2019 ]\d{3})+$/.test(w);
-    const lone = w.replace(/[^,.'\u00a0\u202f\u2019 ]/g, "");
-    const isDecimal = grouped && lone.length === 1 && lone === decimal && decimal !== group;
-    const s = grouped && !isDecimal ? w.replace(/[^\d-]/g, "") : w.replace(decimal, ".");
+    const s = grouped ? w.replace(/[^\d-]/g, "") : w.replace(decimal, ".");
     return /^-?\d+(\.\d+)?$/.test(s) ? Number(s) : null;
   };
   // Keyed texts ("status.repos") are read through their English template.

@@ -2212,7 +2212,7 @@
   "About {count} stars a day over its lifetime (24-hour growth still warming up)": "इसके बारे में {count} अपने जीवनकाल में एक दिन के सितारे (24 घंटे की वृद्धि अभी भी वार्मिंग)",
   "Early Signal {score} of 100": "Early Signal {score} 100",
   "Code last pushed {when}": "कोड पिछले धक्का {when}",
-  "{count} forks so far": "{count} Fork fork",
+  "{count} forks so far": "अब तक {count} फ़ोर्क",
   "Pinned": "पिंड",
   "No Dockerfile outside tests and examples.": "कोई डोकरफ़ाइल परीक्षण और उदाहरण नहीं।",
   "Base images pinned": "बेस छवियों pinned",
