@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-25",
+    title: msg("Status bar says Hourly instead of Live"),
+    body: msg(
+      'The status bar said Live right next to "Refreshed 36m ago", which read as a contradiction. Repo data refreshes about once an hour, so the bar now says Hourly. Pages still update on their own when a refresh lands. Thanks to Eric Hans for the feedback.',
+    ),
+  },
+  {
+    date: "2026-12-25",
     title: msg("Sectors page counts repos not sorted yet"),
     body: msg(
       "The Sectors page counted only repos placed in one of the 25 named sectors, so it showed fewer repos than Omnivarus lists. It now says how many repos are in the 25 sectors and how many are not sorted into a sector yet, with a link to see those in the Screener. No repo moved sector, and nothing here changes a score, label or Call.",

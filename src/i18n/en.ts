@@ -24,7 +24,7 @@ export const en = {
   "status.refreshing": "Refreshing",
   "status.stored": "Stored data",
   "status.justNow": "Updated just now",
-  "status.live": "Live",
+  "status.live": "Hourly",
   "status.connected": ", connected for live updates",
   "status.paused": ", live updates paused",
   "status.repos": "{count} repos",

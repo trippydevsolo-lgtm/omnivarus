@@ -18,7 +18,7 @@
   "status.refreshing": "새로고침 중",
   "status.stored": "저장된 데이터",
   "status.justNow": "방금 업데이트됨",
-  "status.live": "실시간",
+  "status.live": "매시간",
   "status.connected": ", 실시간 업데이트 연결됨",
   "status.paused": ", 실시간 업데이트 일시 중지됨",
   "status.repos": "저장소 {count}개",

@@ -18,7 +18,7 @@
   "status.refreshing": "更新中",
   "status.stored": "保存データ",
   "status.justNow": "たった今更新",
-  "status.live": "ライブ",
+  "status.live": "1時間ごと",
   "status.connected": "、ライブ更新に接続中",
   "status.paused": "、ライブ更新を一時停止中",
   "status.repos": "{count} 件のリポジトリ",
