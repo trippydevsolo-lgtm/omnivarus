@@ -26,7 +26,7 @@ export function translate(
   key: Text,
   vars?: Record<string, string | number>,
 ): string {
-  const n = countOf(key, vars);
+  const n = countOf(key, vars, tag);
   const form = n === null ? undefined : pluralForm(tag, n);
   const out = interpolate(lookup(messages, key, form), vars);
   // Text with no right-to-left letters (English left untranslated) inside a right-to-left page: an invisible left-to-right mark after

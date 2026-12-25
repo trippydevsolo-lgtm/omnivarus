@@ -175,7 +175,7 @@
   "Call board pages, top": "Call board pages, top",
   "The board could not load just now. Try again in a minute.": "اللوحة لا تستطيع أن تحمل الآن حاول مرة أخرى بعد دقيقة",
   "Nothing on the board matches. Try another sector or clear the search.": "لا شيء على اللوحة يتطابق جرب قطاعاً آخر أو قم بتخليص البحث",
-  "Warming up — scores appear once repos have 7 days of readings.": "التنبيه - تظهر العلامات مرة واحدة للعرض لديها 7 أيام من القراءات.",
+  "Warming up — scores appear once repos have 7 days of readings.": "التنبيه - تظهر النتائج مرة واحدة للعرض لديها 7 أيام من القراءات.",
   "Score": "النقاط",
   "Early Signal {v} of 100, line at {line}": "Early Signal {v} of 100, line at {line}",
   "Confidence {v}%": "الثقة {v}%",

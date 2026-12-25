@@ -42,6 +42,20 @@ export async function loadMessages(locale: Locale): Promise<Messages> {
 }
 
 const rules = new Map<string, Intl.PluralRules>();
+const seps = new Map<string, { group: string; decimal: string }>();
+/** A language's digit-group and decimal marks, such as "." and "," in German. */
+function separators(tag: string): { group: string; decimal: string } {
+  let v = seps.get(tag);
+  if (!v) {
+    const parts = new Intl.NumberFormat(tag).formatToParts(12345.6);
+    v = {
+      group: parts.find((p) => p.type === "group")?.value ?? ",",
+      decimal: parts.find((p) => p.type === "decimal")?.value ?? ".",
+    };
+    seps.set(tag, v);
+  }
+  return v;
+}
 /** The CLDR plural form of a number in a language: "one", "few", "many"... */
 export function pluralForm(tag: string, n: number): Intl.LDMLPluralRule {
   let r = rules.get(tag);
@@ -53,7 +67,11 @@ export function pluralForm(tag: string, n: number): Intl.LDMLPluralRule {
  * The number a text's noun agrees with: {count} or {n} when the text has one, else the last number
  * placeholder ("{from}–{to} of {total} repos" agrees with total). Null when the text counts nothing.
  */
-export function countOf(key: string, vars?: Record<string, string | number>): number | null {
+export function countOf(
+  key: string,
+  vars?: Record<string, string | number>,
+  tag = "en",
+): number | null {
   if (!vars) return null;
   // Numbers arrive raw (12) or already formatted ("1,204", "1 204"): both count.
   const num = (v: unknown): number | null => {
@@ -65,7 +83,14 @@ export function countOf(key: string, vars?: Record<string, string | number>): nu
       .replace(/[\u06f0-\u06f9]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
       .replace(/\u066c/g, ",")
       .replace(/\u066b/g, ".");
-    const s = /^-?\d{1,3}([,\u00a0\u202f ]\d{3})+$/.test(w) ? w.replace(/[^\d-]/g, "") : w;
+    // Grouped in this language's own way: "1,204" in English, "1.204" in Portuguese and German,
+    // "1 204" in French. A lone mark that is this language's decimal mark ("1,204" in German)
+    // stays a decimal.
+    const { group, decimal } = separators(tag);
+    const grouped = /^-?\d{1,3}([,.'\u00a0\u202f\u2019 ]\d{3})+$/.test(w);
+    const lone = w.replace(/[^,.'\u00a0\u202f\u2019 ]/g, "");
+    const isDecimal = grouped && lone.length === 1 && lone === decimal && decimal !== group;
+    const s = grouped && !isDecimal ? w.replace(/[^\d-]/g, "") : w.replace(decimal, ".");
     return /^-?\d+(\.\d+)?$/.test(s) ? Number(s) : null;
   };
   // Keyed texts ("status.repos") are read through their English template.

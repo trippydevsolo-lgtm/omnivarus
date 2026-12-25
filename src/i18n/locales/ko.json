@@ -181,7 +181,7 @@
   "Early Signal {v} of 100, line at {line}": "Early Signal {v} 100, 선 {line}",
   "Confidence {v}%": "분노 {v} %",
   "Confidence {v}%, line at {line}%": "신뢰 {v}%, 에서 선 {line}%",
-  "Repos past warm-up ranked by Early Signal, with how far each is from a call": "Early Signal에 의해 평가 된 과거의 따뜻한 업, 얼마나 멀리 각 통화에서",
+  "Repos past warm-up ranked by Early Signal, with how far each is from a call": "Early Signal에 의해 평가 된 과거의 온난화, 얼마나 멀리 각 통화에서",
   "Repository": "저장소",
   "Early Signal · line {n}": "Early Signal · 선 {n}",
   "Confidence · line {n}%": "신뢰 · 선 {n} %",

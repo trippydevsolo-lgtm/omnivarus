@@ -17,7 +17,6 @@ const PAGES = [
   "/calls/method",
   "/compare",
   "/authors",
-  "/followers",
   "/graph",
   "/scanner",
   "/qday",
