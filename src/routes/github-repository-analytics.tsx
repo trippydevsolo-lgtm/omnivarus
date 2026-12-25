@@ -45,7 +45,7 @@ const SECTIONS: { heading: string; body: ReactNode[] }[] = [
       "Velocity compares today's star count with the most recent reading taken at least that long ago, as a percentage. A 24-hour figure therefore needs a reading that is at least a day old.",
       <Rich
         text={msg(
-          'Until such a reading exists, the window is not measured. A ≈ prefix marks an estimate from the repository\'s lifetime star rate; it is not observed growth and the measured value replaces it automatically. A value still building reads "warming up", never 0. See <0>Velocity</0> and <1>Warming up and ≈ estimates</1> .',
+          'Until such a reading exists, the window is not measured. A ≈ prefix marks an estimate from the repository\'s lifetime star rate; it is not observed growth and the measured value replaces it automatically. A value still building reads "warming up", never 0. See <0>Velocity</0> and <1>Warming up and ≈ estimates</1>.',
         )}
         parts={[
           <Link {...docsTo("velocity")} className={A} />,
@@ -60,7 +60,7 @@ const SECTIONS: { heading: string; body: ReactNode[] }[] = [
       "Momentum blends the three windows and weights the short ones most, so acceleration shows early: 3 × the 1-hour velocity, plus 1.5 × the 24-hour velocity, plus 0.5 × the 7-day velocity. It is not a percentage.",
       <Rich
         text={msg(
-          "Labels follow fixed rules. Breakout needs the measured windows alone to add up to 25 or more; estimates count for nothing there. Climbing is momentum of 5 or more, Steady is below 5, and Cooling is a measured 24-hour window in which stars went down. See <0>Signal labels</0> .",
+          "Labels follow fixed rules. Breakout needs the measured windows alone to add up to 25 or more; estimates count for nothing there. Climbing is momentum of 5 or more, Steady is below 5, and Cooling is a measured 24-hour window in which stars went down. See <0>Signal labels</0>.",
         )}
         parts={[<Link {...docsTo("labels")} className={A} />]}
       />,
@@ -90,7 +90,7 @@ const SECTIONS: { heading: string; body: ReactNode[] }[] = [
       "The catalogue is a broad discovery set, not every repository on GitHub; any other public repository is fetched when you open or compare it. Only public repositories are tracked.",
       <Rich
         text={msg(
-          "Signals are statistical readings, not advice, and the security panels and scans are first-pass readings, not security audits. See <0>Limitations</0> and the <1>Disclaimer</1> .",
+          "Signals are statistical readings, not advice, and the security panels and scans are first-pass readings, not security audits. See <0>Limitations</0> and the <1>Disclaimer</1>.",
         )}
         parts={[
           <Link {...docsTo("limitations")} className={A} />,

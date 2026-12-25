@@ -441,7 +441,7 @@ export function ChangelogPage({
         <p className="mt-8 max-w-3xl leading-relaxed text-muted-foreground">
           <Rich
             text={msg(
-              "Changes to scoring, labels, thresholds, filters and data sources. The current rules are on the <0>Method page</0> .",
+              "Changes to scoring, labels, thresholds, filters and data sources. The current rules are on the <0>Method page</0>.",
             )}
             parts={[<Link to="/docs" className={A} />]}
           />

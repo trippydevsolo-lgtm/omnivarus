@@ -105,7 +105,7 @@ function Terms() {
           body: [
             <Rich
               text={msg(
-                "These terms can change as the site grows. The date at the top shows the latest version. See also the <0>Privacy policy</0> and the <1>Cookie policy</1> .",
+                "These terms can change as the site grows. The date at the top shows the latest version. See also the <0>Privacy policy</0> and the <1>Cookie policy</1>.",
               )}
               parts={[<Link to="/privacy" className={A} />, <Link to="/cookies" className={A} />]}
             />,
