@@ -37,7 +37,7 @@ import { guessSector } from "./sectors";
 import { guardFlags, isListFlag, lureFlag, type GuardFlag } from "./guard";
 import { saveFlags } from "./radar.server";
 import { READING_PARTS_COUNT } from "./job-constants";
-import { budgeted, stepsFor, unfinished } from "./job-plan";
+import { budgeted, staleFirst, stepsFor, unfinished } from "./job-plan";
 
 const TICK_URL = "https://omnivarus.dev/api/public/jobs/tick";
 
@@ -647,6 +647,11 @@ export async function guardSweep(): Promise<number | null> {
   return changed;
 }
 
+/** Scores saved per store_early call. */
+export const EARLY_BATCH = 250;
+/** No new batch starts after this, counted from the step's start, so it ends inside the host's limit. */
+export const EARLY_BUDGET_MS = 7000;
+
 /** Recomputes every repo's Early Signal, logs new calls and fills in 7- and 30-day outcomes. */
 export async function recompute(): Promise<{ updated: number; calls: number } | null> {
   await warnIfUnfinished("early");
@@ -656,8 +661,14 @@ export async function recompute(): Promise<{ updated: number; calls: number } | 
   const { data, error } = await db.rpc("early_inputs");
   if (error) {
     console.error("Early Signal inputs failed", error.message);
+    reportError(new Error(`Early Signal inputs failed: ${error.message}`), {
+      runtime: "server",
+      url: TICK_URL,
+      where: "job:early",
+    });
     return null;
   }
+  const inputsMs = Date.now() - startedMs;
   const now = Date.now();
   // Flagged repos get no score and can never be logged as a call.
   const { data: flaggedRows } = await db.from("repos").select("id").eq("flagged", true).limit(5000);
@@ -694,17 +705,55 @@ export async function recompute(): Promise<{ updated: number; calls: number } | 
       parts: { p: e.parts, f: e.facts },
     };
   });
-  const stored = await db.rpc("store_early", {
-    payload: payload as unknown as Json,
-    threshold: CALL_THRESHOLD,
-    min_conf: CALL_MIN_CONFIDENCE,
-  });
-  if (stored.error) {
-    console.error("Early Signal store failed", stored.error.message);
-    return null;
+  const scoredAt = new Map<number, number>();
+  for (let from = 0; ; from += 1000) {
+    const { data: page } = await db
+      .from("repos")
+      .select("id, early_at")
+      .not("early_at", "is", null)
+      .order("id")
+      .range(from, from + 999);
+    for (const r of page ?? []) scoredAt.set(r.id, Date.parse(r.early_at!));
+    if (!page || page.length < 1000) break;
   }
+  const scoredMs = Date.now() - startedMs;
+  const parts = batches(staleFirst(payload, scoredAt), EARLY_BATCH);
+  const totals = { updated: 0, calls: 0 };
+  let failed = false;
+  const saved = await budgeted(
+    parts,
+    1,
+    Math.max(0, EARLY_BUDGET_MS - (Date.now() - startedMs)),
+    async (batch) => {
+      if (failed) return false;
+      const stored = await db.rpc("store_early", {
+        payload: batch as unknown as Json,
+        threshold: CALL_THRESHOLD,
+        min_conf: CALL_MIN_CONFIDENCE,
+      });
+      if (stored.error) {
+        console.error("Early Signal store failed", stored.error.message);
+        reportError(new Error(`Early Signal store failed: ${stored.error.message}`), {
+          runtime: "server",
+          url: TICK_URL,
+          where: "job:early",
+        });
+        failed = true;
+        return false;
+      }
+      const got = stored.data as unknown as { updated: number; calls: number };
+      totals.updated += got.updated ?? 0;
+      totals.calls += got.calls ?? 0;
+      return true;
+    },
+  );
+  const done = saved.filter(Boolean).length;
+  console.log(
+    `[job] early inputs ${inputsMs}ms, scored ${scoredMs}ms, stored ${done}/${parts.length} batches of ${EARLY_BATCH} by ${Date.now() - startedMs}ms`,
+  );
+  if (done < parts.length) return null;
   await finished("early", startedMs);
-  return stored.data as unknown as { updated: number; calls: number };
+  return totals;
 }
 
 /** Everything after a sector sweep. Each step holds its own lease, so calling this often is safe. */

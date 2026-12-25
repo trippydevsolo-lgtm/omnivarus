@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-25",
+    title: msg("Early Signal scoring saves in smaller steps"),
+    body: msg(
+      "Early Signal scoring was still being cut off before it could save its results. Scores are now saved in small batches, the repos scored longest ago first, and a run that runs short of time stops cleanly and carries on from there next hour. A failed save is now reported. How repos are scored is unchanged.",
+    ),
+  },
+  {
+    date: "2026-12-25",
     title: msg("Clearer shared links and home feed"),
     body: msg(
       'A shared omnivarus.dev link now shows its own picture with the headline and live counts, instead of a shrunken screenshot of the whole page. Link previews on X showed apostrophes as "&#x27;" (for example "what&#x27;s next"); preview titles and descriptions now use typographic quotes, so they read correctly everywhere. The home page live feed shows each repo with its owner, so a repo named like its owner no longer reads as the leader beside it. Compare now says that only tracked repositories can be compared without signing in. Display only: no score, label or Call changes.',
