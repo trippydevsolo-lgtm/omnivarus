@@ -409,7 +409,7 @@ export function RoadmapPage({ tab }: { tab: RoadmapTab }) {
         <p className="mt-16">
           <Rich
             text={msg(
-              "<0>Admin: repo reports and malware guard log</0> <1>Admin: maintenance banner</1>",
+              "<0>Admin: repo reports and malware guard log</0> <1>Admin: maintenance banner</1> <2>Admin: look-alike groups</2>",
             )}
             parts={[
               <Link
@@ -418,6 +418,10 @@ export function RoadmapPage({ tab }: { tab: RoadmapTab }) {
               />,
               <Link
                 to="/admin/site"
+                className="label-mono ml-6 text-signal underline underline-offset-4"
+              />,
+              <Link
+                to="/admin/clusters"
                 className="label-mono ml-6 text-signal underline underline-offset-4"
               />,
             ]}

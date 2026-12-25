@@ -37,6 +37,7 @@ import { Route as StatusRouteImport } from './routes/status'
 import { Route as TakedownRouteImport } from './routes/takedown'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WatchlistRouteImport } from './routes/watchlist'
+import { Route as AdminClustersRouteImport } from './routes/admin.clusters'
 import { Route as AdminReportsRouteImport } from './routes/admin.reports'
 import { Route as AdminSiteRouteImport } from './routes/admin.site'
 import { Route as AuthorLoginRouteImport } from './routes/author.$login'
@@ -214,6 +215,11 @@ const TermsRoute = TermsRouteImport.update({
 const WatchlistRoute = WatchlistRouteImport.update({
   id: '/watchlist',
   path: '/watchlist',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminClustersRoute = AdminClustersRouteImport.update({
+  id: '/admin/clusters',
+  path: '/admin/clusters',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminReportsRoute = AdminReportsRouteImport.update({
@@ -434,6 +440,7 @@ export interface FileRoutesByFullPath {
   '/takedown': typeof TakedownRoute
   '/terms': typeof TermsRoute
   '/watchlist': typeof WatchlistRoute
+  '/admin/clusters': typeof AdminClustersRoute
   '/admin/reports': typeof AdminReportsRoute
   '/admin/site': typeof AdminSiteRoute
   '/author/$login': typeof AuthorLoginRoute
@@ -501,6 +508,7 @@ export interface FileRoutesByTo {
   '/takedown': typeof TakedownRoute
   '/terms': typeof TermsRoute
   '/watchlist': typeof WatchlistRoute
+  '/admin/clusters': typeof AdminClustersRoute
   '/admin/reports': typeof AdminReportsRoute
   '/admin/site': typeof AdminSiteRoute
   '/author/$login': typeof AuthorLoginRoute
@@ -569,6 +577,7 @@ export interface FileRoutesById {
   '/takedown': typeof TakedownRoute
   '/terms': typeof TermsRoute
   '/watchlist': typeof WatchlistRoute
+  '/admin/clusters': typeof AdminClustersRoute
   '/admin/reports': typeof AdminReportsRoute
   '/admin/site': typeof AdminSiteRoute
   '/author/$login': typeof AuthorLoginRoute
@@ -638,6 +647,7 @@ export interface FileRouteTypes {
     | '/takedown'
     | '/terms'
     | '/watchlist'
+    | '/admin/clusters'
     | '/admin/reports'
     | '/admin/site'
     | '/author/$login'
@@ -705,6 +715,7 @@ export interface FileRouteTypes {
     | '/takedown'
     | '/terms'
     | '/watchlist'
+    | '/admin/clusters'
     | '/admin/reports'
     | '/admin/site'
     | '/author/$login'
@@ -772,6 +783,7 @@ export interface FileRouteTypes {
     | '/takedown'
     | '/terms'
     | '/watchlist'
+    | '/admin/clusters'
     | '/admin/reports'
     | '/admin/site'
     | '/author/$login'
@@ -840,6 +852,7 @@ export interface RootRouteChildren {
   TakedownRoute: typeof TakedownRoute
   TermsRoute: typeof TermsRoute
   WatchlistRoute: typeof WatchlistRoute
+  AdminClustersRoute: typeof AdminClustersRoute
   AdminReportsRoute: typeof AdminReportsRoute
   AdminSiteRoute: typeof AdminSiteRoute
   AuthorLoginRoute: typeof AuthorLoginRoute
@@ -1075,6 +1088,13 @@ declare module '@tanstack/react-router' {
       path: '/watchlist'
       fullPath: '/watchlist'
       preLoaderRoute: typeof WatchlistRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/clusters': {
+      id: '/admin/clusters'
+      path: '/admin/clusters'
+      fullPath: '/admin/clusters'
+      preLoaderRoute: typeof AdminClustersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/reports': {
@@ -1368,6 +1388,7 @@ const rootRouteChildren: RootRouteChildren = {
   TakedownRoute: TakedownRoute,
   TermsRoute: TermsRoute,
   WatchlistRoute: WatchlistRoute,
+  AdminClustersRoute: AdminClustersRoute,
   AdminReportsRoute: AdminReportsRoute,
   AdminSiteRoute: AdminSiteRoute,
   AuthorLoginRoute: AuthorLoginRoute,
