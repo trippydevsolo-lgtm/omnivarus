@@ -980,6 +980,13 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 export const METHOD_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-25",
+    title: msg("More topics recognised when placing new repos"),
+    body: msg(
+      "A hand review of the Uncatalogued list found repos whose topics we didn't recognise yet. New repos are now placed by more topics: Node web servers and frameworks (express, fastify) go to Frameworks, bundlers and build tools to DevTools, runtimes to Systems, passkeys and WebAuthn to Identity & Crypto, OpenWrt themes to Self-hosted, shaders and WebGL to Creative Coding, and agent skills to Coding Agents. A lone nodejs, css or swift tag no longer decides a sector on its own, and a Swift repo tagged as a Mac app no longer lands in Mobile. Repos already in a sector stay where they are. Most of the repos still unsorted have no topics at all, and those stay Uncatalogued rather than being guessed from their description. Nothing here changes a score, label or Call.",
+    ),
+  },
+  {
+    date: "2026-12-25",
     title: msg("Background jobs no longer cut off after 5 seconds"),
     body: msg(
       "The scheduled job that keeps readings, discovery and Early Signal moving waited for all of its work before answering its scheduler, which gives up after 5 seconds, so longer runs were cut off and Sweep Finds saved nothing after 24 December. The job now answers within 3 seconds and finishes its work in the background. Nothing about how repos are scored or flagged changes.",

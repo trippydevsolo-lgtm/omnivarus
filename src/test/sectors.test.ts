@@ -95,3 +95,32 @@ describe("broad topics", () => {
     expect(topicSector(["kubernetes", "docker"])).toBe("Cloud & Infra");
   });
 });
+
+describe("rules from the 25 Dec Uncatalogued review", () => {
+  it("place Node servers, bundlers and runtimes", () => {
+    expect(topicSector(["express", "javascript", "nodejs", "server"])).toBe("Frameworks");
+    expect(topicSector(["fastify", "nodejs", "webframework"])).toBe("Frameworks");
+    expect(topicSector(["javascript", "node", "nodejs", "runtime"])).toBe("Systems");
+    expect(topicSector(["build-tool", "javascript", "module-bundler"])).toBe("DevTools");
+  });
+  it("don't let a lone nodejs, css or swift tag decide", () => {
+    expect(topicSector(["nodejs"])).toBeNull();
+    expect(topicSector(["css", "electron"])).toBeNull();
+    expect(topicSector(["swift", "music-player"])).toBeNull();
+    expect(topicSector(["ios", "swift"])).toBe("Mobile");
+  });
+  it("place passkeys, OpenWrt themes, shaders and agent skills", () => {
+    expect(topicSector(["fido2", "go", "passkeys", "security", "webauthn"])).toBe(
+      "Identity & Crypto",
+    );
+    expect(topicSector(["luci", "openwrt", "router"])).toBe("Self-hosted");
+    expect(topicSector(["glsl", "shaders", "webgl2"])).toBe("Creative Coding");
+    expect(topicSector(["agent-skill", "claude-code-skill", "formal-methods"])).toBe(
+      "Coding Agents",
+    );
+  });
+  it("keep Mac apps out of Mobile", () => {
+    expect(guessSector(["macos", "menu-bar-app", "display"], "Swift")).toBeNull();
+    expect(guessSector([], "Swift")).toBe("Mobile");
+  });
+});
