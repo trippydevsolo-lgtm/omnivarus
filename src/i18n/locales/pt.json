@@ -18,7 +18,7 @@
   "status.refreshing": "Atualizando",
   "status.stored": "Dados salvos",
   "status.justNow": "Atualizado agora mesmo",
-  "status.live": "Ao vivo",
+  "status.live": "Por hora",
   "status.connected": ", conectado para atualizações ao vivo",
   "status.paused": ", atualizações ao vivo pausadas",
   "status.repos": "{count} repos",

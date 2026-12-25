@@ -18,7 +18,7 @@
   "status.refreshing": "Обновление",
   "status.stored": "Сохранённые данные",
   "status.justNow": "Обновлено только что",
-  "status.live": "В эфире",
+  "status.live": "Ежечасно",
   "status.connected": ", подключено к обновлениям",
   "status.paused": ", обновления на паузе",
   "status.repos": "{count} репозиториев",

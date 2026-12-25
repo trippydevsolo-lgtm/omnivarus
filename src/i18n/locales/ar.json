@@ -18,7 +18,7 @@
   "status.refreshing": "جارٍ التحديث",
   "status.stored": "البيانات المخزنة",
   "status.justNow": "تم التحديث للتو",
-  "status.live": "مباشر",
+  "status.live": "كل ساعة",
   "status.connected": ", متصل للتحديثات المباشرة",
   "status.paused": ", التحديثات المباشرة متوقفة مؤقتاً",
   "status.repos": "{count} مستودع",

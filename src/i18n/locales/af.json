@@ -18,7 +18,7 @@
   "status.refreshing": "Besig om te verfris",
   "status.stored": "Gestoorde data",
   "status.justNow": "Pas opgedateer",
-  "status.live": "Regstreeks",
+  "status.live": "Uurliks",
   "status.connected": ", gekoppel vir regstreekse opdaterings",
   "status.paused": ", regstreekse opdaterings gepouseer",
   "status.repos": "{count} repos",

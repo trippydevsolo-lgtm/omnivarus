@@ -18,7 +18,7 @@
   "status.refreshing": "正在刷新",
   "status.stored": "已存数据",
   "status.justNow": "刚刚更新",
-  "status.live": "实时",
+  "status.live": "每小时",
   "status.connected": "，已连接实时更新",
   "status.paused": "，实时更新已暂停",
   "status.repos": "{count} 个仓库",

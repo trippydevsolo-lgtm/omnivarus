@@ -18,7 +18,7 @@
   "status.refreshing": "रिफ्रेश हो रहा है",
   "status.stored": "संग्रहीत डेटा",
   "status.justNow": "अभी अपडेट हुआ",
-  "status.live": "लाइव",
+  "status.live": "हर घंटे",
   "status.connected": ", लाइव अपडेट के लिए कनेक्टेड",
   "status.paused": ", लाइव अपडेट रोके गए",
   "status.repos": "{count} repos",
