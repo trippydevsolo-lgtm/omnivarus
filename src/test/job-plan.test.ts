@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { budgeted, EARLY_PART, GUARD_PART, stepsFor, unfinished } from "@/lib/job-plan";
+import { budgeted, EARLY_PART, GUARD_PART, staleFirst, stepsFor, unfinished } from "@/lib/job-plan";
 import { READING_PARTS } from "@/lib/early.server";
 
 describe("hourly job steps run in separate ticks", () => {
@@ -45,6 +45,23 @@ describe("unfinished steps", () => {
   });
   it("is quiet for a step that never ran", () => {
     expect(unfinished(null, null, now)).toBe(false);
+  });
+});
+
+describe("Early Signal save order", () => {
+  it("saves never-scored repos first, then the longest since scored", () => {
+    const rows = [{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }];
+    const scoredAt = new Map([
+      [1, 300],
+      [2, 100],
+      [4, 200],
+    ]);
+    expect(staleFirst(rows, scoredAt).map((r) => r.id)).toEqual([3, 2, 4, 1]);
+  });
+  it("leaves the input list as it was", () => {
+    const rows = [{ id: 2 }, { id: 1 }];
+    staleFirst(rows, new Map([[2, 5]]));
+    expect(rows.map((r) => r.id)).toEqual([2, 1]);
   });
 });
 

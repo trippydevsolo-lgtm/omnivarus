@@ -32,6 +32,15 @@ export function unfinished(startedAt: number | null, doneAt: number | null, now:
   return now - startedAt > 5 * 60_000;
 }
 
+/** Rows never scored, then the longest since scored, so a run cut short covers the rest next time. */
+export function staleFirst<T extends { id: number }>(
+  rows: T[],
+  scoredAt: Map<number, number>,
+): T[] {
+  const at = (r: T) => scoredAt.get(r.id) ?? -Infinity;
+  return [...rows].sort((a, b) => at(a) - at(b));
+}
+
 /**
  * Runs fn over items, `width` at a time, and starts no new item once `budgetMs` has passed, so a
  * slow step stops cleanly inside the host's limit instead of being cut off half-way.
