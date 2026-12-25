@@ -4,6 +4,7 @@ import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
 import { withSecurityHeaders } from "./lib/security-headers";
 import { flushReports, reportError } from "./lib/sentry";
+import { answerTickQuickly, TICK_PATH } from "./lib/tick-answer";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -68,9 +69,15 @@ function varyHtmlOnCookie(response: Response): Response {
   }
 }
 
+type Ctx = { waitUntil?: (p: Promise<unknown>) => void } | undefined;
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      if (request.method === "POST" && new URL(request.url).pathname === TICK_PATH) {
+        const waitUntil = (ctx as Ctx)?.waitUntil?.bind(ctx);
+        return withSecurityHeaders(await answerTickQuickly(handle(request, env, ctx), waitUntil));
+      }
       return withSecurityHeaders(await handle(request, env, ctx));
     } finally {
       // Error reports finish after the response is sent, without delaying it.

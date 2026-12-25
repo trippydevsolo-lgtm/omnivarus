@@ -965,6 +965,20 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 
 export const METHOD_CHANGES: ChangeEntry[] = [
   {
+    date: "2026-12-25",
+    title: msg("Background jobs no longer cut off after 5 seconds"),
+    body: msg(
+      "The scheduled job that keeps readings, discovery and Early Signal moving waited for all of its work before answering its scheduler, which gives up after 5 seconds, so longer runs were cut off and Sweep Finds saved nothing after 24 December. The job now answers within 3 seconds and finishes its work in the background. Nothing about how repos are scored or flagged changes.",
+    ),
+  },
+  {
+    date: "2026-12-25",
+    title: msg("Repo reports: review fields are set by the server"),
+    body: msg(
+      "When a member files a report on a repo, its status, review note, review date and filing time are now always set by the database, so a report always starts as open and dated now. Only admins can change them after that.",
+    ),
+  },
+  {
     date: "2026-12-24",
     title: msg("Calls are graded from the reading at day 7 and day 30"),
     body: msg(
