@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-25",
+    title: msg("Afrikaans: Screener and dossier pages written by hand"),
+    body: msg(
+      "The Screener and every dossier tab (overview, trust, people, code, rivals and community) are now in Afrikaans, checked by hand: 277 lines that still showed in English. A few words are kept as they are, such as Screener, Momentum, Breakout and Called it. Other pages are still mostly English, so Afrikaans stays marked as in progress. Text only: no score, label or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-25",
     title: msg("Afrikaans: menus and home page written by hand"),
     body: msg(
       'The menus, footer and home page are now fully in Afrikaans, checked by hand. Nine home page lines that still showed in English are translated, and machine-translated words that read wrong are fixed, such as "lêer" (a computer file) where a repo dossier was meant. The rest of the site is still mostly English, so Afrikaans stays marked as in progress. Text only: no score, label or Call changes.',
