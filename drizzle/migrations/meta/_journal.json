@@ -288,6 +288,27 @@
       "when": 1798092221455,
       "tag": "0040_formula_fixes",
       "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1798175725019,
+      "tag": "0041_sector_move_coding_agents_observability",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1798175741279,
+      "tag": "0042_write_guards_repo_reports",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1798175757297,
+      "tag": "0043_hide_six_suspect_repos",
+      "breakpoints": true
     }
   ]
 }
