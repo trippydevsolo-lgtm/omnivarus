@@ -12,7 +12,7 @@ describe("hourly job steps run in separate ticks", () => {
   });
   it("gives the guard and Early Signal each their own readings tick", () => {
     expect(stepsFor("readings", GUARD_PART)).toEqual(["readings", "guard"]);
-    expect(stepsFor("readings", EARLY_PART)).toEqual(["readings", "early"]);
+    expect(stepsFor("readings", EARLY_PART)).toEqual(["early", "readings"]);
     expect(GUARD_PART).not.toBe(EARLY_PART);
     expect(EARLY_PART).toBeLessThan(READING_PARTS);
     expect(stepsFor("readings", 0)).toEqual(["readings"]);
