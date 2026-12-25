@@ -2264,7 +2264,7 @@
   "Early Signal {score} of 100": "Early Signal {score} of 100",
   "Early Signal warming up: {day} of {total} days read": "Early Signal 变暖: {day} {total}天读作",
   "Code last pushed {when}": "代码上一次按 {when}",
-  "{count} forks so far": "{count} 迄今的叉子",
+  "{count} forks so far": "迄今 {count} 个复刻",
   "Pinned": "已绑定",
   "No Dockerfile outside tests and examples.": "没有 Dockerfile 外部测试和实例 。",
   "Base images pinned": "底片图像粘贴",

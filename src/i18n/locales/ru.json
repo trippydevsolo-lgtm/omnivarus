@@ -2248,7 +2248,7 @@
   "Early Signal {score} of 100, confidence {conf}": "Early Signal {score} из 100, уверенность {conf}",
   "Early Signal {score} of 100": "Early Signal {score} из 100",
   "Code last pushed {when}": "Код последний раз толкнул {when}",
-  "{count} forks so far": "{count} Вилки до сих пор",
+  "{count} forks so far": "Пока {count} форка",
   "Pinned": "пиннен",
   "No Dockerfile outside tests and examples.": "Нет Dockerfile вне тестов и примеров.",
   "Base images pinned": "Фотографии базы закрепились",

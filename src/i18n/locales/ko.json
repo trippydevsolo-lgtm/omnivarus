@@ -2172,7 +2172,7 @@
   "Early Signal {score} of 100": "Early Signal {score} 의 100",
   "Early Signal warming up: {day} of {total} days read": "Early Signal 워밍업: {day} 의 {total} 일 읽음",
   "Code last pushed {when}": "코드 마지막 푸시 {when}",
-  "{count} forks so far": "{count} 지금까지 포크",
+  "{count} forks so far": "지금까지 포크 {count}개",
   "Pinned": "제품 정보",
   "No Dockerfile outside tests and examples.": "시험과 예제 밖에 Dockerfile이 없습니다.",
   "Base images pinned": "기본 이미지 pinned",

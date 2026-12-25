@@ -2156,7 +2156,7 @@
   "Early Signal {score} of 100": "Early Signal {score} の 100",
   "Early Signal warming up: {day} of {total} days read": "Early Signal ウォームアップ: {day} の {total} の日読み",
   "Code last pushed {when}": "コード 最終押し {when}",
-  "{count} forks so far": "{count} これまでのフォーク",
+  "{count} forks so far": "これまでのフォーク {count} 件",
   "Pinned": "ピン留め",
   "No Dockerfile outside tests and examples.": "外部のテストや例の Dockerfile は使用できません。",
   "Base images pinned": "ベース画像 ピン留め",
