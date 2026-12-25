@@ -440,7 +440,7 @@ export function Dossier({
             <AdultTag repo={repo} />
           </div>
           {tab === "signal" ? (
-            <p className="mt-4 max-w-3xl break-words text-muted-foreground">
+            <p dir="auto" className="mt-4 max-w-3xl break-words text-muted-foreground">
               {repo.description ?? tr("No description provided.")}
             </p>
           ) : null}

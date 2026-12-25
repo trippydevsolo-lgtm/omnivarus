@@ -1,0 +1,14 @@
+{
+  "{n} days ago": {
+    "one": "{n} दिन पहले",
+    "other": "{n} दिन पहले"
+  },
+  "In {n} days": {
+    "one": "{n} दिन में",
+    "other": "{n} दिनों में"
+  },
+  "status.repos": {
+    "one": "{count} रिपॉज़िटरी",
+    "other": "{count} रिपॉज़िटरी"
+  }
+}

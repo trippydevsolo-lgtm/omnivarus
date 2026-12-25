@@ -756,7 +756,7 @@ function Compare() {
                   {repo.full_name}
                 </span>
               </Link>
-              <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">
+              <p dir="auto" className="mt-2 line-clamp-2 text-sm text-muted-foreground">
                 {repo.description ?? tr("No description provided.")}
               </p>
               <div className="mt-auto flex flex-wrap items-center gap-2 pt-3">

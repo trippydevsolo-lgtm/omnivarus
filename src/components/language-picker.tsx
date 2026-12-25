@@ -7,6 +7,7 @@ import {
   LOCALE_COOKIE,
   LOCALES,
   googleSiteTranslateUrl,
+  isDraftLocale,
   isLocale,
   localeDir,
   type Locale,
@@ -62,7 +63,7 @@ export function LanguagePicker() {
       >
         {LOCALES.map((l) => (
           <option key={l.code} value={l.code} lang={l.code} className="text-foreground">
-            {l.name}
+            {isDraftLocale(l.code) ? `${l.name} (${t("lang.inProgress")})` : l.name}
           </option>
         ))}
         <option value={MORE} title={t("lang.moreNote")} className="text-foreground">

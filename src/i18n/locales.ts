@@ -1,4 +1,7 @@
-/** The languages Omnivarus ships translated. English is the source; the rest live in ./locales/<code>.json. */
+/**
+ * The languages Omnivarus ships translated. English is the source; the rest live in ./locales/<code>.json.
+ * "draft" marks a language still mostly in English: the picker says it is in progress.
+ */
 export const LOCALES = [
   { code: "en", name: "English", english: "English", dir: "ltr" },
   { code: "fr", name: "Français", english: "French", dir: "ltr" },
@@ -11,10 +14,25 @@ export const LOCALES = [
   { code: "hi", name: "हिन्दी", english: "Hindi", dir: "ltr" },
   { code: "ar", name: "العربية", english: "Arabic", dir: "rtl" },
   { code: "ru", name: "Русский", english: "Russian", dir: "ltr" },
-  { code: "af", name: "Afrikaans", english: "Afrikaans", dir: "ltr" },
+  { code: "af", name: "Afrikaans", english: "Afrikaans", dir: "ltr", draft: true },
 ] as const;
 
 export type Locale = (typeof LOCALES)[number]["code"];
+
+/** A language still mostly in English. */
+export function isDraftLocale(code: Locale): boolean {
+  const l = LOCALES.find((x) => x.code === code);
+  return !!l && "draft" in l && l.draft;
+}
+
+/** Where to suggest a better translation: a GitHub issue form, prefilled with the language. */
+export function translationHelpUrl(code: Locale, page: string): string {
+  const url = new URL("https://github.com/trippydevsolo-lgtm/omnivarus/issues/new");
+  url.searchParams.set("template", "translation.yml");
+  url.searchParams.set("language", LOCALES.find((l) => l.code === code)?.english ?? code);
+  url.searchParams.set("page", `https://omnivarus.dev${page}`);
+  return url.toString();
+}
 export const DEFAULT_LOCALE: Locale = "en";
 
 /** The device's saved choice. A cookie so the server renders the page in that language: no flash of English. */

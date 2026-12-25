@@ -1,0 +1,54 @@
+{
+  "status.repos": {
+    "one": "{count} Repo",
+    "other": "{count} Repos"
+  },
+  "{n} days ago": {
+    "one": "vor {n} Tag",
+    "other": "vor {n} Tagen"
+  },
+  "In {n} days": {
+    "one": "In {n} Tag",
+    "other": "In {n} Tagen"
+  },
+  "{gain} stars": {
+    "one": "{gain} Stern",
+    "other": "{gain} Sterne"
+  },
+  "{n} changes": {
+    "one": "{n} Änderung",
+    "other": "{n} Änderungen"
+  },
+  "{count} posts": {
+    "one": "{count} Beitrag",
+    "other": "{count} Beiträge"
+  },
+  "{n} sections": {
+    "one": "{n} Abschnitt",
+    "other": "{n} Abschnitte"
+  },
+  "{from}–{to} of {total} repos": {
+    "one": "{from}–{to} von {total} Repo",
+    "other": "{from}–{to} von {total} Repos"
+  },
+  "{n} days measured": {
+    "one": "{n} Tag gemessen",
+    "other": "{n} Tage gemessen"
+  },
+  "{length} readings": {
+    "one": "{length} Messwert",
+    "other": "{length} Messwerte"
+  },
+  "{count} forks so far": {
+    "one": "Bisher {count} Fork",
+    "other": "Bisher {count} Forks"
+  },
+  "Code was last pushed {count} days ago.": {
+    "one": "Code zuletzt vor {count} Tag gepusht.",
+    "other": "Code zuletzt vor {count} Tagen gepusht."
+  },
+  "Repository {fullName}, {stars} stars": {
+    "one": "Repository {fullName}, {stars} Stern",
+    "other": "Repository {fullName}, {stars} Sterne"
+  }
+}

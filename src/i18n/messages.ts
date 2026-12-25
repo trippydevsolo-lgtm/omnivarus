@@ -7,6 +7,25 @@ export type Text = MessageKey | (string & {});
 
 // Each language is its own chunk: a visitor only downloads the one they picked.
 const files = import.meta.glob<{ default: Messages }>("./locales/*.json");
+// Hand-written plural forms, kept apart from ./locales so the translation scripts never touch them:
+// { "<English text>": { "one": "...", "few": "...", "many": "...", "other": "..." } }. A form the file
+// lacks falls back to the plain translation in ./locales.
+const pluralFiles = import.meta.glob<{ default: Record<string, PluralForms> }>("./plurals/*.json");
+type PluralForms = Partial<Record<Intl.LDMLPluralRule, string>>;
+
+/** Separates a text from its plural form inside Messages ("{n} repos" + SEP + "one"). Never in real text. */
+export const PLURAL_SEP = "\u001f";
+
+/** Folds a plural file into Messages as "<text><SEP><form>" entries. */
+export function withPlurals(messages: Messages, plurals: Record<string, PluralForms>): Messages {
+  const out: Messages = { ...messages };
+  for (const [text, forms] of Object.entries(plurals)) {
+    for (const [form, value] of Object.entries(forms)) {
+      if (value) out[`${text}${PLURAL_SEP}${form}`] = value;
+    }
+  }
+  return out;
+}
 
 /** The picked language's strings. English needs none (it is the fallback); a missing file falls back too. */
 export async function loadMessages(locale: Locale): Promise<Messages> {
@@ -14,14 +33,63 @@ export async function loadMessages(locale: Locale): Promise<Messages> {
   const load = files[`./locales/${locale}.json`];
   if (!load) return {};
   try {
-    return (await load()).default;
+    const messages = (await load()).default;
+    const loadPlurals = pluralFiles[`./plurals/${locale}.json`];
+    return loadPlurals ? withPlurals(messages, (await loadPlurals()).default) : messages;
   } catch {
     return {};
   }
 }
 
-/** A translated string, or the English one when this language has no translation yet. */
-export function lookup(messages: Messages, key: Text): string {
+const rules = new Map<string, Intl.PluralRules>();
+/** The CLDR plural form of a number in a language: "one", "few", "many"... */
+export function pluralForm(tag: string, n: number): Intl.LDMLPluralRule {
+  let r = rules.get(tag);
+  if (!r) rules.set(tag, (r = new Intl.PluralRules(tag)));
+  return r.select(n);
+}
+
+/**
+ * The number a text's noun agrees with: {count} or {n} when the text has one, else the last number
+ * placeholder ("{from}–{to} of {total} repos" agrees with total). Null when the text counts nothing.
+ */
+export function countOf(key: string, vars?: Record<string, string | number>): number | null {
+  if (!vars) return null;
+  // Numbers arrive raw (12) or already formatted ("1,204", "1 204"): both count.
+  const num = (v: unknown): number | null => {
+    // Arabic-Indic digits and separators count too.
+    if (typeof v === "number") return Number.isFinite(v) ? v : null;
+    if (typeof v !== "string") return null;
+    const w = v
+      .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+      .replace(/[\u06f0-\u06f9]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+      .replace(/\u066c/g, ",")
+      .replace(/\u066b/g, ".");
+    const s = /^-?\d{1,3}([,\u00a0\u202f ]\d{3})+$/.test(w) ? w.replace(/[^\d-]/g, "") : w;
+    return /^-?\d+(\.\d+)?$/.test(s) ? Number(s) : null;
+  };
+  // Keyed texts ("status.repos") are read through their English template.
+  const text = (en as Record<string, string>)[key] ?? key;
+  const names = [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]!);
+  for (const name of ["count", "n"]) {
+    if (names.includes(name) && num(vars[name]) !== null) return num(vars[name]);
+  }
+  for (let i = names.length - 1; i >= 0; i--) {
+    const v = num(vars[names[i]!]);
+    if (v !== null) return v;
+  }
+  return null;
+}
+
+/**
+ * A translated string, or the English one when this language has no translation yet. With a plural
+ * form ("one", "few"...), the hand-written form for it wins when the language has one.
+ */
+export function lookup(messages: Messages, key: Text, form?: Intl.LDMLPluralRule): string {
+  if (form) {
+    const p = messages[`${key}${PLURAL_SEP}${form}`];
+    if (p) return p;
+  }
   return messages[key] ?? (en as Record<string, string>)[key] ?? matchPattern(messages, key) ?? key;
 }
 
@@ -44,7 +112,7 @@ function matchPattern(messages: Messages, text: string): string | null {
   let list = patterns.get(messages);
   if (!list) {
     list = Object.keys(messages)
-      .filter((k) => /\{\w+\}/.test(k))
+      .filter((k) => /\{\w+\}/.test(k) && !k.includes(PLURAL_SEP))
       .map((key) => {
         const names: string[] = [];
         const body = key

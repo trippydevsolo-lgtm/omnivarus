@@ -1,0 +1,54 @@
+{
+  "status.repos": {
+    "one": "{count} dépôt",
+    "other": "{count} dépôts"
+  },
+  "{n} days ago": {
+    "one": "il y a {n} jour",
+    "other": "il y a {n} jours"
+  },
+  "In {n} days": {
+    "one": "Dans {n} jour",
+    "other": "Dans {n} jours"
+  },
+  "{gain} stars": {
+    "one": "{gain} étoile",
+    "other": "{gain} étoiles"
+  },
+  "{n} changes": {
+    "one": "{n} changement",
+    "other": "{n} changements"
+  },
+  "{count} posts": {
+    "one": "{count} message",
+    "other": "{count} messages"
+  },
+  "{n} sections": {
+    "one": "{n} section",
+    "other": "{n} sections"
+  },
+  "{from}–{to} of {total} repos": {
+    "one": "{from}–{to} sur {total} dépôt",
+    "other": "{from}–{to} sur {total} dépôts"
+  },
+  "{n} days measured": {
+    "one": "{n} jour mesuré",
+    "other": "{n} jours mesurés"
+  },
+  "{length} readings": {
+    "one": "{length} relevé",
+    "other": "{length} relevés"
+  },
+  "{count} forks so far": {
+    "one": "{count} fork pour l'instant",
+    "other": "{count} forks pour l'instant"
+  },
+  "Code was last pushed {count} days ago.": {
+    "one": "Dernier push du code il y a {count} jour.",
+    "other": "Dernier push du code il y a {count} jours."
+  },
+  "Repository {fullName}, {stars} stars": {
+    "one": "Dépôt {fullName}, {stars} étoile",
+    "other": "Dépôt {fullName}, {stars} étoiles"
+  }
+}

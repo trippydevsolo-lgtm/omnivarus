@@ -347,7 +347,10 @@ function ContactDialog({
             {repo.name}
           </DialogTitle>
         </div>
-        <DialogDescription className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+        <DialogDescription
+          dir="auto"
+          className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted-foreground"
+        >
           {repo.description ?? tr("This repository has no description.")}
         </DialogDescription>
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">

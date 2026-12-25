@@ -35,6 +35,10 @@
   "backToTop": "Haut de page",
   "lang.label": "Langue",
   "lang.more": "Plus de langues (Google)…",
+  "lang.inProgress": "en cours",
+  "lang.mtNote": "Cette page est traduite automatiquement, certains mots peuvent donc être inexacts.",
+  "lang.mtHelp": "Aidez-nous à l'améliorer",
+  "lang.hideNote": "Masquer cette note",
   "lang.moreNote": "Ouvre cette page traduite par Google, sur l'adresse de Google. La connexion et les données en direct peuvent ne pas fonctionner.",
   "footer.tagline": "L'intelligence derrière ce qui arrive. Anciennement FirstBlip : même site, mêmes données, nouveau nom. Les données des dépôts proviennent de l'API publique de GitHub. Omnivarus est un projet indépendant, non affilié à GitHub et non approuvé par GitHub. Les signaux ne constituent pas des conseils et les scans ne sont pas des audits de sécurité.",
   "footer.explore": "Explorer",
@@ -1458,6 +1462,7 @@
   "Google workload identity": "Identité de charge de travail Google",
   "Azure federated login": "Connexion fédérée Azure",
   "PyPI trusted publishing": "Publication de confiance PyPI",
+  "npm trusted publishing": "Publication de confiance npm",
   "HashiCorp Vault JWT": "HashiCorp Vault JWT",
   "Token permissions": "Permissions des jetons",
   "Workflows say what the GitHub token may do, so a hijacked step can't push code or publish.": "Les flux de travail disent ce que le jeton GitHub peut faire, donc une étape détournée ne peut pas pousser le code ou publier.",
@@ -1949,6 +1954,7 @@
   "cmake -B build && cmake --build build": "Châssis -B build && cmake --build",
   "Native build": "Build natif",
   "Container ready": "Conteneur prêt",
+  "docker compose file": "fichier docker compose",
   "Manual setup": "Configuration manuelle",
   "no root manifest": "aucun manifeste à la racine",
   "Dev container": "Conteneur Dev",
@@ -3398,7 +3404,5 @@
   "Saved, not tracked by Omnivarus yet, so no momentum reading": "Sauvé, pas encore suivi par Omnivarus, donc pas de lecture de l'élan",
   "Loading builders…": "Chargement des créateurs…",
   "Nobody followed yet. Tap Follow on any": "Personne n'a encore suivi. Appuyez sur Suivre n'importe lequel",
-  "to keep them here.": "Pour les garder ici.",
-  "npm trusted publishing": "Publication de confiance npm",
-  "docker compose file": "fichier docker compose"
+  "to keep them here.": "Pour les garder ici."
 }

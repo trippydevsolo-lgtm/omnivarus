@@ -67,7 +67,9 @@ export function HeroDossier({ repo }: { repo: RepoRow }) {
           <SignalBadge repo={repo} />
         </div>
         {repo.description ? (
-          <p className="mt-2 line-clamp-2 text-sm text-muted-foreground">{repo.description}</p>
+          <p dir="auto" className="mt-2 line-clamp-2 text-sm text-muted-foreground">
+            {repo.description}
+          </p>
         ) : null}
 
         <dl className="mt-4 grid grid-cols-2 border-l border-t border-border sm:grid-cols-3">

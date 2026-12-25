@@ -1,0 +1,104 @@
+{
+  "status.repos": {
+    "zero": "{count} مستودع",
+    "one": "مستودع واحد",
+    "two": "مستودعان",
+    "few": "{count} مستودعات",
+    "many": "{count} مستودعًا",
+    "other": "{count} مستودع"
+  },
+  "{n} days ago": {
+    "zero": "منذ {n} يوم",
+    "one": "منذ يوم واحد",
+    "two": "منذ يومين",
+    "few": "منذ {n} أيام",
+    "many": "منذ {n} يومًا",
+    "other": "منذ {n} يوم"
+  },
+  "In {n} days": {
+    "zero": "خلال {n} يوم",
+    "one": "خلال يوم واحد",
+    "two": "خلال يومين",
+    "few": "خلال {n} أيام",
+    "many": "خلال {n} يومًا",
+    "other": "خلال {n} يوم"
+  },
+  "{gain} stars": {
+    "zero": "{gain} نجمة",
+    "one": "نجمة واحدة",
+    "two": "نجمتان",
+    "few": "{gain} نجوم",
+    "many": "{gain} نجمة",
+    "other": "{gain} نجمة"
+  },
+  "{n} changes": {
+    "zero": "{n} تغيير",
+    "one": "تغيير واحد",
+    "two": "تغييران",
+    "few": "{n} تغييرات",
+    "many": "{n} تغييرًا",
+    "other": "{n} تغيير"
+  },
+  "{count} posts": {
+    "zero": "{count} منشور",
+    "one": "منشور واحد",
+    "two": "منشوران",
+    "few": "{count} منشورات",
+    "many": "{count} منشورًا",
+    "other": "{count} منشور"
+  },
+  "{n} sections": {
+    "zero": "{n} قسم",
+    "one": "قسم واحد",
+    "two": "قسمان",
+    "few": "{n} أقسام",
+    "many": "{n} قسمًا",
+    "other": "{n} قسم"
+  },
+  "{from}–{to} of {total} repos": {
+    "other": "المستودعات {from}–{to} من {total}"
+  },
+  "{n} days measured": {
+    "other": "الأيام المقيسة: {n}"
+  },
+  "{length} readings": {
+    "zero": "{length} قراءة",
+    "one": "قراءة واحدة",
+    "two": "قراءتان",
+    "few": "{length} قراءات",
+    "many": "{length} قراءة",
+    "other": "{length} قراءة"
+  },
+  "{count} forks so far": {
+    "zero": "{count} تفرّع حتى الآن",
+    "one": "تفرّع واحد حتى الآن",
+    "two": "تفرّعان حتى الآن",
+    "few": "{count} تفرّعات حتى الآن",
+    "many": "{count} تفرّعًا حتى الآن",
+    "other": "{count} تفرّع حتى الآن"
+  },
+  "Code was last pushed {count} days ago.": {
+    "zero": "آخر دفع للشيفرة كان منذ {count} يوم.",
+    "one": "آخر دفع للشيفرة كان منذ يوم واحد.",
+    "two": "آخر دفع للشيفرة كان منذ يومين.",
+    "few": "آخر دفع للشيفرة كان منذ {count} أيام.",
+    "many": "آخر دفع للشيفرة كان منذ {count} يومًا.",
+    "other": "آخر دفع للشيفرة كان منذ {count} يوم."
+  },
+  "Repository {fullName}, {stars} stars": {
+    "zero": "المستودع {fullName}، {stars} نجمة",
+    "one": "المستودع {fullName}، نجمة واحدة",
+    "two": "المستودع {fullName}، نجمتان",
+    "few": "المستودع {fullName}، {stars} نجوم",
+    "many": "المستودع {fullName}، {stars} نجمة",
+    "other": "المستودع {fullName}، {stars} نجمة"
+  },
+  "{n} repos past warm-up": {
+    "zero": "{n} مستودع تجاوز فترة الإحماء",
+    "one": "مستودع واحد تجاوز فترة الإحماء",
+    "two": "مستودعان تجاوزا فترة الإحماء",
+    "few": "{n} مستودعات تجاوزت فترة الإحماء",
+    "many": "{n} مستودعًا تجاوز فترة الإحماء",
+    "other": "{n} مستودع تجاوز فترة الإحماء"
+  }
+}

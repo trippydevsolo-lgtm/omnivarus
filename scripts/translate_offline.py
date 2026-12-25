@@ -4,7 +4,8 @@ Free, offline machine translation for src/i18n/locales/<code>.json. No AI usage,
 open-source models run on this machine (Argos Translate models through CTranslate2 for 10 languages,
 Helsinki-NLP OPUS-MT for Afrikaans).
 
-Only missing strings, or strings whose English changed, are translated. A translation that loses a
+Only missing strings, or strings whose English changed, are translated. Existing translations with no
+recorded hash are treated as hand-written and kept; scripts/translation-fixes/<code>.json always wins. A translation that loses a
 {placeholder}, a <0>tag</0> or a protected name is discarded, so English shows for it.
 
 Setup (once):  python3 -m venv .venv-tr && .venv-tr/bin/pip install argostranslate transformers sacremoses
@@ -134,7 +135,12 @@ def main():
         cur = json.load(open(f)) if os.path.exists(f) else {}
         seen = sources.setdefault(code, {})
         for k in [k for k in cur if k in en and CODE_RE.search(en[k])]: cur.pop(k); seen.pop(k, None)
-        todo = [k for k, v in en.items() if (k not in cur or seen.get(k) != h(v)) and not CODE_RE.search(v)]
+        # A translation already in the file with no recorded source hash was written by hand (or by an
+        # older run): it is kept and its hash recorded, never replaced. Only missing strings, and strings
+        # whose English changed since their recorded hash, are translated.
+        for k, v in en.items():
+            if k in cur and k not in seen: seen[k] = h(v)
+        todo = [k for k, v in en.items() if (k not in cur or seen[k] != h(v)) and not CODE_RE.search(v)]
         # SKIP=<file>: keys that already failed this run, so chunked runs move on instead of retrying them.
         skip_file = os.environ.get("SKIP")
         skipped = set(json.load(open(skip_file))) if skip_file and os.path.exists(skip_file) else set()

@@ -1,0 +1,77 @@
+{
+  "status.repos": {
+    "one": "{count} репозиторий",
+    "few": "{count} репозитория",
+    "many": "{count} репозиториев",
+    "other": "{count} репозитория"
+  },
+  "{n} days ago": {
+    "one": "{n} день назад",
+    "few": "{n} дня назад",
+    "many": "{n} дней назад",
+    "other": "{n} дня назад"
+  },
+  "In {n} days": {
+    "one": "Через {n} день",
+    "few": "Через {n} дня",
+    "many": "Через {n} дней",
+    "other": "Через {n} дня"
+  },
+  "{gain} stars": {
+    "one": "{gain} звезда",
+    "few": "{gain} звезды",
+    "many": "{gain} звёзд",
+    "other": "{gain} звезды"
+  },
+  "{n} changes": {
+    "one": "{n} изменение",
+    "few": "{n} изменения",
+    "many": "{n} изменений",
+    "other": "{n} изменения"
+  },
+  "{count} posts": {
+    "one": "{count} пост",
+    "few": "{count} поста",
+    "many": "{count} постов",
+    "other": "{count} поста"
+  },
+  "{n} sections": {
+    "one": "{n} раздел",
+    "few": "{n} раздела",
+    "many": "{n} разделов",
+    "other": "{n} раздела"
+  },
+  "{from}–{to} of {total} repos": {
+    "one": "{from}–{to} из {total} репозитория",
+    "few": "{from}–{to} из {total} репозиториев",
+    "many": "{from}–{to} из {total} репозиториев",
+    "other": "{from}–{to} из {total} репозитория"
+  },
+  "{n} days measured": {
+    "other": "Измерено дней: {n}"
+  },
+  "{length} readings": {
+    "one": "{length} измерение",
+    "few": "{length} измерения",
+    "many": "{length} измерений",
+    "other": "{length} измерения"
+  },
+  "{count} forks so far": {
+    "one": "Пока {count} форк",
+    "few": "Пока {count} форка",
+    "many": "Пока {count} форков",
+    "other": "Пока {count} форка"
+  },
+  "Code was last pushed {count} days ago.": {
+    "one": "Последний пуш кода был {count} день назад.",
+    "few": "Последний пуш кода был {count} дня назад.",
+    "many": "Последний пуш кода был {count} дней назад.",
+    "other": "Последний пуш кода был {count} дня назад."
+  },
+  "Repository {fullName}, {stars} stars": {
+    "one": "Репозиторий {fullName}, {stars} звезда",
+    "few": "Репозиторий {fullName}, {stars} звезды",
+    "many": "Репозиторий {fullName}, {stars} звёзд",
+    "other": "Репозиторий {fullName}, {stars} звезды"
+  }
+}

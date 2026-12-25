@@ -51,6 +51,9 @@ function Cookies() {
               "If you answer I'm 18 or older on the adult-content notice, that answer is kept in your browser only (firstblip:adult-ok) so the notice doesn't ask again. It isn't age verification and is never sent to Omnivarus; clearing your browser's site data removes it.",
             ),
             msg(
+              "If you hide the machine-translation note that shows in other languages, the languages you hid it for are kept in your browser only (omv_mt_note_hidden) and are never sent to Omnivarus. Clearing your browser's site data brings the note back.",
+            ),
+            msg(
               "When you press Got it on the first-visit cookie notice, the date is kept so the notice doesn't show again. Clearing your browser's site data brings it back.",
             ),
           ],

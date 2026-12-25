@@ -42,6 +42,11 @@ export const en = {
   // Language picker
   "lang.label": "Language",
   "lang.more": "More languages (Google)…",
+  "lang.inProgress": "in progress",
+  "lang.mtNote": "This page is machine-translated, so some words may be off.",
+  "lang.afNote": "Afrikaans is in progress: most of the site still shows in English.",
+  "lang.mtHelp": "Help us improve it",
+  "lang.hideNote": "Hide this note",
   "lang.moreNote":
     "Opens this page translated by Google, on Google's address. Sign-in and live updates may not work there.",
   // Footer
