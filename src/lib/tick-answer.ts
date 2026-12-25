@@ -20,7 +20,13 @@ export async function answerTickQuickly(
   if (first) return first; // finished in time, or a quick refusal such as 401
   waitUntil(
     run
-      .catch((error) => reportError(error, { runtime: "server", where: "tick" }))
+      .catch((error) =>
+        reportError(error, {
+          runtime: "server",
+          url: `https://omnivarus.dev${TICK_PATH}`,
+          where: "tick",
+        }),
+      )
       .finally(() => flushReports()),
   );
   return Response.json({ ok: true, accepted: true }, { status: 202 });

@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-25",
+    title: msg("Malware guard and Early Signal run again"),
+    body: msg(
+      "The hourly job ran six steps one after another, and the host stops background work about 10 seconds in. The step that gathers outside evidence (Hacker News, contributors) was still working at that point, so the malware guard and the Early Signal scores after it had not run since 24 December, and nothing reported it. The steps now run in separate scheduled runs a few minutes apart: the guard and the scores each get their own, and the evidence step looks at 8 repos at a time and starts no new one after 6 seconds. Each step now records when it finishes, and a step that started but never finished is reported. Error reports from the background run were also being dropped, which is fixed. How repos are scored and flagged is unchanged.",
+    ),
+  },
+  {
+    date: "2026-12-25",
     title: msg("No Early Signal number on thin evidence, and a warning on old readings"),
     body: msg(
       'Early Signal is taken over the signals that have evidence, so a repo with only one or two of them could show a score that looks more certain than it is. Now, while less than half of the formula has evidence, the repo reads "Not enough evidence yet" instead of a number, and the API says insufficient_evidence. No repo is under that line today; it is a guard. A dossier whose last reading is more than three hours old now says so in amber, since readings normally come hourly. The API docs now say that a single adult repo is still returned, with adult: true. Display only: stored scores, labels and Calls are unchanged.',
