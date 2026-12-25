@@ -68,7 +68,7 @@ import {
 } from "@/lib/signals";
 import { SITE_ORIGIN } from "@/lib/feeds";
 
-import { msg, useT } from "@/i18n";
+import { msg, useT, useNum } from "@/i18n";
 function Flag({ ok, label, value }: { ok: boolean; label: string; value: string }) {
   return (
     <li className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 bg-background p-3">
@@ -203,6 +203,7 @@ export function Dossier({
   name: string;
   tab: DossierTab;
 }) {
+  const num = useNum();
   const tr = useT();
   const adultOk = useAdultOk();
   useForwardOldAnchors(owner, name, tab);
@@ -311,7 +312,7 @@ export function Dossier({
     reasons.push([
       msg("Fork expansion"),
       tr("+{forkGain24h} net forks in 24h — people are copying the code, not just starring it.", {
-        forkGain24h: repo.forkGain24h.toLocaleString("en-US"),
+        forkGain24h: num(repo.forkGain24h),
       }),
     ]);
   if (ageDays <= 30)
@@ -521,7 +522,7 @@ export function Dossier({
               hint={
                 repo.gain_24h === null
                   ? tr("24h gain warming up")
-                  : `${repo.gain_24h >= 0 ? "+" : ""}${repo.gain_24h.toLocaleString("en-US")} in 24h (measured)`
+                  : `${repo.gain_24h >= 0 ? "+" : ""}${num(repo.gain_24h)} in 24h (measured)`
               }
             />
             <Glance
@@ -669,7 +670,7 @@ export function Dossier({
             value={
               repo.gain_24h === null
                 ? null
-                : `${repo.gain_24h >= 0 ? "+" : ""}${repo.gain_24h.toLocaleString("en-US")}`
+                : `${repo.gain_24h >= 0 ? "+" : ""}${num(repo.gain_24h)}`
             }
             hint={repo.gain_24h === null ? tr("Needs a 24h snapshot") : tr("Measured")}
           />
@@ -679,7 +680,7 @@ export function Dossier({
             value={
               repo.forkGain24h === null
                 ? null
-                : `${repo.forkGain24h >= 0 ? "+" : ""}${repo.forkGain24h.toLocaleString("en-US")}`
+                : `${repo.forkGain24h >= 0 ? "+" : ""}${num(repo.forkGain24h)}`
             }
             hint={repo.forkGain24h === null ? tr("Needs a 24h snapshot") : tr("Net change")}
           />
@@ -696,7 +697,7 @@ export function Dossier({
           />
           <Tile
             label={tr("Age")}
-            value={`${ageDays.toLocaleString("en-US")}d`}
+            value={`${num(ageDays)}d`}
             hint={
               daysSincePush === null
                 ? tr("Push date unknown")

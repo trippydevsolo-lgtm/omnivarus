@@ -5,6 +5,7 @@ import { timeAgo } from "@/lib/signals";
 import { interpolate } from "./format";
 import { intlTag, type Locale } from "./locales";
 import { countOf, lookup, pluralForm, type Messages, type Text } from "./messages";
+import { formatNumber, localizeVars } from "./number";
 
 export type { MessageKey } from "./en";
 export { msg } from "./messages";
@@ -28,7 +29,8 @@ export function translate(
 ): string {
   const n = countOf(key, vars, tag);
   const form = n === null ? undefined : pluralForm(tag, n);
-  const out = interpolate(lookup(messages, key, form), vars);
+  // Counts handed over the en-US way ("1,204") are written in the page language ("1.204" in German).
+  const out = interpolate(lookup(messages, key, form, tag), localizeVars(vars, tag));
   // Text with no right-to-left letters (English left untranslated) inside a right-to-left page: an invisible left-to-right mark after
   // closing punctuation keeps "run." from showing as ".run".
   if (
@@ -68,6 +70,12 @@ export function useI18n(): I18n {
 
 export function useT(): Translate {
   return useContext(I18nContext).t;
+}
+
+/** Writes a count in the current language: 1,204 / 1.204 / 1 204. Latin digits everywhere. */
+export function useNum(): (n: number) => string {
+  const { tag } = useContext(I18nContext);
+  return useCallback((n: number) => formatNumber(n, tag), [tag]);
 }
 
 /** "3h ago" in the current language. */

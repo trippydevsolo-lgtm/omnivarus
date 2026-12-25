@@ -5,7 +5,7 @@ import { z } from "zod";
 
 import { EmbedPanel } from "@/components/embed-panel";
 import { Breadcrumbs, DocsLink, PageHeader, Panel, StateBox } from "@/components/kit";
-import { useT } from "@/i18n";
+import { useT, useNum } from "@/i18n";
 import { getBadgeRepo, getFeatured } from "@/lib/badge-page.functions";
 
 import { fixed1 } from "@/lib/signals";
@@ -59,6 +59,7 @@ const badgeSrc = (full: string) => {
 };
 
 function BadgePage() {
+  const num = useNum();
   const tr = useT();
   const { repo } = Route.useSearch();
   const loaded = Route.useLoaderData();
@@ -205,7 +206,7 @@ function BadgePage() {
             rows={featured.data?.breakout.map((b) => ({
               full_name: b.full_name,
               meta: tr("+{n} stars in 7 days · momentum {m}", {
-                n: b.gain7d.toLocaleString("en-US"),
+                n: num(b.gain7d),
                 m: fixed1(b.momentum),
               }),
             }))}

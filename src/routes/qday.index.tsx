@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Breadcrumbs, DocsLink, PageHeader, Panel, Tile, TileGrid } from "@/components/kit";
 import { CHROME_P256_CUTOFF } from "@/lib/evidence";
 
-import { msg, useT } from "@/i18n";
+import { msg, useT, useNum } from "@/i18n";
 export const Route = createFileRoute("/qday/")({
   head: () => ({
     meta: [
@@ -29,7 +29,7 @@ const DAY = 86_400_000;
 const STANDARDS_OUT = Date.UTC(2024, 7, 13);
 const DEPRECATED = Date.UTC(2030, 11, 31);
 const DISALLOWED = Date.UTC(2035, 11, 31);
-const days = (ms: number) => Math.max(0, Math.floor(ms / DAY)).toLocaleString("en-US");
+const wholeDays = (ms: number) => Math.max(0, Math.floor(ms / DAY));
 
 const STANDARDS = [
   {
@@ -50,6 +50,8 @@ const STANDARDS = [
 
 function QDayClock() {
   const tr = useT();
+  const num = useNum();
+  const days = (ms: number) => num(wholeDays(ms));
   const now = Date.now();
   return (
     <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">

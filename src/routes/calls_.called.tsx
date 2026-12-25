@@ -23,7 +23,7 @@ import { HIT_7D, NO_REPEAT_DAYS } from "@/lib/early";
 import { shareImage } from "@/lib/feeds";
 import { callsQuery } from "@/lib/radar.queries";
 
-import { msg, useT } from "@/i18n";
+import { msg, useT, useNum } from "@/i18n";
 
 const searchSchema = z.object({
   page: z.number().int().min(1).max(2000).optional().catch(undefined),
@@ -68,6 +68,7 @@ export const Route = createFileRoute("/calls_/called")({
 });
 
 function CalledPage() {
+  const num = useNum();
   const tr = useT();
   const sortId = useId();
   const { data } = useSuspenseQuery({ ...callsQuery, initialData: Route.useLoaderData() });
@@ -105,9 +106,7 @@ function CalledPage() {
           )}
         </p>
         <p className="label-mono mt-3 text-muted-foreground">
-          {calls.length === 1
-            ? tr("1 call")
-            : tr("{n} calls", { n: calls.length.toLocaleString("en-US") })}
+          {calls.length === 1 ? tr("1 call") : tr("{n} calls", { n: num(calls.length) })}
           {" · "}
           {tr("{n} can't be called again yet", { n: cooling })}
         </p>

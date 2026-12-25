@@ -23,7 +23,7 @@ import { authorsQuery, buildersQuery, followersQuery } from "@/lib/radar.queries
 import { formatCompact, fixed1 } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
-import { msg, useT } from "@/i18n";
+import { msg, useT, useNum } from "@/i18n";
 
 /** Builders' pages, each its own address via ?tab= (Ranked has none, so old links still land there). */
 const TABS = [
@@ -112,6 +112,7 @@ export const Route = createFileRoute("/authors")({
 });
 
 function Authors() {
+  const num = useNum();
   const tr = useT();
   const loaded = Route.useLoaderData();
   const search = Route.useSearch();
@@ -304,10 +305,8 @@ function Authors() {
                 <div>
                   <h2 className="label-mono text-signal">{tr("// Ranked by top 3 repos")}</h2>
                   <p className="label-mono mt-1 text-muted-foreground">
-                    {total.toLocaleString("en-US")} {tr("builders")}
-                    {pages > 1
-                      ? ` · ${(offset + 1).toLocaleString("en-US")}–${(offset + shown.length).toLocaleString("en-US")}`
-                      : ""}
+                    {num(total)} {tr("builders")}
+                    {pages > 1 ? ` · ${num(offset + 1)}–${num(offset + shown.length)}` : ""}
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-3">

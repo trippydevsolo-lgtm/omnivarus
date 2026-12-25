@@ -1,3 +1,4 @@
+import { formatNumber } from "@/i18n/number";
 import { ChevronDown, UserRound } from "lucide-react";
 import { useLiveStatus } from "@/hooks/use-live";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -154,7 +155,7 @@ function StatusStrip() {
               : t("status.live")}
         <span className="sr-only">{socket ? t("status.connected") : t("status.paused")}</span>
       </span>
-      <span>{t("status.repos", { count: overview.repos.toLocaleString(tag) })}</span>
+      <span>{t("status.repos", { count: formatNumber(overview.repos, tag) })}</span>
       <span className="hidden sm:inline">
         {t("status.monitored", { count: formatCompact(overview.stars) })}
       </span>

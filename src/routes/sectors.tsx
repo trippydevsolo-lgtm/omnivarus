@@ -15,7 +15,7 @@ import {
   type SectorMetric,
 } from "@/components/sector-bars";
 import { SectorHeatGrid } from "@/components/sector-heat";
-import { msg, useT } from "@/i18n";
+import { msg, useT, useNum } from "@/i18n";
 import { sectorHeatQuery } from "@/lib/radar.queries";
 import type { SectorHeat } from "@/lib/sector-heat";
 import { SECTOR_NAMES } from "@/lib/sectors";
@@ -86,6 +86,7 @@ function sortRows(heat: SectorHeat[], sort: TableSort, asc: boolean): SectorHeat
 }
 
 function SectorsPage() {
+  const num = useNum();
   const tr = useT();
   const search = Route.useSearch();
   const view: View = search.view ?? "heat";
@@ -108,12 +109,12 @@ function SectorsPage() {
           unsorted > 0
             ? tr("{repos} repos in {n} sectors · {m} not sorted yet", {
                 n: SECTOR_NAMES.length,
-                repos: tracked.toLocaleString("en-US"),
-                m: unsorted.toLocaleString("en-US"),
+                repos: num(tracked),
+                m: num(unsorted),
               })
             : tr("{repos} repos in {n} sectors", {
                 n: SECTOR_NAMES.length,
-                repos: tracked.toLocaleString("en-US"),
+                repos: num(tracked),
               })
         }
         title={tr("Sectors")}
@@ -129,7 +130,7 @@ function SectorsPage() {
               className="underline underline-offset-4 hover:text-foreground"
             >
               {tr("See the {n} repos not sorted into a sector yet", {
-                n: unsorted.toLocaleString("en-US"),
+                n: num(unsorted),
               })}
             </Link>
           </p>
@@ -177,6 +178,7 @@ function SectorsPage() {
 
 function SectorTable({ heat, sort, asc }: { heat: SectorHeat[]; sort: TableSort; asc: boolean }) {
   const tr = useT();
+  const num = useNum();
   const rows = sortRows(heat, sort, asc);
   const rankOf = new Map(heat.map((s, i) => [s.sector, i + 1]));
   const head = (id: TableSort, label: string, right = false) => {
@@ -249,7 +251,7 @@ function SectorTable({ heat, sort, asc }: { heat: SectorHeat[]; sort: TableSort;
                   <NewTag sector={s.sector} className="text-signal" />
                 </span>
               </td>
-              <td className="num px-3 py-2 text-right">{s.count.toLocaleString("en-US")}</td>
+              <td className="num px-3 py-2 text-right">{num(s.count)}</td>
               <td className="num px-3 py-2 text-right">{s.median.toFixed(1)}</td>
               <td className="px-3 py-2 text-right">
                 {s.measured > 0 ? (

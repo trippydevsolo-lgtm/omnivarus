@@ -7,7 +7,7 @@ import { HIT_7D } from "@/lib/early";
 import { callMarker } from "@/lib/movers";
 import { cn } from "@/lib/utils";
 
-import { useT } from "@/i18n";
+import { useT, useNum } from "@/i18n";
 const HOUR = 3_600_000;
 const DAY = 86_400_000;
 const RANGES = [
@@ -24,8 +24,6 @@ const W = 600;
 const H = 200;
 const PAD_Y = 12;
 
-const fmt = (n: number) => n.toLocaleString("en-US");
-const signed = (n: number) => `${n > 0 ? "+" : n < 0 ? "−" : "±"}${fmt(Math.abs(n))}`;
 const pct = (n: number, base: number) =>
   base > 0
     ? `${n >= 0 ? "+" : "−"}${Math.abs((n / base) * 100).toFixed(n / base < 0.01 && n !== 0 ? 2 : 1)}%`
@@ -66,6 +64,8 @@ export function StarChart({
   call?: ChartCall | null;
 }) {
   const tr = useT();
+  const fmt = useNum();
+  const signed = (n: number) => `${n > 0 ? "+" : n < 0 ? "−" : "±"}${fmt(Math.abs(n))}`;
   const [range, setRange] = useState<RangeKey>("7D");
   const [active, setActive] = useState<number | null>(null);
   const boxRef = useRef<HTMLDivElement>(null);

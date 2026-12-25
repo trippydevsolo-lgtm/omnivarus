@@ -14,7 +14,7 @@ import { classifySignal, formatCompact, formatVelocity, licenseLabel, fixed1 } f
 import { isOwnRepo } from "@/lib/sector-heat";
 import { cn } from "@/lib/utils";
 
-import { useT, useTimeAgo } from "@/i18n";
+import { useT, useTimeAgo, useNum } from "@/i18n";
 import { msg } from "@/i18n/messages";
 export const hueStyle = (sector: string) => ({ "--hue": sectorHue(sector) }) as CSSProperties;
 
@@ -182,6 +182,7 @@ export function Spark({
   hot?: boolean;
   className?: string;
 }) {
+  const num = useNum();
   const tr = useT();
   const pts = points ?? [];
   const min = Math.min(...pts);
@@ -200,8 +201,8 @@ export function Spark({
       className={cn("h-5 w-16 shrink-0", className)}
       role="img"
       aria-label={tr("Recent stars: {us} to {us2}", {
-        us: min.toLocaleString("en-US"),
-        us2: max.toLocaleString("en-US"),
+        us: num(min),
+        us2: num(max),
       })}
     >
       <polyline

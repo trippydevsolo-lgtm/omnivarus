@@ -12,7 +12,7 @@ import { CALL_MIN_CONFIDENCE, CALL_THRESHOLD, HIT_30D, HIT_7D, WARMUP_DAYS } fro
 import { shareImage } from "@/lib/feeds";
 import { callsQuery } from "@/lib/radar.queries";
 
-import { msg, useT } from "@/i18n";
+import { msg, useT, useNum } from "@/i18n";
 
 export const Route = createFileRoute("/calls_/method")({
   loader: ({ context }) => context.queryClient.ensureQueryData(callsQuery),
@@ -41,6 +41,7 @@ export const Route = createFileRoute("/calls_/method")({
 });
 
 function Method() {
+  const num = useNum();
   const tr = useT();
   const { data } = useSuspenseQuery({ ...callsQuery, initialData: Route.useLoaderData() });
   return (
@@ -135,7 +136,7 @@ function Method() {
                     <span className="flex flex-col items-end gap-1 text-right">
                       {ext?.hn && ext.hn.points > 0 ? (
                         <span className="label-mono text-signal">
-                          {ext.hn.points.toLocaleString("en-US")} {tr("HN points")}
+                          {num(ext.hn.points)} {tr("HN points")}
                         </span>
                       ) : null}
                       {ext?.notable && ext.notable.count > 0 ? (

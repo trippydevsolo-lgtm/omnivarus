@@ -9,7 +9,7 @@ import type { getGraph } from "@/lib/builders.functions";
 import { graphQuery } from "@/lib/radar.queries";
 import { cn } from "@/lib/utils";
 
-import { msg, useT } from "@/i18n";
+import { msg, useT, useNum } from "@/i18n";
 export const Route = createFileRoute("/graph")({
   loader: ({ context }) => context.queryClient.ensureQueryData(graphQuery),
   head: () => ({
@@ -82,6 +82,7 @@ export type GraphData = Awaited<ReturnType<typeof getGraph>>;
 
 /** The graph page body for one graph answer. Exported for tests. */
 export function GraphView({ data }: { data: GraphData }) {
+  const num = useNum();
   const tr = useT();
   const [hovered, setHovered] = useState<string | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
@@ -433,7 +434,7 @@ export function GraphView({ data }: { data: GraphData }) {
                         aria-pressed={picked === id}
                         aria-label={tr("Repository {fullName}, {stars} stars", {
                           fullName: r.full_name,
-                          stars: r.stars.toLocaleString("en-US"),
+                          stars: num(r.stars),
                         })}
                         className={cn(
                           "cursor-pointer outline-none transition-opacity focus-visible:[&>rect:nth-child(2)]:stroke-signal",
@@ -558,10 +559,10 @@ export function GraphView({ data }: { data: GraphData }) {
                   <p className="mt-2 text-sm text-muted-foreground">
                     {tr("{repos} tracked repos · {commits} commits in 90 days", {
                       repos: pickedBuilder.repos,
-                      commits: pickedBuilder.commits.toLocaleString("en-US"),
+                      commits: num(pickedBuilder.commits),
                     })}
                     {pickedBuilder.followers !== null
-                      ? ` · ${tr("{followers} GitHub followers", { followers: pickedBuilder.followers.toLocaleString("en-US") })}`
+                      ? ` · ${tr("{followers} GitHub followers", { followers: num(pickedBuilder.followers) })}`
                       : ""}
                   </p>
                   {pickedBuilder.commits === 0 ? (
@@ -591,7 +592,7 @@ export function GraphView({ data }: { data: GraphData }) {
                   <p className="label-mono text-muted-foreground">{tr("Repository")}</p>
                   <h2 className="mt-1 break-all font-mono text-lg">{pickedRepo.full_name}</h2>
                   <p className="mt-2 text-sm text-muted-foreground">
-                    {pickedRepo.sector} · {pickedRepo.stars.toLocaleString("en-US")} ★
+                    {pickedRepo.sector} · {num(pickedRepo.stars)} ★
                   </p>
                   <Link
                     to="/repo/$owner/$name"

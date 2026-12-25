@@ -14,9 +14,10 @@ import type { RepoLike } from "@/lib/radar.queries";
 import { classifySignal, formatCompact, licenseShort, fixed1 } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
-import { useT, useTimeAgo } from "@/i18n";
+import { useT, useTimeAgo, useNum } from "@/i18n";
 
 function TopCard({ repo, rank }: { repo: RepoLike; rank: number }) {
+  const num = useNum();
   const tr = useT();
   const first = rank === 1;
   const hot = classifySignal(repo) === "BREAKOUT";
@@ -82,8 +83,8 @@ function TopCard({ repo, rank }: { repo: RepoLike; rank: number }) {
           className="mt-3 h-14 w-full"
           role="img"
           aria-label={tr("Stars over recent readings: {spark} to {spark2}", {
-            spark: Math.min(...(repo.spark ?? [])).toLocaleString("en-US"),
-            spark2: Math.max(...(repo.spark ?? [])).toLocaleString("en-US"),
+            spark: num(Math.min(...(repo.spark ?? []))),
+            spark2: num(Math.max(...(repo.spark ?? []))),
           })}
         >
           <path d={chart.area} fill={stroke} fillOpacity="0.12" />

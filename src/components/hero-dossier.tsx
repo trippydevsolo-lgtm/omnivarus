@@ -10,9 +10,10 @@ import { heroReasons, starPath } from "@/lib/hero-dossier";
 import type { RepoRow } from "@/lib/radar.queries";
 import { classifySignal, formatCompact, timeAgo } from "@/lib/signals";
 
-import { useI18n, useT, useTimeAgo } from "@/i18n";
+import { useI18n, useT, useTimeAgo, useNum } from "@/i18n";
 /** The home hero's right column: a live mini-dossier of the loudest blip, with real actions. */
 export function HeroDossier({ repo }: { repo: RepoRow }) {
+  const num = useNum();
   const ago = useTimeAgo();
   const tr = useT();
   const { tag } = useI18n();
@@ -98,8 +99,8 @@ export function HeroDossier({ repo }: { repo: RepoRow }) {
             className="hero-chart mt-2 h-24 w-full"
             role="img"
             aria-label={tr("Stars over recent readings: {spark} to {spark2}", {
-              spark: Math.min(...(repo.spark ?? [])).toLocaleString("en-US"),
-              spark2: Math.max(...(repo.spark ?? [])).toLocaleString("en-US"),
+              spark: num(Math.min(...(repo.spark ?? []))),
+              spark2: num(Math.max(...(repo.spark ?? []))),
             })}
           >
             <path d="M0 85H400M0 57H400M0 29H400" stroke="var(--border)" strokeWidth="1" />

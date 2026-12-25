@@ -4,20 +4,12 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
-import {
-  DAY,
-  Outcome,
-  daysUntil,
-  day,
-  growth,
-  stars,
-  type CallRow,
-} from "@/components/call-receipt";
+import { DAY, Outcome, daysUntil, day, growth, type CallRow } from "@/components/call-receipt";
 import { HIT_30D, HIT_7D, NO_REPEAT_DAYS, callOutcome, callProgress } from "@/lib/early";
 import { coolingDown } from "@/lib/called-list";
 import { cn } from "@/lib/utils";
 
-import { useT } from "@/i18n";
+import { useT, useNum } from "@/i18n";
 
 /** Calls still inside the no-repeat window, newest first, each with its Call number. */
 export function recentCalls(calls: CallRow[], now: number) {
@@ -28,6 +20,7 @@ export function recentCalls(calls: CallRow[], now: number) {
 
 export function CalledRow({ c, n, now }: { c: CallRow; n: number; now: number }) {
   const tr = useT();
+  const num = useNum();
   const [owner = "", name = ""] = c.full_name.split("/");
   const calledAt = new Date(c.called_at).getTime();
   const graded7 =
@@ -76,7 +69,7 @@ export function CalledRow({ c, n, now }: { c: CallRow; n: number; now: number })
       <div className="min-w-0 text-sm">
         <p className="flex flex-wrap items-baseline justify-between gap-x-3 font-mono tabular-nums">
           <span>
-            {stars(c.stars_at_call)} → {c.stars_now === null ? "—" : stars(c.stars_now)} ⭐
+            {num(c.stars_at_call)} → {c.stars_now === null ? "—" : num(c.stars_now)} ⭐
           </span>
           {c.stars_now !== null ? (
             <span className="text-xs text-muted-foreground">

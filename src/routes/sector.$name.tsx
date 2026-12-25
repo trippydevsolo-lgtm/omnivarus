@@ -10,7 +10,7 @@ import { sectorQuery } from "@/lib/radar.queries";
 import { matchSectorName, SECTOR_NAMES } from "@/lib/sectors";
 import { formatCompact, LICENSE_TIERS, licenseTier, fixed1 } from "@/lib/signals";
 
-import { msg, useT } from "@/i18n";
+import { msg, useT, useNum } from "@/i18n";
 export const Route = createFileRoute("/sector/$name")({
   loader: ({ context, params }) => {
     if (!SECTOR_NAMES.includes(params.name)) {
@@ -66,6 +66,7 @@ export const Route = createFileRoute("/sector/$name")({
 });
 
 function SectorPage() {
+  const num = useNum();
   const tr = useT();
   const { name } = Route.useParams();
   const { data } = useSuspenseQuery({ ...sectorQuery(name), initialData: Route.useLoaderData() });
@@ -124,7 +125,7 @@ function SectorPage() {
       </div>
 
       <TileGrid className="mt-10 grid-cols-2 md:grid-cols-5">
-        <Tile label={tr("Repos tracked")} value={b.repos.toLocaleString("en-US")} />
+        <Tile label={tr("Repos tracked")} value={num(b.repos)} />
         <Tile label={tr("Total stars")} value={formatCompact(b.stars)} />
         <Tile label={tr("Total forks")} value={formatCompact(b.forks)} />
         <Tile

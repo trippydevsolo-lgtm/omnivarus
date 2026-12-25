@@ -7,7 +7,7 @@ import { OrderToggle } from "@/components/order-toggle";
 import { Pager } from "@/components/pager";
 import { RepoHover, SectorChip, Spark } from "@/components/repo-bits";
 import { RouteError } from "@/components/route-states";
-import { msg, useT } from "@/i18n";
+import { msg, useT, useNum } from "@/i18n";
 import { MOVER_SORTS } from "@/lib/movers";
 import { moversQuery } from "@/lib/radar.queries";
 import { SECTOR_NAMES } from "@/lib/sectors";
@@ -70,12 +70,12 @@ export const Route = createFileRoute("/movers")({
   ),
 });
 
-const fmt = (n: number) => n.toLocaleString("en-US");
 const day = (ms: number) =>
   new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 
 function MoversPage() {
   const tr = useT();
+  const fmt = useNum();
   const search = Route.useSearch();
   const deps = depsOf(search);
   const { sector } = search;

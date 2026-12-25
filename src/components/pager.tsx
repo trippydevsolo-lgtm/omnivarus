@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from "react";
 import { pageItems, parsePage } from "@/lib/pager";
 import { cn } from "@/lib/utils";
 
-import { useT } from "@/i18n";
+import { useT, useNum } from "@/i18n";
 type Props = {
   page: number;
   pages: number;
@@ -24,6 +24,7 @@ const off = "pointer-events-none border-border/50 opacity-40";
 /** Numbered pager with First/Last, Prev/Next and a jump-to-page box.
  * Phones get Prev/Next with the page box between them; tablets and up see the numbers too. */
 export function Pager({ page, pages, onPage, label, className, compact }: Props) {
+  const num = useNum();
   const tr = useT();
   const inputId = useId();
   const [draft, setDraft] = useState(String(page));
@@ -139,7 +140,7 @@ export function Pager({ page, pages, onPage, label, className, compact }: Props)
             className="min-h-11 w-16 border border-border bg-background px-2 text-center font-mono tabular-nums focus-visible:border-signal md:min-h-9"
           />
           <span id={`${inputId}-of`} className="label-mono text-muted-foreground">
-            {tr("of")} {pages.toLocaleString("en-US")}
+            {tr("of")} {num(pages)}
           </span>
           <button type="submit" className={cn(cell, idle, "px-3")}>
             {tr("Go")}

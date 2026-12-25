@@ -19,7 +19,7 @@ import {
   rateText,
 } from "@/lib/early";
 
-import { useT } from "@/i18n";
+import { useT, useNum } from "@/i18n";
 
 export type CallsTab = "calls" | "board" | "called" | "finds" | "record" | "method";
 
@@ -48,6 +48,7 @@ export function CallsShell({
   tab: CallsTab;
   children: ReactNode;
 }) {
+  const num = useNum();
   const tr = useT();
   const strip = useRef<HTMLUListElement>(null);
   // On narrow screens the tab strip scrolls sideways: bring the open tab into view.
@@ -139,7 +140,7 @@ export function CallsShell({
             pending={calls.length === 0}
             hint={
               calls.length > 0
-                ? tr("{n} repos past warm-up", { n: data.scored.toLocaleString("en-US") })
+                ? tr("{n} repos past warm-up", { n: num(data.scored) })
                 : firstPossible
                   ? tr("First possible {firstPossible}", { firstPossible })
                   : next

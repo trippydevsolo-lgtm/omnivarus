@@ -1,5 +1,6 @@
 import type { Locale } from "./locales";
 import { en, type MessageKey } from "./en";
+import { localizeValue } from "./number";
 
 /** Keyed strings (en.ts) and plain English strings used as their own key, both in one file per language. */
 export type Messages = Partial<Record<string, string>>;
@@ -88,7 +89,9 @@ export function countOf(
     // values are counts, so a mark followed by exactly three digits is never a decimal here.
     // Anything else ("1,5" in German) is read with the language's decimal mark.
     const { decimal } = separators(tag);
-    const grouped = /^-?\d{1,3}([,.'\u00a0\u202f\u2019 ]\d{3})+$/.test(w);
+    // Hindi groups lakhs and crores in twos ("12,04,567"), so inner groups may be two digits; the last is always three.
+    const grouped =
+      /^-?\d{1,3}(?:[,.'\u00a0\u202f\u2019 ]\d{2,3})*[,.'\u00a0\u202f\u2019 ]\d{3}$/.test(w);
     const s = grouped ? w.replace(/[^\d-]/g, "") : w.replace(decimal, ".");
     return /^-?\d+(\.\d+)?$/.test(s) ? Number(s) : null;
   };
@@ -109,12 +112,23 @@ export function countOf(
  * A translated string, or the English one when this language has no translation yet. With a plural
  * form ("one", "few"...), the hand-written form for it wins when the language has one.
  */
-export function lookup(messages: Messages, key: Text, form?: Intl.LDMLPluralRule): string {
+export function lookup(
+  messages: Messages,
+  key: Text,
+  form?: Intl.LDMLPluralRule,
+  tag = "en",
+): string {
   if (form) {
     const p = messages[`${key}${PLURAL_SEP}${form}`];
     if (p) return p;
   }
-  return messages[key] ?? (en as Record<string, string>)[key] ?? matchPattern(messages, key) ?? key;
+  return (
+    messages[key] ??
+    (en as Record<string, string>)[key] ??
+    matchPattern(messages, key, tag) ??
+    // A bare count handed to t() ("1,204" in a table cell) is written in the page language too.
+    localizeValue(key, tag)
+  );
 }
 
 type Pattern = { re: RegExp; key: string; names: string[]; fixed: number };
@@ -127,7 +141,7 @@ const matched = new WeakMap<Messages, Map<string, string | null>>();
  * declare permissions"), and the template's translation is filled with the same values. Values that
  * are themselves known strings are translated too. Misses return null and fall back to English.
  */
-function matchPattern(messages: Messages, text: string): string | null {
+function matchPattern(messages: Messages, text: string, tag = "en"): string | null {
   if (!text || text.length > 2000) return null;
   let seen = matched.get(messages);
   if (!seen) matched.set(messages, (seen = new Map()));
@@ -168,7 +182,7 @@ function matchPattern(messages: Messages, text: string): string | null {
     let t = messages[p.key]!;
     p.names.forEach((name, i) => {
       const v = m[i + 1]!;
-      t = t.split(`{${name}}`).join(messages[v] ?? v);
+      t = t.split(`{${name}}`).join(messages[v] ?? localizeValue(v, tag));
     });
     out = t;
     break;
