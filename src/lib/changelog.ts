@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-25",
+    title: msg("Sectors page counts repos not sorted yet"),
+    body: msg(
+      "The Sectors page counted only repos placed in one of the 25 named sectors, so it showed fewer repos than Omnivarus lists. It now says how many repos are in the 25 sectors and how many are not sorted into a sector yet, with a link to see those in the Screener. No repo moved sector, and nothing here changes a score, label or Call.",
+    ),
+  },
+  {
+    date: "2026-12-25",
     title: msg("Plural fix for large totals in Portuguese and German"),
     body: msg(
       "Also from arjunbattula17's review. Totals such as \"1.204 repos\" are written with a dot in Portuguese and German, and the plural check read that dot as a decimal point, so Portuguese showed the singular for every total from 1,000 to 1,999 and German did at exactly 1,000. Counts are now read with each language's own digit grouping, with a test for it. Three older translations in Arabic, Korean and Chinese that the earlier run had replaced are back as well. Nothing here changes a score, label or Call.",

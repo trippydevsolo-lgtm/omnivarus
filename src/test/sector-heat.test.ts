@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { isOwnRepo, sectorHeat, type HeatInput } from "@/lib/sector-heat";
+import { isOwnRepo, sectorHeat, unsortedCount, type HeatInput } from "@/lib/sector-heat";
 import { pqcEvidence } from "@/lib/evidence";
 
 const row = (
@@ -72,5 +72,18 @@ describe("known post-quantum libraries", () => {
   it("leaves other libraries at their own evidence", () => {
     const e = pqcEvidence({ repo: "someone/own-mlkem", pqc: [{ hits: 3 }], crypto: [] });
     expect(e).toMatchObject({ level: "mentioned", knownLibrary: false });
+  });
+});
+
+describe("unsortedCount", () => {
+  it("counts Uncatalogued, empty and unknown sectors, not named ones", () => {
+    const rows = [
+      row("AI", "a", 1),
+      row("Uncatalogued", "u", 1),
+      row(null, "n", 1),
+      row("Old sector", "o", 1),
+    ];
+    expect(unsortedCount(rows, ["AI", "Rust"])).toBe(3);
+    expect(sectorHeat(rows, ["AI", "Rust"]).reduce((n, s) => n + s.count, 0)).toBe(1);
   });
 });

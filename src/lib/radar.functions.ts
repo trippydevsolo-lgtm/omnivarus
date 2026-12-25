@@ -20,7 +20,7 @@ import {
 import { LIST_COLS, SEED_STEPS, loadRepo, publicDb, runSweep, withSparks } from "./radar.server";
 import { ADULT_FILTER } from "./adult";
 import { SECTOR_NAMES } from "./sectors";
-import { sectorHeat, type HeatInput, type SectorHeat } from "./sector-heat";
+import { sectorHeat, unsortedCount, type HeatInput, type SectorHeatData } from "./sector-heat";
 
 export type Overview = {
   repos: number;
@@ -552,9 +552,9 @@ const HEAT_MAX_PAGES = 10;
  * two minutes. Flagged and adult repos are never read. An empty answer is never kept.
  */
 export const getSectorHeat = createServerFn({ method: "GET" }).handler(
-  async (): Promise<SectorHeat[]> => {
+  async (): Promise<SectorHeatData> => {
     try {
-      return await pageCache.get("sector-heat", async () => {
+      return await pageCache.get("sector-heat:v2", async () => {
         const db = publicDb();
         const rows: HeatInput[] = [];
         for (let page = 0; page < HEAT_MAX_PAGES; page++) {
@@ -573,11 +573,11 @@ export const getSectorHeat = createServerFn({ method: "GET" }).handler(
         }
         const heat = sectorHeat(rows, SECTOR_NAMES);
         if (heat.length === 0) throw new NotCached("no sector readings");
-        return heat;
+        return { heat, unsorted: unsortedCount(rows, SECTOR_NAMES) };
       });
     } catch (e) {
       if (!(e instanceof NotCached)) console.error(e);
-      return [];
+      return { heat: [], unsorted: 0 };
     }
   },
 );
