@@ -76,6 +76,16 @@ Project rules for contributors and coding agents are in `AGENTS.md`, `src/lib/AG
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Contributions are accepted under the project license and the [Contributor License Agreement](CLA.md): you keep your copyright, and the project owner may relicense contributions as part of Omnivarus.
 
+## Thanks
+
+People who helped make Omnivarus better:
+
+- **[@arjunbattula17](https://github.com/arjunbattula17)**: our first outside contributor. Reviewed the translations and caught overwritten words (#52) and a plural bug in Portuguese and German counts (#64). Fixed in #64 and #65.
+- **Jon (@guyjonos on Discord)**: gave the first live review, which led to clearer navigation, a plainer explanation of what the site does, and the Calls hit rate on the home page.
+- **The Discord community** at that review, for the early feedback.
+
+Helped and not listed? Open an issue or a PR and we'll add you.
+
 ## License
 
 Omnivarus
