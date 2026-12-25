@@ -137,6 +137,45 @@ const TOPIC_ALIASES: Record<string, string> = {
   infosec: "Cybersecurity",
   pentesting: "Cybersecurity",
   "agent-skills": "AI & Agents",
+  // Added 25 Dec 2026 from a hand review of the Uncatalogued list.
+  "agent-skill": "Coding Agents",
+  "ai-agent-skills": "Coding Agents",
+  "claude-code-skill": "Coding Agents",
+  "claude-code-plugins": "Coding Agents",
+  "codex-skill": "Coding Agents",
+  "codex-cli": "Coding Agents",
+  "ai-coding-agent": "Coding Agents",
+  "web-framework": "Frameworks",
+  webframework: "Frameworks",
+  server: "Frameworks",
+  nodejs: "Frameworks",
+  runtime: "Systems",
+  "javascript-runtime": "Systems",
+  "build-tool": "DevTools",
+  bundler: "DevTools",
+  "module-bundler": "DevTools",
+  compiler: "DevTools",
+  webauthn: "Identity & Crypto",
+  passkeys: "Identity & Crypto",
+  fido2: "Identity & Crypto",
+  passwordless: "Identity & Crypto",
+  openwrt: "Self-hosted",
+  luci: "Self-hosted",
+  homelab: "Self-hosted",
+  "self-hosting": "Self-hosted",
+  glsl: "Creative Coding",
+  shaders: "Creative Coding",
+  shader: "Creative Coding",
+  webgl: "Creative Coding",
+  webgl2: "Creative Coding",
+  threejs: "Creative Coding",
+  "three-js": "Creative Coding",
+  "generative-art": "Creative Coding",
+  "procedural-generation": "Creative Coding",
+  iphone: "Mobile",
+  benchmarks: "Data & Analytics",
+  dataset: "Data & Analytics",
+  datasets: "Data & Analytics",
 };
 
 /** Languages that place a repo when no topic does. Only languages with one clear home; JavaScript, Java and C# stay unplaced. */
@@ -175,6 +214,22 @@ const WEAK_TOPICS: ReadonlySet<string> = new Set([
   "database",
   "encryption",
   "tls",
+  // A CSS or Swift tag alone doesn't make a web frontend or a phone app (Electron, macOS apps).
+  "css",
+  "swift",
+  // Many Node projects that aren't servers or frameworks carry these; they need a second Frameworks topic.
+  "nodejs",
+  "server",
+]);
+
+/** Topics that mark a desktop Mac app: no sector covers those, so Swift or Objective-C doesn't send it to Mobile. */
+const MAC_TOPICS: ReadonlySet<string> = new Set([
+  "macos",
+  "macos-app",
+  "mac-app",
+  "mac",
+  "menu-bar-app",
+  "menubar",
 ]);
 
 function sectorOfTopic(t: string): string | undefined {
@@ -237,7 +292,9 @@ export function guessSector(topics: readonly string[], language: string | null):
     for (const s of SECTORS) {
       if (s.queries.some((q) => q === `language:${language}`)) return s.name;
     }
-    return LANGUAGE_ALIASES[language] ?? null;
+    const fromLanguage = LANGUAGE_ALIASES[language] ?? null;
+    if (fromLanguage === "Mobile" && topics.some((t) => MAC_TOPICS.has(t))) return null;
+    return fromLanguage;
   }
   return null;
 }
