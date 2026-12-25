@@ -1,4 +1,5 @@
 import { RouteError } from "@/components/route-states";
+import { previewText } from "@/lib/feeds";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
@@ -28,8 +29,11 @@ export const Route = createFileRoute("/sector/$name")({
         name: "description",
         content: `Momentum, languages, licenses and the loudest repositories in the ${params.name} sector of open source.`,
       },
-      { property: "og:title", content: `${params.name} sector — Omnivarus` },
-      { property: "og:description", content: `What is accelerating in ${params.name} right now.` },
+      { property: "og:title", content: previewText(`${params.name} sector — Omnivarus`) },
+      {
+        property: "og:description",
+        content: previewText(`What is accelerating in ${params.name} right now.`),
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

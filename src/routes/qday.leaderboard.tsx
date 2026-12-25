@@ -1,4 +1,5 @@
 import { RouteError } from "@/components/route-states";
+import { previewText } from "@/lib/feeds";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useRef } from "react";
@@ -45,11 +46,12 @@ export const Route = createFileRoute("/qday/leaderboard")({
         content:
           "Widely used crypto, auth and infrastructure libraries ranked by a first-pass post-quantum readiness reading.",
       },
-      { property: "og:title", content: "Q-Day readiness leaderboard — Omnivarus" },
+      { property: "og:title", content: previewText("Q-Day readiness leaderboard — Omnivarus") },
       {
         property: "og:description",
-        content:
+        content: previewText(
           "Which open-source libraries already ship ML-KEM and ML-DSA. First-pass readings, not a security audit.",
+        ),
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

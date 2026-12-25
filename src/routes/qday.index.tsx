@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
+import { previewText } from "@/lib/feeds";
 import { Breadcrumbs, DocsLink, PageHeader, Panel, Tile, TileGrid } from "@/components/kit";
 import { CHROME_P256_CUTOFF } from "@/lib/evidence";
 
@@ -13,10 +14,12 @@ export const Route = createFileRoute("/qday/")({
         content:
           "Harvest now, decrypt later, and the new NIST standards ML-KEM and ML-DSA, explained in plain words, with the dates that are actually known.",
       },
-      { property: "og:title", content: "Q-Day clock — Omnivarus" },
+      { property: "og:title", content: previewText("Q-Day clock — Omnivarus") },
       {
         property: "og:description",
-        content: "What Q-Day is, why it matters today, and how ready open-source libraries are.",
+        content: previewText(
+          "What Q-Day is, why it matters today, and how ready open-source libraries are.",
+        ),
       },
       { property: "og:type", content: "article" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -5,7 +5,7 @@ import { RouteError } from "@/components/route-states";
 import { UntrackedRepo } from "@/components/untracked-repo";
 import { isAdult } from "@/lib/adult";
 import { formatCompact, fixed1 } from "@/lib/signals";
-import { shareImage } from "@/lib/feeds";
+import { shareImage, previewText } from "@/lib/feeds";
 import { repoQuery } from "@/lib/radar.queries";
 
 import { msg } from "@/i18n";
@@ -36,10 +36,15 @@ export const Route = createFileRoute("/repo/$owner/$name")({
                   158,
                 ),
             },
-            { property: "og:title", content: `${loaderData.full_name} — Omnivarus dossier` },
+            {
+              property: "og:title",
+              content: previewText(`${loaderData.full_name} — Omnivarus dossier`),
+            },
             {
               property: "og:description",
-              content: (loaderData.description ?? "Repository signal dossier").slice(0, 158),
+              content: previewText(
+                (loaderData.description ?? "Repository signal dossier").slice(0, 158),
+              ),
             },
             { property: "og:type", content: "article" },
             ...(isAdult(loaderData) ? [{ name: "robots", content: "noindex" }] : []),

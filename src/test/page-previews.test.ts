@@ -22,4 +22,12 @@ describe("link previews", () => {
     expect(src).toMatch(/property: "og:title"/);
     expect(src).toMatch(/property: "og:description"/);
   });
+
+  // Hosting copies og:title/og:description into twitter:* and escapes them again, so raw ' " &
+  // showed on X as "&#x27;". Every preview value goes through previewText().
+  it.each(pages)("%s passes its preview text through previewText", (f) => {
+    const src = readFileSync(join(dir, f), "utf8");
+    const raw = src.match(/property: "og:(title|description)",\s*content:(?!\s*previewText\()/g);
+    expect(raw ?? []).toEqual([]);
+  });
 });

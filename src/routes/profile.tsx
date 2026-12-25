@@ -1,4 +1,5 @@
 import { msg } from "@/i18n/messages";
+import { previewText } from "@/lib/feeds";
 import { Rich } from "@/i18n/rich";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useT } from "@/i18n";
@@ -28,10 +29,10 @@ export const Route = createFileRoute("/profile")({
         name: "description",
         content: "Your Omnivarus watchlist, saved repos and account settings.",
       },
-      { property: "og:title", content: "Your profile — Omnivarus" },
+      { property: "og:title", content: previewText("Your profile — Omnivarus") },
       {
         property: "og:description",
-        content: "Your Omnivarus watchlist, saved repos and account settings.",
+        content: previewText("Your Omnivarus watchlist, saved repos and account settings."),
       },
       { name: "robots", content: "noindex" },
     ],

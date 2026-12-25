@@ -16,6 +16,8 @@ function Line({ repo, right, hot }: { repo: RepoRow; right: string; hot?: boolea
           <span className="text-muted-foreground" aria-hidden="true">
             ›{" "}
           </span>
+          {/* Owner too: a repo named like its owner ("future-agi") read as the leader beside it. */}
+          <span className="text-muted-foreground">{repo.owner}/</span>
           {repo.name}
         </span>
         <span className={`tabular-nums ${hot ? "text-hot" : "text-signal"}`}>{right}</span>

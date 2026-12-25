@@ -1,4 +1,5 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
+import { previewText } from "@/lib/feeds";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { z } from "zod";
@@ -46,8 +47,8 @@ export const Route = createFileRoute("/sectors")({
       meta: [
         { title },
         { name: "description", content: DESCRIPTION },
-        { property: "og:title", content: title },
-        { property: "og:description", content: DESCRIPTION },
+        { property: "og:title", content: previewText(title) },
+        { property: "og:description", content: previewText(DESCRIPTION) },
         { property: "og:type", content: "website" },
         { name: "twitter:card", content: "summary" },
         ...(variant ? [{ name: "robots", content: "noindex, follow" }] : []),

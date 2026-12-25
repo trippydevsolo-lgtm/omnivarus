@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { previewText } from "@/lib/feeds";
 import type { ReactNode } from "react";
 
 import { Breadcrumbs, PageHeader } from "@/components/kit";
@@ -120,8 +121,8 @@ export const legalHead = (title: string, description: string) => ({
   meta: [
     { title: `${title} — Omnivarus` },
     { name: "description", content: description },
-    { property: "og:title", content: `${title} — Omnivarus` },
-    { property: "og:description", content: description },
+    { property: "og:title", content: previewText(`${title} — Omnivarus`) },
+    { property: "og:description", content: previewText(description) },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ],

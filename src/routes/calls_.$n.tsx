@@ -9,7 +9,7 @@ import { Receipt, day } from "@/components/call-receipt";
 import { Breadcrumbs, DocsLink, PageHeader } from "@/components/kit";
 import { RouteError } from "@/components/route-states";
 import { CALL_THRESHOLD } from "@/lib/early";
-import { SITE_ORIGIN, shareImage } from "@/lib/feeds";
+import { SITE_ORIGIN, shareImage, previewText } from "@/lib/feeds";
 import { callQuery } from "@/lib/radar.queries";
 
 import { msg, useT } from "@/i18n";
@@ -37,8 +37,8 @@ export const Route = createFileRoute("/calls_/$n")({
       meta: [
         { title },
         { name: "description", content: desc },
-        { property: "og:title", content: title },
-        { property: "og:description", content: desc },
+        { property: "og:title", content: previewText(title) },
+        { property: "og:description", content: previewText(desc) },
         { property: "og:type", content: "article" },
         ...shareImage(
           `/api/public/og/call/${params.n}`,

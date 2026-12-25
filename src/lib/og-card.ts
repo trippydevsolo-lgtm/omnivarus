@@ -147,6 +147,23 @@ ${stats}`;
   return frame(inner, r.call ?? "DOSSIER");
 }
 
+export type HomeCard = { repos: number; sectors: number; calls: number };
+
+/** The home page's link preview: the headline, what the site measures and three live counts. */
+export function homeCardSvg(c: HomeCard): string {
+  const n = (v: number) => v.toLocaleString("en-US");
+  const inner = `
+<text x="64" y="206" font-family="Unbounded ExtraBold" font-size="56" fill="#ffffff">SEE THE NEXT BREAKOUT</text>
+<text x="64" y="272" font-family="Unbounded ExtraBold" font-size="56" fill="${GREEN}">REPO BEFORE EVERYONE</text>
+<text x="64" y="338" font-family="Unbounded ExtraBold" font-size="56" fill="${GREEN}">ELSE.</text>
+<text x="340" y="336" font-family="Space Grotesk Medium" font-size="28" fill="#c9ccd1">Rising GitHub repos, ranked by measured growth.</text>
+${stat(64, 420, "Repos tracked", n(c.repos), true)}
+${stat(336, 420, "Sectors", n(c.sectors))}
+${stat(608, 420, "Readings", "Hourly")}
+${stat(880, 420, "Calls logged", n(c.calls))}`;
+  return frame(inner, "FREE · NO ACCOUNT");
+}
+
 export type CallsCard = {
   calls: number;
   checked7: number;

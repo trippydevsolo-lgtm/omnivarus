@@ -9,7 +9,7 @@ import { CallsShell } from "@/components/calls-shell";
 import { Panel, StateBox } from "@/components/kit";
 import { RouteError } from "@/components/route-states";
 import { CALL_MIN_CONFIDENCE, CALL_THRESHOLD, HIT_30D, HIT_7D, WARMUP_DAYS } from "@/lib/early";
-import { shareImage } from "@/lib/feeds";
+import { shareImage, previewText } from "@/lib/feeds";
 import { callsQuery } from "@/lib/radar.queries";
 
 import { msg, useT, useNum } from "@/i18n";
@@ -24,11 +24,12 @@ export const Route = createFileRoute("/calls_/method")({
         content:
           "The fixed rules behind every Omnivarus call and hit, and the early evidence gathered while scores warm up.",
       },
-      { property: "og:title", content: "How a call is made — Omnivarus" },
+      { property: "og:title", content: previewText("How a call is made — Omnivarus") },
       {
         property: "og:description",
-        content:
+        content: previewText(
           "The rules for a call and a hit, fixed in advance, and the early evidence behind the scores.",
+        ),
       },
       { property: "og:type", content: "website" },
       ...shareImage("/api/public/og/calls", "Omnivarus Calls: public track record"),

@@ -1,4 +1,5 @@
 import { RouteError } from "@/components/route-states";
+import { previewText } from "@/lib/feeds";
 import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
@@ -53,11 +54,12 @@ export const Route = createFileRoute("/scanner")({
         content:
           "Scan any public GitHub repository for RSA and elliptic-curve cryptography, check ML-KEM and ML-DSA support, and get a migration guide. Free.",
       },
-      { property: "og:title", content: "Post-quantum scanner — Omnivarus" },
+      { property: "og:title", content: previewText("Post-quantum scanner — Omnivarus") },
       {
         property: "og:description",
-        content:
+        content: previewText(
           "Find quantum-vulnerable cryptography in a repository and what to replace it with.",
+        ),
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

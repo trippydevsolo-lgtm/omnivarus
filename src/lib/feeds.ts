@@ -29,6 +29,22 @@ export const canonicalUrl = (pathname: string) => {
 };
 
 /**
+ * Preview text for og:title and og:description. Hosting copies those tags into twitter:title and
+ * twitter:description and escapes them a second time, so a straight ' " or & showed up on X as
+ * "&#x27;", "&quot;" or "&amp;". Typographic quotes and "and" need no escaping, so they survive.
+ */
+export function previewText(s: string): string {
+  return s
+    .replace(/(^|[\s([])'/g, "$1\u2018")
+    .replace(/'/g, "\u2019")
+    .replace(/(^|[\s([])"/g, "$1\u201c")
+    .replace(/"/g, "\u201d")
+    .replace(/\s*&\s*/g, " and ")
+    .replace(/</g, "\u2039")
+    .replace(/>/g, "\u203a");
+}
+
+/**
  * Meta tags for a page's own link-preview picture (1200×630 PNG). `path` is an
  * /api/public/og/… route. Only pages with their own picture call this; the root never does.
  */

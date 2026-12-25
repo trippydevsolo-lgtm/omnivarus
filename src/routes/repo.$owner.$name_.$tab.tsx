@@ -6,7 +6,7 @@ import { Dossier } from "@/components/dossier";
 import { isAdult } from "@/lib/adult";
 import { DOSSIER_TABS, type DossierTab } from "@/lib/dossier-tabs";
 import { RouteError } from "@/components/route-states";
-import { shareImage } from "@/lib/feeds";
+import { shareImage, previewText } from "@/lib/feeds";
 import { repoQuery } from "@/lib/radar.queries";
 
 import { msg } from "@/i18n";
@@ -52,11 +52,15 @@ export const Route = createFileRoute("/repo/$owner/$name_/$tab")({
             },
             {
               property: "og:title",
-              content: `${loaderData.repo.full_name} — ${loaderData.label} · Omnivarus dossier`,
+              content: previewText(
+                `${loaderData.repo.full_name} — ${loaderData.label} · Omnivarus dossier`,
+              ),
             },
             {
               property: "og:description",
-              content: (HINTS[loaderData.tab] ?? "Repository signal dossier").slice(0, 158),
+              content: previewText(
+                (HINTS[loaderData.tab] ?? "Repository signal dossier").slice(0, 158),
+              ),
             },
             { property: "og:type", content: "article" },
             ...(isAdult(loaderData.repo) ? [{ name: "robots", content: "noindex" }] : []),

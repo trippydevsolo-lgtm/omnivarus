@@ -20,7 +20,7 @@ import {
   type CalledSort,
 } from "@/lib/called-list";
 import { HIT_7D, NO_REPEAT_DAYS } from "@/lib/early";
-import { shareImage } from "@/lib/feeds";
+import { shareImage, previewText } from "@/lib/feeds";
 import { callsQuery } from "@/lib/radar.queries";
 
 import { msg, useT, useNum } from "@/i18n";
@@ -50,10 +50,12 @@ export const Route = createFileRoute("/calls_/called")({
         content:
           "Every repo Omnivarus has called, with its stars since the call, its 7-day target and its receipt. Hits and misses both.",
       },
-      { property: "og:title", content: "Already called — Omnivarus" },
+      { property: "og:title", content: previewText("Already called — Omnivarus") },
       {
         property: "og:description",
-        content: "Every Call so far, sortable, with stars since the call and the 7-day target.",
+        content: previewText(
+          "Every Call so far, sortable, with stars since the call and the 7-day target.",
+        ),
       },
       { property: "og:type", content: "website" },
       ...shareImage("/api/public/og/calls", "Omnivarus Calls: public track record"),
