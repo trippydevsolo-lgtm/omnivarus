@@ -129,6 +129,12 @@ function Review() {
         <DocsLink to="malware-guard" className="ml-2">
           What the guard checks
         </DocsLink>
+        <Link
+          to="/admin/clusters"
+          className="label-mono ml-2 text-signal underline underline-offset-4"
+        >
+          Look-alike groups
+        </Link>
       </div>
 
       <Panel

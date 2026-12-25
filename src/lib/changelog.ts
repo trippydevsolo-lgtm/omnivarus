@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-25",
+    title: msg("Admin: a spotter for look-alike repo groups"),
+    body: msg(
+      "Fake download repos often come in batches: many brand-new accounts, each with one repo made the same week, near-identical star counts, a handful of commits and the same README title. A new admin page groups repos that share at least three of these signals so an admin can look at them together. It only reads: nothing there flags, hides or scores a repo, and any hide still goes through a reviewed change. Its first run found 11 listed repos from a group whose other 56 members were already hidden. Nothing here changes a score, label or Call.",
+    ),
+  },
+  {
+    date: "2026-12-25",
     title: msg("Status bar says Hourly instead of Live"),
     body: msg(
       'The status bar said Live right next to "Refreshed 36m ago", which read as a contradiction. Repo data refreshes about once an hour, so the bar now says Hourly. Pages still update on their own when a refresh lands. Thanks to Eric Hans for the feedback.',
