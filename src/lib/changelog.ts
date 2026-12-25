@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-25",
+    title: msg("Evidence step and Early Signal fixed"),
+    body: msg(
+      "After the hourly job was split, the malware guard ran again, but two steps still did not finish. The step that gathers outside evidence stopped after two repos because GitHub sometimes sends a commit author without a username, and the check let that through and then failed on it. A missing username is now skipped, and one repo that fails is reported and skipped instead of stopping the rest. Early Signal scoring was being cut off after the hourly star readings in the same run, so it now runs first, using the readings already stored. How repos are scored and flagged is unchanged.",
+    ),
+  },
+  {
+    date: "2026-12-25",
     title: msg("Afrikaans: Screener and dossier pages written by hand"),
     body: msg(
       "The Screener and every dossier tab (overview, trust, people, code, rivals and community) are now in Afrikaans, checked by hand: 277 lines that still showed in English. A few words are kept as they are, such as Screener, Momentum, Breakout and Called it. Other pages are still mostly English, so Afrikaans stays marked as in progress. Text only: no score, label or Call changes.",

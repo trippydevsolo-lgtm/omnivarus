@@ -13,7 +13,9 @@ export function stepsFor(job: string, part: number): Step[] {
   if (job === "qday") return ["qday"];
   if (job === "readings") {
     if (part === GUARD_PART) return ["readings", "guard"];
-    if (part === EARLY_PART) return ["readings", "early"];
+    // Early Signal first: on 25 Dec the run was cut off right after the readings write, before
+    // scoring began. Scoring uses the readings already stored, so it needn't wait for this hour's.
+    if (part === EARLY_PART) return ["early", "readings"];
     return ["readings"];
   }
   // The main tick: discovery (daily, quick), the sector sweep, then outside evidence on a time budget.

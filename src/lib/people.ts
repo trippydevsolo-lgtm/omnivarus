@@ -14,3 +14,12 @@ export function authorLabel(login: string): string {
 export function isRealLogin(login: string): boolean {
   return login !== UNLINKED_LOGIN;
 }
+
+/**
+ * A GitHub login worth counting. GitHub sometimes sends an author or actor without a login; the
+ * pattern alone read undefined as the string "undefined", and a later toLowerCase() threw, which
+ * stopped the whole evidence step (25 Dec).
+ */
+export function usableLogin(login: unknown): login is string {
+  return typeof login === "string" && /^[A-Za-z0-9-]+$/.test(login) && isRealLogin(login);
+}

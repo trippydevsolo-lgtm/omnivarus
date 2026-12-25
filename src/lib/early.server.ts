@@ -13,7 +13,7 @@ import {
 } from "./early";
 import { builderMove } from "./builders";
 import { firstReading } from "./found-at";
-import { isRealLogin } from "./people";
+import { usableLogin } from "./people";
 import { runQday } from "./qday.server";
 import {
   LIST_COLS,
@@ -324,7 +324,7 @@ async function evidenceFor(repo: {
     gh<GhCommitLite[]>(`/repos/${fullName}/commits?since=${since}&per_page=100`),
     hackerNews(fullName),
   ]);
-  const valid = (login: string) => /^[A-Za-z0-9-]+$/.test(login) && isRealLogin(login);
+  const valid = usableLogin;
   const now = Date.now();
 
   // Recent stargazers come from the repo's public activity feed.
@@ -332,7 +332,7 @@ async function evidenceFor(repo: {
     ? [
         ...new Set(
           events
-            .filter((e) => e.type === "WatchEvent" && e.actor && valid(e.actor.login))
+            .filter((e) => e.type === "WatchEvent" && valid(e.actor?.login))
             .map((e) => e.actor!.login),
         ),
       ].slice(0, 40)
@@ -471,23 +471,36 @@ export async function enrich(limit = ENRICH_LIMIT): Promise<number> {
     ).values(),
   ].slice(0, limit);
   // A few at a time, and none started after the budget, so the step ends inside the host's limit.
-  const done = await budgeted(data, ENRICH_WIDTH, ENRICH_BUDGET_MS, async (r) => {
-    const { ext, builders } = await evidenceFor(r);
-    await db
-      .from("repos")
-      .update({ ext: ext as unknown as Json, ext_at: new Date().toISOString() })
-      .eq("id", r.id);
-    if (builders.length > 0) {
-      const { error } = await db.rpc("store_builders", {
-        repo: r.id,
-        payload: builders as unknown as Json,
-      });
-      if (error) console.error("Storing builders failed", error.message);
+  // One repo that fails is reported and skipped, so it can't stop the step for the rest.
+  const results = await budgeted(data, ENRICH_WIDTH, ENRICH_BUDGET_MS, async (r) => {
+    try {
+      return await enrichOne(db, r);
+    } catch (error) {
+      reportError(error, { runtime: "server", url: TICK_URL, where: `job:enrich:${r.full_name}` });
+      return null;
     }
-    return r.id;
   });
   await finished("enrich", startedMs);
-  return done.length;
+  return results.filter((id) => id !== null).length;
+}
+
+async function enrichOne(
+  db: Awaited<ReturnType<typeof admin>>,
+  r: { id: number; full_name: string; owner: string; repo_created_at: string },
+) {
+  const { ext, builders } = await evidenceFor(r);
+  await db
+    .from("repos")
+    .update({ ext: ext as unknown as Json, ext_at: new Date().toISOString() })
+    .eq("id", r.id);
+  if (builders.length > 0) {
+    const { error } = await db.rpc("store_builders", {
+      repo: r.id,
+      payload: builders as unknown as Json,
+    });
+    if (error) console.error("Storing builders failed", error.message);
+  }
+  return r.id;
 }
 
 type InputRow = {
