@@ -1078,6 +1078,13 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 export const METHOD_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-26",
+    title: msg("Evidence panels read tracked repos only, follow dates set by the server"),
+    body: msg(
+      "The live evidence panels in a dossier (Supply chain, dependency safety, build integrity, AI and agent security, identity and passkeys, star check and the others) now look a repo up on GitHub and other outside sources only when Omnivarus already tracks it, and always under the name on file. A request for any other repo is refused before a lookup starts, so the shared GitHub allowance can't be used up on repos nobody added. The date of a follow is now set by the database, so a follow can't be backdated to change the new-follows count on Followers trending. No score, label or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-26",
     title: msg("Q-Day scans, incomplete readings and the malware guard"),
     body: msg(
       "A post-quantum scan now runs GitHub code searches one after another, and a scan whose code search only partly returned no longer keeps a readiness score: a missed RSA or elliptic-curve search used to drop that family and lift the number. An incomplete rescan leaves a complete earlier report in place. The Q-Day leaderboard's lowest-first order now ranks scored libraries from the bottom and keeps unscanned ones at the end. The hourly malware guard may add a star-spike flag from stored details, and never clears a stored star-spike flag: the spike needs 50 or more stars in a day, so dropping it the next day would put a fake-star repo back on the lists. Early Signal scoring that stops on its time budget is marked finished, so the next hour is not reported as a silent cut-off, and flagged repos are excluded even past the old 5,000-row cap.",
