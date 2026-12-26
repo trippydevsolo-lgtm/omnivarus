@@ -2244,7 +2244,6 @@
   "Is the Early Signal a prediction I can rely on?": "Early Signal 我能依赖的预测吗?",
   "Why is nothing labelled Breakout?": "为什么没有标签Breakout?",
   "Breakout needs measured growth: the measured velocity windows alone must add up to 25 or more. Estimates count for nothing, so Breakout can be 0 while readings build up.": "Breakout 需要测量增长: 仅测量速度窗口必须加起来就等于或超过25。 估计值等于无, 因此Breakout 在读数累积时可以为 0 。",
-  "Warming up means Omnivarus does not have enough of its own readings yet. ≈ marks an estimate from the lifetime star rate, not observed growth. Neither is ever shown as a velocity of 0. A repo with zero stars and no readings has a momentum of 0, because there is no growth to estimate.": "升温表示Omnivarus 还没有足够自己的读数。 QQ 表示寿命恒星率的估计数, 没有观测到的生长。 也从未显示速度为 0 。 零 恒星的回波和没有读数的回波有 0 的势头, 因为没有增长可以估计 。",
   "Is the Called it hit rate cherry-picked?": "Called it的命中率是选樱桃的吗?",
   "No. Every call is logged with its date when it is made and is never edited or removed; misses stay next to hits. The rate only counts calls old enough to check, and the number of checked calls is shown with it. A small number of calls says little.": "号码。 每一次通话在每次通话时都会记录其日期, 并且从未被编辑或删除; 错过了点击次数。 点击率只计算已过期的呼叫数, 并显示被检查的呼叫数。 少数的通话说得很少 。",
   "How do I know calls weren't edited afterwards?": "我怎么知道电话后来没有剪辑?",
@@ -3478,5 +3477,7 @@
   "Nobody followed yet. Tap Follow on any": "还没有人跟踪 跟踪任何",
   "to keep them here.": "让他们留在这",
   "{n} call logged": "已记录 {n} 次 Call",
-  "{n} calls logged": "已记录 {n} 次 Call"
+  "{n} calls logged": "已记录 {n} 次 Call",
+  "Warming up means Omnivarus does not have enough of its own readings yet. ≈ marks an estimate from the lifetime star rate, not observed growth. Neither is ever shown as a velocity of 0. A repo with zero stars and no readings shows warming up for momentum and its signal badge until it gets a star or a real reading.": "预热表示 Omnivarus 还没有足够的自身读数。≈ 表示根据生命周期星标速度做出的估计，不是已观测到的增长。两者都不会显示为速度 0。零星标且没有读数的仓库，其动量和信号徽章会显示预热，直到获得一颗星或一次真实读数。",
+  "A post-quantum scan now runs GitHub code searches one after another, and a scan whose code search only partly returned no longer keeps a readiness score: a missed RSA or elliptic-curve search used to drop that family and lift the number. An incomplete rescan leaves a complete earlier report in place. The Q-Day leaderboard's lowest-first order now ranks scored libraries from the bottom and keeps unscanned ones at the end. The hourly malware guard may add a star-spike flag from stored details, and never clears a stored star-spike flag: the spike needs 50 or more stars in a day, so dropping it the next day would put a fake-star repo back on the lists. Early Signal scoring that stops on its time budget is marked finished, so the next hour is not reported as a silent cut-off, and flagged repos are excluded even past the old 5,000-row cap.": "后量子扫描现在会依次执行 GitHub 代码搜索。如果代码搜索只返回了一部分，扫描不再保留就绪分数：漏掉的 RSA 或椭圆曲线搜索会丢掉该类别并抬高分数。不完整的重新扫描会保留先前完整的报告。Q-Day 排行榜的“最不就绪优先”现在从低分开始排列已评分的库，并把未扫描的库留在最后。每小时的恶意软件检查可以根据已存详情添加星标激增标记，并且从不清除已存的星标激增标记：激增需要一天内 50 颗或更多星标，因此若次日清除，虚假星标仓库会重新出现在列表中。因时间预算而停止的 Early Signal 计分会标记为已完成，这样下一小时不会被报成静默中断；被标记的仓库即使超过旧的 5,000 行上限也会被排除。"
 }

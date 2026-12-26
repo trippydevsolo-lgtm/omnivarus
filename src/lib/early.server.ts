@@ -34,7 +34,7 @@ import { watchGithubRateLimit } from "./rate-limit.server";
 import { reportError } from "./sentry";
 import { ADULT_FILTER } from "./adult";
 import { guessSector } from "./sectors";
-import { guardFlags, isListFlag, lureFlag, type GuardFlag } from "./guard";
+import { guardFlags, lureFlag, mergeHourlyFlags, type GuardFlag } from "./guard";
 import { flagKey, saveFlags } from "./radar.server";
 import { READING_PARTS_COUNT } from "./job-constants";
 import { budgeted, staleFirst, stepsFor, unfinished } from "./job-plan";
@@ -636,20 +636,12 @@ export async function guardSweep(): Promise<number | null> {
         : [];
       const lure = storedLure(r);
       const spike = storedSpike(r);
-      const kept = stored.filter(
-        (f) =>
-          !isListFlag(f.id) &&
-          !(f.id === "activity-lure" && lure !== undefined) &&
-          !(f.id === "activity-spike" && spike !== undefined),
+      const next = mergeHourlyFlags(
+        stored,
+        { description: r.description, topics: r.topics },
+        spike,
+        lure,
       );
-      const next = [
-        ...guardFlags({ description: r.description, topics: r.topics }),
-        ...kept,
-        ...(spike && !kept.some((f) => f.id === "activity-spike") ? [spike] : []),
-        ...(lure && !kept.some((f) => f.id === "activity-lure" || f.id === "activity-spike")
-          ? [lure]
-          : []),
-      ];
       if (flagKey(stored) !== flagKey(next)) {
         await saveFlags(r.id, stored, next, {
           fullName: r.full_name,
