@@ -15,6 +15,7 @@ import { Tile, TileGrid } from "@/components/kit";
 import {
   EarlyChip,
   SectorChip,
+  Momentum,
   SignalBadge,
   Spark,
   Velocity,
@@ -23,7 +24,7 @@ import {
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import type { RepoLike as RepoRow } from "@/lib/radar.queries";
 import { SECTOR_NAMES, sectorHue } from "@/lib/sectors";
-import { classifySignal, formatCompact, fixed1 } from "@/lib/signals";
+import { classifySignal, formatCompact, formatMomentum } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
 import { msg, useT } from "@/i18n";
@@ -199,7 +200,7 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
               aria-label={tr("{fullName}, rank {rank}, momentum {momentum}. Open summary", {
                 fullName: repo.full_name,
                 rank,
-                momentum: fixed1(repo.momentum),
+                momentum: formatMomentum(repo) ?? tr("warming up"),
               })}
               onClick={() => pick(repo.id)}
               className="group absolute flex size-7 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full hover:z-50! focus-visible:z-50!"
@@ -219,7 +220,7 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
                 )}
               />
               <span className="pointer-events-none absolute left-1/2 top-full hidden -translate-x-1/2 whitespace-nowrap border border-border bg-popover px-2 py-1 font-mono text-xs text-popover-foreground group-hover:block group-focus-visible:block">
-                #{rank} {repo.full_name} · {fixed1(repo.momentum)}
+                #{rank} {repo.full_name} · {formatMomentum(repo) ?? tr("warming up")}
               </span>
             </button>
           ))}
@@ -296,7 +297,9 @@ function ContactRow({ repo, rank, onPick }: { repo: RepoRow; rank: number; onPic
         <span className="text-muted-foreground">{repo.owner}/</span>
         {repo.name}
       </span>
-      <span className="num text-sm text-signal">{fixed1(repo.momentum)}</span>
+      <span className="text-sm text-signal">
+        <Momentum repo={repo} />
+      </span>
     </button>
   );
 }
@@ -367,7 +370,8 @@ function ContactDialog({
         <Tile label={tr("Stars")} value={formatCompact(repo.stars)} />
         <Tile
           label={tr("Momentum")}
-          value={fixed1(repo.momentum)}
+          value={formatMomentum(repo) ?? undefined}
+          pending={formatMomentum(repo) === null}
           tone={hot ? "hot" : "signal"}
           info="momentum"
         />

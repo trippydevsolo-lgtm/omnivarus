@@ -112,11 +112,16 @@ export function nextToScan(
 /** Highest score first; libraries with no score (no public-key crypto found, or not scanned) last. */
 export function rankBoard<
   T extends { repo: string; score: number | null; scannedAt: string | null },
->(rows: T[]): T[] {
+>(rows: T[], asc = false): T[] {
   const tier = (r: T) => (r.score !== null ? 0 : r.scannedAt ? 1 : 2);
-  return [...rows].sort(
+  const ranked = [...rows].sort(
     (a, b) => tier(a) - tier(b) || (b.score ?? 0) - (a.score ?? 0) || a.repo.localeCompare(b.repo),
   );
+  if (!asc) return ranked;
+  // Lowest scored first. Unscored and never-scanned libraries stay at the end, not the top.
+  const scored = ranked.filter((r) => r.score !== null).reverse();
+  const rest = ranked.filter((r) => r.score === null);
+  return [...scored, ...rest];
 }
 
 /** Average score per group; null until MIN_GROUP libraries in the group have a score. */

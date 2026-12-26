@@ -33,6 +33,7 @@ import {
   OursTag,
   RepoLine,
   SectorChip,
+  Momentum,
   SignalBadge,
   Velocity,
   WatchButton,
@@ -57,16 +58,16 @@ import {
 } from "@/lib/dossier";
 import { earlyView, whyRising, type Facts, type Parts } from "@/lib/early";
 import { firstReading, sourceLabel } from "@/lib/found-at";
-import { pqGrade } from "@/lib/pq";
+import { pqGrade, scanGrade } from "@/lib/pq";
 import {
   builderRatio,
   classifySignal,
   formatCompact,
+  formatMomentum,
   formatVelocity,
   creativeCommonsNote,
   licenseLabel,
   licenseTier,
-  fixed1,
 } from "@/lib/signals";
 import { SITE_ORIGIN } from "@/lib/feeds";
 
@@ -381,10 +382,12 @@ export function Dossier({
         ],
         [
           "Momentum",
-          fixed1(repo.momentum),
-          fixed1(rival.momentum),
-          repo.momentum > rival.momentum,
-          rival.momentum > repo.momentum,
+          formatMomentum(repo) ?? "warming up",
+          formatMomentum(rival) ?? "warming up",
+          formatMomentum(repo) !== null &&
+            (formatMomentum(rival) === null || repo.momentum > rival.momentum),
+          formatMomentum(rival) !== null &&
+            (formatMomentum(repo) === null || rival.momentum > repo.momentum),
         ],
         ["License", repo.license ?? "none", rival.license ?? "none", false, false],
       ] as const)
@@ -606,16 +609,20 @@ export function Dossier({
               value={
                 !repo.scan
                   ? "Not scanned"
-                  : repo.scan.score === null
-                    ? "No PKC found"
-                    : pqGrade(repo.scan.score)
+                  : repo.scan.codeSearched === false
+                    ? "Partly unavailable"
+                    : repo.scan.score === null
+                      ? "No PKC found"
+                      : pqGrade(repo.scan.score)
               }
               hint={
                 !repo.scan
                   ? tr("Run a scan below")
-                  : repo.scan.score === null
-                    ? tr("No public-key crypto detected")
-                    : tr("Score {score}", { score: repo.scan.score })
+                  : repo.scan.codeSearched === false
+                    ? tr("Partly unavailable")
+                    : repo.scan.score === null
+                      ? tr("No public-key crypto detected")
+                      : tr("Score {score}", { score: repo.scan.score })
               }
               tone={repo.scan ? undefined : "muted"}
             />
@@ -640,7 +647,9 @@ export function Dossier({
             className={`border-b border-r border-border bg-surface p-6 ${signal === "BREAKOUT" ? "hot-row" : ""}`}
           >
             <p className="label-mono text-signal">{tr("Momentum score")}</p>
-            <p className="num mt-2 text-6xl sm:text-7xl">{fixed1(repo.momentum)}</p>
+            <p className="num mt-2 text-6xl sm:text-7xl">
+              <Momentum repo={repo} />
+            </p>
             <p className="mt-3 text-sm text-muted-foreground">
               {tr("3·v₁ₕ + 1.5·v₂₄ₕ + 0.5·v₇d. Not a percentage and not advice.")}
             </p>
@@ -1116,7 +1125,7 @@ export function Dossier({
                 </span>
                 <span className="font-display font-bold">
                   {repo.scan
-                    ? `${repo.scan.score ?? "—"} · ${pqGrade(repo.scan.score)}`
+                    ? `${repo.scan.score ?? "—"} · ${scanGrade(repo.scan.score, repo.scan.codeSearched)}`
                     : tr("Not scanned yet — run a scan")}
                 </span>
                 {repo.scan && publicFindings(repo.scan.affected, repo.scan.advisories) ? (

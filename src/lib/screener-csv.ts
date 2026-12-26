@@ -1,6 +1,7 @@
 // Screener CSV download: the rows the Screener shows for the current filters, as a spreadsheet.
 // Public stored readings only. Nothing about who watched or voted is included.
 import type { ScreenerFilters } from "./saved-views";
+import { hasGrowthEvidence } from "./signals";
 
 /** Most rows one download holds (10 Screener pages of 50). */
 export const CSV_MAX_ROWS = 500;
@@ -87,7 +88,7 @@ export function toScreenerCsv(rows: CsvRow[], origin: string, offset = 0): strin
         r.v24h_measured ? "yes" : "estimated",
         round(r.v7d, 2),
         r.v7d_measured ? "yes" : "estimated",
-        round(r.momentum),
+        hasGrowthEvidence(r) ? round(r.momentum) : null,
         r.stars_per_day === null ? null : round(r.stars_per_day, 2),
         r.repo_created_at?.slice(0, 10) ?? null,
         r.pushed_at?.slice(0, 10) ?? null,

@@ -7,5 +7,16 @@
   "Hide this note": "이 안내 숨기기",
   "{repos} repos in {n} sectors · {m} not sorted yet": "{n}개 분야에 저장소 {repos}개 · 아직 분류 안 됨 {m}개",
   "{repos} repos in {n} sectors": "{n}개 분야에 저장소 {repos}개",
-  "Sector heat · {SECTOR_COUNT} sectors": "분야별 열기 · {SECTOR_COUNT}개 분야"
+  "Sector heat · {SECTOR_COUNT} sectors": "분야별 열기 · {SECTOR_COUNT}개 분야",
+  "All rooms": "모든 방",
+  "Sector rooms": "섹터 방",
+  "Repo threads": "저장소 스레드",
+  "Posts · 24h": "게시물 · 24시간",
+  "People posting · 24h": "글을 올린 사람 · 24시간",
+  "Active rooms · 24h": "활성 방 · 24시간",
+  "Sector rooms · plus one per repo": "섹터 방 · 저장소마다 하나 추가",
+  "No repo threads yet. Open any dossier and scroll to its discussion to start one.": "아직 저장소 스레드가 없습니다. 아무 도시어나 열고 토론으로 이동해 시작하세요.",
+  "No posts here yet. Pick a sector room and be the first blip.": "아직 게시물이 없습니다. 섹터 방을 골라 첫 글을 남겨 보세요.",
+  "{n} call logged": "Call {n}건 기록됨",
+  "{n} calls logged": "Call {n}건 기록됨"
 }

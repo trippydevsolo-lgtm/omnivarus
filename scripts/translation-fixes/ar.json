@@ -7,5 +7,16 @@
   "Hide this note": "إخفاء هذه الملاحظة",
   "{repos} repos in {n} sectors · {m} not sorted yet": "المستودعات: {repos} في {n} قطاعًا · لم تُصنَّف بعد: {m}",
   "{repos} repos in {n} sectors": "المستودعات: {repos} في {n} قطاعًا",
-  "Sector heat · {SECTOR_COUNT} sectors": "نشاط القطاعات · {SECTOR_COUNT} قطاعًا"
+  "Sector heat · {SECTOR_COUNT} sectors": "نشاط القطاعات · {SECTOR_COUNT} قطاعًا",
+  "All rooms": "كل الغرف",
+  "Sector rooms": "غرف القطاعات",
+  "Repo threads": "نقاشات المستودع",
+  "Posts · 24h": "المنشورات · 24 ساعة",
+  "People posting · 24h": "الأشخاص الذين ينشرون · 24 ساعة",
+  "Active rooms · 24h": "الغرف النشطة · 24 ساعة",
+  "Sector rooms · plus one per repo": "غرف القطاعات · إضافة غرفة لكل مستودع",
+  "No repo threads yet. Open any dossier and scroll to its discussion to start one.": "لا توجد نقاشات مستودع بعد. افتح أي ملف وانزل إلى النقاش لتبدأ واحدا.",
+  "No posts here yet. Pick a sector room and be the first blip.": "لا منشورات هنا بعد. اختر غرفة قطاع وكن أول من يكتب.",
+  "{n} call logged": "تم تسجيل {n} نداء",
+  "{n} calls logged": "تم تسجيل {n} نداءات"
 }

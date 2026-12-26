@@ -35,7 +35,7 @@ import { reportError } from "./sentry";
 import { ADULT_FILTER } from "./adult";
 import { guessSector } from "./sectors";
 import { guardFlags, isListFlag, lureFlag, type GuardFlag } from "./guard";
-import { saveFlags } from "./radar.server";
+import { flagKey, saveFlags } from "./radar.server";
 import { READING_PARTS_COUNT } from "./job-constants";
 import { budgeted, staleFirst, stepsFor, unfinished } from "./job-plan";
 
@@ -593,6 +593,27 @@ function storedLure(r: {
   });
 }
 
+/** Star-spike check from stored details, or undefined when those details were never read. */
+function storedSpike(r: {
+  gain_24h: number | null;
+  details: unknown;
+}): GuardFlag | null | undefined {
+  const d = r.details as {
+    owner?: { since?: string } | null;
+    commits?: { sampled?: number };
+  } | null;
+  if (!d || !d.owner?.since || typeof d.commits?.sampled !== "number") return undefined;
+  return (
+    guardFlags({
+      description: "",
+      topics: [],
+      gain24h: r.gain_24h,
+      ownerAgeDays: daysSince(d.owner.since),
+      commits90d: d.commits.sampled,
+    }).find((f) => f.id === "activity-spike") ?? null
+  );
+}
+
 /** Hourly pass of the malware guard: wording in every repo's description and topics, and the fresh-account lure check from stored details. Other deeper flags are kept. */
 export async function guardSweep(): Promise<number | null> {
   await warnIfUnfinished("guard");
@@ -614,26 +635,22 @@ export async function guardSweep(): Promise<number | null> {
         ? (r.flag_reasons as unknown as GuardFlag[])
         : [];
       const lure = storedLure(r);
+      const spike = storedSpike(r);
       const kept = stored.filter(
-        (f) => !isListFlag(f.id) && !(f.id === "activity-lure" && lure !== undefined),
+        (f) =>
+          !isListFlag(f.id) &&
+          !(f.id === "activity-lure" && lure !== undefined) &&
+          !(f.id === "activity-spike" && spike !== undefined),
       );
       const next = [
         ...guardFlags({ description: r.description, topics: r.topics }),
         ...kept,
+        ...(spike && !kept.some((f) => f.id === "activity-spike") ? [spike] : []),
         ...(lure && !kept.some((f) => f.id === "activity-lure" || f.id === "activity-spike")
           ? [lure]
           : []),
       ];
-      if (
-        stored
-          .map((f) => f.id)
-          .sort()
-          .join() !==
-        next
-          .map((f) => f.id)
-          .sort()
-          .join()
-      ) {
+      if (flagKey(stored) !== flagKey(next)) {
         await saveFlags(r.id, stored, next, {
           fullName: r.full_name,
           source: "Hourly check (wording and fresh-account lure)",
@@ -671,15 +688,29 @@ export async function recompute(): Promise<{ updated: number; calls: number } | 
   const inputsMs = Date.now() - startedMs;
   const now = Date.now();
   // Flagged repos get no score and can never be logged as a call.
-  const { data: flaggedRows } = await db.from("repos").select("id").eq("flagged", true).limit(5000);
-  const flagged = new Set((flaggedRows ?? []).map((r) => r.id));
+  const flagged = new Set<number>();
+  for (let from = 0; ; from += 1000) {
+    const { data: flaggedRows } = await db
+      .from("repos")
+      .select("id")
+      .eq("flagged", true)
+      .order("id")
+      .range(from, from + 999);
+    for (const r of flaggedRows ?? []) flagged.add(r.id);
+    if (!flaggedRows || flaggedRows.length < 1000) break;
+  }
   // Young repos are compared with each other: find who is young and the young-repo medians.
-  const { data: ageRows } = await db
-    .from("repos")
-    .select("id, repo_created_at")
-    .gt("repo_created_at", new Date(now - YOUNG_DAYS * 86_400_000).toISOString())
-    .limit(5000);
-  const youngIds = new Set((ageRows ?? []).map((r) => r.id));
+  const youngIds = new Set<number>();
+  for (let from = 0; ; from += 1000) {
+    const { data: ageRows } = await db
+      .from("repos")
+      .select("id, repo_created_at")
+      .gt("repo_created_at", new Date(now - YOUNG_DAYS * 86_400_000).toISOString())
+      .order("id")
+      .range(from, from + 999);
+    for (const r of ageRows ?? []) youngIds.add(r.id);
+    if (!ageRows || ageRows.length < 1000) break;
+  }
   const rows = (data as unknown as InputRow[]).filter((r) => !flagged.has(r.id));
   const young = youngBands(rows.filter((r) => youngIds.has(r.id)));
   const payload = rows.map((r) => {
@@ -751,7 +782,13 @@ export async function recompute(): Promise<{ updated: number; calls: number } | 
   console.log(
     `[job] early inputs ${inputsMs}ms, scored ${scoredMs}ms, stored ${done}/${parts.length} batches of ${EARLY_BATCH} by ${Date.now() - startedMs}ms`,
   );
-  if (done < parts.length) return null;
+  if (failed) return null;
+  if (done < parts.length) {
+    // A clean budget stop is not a cut-off: mark it finished so the next hour is not reported as a silent failure.
+    // Discord waits for a full pass, and staleFirst picks up the rest next hour.
+    await finished("early", startedMs);
+    return null;
+  }
   await finished("early", startedMs);
   return totals;
 }

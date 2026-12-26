@@ -23,7 +23,12 @@ export const Route = createFileRoute("/api/public/inbound-email")({
           Math.floor(Date.now() / 1000),
         );
         if (!ok) return new Response("Unauthorized", { status: 401 });
-        const event = JSON.parse(body) as { type?: string; data?: { email_id?: string } };
+        let event: { type?: string; data?: { email_id?: string } };
+        try {
+          event = JSON.parse(body) as { type?: string; data?: { email_id?: string } };
+        } catch {
+          return new Response("Bad request", { status: 400 });
+        }
         if (event.type !== "email.received" || !event.data?.email_id) {
           return Response.json({ ok: true, ignored: true });
         }

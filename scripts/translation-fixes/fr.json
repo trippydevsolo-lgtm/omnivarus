@@ -187,5 +187,16 @@
  "Hide this note": "Masquer cette note",
  "{repos} repos in {n} sectors · {m} not sorted yet": "{repos} dépôts dans {n} secteurs · {m} pas encore classés",
  "{repos} repos in {n} sectors": "{repos} dépôts dans {n} secteurs",
- "Sector heat · {SECTOR_COUNT} sectors": "Chaleur des secteurs · {SECTOR_COUNT} secteurs"
+ "Sector heat · {SECTOR_COUNT} sectors": "Chaleur des secteurs · {SECTOR_COUNT} secteurs",
+ "All rooms": "Toutes les salles",
+ "Sector rooms": "Salles de secteur",
+ "Repo threads": "Fils de dépôt",
+ "Posts · 24h": "Messages · 24 h",
+ "People posting · 24h": "Personnes qui publient · 24 h",
+ "Active rooms · 24h": "Salles actives · 24 h",
+ "Sector rooms · plus one per repo": "Salles de secteur · plus une par dépôt",
+ "No repo threads yet. Open any dossier and scroll to its discussion to start one.": "Pas encore de fil de dépôt. Ouvrez un dossier et allez à sa discussion pour en commencer un.",
+ "No posts here yet. Pick a sector room and be the first blip.": "Pas encore de message ici. Choisissez une salle de secteur et soyez le premier.",
+ "{n} call logged": "{n} appel enregistré",
+ "{n} calls logged": "{n} appels enregistrés"
 }

@@ -8,10 +8,10 @@ import {
   usePodiumSlider,
   type PodiumSlider,
 } from "@/hooks/use-podium-slider";
-import { EarlyChip, SignalBadge, Velocity } from "@/components/repo-bits";
+import { EarlyChip, Momentum, SignalBadge, Velocity } from "@/components/repo-bits";
 import { starPath } from "@/lib/hero-dossier";
 import type { RepoLike } from "@/lib/radar.queries";
-import { classifySignal, formatCompact, licenseShort, fixed1 } from "@/lib/signals";
+import { classifySignal, formatCompact, licenseShort } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
 import { useT, useTimeAgo, useNum } from "@/i18n";
@@ -100,7 +100,7 @@ function TopCard({ repo, rank }: { repo: RepoLike; rank: number }) {
         <div>
           <dt className="label-mono text-muted-foreground">{tr("Momentum")}</dt>
           <dd className={cn("num mt-0.5 text-lg", hot ? "text-hot" : "text-signal")}>
-            {fixed1(repo.momentum)}
+            <Momentum repo={repo} />
           </dd>
         </div>
         <div>

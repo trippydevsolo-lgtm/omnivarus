@@ -62,5 +62,14 @@ export const publicApiCache = createMemoCache({ ttlMs: API_CACHE_MS, max: 500 })
 export const PAGE_CACHE_MS = 120_000;
 export const pageCache = createMemoCache({ ttlMs: PAGE_CACHE_MS, max: 400 });
 
+/** Drop cached dossier, API and embed answers after a repo's stored row changes. */
+export function forgetRepoCaches(owner: string, name: string) {
+  const key = `${owner.toLowerCase()}/${name.toLowerCase()}`;
+  pageCache.forget(`repo:${key}`);
+  publicApiCache.forget(`repo:${key}`);
+  for (const qday of [0, 1] as const)
+    for (const spark of [0, 1] as const) publicApiCache.forget(`embed:${key}:${qday}${spark}`);
+}
+
 /** Thrown inside a cached read so a failed answer is never kept. */
 export class NotCached extends Error {}

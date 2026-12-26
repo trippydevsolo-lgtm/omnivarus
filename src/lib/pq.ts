@@ -382,7 +382,11 @@ export function pqCap(r: Pick<ScanResult, "families" | "pqc" | "deps">): PqCap {
  * evidence, THIN_PQC_CAP when that evidence is thin or classical crypto still outweighs it, so
  * PQC-ready needs broad post-quantum use, not one file naming ML-KEM.
  */
-export function pqScore(r: Pick<ScanResult, "families" | "pqc" | "deps">): number | null {
+export function pqScore(
+  r: Pick<ScanResult, "families" | "pqc" | "deps"> & { codeSearched?: boolean },
+): number | null {
+  // A partial code search drops failed families, which would lift the score. No number until every search returned.
+  if (r.codeSearched === false) return null;
   const vulnerableFamilies = r.families.filter((f) => f.hits > 0).length;
   const pqcFamilies = r.pqc.filter((f) => f.hits > 0).length;
   const classicalDeps = r.deps.crypto.filter((d) => d.kind === "vulnerable").length;
@@ -405,9 +409,16 @@ export function pqScore(r: Pick<ScanResult, "families" | "pqc" | "deps">): numbe
  */
 export function storedScore(result: unknown, saved: number | null): number | null {
   const r = result as Partial<ScanResult> | null | undefined;
-  if (!r || !Array.isArray(r.families) || !Array.isArray(r.pqc) || !Array.isArray(r.deps?.crypto))
-    return saved;
-  return pqScore({ families: r.families, pqc: r.pqc, deps: r.deps });
+  if (!r || !Array.isArray(r.families) || !Array.isArray(r.pqc)) return saved;
+  // Older projections sometimes omit deps.crypto; treat that as no crypto libraries rather than
+  // falling back to a saved score that may pre-date the current caps.
+  const crypto = Array.isArray(r.deps?.crypto) ? r.deps.crypto : [];
+  return pqScore({
+    families: r.families,
+    pqc: r.pqc,
+    deps: { total: r.deps?.total ?? 0, available: r.deps?.available ?? false, crypto },
+    ...(r.codeSearched === undefined ? {} : { codeSearched: r.codeSearched }),
+  });
 }
 
 /** Signed-in visitors can replace a report once it is this old. Reports are not deleted. */
@@ -436,6 +447,12 @@ export function pqGrade(score: number | null): PqGrade {
   if (score >= 80) return "PQC-ready";
   if (score >= 55) return msg("In transition");
   return msg("Not ready");
+}
+
+/** Grade wording for a stored report. A partial code search is not "no public-key crypto". */
+export function scanGrade(score: number | null, codeSearched?: boolean | null): string {
+  if (codeSearched === false) return msg("Partly unavailable");
+  return pqGrade(score);
 }
 
 export type GuideStep = { finding: string; replacement: string; standard: string };

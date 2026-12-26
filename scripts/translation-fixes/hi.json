@@ -7,5 +7,16 @@
   "Hide this note": "यह सूचना छिपाएँ",
   "{repos} repos in {n} sectors · {m} not sorted yet": "{n} सेक्टरों में {repos} रिपॉज़िटरी · {m} अभी छांटी नहीं गईं",
   "{repos} repos in {n} sectors": "{n} सेक्टरों में {repos} रिपॉज़िटरी",
-  "Sector heat · {SECTOR_COUNT} sectors": "सेक्टर हीट · {SECTOR_COUNT} सेक्टर"
+  "Sector heat · {SECTOR_COUNT} sectors": "सेक्टर हीट · {SECTOR_COUNT} सेक्टर",
+  "All rooms": "सभी कक्ष",
+  "Sector rooms": "सेक्टर कक्ष",
+  "Repo threads": "रिपॉज़िटरी चर्चाएँ",
+  "Posts · 24h": "पोस्ट · 24 घंटे",
+  "People posting · 24h": "पोस्ट करने वाले लोग · 24 घंटे",
+  "Active rooms · 24h": "सक्रिय कक्ष · 24 घंटे",
+  "Sector rooms · plus one per repo": "सेक्टर कक्ष · हर रिपॉज़िटरी के लिए एक और",
+  "No repo threads yet. Open any dossier and scroll to its discussion to start one.": "अभी कोई रिपॉज़िटरी चर्चा नहीं है। कोई भी डोजियर खोलें और चर्चा तक जाएँ।",
+  "No posts here yet. Pick a sector room and be the first blip.": "यहाँ अभी कोई पोस्ट नहीं है। कोई सेक्टर कक्ष चुनें और पहले लिखें।",
+  "{n} call logged": "{n} कॉल दर्ज",
+  "{n} calls logged": "{n} कॉल दर्ज"
 }
