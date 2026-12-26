@@ -77,6 +77,7 @@ export function badgeValue(
           }
         : { text: "warming up", tone: "muted" };
     case "signal": {
+      if (!hasGrowthEvidence(repo)) return { text: "warming up", tone: "muted" };
       const s = classifySignal(repo);
       return {
         text: SIGNAL_WORDS[s],

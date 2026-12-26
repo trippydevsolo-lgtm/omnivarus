@@ -4,6 +4,7 @@ import {
   classifySignal,
   featuredBreakout,
   formatVelocity,
+  formatMomentum,
   hasGrowthEvidence,
   licenseLabel,
   licenseShort,
@@ -67,6 +68,8 @@ describe("signal labels", () => {
     // one star, or one measured window, is evidence: the row is left as it is
     expect(withoutStarlessEstimates({ ...starless, stars: 1 }).momentum).toBe(73.2);
     expect(hasGrowthEvidence({ ...starless, v24h_measured: true })).toBe(true);
+    expect(formatMomentum(cleaned)).toBeNull();
+    expect(formatMomentum({ ...starless, stars: 1 })).toBe("73.2");
   });
   it("labels climbing and steady by momentum", () => {
     expect(classifySignal({ ...est, momentum: 5 })).toBe("CLIMBING");

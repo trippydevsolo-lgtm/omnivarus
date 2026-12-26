@@ -5,6 +5,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
+    date: "2026-12-26",
+    title: msg("Warming-up momentum, totals and a few page loads"),
+    body: msg(
+      "A repo with no stars and no measured window now shows warming up for momentum and its signal badge, instead of 0.0 and Steady. Counts on Community, Compare, Movers, Sectors and the home hit-rate strip follow the page language. Movers, Sectors and a single Call use the data already loaded for the page, so they do not fetch it again on arrival. Display only: stored scores, labels and Calls are unchanged.",
+    ),
+  },
+  {
     date: "2026-12-25",
     title: msg("Early Signal scoring saves in smaller steps"),
     body: msg(
@@ -1062,6 +1069,13 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 ];
 
 export const METHOD_CHANGES: ChangeEntry[] = [
+  {
+    date: "2026-12-26",
+    title: msg("Q-Day scans, incomplete readings and the malware guard"),
+    body: msg(
+      "A post-quantum scan now runs GitHub code searches one after another, and a scan whose code search only partly returned no longer keeps a readiness score: a missed RSA or elliptic-curve search used to drop that family and lift the number. An incomplete rescan leaves a complete earlier report in place. The Q-Day leaderboard's lowest-first order now ranks scored libraries from the bottom and keeps unscanned ones at the end. The hourly malware guard may add a star-spike flag from stored details, and never clears a stored star-spike flag: the spike needs 50 or more stars in a day, so dropping it the next day would put a fake-star repo back on the lists. Early Signal scoring that stops on its time budget is marked finished, so the next hour is not reported as a silent cut-off, and flagged repos are excluded even past the old 5,000-row cap.",
+    ),
+  },
   {
     date: "2026-12-25",
     title: msg("More topics recognised when placing new repos"),

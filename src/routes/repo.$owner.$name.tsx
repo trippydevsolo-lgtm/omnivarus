@@ -4,7 +4,7 @@ import { Dossier } from "@/components/dossier";
 import { RouteError } from "@/components/route-states";
 import { UntrackedRepo } from "@/components/untracked-repo";
 import { isAdult } from "@/lib/adult";
-import { formatCompact, fixed1 } from "@/lib/signals";
+import { formatCompact, formatMomentum } from "@/lib/signals";
 import { shareImage, previewText } from "@/lib/feeds";
 import { repoQuery } from "@/lib/radar.queries";
 
@@ -31,7 +31,7 @@ export const Route = createFileRoute("/repo/$owner/$name")({
             {
               name: "description",
               content:
-                `${loaderData.full_name}: ${formatCompact(loaderData.stars)} stars, momentum ${fixed1(loaderData.momentum)}. ${loaderData.description ?? ""}`.slice(
+                `${loaderData.full_name}: ${formatCompact(loaderData.stars)} stars, momentum ${formatMomentum(loaderData) ?? "warming up"}. ${loaderData.description ?? ""}`.slice(
                   0,
                   158,
                 ),

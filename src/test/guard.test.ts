@@ -118,7 +118,7 @@ describe("running hit rate", () => {
   });
 });
 
-import { isEstablished, isHidden } from "@/lib/guard";
+import { isEstablished, isHidden, mergeHourlyFlags, type GuardFlag } from "@/lib/guard";
 import { isPublicRepo } from "@/lib/visibility";
 
 describe("malware guard: key tools and the needs-review state", () => {
@@ -200,6 +200,24 @@ describe("malware guard: key tools and the needs-review state", () => {
       true,
     );
     expect(isEstablished({ ...phpJwt, root: [] })).toBe(false);
+  });
+});
+
+describe("hourly malware guard", () => {
+  const spike: GuardFlag = {
+    id: "activity-spike",
+    label: "Star spike on a brand-new account with no real commits",
+    detail: "Activity check",
+  };
+
+  it("keeps a stored star-spike flag when the hourly check no longer sees a spike", () => {
+    const next = mergeHourlyFlags([spike], clean, null, undefined);
+    expect(next.map((f) => f.id)).toEqual(["activity-spike"]);
+  });
+
+  it("adds a star-spike flag from stored details when none was stored yet", () => {
+    const next = mergeHourlyFlags([], clean, spike, undefined);
+    expect(next.map((f) => f.id)).toEqual(["activity-spike"]);
   });
 });
 

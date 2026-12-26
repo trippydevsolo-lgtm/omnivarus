@@ -12,7 +12,7 @@ import { hueStyle } from "@/components/repo-bits";
 import { supabase } from "@/integrations/supabase/client";
 import { SECTOR_NAMES } from "@/lib/sectors";
 import { timeAgo } from "@/lib/signals";
-import { useTimeAgo, useT } from "@/i18n";
+import { useTimeAgo, useT, useNum } from "@/i18n";
 
 /** How many recent posts the page reads to work out room activity. The feed caps at 200. */
 const SAMPLE = 200;
@@ -20,9 +20,9 @@ const DAY = 86_400_000;
 
 type Filter = "all" | "sector" | "repo";
 const FILTERS: [Filter, string][] = [
-  ["all", "All rooms"],
-  ["sector", "Sector rooms"],
-  ["repo", "Repo threads"],
+  ["all", msg("All rooms")],
+  ["sector", msg("Sector rooms")],
+  ["repo", msg("Repo threads")],
 ];
 
 function roomLabel(room: string) {
@@ -78,6 +78,7 @@ export type CommunityTab = "posts" | "rooms";
 
 export function CommunityPage({ tab }: { tab: CommunityTab }) {
   const tr = useT();
+  const num = useNum();
   const ago = useTimeAgo();
   const [filter, setFilter] = useState<Filter>("all");
   const {
@@ -152,10 +153,10 @@ export function CommunityPage({ tab }: { tab: CommunityTab }) {
         className="mt-10 grid grid-cols-2 gap-px bg-border sm:grid-cols-4"
       >
         {[
-          ["Posts · 24h", isPending ? "…" : String(stats.day)],
-          ["People posting · 24h", isPending ? "…" : String(stats.people)],
-          ["Active rooms · 24h", isPending ? "…" : String(stats.active24)],
-          ["Sector rooms · plus one per repo", String(SECTOR_NAMES.length)],
+          [tr("Posts · 24h"), isPending ? "…" : num(stats.day)],
+          [tr("People posting · 24h"), isPending ? "…" : num(stats.people)],
+          [tr("Active rooms · 24h"), isPending ? "…" : num(stats.active24)],
+          [tr("Sector rooms · plus one per repo"), num(SECTOR_NAMES.length)],
         ].map(([label, value]) => (
           <div key={label} className="bg-background p-4">
             <p className="num text-2xl text-foreground">{value}</p>
@@ -198,7 +199,7 @@ export function CommunityPage({ tab }: { tab: CommunityTab }) {
                     onClick={() => setFilter(key)}
                     className={`label-mono px-3 py-1.5 ${filter === key ? "bg-signal text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
                   >
-                    {label}
+                    {tr(label)}
                   </button>
                 ))}
               </div>
@@ -213,8 +214,10 @@ export function CommunityPage({ tab }: { tab: CommunityTab }) {
               ) : feed.length === 0 ? (
                 <StateBox>
                   {filter === "repo"
-                    ? "No repo threads yet. Open any dossier and scroll to its discussion to start one."
-                    : "No posts here yet. Pick a sector room and be the first blip."}
+                    ? tr(
+                        "No repo threads yet. Open any dossier and scroll to its discussion to start one.",
+                      )
+                    : tr("No posts here yet. Pick a sector room and be the first blip.")}
                 </StateBox>
               ) : (
                 <ol className="relative space-y-1 border-l border-border pl-5">

@@ -32,6 +32,20 @@ describe("Q-Day leaderboard", () => {
     ];
     expect(rankBoard(rows).map((r) => r.repo)).toEqual(["d/high", "c/low", "b/none", "a/queued"]);
   });
+  it("puts the lowest scores first without lifting unscanned libraries to the top", () => {
+    const rows = [
+      { repo: "a/queued", score: null, scannedAt: null },
+      { repo: "b/none", score: null, scannedAt: "2026-12-14" },
+      { repo: "c/low", score: 40, scannedAt: "2026-12-14" },
+      { repo: "d/high", score: 90, scannedAt: "2026-12-14" },
+    ];
+    expect(rankBoard(rows, true).map((r) => r.repo)).toEqual([
+      "c/low",
+      "d/high",
+      "b/none",
+      "a/queued",
+    ]);
+  });
   it("averages a group only from three scored libraries", () => {
     const out = groupReadiness([
       { key: "Rust", score: 90 },

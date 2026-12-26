@@ -150,7 +150,7 @@ const SECTIONS: {
     title: msg("Signal labels"),
     body: [
       msg(
-        "BREAKOUT: the measured velocity windows alone add up to 25 or more; windows that are still ≈ estimates count for nothing here, so a high score resting on estimates is Climbing at most. CLIMBING: momentum of 5 or more. STEADY: below 5. COOLING: a measured 24-hour window in which stars went down. Cooling is never assigned from an estimate. A repo with zero stars and no measured window has no growth evidence: it shows warming up instead of ≈ estimates, momentum 0 and Steady until it gets a star or a real reading. The four counts on the home page are taken across every tracked repo with these same rules. They refresh as soon as new readings land, and at least every five minutes.",
+        "BREAKOUT: the measured velocity windows alone add up to 25 or more; windows that are still ≈ estimates count for nothing here, so a high score resting on estimates is Climbing at most. CLIMBING: momentum of 5 or more. STEADY: below 5. COOLING: a measured 24-hour window in which stars went down. Cooling is never assigned from an estimate. A repo with zero stars and no measured window has no growth evidence: it shows warming up instead of ≈ estimates, and its momentum and signal badge read warming up until it gets a star or a real reading. The four counts on the home page are taken across every tracked repo with these same rules. They refresh as soon as new readings land, and at least every five minutes.",
       ),
     ],
   },

@@ -14,7 +14,7 @@ import { SCAN_EXAMPLES, currentStep } from "@/lib/scan-flow";
 import { Breadcrumbs, DocsLink, StateBox } from "@/components/kit";
 import { SectionLabel } from "@/components/repo-bits";
 import { startScan } from "@/lib/pq.functions";
-import { pqGrade, REPORTS_PAGE_SIZE } from "@/lib/pq";
+import { REPORTS_PAGE_SIZE, scanGrade } from "@/lib/pq";
 import { RECENT_SCANS_KEY, recentScansQuery, scanQuery } from "@/lib/pq.queries";
 import { Pager } from "@/components/pager";
 import { useSessionUser } from "@/lib/session";
@@ -291,7 +291,11 @@ function ScannerPage() {
                   {scanError}
                 </p>
               ) : null}
-              <SharePanel fullName={scan.fullName} grade={pqGrade(scan.score)} score={scan.score} />
+              <SharePanel
+                fullName={scan.fullName}
+                grade={scanGrade(scan.score, scan.result.codeSearched)}
+                score={scan.score}
+              />
             </>
           ) : (
             <div className="border border-border bg-surface p-6 sm:p-10">
@@ -364,7 +368,8 @@ function ScannerPage() {
                   <span className="min-w-0">
                     <span className="block truncate font-mono text-sm">{r.full_name}</span>
                     <span className="label-mono text-muted-foreground">
-                      {pqGrade(r.score)} {tr("· scanned")} {r.scanned_at.slice(0, 10)}
+                      {scanGrade(r.score, r.codeSearched)} {tr("· scanned")}{" "}
+                      {r.scanned_at.slice(0, 10)}
                     </span>
                   </span>
                   <span

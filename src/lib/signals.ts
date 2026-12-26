@@ -211,3 +211,17 @@ export function fixed1(n: number): string {
   const s = n.toFixed(1);
   return s === "-0.0" ? "0.0" : s;
 }
+
+/**
+ * Momentum as pages show it. A repo with no growth evidence has no score yet, so this is null
+ * and the page reads "warming up" instead of 0.0.
+ */
+export function shownMomentum(r: Windows & { stars: number; momentum: number }): number | null {
+  return hasGrowthEvidence(r) ? r.momentum : null;
+}
+
+/** One-decimal momentum, or null while the repo is still warming up. */
+export function formatMomentum(r: Windows & { stars: number; momentum: number }): string | null {
+  const m = shownMomentum(r);
+  return m === null ? null : fixed1(m);
+}
