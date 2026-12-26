@@ -1,0 +1,54 @@
+{
+ "format": "omnivarus-calls-ledger",
+ "v": 1,
+ "day": "2026-12-26",
+ "generated_at": "2026-12-26T01:51:55.099Z",
+ "count": 5,
+ "root": "5f76b0d859292b62c96698f90c4fbcad41840fc727b3cee49aa8863e96b85432",
+ "prev": {
+  "day": "2026-12-25",
+  "root": "5f76b0d859292b62c96698f90c4fbcad41840fc727b3cee49aa8863e96b85432"
+ },
+ "entries": [
+  {
+   "id": 1,
+   "repo": "tiann/iDroid",
+   "called_at": "2026-12-21T11:41:12.579Z",
+   "call": "13eed1102fc68974221e4fa574fa3c2609522e5308da9b3b24c7a5565b79d7b2",
+   "d7": null,
+   "d30": null
+  },
+  {
+   "id": 2,
+   "repo": "yzddmr6/onepluspad-2pro-macos",
+   "called_at": "2026-12-23T05:25:03.041Z",
+   "call": "8a5bb24b2c8dde5690b58ad3ff8b96d48131916f90421344595a7c0f9c794a91",
+   "d7": null,
+   "d30": null
+  },
+  {
+   "id": 3,
+   "repo": "HuhDept/WinRust",
+   "called_at": "2026-12-23T13:38:12.883Z",
+   "call": "4efe6763470108315fa357a0f7270b12434579c3679099ff406bd16f1e1e99ee",
+   "d7": null,
+   "d30": null
+  },
+  {
+   "id": 4,
+   "repo": "NVlabs/nanolize",
+   "called_at": "2026-12-24T00:25:06.056Z",
+   "call": "568a723be60dc3ea9c0cf0dfbb2981df768f435d501c0d517551ae3c6f8d5a2f",
+   "d7": null,
+   "d30": null
+  },
+  {
+   "id": 5,
+   "repo": "anomalyco/blood",
+   "called_at": "2026-12-24T00:25:06.056Z",
+   "call": "a3e7c98634a4a0a4cfd6b62c56d78f9e6dacbdd61202a31aa34afbc84f9f4766",
+   "d7": null,
+   "d30": null
+  }
+ ]
+}
