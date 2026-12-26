@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-26",
+    title: msg("Add repo opens the new dossier"),
+    body: msg(
+      "After pressing Add to Omnivarus, the page stayed on the Add button until a full refresh, even though the repo had been added. It now opens the new repo's dossier straight away. Display only: no score, label or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-26",
     title: msg("Warming-up momentum, totals and a few page loads"),
     body: msg(
       "A repo with no stars and no measured window now shows warming up for momentum and its signal badge, instead of 0.0 and Steady. Counts on Community, Compare, Movers, Sectors and the home hit-rate strip follow the page language. Movers, Sectors and a single Call use the data already loaded for the page, so they do not fetch it again on arrival. Display only: stored scores, labels and Calls are unchanged.",
