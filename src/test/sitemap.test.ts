@@ -22,8 +22,13 @@ const state = {
   repoCount: 0,
   repos: [] as { full_name: string }[],
   callCount: 0,
+  countError: null as { message: string } | null,
+  pageError: null as { message: string } | null,
+  callsError: null as { message: string } | null,
   log: [] as Call[],
 };
+
+const sentry = vi.hoisted(() => ({ reportError: vi.fn() }));
 
 function mockQuery(table: string) {
   const q: {
@@ -32,8 +37,14 @@ function mockQuery(table: string) {
     not: (...args: unknown[]) => typeof q;
     or: (...args: unknown[]) => typeof q;
     order: (...args: unknown[]) => typeof q;
-    range: (...args: unknown[]) => Promise<{ data: { full_name: string }[]; error: null }>;
-    then: Promise<{ count: number; data: null; error: null }>["then"];
+    range: (
+      ...args: unknown[]
+    ) => Promise<{ data: { full_name: string }[] | null; error: { message: string } | null }>;
+    then: Promise<{
+      count: number;
+      data: null;
+      error: { message: string } | null;
+    }>["then"];
   } = {
     select: (...args) => {
       state.log.push(["select", table, ...args]);
@@ -57,13 +68,16 @@ function mockQuery(table: string) {
     },
     range: (...args) => {
       state.log.push(["range", table, ...args]);
-      return Promise.resolve({ data: state.repos, error: null });
+      return Promise.resolve({
+        data: state.pageError ? null : state.repos,
+        error: state.pageError,
+      });
     },
     then: (resolve, reject) =>
       Promise.resolve({
         count: table === "calls" ? state.callCount : state.repoCount,
         data: null,
-        error: null,
+        error: table === "calls" ? state.callsError : state.countError,
       }).then(resolve, reject),
   };
   return q;
@@ -74,6 +88,8 @@ vi.mock("@/lib/radar.server", () => ({
     from: (table: string) => mockQuery(table),
   }),
 }));
+
+vi.mock("@/lib/sentry", () => sentry);
 
 const { pagesSitemapGET, reposSitemapGET, sitemapIndexGET } = await import("@/lib/sitemap.server");
 
@@ -90,7 +106,11 @@ beforeEach(() => {
   state.repoCount = 0;
   state.repos = [];
   state.callCount = 0;
+  state.countError = null;
+  state.pageError = null;
+  state.callsError = null;
   state.log = [];
+  sentry.reportError.mockReset();
 });
 
 describe("repo sitemap paging", () => {
@@ -259,6 +279,40 @@ describe("sitemap routes", () => {
     state.repos = [];
     const res = await reposSitemapGET(req("/sitemaps/repos/1.xml"), "1");
     expect(res.status).toBe(404);
+  });
+
+  it("returns 503 no-store when the repo count fails", async () => {
+    state.countError = { message: "count unavailable" };
+    const res = await sitemapIndexGET(req("/sitemap.xml"));
+    expect(res.status).toBe(503);
+    expect(res.headers.get("cache-control")).toBe("no-store");
+    expect(res.headers.get("retry-after")).toBe("300");
+    expect(await res.text()).not.toContain("<sitemapindex");
+    expect(sentry.reportError).toHaveBeenCalledTimes(1);
+    expect(sentry.reportError).toHaveBeenCalledWith(
+      expect.any(Error),
+      expect.objectContaining({ runtime: "server", where: "job:sitemap" }),
+    );
+  });
+
+  it("returns 503 when a repo page read fails", async () => {
+    state.repoCount = 2390;
+    state.pageError = { message: "page unavailable" };
+    const res = await reposSitemapGET(req("/sitemaps/repos/1.xml"), "1");
+    expect(res.status).toBe(503);
+    expect(res.headers.get("cache-control")).toBe("no-store");
+    expect(res.headers.get("retry-after")).toBe("300");
+    expect(await res.text()).not.toContain("<urlset");
+    expect(sentry.reportError).toHaveBeenCalledTimes(1);
+  });
+
+  it("returns 503 when the calls count fails", async () => {
+    state.callsError = { message: "calls unavailable" };
+    const res = await pagesSitemapGET(req("/sitemaps/pages.xml"));
+    expect(res.status).toBe(503);
+    expect(res.headers.get("cache-control")).toBe("no-store");
+    expect(await res.text()).not.toContain("<urlset");
+    expect(sentry.reportError).toHaveBeenCalledTimes(1);
   });
 });
 

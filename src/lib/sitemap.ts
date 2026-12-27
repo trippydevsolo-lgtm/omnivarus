@@ -80,6 +80,18 @@ export function sitemapNotFound(): Response {
   });
 }
 
+/** A failed stored read must not be cached as an empty or missing sitemap. */
+export function sitemapUnavailable(): Response {
+  return new Response("Sitemap unavailable", {
+    status: 503,
+    headers: {
+      "content-type": "text/plain; charset=utf-8",
+      "cache-control": "no-store",
+      "retry-after": "300",
+    },
+  });
+}
+
 export function sitemapIndexXml(origin: string, listedCount: number): string {
   const files = repoSitemapFileCount(listedCount);
   const locs = [
