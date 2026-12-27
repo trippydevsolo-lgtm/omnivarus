@@ -20,6 +20,12 @@ describe("discovery lease", () => {
     expect(discoveryDue(now - DISCOVERY_GAP_SECONDS * 1000, now)).toBe(true);
   });
 
+  it("is due after 19.5 hours, so a tick a few seconds early still runs", () => {
+    expect(DISCOVERY_GAP_SECONDS).toBe(19.5 * 3600);
+    expect(discoveryDue(now - 19.5 * 3600_000, now)).toBe(true);
+    expect(discoveryDue(now - 19.5 * 3600_000 + 1, now)).toBe(false);
+  });
+
   it("retries a cut-off attempt within the hour, not a day later", () => {
     expect(DISCOVERY_RETRY_SECONDS).toBeLessThanOrEqual(3600);
     expect(DISCOVERY_RETRY_SECONDS).toBeLessThan(DISCOVERY_GAP_SECONDS);

@@ -1,25 +1,31 @@
 // Which steps each scheduled tick runs. Every tick is its own short run on the host, which stops
-// background work about 10 seconds in, so the heavy steps are spread over separate ticks instead of
-// running one after another in a single tick (where the malware guard and Early Signal never got a turn).
+// background work about 10 seconds after it replies, so the heavy steps are spread over ticks
+// instead of sharing one (where the malware guard and enrich were cut off).
 import { READING_PARTS_COUNT } from "./job-constants";
 
 export type Step = "readings" | "guard" | "early" | "discovery" | "sweep" | "enrich" | "qday";
 
-/** The readings tick that also runs the malware guard, and the one that also scores Early Signal. */
+/** The readings tick that runs only the malware guard, and the one that also scores Early Signal. */
 export const GUARD_PART = READING_PARTS_COUNT - 2;
 export const EARLY_PART = READING_PARTS_COUNT - 1;
 
 export function stepsFor(job: string, part: number): Step[] {
   if (job === "qday") return ["qday"];
   if (job === "readings") {
-    if (part === GUARD_PART) return ["readings", "guard"];
+    if (part === GUARD_PART) return ["guard"];
     // Early Signal first: on 25 Dec the run was cut off right after the readings write, before
     // scoring began. Scoring uses the readings already stored, so it needn't wait for this hour's.
     if (part === EARLY_PART) return ["early", "readings"];
     return ["readings"];
   }
-  // The main tick: discovery (daily, quick), the sector sweep, then outside evidence on a time budget.
-  return ["discovery", "sweep", "enrich"];
+  // Enrich first: on discovery hours it used to run last and get almost no time.
+  return ["enrich", "discovery", "sweep"];
+}
+
+/** Today's star-reading slice size: at most one eighth of the catalogue, never more than before. */
+export function readingsCap(total: number, parts = READING_PARTS_COUNT): number {
+  if (total <= 0) return 0;
+  return Math.ceil(total / parts);
 }
 
 /**

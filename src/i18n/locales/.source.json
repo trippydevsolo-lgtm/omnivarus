@@ -3619,7 +3619,11 @@
   "Omnivarus is a free website that watches public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, not just already popular. It is made for developers and writers who want to know what is rising while it is still small.": "fadbe2d31f",
   "Signals are not advice and scans are not security audits.": "7bc89b08c8",
   "Measured signals, honest history, no hype.": "275cec1a89",
-  "The home page lists public tools, clearer growth wording and two new FAQ answers. Display only: no score, label, flag or Call changes.": "83954504ce"
+  "The home page lists public tools, clearer growth wording and two new FAQ answers. Display only: no score, label, flag or Call changes.": "83954504ce",
+  "Hourly malware guard and evidence step finish again": "17508d217a",
+  "The malware guard and the evidence step had not finished an hourly run since 27 December, because each shared a short run with slower work. The guard now has its own scheduled run and a time budget. Evidence runs first on the signals tick, also on a time budget. Star readings take the stalest repos first, at most today's eighth of the catalogue, and a run that stops early covers the rest next tick. Early Signal is unchanged. How repos are scored and flagged is unchanged.": "c55c77030e",
+  "Daily discovery waits 19.5 hours": "76ff93c99d",
+  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -7241,7 +7245,11 @@
   "Signals are not advice and scans are not security audits.": "7bc89b08c8",
   "Measured signals, honest history, no hype.": "275cec1a89",
   "Omnivarus is a free website that watches public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, not just already popular. It is made for developers and writers who want to know what is rising while it is still small.": "fadbe2d31f",
-  "The home page lists public tools, clearer growth wording and two new FAQ answers. Display only: no score, label, flag or Call changes.": "83954504ce"
+  "The home page lists public tools, clearer growth wording and two new FAQ answers. Display only: no score, label, flag or Call changes.": "83954504ce",
+  "Hourly malware guard and evidence step finish again": "17508d217a",
+  "The malware guard and the evidence step had not finished an hourly run since 27 December, because each shared a short run with slower work. The guard now has its own scheduled run and a time budget. Evidence runs first on the signals tick, also on a time budget. Star readings take the stalest repos first, at most today's eighth of the catalogue, and a run that stops early covers the rest next tick. Early Signal is unchanged. How repos are scored and flagged is unchanged.": "c55c77030e",
+  "Daily discovery waits 19.5 hours": "76ff93c99d",
+  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -10866,7 +10874,11 @@
   "Omnivarus is a free website that watches public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, not just already popular. It is made for developers and writers who want to know what is rising while it is still small.": "fadbe2d31f",
   "Signals are not advice and scans are not security audits.": "7bc89b08c8",
   "Measured signals, honest history, no hype.": "275cec1a89",
-  "The home page lists public tools, clearer growth wording and two new FAQ answers. Display only: no score, label, flag or Call changes.": "83954504ce"
+  "The home page lists public tools, clearer growth wording and two new FAQ answers. Display only: no score, label, flag or Call changes.": "83954504ce",
+  "Hourly malware guard and evidence step finish again": "17508d217a",
+  "The malware guard and the evidence step had not finished an hourly run since 27 December, because each shared a short run with slower work. The guard now has its own scheduled run and a time budget. Evidence runs first on the signals tick, also on a time budget. Star readings take the stalest repos first, at most today's eighth of the catalogue, and a run that stops early covers the rest next tick. Early Signal is unchanged. How repos are scored and flagged is unchanged.": "c55c77030e",
+  "Daily discovery waits 19.5 hours": "76ff93c99d",
+  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -14488,7 +14500,11 @@
   "Omnivarus is a free website that watches public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, not just already popular. It is made for developers and writers who want to know what is rising while it is still small.": "fadbe2d31f",
   "Signals are not advice and scans are not security audits.": "7bc89b08c8",
   "Measured signals, honest history, no hype.": "275cec1a89",
-  "The home page lists public tools, clearer growth wording and two new FAQ answers. Display only: no score, label, flag or Call changes.": "83954504ce"
+  "The home page lists public tools, clearer growth wording and two new FAQ answers. Display only: no score, label, flag or Call changes.": "83954504ce",
+  "Hourly malware guard and evidence step finish again": "17508d217a",
+  "The malware guard and the evidence step had not finished an hourly run since 27 December, because each shared a short run with slower work. The guard now has its own scheduled run and a time budget. Evidence runs first on the signals tick, also on a time budget. Star readings take the stalest repos first, at most today's eighth of the catalogue, and a run that stops early covers the rest next tick. Early Signal is unchanged. How repos are scored and flagged is unchanged.": "c55c77030e",
+  "Daily discovery waits 19.5 hours": "76ff93c99d",
+  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd"
  },
  "ar": {
   "chrome.skip": "be504f616f",
@@ -18090,7 +18106,11 @@
   "Omnivarus is a free website that watches public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, not just already popular. It is made for developers and writers who want to know what is rising while it is still small.": "fadbe2d31f",
   "Signals are not advice and scans are not security audits.": "7bc89b08c8",
   "Measured signals, honest history, no hype.": "275cec1a89",
-  "The home page lists public tools, clearer growth wording and two new FAQ answers. Display only: no score, label, flag or Call changes.": "83954504ce"
+  "The home page lists public tools, clearer growth wording and two new FAQ answers. Display only: no score, label, flag or Call changes.": "83954504ce",
+  "Hourly malware guard and evidence step finish again": "17508d217a",
+  "The malware guard and the evidence step had not finished an hourly run since 27 December, because each shared a short run with slower work. The guard now has its own scheduled run and a time budget. Evidence runs first on the signals tick, also on a time budget. Star readings take the stalest repos first, at most today's eighth of the catalogue, and a run that stops early covers the rest next tick. Early Signal is unchanged. How repos are scored and flagged is unchanged.": "c55c77030e",
+  "Daily discovery waits 19.5 hours": "76ff93c99d",
+  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -21692,7 +21712,11 @@
   "Omnivarus is a free website that watches public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, not just already popular. It is made for developers and writers who want to know what is rising while it is still small.": "fadbe2d31f",
   "Signals are not advice and scans are not security audits.": "7bc89b08c8",
   "Measured signals, honest history, no hype.": "275cec1a89",
-  "The home page lists public tools, clearer growth wording and two new FAQ answers. Display only: no score, label, flag or Call changes.": "83954504ce"
+  "The home page lists public tools, clearer growth wording and two new FAQ answers. Display only: no score, label, flag or Call changes.": "83954504ce",
+  "Hourly malware guard and evidence step finish again": "17508d217a",
+  "The malware guard and the evidence step had not finished an hourly run since 27 December, because each shared a short run with slower work. The guard now has its own scheduled run and a time budget. Evidence runs first on the signals tick, also on a time budget. Star readings take the stalest repos first, at most today's eighth of the catalogue, and a run that stops early covers the rest next tick. Early Signal is unchanged. How repos are scored and flagged is unchanged.": "c55c77030e",
+  "Daily discovery waits 19.5 hours": "76ff93c99d",
+  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -25294,7 +25318,11 @@
   "Omnivarus is a free website that watches public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, not just already popular. It is made for developers and writers who want to know what is rising while it is still small.": "fadbe2d31f",
   "Signals are not advice and scans are not security audits.": "7bc89b08c8",
   "Measured signals, honest history, no hype.": "275cec1a89",
-  "The home page lists public tools, clearer growth wording and two new FAQ answers. Display only: no score, label, flag or Call changes.": "83954504ce"
+  "The home page lists public tools, clearer growth wording and two new FAQ answers. Display only: no score, label, flag or Call changes.": "83954504ce",
+  "Hourly malware guard and evidence step finish again": "17508d217a",
+  "The malware guard and the evidence step had not finished an hourly run since 27 December, because each shared a short run with slower work. The guard now has its own scheduled run and a time budget. Evidence runs first on the signals tick, also on a time budget. Star readings take the stalest repos first, at most today's eighth of the catalogue, and a run that stops early covers the rest next tick. Early Signal is unchanged. How repos are scored and flagged is unchanged.": "c55c77030e",
+  "Daily discovery waits 19.5 hours": "76ff93c99d",
+  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -28916,7 +28944,11 @@
   "Omnivarus is a free website that watches public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, not just already popular. It is made for developers and writers who want to know what is rising while it is still small.": "fadbe2d31f",
   "Signals are not advice and scans are not security audits.": "7bc89b08c8",
   "Measured signals, honest history, no hype.": "275cec1a89",
-  "The home page lists public tools, clearer growth wording and two new FAQ answers. Display only: no score, label, flag or Call changes.": "83954504ce"
+  "The home page lists public tools, clearer growth wording and two new FAQ answers. Display only: no score, label, flag or Call changes.": "83954504ce",
+  "Hourly malware guard and evidence step finish again": "17508d217a",
+  "The malware guard and the evidence step had not finished an hourly run since 27 December, because each shared a short run with slower work. The guard now has its own scheduled run and a time budget. Evidence runs first on the signals tick, also on a time budget. Star readings take the stalest repos first, at most today's eighth of the catalogue, and a run that stops early covers the rest next tick. Early Signal is unchanged. How repos are scored and flagged is unchanged.": "c55c77030e",
+  "Daily discovery waits 19.5 hours": "76ff93c99d",
+  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -32541,7 +32573,11 @@
   "Omnivarus is a free website that watches public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, not just already popular. It is made for developers and writers who want to know what is rising while it is still small.": "fadbe2d31f",
   "Signals are not advice and scans are not security audits.": "7bc89b08c8",
   "Measured signals, honest history, no hype.": "275cec1a89",
-  "The home page lists public tools, clearer growth wording and two new FAQ answers. Display only: no score, label, flag or Call changes.": "83954504ce"
+  "The home page lists public tools, clearer growth wording and two new FAQ answers. Display only: no score, label, flag or Call changes.": "83954504ce",
+  "Hourly malware guard and evidence step finish again": "17508d217a",
+  "The malware guard and the evidence step had not finished an hourly run since 27 December, because each shared a short run with slower work. The guard now has its own scheduled run and a time budget. Evidence runs first on the signals tick, also on a time budget. Star readings take the stalest repos first, at most today's eighth of the catalogue, and a run that stops early covers the rest next tick. Early Signal is unchanged. How repos are scored and flagged is unchanged.": "c55c77030e",
+  "Daily discovery waits 19.5 hours": "76ff93c99d",
+  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -36143,7 +36179,11 @@
   "Omnivarus is a free website that watches public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, not just already popular. It is made for developers and writers who want to know what is rising while it is still small.": "fadbe2d31f",
   "Signals are not advice and scans are not security audits.": "7bc89b08c8",
   "Measured signals, honest history, no hype.": "275cec1a89",
-  "The home page lists public tools, clearer growth wording and two new FAQ answers. Display only: no score, label, flag or Call changes.": "83954504ce"
+  "The home page lists public tools, clearer growth wording and two new FAQ answers. Display only: no score, label, flag or Call changes.": "83954504ce",
+  "Hourly malware guard and evidence step finish again": "17508d217a",
+  "The malware guard and the evidence step had not finished an hourly run since 27 December, because each shared a short run with slower work. The guard now has its own scheduled run and a time budget. Evidence runs first on the signals tick, also on a time budget. Star readings take the stalest repos first, at most today's eighth of the catalogue, and a run that stops early covers the rest next tick. Early Signal is unchanged. How repos are scored and flagged is unchanged.": "c55c77030e",
+  "Daily discovery waits 19.5 hours": "76ff93c99d",
+  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -39766,6 +39806,10 @@
   "Signals are not advice and scans are not security audits.": "7bc89b08c8",
   "Measured signals, honest history, no hype.": "275cec1a89",
   "The home page lists public tools, clearer growth wording and two new FAQ answers. Display only: no score, label, flag or Call changes.": "83954504ce",
-  "Omnivarus is a free website that watches public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, not just already popular. It is made for developers and writers who want to know what is rising while it is still small.": "fadbe2d31f"
+  "Omnivarus is a free website that watches public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, not just already popular. It is made for developers and writers who want to know what is rising while it is still small.": "fadbe2d31f",
+  "Hourly malware guard and evidence step finish again": "17508d217a",
+  "The malware guard and the evidence step had not finished an hourly run since 27 December, because each shared a short run with slower work. The guard now has its own scheduled run and a time budget. Evidence runs first on the signals tick, also on a time budget. Star readings take the stalest repos first, at most today's eighth of the catalogue, and a run that stops early covers the rest next tick. Early Signal is unchanged. How repos are scored and flagged is unchanged.": "c55c77030e",
+  "Daily discovery waits 19.5 hours": "76ff93c99d",
+  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd"
  }
 }
