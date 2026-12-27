@@ -13,6 +13,8 @@ import { firstCallDay } from "@/lib/early";
 import { DocsLink, StateBox, Tile, TileGrid } from "@/components/kit";
 import { LandingCalledIt } from "@/components/landing-called";
 import { SafeChecklist } from "@/components/landing-safe";
+import { LandingFaqAnswer, LandingTools } from "@/components/landing-tools";
+import { LANDING_FAQ_ADVICE, LANDING_FAQ_FAKE } from "@/lib/landing-tools";
 import { shareImage, previewText } from "@/lib/feeds";
 import { HeroFeed } from "@/components/hero-feed";
 import { LazyInView } from "@/components/lazy-in-view";
@@ -93,7 +95,7 @@ export const Route = createFileRoute("/")({
 const WRAP = "mx-auto max-w-[100rem] px-4 sm:px-6";
 const H2 = "mt-2 font-display text-4xl font-black uppercase leading-[0.95] sm:text-6xl";
 const H2_SPLIT = "mt-2 font-display text-3xl font-black uppercase leading-[0.95] sm:text-4xl";
-const PAD = "py-12 sm:py-16";
+const PAD = "py-8 sm:py-12";
 const LEAD = "mt-4 max-w-2xl text-muted-foreground";
 
 const SIGNALS = [
@@ -174,6 +176,8 @@ const FAQ = [
       "No. It matches algorithm and library names in GitHub's code index and dependency list. Treat it as triage that tells you where to look first.",
     ),
   ],
+  [LANDING_FAQ_FAKE.q, LANDING_FAQ_FAKE.a],
+  [LANDING_FAQ_ADVICE.q, LANDING_FAQ_ADVICE.a],
 ] as const;
 
 const REPO_RE = /^([A-Za-z0-9_.-]{1,100})\/([A-Za-z0-9_.-]{1,100})$/;
@@ -244,7 +248,7 @@ const OFFERS = [
   {
     title: msg("Find what is rising"),
     text: msg(
-      "A ranked radar and a filterable screener show which projects are gaining stars fastest right now, by sector, language or license.",
+      "A ranked radar and a filterable screener show which projects are growing, measured hourly from stars, forks and commits, by sector, language or license.",
     ),
     to: "/screener",
     cta: msg("Open the screener"),
@@ -252,7 +256,7 @@ const OFFERS = [
   {
     title: msg("Check before you trust"),
     text: msg(
-      "Every project has a dossier: star history, whether commits and forks back the stars up, who maintains it and its license. Compare up to four side by side.",
+      "Every project has a dossier: star history, whether commits and forks back the stars up, who maintains it and its license. Each dossier runs a malware guard and basic safety checks: signals, not an audit. Compare up to four side by side.",
     ),
     to: "/compare",
     cta: msg("Compare repos"),
@@ -436,43 +440,28 @@ function Index() {
         <ChapterHead id="what" />
         <Head label={tr("What is Omnivarus")} title={tr("A radar for open-source code")}>
           {tr(
-            "Omnivarus is a free website that watches public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, before they reach the trending lists. It is made for developers and writers who want to know what is rising while it is still small.",
+            "Omnivarus is a free website that watches public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, not just already popular. It is made for developers and writers who want to know what is rising while it is still small.",
             { SECTOR_COUNT },
           )}
         </Head>
-        <ol className="mt-12 grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-6 grid grid-cols-1 gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
           {OFFERS.map((o, i) => (
-            <li key={o.title} className="fx-spot flex flex-col border-t border-signal/40 pt-5">
+            <li key={o.title} className="fx-spot flex flex-col border-t border-signal/40 pt-4">
               <p className="num text-sm text-signal">{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="mt-3 font-display text-lg font-bold">{tr(o.title)}</h3>
+              <h3 className="mt-2 font-display text-lg font-bold">{tr(o.title)}</h3>
               <p className="mt-2 flex-1 text-sm text-muted-foreground">{tr(o.text)}</p>
               <Link
                 to={o.to}
-                className="label-mono mt-5 inline-flex min-h-11 items-center gap-2 text-signal hover:text-foreground"
+                className="label-mono mt-3 inline-flex min-h-11 items-center gap-2 text-signal hover:text-foreground"
               >
                 {tr(o.cta)} <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </Link>
             </li>
           ))}
         </ol>
-        <p className="mt-6 text-sm text-muted-foreground">
-          {tr("Also here:")}{" "}
-          <Link to="/authors" className="text-signal underline underline-offset-4">
-            {tr("builder profiles")}
-          </Link>
-          {tr(", the")}{" "}
-          <Link to="/graph" className="text-signal underline underline-offset-4">
-            {tr("builder graph")}
-          </Link>
-          {tr(", a")}{" "}
-          <Link to="/watchlist" className="text-signal underline underline-offset-4">
-            {tr("watchlist")}
-          </Link>{" "}
-          {tr("and the")}{" "}
-          <Link to="/qday" className="text-signal underline underline-offset-4">
-            {tr("Q-Day clock")}
-          </Link>
-          {tr(". Signals are not advice and scans are not security audits.")}{" "}
+        <LandingTools />
+        <p className="mt-3 text-sm text-muted-foreground">
+          {tr("Signals are not advice and scans are not security audits.")}{" "}
           <Link to="/disclaimer" className="text-signal underline underline-offset-4">
             {tr("Read the disclaimer")}
           </Link>
@@ -827,11 +816,14 @@ function Index() {
             <Accordion type="single" collapsible className="mt-4">
               {FAQ.map(([q, a]) => (
                 <AccordionItem key={q} value={q}>
-                  <AccordionTrigger className="text-left font-display text-sm font-medium">
+                  <AccordionTrigger className="py-3 text-left font-display text-sm font-medium">
                     {tr(q)}
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground">
-                    {tr(a, { sectors: SECTOR_COUNT })}
+                    <LandingFaqAnswer q={q} />
+                    {q === LANDING_FAQ_FAKE.q || q === LANDING_FAQ_ADVICE.q
+                      ? null
+                      : tr(a, { sectors: SECTOR_COUNT })}
                   </AccordionContent>
                 </AccordionItem>
               ))}
@@ -847,7 +839,7 @@ function Index() {
             {tr("Catch it while it's a blip.")}
           </h2>
           <p className="mt-4 max-w-xl text-base font-medium">
-            {tr("Measured signals, honest history, zero noise.")}
+            {tr("Measured signals, honest history, no hype.")}
           </p>
           <Link
             to="/screener"

@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-27",
+    title: msg("Home page: public tools, clearer claims and two FAQ answers"),
+    body: msg(
+      "The home page lists public tools, clearer growth wording and two new FAQ answers. Display only: no score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-27",
     title: msg("Home page: Called it receipts and a stored safety checklist"),
     body: msg(
       "The Early Signal chapter now lists the latest three Calls with their numbers, dates, stars at call and 7-day outcomes, hits and misses alike, and the hit rate sits only there. The hero keeps a Track record link. The Dossier chapter adds Is it safe? for a third radar repo, using stored list-row fields only: the malware-guard flag, license and last push, plus Not checked where details were not loaded. Scorecard and the star check stay off this list because they are not stored. A clean result is not a guarantee. Display only: no score, label, flag or Call changes.",

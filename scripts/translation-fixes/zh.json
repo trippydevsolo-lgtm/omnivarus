@@ -18,5 +18,16 @@
   "No repo threads yet. Open any dossier and scroll to its discussion to start one.": "还没有仓库讨论。打开任意档案并滚动到讨论区即可开始。",
   "No posts here yet. Pick a sector room and be the first blip.": "这里还没有帖子。选一个领域房间，成为第一个发言的人。",
   "{n} call logged": "已记录 {n} 次 Call",
-  "{n} calls logged": "已记录 {n} 次 Call"
+  "{n} calls logged": "已记录 {n} 次 Call",
+  "RSS feeds": "RSS 订阅",
+  "Movers": "上升项目",
+  "Public API": "公开 API",
+  "Omnivarus is a free website that watches public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, not just already popular. It is made for developers and writers who want to know what is rising while it is still small.": "Omnivarus 是一个免费网站，在 GitHub 的 {SECTOR_COUNT} 个领域中关注公开代码项目（仓库）。它每小时记录星标、复刻和提交，从而显示哪些项目正在真正加速，而不只是已经热门。它面向希望在项目还小时就了解正在上升内容的开发者和写作者。",
+  "A ranked radar and a filterable screener show which projects are growing, measured hourly from stars, forks and commits, by sector, language or license.": "排名的 Radar 和支持筛选的 Screener 可按领域、语言或许可证展示正在增长的项目；增长每小时根据星标、复刻和提交测量。",
+  "Every project has a dossier: star history, whether commits and forks back the stars up, who maintains it and its license. Each dossier runs a malware guard and basic safety checks: signals, not an audit. Compare up to four side by side.": "每个项目都有一份档案：Star 历史、是否有提交和 Fork 支撑、维护者背景及许可证。每份档案都会运行 malware guard 和基础安全检查：这些是信号，不是审计。最多可横向对比四个项目。",
+  "Measured signals, honest history, no hype.": "测得的信号，如实的历史，没有炒作。",
+  "How do you handle fake stars and malware lures?": "如何处理虚假星标和恶意软件诱饵？",
+  "The malware guard and lure checks hide matching repos from lists. They stay stored, not deleted, and a flagged dossier still opens with a warning. The star check samples recent stargazer activity and counts new or empty accounts. These are signals: they can miss things, and they are not an audit. See the <0>malware guard</0> and <1>star check</1> notes in Docs.": "malware guard 和诱饵检查会把匹配的仓库从列表中隐藏。它们仍被保存，不会删除，被标记的档案仍会打开并显示警告。star check 会抽样最近的标星活动，并统计新建或空白账户。这些是信号：可能漏检，也不是审计。详见 Docs 中的 <0>malware guard</0> 和 <1>star check</1>。",
+  "Is this investment or financial advice?": "这是投资或财务建议吗？",
+  "No. Omnivarus rates public code projects, not tokens or companies. <0>Read the disclaimer</0>.": "不是。Omnivarus 评估的是公开代码项目，不是代币或公司。<0>阅读免责声明</0>。"
 }
