@@ -19,6 +19,7 @@ import {
   LIST_COLS,
   daysAgo,
   gh,
+  isAbortError,
   publicDb,
   confirmGone,
   removeRepos,
@@ -289,10 +290,14 @@ type HnHit = {
   created_at: string;
 };
 
-async function hackerNews(fullName: string): Promise<NonNullable<Ext["hn"]> | null> {
+async function hackerNews(
+  fullName: string,
+  signal?: AbortSignal,
+): Promise<NonNullable<Ext["hn"]> | null> {
   try {
     const res = await fetch(
       `https://hn.algolia.com/api/v1/search?query=${encodeURIComponent(`github.com/${fullName}`)}&restrictSearchableAttributes=url&tags=story&hitsPerPage=20`,
+      signal ? { signal } : undefined,
     );
     if (!res.ok) {
       console.error(`Hacker News search failed [${res.status}] for ${fullName}`);
@@ -316,22 +321,48 @@ async function hackerNews(fullName: string): Promise<NonNullable<Ext["hn"]> | nu
       top_title: top?.title ? top.title.slice(0, 140) : null,
     };
   } catch (error) {
+    if (signal?.aborted || isAbortError(error)) throw error;
     console.error("Hacker News search failed", error);
     return null;
   }
 }
 
-async function evidenceFor(repo: {
-  full_name: string;
-  owner: string;
-  repo_created_at: string;
-}): Promise<{ ext: Ext; builders: BuilderRow[] }> {
+/** Console-only timing so a slow evidence call is visible in the hourly logs. */
+async function timedEvidence<T>(repo: string, call: string, work: Promise<T>): Promise<T> {
+  const started = Date.now();
+  try {
+    return await work;
+  } finally {
+    console.log(`[job] enrich ${repo} ${call} ${Date.now() - started}ms`);
+  }
+}
+
+async function evidenceFor(
+  repo: {
+    full_name: string;
+    owner: string;
+    repo_created_at: string;
+  },
+  signal?: AbortSignal,
+): Promise<{ ext: Ext; builders: BuilderRow[] }> {
   const fullName = repo.full_name;
   const since = new Date(Date.now() - 90 * 86_400_000).toISOString();
   const [events, commits, hn] = await Promise.all([
-    gh<GhEvent[]>(`/repos/${fullName}/events?per_page=100`),
-    gh<GhCommitLite[]>(`/repos/${fullName}/commits?since=${since}&per_page=100`),
-    hackerNews(fullName),
+    timedEvidence(
+      fullName,
+      "events",
+      gh<GhEvent[]>(`/repos/${fullName}/events?per_page=100`, undefined, signal),
+    ),
+    timedEvidence(
+      fullName,
+      "commits",
+      gh<GhCommitLite[]>(
+        `/repos/${fullName}/commits?since=${since}&per_page=100`,
+        undefined,
+        signal,
+      ),
+    ),
+    timedEvidence(fullName, "hn", hackerNews(fullName, signal)),
   ]);
   const valid = usableLogin;
   const now = Date.now();
@@ -394,9 +425,13 @@ async function evidenceFor(repo: {
   let looked = false;
   if (lookups.length > 0) {
     const query = `{ ${lookups.map((l, i) => `u${i}: user(login: ${JSON.stringify(l)}) { followers { totalCount } }`).join(" ")} }`;
-    const res = await gh<{
-      data: Record<string, { followers: { totalCount: number } } | null> | null;
-    }>("/graphql", { query });
+    const res = await timedEvidence(
+      fullName,
+      "followers",
+      gh<{
+        data: Record<string, { followers: { totalCount: number } } | null> | null;
+      }>("/graphql", { query }, signal),
+    );
     if (res?.data) {
       looked = true;
       lookups.forEach((login, i) => {
@@ -453,6 +488,24 @@ export const ENRICH_LIMIT = 4;
 export const ENRICH_WIDTH = 2;
 /** Counted from the step's start. The tick answers at 3 s; background work must stay well under 10 s. */
 export const ENRICH_BUDGET_MS = 5000;
+/** Hard cap for one repo. A slow lookup is abandoned and that repo is picked again next hour. */
+export const ENRICH_REPO_MS = 3000;
+
+function abortError(): Error {
+  return Object.assign(new Error("enrich repo timed out"), { name: "AbortError" });
+}
+
+/** Stops waiting when the per-repo signal aborts, even if a fetch ignores the signal. */
+function rejectWhenAborted(signal: AbortSignal): Promise<never> {
+  return new Promise((_, reject) => {
+    const fail = () => reject(signal.reason instanceof Error ? signal.reason : abortError());
+    if (signal.aborted) {
+      fail();
+      return;
+    }
+    signal.addEventListener("abort", fail, { once: true });
+  });
+}
 
 type EnrichCandidate = {
   id: number;
@@ -524,44 +577,80 @@ export async function enrich(limit = ENRICH_LIMIT): Promise<number> {
   const data = enrichPick(byScore.data ?? [], byMomentum.data ?? [], limit);
   // A few at a time, and none started after the budget, so the step ends inside the host's limit.
   // One repo that fails is reported and skipped, so it can't stop the step for the rest.
-  const results = await budgeted(
-    data,
-    ENRICH_WIDTH,
-    Math.max(0, ENRICH_BUDGET_MS - (Date.now() - startedMs)),
-    async (r) => {
-      try {
-        return await enrichOne(db, r);
-      } catch (error) {
-        reportError(error, {
-          runtime: "server",
-          url: TICK_URL,
-          where: `job:enrich:${r.full_name}`,
-        });
-        return null;
-      }
-    },
-  );
-  await finished("enrich", startedMs);
-  return results.filter((id) => id !== null).length;
+  // Each repo also has a hard time limit: a hang is abandoned and ext_at is left as-is.
+  let completed = 0;
+  try {
+    const results = await budgeted(
+      data,
+      ENRICH_WIDTH,
+      Math.max(0, ENRICH_BUDGET_MS - (Date.now() - startedMs)),
+      async (r) => {
+        try {
+          return await enrichOne(db, r);
+        } catch (error) {
+          reportError(error, {
+            runtime: "server",
+            url: TICK_URL,
+            where: `job:enrich:${r.full_name}`,
+          });
+          return null;
+        }
+      },
+    );
+    completed = results.filter((id) => id !== null).length;
+    return completed;
+  } finally {
+    // Timeouts and budget skips are a clean stop: mark the step finished so the next hour is not
+    // reported as a silent cut-off (Sentry OMNIVARUS-2). Unpicked repos keep their ext_at.
+    const skipped = data.length - completed;
+    await finished("enrich", startedMs);
+    console.log(`[job] enrich done: ${completed} of ${data.length}, skipped ${skipped}`);
+    // A finished marker must not hide a run that saved nothing.
+    if (data.length > 0 && completed === 0) {
+      reportError(new Error(`enrich finished 0 of ${data.length}, all timed out or failed`), {
+        runtime: "server",
+        url: TICK_URL,
+        where: "job:enrich",
+      });
+    }
+  }
 }
 
 async function enrichOne(
   db: Awaited<ReturnType<typeof admin>>,
   r: { id: number; full_name: string; owner: string; repo_created_at: string },
 ) {
-  const { ext, builders } = await evidenceFor(r);
-  await db
-    .from("repos")
-    .update({ ext: ext as unknown as Json, ext_at: new Date().toISOString() })
-    .eq("id", r.id);
-  if (builders.length > 0) {
-    const { error } = await db.rpc("store_builders", {
-      repo: r.id,
-      payload: builders as unknown as Json,
-    });
-    if (error) console.error("Storing builders failed", error.message);
+  const started = Date.now();
+  const ac = new AbortController();
+  const timer = setTimeout(() => ac.abort(abortError()), ENRICH_REPO_MS);
+  const work = evidenceFor(r, ac.signal);
+  // If the timeout wins the race, a later abort rejection must not become unhandled.
+  void work.catch(() => undefined);
+  try {
+    const { ext, builders } = await Promise.race([work, rejectWhenAborted(ac.signal)]);
+    if (ac.signal.aborted) return null;
+    await db
+      .from("repos")
+      .update({ ext: ext as unknown as Json, ext_at: new Date().toISOString() })
+      .eq("id", r.id);
+    if (builders.length > 0) {
+      const { error } = await db.rpc("store_builders", {
+        repo: r.id,
+        payload: builders as unknown as Json,
+      });
+      if (error) console.error("Storing builders failed", error.message);
+    }
+    return r.id;
+  } catch (error) {
+    if (ac.signal.aborted || isAbortError(error)) {
+      console.log(`[job] enrich ${r.full_name} timed out after ${Date.now() - started}ms`);
+      return null;
+    }
+    throw error;
+  } finally {
+    clearTimeout(timer);
+    console.log(`[job] enrich ${r.full_name} ${Date.now() - started}ms`);
   }
-  return r.id;
 }
 
 type InputRow = {
