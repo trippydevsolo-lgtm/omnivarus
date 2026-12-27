@@ -28,7 +28,8 @@ import {
   type GhRepo,
 } from "./radar.server";
 import { isPublicRepo } from "./visibility";
-import { loadLedgerRows } from "./calls-ledger.server";
+import { loadLedgerRows, peekLedgerNow, publishLedgerBackup } from "./calls-ledger.server";
+import { LEDGER_PUBLISH_TIMEOUT_MS, withLedgerTimeout } from "./ledger-backup";
 import { postDiscordAlerts } from "./discord-alerts.server";
 import { watchGithubRateLimit } from "./rate-limit.server";
 import { reportError } from "./sentry";
@@ -50,10 +51,11 @@ async function claim(job: string, gapSeconds: number): Promise<boolean> {
 }
 
 /** When a job last finished, from the same lease table; null when it never has. */
-async function lastDone(job: string): Promise<number | null> {
-  const { data } = await (
-    await admin()
-  )
+async function lastDone(
+  job: string,
+  db?: Awaited<ReturnType<typeof admin>>,
+): Promise<number | null> {
+  const { data } = await (db ?? (await admin()))
     .from("job_state")
     .select("last_run_at")
     .eq("name", job)
@@ -66,7 +68,8 @@ async function lastDone(job: string): Promise<number | null> {
  * so a cut-off run shows up instead of failing silently.
  */
 async function warnIfUnfinished(job: string): Promise<void> {
-  const [startedAt, doneAt] = await Promise.all([lastDone(job), lastDone(`${job}:done`)]);
+  const db = await admin();
+  const [startedAt, doneAt] = await Promise.all([lastDone(job, db), lastDone(`${job}:done`, db)]);
   if (!unfinished(startedAt, doneAt, Date.now())) return;
   reportError(
     new Error(
@@ -676,6 +679,16 @@ function storedSpike(r: {
 export const GUARD_WIDTH = 4;
 /** Counted from the step's start. The tick answers at 3 s; background work must stay well under 10 s. */
 export const GUARD_BUDGET_MS = 6000;
+/**
+ * Guard tick cap from the tick's start. A missing-day publish runs first (at most 4 s), then the
+ * guard uses whatever remains of this cap. Leaves ~2 s of the 10 s host window for snapshots.
+ */
+export const GUARD_TICK_BUDGET_MS = 8000;
+
+/** After a missing-day publish, keep the rest of the tick inside GUARD_TICK_BUDGET_MS. */
+export function guardBudgetAfterPublish(elapsedMs: number): number {
+  return Math.min(GUARD_BUDGET_MS, Math.max(0, GUARD_TICK_BUDGET_MS - elapsedMs));
+}
 const GUARD_CHECKED_KEY = "guard_checked";
 
 type GuardRepo = {
@@ -723,7 +736,7 @@ async function saveGuardChecked(
 }
 
 /** Hourly pass of the malware guard: wording in every repo's description and topics, and the fresh-account lure check from stored details. Other deeper flags are kept. */
-export async function guardSweep(): Promise<number | null> {
+export async function guardSweep(budgetMs = GUARD_BUDGET_MS): Promise<number | null> {
   await warnIfUnfinished("guard");
   if (!(await claim("guard", 50 * 60))) return null;
   const startedMs = Date.now();
@@ -745,7 +758,7 @@ export async function guardSweep(): Promise<number | null> {
   const done = await budgeted(
     ordered,
     GUARD_WIDTH,
-    Math.max(0, GUARD_BUDGET_MS - (Date.now() - startedMs)),
+    Math.max(0, budgetMs - (Date.now() - startedMs)),
     async (r) => {
       const stored = Array.isArray(r.flag_reasons)
         ? (r.flag_reasons as unknown as GuardFlag[])
@@ -938,8 +951,12 @@ export async function runJob(job: string, part: number) {
     scored?: { updated: number; calls: number } | null;
     discord?: unknown;
     rateLimit?: unknown;
+    ledger?: unknown;
+    guardBudgetMs?: number;
     failed?: string[];
   } = {};
+  const tickStartedMs = Date.now();
+  let shrinkGuard = false;
   for (const step of stepsFor(job, part)) {
     try {
       if (step === "readings") result.readings = await refreshReadings(part);
@@ -947,8 +964,17 @@ export async function runJob(job: string, part: number) {
       else if (step === "discovery") result.discovered = await discover();
       else if (step === "sweep") result.sweep = await runSweep();
       else if (step === "enrich") result.enriched = await enrich();
-      else if (step === "guard") result.guarded = await guardSweep();
-      else if (step === "early") {
+      else if (step === "guard") {
+        const budgetMs = shrinkGuard
+          ? guardBudgetAfterPublish(Date.now() - tickStartedMs)
+          : GUARD_BUDGET_MS;
+        result.guardBudgetMs = budgetMs;
+        result.guarded = await guardSweep(budgetMs);
+      } else if (step === "ledger") {
+        const ledger = await runLedgerBackup();
+        result.ledger = ledger;
+        shrinkGuard = "path" in ledger;
+      } else if (step === "early") {
         const scored = await recompute();
         result.scored = scored;
         // Only after a real scoring run (it holds a 50-minute lease), so alerts go out at most hourly.
@@ -957,10 +983,21 @@ export async function runJob(job: string, part: number) {
     } catch (error) {
       reportError(error, { runtime: "server", url: TICK_URL, where: `job:${step}` });
       (result.failed ??= []).push(step);
+      if (step === "ledger") shrinkGuard = true;
     }
   }
   if (job === "signals") result.rateLimit = await watchGithubRateLimit();
   return result;
+}
+
+/**
+ * Cheap check first. A recorded day or a time before 02:00 returns at once. Only a missing day
+ * publishes, and that publish is cut off after LEDGER_PUBLISH_TIMEOUT_MS so the guard still runs.
+ */
+async function runLedgerBackup() {
+  const peek = await peekLedgerNow();
+  if (peek.status !== "missing") return peek;
+  return await withLedgerTimeout(publishLedgerBackup(), LEDGER_PUBLISH_TIMEOUT_MS);
 }
 
 const CALL_COLS =

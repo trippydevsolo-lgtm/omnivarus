@@ -6,6 +6,15 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-27",
+    title: msg(
+      "If the daily fingerprint is missed, an hourly backup publishes it later the same day",
+    ),
+    body: msg(
+      "The daily Calls fingerprint still publishes from the 01:00 UTC Workflow. If that run is skipped, the hourly malware-guard tick checks from 02:00 UTC whether today's fingerprint is already recorded and, only if it is missing, publishes it with the same repeat-safe job. The next hour retries on its own. No score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-27",
     title: msg("Hourly malware guard and evidence step finish again"),
     body: msg(
       "The malware guard and the evidence step had not finished an hourly run since 27 December, because each shared a short run with slower work. The guard now has its own scheduled run and a time budget. Evidence runs first on the signals tick, also on a time budget. Star readings take the stalest repos first, at most today's eighth of the catalogue, and a run that stops early covers the rest next tick. Early Signal is unchanged. How repos are scored and flagged is unchanged.",
