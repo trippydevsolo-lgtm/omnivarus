@@ -9,7 +9,12 @@ import {
   type CallRecord,
   type Ledger,
 } from "./calls-ledger";
-import { backupLedger, type LedgerBackupResult } from "./ledger-backup";
+import {
+  backupLedger,
+  peekLedgerBackup,
+  type LedgerBackupResult,
+  type LedgerPublishResult,
+} from "./ledger-backup";
 import { ghSend, publicDb } from "./radar.server";
 
 const RECORD_COLS =
@@ -209,6 +214,20 @@ export async function hasTodayLedger(day: string): Promise<boolean> {
     .maybeSingle();
   if (error) throw new Error(`Fingerprint record could not be read: ${error.message}`);
   return data?.day === day;
+}
+
+/** Cheap start-of-tick check: 02:00 gate, then one calls_ledger read for today. */
+export async function peekLedgerNow(): Promise<LedgerBackupResult> {
+  return peekLedgerBackup({ now: () => new Date(), hasToday: hasTodayLedger });
+}
+
+/** Publish today's fingerprint and log that the hourly backup did it. */
+export async function publishLedgerBackup(): Promise<
+  LedgerPublishResult & { path: "hourly backup" }
+> {
+  const result = await publishLedgerNow();
+  console.log(`[job] ledger ${result.status} ${result.day} via hourly backup`);
+  return { ...result, path: "hourly backup" };
 }
 
 /** Hourly backup: cheap day check, then the same repeat-safe publish as the Workflow. */

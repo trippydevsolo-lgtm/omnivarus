@@ -19,6 +19,7 @@ import {
   enrichPick,
   GUARD_BUDGET_MS,
   GUARD_TICK_BUDGET_MS,
+  guardBudgetAfterPublish,
   GUARD_WIDTH,
   READINGS_BUDGET_MS,
   READING_PARTS,
@@ -38,7 +39,7 @@ describe("hourly job steps run in separate ticks", () => {
     expect(main).not.toContain("early");
   });
   it("gives the guard its own readings tick, not shared with readings", () => {
-    expect(stepsFor("readings", GUARD_PART)).toEqual(["guard", "ledger"]);
+    expect(stepsFor("readings", GUARD_PART)).toEqual(["ledger", "guard"]);
     expect(stepsFor("readings", GUARD_PART)).not.toContain("readings");
     expect(GUARD_PART).not.toBe(EARLY_PART);
     expect(GUARD_PART).toBeLessThan(READING_PARTS);
@@ -181,6 +182,9 @@ describe("step budgets fit the host window", () => {
     expect(GUARD_BUDGET_MS).toBeLessThanOrEqual(HOST_BACKGROUND_MS - BACKGROUND_MARGIN_MS);
     expect(GUARD_TICK_BUDGET_MS).toBeLessThanOrEqual(HOST_BACKGROUND_MS - 2_000);
     expect(GUARD_TICK_BUDGET_MS).toBeGreaterThan(GUARD_BUDGET_MS);
+    expect(guardBudgetAfterPublish(0)).toBe(GUARD_BUDGET_MS);
+    expect(guardBudgetAfterPublish(3000)).toBe(5000);
+    expect(guardBudgetAfterPublish(8000)).toBe(0);
     expect(READINGS_BUDGET_MS).toBeLessThanOrEqual(HOST_BACKGROUND_MS - BACKGROUND_MARGIN_MS);
     expect(ENRICH_LIMIT).toBe(4);
     expect(ENRICH_WIDTH).toBe(2);

@@ -13,8 +13,8 @@ export const EARLY_PART = READING_PARTS_COUNT - 1;
 export function stepsFor(job: string, part: number): Step[] {
   if (job === "qday") return ["qday"];
   if (job === "readings") {
-    // Guard first (PR #91), then the Calls-fingerprint backup: this tick has no star readings.
-    if (part === GUARD_PART) return ["guard", "ledger"];
+    // Cheap fingerprint check first; publish only when today is missing, then the guard.
+    if (part === GUARD_PART) return ["ledger", "guard"];
     // Early Signal first: on 25 Dec the run was cut off right after the readings write, before
     // scoring began. Scoring uses the readings already stored, so it needn't wait for this hour's.
     if (part === EARLY_PART) return ["early", "readings"];
