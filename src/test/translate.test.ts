@@ -8,6 +8,7 @@ import {
   sameLanguage,
   targetLanguage,
   translatePlan,
+  translateTarget,
 } from "@/lib/translate";
 
 describe("translate control rules", () => {
@@ -17,6 +18,13 @@ describe("translate control rules", () => {
     expect(targetLanguage([])).toBe("en");
     expect(targetLanguage(undefined)).toBe("en");
     expect(baseLang("zh_Hant")).toBe("zh");
+  });
+
+  it("translates live text into the site language, and back to English on the English site", () => {
+    expect(translateTarget("en")).toBe("en");
+    expect(translateTarget("fr")).toBe("fr");
+    expect(translateTarget("pt-BR")).toBe("pt");
+    expect(translateTarget("")).toBe("en");
   });
 
   it("treats regional variants as the same language", () => {

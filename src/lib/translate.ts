@@ -22,6 +22,14 @@ export function targetLanguage(langs: readonly string[] | undefined | null): str
   return "en";
 }
 
+/**
+ * Live text follows the site language. English is the site's source language, so a repo
+ * description written in another language is translated back to English while the site is English.
+ */
+export function translateTarget(locale: string): string {
+  return baseLang(locale) || "en";
+}
+
 export const sameLanguage = (a: string, b: string) =>
   baseLang(a) !== "" && baseLang(a) === baseLang(b);
 

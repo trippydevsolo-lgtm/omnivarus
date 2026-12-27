@@ -10,6 +10,9 @@ import { timeAgo } from "@/lib/signals";
 
 const DIR = join(__dirname, "../i18n/locales");
 const holes = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join(",");
+const tags = (s: string) => (s.match(/<\/?\d+>/g) ?? []).sort().join(",");
+const CODE_LIKE =
+  /^(npm|cargo|go|docker|make|bundle|mvn|java|\.\/gradlew|pip|python|yarn|pnpm|bun|deno)\b|^a an the and /;
 
 describe("locales", () => {
   it("reads the language cookie and ignores anything else", () => {
@@ -59,6 +62,57 @@ describe("translation files", () => {
         expect(holes(v), `${f} ${k}`).toBe(holes(source));
       }
     }
+  });
+  it("keep every rich-text tag of the English", () => {
+    for (const f of files) {
+      const t = JSON.parse(readFileSync(join(DIR, f), "utf8")) as Record<string, string>;
+      for (const [k, v] of Object.entries(t)) {
+        const source = (en as Record<string, string>)[k] ?? k;
+        expect(tags(v), `${f} ${k}`).toBe(tags(source));
+      }
+    }
+  });
+  it("never keep leftover mask tokens or empty strings", () => {
+    for (const f of files) {
+      const t = JSON.parse(readFileSync(join(DIR, f), "utf8")) as Record<string, string>;
+      for (const [k, v] of Object.entries(t)) {
+        expect(v.trim(), `${f} ${k}`).not.toBe("");
+        expect(v, `${f} ${k}`).not.toMatch(/\[\d+\]/);
+      }
+    }
+  });
+  it("translate every keyed chrome string", () => {
+    for (const f of files) {
+      const code = f.replace(".json", "");
+      const t = JSON.parse(readFileSync(join(DIR, f), "utf8")) as Record<string, string>;
+      for (const k of Object.keys(en)) {
+        if (k === "lang.afNote" && code !== "af") continue;
+        expect(t[k], `${f} missing ${k}`).toBeTruthy();
+      }
+    }
+  });
+  it("cover the same site strings in every language", () => {
+    const maps = files.map((f) => ({
+      f,
+      keys: new Set(
+        Object.keys(JSON.parse(readFileSync(join(DIR, f), "utf8")) as Record<string, string>),
+      ),
+    }));
+    const union = new Set(maps.flatMap((m) => [...m.keys]));
+    for (const { f, keys } of maps) {
+      const code = f.replace(".json", "");
+      for (const k of union) {
+        if (k === "lang.afNote" && code !== "af") continue;
+        expect(keys.has(k), `${f} missing ${k}`).toBe(true);
+      }
+    }
+  });
+});
+
+describe("source catalogue", () => {
+  it("does not treat command names as missing translations", () => {
+    expect(CODE_LIKE.test("npm install")).toBe(true);
+    expect(CODE_LIKE.test("Weekly movers")).toBe(false);
   });
 });
 

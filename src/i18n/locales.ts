@@ -14,15 +14,15 @@ export const LOCALES = [
   { code: "hi", name: "हिन्दी", english: "Hindi", dir: "ltr" },
   { code: "ar", name: "العربية", english: "Arabic", dir: "rtl" },
   { code: "ru", name: "Русский", english: "Russian", dir: "ltr" },
-  { code: "af", name: "Afrikaans", english: "Afrikaans", dir: "ltr", draft: true },
+  { code: "af", name: "Afrikaans", english: "Afrikaans", dir: "ltr" },
 ] as const;
 
 export type Locale = (typeof LOCALES)[number]["code"];
 
 /** A language still mostly in English. */
 export function isDraftLocale(code: Locale): boolean {
-  const l = LOCALES.find((x) => x.code === code);
-  return !!l && "draft" in l && l.draft;
+  const l = LOCALES.find((x) => x.code === code) as { draft?: boolean } | undefined;
+  return !!l?.draft;
 }
 
 /** Where to suggest a better translation: a GitHub issue form, prefilled with the language. */

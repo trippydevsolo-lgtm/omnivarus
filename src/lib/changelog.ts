@@ -5,6 +5,20 @@ export type ChangeEntry = { date: string; title: string; body: string };
 
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
+    date: "2026-12-27",
+    title: msg("Translate on the English site goes back to English"),
+    body: msg(
+      "The Translate button on a repo description, a What it is summary and a discussion post used the browser language while the site was in English. A visitor whose browser was set to Chinese then saw a Chinese description as already translated, so it never came back to English. The button now follows the site language, and English is the target on the English site. Nothing is stored, and the servers still never see the text. Text only: no score, label or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-27",
+    title: msg("Translations filled in and cleaned up"),
+    body: msg(
+      "Every shipped language now has the site's own text, Afrikaans included, so Afrikaans is no longer marked in progress. Missing lines were filled, leftover English keys were dropped, and machine-translated labels that read as the wrong thing were rewritten: Weekly movers no longer reads as house removals, Get your badge no longer reads as a police badge, and broken Korean labels such as Status and Sectors are restored. Placeholders and rich-text tags are checked in the tests. Text only: no score, label or Call changes.",
+    ),
+  },
+  {
     date: "2026-12-26",
     title: msg("Add repo opens the new dossier"),
     body: msg(
