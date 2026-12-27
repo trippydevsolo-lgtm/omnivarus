@@ -473,13 +473,13 @@ export const flagKey = (flags: GuardFlag[]) =>
     .sort()
     .join();
 
-/** Stores a repo's flags when they changed and logs the change with its reason. A hidden repo also loses its Early Signal score. */
+/** Stores a repo's flags when they changed and logs the change with its reason. A hidden repo also loses its Early Signal score. Returns the merged flags, including sticky lure hides. */
 export async function saveFlags(
   id: number,
   stored: unknown,
   next: GuardFlag[],
   meta: { fullName?: string | undefined; source?: string } = {},
-) {
+): Promise<GuardFlag[]> {
   const prev = Array.isArray(stored) ? (stored as GuardFlag[]) : [];
   // Automatic and manually reviewed lure flags stick: ageing or a later clean check does not clear them.
   for (const flag of prev) {
@@ -489,7 +489,7 @@ export async function saveFlags(
     )
       next = [...next, flag];
   }
-  if (flagKey(prev) === flagKey(next)) return;
+  if (flagKey(prev) === flagKey(next)) return next;
   const hidden = isHidden(next);
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { error } = await supabaseAdmin
@@ -502,7 +502,7 @@ export async function saveFlags(
     .eq("id", id);
   if (error) {
     console.error("Saving flags failed", error.message);
-    return;
+    return next;
   }
   const action = hidden ? "flagged" : next.length > 0 ? "needs-review" : "cleared";
   await supabaseAdmin.from("guard_log").insert({
@@ -511,6 +511,7 @@ export async function saveFlags(
     action,
     reason: `${meta.source ?? "Automatic check"}. Checks before: ${flagKey(prev) || "none"}. Checks now: ${flagKey(next) || "none"}.`,
   });
+  return next;
 }
 
 /**
@@ -660,15 +661,15 @@ export async function loadRepo(owner: string, name: string, opts: { addUnknown?:
     | null
     | undefined;
   const flags = flagsFor(repo, details, scanResult?.vulnerablePackages?.malicious ?? null);
-  await saveFlags(repo.id, repo.flag_reasons, flags, {
+  const mergedFlags = await saveFlags(repo.id, repo.flag_reasons, flags, {
     fullName: repo.full_name,
     source: "Dossier check (README, files, activity)",
   });
   const { details: _d, details_fetched_at: _f, ...rest } = repo;
   const out = {
     ...withoutStarlessEstimates(rest),
-    flagged: isHidden(flags),
-    flag_reasons: flags,
+    flagged: isHidden(mergedFlags),
+    flag_reasons: mergedFlags,
     details,
     /** Earlier GitHub names of this repo (lowercase), when it moved or was renamed. */
     formerNames: (aliases.data ?? []).map((a) => a.old_name),
