@@ -19,8 +19,8 @@ export const Route = createFileRoute("/api/public/jobs/tick")({
             ? (body.part ?? 0)
             : 0;
         const job = body.job === "readings" || body.job === "qday" ? body.job : "signals";
-        // One Sentry cron check-in per hour, from the guard tick only. A check-in failure never
-        // changes the job result; a failed step still reports error and the tick answers as before.
+        // One Sentry cron check-in per hour, from the guard tick only, after the job finishes.
+        // A check-in failure never changes the job result; a failed step still reports error.
         const result = await runTickWithHourlyCheckIn(
           job,
           part,

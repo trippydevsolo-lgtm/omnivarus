@@ -18,11 +18,11 @@ afterEach(() => {
 });
 
 describe("hourly-jobs Sentry cron check-in", () => {
-  it("uses one monitor, the guard tick crontab, and integer-minute margins from the tick budget", () => {
+  it("uses one monitor, the guard tick crontab, and a 5 minute check-in margin", () => {
     expect(HOURLY_JOBS_SLUG).toBe("hourly-jobs");
     expect(HOURLY_JOBS_SCHEDULE).toBe("20 * * * *");
     expect(HOURLY_JOBS_MONITOR.schedule).toEqual({ type: "crontab", value: "20 * * * *" });
-    expect(HOURLY_JOBS_MONITOR.checkin_margin).toBe(1);
+    expect(HOURLY_JOBS_MONITOR.checkin_margin).toBe(5);
     expect(HOURLY_JOBS_MONITOR.max_runtime).toBe(1);
     expect(HOURLY_JOBS_MONITOR.failure_issue_threshold).toBe(2);
     expect(HOURLY_JOBS_MONITOR.recovery_threshold).toBe(1);
@@ -32,25 +32,32 @@ describe("hourly-jobs Sentry cron check-in", () => {
     expect(isGuardTick("signals", GUARD_PART)).toBe(false);
   });
 
-  it("sends in_progress then ok with the monitor slug and upsert config", async () => {
+  it("runs the job first, then sends one ok check-in with duration and upsert config", async () => {
     const sent: CheckIn[] = [];
-    const result = await withHourlyJobsCheckIn(async () => ({ ok: true }), {
-      send: (c) => {
-        sent.push(c);
+    let ran = false;
+    const result = await withHourlyJobsCheckIn(
+      async () => {
+        ran = true;
+        expect(sent).toHaveLength(0);
+        return { ok: true };
       },
-    });
+      {
+        send: (c) => {
+          expect(ran).toBe(true);
+          sent.push(c);
+        },
+      },
+    );
     expect(result).toEqual({ ok: true });
-    expect(sent).toHaveLength(2);
-    expect(sent[0]?.status).toBe("in_progress");
+    expect(sent).toHaveLength(1);
+    expect(sent[0]?.status).toBe("ok");
     expect(sent[0]?.monitor_slug).toBe("hourly-jobs");
     expect(sent[0]?.monitor_config).toEqual(HOURLY_JOBS_MONITOR);
-    expect(sent[1]?.status).toBe("ok");
-    expect(sent[1]?.monitor_slug).toBe("hourly-jobs");
-    expect(sent[1]?.check_in_id).toBe(sent[0]?.check_in_id);
-    expect(sent[1]?.monitor_config).toBeUndefined();
+    expect(typeof sent[0]?.duration).toBe("number");
+    expect(sent[0]?.duration).toBeGreaterThanOrEqual(0);
   });
 
-  it("sends in_progress then error and preserves the original throw", async () => {
+  it("sends one error check-in after a throw and preserves the original error", async () => {
     const sent: CheckIn[] = [];
     const boom = new Error("guard failed");
     await expect(
@@ -65,8 +72,10 @@ describe("hourly-jobs Sentry cron check-in", () => {
         },
       ),
     ).rejects.toBe(boom);
-    expect(sent.map((c) => c.status)).toEqual(["in_progress", "error"]);
+    expect(sent).toHaveLength(1);
+    expect(sent[0]?.status).toBe("error");
     expect(sent[0]?.monitor_config).toEqual(HOURLY_JOBS_MONITOR);
+    expect(typeof sent[0]?.duration).toBe("number");
   });
 
   it("marks error when the tick result lists a failed step, and still returns that result", async () => {
@@ -78,22 +87,13 @@ describe("hourly-jobs Sentry cron check-in", () => {
       failed: (r) => r.failed.length > 0,
     });
     expect(result).toEqual({ failed: ["guard"] });
-    expect(sent.map((c) => c.status)).toEqual(["in_progress", "error"]);
+    expect(sent.map((c) => c.status)).toEqual(["error"]);
   });
 
-  it("never breaks the tick when the start check-in throws", async () => {
+  it("never breaks the tick when the post-run check-in throws", async () => {
     const result = await withHourlyJobsCheckIn(async () => "ran", {
-      send: (c) => {
-        if (c.status === "in_progress") throw new Error("sentry down");
-      },
-    });
-    expect(result).toBe("ran");
-  });
-
-  it("never breaks the tick when the end check-in throws", async () => {
-    const result = await withHourlyJobsCheckIn(async () => "ran", {
-      send: (c) => {
-        if (c.status === "ok") throw new Error("sentry down");
+      send: () => {
+        throw new Error("sentry down");
       },
     });
     expect(result).toBe("ran");

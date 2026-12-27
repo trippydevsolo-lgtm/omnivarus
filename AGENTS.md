@@ -71,7 +71,7 @@ Buttons, small links and status labels use the shared classes in `src/styles.css
 - `src/lib/sentry.ts` is a hand-written envelope sender, not the Sentry SDK: zero page weight until an error. Sentry org/project `omnivarus`, uptime monitor on https://omnivarus.dev/ every 5 min.
 - Sends only error type, scrubbed message, stack frames, path (no query) and runtime tag, with `infer_ip: "never"`. Never add user ids, emails, cookies, headers, bodies, replays or breadcrumbs; the Privacy policy and Docs #error-tracking promise this. Production hosts only, 10/min cap, deduped.
 - Hooks: window error/unhandledrejection (root), error boundary (`reportLovableError`), `src/server.ts` and `src/start.ts` catch paths; `server.ts` flushes via `ctx.waitUntil`.
-- One cron monitor only (Sentry free quota): slug `hourly-jobs`, check-ins from the guard readings tick (`20 * * * *`) through `src/lib/sentry-cron.ts`. `in_progress` at start, `ok`/`error` at end, upsert schedule matching that tick, check-in margin and max runtime 1 minute, failure issue threshold 2, recovery threshold 1. A check-in failure never breaks the tick.
+- One cron monitor only (Sentry free quota): slug `hourly-jobs`, check-ins from the guard readings tick (`20 * * * *`) through `src/lib/sentry-cron.ts`. The job runs first; then one `ok`/`error` check-in with duration and upsert config. Check-in margin 5 minutes, max runtime 1 minute, failure issue threshold 2, recovery threshold 1. A check-in failure never breaks the tick.
 
 
 ## Discord alerts

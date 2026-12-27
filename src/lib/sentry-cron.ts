@@ -15,9 +15,9 @@ export const HOURLY_JOBS_SCHEDULE = "20 * * * *";
 /**
  * Guard tick budget is 8 s (`GUARD_TICK_BUDGET_MS`); the host stops background work about 10 s
  * after the reply. Sentry stores margin and runtime as whole minutes, and 1 is the smallest
- * runtime that still covers that window. One missed minute of grace covers scheduler jitter.
+ * runtime that still covers that window. Five minutes of grace covers scheduler jitter.
  */
-export const HOURLY_JOBS_CHECKIN_MARGIN_MIN = 1;
+export const HOURLY_JOBS_CHECKIN_MARGIN_MIN = 5;
 export const HOURLY_JOBS_MAX_RUNTIME_MIN = 1;
 
 export const HOURLY_JOBS_MONITOR: MonitorConfig = {
@@ -74,8 +74,9 @@ export type HourlyCheckInOpts<T> = {
 };
 
 /**
- * Reports in_progress, then ok or error, around one guard-tick run.
- * Check-in errors are swallowed. The original result or throw is preserved.
+ * Runs the guard tick first, then sends one ok or error check-in with duration and monitor config.
+ * Nothing is sent before the job, so Sentry cannot use up the host window. Check-in errors are
+ * swallowed. The original result or throw is preserved.
  */
 export async function withHourlyJobsCheckIn<T>(
   run: () => Promise<T>,
@@ -83,34 +84,23 @@ export async function withHourlyJobsCheckIn<T>(
 ): Promise<T> {
   if (opts.enabled === false) return run();
   const send = opts.send ?? captureCheckIn;
-  const checkInId = newCheckInId();
   const started = Date.now();
-  await sendQuietly(send, {
-    check_in_id: checkInId,
-    monitor_slug: HOURLY_JOBS_SLUG,
-    status: "in_progress",
-    environment: "production",
-    monitor_config: HOURLY_JOBS_MONITOR,
-  });
+  const finish = async (status: "ok" | "error") => {
+    await sendQuietly(send, {
+      check_in_id: newCheckInId(),
+      monitor_slug: HOURLY_JOBS_SLUG,
+      status,
+      duration: (Date.now() - started) / 1000,
+      environment: "production",
+      monitor_config: HOURLY_JOBS_MONITOR,
+    });
+  };
   try {
     const result = await run();
-    const failed = opts.failed?.(result) === true;
-    await sendQuietly(send, {
-      check_in_id: checkInId,
-      monitor_slug: HOURLY_JOBS_SLUG,
-      status: failed ? "error" : "ok",
-      duration: (Date.now() - started) / 1000,
-      environment: "production",
-    });
+    await finish(opts.failed?.(result) === true ? "error" : "ok");
     return result;
   } catch (error) {
-    await sendQuietly(send, {
-      check_in_id: checkInId,
-      monitor_slug: HOURLY_JOBS_SLUG,
-      status: "error",
-      duration: (Date.now() - started) / 1000,
-      environment: "production",
-    });
+    await finish("error");
     throw error;
   }
 }
