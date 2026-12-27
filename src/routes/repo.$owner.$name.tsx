@@ -4,7 +4,7 @@ import { Dossier } from "@/components/dossier";
 import { RouteError } from "@/components/route-states";
 import { UntrackedRepo } from "@/components/untracked-repo";
 import { isAdult } from "@/lib/adult";
-import { formatCompact, formatMomentum } from "@/lib/signals";
+import { summaryMeta } from "@/lib/dossier-summary";
 import { shareImage, previewText } from "@/lib/feeds";
 import { repoQuery } from "@/lib/radar.queries";
 
@@ -30,11 +30,7 @@ export const Route = createFileRoute("/repo/$owner/$name")({
             { title: `${loaderData.full_name} — momentum & velocity · Omnivarus` },
             {
               name: "description",
-              content:
-                `${loaderData.full_name}: ${formatCompact(loaderData.stars)} stars, momentum ${formatMomentum(loaderData) ?? "warming up"}. ${loaderData.description ?? ""}`.slice(
-                  0,
-                  158,
-                ),
+              content: summaryMeta(loaderData),
             },
             {
               property: "og:title",
@@ -42,9 +38,7 @@ export const Route = createFileRoute("/repo/$owner/$name")({
             },
             {
               property: "og:description",
-              content: previewText(
-                (loaderData.description ?? "Repository signal dossier").slice(0, 158),
-              ),
+              content: previewText(summaryMeta(loaderData)),
             },
             { property: "og:type", content: "article" },
             ...(isAdult(loaderData) ? [{ name: "robots", content: "noindex" }] : []),
