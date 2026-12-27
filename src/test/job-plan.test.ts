@@ -15,6 +15,7 @@ import {
   EARLY_BUDGET_MS,
   ENRICH_BUDGET_MS,
   ENRICH_LIMIT,
+  ENRICH_REPO_MS,
   ENRICH_WIDTH,
   enrichPick,
   GUARD_BUDGET_MS,
@@ -188,6 +189,8 @@ describe("step budgets fit the host window", () => {
     expect(READINGS_BUDGET_MS).toBeLessThanOrEqual(HOST_BACKGROUND_MS - BACKGROUND_MARGIN_MS);
     expect(ENRICH_LIMIT).toBe(4);
     expect(ENRICH_WIDTH).toBe(2);
+    expect(ENRICH_REPO_MS).toBe(3000);
+    expect(ENRICH_REPO_MS).toBeLessThan(ENRICH_BUDGET_MS);
     expect(GUARD_WIDTH).toBe(4);
   });
   it("sets the discovery gap to 19.5 hours", () => {

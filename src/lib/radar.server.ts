@@ -132,8 +132,16 @@ export async function confirmGone(
   return gone;
 }
 
+/** True when a fetch was stopped by AbortSignal, so callers can skip writing partial results. */
+export function isAbortError(error: unknown): boolean {
+  return (
+    (error instanceof Error || error instanceof DOMException) &&
+    (error.name === "AbortError" || error.name === "TimeoutError")
+  );
+}
+
 // Uses the owner's GitHub connection when linked; otherwise GitHub's lower public limits apply.
-export async function gh<T>(path: string, post?: unknown): Promise<T | null> {
+export async function gh<T>(path: string, post?: unknown, signal?: AbortSignal): Promise<T | null> {
   const lovableKey = process.env["LOVABLE_API_KEY"];
   const connectionKey = process.env["GITHUB_API_KEY"];
   const viaGateway = Boolean(lovableKey && connectionKey);
@@ -143,6 +151,7 @@ export async function gh<T>(path: string, post?: unknown): Promise<T | null> {
   try {
     const res = await fetch(`${base}${path}`, {
       ...(post === undefined ? {} : { method: "POST", body: JSON.stringify(post) }),
+      ...(signal ? { signal } : {}),
       headers: {
         ...(post === undefined ? {} : { "Content-Type": "application/json" }),
         Accept: "application/vnd.github+json",
@@ -156,7 +165,7 @@ export async function gh<T>(path: string, post?: unknown): Promise<T | null> {
     if (res.status === 301 && post === undefined) {
       const moved = ((await res.json().catch(() => null)) as { url?: string } | null)?.url ?? "";
       const next = /^https:\/\/api\.github\.com(\/repositories\/\d+[^?#]*)/.exec(moved)?.[1];
-      if (next && !path.startsWith("/repositories/")) return await gh<T>(next);
+      if (next && !path.startsWith("/repositories/")) return await gh<T>(next, undefined, signal);
     }
     if (!res.ok) {
       const rate = fromHeaders(res.headers);
@@ -174,6 +183,8 @@ export async function gh<T>(path: string, post?: unknown): Promise<T | null> {
     }
     return (await res.json()) as T;
   } catch (error) {
+    // A timed-out enrich call must not look like an empty GitHub answer, or the repo would be marked done.
+    if (signal?.aborted || isAbortError(error)) throw error;
     console.error("GitHub request failed", error);
     return null;
   }

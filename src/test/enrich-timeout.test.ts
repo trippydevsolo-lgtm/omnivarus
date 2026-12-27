@@ -1,0 +1,220 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { ENRICH_LIMIT, ENRICH_REPO_MS, ENRICH_WIDTH } from "@/lib/early.server";
+
+type Candidate = {
+  id: number;
+  full_name: string;
+  owner: string;
+  repo_created_at: string;
+  ext_at: string | null;
+  early_days: number;
+  early_score: number | null;
+  momentum: number;
+  stars: number;
+};
+
+const hangRepo: Candidate = {
+  id: 1,
+  full_name: "hang/slow",
+  owner: "hang",
+  repo_created_at: "2026-01-01T00:00:00Z",
+  ext_at: null,
+  early_days: 14,
+  early_score: 95,
+  momentum: 40,
+  stars: 80,
+};
+
+const others: Candidate[] = [
+  {
+    id: 2,
+    full_name: "ok/alpha",
+    owner: "ok",
+    repo_created_at: "2026-01-01T00:00:00Z",
+    ext_at: null,
+    early_days: 14,
+    early_score: 90,
+    momentum: 30,
+    stars: 70,
+  },
+  {
+    id: 3,
+    full_name: "ok/beta",
+    owner: "ok",
+    repo_created_at: "2026-01-01T00:00:00Z",
+    ext_at: null,
+    early_days: 14,
+    early_score: 80,
+    momentum: 20,
+    stars: 60,
+  },
+  {
+    id: 4,
+    full_name: "ok/gamma",
+    owner: "ok",
+    repo_created_at: "2026-01-01T00:00:00Z",
+    ext_at: null,
+    early_days: 14,
+    early_score: 70,
+    momentum: 10,
+    stars: 50,
+  },
+];
+
+const state = vi.hoisted(() => ({
+  claims: [] as string[],
+  updated: [] as { id: number; ext_at: string }[],
+  hangSignals: [] as AbortSignal[],
+  candidates: [
+    {
+      id: 1,
+      full_name: "hang/slow",
+      owner: "hang",
+      repo_created_at: "2026-01-01T00:00:00Z",
+      ext_at: null,
+      early_days: 14,
+      early_score: 95,
+      momentum: 40,
+      stars: 80,
+    },
+    {
+      id: 2,
+      full_name: "ok/alpha",
+      owner: "ok",
+      repo_created_at: "2026-01-01T00:00:00Z",
+      ext_at: null,
+      early_days: 14,
+      early_score: 90,
+      momentum: 30,
+      stars: 70,
+    },
+    {
+      id: 3,
+      full_name: "ok/beta",
+      owner: "ok",
+      repo_created_at: "2026-01-01T00:00:00Z",
+      ext_at: null,
+      early_days: 14,
+      early_score: 80,
+      momentum: 20,
+      stars: 60,
+    },
+    {
+      id: 4,
+      full_name: "ok/gamma",
+      owner: "ok",
+      repo_created_at: "2026-01-01T00:00:00Z",
+      ext_at: null,
+      early_days: 14,
+      early_score: 70,
+      momentum: 10,
+      stars: 50,
+    },
+  ],
+}));
+
+const ghMock = vi.hoisted(() =>
+  vi.fn(async (path: string, _post?: unknown, signal?: AbortSignal) => {
+    const hang = path.includes("hang/slow") || path.includes('"hang"');
+    if (hang) {
+      if (signal) state.hangSignals.push(signal);
+      return await new Promise(() => undefined);
+    }
+    if (path === "/graphql") return { data: {} };
+    if (path.includes("/events") || path.includes("/commits")) return [];
+    return null;
+  }),
+);
+
+vi.mock("@/lib/radar.server", async (importOriginal) => {
+  const orig = await importOriginal<typeof import("@/lib/radar.server")>();
+  return { ...orig, gh: ghMock };
+});
+
+vi.mock("@/lib/sentry", () => ({ reportError: vi.fn(), flushReports: vi.fn() }));
+
+vi.mock("@/integrations/supabase/client.server", () => {
+  const reposQuery = () => {
+    const q: Record<string, unknown> = {};
+    const self = () => q;
+    for (const method of ["select", "eq", "or", "gte", "order"]) q[method] = vi.fn(self);
+    q["limit"] = vi.fn(async () => ({ data: state.candidates, error: null }));
+    q["update"] = vi.fn((payload: { ext_at: string }) => ({
+      eq: vi.fn(async (_col: string, id: number) => {
+        state.updated.push({ id, ext_at: payload.ext_at });
+        return { error: null };
+      }),
+    }));
+    q["then"] = (resolve: (value: unknown) => unknown, reject?: (reason: unknown) => unknown) =>
+      Promise.resolve({ data: state.candidates, error: null }).then(resolve, reject);
+    return q;
+  };
+  const jobState = () => {
+    const q: Record<string, unknown> = {};
+    const self = () => q;
+    for (const method of ["select", "eq"]) q[method] = vi.fn(self);
+    q["maybeSingle"] = vi.fn(async () => ({ data: null, error: null }));
+    return q;
+  };
+  return {
+    supabaseAdmin: {
+      rpc: vi.fn(async (name: string, args?: { job?: string }) => {
+        if (name === "claim_job" && args?.job) state.claims.push(args.job);
+        return { data: true, error: null };
+      }),
+      from: vi.fn((table: string) => (table === "job_state" ? jobState() : reposQuery())),
+    },
+  };
+});
+
+describe("hourly enrich timeout", () => {
+  beforeEach(() => {
+    state.claims = [];
+    state.updated = [];
+    state.hangSignals = [];
+    ghMock.mockClear();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes("hn.algolia.com")) {
+          if (url.includes("hang%2Fslow") || url.includes("hang/slow")) {
+            return await new Promise(() => undefined);
+          }
+          return { ok: true, json: async () => ({ hits: [] }) };
+        }
+        throw new Error(`unexpected fetch ${url}`);
+      }),
+    );
+    vi.spyOn(console, "log").mockImplementation(() => undefined);
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it("cuts off a hanging repo at the per-repo limit and still finishes the rest", async () => {
+    expect(ENRICH_LIMIT).toBe(4);
+    expect(ENRICH_WIDTH).toBe(2);
+    const { enrich } = await import("@/lib/early.server");
+    const pending = enrich();
+    await vi.advanceTimersByTimeAsync(ENRICH_REPO_MS);
+    const done = await pending;
+
+    expect(done).toBe(3);
+    expect(state.updated.map((u) => u.id).sort((a, b) => a - b)).toEqual([2, 3, 4]);
+    expect(state.updated.some((u) => u.id === hangRepo.id)).toBe(false);
+    expect(state.hangSignals.length).toBeGreaterThan(0);
+    expect(state.hangSignals.every((s) => s.aborted)).toBe(true);
+    expect(state.claims).toContain("enrich");
+    expect(state.claims).toContain("enrich:done");
+    expect(console.log).toHaveBeenCalledWith("[job] enrich done: 3 of 4, skipped 1");
+    expect(console.log).toHaveBeenCalledWith(
+      expect.stringMatching(/^\[job] enrich hang\/slow \d+ms$/),
+    );
+  });
+});

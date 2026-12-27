@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-27",
+    title: msg("Hourly evidence step stops a slow repo and still finishes"),
+    body: msg(
+      "The hourly outside-evidence step looks at four repos. A slow GitHub or Hacker News lookup could hold one repo past the host time limit, so the step finished only two repos and never recorded that it was done. Each repo now has about three seconds. A slow lookup is stopped, that repo is left for the next hour, the other repos still finish, and the step records that it is done. How repos are picked, scored and flagged is unchanged.",
+    ),
+  },
+  {
+    date: "2026-12-27",
     title: msg("Public reads send cache headers"),
     body: msg(
       "Public JSON, badges, cards, widgets, feeds and preview pictures now say how long a browser or cache may reuse them. Hourly readings last five minutes, then may be served stale for ten more. Daily Calls files last one hour. Error responses, the job tick, inbound mail and signed-in exports stay uncached. Sitemap headers are unchanged. No score, label, flag or Call changes.",
