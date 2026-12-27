@@ -9,8 +9,10 @@ import { ArrowRight, ArrowUpRight, Check, Search, ShieldCheck } from "lucide-rea
 import { lazy, useState, type ReactNode } from "react";
 
 import heroImage from "@/assets/hero-monolith.webp";
-import { firstCallDay, rateText } from "@/lib/early";
+import { firstCallDay } from "@/lib/early";
 import { DocsLink, StateBox, Tile, TileGrid } from "@/components/kit";
+import { LandingCalledIt } from "@/components/landing-called";
+import { SafeChecklist } from "@/components/landing-safe";
 import { shareImage, previewText } from "@/lib/feeds";
 import { HeroFeed } from "@/components/hero-feed";
 import { LazyInView } from "@/components/lazy-in-view";
@@ -91,7 +93,7 @@ export const Route = createFileRoute("/")({
 const WRAP = "mx-auto max-w-[100rem] px-4 sm:px-6";
 const H2 = "mt-2 font-display text-4xl font-black uppercase leading-[0.95] sm:text-6xl";
 const H2_SPLIT = "mt-2 font-display text-3xl font-black uppercase leading-[0.95] sm:text-4xl";
-const PAD = "py-24 sm:py-28";
+const PAD = "py-12 sm:py-16";
 const LEAD = "mt-4 max-w-2xl text-muted-foreground";
 
 const SIGNALS = [
@@ -286,6 +288,7 @@ function Index() {
   const leader = top[0];
   const dossierRepo = top[1] ?? null;
   const dossierLink = dossierRepo ?? leader;
+  const safeRepo = top[2] ?? null;
   const earlyTop = rankByEarlySignal(top);
   const measuredShare = overview.repos > 0 ? overview.measured / overview.repos : 0;
   const sectorMap = new Map(overview.sectors.map((s) => [s.sector, s]));
@@ -305,52 +308,13 @@ function Index() {
     count: sectorMap.get(name)?.count ?? 0,
   }));
   useLandingFx();
-  const hitRate = (
-    <>
-      <Link
-        to="/calls"
-        className="flex flex-wrap items-baseline gap-x-5 gap-y-1 border-l-2 border-signal px-4 py-2 hover:bg-accent/40"
-      >
-        <span className="label-mono text-signal">{tr("Called it hit rate")}</span>
-        {record.calls === 0 ? (
-          <span className="text-sm text-foreground/85">
-            {warmupOver
-              ? tr("Calls are open: no repo has crossed the line yet")
-              : firstCall
-                ? tr("First call possible {firstCall}", { firstCall })
-                : tr("First call possible after 7 days of readings")}
-          </span>
-        ) : (
-          <>
-            <span className="text-sm">
-              <span className="num text-base text-foreground">
-                {rateText(record.hits7, record.checked7) ?? tr("Warming up")}
-              </span>{" "}
-              <span className="text-muted-foreground">
-                {tr("7-day · {checked7} checked", { checked7: num(record.checked7) })}
-              </span>
-            </span>
-            <span className="text-sm">
-              <span className="num text-base text-foreground">
-                {rateText(record.hits30, record.checked30) ?? tr("Warming up")}
-              </span>{" "}
-              <span className="text-muted-foreground">
-                {tr("30-day · {checked30} checked", { checked30: num(record.checked30) })}
-              </span>
-            </span>
-            <span className="text-sm text-muted-foreground">
-              {tr(record.calls === 1 ? "{n} call logged" : "{n} calls logged", {
-                n: num(record.calls),
-              })}
-            </span>
-          </>
-        )}
-        <span className="label-mono ml-auto text-muted-foreground">{tr("Track record →")}</span>
-      </Link>
-      <DocsLink to="called-it" className="mt-1">
-        {tr("How calls and hit rates work")}
-      </DocsLink>
-    </>
+  const trackRecord = (
+    <Link
+      to="/calls"
+      className="label-mono inline-flex min-h-8 items-center text-foreground/85 hover:text-signal"
+    >
+      {tr("Track record →")}
+    </Link>
   );
 
   return (
@@ -369,7 +333,7 @@ function Index() {
         <div className="absolute inset-0 bg-linear-to-r from-background via-background/95 to-background/80" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-background to-transparent" />
         <div
-          className={`relative ${WRAP} grid grid-cols-1 gap-x-10 gap-y-12 pb-14 pt-12 md:pb-16 md:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] xl:grid-cols-[14rem_minmax(0,1fr)_minmax(0,27rem)] 2xl:grid-cols-[17rem_minmax(0,1fr)_minmax(0,32rem)] 2xl:gap-x-14`}
+          className={`relative ${WRAP} grid grid-cols-1 gap-x-10 gap-y-8 pb-10 pt-10 md:pb-12 md:pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] xl:grid-cols-[14rem_minmax(0,1fr)_minmax(0,27rem)] 2xl:grid-cols-[17rem_minmax(0,1fr)_minmax(0,32rem)] 2xl:gap-x-14`}
         >
           <div className="min-w-0 xl:order-2">
             <p className="label-mono text-signal">
@@ -436,7 +400,7 @@ function Index() {
                 }
               />
             </TileGrid>
-            <div className="mt-6 xl:hidden">{hitRate}</div>
+            <div className="mt-4 xl:hidden">{trackRecord}</div>
           </div>
 
           <HeroFeed
@@ -460,7 +424,7 @@ function Index() {
                 {tr("First sweep in progress — the loudest blip appears here within a minute.")}
               </StateBox>
             )}
-            <div className="mt-6 hidden xl:block">{hitRate}</div>
+            <div className="mt-4 hidden xl:block">{trackRecord}</div>
           </div>
         </div>
       </section>
@@ -580,77 +544,79 @@ function Index() {
         className="relative scroll-mt-20 overflow-hidden border-y border-border bg-surface"
       >
         <div className="fx-bg fx-rings" aria-hidden="true" />
-        <div
-          className={`relative ${WRAP} grid grid-cols-1 gap-10 ${PAD} lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]`}
-        >
+        <div className={`relative ${WRAP} ${PAD}`}>
           <ChapterHead id="early" />
-          <div className="min-w-0">
-            <SectionLabel>{tr("Early Signal")}</SectionLabel>
-            <h2 className={H2}>{tr("Flagged before it trended")}</h2>
-            <p className={LEAD}>
-              {tr(
-                "Every tracked repo gets an Early Signal from 0 to 100, with a direction and a confidence. When one crosses {CALL_THRESHOLD}, Omnivarus logs a dated call in public — then shows what happened 7 and 30 days later, hits and misses alike.",
-                { CALL_THRESHOLD },
-              )}
-            </p>
-            <ol className="mt-8 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2">
-              {PARTS.map((p, i) => (
-                <li
-                  key={p.key}
-                  className="fx-spot border-b border-r border-border bg-background p-4"
-                >
-                  <p className="flex items-baseline justify-between gap-3">
-                    <span className="font-display text-sm font-bold uppercase">{p.label}</span>
-                    <span className="num text-lg text-signal">
-                      <CountUp value={p.weight} />
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+            <div className="min-w-0">
+              <SectionLabel>{tr("Early Signal")}</SectionLabel>
+              <h2 className={H2}>{tr("Flagged before it trended")}</h2>
+              <p className={LEAD}>
+                {tr(
+                  "Every tracked repo gets an Early Signal from 0 to 100, with a direction and a confidence. When one crosses {CALL_THRESHOLD}, Omnivarus logs a dated call in public — then shows what happened 7 and 30 days later, hits and misses alike.",
+                  { CALL_THRESHOLD },
+                )}
+              </p>
+              <ol className="mt-8 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2">
+                {PARTS.map((p, i) => (
+                  <li
+                    key={p.key}
+                    className="fx-spot border-b border-r border-border bg-background p-4"
+                  >
+                    <p className="flex items-baseline justify-between gap-3">
+                      <span className="font-display text-sm font-bold uppercase">{p.label}</span>
+                      <span className="num text-lg text-signal">
+                        <CountUp value={p.weight} />
+                      </span>
+                    </p>
+                    <span className="mt-3 block h-1 bg-muted" aria-hidden="true">
+                      <span
+                        className="fx-bar block h-full bg-signal"
+                        style={{ ...stagger(i), width: `${p.weight}%` }}
+                      />
                     </span>
-                  </p>
-                  <span className="mt-3 block h-1 bg-muted" aria-hidden="true">
-                    <span
-                      className="fx-bar block h-full bg-signal"
-                      style={{ ...stagger(i), width: `${p.weight}%` }}
-                    />
-                  </span>
-                  <p className="mt-1 hidden text-sm text-muted-foreground sm:block">
-                    {tr(EARLY_COPY[p.key])}
-                  </p>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-4 text-sm text-muted-foreground">
-              {tr(
-                "A signal, not advice. A score stays “warming up” until a repo has {WARMUP_DAYS} days of readings.",
-                { WARMUP_DAYS },
-              )}
-            </p>
-            <Link to="/calls" className="btn-solid mt-5 gap-2">
-              {tr("See the track record")} <ArrowUpRight className="size-3.5" aria-hidden="true" />
-            </Link>
-          </div>
-          <div className="min-w-0">
-            <SectionLabel>{tr("Top 5 right now")}</SectionLabel>
-            <h2 className={H2}>{tr("Highest Early Signals on the radar now")}</h2>
-            <p className="mt-3 text-sm text-muted-foreground">
-              {tr(
-                "Among the repos on the radar now, ranked by Early Signal score. Warming-up scores sit after ready ones.",
-              )}
-            </p>
-            <div className="mt-6 border border-signal">
-              {earlyTop.length === 0 ? (
-                <StateBox kind="warming" className="border-0">
-                  {tr("First sweep in progress — contacts appear within a minute.")}
-                </StateBox>
-              ) : (
-                earlyTop.map((repo, i) => <RepoLine key={repo.id} repo={repo} rank={i + 1} />)
-              )}
+                    <p className="mt-1 hidden text-sm text-muted-foreground sm:block">
+                      {tr(EARLY_COPY[p.key])}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-4 text-sm text-muted-foreground">
+                {tr(
+                  "A signal, not advice. A score stays “warming up” until a repo has {WARMUP_DAYS} days of readings.",
+                  { WARMUP_DAYS },
+                )}
+              </p>
+              <Link to="/calls" className="btn-solid mt-5 gap-2">
+                {tr("See the track record")}{" "}
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </Link>
             </div>
-            <Link
-              to="/screener"
-              className="label-mono mt-4 inline-flex min-h-11 items-center gap-2 text-signal hover:text-foreground"
-            >
-              {tr("View full screener")} <ArrowUpRight className="size-3.5" />
-            </Link>
+            <div className="min-w-0">
+              <SectionLabel>{tr("Top 5 right now")}</SectionLabel>
+              <h2 className={H2}>{tr("Highest Early Signals on the radar now")}</h2>
+              <p className="mt-3 text-sm text-muted-foreground">
+                {tr(
+                  "Among the repos on the radar now, ranked by Early Signal score. Warming-up scores sit after ready ones.",
+                )}
+              </p>
+              <div className="mt-6 border border-signal">
+                {earlyTop.length === 0 ? (
+                  <StateBox kind="warming" className="border-0">
+                    {tr("First sweep in progress — contacts appear within a minute.")}
+                  </StateBox>
+                ) : (
+                  earlyTop.map((repo, i) => <RepoLine key={repo.id} repo={repo} rank={i + 1} />)
+                )}
+              </div>
+              <Link
+                to="/screener"
+                className="label-mono mt-4 inline-flex min-h-11 items-center gap-2 text-signal hover:text-foreground"
+              >
+                {tr("View full screener")} <ArrowUpRight className="size-3.5" />
+              </Link>
+            </div>
           </div>
+          <LandingCalledIt record={record} warmupOver={warmupOver} firstCall={firstCall} />
         </div>
       </section>
 
@@ -689,46 +655,46 @@ function Index() {
       </section>
 
       {/* Dossier */}
-      <section
-        {...chapter("dossier", "unfold")}
-        className={`scroll-mt-20 ${WRAP} grid grid-cols-1 gap-10 ${PAD} lg:grid-cols-2 lg:items-center`}
-      >
+      <section {...chapter("dossier", "unfold")} className={`scroll-mt-20 ${WRAP} ${PAD}`}>
         <ChapterHead id="dossier" />
-        <div className="min-w-0">
-          <SectionLabel>{tr("Every repo gets a dossier")}</SectionLabel>
-          <h2 className={H2}>{tr("Past the star count")}</h2>
-          <p className={LEAD}>
-            {tr(
-              "Stars are easy to count and easy to misread. A dossier puts them next to the things that should move with them.",
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-center">
+          <div className="min-w-0">
+            <SectionLabel>{tr("Every repo gets a dossier")}</SectionLabel>
+            <h2 className={H2}>{tr("Past the star count")}</h2>
+            <p className={LEAD}>
+              {tr(
+                "Stars are easy to count and easy to misread. A dossier puts them next to the things that should move with them.",
+              )}
+            </p>
+            <ul className="mt-8 space-y-3">
+              {DOSSIER.map((line) => (
+                <li key={line} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 text-sm">
+                  <Check className="mt-0.5 size-4 text-signal" aria-hidden="true" />
+                  <span>{tr(line)}</span>
+                </li>
+              ))}
+            </ul>
+            {dossierLink ? (
+              <Link
+                to="/repo/$owner/$name"
+                params={{ owner: dossierLink.owner, name: dossierLink.name }}
+                className="mt-8 inline-flex items-center gap-2 border border-signal px-5 py-3 font-display text-sm font-bold uppercase text-signal hover:bg-signal hover:text-primary-foreground"
+              >
+                {tr("Open a live dossier")} <ArrowRight className="size-4" />
+              </Link>
+            ) : null}
+          </div>
+          <div className="fx-unfold min-w-0">
+            {dossierRepo ? (
+              <HeroDossier repo={dossierRepo} variant="chapter" nameId="chapter-dossier-name" />
+            ) : (
+              <StateBox kind="warming">
+                {tr("A second live dossier appears here once two repos are on the radar.")}
+              </StateBox>
             )}
-          </p>
-          <ul className="mt-8 space-y-3">
-            {DOSSIER.map((line) => (
-              <li key={line} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 text-sm">
-                <Check className="mt-0.5 size-4 text-signal" aria-hidden="true" />
-                <span>{tr(line)}</span>
-              </li>
-            ))}
-          </ul>
-          {dossierLink ? (
-            <Link
-              to="/repo/$owner/$name"
-              params={{ owner: dossierLink.owner, name: dossierLink.name }}
-              className="mt-8 inline-flex items-center gap-2 border border-signal px-5 py-3 font-display text-sm font-bold uppercase text-signal hover:bg-signal hover:text-primary-foreground"
-            >
-              {tr("Open a live dossier")} <ArrowRight className="size-4" />
-            </Link>
-          ) : null}
+          </div>
         </div>
-        <div className="fx-unfold min-w-0">
-          {dossierRepo ? (
-            <HeroDossier repo={dossierRepo} variant="chapter" nameId="chapter-dossier-name" />
-          ) : (
-            <StateBox kind="warming">
-              {tr("A second live dossier appears here once two repos are on the radar.")}
-            </StateBox>
-          )}
-        </div>
+        <SafeChecklist repo={safeRepo} />
       </section>
 
       {/* Scanner */}

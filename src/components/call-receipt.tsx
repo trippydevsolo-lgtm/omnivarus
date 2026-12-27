@@ -43,8 +43,8 @@ export function Outcome({
   if (result === "miss" && later === null) {
     return (
       <span className="inline-flex flex-wrap items-center justify-end gap-2">
-        <span className="text-muted-foreground">{tr("Repo gone")}</span>
-        <span className="tag border-border text-muted-foreground">{tr("Miss")}</span>
+        <span className="text-foreground">{tr("Repo gone")}</span>
+        <span className="tag border-foreground text-foreground">{tr("Miss")}</span>
       </span>
     );
   }
@@ -63,7 +63,7 @@ export function Outcome({
       <span
         className={cn(
           "tag",
-          result === "hit" ? "border-signal text-signal" : "border-border text-muted-foreground",
+          result === "hit" ? "border-signal text-signal" : "border-foreground text-foreground",
         )}
       >
         {result === "hit" ? tr("Hit") : tr("Miss")}
