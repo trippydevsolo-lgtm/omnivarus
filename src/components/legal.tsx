@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { Breadcrumbs, PageHeader } from "@/components/kit";
 import { useI18n } from "@/i18n";
 
-export const LEGAL_UPDATED = "21 December 2026";
+export const LEGAL_UPDATED = "27 December 2026";
 /** Received by Resend for omnivarus.dev and forwarded to the owner's inbox. */
 export const LEGAL_EMAIL = "legal@omnivarus.dev";
 export const PRIVACY_EMAIL = "privacy@omnivarus.dev";

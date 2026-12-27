@@ -1,0 +1,84 @@
+name: Weekly public Calls export
+
+on:
+  schedule:
+    - cron: "17 4 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-export
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch public Calls and ledger fingerprints
+        run: |
+          set -euo pipefail
+          day="$(date -u +%Y-%m-%d)"
+          out="omnivarus-public-calls-export-${day}.json"
+          calls="$(mktemp)"
+          fingerprints="$(mktemp)"
+          echo "[]" > "$fingerprints"
+          curl -sS -L -A "OmnivarusExport/1.0" \
+            --connect-timeout 10 --max-time 25 --retry 2 --retry-delay 2 --retry-all-errors \
+            -o "$calls" "https://omnivarus.dev/api/public/calls.json"
+          python3 - "$calls" <<'PY'
+          import json, sys
+          data = json.load(open(sys.argv[1]))
+          if not isinstance(data, dict) or not isinstance(data.get("calls"), list):
+              raise SystemExit("calls.json did not return the public Calls export")
+          PY
+          for i in $(seq 0 13); do
+            ledger_day="$(date -u -d "$day -${i} days" +%Y-%m-%d)"
+            file="$(mktemp)"
+            status="$(curl -sS -L -A "OmnivarusExport/1.0" \
+              --connect-timeout 10 --max-time 25 --retry 2 --retry-delay 2 --retry-all-errors \
+              -o "$file" -w "%{http_code}" \
+              "https://raw.githubusercontent.com/trippydevsolo-lgtm/omnivarus/calls-ledger/ledger/${ledger_day}.json" || true)"
+            if [ "$status" = "200" ]; then
+              python3 - "$fingerprints" "$file" "$ledger_day" <<'PY'
+          import json, sys
+          rows = json.load(open(sys.argv[1]))
+          ledger = json.load(open(sys.argv[2]))
+          if ledger.get("format") != "omnivarus-calls-ledger" or "root" not in ledger:
+              raise SystemExit(f"ledger file {sys.argv[3]} is not a Calls fingerprint")
+          rows.append(ledger)
+          json.dump(rows, open(sys.argv[1], "w"))
+          PY
+            fi
+            rm -f "$file"
+          done
+          python3 - "$out" "$calls" "$fingerprints" "$day" <<'PY'
+          import json, sys
+          out, calls_path, fingerprints_path, day = sys.argv[1:]
+          calls = json.load(open(calls_path))
+          fingerprints = json.load(open(fingerprints_path))
+          payload = {
+              "format": "omnivarus-public-calls-export",
+              "exported_on": day,
+              "note": "Public Calls and published ledger fingerprints only. This is not a full database backup.",
+              "sources": [
+                  "https://omnivarus.dev/api/public/calls.json",
+                  "https://omnivarus.dev/calls/record",
+                  "https://github.com/trippydevsolo-lgtm/omnivarus/tree/calls-ledger/ledger",
+              ],
+              "calls": calls,
+              "fingerprints": fingerprints,
+          }
+          json.dump(payload, open(out, "w"), indent=2)
+          print(f"wrote {out} calls={calls.get('count')} fingerprints={len(fingerprints)}")
+          PY
+          echo "EXPORT_FILE=$out" >> "$GITHUB_ENV"
+      - name: Upload export artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: omnivarus-public-calls-export
+          path: omnivarus-public-calls-export-*.json
+          retention-days: 90
+          if-no-files-found: error
