@@ -57,10 +57,12 @@ import { Route as QdayLeaderboardRouteImport } from './routes/qday.leaderboard'
 import { Route as RoadmapIdeasRouteImport } from './routes/roadmap_.ideas'
 import { Route as RoadmapRequestsRouteImport } from './routes/roadmap_.requests'
 import { Route as SectorNameRouteImport } from './routes/sector.$name'
+import { Route as SitemapsPagesDotxmlRouteImport } from './routes/sitemaps.pages[.]xml'
 import { Route as ApiPublicCallsDotjsonRouteImport } from './routes/api.public.calls[.]json'
 import { Route as ApiPublicInboundEmailRouteImport } from './routes/api.public.inbound-email'
 import { Route as ApiPublicScreenerDotcsvRouteImport } from './routes/api.public.screener[.]csv'
 import { Route as RepoOwnerNameRouteImport } from './routes/repo.$owner.$name'
+import { Route as SitemapsReposChar123nChar125DotxmlRouteImport } from './routes/sitemaps.repos.{$n}[.]xml'
 import { Route as ApiPublicJobsTickRouteImport } from './routes/api.public.jobs.tick'
 import { Route as ApiPublicOgCallsRouteImport } from './routes/api.public.og.calls'
 import { Route as ApiPublicOgCompareRouteImport } from './routes/api.public.og.compare'
@@ -318,6 +320,11 @@ const SectorNameRoute = SectorNameRouteImport.update({
   path: '/sector/$name',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapsPagesDotxmlRoute = SitemapsPagesDotxmlRouteImport.update({
+  id: '/sitemaps/pages.xml',
+  path: '/sitemaps/pages.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicCallsDotjsonRoute = ApiPublicCallsDotjsonRouteImport.update({
   id: '/api/public/calls.json',
   path: '/api/public/calls.json',
@@ -338,6 +345,12 @@ const RepoOwnerNameRoute = RepoOwnerNameRouteImport.update({
   path: '/repo/$owner/$name',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapsReposChar123nChar125DotxmlRoute =
+  SitemapsReposChar123nChar125DotxmlRouteImport.update({
+    id: '/sitemaps/repos/{$n}.xml',
+    path: '/sitemaps/repos/{$n}.xml',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicJobsTickRoute = ApiPublicJobsTickRouteImport.update({
   id: '/api/public/jobs/tick',
   path: '/api/public/jobs/tick',
@@ -465,11 +478,13 @@ export interface FileRoutesByFullPath {
   '/roadmap/ideas': typeof RoadmapIdeasRoute
   '/roadmap/requests': typeof RoadmapRequestsRoute
   '/sector/$name': typeof SectorNameRoute
+  '/sitemaps/pages.xml': typeof SitemapsPagesDotxmlRoute
   '/qday/': typeof QdayIndexRoute
   '/api/public/calls.json': typeof ApiPublicCallsDotjsonRoute
   '/api/public/inbound-email': typeof ApiPublicInboundEmailRoute
   '/api/public/screener.csv': typeof ApiPublicScreenerDotcsvRoute
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
+  '/sitemaps/repos/{$n}.xml': typeof SitemapsReposChar123nChar125DotxmlRoute
   '/api/public/jobs/tick': typeof ApiPublicJobsTickRoute
   '/api/public/og/calls': typeof ApiPublicOgCallsRoute
   '/api/public/og/compare': typeof ApiPublicOgCompareRoute
@@ -534,11 +549,13 @@ export interface FileRoutesByTo {
   '/roadmap/ideas': typeof RoadmapIdeasRoute
   '/roadmap/requests': typeof RoadmapRequestsRoute
   '/sector/$name': typeof SectorNameRoute
+  '/sitemaps/pages.xml': typeof SitemapsPagesDotxmlRoute
   '/qday': typeof QdayIndexRoute
   '/api/public/calls.json': typeof ApiPublicCallsDotjsonRoute
   '/api/public/inbound-email': typeof ApiPublicInboundEmailRoute
   '/api/public/screener.csv': typeof ApiPublicScreenerDotcsvRoute
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
+  '/sitemaps/repos/{$n}.xml': typeof SitemapsReposChar123nChar125DotxmlRoute
   '/api/public/jobs/tick': typeof ApiPublicJobsTickRoute
   '/api/public/og/calls': typeof ApiPublicOgCallsRoute
   '/api/public/og/compare': typeof ApiPublicOgCompareRoute
@@ -604,11 +621,13 @@ export interface FileRoutesById {
   '/roadmap_/ideas': typeof RoadmapIdeasRoute
   '/roadmap_/requests': typeof RoadmapRequestsRoute
   '/sector/$name': typeof SectorNameRoute
+  '/sitemaps/pages.xml': typeof SitemapsPagesDotxmlRoute
   '/qday/': typeof QdayIndexRoute
   '/api/public/calls.json': typeof ApiPublicCallsDotjsonRoute
   '/api/public/inbound-email': typeof ApiPublicInboundEmailRoute
   '/api/public/screener.csv': typeof ApiPublicScreenerDotcsvRoute
   '/repo/$owner/$name': typeof RepoOwnerNameRoute
+  '/sitemaps/repos/{$n}.xml': typeof SitemapsReposChar123nChar125DotxmlRoute
   '/api/public/jobs/tick': typeof ApiPublicJobsTickRoute
   '/api/public/og/calls': typeof ApiPublicOgCallsRoute
   '/api/public/og/compare': typeof ApiPublicOgCompareRoute
@@ -675,11 +694,13 @@ export interface FileRouteTypes {
     | '/roadmap/ideas'
     | '/roadmap/requests'
     | '/sector/$name'
+    | '/sitemaps/pages.xml'
     | '/qday/'
     | '/api/public/calls.json'
     | '/api/public/inbound-email'
     | '/api/public/screener.csv'
     | '/repo/$owner/$name'
+    | '/sitemaps/repos/{$n}.xml'
     | '/api/public/jobs/tick'
     | '/api/public/og/calls'
     | '/api/public/og/compare'
@@ -744,11 +765,13 @@ export interface FileRouteTypes {
     | '/roadmap/ideas'
     | '/roadmap/requests'
     | '/sector/$name'
+    | '/sitemaps/pages.xml'
     | '/qday'
     | '/api/public/calls.json'
     | '/api/public/inbound-email'
     | '/api/public/screener.csv'
     | '/repo/$owner/$name'
+    | '/sitemaps/repos/{$n}.xml'
     | '/api/public/jobs/tick'
     | '/api/public/og/calls'
     | '/api/public/og/compare'
@@ -813,11 +836,13 @@ export interface FileRouteTypes {
     | '/roadmap_/ideas'
     | '/roadmap_/requests'
     | '/sector/$name'
+    | '/sitemaps/pages.xml'
     | '/qday/'
     | '/api/public/calls.json'
     | '/api/public/inbound-email'
     | '/api/public/screener.csv'
     | '/repo/$owner/$name'
+    | '/sitemaps/repos/{$n}.xml'
     | '/api/public/jobs/tick'
     | '/api/public/og/calls'
     | '/api/public/og/compare'
@@ -883,11 +908,13 @@ export interface RootRouteChildren {
   RoadmapIdeasRoute: typeof RoadmapIdeasRoute
   RoadmapRequestsRoute: typeof RoadmapRequestsRoute
   SectorNameRoute: typeof SectorNameRoute
+  SitemapsPagesDotxmlRoute: typeof SitemapsPagesDotxmlRoute
   QdayIndexRoute: typeof QdayIndexRoute
   ApiPublicCallsDotjsonRoute: typeof ApiPublicCallsDotjsonRoute
   ApiPublicInboundEmailRoute: typeof ApiPublicInboundEmailRoute
   ApiPublicScreenerDotcsvRoute: typeof ApiPublicScreenerDotcsvRoute
   RepoOwnerNameRoute: typeof RepoOwnerNameRoute
+  SitemapsReposChar123nChar125DotxmlRoute: typeof SitemapsReposChar123nChar125DotxmlRoute
   ApiPublicJobsTickRoute: typeof ApiPublicJobsTickRoute
   ApiPublicOgCallsRoute: typeof ApiPublicOgCallsRoute
   ApiPublicOgCompareRoute: typeof ApiPublicOgCompareRoute
@@ -1243,6 +1270,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SectorNameRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemaps/pages.xml': {
+      id: '/sitemaps/pages.xml'
+      path: '/sitemaps/pages.xml'
+      fullPath: '/sitemaps/pages.xml'
+      preLoaderRoute: typeof SitemapsPagesDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/calls.json': {
       id: '/api/public/calls.json'
       path: '/api/public/calls.json'
@@ -1269,6 +1303,13 @@ declare module '@tanstack/react-router' {
       path: '/repo/$owner/$name'
       fullPath: '/repo/$owner/$name'
       preLoaderRoute: typeof RepoOwnerNameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemaps/repos/{$n}.xml': {
+      id: '/sitemaps/repos/{$n}.xml'
+      path: '/sitemaps/repos/{$n}.xml'
+      fullPath: '/sitemaps/repos/{$n}.xml'
+      preLoaderRoute: typeof SitemapsReposChar123nChar125DotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/jobs/tick': {
@@ -1427,11 +1468,14 @@ const rootRouteChildren: RootRouteChildren = {
   RoadmapIdeasRoute: RoadmapIdeasRoute,
   RoadmapRequestsRoute: RoadmapRequestsRoute,
   SectorNameRoute: SectorNameRoute,
+  SitemapsPagesDotxmlRoute: SitemapsPagesDotxmlRoute,
   QdayIndexRoute: QdayIndexRoute,
   ApiPublicCallsDotjsonRoute: ApiPublicCallsDotjsonRoute,
   ApiPublicInboundEmailRoute: ApiPublicInboundEmailRoute,
   ApiPublicScreenerDotcsvRoute: ApiPublicScreenerDotcsvRoute,
   RepoOwnerNameRoute: RepoOwnerNameRoute,
+  SitemapsReposChar123nChar125DotxmlRoute:
+    SitemapsReposChar123nChar125DotxmlRoute,
   ApiPublicJobsTickRoute: ApiPublicJobsTickRoute,
   ApiPublicOgCallsRoute: ApiPublicOgCallsRoute,
   ApiPublicOgCompareRoute: ApiPublicOgCompareRoute,

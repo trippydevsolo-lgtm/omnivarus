@@ -66,9 +66,16 @@ export const originOf = (_request: Request) => SITE_ORIGIN;
 export const repoPath = (fullName: string) =>
   `/repo/${fullName.split("/").map(encodeURIComponent).join("/")}`;
 
-export function xmlResponse(body: string, type: "application/xml" | "application/rss+xml") {
+export function xmlResponse(
+  body: string,
+  type: "application/xml" | "application/rss+xml",
+  maxAge = 900,
+) {
   return new Response(body, {
-    headers: { "content-type": `${type}; charset=utf-8`, "cache-control": "public, max-age=900" },
+    headers: {
+      "content-type": `${type}; charset=utf-8`,
+      "cache-control": `public, max-age=${maxAge}`,
+    },
   });
 }
 

@@ -13,6 +13,13 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
   },
   {
     date: "2026-12-27",
+    title: msg("Sitemap lists every public repo"),
+    body: msg(
+      "The sitemap at /sitemap.xml is now an index. It points at /sitemaps/pages.xml for public pages, sectors and Call receipts, and at /sitemaps/repos/1.xml onward for tracked repos, 1,000 per file. Flagged and likely adult-content repos stay out. Repo URLs no longer carry a last-modified date, because the hourly reading time is not a content change. robots.txt still points at /sitemap.xml. No score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-27",
     title: msg(
       "If the daily fingerprint is missed, an hourly backup publishes it later the same day",
     ),

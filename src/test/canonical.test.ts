@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { SITE_ORIGIN, canonicalUrl } from "@/lib/feeds";
+import { SITE_ORIGIN, canonicalUrl, repoPath } from "@/lib/feeds";
 
 describe("canonical address", () => {
   it("uses the custom domain", () => expect(SITE_ORIGIN).toBe("https://omnivarus.dev"));
@@ -23,4 +23,8 @@ describe("canonical address encoding", () => {
     ));
   it("survives a malformed escape", () =>
     expect(canonicalUrl("/repo/a/%E0%A4%A")).toBe("https://omnivarus.dev/repo/a/%25E0%25A4%25A"));
+  it("encodes repo paths the same way dossier canonicals do", () => {
+    expect(repoPath("org/foo bar")).toBe("/repo/org/foo%20bar");
+    expect(canonicalUrl(repoPath("org/foo bar"))).toBe("https://omnivarus.dev/repo/org/foo%20bar");
+  });
 });
