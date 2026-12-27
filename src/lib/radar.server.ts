@@ -481,9 +481,14 @@ export async function saveFlags(
   meta: { fullName?: string | undefined; source?: string } = {},
 ) {
   const prev = Array.isArray(stored) ? (stored as GuardFlag[]) : [];
-  // The fresh-account lure flag sticks: the account and repo growing older than 30 days does not clear it.
-  const lure = prev.find((f) => f.id === "activity-lure");
-  if (lure && !next.some((f) => f.id === "activity-lure")) next = [...next, lure];
+  // Automatic and manually reviewed lure flags stick: ageing or a later clean check does not clear them.
+  for (const flag of prev) {
+    if (
+      (flag.id === "activity-lure" || flag.id === "manual-lure") &&
+      !next.some((f) => f.id === flag.id)
+    )
+      next = [...next, flag];
+  }
   if (flagKey(prev) === flagKey(next)) return;
   const hidden = isHidden(next);
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");

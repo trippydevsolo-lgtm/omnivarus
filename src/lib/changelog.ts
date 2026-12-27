@@ -1098,6 +1098,13 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 
 export const METHOD_CHANGES: ChangeEntry[] = [
   {
+    date: "2026-12-27",
+    title: msg("Manual lure hides survive dossier rechecks"),
+    body: msg(
+      "A repo hidden after a manual lure review now keeps its manual-lure flag when a later dossier check finds nothing, just like the automatic activity-lure flag. Opening the dossier cannot clear the hide. No score, label or Call changes.",
+    ),
+  },
+  {
     date: "2026-12-26",
     title: msg("Evidence panels read tracked repos only, follow dates set by the server"),
     body: msg(
