@@ -37,14 +37,7 @@ import { guessSector } from "./sectors";
 import { guardFlags, lureFlag, mergeHourlyFlags, type GuardFlag } from "./guard";
 import { flagKey, saveFlags } from "./radar.server";
 import { READING_PARTS_COUNT } from "./job-constants";
-import {
-  budgeted,
-  readingSlice,
-  READING_SLICE_COUNT,
-  staleFirst,
-  stepsFor,
-  unfinished,
-} from "./job-plan";
+import { budgeted, readingsCap, staleFirst, stepsFor, unfinished } from "./job-plan";
 
 const TICK_URL = "https://omnivarus.dev/api/public/jobs/tick";
 
@@ -108,13 +101,6 @@ export function batches<T>(items: T[], size: number): T[][] {
   return out;
 }
 
-async function pooled<T, R>(items: T[], size: number, fn: (item: T) => Promise<R>): Promise<R[]> {
-  const out: R[] = [];
-  for (let i = 0; i < items.length; i += size)
-    out.push(...(await Promise.all(items.slice(i, i + size).map(fn))));
-  return out;
-}
-
 type GqlRepo = {
   databaseId: number;
   stargazerCount: number;
@@ -127,8 +113,8 @@ type GqlRepo = {
 
 /** The hourly readings schedule still has this many ticks, one scheduled call each. */
 export const READING_PARTS = READING_PARTS_COUNT;
-/** Star readings themselves are split across the ticks that still fetch them. */
-export const READING_SLICES = READING_SLICE_COUNT;
+/** No new readings chunk starts after this, counted from the readings step's start. */
+export const READINGS_BUDGET_MS = 5000;
 
 /** The UTC hour each day when the readings also cover archived repos. */
 export const ARCHIVED_READ_HOUR = 3;
@@ -136,65 +122,75 @@ export function includeArchived(now: Date): boolean {
   return now.getUTCHours() === ARCHIVED_READ_HOUR;
 }
 
-/** Fresh star and fork counts for one part of the tracked repos, 100 per GitHub request. */
+/** Fresh star and fork counts for the stalest repos, capped at today's eighth, 100 per GitHub request. */
 export async function refreshReadings(part: number, minGapSeconds = 50 * 60): Promise<number> {
   if (!(await claim(`readings:${part}`, minGapSeconds))) return 0;
+  const startedMs = Date.now();
   const db = await admin();
-  const repos: { id: number; owner: string; name: string }[] = [];
+  const repos: { id: number; owner: string; name: string; fetched_at: string }[] = [];
   // Archived repos are read once a day, so a repo that's deleted, renamed or unarchived doesn't stay frozen.
   const withArchived = includeArchived(new Date());
   for (let from = 0; ; from += 1000) {
-    let q = db.from("repos").select("id, owner, name");
+    let q = db.from("repos").select("id, owner, name, fetched_at");
     if (!withArchived) q = q.eq("archived", false);
     const { data } = await q.order("id").range(from, from + 999);
-    repos.push(...(data ?? []).filter((r) => r.id % READING_SLICES === part));
+    repos.push(...(data ?? []));
     if (!data || data.length < 1000) break;
   }
-  const chunks: (typeof repos)[] = [];
-  for (let i = 0; i < repos.length; i += 100) chunks.push(repos.slice(i, i + 100));
+  const fetchedAt = new Map(repos.map((r) => [r.id, Date.parse(r.fetched_at)]));
+  const due = staleFirst(repos, fetchedAt).slice(0, readingsCap(repos.length));
+  const chunks: (typeof due)[] = [];
+  for (let i = 0; i < due.length; i += 100) chunks.push(due.slice(i, i + 100));
   const wentPrivate: number[] = [];
   // Repos GitHub answered nothing for, in a request that otherwise worked.
   const missing: number[] = [];
   // GitHub answers under the current name when a repo moved or was renamed.
   const renamed: { id: number; full_name: string }[] = [];
   const counts = (
-    await pooled(chunks, 10, async (chunk) => {
-      const query = `{ ${chunk
-        .map(
-          (r, i) =>
-            `r${i}: repository(owner: ${JSON.stringify(r.owner)}, name: ${JSON.stringify(r.name)}) { databaseId nameWithOwner stargazerCount forkCount pushedAt isArchived isPrivate }`,
-        )
-        .join(" ")} }`;
-      const res = await gh<{ data: Record<string, GqlRepo | null> | null }>("/graphql", { query });
-      return chunk.flatMap((r, i) => {
-        const g = res?.data?.[`r${i}`];
-        if (res?.data && g === null) missing.push(r.id);
-        // A tracked repo that GitHub now marks private is removed, not refreshed.
-        if (g && g.databaseId === r.id && g.isPrivate !== false) {
-          wentPrivate.push(r.id);
-          return [];
-        }
-        if (
-          g &&
-          g.databaseId === r.id &&
-          g.nameWithOwner &&
-          g.nameWithOwner !== `${r.owner}/${r.name}`
-        )
-          renamed.push({ id: r.id, full_name: g.nameWithOwner });
-        // A different id under the same name is a recreated repo; the next sector sweep sorts that out.
-        return g && g.databaseId === r.id
-          ? [
-              {
-                id: r.id,
-                stars: g.stargazerCount,
-                forks: g.forkCount,
-                pushed_at: g.pushedAt,
-                archived: g.isArchived,
-              },
-            ]
-          : [];
-      });
-    })
+    await budgeted(
+      chunks,
+      10,
+      Math.max(0, READINGS_BUDGET_MS - (Date.now() - startedMs)),
+      async (chunk) => {
+        const query = `{ ${chunk
+          .map(
+            (r, i) =>
+              `r${i}: repository(owner: ${JSON.stringify(r.owner)}, name: ${JSON.stringify(r.name)}) { databaseId nameWithOwner stargazerCount forkCount pushedAt isArchived isPrivate }`,
+          )
+          .join(" ")} }`;
+        const res = await gh<{ data: Record<string, GqlRepo | null> | null }>("/graphql", {
+          query,
+        });
+        return chunk.flatMap((r, i) => {
+          const g = res?.data?.[`r${i}`];
+          if (res?.data && g === null) missing.push(r.id);
+          // A tracked repo that GitHub now marks private is removed, not refreshed.
+          if (g && g.databaseId === r.id && g.isPrivate !== false) {
+            wentPrivate.push(r.id);
+            return [];
+          }
+          if (
+            g &&
+            g.databaseId === r.id &&
+            g.nameWithOwner &&
+            g.nameWithOwner !== `${r.owner}/${r.name}`
+          )
+            renamed.push({ id: r.id, full_name: g.nameWithOwner });
+          // A different id under the same name is a recreated repo; the next sector sweep sorts that out.
+          return g && g.databaseId === r.id
+            ? [
+                {
+                  id: r.id,
+                  stars: g.stargazerCount,
+                  forks: g.forkCount,
+                  pushed_at: g.pushedAt,
+                  archived: g.isArchived,
+                },
+              ]
+            : [];
+        });
+      },
+    )
   ).flat();
   await removeRepos(wentPrivate, "private");
   await removeRepos(await confirmGone(missing), "gone");
@@ -455,32 +451,78 @@ export const ENRICH_WIDTH = 2;
 /** Counted from the step's start. The tick answers at 3 s; background work must stay well under 10 s. */
 export const ENRICH_BUDGET_MS = 5000;
 
-/** Oldest evidence first: never enriched, then the longest since enriched. */
-export function enrichOrder<T extends { id: number; ext_at: string | null }>(rows: T[]): T[] {
-  const at = new Map<number, number>();
-  for (const r of rows) if (r.ext_at) at.set(r.id, Date.parse(r.ext_at));
-  return staleFirst(rows, at);
+type EnrichCandidate = {
+  id: number;
+  full_name: string;
+  owner: string;
+  repo_created_at: string;
+  ext_at: string | null;
+  early_days?: number;
+  early_score?: number | null;
+  momentum?: number;
+  stars?: number;
+};
+
+const extAtMs = (r: { ext_at: string | null }) => (r.ext_at ? Date.parse(r.ext_at) : -Infinity);
+
+/** Half by Early Signal score once warm-up is over, the rest by momentum; oldest ext_at breaks ties. */
+export function enrichPick(
+  byScore: EnrichCandidate[],
+  byMomentum: EnrichCandidate[],
+  limit: number,
+): EnrichCandidate[] {
+  const scoreSorted = [...byScore].sort((a, b) => {
+    const score = (b.early_score ?? -Infinity) - (a.early_score ?? -Infinity);
+    return score !== 0 ? score : extAtMs(a) - extAtMs(b);
+  });
+  const momentumSorted = [...byMomentum].sort((a, b) => {
+    const momentum = (b.momentum ?? 0) - (a.momentum ?? 0);
+    if (momentum !== 0) return momentum;
+    const stars = (b.stars ?? 0) - (a.stars ?? 0);
+    return stars !== 0 ? stars : extAtMs(a) - extAtMs(b);
+  });
+  return [
+    ...new Map(
+      [...scoreSorted.slice(0, Math.ceil(limit / 2)), ...momentumSorted].map((r) => [r.id, r]),
+    ).values(),
+  ].slice(0, limit);
 }
 
-/** Gathers outside evidence for repos that have none yet, or whose evidence is 3 days old, oldest first. */
+/** Gathers outside evidence for the most promising repos that have none yet, or whose evidence is 3 days old. */
 export async function enrich(limit = ENRICH_LIMIT): Promise<number> {
   await warnIfUnfinished("enrich");
   if (!(await claim("enrich", 50 * 60))) return 0;
   const startedMs = Date.now();
   const db = await admin();
   const stale = new Date(Date.now() - 3 * 86_400_000).toISOString();
-  const { data } = await db
-    .from("repos")
-    .select("id, full_name, owner, repo_created_at, ext_at")
-    .eq("archived", false)
-    .or(`ext_at.is.null,ext_at.lt.${stale}`)
-    .order("ext_at", { ascending: true, nullsFirst: true })
-    .limit(limit);
-  const due = enrichOrder(data ?? []).slice(0, limit);
+  const due = () =>
+    db
+      .from("repos")
+      .select(
+        "id, full_name, owner, repo_created_at, ext_at, early_days, early_score, momentum, stars",
+      )
+      .eq("archived", false)
+      .or(`ext_at.is.null,ext_at.lt.${stale}`);
+  // Half by score once scores are out of warm-up (a call needs evidence), the rest by raw momentum.
+  // Oldest ext_at only breaks ties, so top candidates are not left waiting weeks.
+  const pool = Math.max(limit * 4, 16);
+  const [byScore, byMomentum] = await Promise.all([
+    due()
+      .gte("early_days", 7)
+      .order("early_score", { ascending: false, nullsFirst: false })
+      .order("ext_at", { ascending: true, nullsFirst: true })
+      .limit(pool),
+    due()
+      .order("momentum", { ascending: false })
+      .order("stars", { ascending: false })
+      .order("ext_at", { ascending: true, nullsFirst: true })
+      .limit(pool),
+  ]);
+  const data = enrichPick(byScore.data ?? [], byMomentum.data ?? [], limit);
   // A few at a time, and none started after the budget, so the step ends inside the host's limit.
   // One repo that fails is reported and skipped, so it can't stop the step for the rest.
   const results = await budgeted(
-    due,
+    data,
     ENRICH_WIDTH,
     Math.max(0, ENRICH_BUDGET_MS - (Date.now() - startedMs)),
     async (r) => {
@@ -870,8 +912,10 @@ export async function runSignals() {
   // The steps that write whole batches of repos run one after another, never side by side.
   const discovered = await discover();
   let readings = 0;
-  for (let slice = 0; slice < READING_SLICES; slice += 1)
-    readings += await refreshReadings(slice, 65 * 60); // fallback only: the hourly schedule normally gets there first
+  for (let part = 0; part < READING_PARTS; part += 1) {
+    if (stepsFor("readings", part).includes("readings"))
+      readings += await refreshReadings(part, 65 * 60); // fallback only: the hourly schedule normally gets there first
+  }
   const enriched = await enrich();
   const guarded = await guardSweep();
   const scored = await recompute();
@@ -898,10 +942,8 @@ export async function runJob(job: string, part: number) {
   } = {};
   for (const step of stepsFor(job, part)) {
     try {
-      if (step === "readings") {
-        const slice = readingSlice(part);
-        if (slice !== null) result.readings = await refreshReadings(slice);
-      } else if (step === "qday") result.qday = await runQday();
+      if (step === "readings") result.readings = await refreshReadings(part);
+      else if (step === "qday") result.qday = await runQday();
       else if (step === "discovery") result.discovered = await discover();
       else if (step === "sweep") result.sweep = await runSweep();
       else if (step === "enrich") result.enriched = await enrich();

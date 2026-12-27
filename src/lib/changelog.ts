@@ -8,7 +8,7 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
     date: "2026-12-27",
     title: msg("Hourly malware guard and evidence step finish again"),
     body: msg(
-      "The malware guard and the evidence step had not finished an hourly run since 27 December, because each shared a short run with slower work. Each now has its own scheduled run and a time budget, so a run that stops early covers the rest next hour. Early Signal is unchanged. How repos are scored and flagged is unchanged.",
+      "The malware guard and the evidence step had not finished an hourly run since 27 December, because each shared a short run with slower work. The guard now has its own scheduled run and a time budget. Evidence runs first on the signals tick, also on a time budget. Star readings take the stalest repos first, at most today's eighth of the catalogue, and a run that stops early covers the rest next tick. Early Signal is unchanged. How repos are scored and flagged is unchanged.",
     ),
   },
   {
@@ -1120,9 +1120,9 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 export const METHOD_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-27",
-    title: msg("Daily discovery waits 19.5 hours, evidence oldest first"),
+    title: msg("Daily discovery waits 19.5 hours"),
     body: msg(
-      "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence is gathered oldest first, 4 repos an hour. No score, label or Call changes.",
+      "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.",
     ),
   },
   {

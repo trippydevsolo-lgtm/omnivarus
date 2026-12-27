@@ -3,10 +3,8 @@ import { describe, expect, it } from "vitest";
 import {
   budgeted,
   EARLY_PART,
-  ENRICH_PART,
   GUARD_PART,
-  READING_SLICE_COUNT,
-  readingSlice,
+  readingsCap,
   staleFirst,
   stepsFor,
   unfinished,
@@ -18,11 +16,11 @@ import {
   ENRICH_BUDGET_MS,
   ENRICH_LIMIT,
   ENRICH_WIDTH,
-  enrichOrder,
+  enrichPick,
   GUARD_BUDGET_MS,
   GUARD_WIDTH,
+  READINGS_BUDGET_MS,
   READING_PARTS,
-  READING_SLICES,
 } from "@/lib/early.server";
 import { TICK_ANSWER_MS } from "@/lib/tick-answer";
 
@@ -32,27 +30,23 @@ const HOST_BACKGROUND_MS = 10_000;
 const BACKGROUND_MARGIN_MS = 3_000;
 
 describe("hourly job steps run in separate ticks", () => {
-  it("never chains enrich, the guard or Early Signal on the main tick", () => {
+  it("runs enrich first on the main tick, then discovery and the sweep", () => {
     const main = stepsFor("signals", 0);
-    expect(main).toEqual(["discovery", "sweep"]);
-    expect(main).not.toContain("enrich");
+    expect(main).toEqual(["enrich", "discovery", "sweep"]);
     expect(main).not.toContain("guard");
     expect(main).not.toContain("early");
   });
-  it("gives enrich and the guard each their own readings tick, not shared with readings", () => {
-    expect(stepsFor("readings", ENRICH_PART)).toEqual(["enrich"]);
+  it("gives the guard its own readings tick, not shared with readings", () => {
     expect(stepsFor("readings", GUARD_PART)).toEqual(["guard"]);
-    expect(stepsFor("readings", ENRICH_PART)).not.toContain("readings");
     expect(stepsFor("readings", GUARD_PART)).not.toContain("readings");
-    expect(ENRICH_PART).not.toBe(GUARD_PART);
     expect(GUARD_PART).not.toBe(EARLY_PART);
-    expect(ENRICH_PART).toBeLessThan(READING_PARTS);
     expect(GUARD_PART).toBeLessThan(READING_PARTS);
   });
   it("leaves Early Signal first on its tick, then that tick's readings", () => {
     expect(stepsFor("readings", EARLY_PART)).toEqual(["early", "readings"]);
     expect(EARLY_PART).toBeLessThan(READING_PARTS);
     expect(stepsFor("readings", 0)).toEqual(["readings"]);
+    expect(stepsFor("readings", 5)).toEqual(["readings"]);
   });
   it("runs every step somewhere in the hour", () => {
     const all = new Set(
@@ -65,18 +59,15 @@ describe("hourly job steps run in separate ticks", () => {
     for (const s of ["readings", "guard", "early", "discovery", "sweep", "enrich", "qday"])
       expect(all.has(s as never)).toBe(true);
   });
-  it("still covers every star-reading slice without a new cron slot", () => {
-    expect(READING_SLICES).toBe(READING_SLICE_COUNT);
-    expect(READING_SLICES).toBe(READING_PARTS - 2);
-    const slices = Array.from({ length: READING_PARTS }, (_, p) => readingSlice(p)).filter(
-      (s): s is number => s !== null,
-    );
-    expect(slices.sort((a, b) => a - b)).toEqual(
-      Array.from({ length: READING_SLICES }, (_, i) => i),
-    );
-    expect(readingSlice(ENRICH_PART)).toBeNull();
-    expect(readingSlice(GUARD_PART)).toBeNull();
-    expect(readingSlice(EARLY_PART)).toBe(READING_SLICES - 1);
+  it("keeps each readings tick at or below today's eighth of the catalogue", () => {
+    expect(readingsCap(2552)).toBe(319);
+    expect(readingsCap(2920)).toBe(365);
+    expect(readingsCap(2552)).toBeLessThanOrEqual(Math.ceil(2552 / 8));
+    expect(readingsCap(0)).toBe(0);
+    const readingTicks = Array.from({ length: READING_PARTS }, (_, p) =>
+      stepsFor("readings", p),
+    ).filter((steps) => steps.includes("readings"));
+    expect(readingTicks).toHaveLength(READING_PARTS - 1);
   });
 });
 
@@ -174,10 +165,11 @@ describe("time-budgeted work", () => {
 });
 
 describe("step budgets fit the host window", () => {
-  it("keeps enrich and guard budgets well under 10 s of background work", () => {
+  it("keeps enrich, guard and readings budgets well under 10 s of background work", () => {
     expect(TICK_ANSWER_MS).toBe(3000);
     expect(ENRICH_BUDGET_MS).toBeLessThanOrEqual(HOST_BACKGROUND_MS - BACKGROUND_MARGIN_MS);
     expect(GUARD_BUDGET_MS).toBeLessThanOrEqual(HOST_BACKGROUND_MS - BACKGROUND_MARGIN_MS);
+    expect(READINGS_BUDGET_MS).toBeLessThanOrEqual(HOST_BACKGROUND_MS - BACKGROUND_MARGIN_MS);
     expect(ENRICH_LIMIT).toBe(4);
     expect(ENRICH_WIDTH).toBe(2);
     expect(GUARD_WIDTH).toBe(4);
@@ -188,13 +180,36 @@ describe("step budgets fit the host window", () => {
   });
 });
 
-describe("enrich order", () => {
-  it("takes never-enriched repos first, then the oldest evidence", () => {
-    const rows = [
-      { id: 1, ext_at: "2026-12-20T00:00:00Z" },
-      { id: 2, ext_at: null },
-      { id: 3, ext_at: "2026-12-18T00:00:00Z" },
+describe("enrich pick", () => {
+  const row = (
+    id: number,
+    extra: Partial<{
+      early_score: number | null;
+      momentum: number;
+      stars: number;
+      ext_at: string | null;
+    }> = {},
+  ) => ({
+    id,
+    full_name: `o/r${id}`,
+    owner: "o",
+    repo_created_at: "2026-01-01T00:00:00Z",
+    ext_at: extra.ext_at ?? null,
+    early_score: extra.early_score ?? null,
+    momentum: extra.momentum ?? 0,
+    stars: extra.stars ?? 0,
+  });
+  it("keeps the score and momentum pick, and uses oldest ext_at only as a tiebreak", () => {
+    const byScore = [
+      row(1, { early_score: 80, ext_at: "2026-12-20T00:00:00Z" }),
+      row(2, { early_score: 90, ext_at: "2026-12-26T00:00:00Z" }),
+      row(3, { early_score: 90, ext_at: "2026-12-18T00:00:00Z" }),
     ];
-    expect(enrichOrder(rows).map((r) => r.id)).toEqual([2, 3, 1]);
+    const byMomentum = [
+      row(4, { momentum: 12, stars: 10, ext_at: "2026-12-10T00:00:00Z" }),
+      row(5, { momentum: 20, stars: 4, ext_at: "2026-12-22T00:00:00Z" }),
+      row(2, { early_score: 90, momentum: 1, stars: 1, ext_at: "2026-12-26T00:00:00Z" }),
+    ];
+    expect(enrichPick(byScore, byMomentum, 4).map((r) => r.id)).toEqual([3, 2, 5, 4]);
   });
 });
