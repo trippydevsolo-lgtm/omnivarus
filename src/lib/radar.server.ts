@@ -32,8 +32,9 @@ export async function withSparks<T extends { id: number }>(
 ): Promise<(T & { spark: number[] })[]> {
   if (rows.length === 0) return [];
   const { data, error } = await publicDb().rpc("repo_sparks", { ids: rows.map((r) => r.id) });
-  if (error) throw new Error(error.message);
-  const byId = new Map((data ?? []).map((d) => [d.repo_id, d.points]));
+  // A sparks hiccup only drops the trend lines. Lists, dossiers and embeds still return their rows.
+  if (error) console.error("repo_sparks failed", error.message);
+  const byId = new Map((error ? [] : (data ?? [])).map((d) => [d.repo_id, d.points]));
   return rows.map((r) => ({
     ...("momentum" in r ? withoutStarlessEstimates(r as T & Estimable) : r),
     spark: byId.get(r.id) ?? [],

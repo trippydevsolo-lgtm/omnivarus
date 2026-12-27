@@ -55,10 +55,7 @@ vi.mock("@/lib/radar.server", () => {
       from: () => q,
       rpc: async () => result(),
     }),
-    withSparks: async (rows: unknown[]) => {
-      if (dbState.error) throw new Error(dbState.error.message);
-      return rows;
-    },
+    withSparks: async (rows: unknown[]) => rows,
   };
 });
 
