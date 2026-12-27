@@ -44,7 +44,7 @@ export const en = {
   "lang.more": "More languages (Google)…",
   "lang.inProgress": "in progress",
   "lang.mtNote": "This page is machine-translated, so some words may be off.",
-  "lang.afNote": "Afrikaans is in progress: most of the site still shows in English.",
+  "lang.afNote": "Afrikaans now covers the site's own text. Some wording may still be off.",
   "lang.mtHelp": "Help us improve it",
   "lang.hideNote": "Hide this note",
   "lang.moreNote":

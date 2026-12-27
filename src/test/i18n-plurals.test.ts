@@ -114,10 +114,8 @@ describe("machine-translation note", () => {
     }
     expect(locale("af")["lang.afNote"]).toBeTruthy();
   });
-  it("marks only Afrikaans as in progress and links to the translation form", () => {
-    expect(LOCALES.filter((l) => isDraftLocale(l.code as Locale)).map((l) => l.code)).toEqual([
-      "af",
-    ]);
+  it("marks no language as in progress and links to the translation form", () => {
+    expect(LOCALES.filter((l) => isDraftLocale(l.code as Locale)).map((l) => l.code)).toEqual([]);
     const url = new URL(translationHelpUrl("ru", "/calls"));
     expect(url.searchParams.get("template")).toBe("translation.yml");
     expect(url.searchParams.get("language")).toBe("Russian");

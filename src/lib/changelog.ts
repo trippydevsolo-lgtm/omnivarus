@@ -5,6 +5,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
+    date: "2026-12-27",
+    title: msg("Translations filled in and cleaned up"),
+    body: msg(
+      "Every shipped language now has the site's own text, Afrikaans included, so Afrikaans is no longer marked in progress. Missing lines were filled, leftover English keys were dropped, and machine-translated labels that read as the wrong thing were rewritten: Weekly movers no longer reads as house removals, Get your badge no longer reads as a police badge, and broken Korean labels such as Status and Sectors are restored. Placeholders and rich-text tags are checked in the tests. Text only: no score, label or Call changes.",
+    ),
+  },
+  {
     date: "2026-12-25",
     title: msg("Early Signal scoring saves in smaller steps"),
     body: msg(

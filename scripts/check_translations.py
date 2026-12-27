@@ -10,7 +10,8 @@ def issues(en, t, code=""):
     out = []
     if ph(en) != ph(t): out.append("placeholders")
     if re.search(r"\[\d+\]", t): out.append("mask-leftover")
-    w = re.findall(r"\w+", t.lower())
+    # Digit-only tokens come from addresses such as 0.0.0.0/0, not from runaway wording.
+    w = [x for x in re.findall(r"\w+", t.lower()) if not x.isdigit()]
     if len(w) >= 6 and max(w.count(x) for x in set(w)) > max(4, len(w) // 3): out.append("repetition")
     if re.search(r"(\b\w+\b)(\s+\1\b){2,}", t, re.I): out.append("repetition")
     le, lt = len(en), len(t)
