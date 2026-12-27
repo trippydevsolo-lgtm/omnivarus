@@ -254,6 +254,14 @@ export const SECTOR_COVERAGE: Record<string, SectorCoverage> = {
       "Whether sign-in flows are safe or switched on, and crypto code a repo writes itself.",
     ),
   },
+  "Formal Methods": {
+    level: "basic",
+    panels: [],
+    adds: "",
+    notChecked: msg(
+      "Whether the proofs are finished and sound: unfinished steps such as sorry or admit, extra axioms, and what the proof checker really accepted. Nothing is compiled or checked.",
+    ),
+  },
 };
 
 export function sectorCoverage(sector: string | null | undefined): SectorCoverage | null {

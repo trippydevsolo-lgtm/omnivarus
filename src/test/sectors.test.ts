@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { guessSector, sweepSector, topicSector } from "@/lib/sectors";
+import { SECTOR_NAMES, guessSector, sweepSector, topicSector } from "@/lib/sectors";
 import { goTarget } from "@/lib/shortcuts";
 
 describe("guessSector", () => {
@@ -122,5 +122,42 @@ describe("rules from the 25 Dec Uncatalogued review", () => {
   it("keep Mac apps out of Mobile", () => {
     expect(guessSector(["macos", "menu-bar-app", "display"], "Swift")).toBeNull();
     expect(guessSector([], "Swift")).toBe("Mobile");
+  });
+});
+
+describe("Formal Methods sector (28 Dec)", () => {
+  it("is a sector with a Lean sweep, last in the list", () => {
+    expect(SECTOR_NAMES).toContain("Formal Methods");
+    expect(SECTOR_NAMES.at(-1)).toBe("Formal Methods");
+    expect(SECTOR_NAMES).toHaveLength(26);
+  });
+
+  it("places proof and verification repos by topic", () => {
+    expect(topicSector(["autoformalization", "formal-verification", "lean4", "mathlib"])).toBe(
+      "Formal Methods",
+    );
+    expect(topicSector(["coq", "proof-assistant"])).toBe("Formal Methods");
+    expect(topicSector(["tla-plus", "model-checking"])).toBe("Formal Methods");
+  });
+
+  it("places a Lean repo with no topics by its language", () => {
+    expect(guessSector([], "Lean")).toBe("Formal Methods");
+    expect(guessSector([], "Coq")).toBe("Formal Methods");
+    expect(sweepSector({ sector: "Formal Methods", query: "language:Lean" }, [])).toBe(
+      "Formal Methods",
+    );
+  });
+
+  it("lets a stronger sector keep a repo that only mentions verification", () => {
+    // An agent-security repo tagged formal-verification stays in AI & Agents.
+    expect(topicSector(["ai-agents", "formal-verification", "security"])).toBe("AI & Agents");
+    // An agent skill tagged formal-methods is still a Coding Agents skill.
+    expect(
+      topicSector(["agent-skill", "claude-code-skill", "formal-methods", "formal-verification"]),
+    ).toBe("Coding Agents");
+    // A Lean repo whose topics name another sector's sweep topic follows that topic.
+    expect(
+      sweepSector({ sector: "Formal Methods", query: "language:Lean" }, ["cryptography"]),
+    ).toBe("Identity & Crypto");
   });
 });

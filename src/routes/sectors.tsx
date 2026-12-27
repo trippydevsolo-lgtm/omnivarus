@@ -170,7 +170,9 @@ function SectorsPage() {
 
       {heat.length > 0 && missing > 0 ? (
         <p className="label-mono mt-6 text-muted-foreground">
-          {tr("{n} sectors have no tracked repos yet, so they aren't ranked.", { n: missing })}
+          {missing === 1
+            ? tr("1 sector has no tracked repos yet, so it isn't ranked.")
+            : tr("{n} sectors have no tracked repos yet, so they aren't ranked.", { n: missing })}
         </p>
       ) : null}
     </div>

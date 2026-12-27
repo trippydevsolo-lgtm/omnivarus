@@ -5,6 +5,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
+    date: "2026-12-28",
+    title: msg("New sector: Formal Methods"),
+    body: msg(
+      "Formal Methods gathers proof assistants, verified code and model checkers: Lean, Coq, Isabelle, Agda, Dafny and TLA+ projects. It gets its own sector page and shows Basic checks, because its main risk is a proof that isn't really finished or sound, and Omnivarus doesn't check proofs. Omnivarus now sweeps 26 sectors. New repos with these topics land here, and so do unsorted repos the sweep finds again; repos already in another sector stay where they are. No score, label, flag or Call changes.",
+    ),
+  },
+  {
     date: "2026-12-27",
     title: msg("Share row on dossiers and previews for Builders, Sectors and Movers"),
     body: msg(
