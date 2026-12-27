@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { createAddLimit } from "@/lib/add-limit";
 import { SITE_ORIGIN } from "@/lib/feeds";
+import { HOURLY_CACHE_CONTROL, noStoreText } from "@/lib/http-cache";
 import { loadScreenerExport } from "@/lib/radar.functions";
 import { CSV_MAX_ROWS, csvFileName, parseCsvParams, toScreenerCsv } from "@/lib/screener-csv";
 
@@ -18,9 +19,8 @@ export const Route = createFileRoute("/api/public/screener.csv")({
           request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
           "unknown";
         if (!allow(ip)) {
-          return new Response("Too many downloads. Try again in an hour.\n", {
-            status: 429,
-            headers: { "Content-Type": "text/plain; charset=utf-8", "Retry-After": "3600" },
+          return noStoreText("Too many downloads. Try again in an hour.\n", 429, {
+            "Retry-After": "3600",
           });
         }
         const f = parseCsvParams(new URL(request.url).searchParams);
@@ -31,16 +31,13 @@ export const Route = createFileRoute("/api/public/screener.csv")({
             headers: {
               "Content-Type": "text/csv; charset=utf-8",
               "Content-Disposition": `attachment; filename="${csvFileName(f, day)}"`,
-              "Cache-Control": "public, max-age=120",
+              "Cache-Control": HOURLY_CACHE_CONTROL,
               "X-Robots-Tag": "noindex",
             },
           });
         } catch (error) {
           console.error("Screener CSV failed", error);
-          return new Response("The screener could not be read. Try again shortly.\n", {
-            status: 503,
-            headers: { "Content-Type": "text/plain; charset=utf-8" },
-          });
+          return noStoreText("The screener could not be read. Try again shortly.\n", 503);
         }
       },
     },

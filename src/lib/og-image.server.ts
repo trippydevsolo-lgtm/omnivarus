@@ -4,6 +4,8 @@
 import { Resvg, initWasm } from "@resvg/resvg-wasm";
 import resvgWasm from "@resvg/resvg-wasm/index_bg.wasm?module";
 
+import { HOURLY_CACHE_CONTROL } from "./http-cache";
+
 import {
   JETBRAINS_MONO_500,
   SPACE_GROTESK_500,
@@ -31,12 +33,12 @@ export async function svgToPng(svg: string): Promise<Uint8Array> {
   return png;
 }
 
-/** PNG response cached at the edge for an hour, matching how often readings change. */
+/** PNG response for share pictures drawn from hourly stored readings. */
 export function pngResponse(png: Uint8Array) {
   return new Response(png as unknown as BodyInit, {
     headers: {
       "content-type": "image/png",
-      "cache-control": "public, max-age=3600, s-maxage=3600",
+      "cache-control": HOURLY_CACHE_CONTROL,
     },
   });
 }

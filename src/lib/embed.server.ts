@@ -2,6 +2,7 @@ import { callDay, loadRepoCall } from "@/lib/call-stamp.server";
 import { readScan } from "@/lib/pq.server";
 import { publicDb, withSparks } from "@/lib/radar.server";
 import type { EmbedRepo } from "@/lib/embed";
+import { HOURLY_CACHE_CONTROL } from "@/lib/http-cache";
 import { publicApiCache } from "@/lib/memo-cache";
 
 const VALID = /^[A-Za-z0-9_.-]{1,100}$/;
@@ -52,9 +53,12 @@ async function readEmbedRepo(
   };
 }
 
-export const embedHeaders = (type: string, maxAge = 300): Record<string, string> => ({
+export const embedHeaders = (
+  type: string,
+  cacheControl = HOURLY_CACHE_CONTROL,
+): Record<string, string> => ({
   "content-type": type,
-  "cache-control": `public, max-age=${maxAge}, s-maxage=${maxAge}`,
+  "cache-control": cacheControl,
   "access-control-allow-origin": "*",
   "x-content-type-options": "nosniff",
   // A badge or card opened on its own can never run a script, even if a repo's text slipped past escaping.

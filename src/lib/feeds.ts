@@ -1,4 +1,6 @@
 // Shared helpers for the sitemap and RSS feeds.
+import { HOURLY_CACHE_CONTROL } from "@/lib/http-cache";
+
 export const xmlEsc = (s: string) =>
   s.replace(
     /[&<>"']/g,
@@ -69,12 +71,12 @@ export const repoPath = (fullName: string) =>
 export function xmlResponse(
   body: string,
   type: "application/xml" | "application/rss+xml",
-  maxAge = 900,
+  cacheControl = HOURLY_CACHE_CONTROL,
 ) {
   return new Response(body, {
     headers: {
       "content-type": `${type}; charset=utf-8`,
-      "cache-control": `public, max-age=${maxAge}`,
+      "cache-control": cacheControl,
     },
   });
 }
