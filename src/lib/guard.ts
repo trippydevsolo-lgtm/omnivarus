@@ -119,6 +119,30 @@ export function lureFlag(input: GuardInput): GuardFlag | null {
 /** True for flags the hourly text pass owns (the rest come from the dossier's deeper checks). */
 export const isListFlag = (id: string) => id.startsWith("text-");
 
+/**
+ * Hourly pass: refresh wording flags, and add a star-spike or fresh-account lure from stored details.
+ * A stored activity-spike is never cleared here: the spike needs 50+ stars in a day, so dropping it
+ * the next day would put a fake-star repo back on the lists.
+ */
+export function mergeHourlyFlags(
+  stored: GuardFlag[],
+  text: { description: string | null; topics: string[] },
+  spike: GuardFlag | null | undefined,
+  lure: GuardFlag | null | undefined,
+): GuardFlag[] {
+  const kept = stored.filter(
+    (f) => !isListFlag(f.id) && !(f.id === "activity-lure" && lure !== undefined),
+  );
+  return [
+    ...guardFlags(text),
+    ...kept,
+    ...(spike && !kept.some((f) => f.id === "activity-spike") ? [spike] : []),
+    ...(lure && !kept.some((f) => f.id === "activity-lure" || f.id === "activity-spike")
+      ? [lure]
+      : []),
+  ];
+}
+
 const BINARY = /\.(exe|scr|msi|pif|com)$/i;
 const SCRIPT = /\.(bat|cmd|ps1|vbs)$/i;
 const ARCHIVE = /\.(zip|rar|7z)$/i;

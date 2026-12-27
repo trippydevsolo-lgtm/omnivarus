@@ -91,7 +91,7 @@ function SectorsPage() {
   const tr = useT();
   const search = Route.useSearch();
   const view: View = search.view ?? "heat";
-  const { data } = useSuspenseQuery(sectorHeatQuery);
+  const { data } = useSuspenseQuery({ ...sectorHeatQuery, initialData: Route.useLoaderData() });
   const heat = data?.heat ?? [];
   const unsorted = data?.unsorted ?? 0;
   const missing = SECTOR_NAMES.length - heat.length;
@@ -259,7 +259,10 @@ function SectorTable({ heat, sort, asc }: { heat: SectorHeat[]; sort: TableSort;
                   <>
                     <span className="num">{risingShare(s)}%</span>
                     <span className="label-mono block text-muted-foreground">
-                      {tr("{rising} of {measured}", { rising: s.rising, measured: s.measured })}
+                      {tr("{rising} of {measured}", {
+                        rising: num(s.rising),
+                        measured: num(s.measured),
+                      })}
                     </span>
                   </>
                 ) : (

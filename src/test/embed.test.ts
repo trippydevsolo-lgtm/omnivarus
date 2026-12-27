@@ -36,6 +36,7 @@ describe("badges", () => {
     expect(badgeValue(repo(), "momentum").text).toBe("momentum 42.4");
     const cold = repo({ stars: 0, v1h_measured: false, v24h_measured: false, v7d_measured: false });
     expect(badgeValue(cold, "momentum").text).toBe("warming up");
+    expect(badgeValue(cold, "signal").text).toBe("warming up");
   });
   it("never shows an estimated 7-day growth", () => {
     expect(badgeValue(repo({ v7d_measured: false }), "growth").text).toBe("warming up");

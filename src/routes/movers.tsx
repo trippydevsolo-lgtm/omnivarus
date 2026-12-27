@@ -81,7 +81,7 @@ function MoversPage() {
   const deps = depsOf(search);
   const { sector } = search;
   const navigate = useNavigate({ from: "/movers" });
-  const { data } = useSuspenseQuery(moversQuery(deps));
+  const { data } = useSuspenseQuery({ ...moversQuery(deps), initialData: Route.useLoaderData() });
   const go = (page: number) => {
     void navigate({ search: (prev) => ({ ...prev, page: page > 1 ? page : undefined }) });
     document.getElementById("movers-list")?.scrollIntoView({ block: "start" });
@@ -157,7 +157,7 @@ function MoversPage() {
                   sector === s.sector && "border-signal text-signal",
                 )}
               >
-                {s.sector} <span className="text-foreground">{s.count}</span>
+                {s.sector} <span className="text-foreground">{fmt(s.count)}</span>
               </Link>
             </li>
           ))}

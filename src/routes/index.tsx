@@ -324,7 +324,7 @@ function Index() {
                 {rateText(record.hits7, record.checked7) ?? tr("Warming up")}
               </span>{" "}
               <span className="text-muted-foreground">
-                {tr("7-day · {checked7} checked", { checked7: record.checked7 })}
+                {tr("7-day · {checked7} checked", { checked7: num(record.checked7) })}
               </span>
             </span>
             <span className="text-sm">
@@ -332,11 +332,13 @@ function Index() {
                 {rateText(record.hits30, record.checked30) ?? tr("Warming up")}
               </span>{" "}
               <span className="text-muted-foreground">
-                {tr("30-day · {checked30} checked", { checked30: record.checked30 })}
+                {tr("30-day · {checked30} checked", { checked30: num(record.checked30) })}
               </span>
             </span>
             <span className="text-sm text-muted-foreground">
-              {record.calls} {record.calls === 1 ? "call" : "calls"} {tr("logged")}
+              {tr(record.calls === 1 ? "{n} call logged" : "{n} calls logged", {
+                n: num(record.calls),
+              })}
             </span>
           </>
         )}

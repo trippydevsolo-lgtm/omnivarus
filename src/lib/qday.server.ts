@@ -28,7 +28,7 @@ export async function loadBoard() {
   const { data, error } = await publicDb()
     .from("pq_scans")
     .select(
-      "full_name, score, scanned_at, pqc:result->pqc, families:result->families, crypto:result->deps->crypto",
+      "full_name, score, scanned_at, pqc:result->pqc, families:result->families, crypto:result->deps->crypto, codeSearched:result->codeSearched",
     )
     .limit(2000);
   if (error) console.error("Leaderboard read failed", error.message);
@@ -41,9 +41,18 @@ export async function loadBoard() {
       return {
         ...l,
         score: s
-          ? storedScore({ families: s.families, pqc: s.pqc, deps: { crypto: s.crypto } }, s.score)
+          ? storedScore(
+              {
+                families: s.families,
+                pqc: s.pqc,
+                deps: { crypto: s.crypto ?? [] },
+                codeSearched: s.codeSearched,
+              },
+              s.score,
+            )
           : null,
         scannedAt: s?.scanned_at ?? null,
+        codeSearched: s ? s.codeSearched !== false : null,
         mlkem: has(s?.pqc, "mlkem"),
         mldsa: has(s?.pqc, "mldsa"),
         evidence: s

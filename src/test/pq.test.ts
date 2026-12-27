@@ -248,6 +248,24 @@ describe("no ready grade without post-quantum evidence", () => {
     expect(storedScore({ families: fam(3), pqc: pqc(0, 0), deps: none }, 80)).toBe(50);
     expect(storedScore(null, 80)).toBe(80);
     expect(storedScore({ families: "x" }, 70)).toBe(70);
+    // A projection that omitted deps.crypto still regrades from the families, instead of keeping a pre-cap score.
+    expect(storedScore({ families: fam(3), pqc: pqc(0, 0) }, 80)).toBe(50);
+  });
+  it("gives no score when the code search was only partly available", () => {
+    expect(
+      pqScore({
+        families: [sig("rsa", 3)],
+        pqc: [sig("mlkem", 4)],
+        deps: noDeps,
+        codeSearched: false,
+      }),
+    ).toBeNull();
+    expect(
+      storedScore(
+        { families: [sig("rsa", 3)], pqc: [sig("mlkem", 4)], deps: noDeps, codeSearched: false },
+        85,
+      ),
+    ).toBeNull();
   });
 });
 

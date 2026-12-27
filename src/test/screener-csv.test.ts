@@ -72,6 +72,22 @@ describe("toScreenerCsv", () => {
     expect(first[17]).toBe("2025-01-02");
     expect((lines[2] ?? "").split(",")[20]).toBe("yes");
   });
+  it("leaves momentum empty when the repo has no growth evidence", () => {
+    const out = toScreenerCsv(
+      [
+        row({
+          stars: 0,
+          v1h_measured: false,
+          v24h_measured: false,
+          v7d_measured: false,
+          momentum: 0,
+        }),
+      ],
+      "https://x.dev",
+    );
+    const first = out.slice(1).trimEnd().split("\r\n")[1]!.split(",");
+    expect(first[15]).toBe("");
+  });
 });
 
 describe("parseCsvParams", () => {

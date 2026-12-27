@@ -35,8 +35,8 @@ export function UntrackedRepo({ owner, name }: { owner: string; name: string }) 
         );
         return;
       }
-      await qc.invalidateQueries({ queryKey: repoQuery(owner, name).queryKey });
-      await qc.invalidateQueries({
+      await qc.removeQueries({ queryKey: repoQuery(owner, name).queryKey });
+      await qc.removeQueries({
         queryKey: repoQuery(outcome.owner, outcome.name).queryKey,
       });
       await router.navigate({

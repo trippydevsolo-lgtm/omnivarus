@@ -24,9 +24,9 @@ import {
   type CurveWatch,
   type EvidenceLevel,
 } from "@/lib/evidence";
-import { pqGrade } from "@/lib/pq";
+import { scanGrade } from "@/lib/pq";
 import { boardQuery } from "@/lib/pq.queries";
-import { KIND_LABEL, MIN_GROUP, groupReadiness } from "@/lib/qday";
+import { KIND_LABEL, MIN_GROUP, groupReadiness, rankBoard } from "@/lib/qday";
 import { cn } from "@/lib/utils";
 
 import { msg, useT } from "@/i18n";
@@ -157,10 +157,10 @@ function Leaderboard() {
   const page = Math.min(search.page ?? 1, pages);
   const offset = (page - 1) * PAGE_SIZE;
   const asc = !!search.asc;
-  // Lowest first only flips the order; each library keeps its rank by reading.
-  const ordered = asc ? [...data].reverse() : data;
+  // Lowest scored first keeps unscanned libraries at the end; rank is always by readiness.
+  const ordered = asc ? rankBoard(data, true) : data;
   const shown = ordered.slice(offset, offset + PAGE_SIZE);
-  const rankOf = (i: number) => (asc ? data.length - (offset + i) : offset + i + 1);
+  const rankOf = (repo: string) => data.findIndex((r) => r.repo === repo) + 1;
   const listTop = useRef<HTMLHeadingElement>(null);
   const goPage = (p: number) => {
     void navigate({
@@ -276,7 +276,7 @@ function Leaderboard() {
 
       {/* Phone: cards */}
       <ol className="mt-4 grid grid-cols-1 gap-3 md:hidden">
-        {shown.map((r, i) => (
+        {shown.map((r) => (
           <li key={r.repo} className="row-tap border border-border p-4 hover:border-signal/60">
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
               <Link
@@ -285,7 +285,7 @@ function Leaderboard() {
                 className="row-link min-w-0 hover:text-signal"
               >
                 <span className="num mr-2 text-sm text-muted-foreground">
-                  {String(rankOf(i)).padStart(2, "0")}
+                  {String(rankOf(r.repo)).padStart(2, "0")}
                 </span>
                 <span className="break-words font-mono text-sm">{r.repo}</span>
               </Link>
@@ -300,7 +300,8 @@ function Leaderboard() {
             </p>
             {r.scannedAt ? (
               <p className="row-above mt-2 text-xs">
-                {pqGrade(r.score)} · <Pqc mlkem={r.mlkem} mldsa={r.mldsa} evidence={r.evidence} />
+                {scanGrade(r.score, r.codeSearched)} ·{" "}
+                <Pqc mlkem={r.mlkem} mldsa={r.mldsa} evidence={r.evidence} />
                 <Curve curve={r.curve} />
               </p>
             ) : null}
@@ -338,10 +339,10 @@ function Leaderboard() {
             </tr>
           </thead>
           <tbody>
-            {shown.map((r, i) => (
+            {shown.map((r) => (
               <tr key={r.repo} className={T.row}>
                 <td className={`${T.td} font-mono tabular-nums text-muted-foreground`}>
-                  {rankOf(i)}
+                  {rankOf(r.repo)}
                 </td>
                 <td className={`${T.td} max-w-[16rem]`}>
                   <Link
@@ -367,7 +368,7 @@ function Leaderboard() {
                   )}
                 </td>
                 <td className={`${T.td} text-muted-foreground`}>
-                  {r.scannedAt ? pqGrade(r.score) : tr("In the queue")}
+                  {r.scannedAt ? scanGrade(r.score, r.codeSearched) : tr("In the queue")}
                 </td>
                 <td className={cn(T.td, "num text-right", tone(r.score))}>
                   {r.scannedAt ? (r.score ?? "—") : "—"}

@@ -150,7 +150,7 @@ const SECTIONS: {
     title: msg("Signal labels"),
     body: [
       msg(
-        "BREAKOUT: the measured velocity windows alone add up to 25 or more; windows that are still ≈ estimates count for nothing here, so a high score resting on estimates is Climbing at most. CLIMBING: momentum of 5 or more. STEADY: below 5. COOLING: a measured 24-hour window in which stars went down. Cooling is never assigned from an estimate. A repo with zero stars and no measured window has no growth evidence: it shows warming up instead of ≈ estimates, momentum 0 and Steady until it gets a star or a real reading. The four counts on the home page are taken across every tracked repo with these same rules. They refresh as soon as new readings land, and at least every five minutes.",
+        "BREAKOUT: the measured velocity windows alone add up to 25 or more; windows that are still ≈ estimates count for nothing here, so a high score resting on estimates is Climbing at most. CLIMBING: momentum of 5 or more. STEADY: below 5. COOLING: a measured 24-hour window in which stars went down. Cooling is never assigned from an estimate. A repo with zero stars and no measured window has no growth evidence: it shows warming up instead of ≈ estimates, and its momentum and signal badge read warming up until it gets a star or a real reading. The four counts on the home page are taken across every tracked repo with these same rules. They refresh as soon as new readings land, and at least every five minutes.",
       ),
     ],
   },
@@ -687,6 +687,9 @@ const SECTIONS: {
     body: [
       msg(
         "The People & risk part of every dossier has a Supply chain panel. It shows the repository's OpenSSF Scorecard reading, fetched live from Scorecard's free public API (api.securityscorecards.dev) when the dossier opens, and kept for up to six hours so busy pages don't call it on every view. Nothing is saved in Omnivarus's database.",
+      ),
+      msg(
+        "Tracked repos only: this panel and the other live evidence panels in a dossier (dependency safety, build integrity, secrets hygiene, AI and agent security, identity and passkeys, star check and the rest) read GitHub and other outside sources only for a repo Omnivarus already tracks, under the name on file. A request naming any other repo is refused before anything is looked up, so the shared GitHub allowance can't be spent on repos nobody added. To see the panels for a new repo, sign in and add it first.",
       ),
       msg(
         "Renamed or moved repos: Scorecard can keep a reading under a repo's earlier name for a while (React moved from facebook/react to react/react, and Scorecard still files it under the old name). When Scorecard has nothing under the current name, Omnivarus looks for an earlier name in the github.com links in the repo's README, as it is now and, for repos over a year old, as it was a year ago. It tries up to three names, and uses one only when GitHub itself redirects that name to this same repository. The panel then says which name the reading is filed under. What this does not do: GitHub publishes no list of a repo's past names, so an earlier name the README never linked to is not found, and the panel says there is no reading.",

@@ -1,11 +1,11 @@
-import { licenseShort, fixed1 } from "@/lib/signals";
+import { licenseShort } from "@/lib/signals";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { CompareButton } from "@/components/compare-tray";
 import { DocsLink } from "@/components/kit";
-import { SignalBadge, Velocity, WatchButton } from "@/components/repo-bits";
+import { Momentum, SignalBadge, Velocity, WatchButton } from "@/components/repo-bits";
 import { heroReasons, starPath } from "@/lib/hero-dossier";
 import type { RepoRow } from "@/lib/radar.queries";
 import { classifySignal, formatCompact, timeAgo } from "@/lib/signals";
@@ -30,7 +30,7 @@ export function HeroDossier({ repo }: { repo: RepoRow }) {
   const reasons = heroReasons(repo, now ?? Date.now(), tr, tag);
   const accent = hot ? "text-hot" : "text-signal";
   const facts: [string, React.ReactNode][] = [
-    ["Momentum", <span className={`num ${accent}`}>{fixed1(repo.momentum)}</span>],
+    ["Momentum", <Momentum repo={repo} className={accent} />],
     ["24h", <Velocity value={repo.v24h} measured={repo.v24h_measured} />],
     ["Stars", <span className="num">{formatCompact(repo.stars)}</span>],
     ["Language", repo.language ?? "Not stated"],

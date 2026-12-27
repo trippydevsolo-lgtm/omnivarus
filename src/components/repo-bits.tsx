@@ -10,7 +10,14 @@ import { useWatchlist } from "@/hooks/use-watchlist";
 import type { RepoLike } from "@/lib/radar.queries";
 import { sectorHue } from "@/lib/sectors";
 import { earlyView } from "@/lib/early";
-import { classifySignal, formatCompact, formatVelocity, licenseLabel, fixed1 } from "@/lib/signals";
+import {
+  classifySignal,
+  formatCompact,
+  formatMomentum,
+  formatVelocity,
+  hasGrowthEvidence,
+  licenseLabel,
+} from "@/lib/signals";
 import { isOwnRepo } from "@/lib/sector-heat";
 import { cn } from "@/lib/utils";
 
@@ -49,8 +56,39 @@ export function SignalBadge({ repo, className }: { repo: RepoLike; className?: s
   // A flagged repo never carries a growth label.
   if (repo.flagged)
     return <span className={cn("tag border-warn text-warn", className)}>{tr("FLAGGED")}</span>;
+  // No stars and no measured window: building stats must not read as Steady.
+  if (!hasGrowthEvidence(repo))
+    return (
+      <span className={cn("tag border-border text-muted-foreground", className)}>
+        {tr("warming up")}
+      </span>
+    );
   const label = classifySignal(repo);
   return <span className={cn("tag", SIGNAL_STYLES[label], className)}>{label}</span>;
+}
+
+/** Momentum as a list or card shows it: "warming" until the repo has growth evidence. */
+export function Momentum({
+  repo,
+  className,
+}: {
+  repo: Pick<RepoLike, "stars" | "momentum" | "v1h_measured" | "v24h_measured" | "v7d_measured">;
+  className?: string;
+}) {
+  const tr = useT();
+  const text = formatMomentum(repo);
+  if (text === null) {
+    return (
+      <span
+        title={tr("Not measured yet: Omnivarus needs its own readings for this window")}
+        className={cn("label-mono text-muted-foreground", className)}
+      >
+        {tr("warming")}
+        <span className="sr-only"> {tr("up, not measured yet")}</span>
+      </span>
+    );
+  }
+  return <span className={cn("num", className)}>{text}</span>;
 }
 
 /** estimate="hide" shows "warming" instead of a lifetime-rate estimate (used in the screener table). */
@@ -226,7 +264,7 @@ export function RepoHover({ repo, children }: { repo: RepoLike; children: React.
     ["stars", formatCompact(repo.stars)],
     ["forks", formatCompact(repo.forks)],
     ["24h", <Velocity value={repo.v24h} measured={repo.v24h_measured} estimate="hide" />],
-    ["momentum", fixed1(repo.momentum)],
+    ["momentum", formatMomentum(repo) ?? "warming"],
     ["language", repo.language ?? "not stated"],
     ["license", licenseLabel(repo.license)],
     ["last push", repo.pushed_at ? repo.pushed_at.slice(0, 10) : "unknown"],
@@ -336,7 +374,7 @@ export function RepoLine({ repo, rank }: { repo: RepoLike; rank?: number }) {
         <Spark points={repo.spark} hot={hot} />
       </span>
       <span className="flex flex-col items-end gap-1">
-        <span className="num text-base">{fixed1(repo.momentum)}</span>
+        <Momentum repo={repo} className="text-base" />
         <SignalBadge repo={repo} />
       </span>
     </div>
@@ -443,7 +481,9 @@ export function RepoCard({
           </div>
           <div>
             <dt className={statLabel(sort === "momentum")}>{tr("Momentum")}</dt>
-            <dd className="num text-sm">{fixed1(repo.momentum)}</dd>
+            <dd className="text-sm">
+              <Momentum repo={repo} />
+            </dd>
           </div>
         </dl>
         <Spark points={repo.spark} hot={hot} />

@@ -10,6 +10,7 @@ import { ADULT_FILTER } from "./adult";
 import { SWEEP_TARGETS, sweepSector } from "./sectors";
 import { withoutStarlessEstimates } from "./signals";
 import { fromHeaders } from "./rate-limit";
+import { forgetRepoCaches } from "./memo-cache";
 
 export const LIST_COLS =
   "id, full_name, owner, name, avatar_url, description, language, topics, license, sector, stars, forks, open_issues, repo_created_at, pushed_at, fetched_at, v1h, v24h, v7d, v1h_measured, v24h_measured, v7d_measured, gain_24h, momentum, stars_per_day, early_score, early_prev, early_days, early_conf, flagged" as const;
@@ -466,7 +467,7 @@ export function flagsFor(
   });
 }
 
-const flagKey = (flags: GuardFlag[]) =>
+export const flagKey = (flags: GuardFlag[]) =>
   flags
     .map((f) => `${f.id}${f.level === "review" ? ":review" : ""}`)
     .sort()
@@ -659,7 +660,7 @@ export async function loadRepo(owner: string, name: string, opts: { addUnknown?:
     source: "Dossier check (README, files, activity)",
   });
   const { details: _d, details_fetched_at: _f, ...rest } = repo;
-  return {
+  const out = {
     ...withoutStarlessEstimates(rest),
     flagged: isHidden(flags),
     flag_reasons: flags,
@@ -680,6 +681,8 @@ export async function loadRepo(owner: string, name: string, opts: { addUnknown?:
       ? {
           score: storedScore(scan.data.result, scan.data.score),
           scanned_at: scan.data.scanned_at,
+          codeSearched:
+            (scan.data.result as { codeSearched?: boolean } | null)?.codeSearched !== false,
           affected:
             typeof scanResult?.vulnerablePackages?.affected === "number"
               ? scanResult.vulnerablePackages.affected
@@ -688,6 +691,13 @@ export async function loadRepo(owner: string, name: string, opts: { addUnknown?:
         }
       : null,
   };
+  // loadRepo can rewrite flags, license and details; drop stale cached copies of this repo.
+  forgetRepoCaches(repo.owner, repo.name);
+  if (asked !== repo.full_name.toLowerCase()) {
+    const [askedOwner = "", askedName = ""] = asked.split("/");
+    forgetRepoCaches(askedOwner, askedName);
+  }
+  return out;
 }
 
 /** Every tracked repository of one owner, loudest first. */

@@ -138,7 +138,7 @@ function SectorPage() {
           value={fixed1(b.avg_momentum)}
           pending={b.repos > 0 && b.avg_momentum < 0.05}
         />
-        <Tile label={tr("Launched < 30 days")} value={b.fresh} />
+        <Tile label={tr("Launched < 30 days")} value={num(b.fresh)} />
       </TileGrid>
 
       <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">

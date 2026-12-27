@@ -7,5 +7,16 @@
   "Hide this note": "このお知らせを閉じる",
   "{repos} repos in {n} sectors · {m} not sorted yet": "{n} セクターに {repos} 件のリポジトリ・未分類 {m} 件",
   "{repos} repos in {n} sectors": "{n} セクターに {repos} 件のリポジトリ",
-  "Sector heat · {SECTOR_COUNT} sectors": "セクターの熱量・{SECTOR_COUNT} セクター"
+  "Sector heat · {SECTOR_COUNT} sectors": "セクターの熱量・{SECTOR_COUNT} セクター",
+  "All rooms": "すべてのルーム",
+  "Sector rooms": "セクターのルーム",
+  "Repo threads": "リポジトリのスレッド",
+  "Posts · 24h": "投稿 · 24時間",
+  "People posting · 24h": "投稿した人数 · 24時間",
+  "Active rooms · 24h": "アクティブなルーム · 24時間",
+  "Sector rooms · plus one per repo": "セクターのルーム · リポジトリごとに1つ追加",
+  "No repo threads yet. Open any dossier and scroll to its discussion to start one.": "まだリポジトリのスレッドはありません。どれかの詳細を開き、議論まで進めて開始できます。",
+  "No posts here yet. Pick a sector room and be the first blip.": "まだ投稿はありません。セクターのルームを選んで最初の投稿をしてください。",
+  "{n} call logged": "{n} 件の Call を記録",
+  "{n} calls logged": "{n} 件の Call を記録"
 }

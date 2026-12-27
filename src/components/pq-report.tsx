@@ -17,6 +17,7 @@ import {
   NO_PQC_CAP,
   pqCap,
   pqGrade,
+  scanGrade,
   THIN_PQC_CAP,
   RESCAN_AFTER_HOURS,
   scanAge,
@@ -93,7 +94,9 @@ export function PqReport({
             <InfoTip term="pqScore" />
           </p>
           <p className={`num mt-2 text-6xl sm:text-7xl ${gradeColour(score)}`}>{score ?? "—"}</p>
-          <p className={`label-mono mt-2 ${gradeColour(score)}`}>{pqGrade(score)}</p>
+          <p className={`label-mono mt-2 ${gradeColour(score)}`}>
+            {tr(scanGrade(score, result.codeSearched))}
+          </p>
           {cap === "no-pqc" ? (
             <p className="mt-3 text-xs text-muted-foreground">
               {tr(

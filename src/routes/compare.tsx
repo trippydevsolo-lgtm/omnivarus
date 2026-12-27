@@ -18,17 +18,18 @@ import { listQuery, repoQuery, type RepoFull } from "@/lib/radar.queries";
 import {
   builderRatio,
   formatCompact,
+  formatMomentum,
   formatVelocity,
+  hasGrowthEvidence,
   licenseShort,
   licenseTier,
   measuredMomentum,
-  fixed1,
 } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 import { isAdult } from "@/lib/adult";
 import { shareImage, previewText } from "@/lib/feeds";
 
-import { msg, useT } from "@/i18n";
+import { msg, useT, useNum } from "@/i18n";
 const PRESETS = [
   ["React vs Vue", "facebook/react", "vuejs/core"],
   ["Bun vs Node", "oven-sh/bun", "nodejs/node"],
@@ -244,7 +245,11 @@ function Muted({ text }: { text: string }) {
 const warming = <Muted text={msg("Warming up")} />;
 const none = <span className="text-muted-foreground">—</span>;
 
-function buildRows(items: Derived[], votes: (number | null)[]): { title: string; rows: Row[] }[] {
+function buildRows(
+  items: Derived[],
+  votes: (number | null)[],
+  num: (n: number) => string,
+): { title: string; rows: Row[] }[] {
   const each = (fn: (d: Derived, i: number) => { text: ReactNode; score: number | null }) =>
     items.map(fn);
   const vel = (key: "v24h" | "v7d") =>
@@ -268,19 +273,22 @@ function buildRows(items: Derived[], votes: (number | null)[]): { title: string;
         {
           label: msg("Momentum"),
           info: "momentum",
-          cells: each(({ repo }) => ({ text: fixed1(repo.momentum), score: repo.momentum })),
+          cells: each(({ repo }) => ({
+            text: formatMomentum(repo) ?? msg("warming up"),
+            score: hasGrowthEvidence(repo) ? repo.momentum : null,
+          })),
         },
         {
           label: msg("Stars"),
           cells: each(({ repo }) => ({
-            text: repo.stars.toLocaleString("en-US"),
+            text: num(repo.stars),
             score: repo.stars,
           })),
         },
         {
           label: msg("Forks"),
           cells: each(({ repo }) => ({
-            text: repo.forks.toLocaleString("en-US"),
+            text: num(repo.forks),
             score: repo.forks,
           })),
         },
@@ -292,8 +300,8 @@ function buildRows(items: Derived[], votes: (number | null)[]): { title: string;
             score: builderRatio(repo.stars, repo.forks),
           })),
         },
-        { label: "24h velocity", info: "estimate", cells: vel("v24h") },
-        { label: "7d velocity", cells: vel("v7d") },
+        { label: msg("24h velocity"), info: "estimate", cells: vel("v24h") },
+        { label: msg("7d velocity"), cells: vel("v7d") },
         {
           label: msg("Stars / day"),
           note: msg("Lifetime average"),
@@ -345,7 +353,7 @@ function buildRows(items: Derived[], votes: (number | null)[]): { title: string;
             const v = votes[i] ?? null;
             return v === null
               ? { text: none, score: null }
-              : { text: v === 0 ? msg("No votes yet") : String(v), score: v > 0 ? v : null };
+              : { text: v === 0 ? msg("No votes yet") : num(v), score: v > 0 ? v : null };
           }),
         },
       ],
@@ -527,6 +535,7 @@ function OverlayChart({ items }: { items: Derived[] }) {
 
 function Compare() {
   const tr = useT();
+  const num = useNum();
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const loaded = Route.useLoaderData();
@@ -593,7 +602,7 @@ function Compare() {
         ["Setup", v.setup],
       ] as const)
     : [];
-  const groups = items.length >= 2 ? buildRows(items, pickedVotes) : [];
+  const groups = items.length >= 2 ? buildRows(items, pickedVotes, num) : [];
 
   const [copied, setCopied] = useState(false);
   const copyLink = async () => {
@@ -614,7 +623,7 @@ function Compare() {
         items.map((d) => ({
           name: d.repo.full_name,
           stats: [
-            ["Momentum", fixed1(d.repo.momentum)],
+            ["Momentum", formatMomentum(d.repo) ?? "Warming up"],
             ["Stars", formatCompact(d.repo.stars)],
             ["24h", formatVelocity(d.repo.v24h, d.repo.v24h_measured)],
             [

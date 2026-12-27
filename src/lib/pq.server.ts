@@ -87,12 +87,14 @@ export async function runScan(
   const searchTerm = (term: string) =>
     gh<CodeSearch>(`/search/code?q=${encodeURIComponent(`${term} repo:${full}`)}&per_page=1`);
   // A family's hit count is its best single term, so a file matching two terms is not counted twice.
+  // Code search allows 10 requests a minute for the whole app, so terms and families run one after another.
   const search = async (f: {
     id: string;
     label: string;
     terms: readonly string[];
   }): Promise<CodeSignal | null> => {
-    const results = await Promise.all(f.terms.map(searchTerm));
+    const results: (CodeSearch | null)[] = [];
+    for (const term of f.terms) results.push(await searchTerm(term));
     if (results.some((r) => r === null)) return null;
     const ok = results.filter((r): r is CodeSearch => r !== null);
     return {
@@ -102,13 +104,14 @@ export async function runScan(
     };
   };
 
-  // Two rounds, so no more than seven requests are in flight at once.
-  const [sbom, advisories, ...vulnerable] = await Promise.all([
+  const [sbom, advisories] = await Promise.all([
     gh<Sbom>(`/repos/${full}/dependency-graph/sbom`),
     gh<Advisory[]>(`/repos/${full}/security-advisories?per_page=20`),
-    ...VULNERABLE_FAMILIES.map(search),
   ]);
-  const pqc = await Promise.all(PQC_FAMILIES.map(search));
+  const vulnerable: (CodeSignal | null)[] = [];
+  for (const f of VULNERABLE_FAMILIES) vulnerable.push(await search(f));
+  const pqc: (CodeSignal | null)[] = [];
+  for (const f of PQC_FAMILIES) pqc.push(await search(f));
 
   const purls = (sbom?.sbom.packages ?? [])
     .flatMap((p) => p.externalRefs ?? [])
@@ -172,6 +175,10 @@ export async function runScan(
   };
   const score = pqScore(result);
   const scannedAt = new Date().toISOString();
+  // Keep a complete earlier report rather than replacing it with a partial search.
+  if (!result.codeSearched && existing?.result.codeSearched) {
+    return { status: "cached", ...existing };
+  }
   const { error } = await supabaseAdmin.from("pq_scans").upsert({
     repo_id: repo.id,
     full_name: full,

@@ -7,5 +7,16 @@
   "Hide this note": "Скрыть это сообщение",
   "{repos} repos in {n} sectors · {m} not sorted yet": "Репозиториев: {repos} в {n} секторах · ещё не распределено: {m}",
   "{repos} repos in {n} sectors": "Репозиториев: {repos} в {n} секторах",
-  "Sector heat · {SECTOR_COUNT} sectors": "Активность по секторам · секторов: {SECTOR_COUNT}"
+  "Sector heat · {SECTOR_COUNT} sectors": "Активность по секторам · секторов: {SECTOR_COUNT}",
+  "All rooms": "Все комнаты",
+  "Sector rooms": "Комнаты секторов",
+  "Repo threads": "Обсуждения репозиториев",
+  "Posts · 24h": "Сообщения · 24 ч",
+  "People posting · 24h": "Авторы сообщений · 24 ч",
+  "Active rooms · 24h": "Активные комнаты · 24 ч",
+  "Sector rooms · plus one per repo": "Комнаты секторов · плюс одна на репозиторий",
+  "No repo threads yet. Open any dossier and scroll to its discussion to start one.": "Обсуждений репозиториев пока нет. Откройте любое досье и перейдите к обсуждению, чтобы начать.",
+  "No posts here yet. Pick a sector room and be the first blip.": "Здесь пока нет сообщений. Выберите комнату сектора и напишите первым.",
+  "{n} call logged": "Записан {n} Call",
+  "{n} calls logged": "Записано {n} Call"
 }

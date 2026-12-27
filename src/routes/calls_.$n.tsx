@@ -12,7 +12,7 @@ import { CALL_THRESHOLD } from "@/lib/early";
 import { SITE_ORIGIN, shareImage, previewText } from "@/lib/feeds";
 import { callQuery } from "@/lib/radar.queries";
 
-import { msg, useT } from "@/i18n";
+import { msg, useT, useNum } from "@/i18n";
 
 // Same ceiling as getCall's input check, so a too-large number is a 404, not a server error.
 const MAX_CALL = 100_000;
@@ -57,8 +57,10 @@ export const Route = createFileRoute("/calls_/$n")({
 
 function CallPage() {
   const tr = useT();
+  const numFmt = useNum();
   const { n } = Route.useParams();
-  const { data } = useSuspenseQuery(callQuery(Number(n)));
+  const loaded = Route.useLoaderData();
+  const { data } = useSuspenseQuery({ ...callQuery(Number(n)), initialData: loaded });
   const [copied, setCopied] = useState(false);
   const c = data.call;
   if (!c) return <NoCall />;
@@ -142,7 +144,7 @@ function CallPage() {
           to="/calls"
           className="label-mono inline-flex min-h-6 items-center text-muted-foreground hover:text-signal"
         >
-          {tr("All calls ({n})", { n: data.total })}
+          {tr("All calls ({n})", { n: numFmt(data.total) })}
         </Link>
         {num < data.total ? (
           <Link

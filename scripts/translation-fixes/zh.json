@@ -7,5 +7,16 @@
   "Hide this note": "隐藏此提示",
   "{repos} repos in {n} sectors · {m} not sorted yet": "{n} 个板块共 {repos} 个仓库 · {m} 个尚未分类",
   "{repos} repos in {n} sectors": "{n} 个板块共 {repos} 个仓库",
-  "Sector heat · {SECTOR_COUNT} sectors": "板块热度 · {SECTOR_COUNT} 个板块"
+  "Sector heat · {SECTOR_COUNT} sectors": "板块热度 · {SECTOR_COUNT} 个板块",
+  "All rooms": "全部房间",
+  "Sector rooms": "领域房间",
+  "Repo threads": "仓库讨论",
+  "Posts · 24h": "帖子 · 24小时",
+  "People posting · 24h": "发帖人数 · 24小时",
+  "Active rooms · 24h": "活跃房间 · 24小时",
+  "Sector rooms · plus one per repo": "领域房间 · 另加每个仓库一间",
+  "No repo threads yet. Open any dossier and scroll to its discussion to start one.": "还没有仓库讨论。打开任意档案并滚动到讨论区即可开始。",
+  "No posts here yet. Pick a sector room and be the first blip.": "这里还没有帖子。选一个领域房间，成为第一个发言的人。",
+  "{n} call logged": "已记录 {n} 次 Call",
+  "{n} calls logged": "已记录 {n} 次 Call"
 }

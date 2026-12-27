@@ -32,7 +32,7 @@ export const getRecentScans = createServerFn({ method: "GET" })
     const { data, count } = await publicDb()
       .from("pq_scans")
       .select(
-        "full_name, score, scanned_at, pqc:result->pqc, families:result->families, crypto:result->deps->crypto",
+        "full_name, score, scanned_at, pqc:result->pqc, families:result->families, crypto:result->deps->crypto, codeSearched:result->codeSearched",
         { count: "exact" },
       )
       .order("scanned_at", { ascending: false })
@@ -43,9 +43,15 @@ export const getRecentScans = createServerFn({ method: "GET" })
         full_name: s.full_name,
         scanned_at: s.scanned_at,
         score: storedScore(
-          { families: s.families, pqc: s.pqc, deps: { crypto: s.crypto } },
+          {
+            families: s.families,
+            pqc: s.pqc,
+            deps: { crypto: s.crypto ?? [] },
+            codeSearched: s.codeSearched,
+          },
           s.score,
         ),
+        codeSearched: s.codeSearched !== false,
       })),
     };
   });
