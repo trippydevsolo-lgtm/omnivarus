@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 // otherwise shared links would all repeat the homepage's title and description.
 const dir = join(__dirname, "..", "routes");
 const pages = readdirSync(dir).filter(
-  (f) => f.endsWith(".tsx") && f !== "__root.tsx" && !/^(api|feeds|sitemap|admin)/.test(f),
+  (f) => f.endsWith(".tsx") && f !== "__root.tsx" && !/^(api|feeds|sitemaps?|admin)/.test(f),
 );
 
 describe("link previews", () => {

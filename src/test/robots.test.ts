@@ -42,4 +42,12 @@ describe("robots.txt", () => {
     expect(allowed("/api/public/og/call/1")).toBe(true);
     expect(allowed("/api/public/badge/a/b")).toBe(true);
   });
+  it("points crawlers at the sitemap index", () => {
+    expect(readFileSync("public/robots.txt", "utf8")).toMatch(
+      /^Sitemap: https:\/\/omnivarus\.dev\/sitemap\.xml$/m,
+    );
+    expect(allowed("/sitemap.xml")).toBe(true);
+    expect(allowed("/sitemaps/pages.xml")).toBe(true);
+    expect(allowed("/sitemaps/repos/1.xml")).toBe(true);
+  });
 });

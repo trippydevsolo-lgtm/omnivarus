@@ -1164,7 +1164,7 @@ const SECTIONS: {
         "Two RSS feeds follow Omnivarus without an account: the changelog (/feeds/changelog.xml) and calls (/feeds/calls.xml). The calls feed lists the 50 newest calls with their 7-day and 30-day results once they are in, and leaves out repos flagged since their call.",
       ),
       msg(
-        "The sitemap (/sitemap.xml) lists public pages, sectors and up to 2,000 tracked repos by momentum, without flagged or likely adult-content repos. Sign-in, profile, watchlist and admin pages are left out.",
+        "The sitemap (/sitemap.xml) is an index. It points at /sitemaps/pages.xml for public pages, sectors and Call receipts, and at /sitemaps/repos/1.xml onward for tracked repos, 1,000 per file, without flagged or likely adult-content repos. Sign-in, profile, watchlist and admin pages are left out.",
       ),
       msg(
         "Omnivarus can be installed as an app from your browser menu (Install app, or Add to Home Screen on iPhone). The app stores no repository data offline: without a connection it shows an offline page, and every number loads live when you are back.",
