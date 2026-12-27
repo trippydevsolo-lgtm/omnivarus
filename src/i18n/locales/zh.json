@@ -3590,5 +3590,20 @@
   "The Early Signal chapter now lists the latest three Calls with their numbers, dates, stars at call and 7-day outcomes, hits and misses alike, and the hit rate sits only there. The hero keeps a Track record link. The Dossier chapter adds Is it safe? for a third radar repo, using stored list-row fields only: the malware-guard flag, license and last push, plus Not checked where details were not loaded. Scorecard and the star check stay off this list because they are not stored. A clean result is not a guarantee. Display only: no score, label, flag or Call changes.": "Early Signal 章节现在列出最近三次 Calls，包括编号、日期、作出 Call 时的 star 数和 7 天结果，命中与未命中同等展示，命中率只出现在这里。主视觉保留 Track record 链接。Dossier 章节为雷达上的第三个仓库增加“它安全吗？”，只使用已加载的列表字段：恶意软件防护标记、许可证和最近一次推送；详情未加载时显示未检查。Scorecard 和 Star 检查不会出现在这份清单中，因为它们不会被存储。干净的结果不是保证。仅展示：不改变分数、标签、标记或 Call。",
   "A stored flag means look closer.": "已存储的标记表示需要再仔细看。",
   "No stored flag. A clean result is not a guarantee.": "没有已存储的标记。干净的结果不是保证。",
-  "{days} days since last push": "距上次推送 {days} 天"
+  "{days} days since last push": "距上次推送 {days} 天",
+  "Public tools": "公开工具",
+  "Home page: public tools, clearer claims and two FAQ answers": "主页:公开工具,更清晰的主张和两个FAQ解答",
+  "Movers": "上升项目",
+  "Public API": "公开 API",
+  "RSS feeds": "RSS 订阅",
+  "How do you handle fake stars and malware lures?": "如何处理虚假星标和恶意软件诱饵？",
+  "The malware guard and lure checks hide matching repos from lists. They stay stored, not deleted, and a flagged dossier still opens with a warning. The star check samples recent stargazer activity and counts new or empty accounts. These are signals: they can miss things, and they are not an audit. See the <0>malware guard</0> and <1>star check</1> notes in Docs.": "malware guard 和诱饵检查会把匹配的仓库从列表中隐藏。它们仍被保存，不会删除，被标记的档案仍会打开并显示警告。star check 会抽样最近的标星活动，并统计新建或空白账户。这些是信号：可能漏检，也不是审计。详见 Docs 中的 <0>malware guard</0> 和 <1>star check</1>。",
+  "Is this investment or financial advice?": "这是投资或财务建议吗？",
+  "No. Omnivarus rates public code projects, not tokens or companies. <0>Read the disclaimer</0>.": "不是。Omnivarus 评估的是公开代码项目，不是代币或公司。<0>阅读免责声明</0>。",
+  "A ranked radar and a filterable screener show which projects are growing, measured hourly from stars, forks and commits, by sector, language or license.": "排名的 Radar 和支持筛选的 Screener 可按领域、语言或许可证展示正在增长的项目；增长每小时根据星标、复刻和提交测量。",
+  "Every project has a dossier: star history, whether commits and forks back the stars up, who maintains it and its license. Each dossier runs a malware guard and basic safety checks: signals, not an audit. Compare up to four side by side.": "每个项目都有一份档案：Star 历史、是否有提交和 Fork 支撑、维护者背景及许可证。每份档案都会运行 malware guard 和基础安全检查：这些是信号，不是审计。最多可横向对比四个项目。",
+  "Omnivarus is a free website that watches public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, not just already popular. It is made for developers and writers who want to know what is rising while it is still small.": "Omnivarus 是一个免费网站，在 GitHub 的 {SECTOR_COUNT} 个领域中关注公开代码项目（仓库）。它每小时记录星标、复刻和提交，从而显示哪些项目正在真正加速，而不只是已经热门。它面向希望在项目还小时就了解正在上升内容的开发者和写作者。",
+  "Signals are not advice and scans are not security audits.": "信号不是建议,扫描也不是安全审计。",
+  "Measured signals, honest history, no hype.": "测得的信号，如实的历史，没有炒作。",
+  "The home page lists public tools, clearer growth wording and two new FAQ answers. Display only: no score, label, flag or Call changes.": "主页列出公共工具,更清晰的成长措辞和两个新的FAQ答案. 显示仅:没有分已于,标签,旗帜或Call更改."
 }

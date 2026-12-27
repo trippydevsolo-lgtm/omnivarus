@@ -17,5 +17,16 @@
   "No repo threads yet. Open any dossier and scroll to its discussion to start one.": "Noch keine Repo-Threads. Öffne ein Dossier und geh zur Diskussion, um einen zu starten.",
   "No posts here yet. Pick a sector room and be the first blip.": "Noch keine Beiträge hier. Wähle einen Sektorraum und sei der Erste.",
   "{n} call logged": "{n} Call erfasst",
-  "{n} calls logged": "{n} Calls erfasst"
+  "{n} calls logged": "{n} Calls erfasst",
+  "RSS feeds": "RSS-Feeds",
+  "Movers": "Aufsteiger",
+  "Public API": "Öffentliche API",
+  "A ranked radar and a filterable screener show which projects are growing, measured hourly from stars, forks and commits, by sector, language or license.": "Ein Radar mit Rangliste und ein filterbarer Screener zeigen, welche Projekte wachsen – stündlich gemessen an Stars, Forks und Commits, nach Sektor, Sprache oder Lizenz.",
+  "Every project has a dossier: star history, whether commits and forks back the stars up, who maintains it and its license. Each dossier runs a malware guard and basic safety checks: signals, not an audit. Compare up to four side by side.": "Jedes Projekt hat ein Dossier: Star-Historie, ob Commits und Forks zu den Stars passen, wer es verwaltet und welche Lizenz gilt. Jedes Dossier führt einen Malware guard und grundlegende Sicherheitschecks aus: Signale, kein Audit. Vergleiche bis zu vier Repos direkt.",
+  "Omnivarus is a free website that watches public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, not just already popular. It is made for developers and writers who want to know what is rising while it is still small.": "Omnivarus ist eine kostenlose Website, die öffentliche Code-Projekte (Repositories) auf GitHub in {SECTOR_COUNT} Sektoren beobachtet. Jede Stunde speichert sie Sterne, Forks und Commits, damit sichtbar wird, welche Projekte wirklich beschleunigen, nicht nur die schon bekannten. Sie ist für Entwickler und Schreibende gedacht, die wissen wollen, was steigt, solange es noch klein ist.",
+  "Measured signals, honest history, no hype.": "Gemessene Signale, ehrliche Historie, kein Hype.",
+  "How do you handle fake stars and malware lures?": "Wie geht ihr mit Fake-Stars und Malware-Ködern um?",
+  "The malware guard and lure checks hide matching repos from lists. They stay stored, not deleted, and a flagged dossier still opens with a warning. The star check samples recent stargazer activity and counts new or empty accounts. These are signals: they can miss things, and they are not an audit. See the <0>malware guard</0> and <1>star check</1> notes in Docs.": "Der Malware guard und die Köder-Checks blenden passende Repos aus den Listen aus. Sie bleiben gespeichert, nicht gelöscht, und ein markiertes Dossier öffnet sich weiter mit einer Warnung. Der Star check stichprobt aktuelle Stargazer-Aktivität und zählt neue oder leere Konten. Das sind Signale: sie können etwas übersehen und sind kein Audit. Siehe die Hinweise zu <0>malware guard</0> und <1>star check</1> in Docs.",
+  "Is this investment or financial advice?": "Ist das Anlage- oder Finanzberatung?",
+  "No. Omnivarus rates public code projects, not tokens or companies. <0>Read the disclaimer</0>.": "Nein. Omnivarus bewertet öffentliche Code-Projekte, keine Token und keine Firmen. <0>Hinweis lesen</0>."
 }

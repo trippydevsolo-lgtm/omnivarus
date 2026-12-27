@@ -3590,5 +3590,20 @@
   "The Early Signal chapter now lists the latest three Calls with their numbers, dates, stars at call and 7-day outcomes, hits and misses alike, and the hit rate sits only there. The hero keeps a Track record link. The Dossier chapter adds Is it safe? for a third radar repo, using stored list-row fields only: the malware-guard flag, license and last push, plus Not checked where details were not loaded. Scorecard and the star check stay off this list because they are not stored. A clean result is not a guarantee. Display only: no score, label, flag or Call changes.": "Early Signal の章に、最新3件の Calls を番号、日付、Call 時点のスター数、7日後の結果とともに表示します。ヒットもミスも同じ重みで示し、ヒット率はここにだけ出します。ヒーローには実績記録へのリンクを残します。Dossier の章には、レーダー上の3つ目のリポジトリ向けに「安全ですか？」を追加します。使うのは読み込み済みの一覧項目だけです。マルウェアガードのフラグ、ライセンス、最終プッシュ、詳細が未読込なら未確認です。Scorecard とスター確認は保存されないため、この一覧には出しません。問題が見つからないことは保証ではありません。表示のみで、スコア、ラベル、フラグ、Call は変わりません。",
   "A stored flag means look closer.": "保存されたフラグは、詳しく見る合図です。",
   "No stored flag. A clean result is not a guarantee.": "保存されたフラグはありません。問題が見つからないことは保証ではありません。",
-  "{days} days since last push": "最終プッシュから {days} 日"
+  "{days} days since last push": "最終プッシュから {days} 日",
+  "Public tools": "公開ツール",
+  "Home page: public tools, clearer claims and two FAQ answers": "ホーム ページ: 公開ツール, 明確な主張と2つのFAQ回答",
+  "Movers": "上昇中",
+  "Public API": "公開 API",
+  "RSS feeds": "RSSフィード",
+  "How do you handle fake stars and malware lures?": "偽スターやマルウェアの誘導にはどう対応していますか？",
+  "The malware guard and lure checks hide matching repos from lists. They stay stored, not deleted, and a flagged dossier still opens with a warning. The star check samples recent stargazer activity and counts new or empty accounts. These are signals: they can miss things, and they are not an audit. See the <0>malware guard</0> and <1>star check</1> notes in Docs.": "malware guard と誘導チェックは、該当するリポジトリを一覧から隠します。削除はせず保存したままにし、フラグ付きのドキュメントは警告付きで開けます。star check は最近のスター活動を抜き取り、新しいアカウントや空のアカウントを数えます。これらはシグナルであり、見逃すこともあり、監査ではありません。Docs の <0>malware guard</0> と <1>star check</1> を参照してください。",
+  "Is this investment or financial advice?": "これは投資や金融の助言ですか？",
+  "No. Omnivarus rates public code projects, not tokens or companies. <0>Read the disclaimer</0>.": "いいえ。Omnivarus が評価するのは公開コードプロジェクトであり、トークンや企業ではありません。<0>免責事項を読む</0>。",
+  "A ranked radar and a filterable screener show which projects are growing, measured hourly from stars, forks and commits, by sector, language or license.": "ランキング形式の Radar とフィルタ可能な Screener で、分野、言語、ライセンス別に伸びているプロジェクトを確認できます。成長はスター、フォーク、コミットから毎時計測します。",
+  "Every project has a dossier: star history, whether commits and forks back the stars up, who maintains it and its license. Each dossier runs a malware guard and basic safety checks: signals, not an audit. Compare up to four side by side.": "すべてのプロジェクトにドキュメントを用意：スター履歴、コミットやフォークの整合性、メンテナー情報、ライセンス。各ドキュメントは malware guard と基本的な安全チェックを実行します。これはシグナルであり、監査ではありません。最大4つを並べて比較できます。",
+  "Omnivarus is a free website that watches public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, not just already popular. It is made for developers and writers who want to know what is rising while it is still small.": "Omnivarus は、GitHub 上の公開コードプロジェクト（リポジトリ）を {SECTOR_COUNT} のセクターにわたって見守る無料サイトです。毎時スター、フォーク、コミットを記録し、すでに人気のプロジェクトだけでなく、本当に加速しているプロジェクトを示します。まだ小さいうちに何が伸びているかを知りたい開発者と書き手向けです。",
+  "Signals are not advice and scans are not security audits.": "シグナルはアドバイスではなく、スキャンはセキュリティ監査ではありません。",
+  "Measured signals, honest history, no hype.": "計測されたシグナル、偽りのない履歴、誇張なし。",
+  "The home page lists public tools, clearer growth wording and two new FAQ answers. Display only: no score, label, flag or Call changes.": "このページでは、公開ツール、より明確に成長する言葉遣いと2つの新しいFAQの回答をリストしています。 表示のみ:スコア、ラベル、フラグ、またはCallの変更はありません。"
 }
