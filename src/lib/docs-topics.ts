@@ -72,7 +72,9 @@ export const DOCS_TOPICS: { slug: DocsTopic; title: string; text: string; ids: s
   {
     slug: "pages",
     title: msg("Pages and tools"),
-    text: msg("Compare, Builders, Community, Roadmap, Status, Watchlist, feeds and translation."),
+    text: msg(
+      "Compare, Builders, Community, Roadmap, Status, recovery, Watchlist, feeds and translation.",
+    ),
     ids: [
       "compare",
       "compare-tray",
@@ -81,6 +83,7 @@ export const DOCS_TOPICS: { slug: DocsTopic; title: string; text: string; ids: s
       "community",
       "roadmap",
       "status",
+      "when-something-fails",
       "watchlist-export",
       "watchlist-changes",
       "shortcuts",

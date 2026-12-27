@@ -560,6 +560,9 @@ const SECTIONS: {
       msg(
         "Reports are capped at ten a minute per page or server, and the same error is sent once. Errors caused by browser extensions or cancelled requests are ignored. Sentry also loads omnivarus.dev every five minutes and alerts us if it fails twice in a row. Nothing here changes a score, a reading or a call.",
       ),
+      msg(
+        "The hourly jobs also send Sentry one cron check-in, monitor hourly-jobs, from the malware-guard tick at minute 20 of each hour. The check-in holds the job status only: no visitor data. Two missed or failed hours in a row raise an alarm; one later success clears it. A check-in that cannot be sent never stops the tick.",
+      ),
     ],
   },
   {
@@ -1081,6 +1084,27 @@ const SECTIONS: {
       ),
       msg(
         "The daily bars cover the last 90 UTC days. A grey bar means no data: the check didn't exist yet or Sentry had nothing for that day. We never paint a day green we didn't measure. Answer time is how long the home page took to answer Sentry's checks from US regions over the last 24 hours, middle and slowest 5%; failed checks are left out. There is no incident history yet: that needs a place to store write-ups, which isn't built.",
+      ),
+    ],
+  },
+  {
+    id: "when-something-fails",
+    title: msg("When something fails"),
+    body: [
+      msg(
+        "Three signals tell us something is wrong. Sentry raises an alarm on the hourly-jobs cron monitor when the malware-guard tick misses or fails twice in a row. The GitHub Actions smoke check loads the home page, Calls, Status, the sitemap and one public dossier every 30 minutes and emails the repository owner if a page is down or missing its usual text. The Status page (/status) shows whether the site is up and when the hourly star readings, Q-Day scans and the daily Calls fingerprint last ran.",
+      ),
+      msg(
+        "Hourly jobs stopped. Open /status and read Parts of Omnivarus: readings older than usual, or Stopped, means the hourly schedule is behind. Check the Sentry hourly-jobs monitor and the latest tick errors. The readings still run in eight parts a few minutes apart, the guard has its own tick, and Early Signal still runs first on its tick. A visitor's tab only starts a fallback reading when data is over 75 minutes old. After the schedule is running again, wait for the next hour and confirm /status shows a fresh reading. Do not change scores, labels or flags to catch up.",
+      ),
+      msg(
+        "Ledger fingerprint missed. The daily Calls fingerprint still publishes from the 01:00 UTC Workflow. If that run is skipped, the hourly backup on the malware-guard tick publishes the missing day from 02:00 UTC onward, and the next hour retries on its own. Check /calls/record and /status for today's fingerprint. If both the Workflow and the hourly backup missed, wait for the next guard tick after 02:00 UTC, or publish from the same repeat-safe job. Earlier daily files are never edited.",
+      ),
+      msg(
+        "Bad deploy. If a publish broke the site, roll back in Lovable with version history to the last good publish, or revert the pull request on GitHub and publish that revert. Confirm with the smoke check pages and /status. Rolling back the site does not rewrite stored readings, Calls or fingerprints.",
+      ),
+      msg(
+        "Lost site data. Once a week a GitHub Actions export saves the public Calls list and the published ledger fingerprints as a JSON artifact kept for 90 days. That export covers public Calls and ledger fingerprint data only. It is not a full database backup: star readings, snapshots, scans, watchlists, accounts and discussion posts are not in it. The daily fingerprint files on the calls-ledger branch stay the public Calls record. Restoring anything beyond that public Calls data needs the database host's own backups, which this export does not replace.",
       ),
     ],
   },

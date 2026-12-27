@@ -127,6 +127,53 @@ export function buildEvent(error: unknown, ctx: ReportContext) {
   };
 }
 
+export type CheckInStatus = "in_progress" | "ok" | "error";
+
+export type MonitorConfig = {
+  schedule: { type: "crontab"; value: string };
+  checkin_margin: number;
+  max_runtime: number;
+  timezone: string;
+  failure_issue_threshold: number;
+  recovery_threshold: number;
+};
+
+export type CheckIn = {
+  check_in_id: string;
+  monitor_slug: string;
+  status: CheckInStatus;
+  duration?: number;
+  environment?: string;
+  monitor_config?: MonitorConfig;
+};
+
+/** A 32-character hex id, the same shape Sentry uses for check-in ids. */
+export function newCheckInId(): string {
+  return hex(16);
+}
+
+/**
+ * Sends one cron check-in envelope. Never throws; a network or Sentry failure returns undefined
+ * so a scheduled tick can keep running. Check-ins carry no visitor data.
+ */
+export function captureCheckIn(checkIn: CheckIn): Promise<unknown> | undefined {
+  try {
+    const event_id = hex(16);
+    const body = `${JSON.stringify({ event_id, sent_at: new Date().toISOString() })}\n${JSON.stringify({ type: "check_in" })}\n${JSON.stringify(checkIn)}\n`;
+    const p = fetch(ENDPOINT, {
+      method: "POST",
+      body,
+      headers: { "content-type": "text/plain;charset=UTF-8" },
+      credentials: "omit",
+    } as RequestInit).catch(() => undefined);
+    pending.add(p);
+    void p.finally(() => pending.delete(p));
+    return p;
+  } catch {
+    return undefined;
+  }
+}
+
 /** Sends one error report. Never throws; returns the send so a server can keep the request alive for it. */
 export function reportError(error: unknown, ctx: ReportContext): Promise<unknown> | undefined {
   try {

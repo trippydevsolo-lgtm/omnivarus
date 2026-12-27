@@ -1,0 +1,73 @@
+name: Smoke
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: smoke
+  cancel-in-progress: true
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check public pages
+        run: |
+          set -euo pipefail
+          fail=0
+          check() {
+            local url="$1"
+            local marker="$2"
+            local body status
+            body="$(mktemp)"
+            status="$(curl -sS -L -A "OmnivarusSmoke/1.0" \
+              --connect-timeout 10 --max-time 25 --retry 2 --retry-delay 2 --retry-all-errors \
+              -o "$body" -w "%{http_code}" "$url" || true)"
+            if [ "$status" != "200" ]; then
+              echo "FAIL $url status=$status"
+              fail=1
+              rm -f "$body"
+              return
+            fi
+            if ! grep -Fq -- "$marker" "$body"; then
+              echo "FAIL $url missing marker: $marker"
+              fail=1
+              rm -f "$body"
+              return
+            fi
+            echo "OK $url"
+            rm -f "$body"
+          }
+          sitemap() {
+            local url="https://omnivarus.dev/sitemap.xml"
+            local body status
+            body="$(mktemp)"
+            status="$(curl -sS -L -A "OmnivarusSmoke/1.0" \
+              --connect-timeout 10 --max-time 25 --retry 2 --retry-delay 2 --retry-all-errors \
+              -o "$body" -w "%{http_code}" "$url" || true)"
+            if [ "$status" != "200" ]; then
+              echo "FAIL $url status=$status"
+              fail=1
+              rm -f "$body"
+              return
+            fi
+            if grep -Fq -- "<urlset" "$body" || grep -Fq -- "<sitemapindex" "$body" || grep -Fq -- "sitemaps.org/schemas/sitemap" "$body"; then
+              echo "OK $url"
+            else
+              echo "FAIL $url missing sitemap marker"
+              fail=1
+            fi
+            rm -f "$body"
+          }
+          check "https://omnivarus.dev/" "intelligence behind"
+          check "https://omnivarus.dev/calls" "Called it"
+          check "https://omnivarus.dev/status" "Parts of Omnivarus"
+          sitemap
+          check "https://omnivarus.dev/repo/trippydevsolo-lgtm/omnivarus" "trippydevsolo-lgtm/omnivarus"
+          exit "$fail"
