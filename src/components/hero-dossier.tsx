@@ -12,7 +12,15 @@ import { classifySignal, formatCompact, timeAgo } from "@/lib/signals";
 
 import { useI18n, useT, useTimeAgo, useNum } from "@/i18n";
 /** The home hero's right column: a live mini-dossier of the loudest blip, with real actions. */
-export function HeroDossier({ repo }: { repo: RepoRow }) {
+export function HeroDossier({
+  repo,
+  variant = "hero",
+  nameId = "hero-dossier-name",
+}: {
+  repo: RepoRow;
+  variant?: "hero" | "chapter";
+  nameId?: string;
+}) {
   const num = useNum();
   const ago = useTimeAgo();
   const tr = useT();
@@ -43,7 +51,7 @@ export function HeroDossier({ repo }: { repo: RepoRow }) {
 
   return (
     <article
-      aria-labelledby="hero-dossier-name"
+      aria-labelledby={nameId}
       className={`hero-dossier relative min-w-0 border bg-background/95 backdrop-blur-md ${hot ? "border-hot glow-hot" : "border-signal glow-signal"}`}
     >
       <header className="flex items-center justify-between gap-3 border-b border-border px-5 py-3">
@@ -52,7 +60,7 @@ export function HeroDossier({ repo }: { repo: RepoRow }) {
             className={`blip-pulse size-1.5 rounded-full ${hot ? "bg-hot" : "bg-signal"}`}
             aria-hidden="true"
           />
-          {tr("Loudest blip right now")}
+          {variant === "chapter" ? tr("Live dossier") : tr("Loudest blip right now")}
         </span>
         <span className="label-mono text-muted-foreground" suppressHydrationWarning>
           {now ? tr("Read {now}", { now: ago(repo.fetched_at, now) }) : tr("Live")}
@@ -61,7 +69,7 @@ export function HeroDossier({ repo }: { repo: RepoRow }) {
 
       <div className="px-5 pb-5 pt-4 sm:px-6">
         <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
-          <h2 id="hero-dossier-name" className="min-w-0 font-mono text-lg sm:text-xl">
+          <h2 id={nameId} className="min-w-0 font-mono text-lg sm:text-xl">
             <span className="text-muted-foreground">{repo.owner}/</span>
             <span className="break-all font-bold">{repo.name}</span>
           </h2>
@@ -119,7 +127,9 @@ export function HeroDossier({ repo }: { repo: RepoRow }) {
           </p>
         )}
 
-        <p className="label-mono mt-5 text-muted-foreground">{tr("Why it's on top")}</p>
+        <p className="label-mono mt-5 text-muted-foreground">
+          {variant === "chapter" ? tr("Why it stands out") : tr("Why it's on top")}
+        </p>
         <ul className="mt-2 space-y-1.5 text-sm">
           {reasons.map((r) => (
             <li key={r} className="flex gap-2" suppressHydrationWarning>

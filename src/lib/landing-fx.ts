@@ -2,6 +2,8 @@ import type { CSSProperties } from "react";
 
 // Landing page chapters and the small maths behind its reveal effects. Pure, so it is tested.
 
+import { earlyView } from "@/lib/early";
+
 export const CHAPTERS = [
   { id: "what", label: "What it is" },
   { id: "radar", label: "Live radar" },
@@ -55,3 +57,24 @@ export function chapter(id: ChapterId, reveal: RevealKind = "rise") {
 
 /** Stagger index for children of a reveal (read by styles.css as --i). */
 export const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
+
+type EarlyRanked = {
+  early_score: number | null;
+  early_prev: number | null;
+  early_days: number;
+  early_conf: number | null;
+  momentum: number;
+};
+
+/**
+ * Home "Top 5 right now": rank the already-loaded radar rows by Early Signal.
+ * Only a score `earlyView` would show counts; warming-up and thin scores sit after ready ones.
+ * Ties keep the louder momentum. Display order only: stored scores are unchanged.
+ */
+export function rankByEarlySignal<T extends EarlyRanked>(repos: T[], n = 5): T[] {
+  const shown = (r: T) => {
+    const view = earlyView(r);
+    return view.state === "ready" ? view.score : -1;
+  };
+  return [...repos].sort((a, b) => shown(b) - shown(a) || b.momentum - a.momentum).slice(0, n);
+}
