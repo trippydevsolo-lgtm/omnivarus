@@ -177,14 +177,21 @@ describe("hourly enrich timeout", () => {
     vi.stubGlobal(
       "fetch",
       vi.fn(async (input: RequestInfo | URL) => {
-        const url = String(input);
-        if (url.includes("hn.algolia.com")) {
-          if (url.includes("hang%2Fslow") || url.includes("hang/slow")) {
+        const href = String(input);
+        let parsed: URL;
+        try {
+          parsed = new URL(href);
+        } catch {
+          throw new Error(`unexpected fetch ${href}`);
+        }
+        if (parsed.hostname === "hn.algolia.com") {
+          const query = parsed.searchParams.get("query") ?? "";
+          if (query.includes("hang/slow")) {
             return await new Promise(() => undefined);
           }
           return { ok: true, json: async () => ({ hits: [] }) };
         }
-        throw new Error(`unexpected fetch ${url}`);
+        throw new Error(`unexpected fetch ${href}`);
       }),
     );
     vi.spyOn(console, "log").mockImplementation(() => undefined);
