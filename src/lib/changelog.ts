@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-27",
+    title: msg("Hourly evidence step starts all four repos at once"),
+    body: msg(
+      "After the four-second deadline went live, the hourly outside-evidence step saved 0 and then 2 of its 4 repos. It ran them two at a time, and one repo takes about two seconds, so the second pair had no time left to start. All four repos now start together, each still with up to three seconds inside the same four-second deadline. How repos are picked, scored and flagged is unchanged.",
+    ),
+  },
+  {
+    date: "2026-12-27",
     title: msg("Hourly evidence step stops at four seconds"),
     body: msg(
       "The hourly outside-evidence step looks at four repos. A slow lookup late in the run could still hold the step past the host time limit, so some repos were stamped and the step never recorded that it was done. The whole step now has a four-second deadline. Each repo waits the shorter of three seconds and the time left, and no new repo starts with under one second left. A skipped or stopped repo is left for the next hour, and the step records that it is done. How repos are picked, scored and flagged is unchanged.",

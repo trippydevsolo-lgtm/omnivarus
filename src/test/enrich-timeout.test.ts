@@ -278,7 +278,7 @@ describe("hourly enrich timeout", () => {
 
   it("cuts off a hanging repo at the per-repo limit and still finishes the rest", async () => {
     expect(ENRICH_LIMIT).toBe(4);
-    expect(ENRICH_WIDTH).toBe(2);
+    expect(ENRICH_WIDTH).toBe(4);
     const { enrich } = await import("@/lib/early.server");
     const pending = enrich();
     await vi.advanceTimersByTimeAsync(ENRICH_REPO_MS);
@@ -298,18 +298,38 @@ describe("hourly enrich timeout", () => {
     expect(sentry.reportError).not.toHaveBeenCalled();
   });
 
-  it("still starts the second pair after a 3 s first wave, with 1 s left on the deadline", async () => {
-    expect(ENRICH_DEADLINE_MS).toBe(4000);
-    expect(ENRICH_REPO_MS).toBe(3000);
-    expect(ENRICH_MIN_REMAINING_MS).toBe(1000);
+  it("starts all four repos at once", async () => {
+    expect(ENRICH_WIDTH).toBe(ENRICH_LIMIT);
     const { enrich } = await import("@/lib/early.server");
+    const started = Date.now();
     const pending = enrich();
     await vi.advanceTimersByTimeAsync(ENRICH_REPO_MS);
     expect(await pending).toBe(3);
-    expect(state.updated.map((u) => u.id).sort((a, b) => a - b)).toEqual([2, 3, 4]);
-    expect(state.started.map((s) => s.name)).toEqual(
-      expect.arrayContaining(["hang/slow", "ok/alpha", "ok/beta", "ok/gamma"]),
-    );
+    expect(state.started.map((s) => s.name).sort()).toEqual([
+      "hang/slow",
+      "ok/alpha",
+      "ok/beta",
+      "ok/gamma",
+    ]);
+    expect(state.started.every((s) => s.at === started)).toBe(true);
+  });
+
+  it("saves all four when the pick takes 1 s and each repo takes 2.5 s (27 Dec 17:25 run)", async () => {
+    // With two at a time, the second pair could not start (0.5 s left), so only 2 of 4 were saved.
+    state.hangNames = [];
+    state.queryDelayMs = 1000;
+    state.delayMs = 2500;
+    state.delayNames = [];
+    const { enrich } = await import("@/lib/early.server");
+    const started = Date.now();
+    const pending = enrich();
+    await vi.advanceTimersByTimeAsync(3500);
+    expect(await pending).toBe(4);
+    expect(Date.now() - started).toBeLessThanOrEqual(ENRICH_DEADLINE_MS);
+    expect(state.updated.map((u) => u.id).sort((x, y) => x - y)).toEqual([1, 2, 3, 4]);
+    expect(state.claims).toContain("enrich:done");
+    expect(console.log).toHaveBeenCalledWith("[job] enrich done: 4 of 4, skipped 0");
+    expect(sentry.reportError).not.toHaveBeenCalled();
   });
 
   it("reports once to Sentry when every picked repo times out, and still writes enrich:done", async () => {
@@ -332,16 +352,16 @@ describe("hourly enrich timeout", () => {
     );
   });
 
-  it("cuts off a hanging repo late in the run so enrich:done still lands before the deadline", async () => {
+  it("cuts off a hanging repo beside slow ones so enrich:done still lands before the deadline", async () => {
     state.candidates = lateHangCandidates;
     state.delayMs = 2500;
     state.delayNames = ["ok/alpha", "ok/beta"];
     const { enrich } = await import("@/lib/early.server");
     const started = Date.now();
     const pending = enrich();
-    await vi.advanceTimersByTimeAsync(2500);
+    await vi.advanceTimersByTimeAsync(0);
     expect(state.started.map((s) => s.name)).toContain("hang/slow");
-    await vi.advanceTimersByTimeAsync(ENRICH_DEADLINE_MS - 2500);
+    await vi.advanceTimersByTimeAsync(ENRICH_DEADLINE_MS);
     const done = await pending;
 
     expect(done).toBe(3);
@@ -373,9 +393,8 @@ describe("hourly enrich timeout", () => {
     expect(enrichCanStart(ENRICH_MIN_REMAINING_MS)).toBe(true);
     expect(enrichCanStart(ENRICH_MIN_REMAINING_MS - 1)).toBe(false);
 
-    state.candidates = lateHangCandidates;
-    state.delayMs = 2000;
-    state.delayNames = ["ok/alpha", "ok/beta"];
+    // The pick queries take 2 s, so every repo starts with only 2 s left on the deadline.
+    state.queryDelayMs = 2000;
     const { enrich } = await import("@/lib/early.server");
     const started = Date.now();
     const pending = enrich();
