@@ -3591,8 +3591,8 @@
   "A stored flag means look closer.": "저장된 플래그는 더 자세히 보라는 뜻입니다.",
   "No stored flag. A clean result is not a guarantee.": "저장된 플래그가 없습니다. 깨끗한 결과는 보장이 아닙니다.",
   "{days} days since last push": "마지막 푸시 후 {days}일",
-  "Public tools": "공공 도구",
-  "Home page: public tools, clearer claims and two FAQ answers": "홈 페이지: 공공 도구, clearer 주장 및 두 개의 FAQ 답변",
+  "Public tools": "공개 도구",
+  "Home page: public tools, clearer claims and two FAQ answers": "홈 페이지: 공개 도구, 더 명확한 설명, FAQ 답변 두 개",
   "Movers": "상승 항목",
   "Public API": "공개 API",
   "RSS feeds": "RSS 피드",
@@ -3603,7 +3603,7 @@
   "A ranked radar and a filterable screener show which projects are growing, measured hourly from stars, forks and commits, by sector, language or license.": "순위가 매겨진 Radar와 필터링 가능한 Screener가 분야, 언어, 라이선스별로 성장 중인 프로젝트를 보여 줍니다. 성장은 스타, 포크, 커밋을 바탕으로 매시간 측정합니다.",
   "Every project has a dossier: star history, whether commits and forks back the stars up, who maintains it and its license. Each dossier runs a malware guard and basic safety checks: signals, not an audit. Compare up to four side by side.": "모든 프로젝트에는 스타 히스토리, 커밋과 포크의 뒷받침 여부, 메인테이너 정보 및 라이선스가 담긴 상세 정보가 제공됩니다. 각 상세 페이지는 malware guard와 기본 안전 점검을 실행합니다. 이는 신호이며 감사가 아닙니다. 최대 4개를 나란히 비교해 보세요.",
   "Omnivarus is a free website that watches public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, not just already popular. It is made for developers and writers who want to know what is rising while it is still small.": "Omnivarus는 GitHub의 공개 코드 프로젝트(저장소)를 {SECTOR_COUNT}개 섹터에서 지켜보는 무료 웹사이트입니다. 매시간 스타, 포크, 커밋을 기록해 이미 유명한 프로젝트만이 아니라 실제로 빨라지는 프로젝트를 보여 줍니다. 아직 작을 때 무엇이 오르는지 알고 싶은 개발자와 필자를 위한 사이트입니다.",
-  "Signals are not advice and scans are not security audits.": "신호는 통보 및 검사는 안전 감사가 아닙니다.",
+  "Signals are not advice and scans are not security audits.": "신호는 조언이 아니며, 스캔은 보안 감사가 아닙니다.",
   "Measured signals, honest history, no hype.": "측정된 신호, 정직한 기록, 과장 없음.",
-  "The home page lists public tools, clearer growth wording and two new FAQ answers. Display only: no score, label, flag or Call changes.": "홈 페이지 목록 공개 도구, 명확한 성장 워드 및 두 새로운 FAQ 답변. 디스플레이 만: 점수, 라벨, 플래그 또는 Call 변경."
+  "The home page lists public tools, clearer growth wording and two new FAQ answers. Display only: no score, label, flag or Call changes.": "홈 페이지에 공개 도구, 더 명확한 성장 설명, 새 FAQ 답변 두 개가 추가되었습니다. 표시 변경만 있으며 점수, 라벨, 플래그, Call은 바뀌지 않습니다."
 }

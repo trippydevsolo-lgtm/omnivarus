@@ -29,5 +29,7 @@
   "How do you handle fake stars and malware lures?": "偽スターやマルウェアの誘導にはどう対応していますか？",
   "The malware guard and lure checks hide matching repos from lists. They stay stored, not deleted, and a flagged dossier still opens with a warning. The star check samples recent stargazer activity and counts new or empty accounts. These are signals: they can miss things, and they are not an audit. See the <0>malware guard</0> and <1>star check</1> notes in Docs.": "malware guard と誘導チェックは、該当するリポジトリを一覧から隠します。削除はせず保存したままにし、フラグ付きのドキュメントは警告付きで開けます。star check は最近のスター活動を抜き取り、新しいアカウントや空のアカウントを数えます。これらはシグナルであり、見逃すこともあり、監査ではありません。Docs の <0>malware guard</0> と <1>star check</1> を参照してください。",
   "Is this investment or financial advice?": "これは投資や金融の助言ですか？",
-  "No. Omnivarus rates public code projects, not tokens or companies. <0>Read the disclaimer</0>.": "いいえ。Omnivarus が評価するのは公開コードプロジェクトであり、トークンや企業ではありません。<0>免責事項を読む</0>。"
+  "No. Omnivarus rates public code projects, not tokens or companies. <0>Read the disclaimer</0>.": "いいえ。Omnivarus が評価するのは公開コードプロジェクトであり、トークンや企業ではありません。<0>免責事項を読む</0>。",
+  "Public tools": "公開ツール",
+  "Home page: public tools, clearer claims and two FAQ answers": "ホーム ページ: 公開ツール, 明確な主張と2つのFAQ回答"
 }

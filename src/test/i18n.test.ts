@@ -107,6 +107,16 @@ describe("translation files", () => {
       }
     }
   });
+  it("never leaves Sponsor in a translation and always translates the home disclaimer", () => {
+    const disclaimer = "Signals are not advice and scans are not security audits.";
+    for (const f of files) {
+      const t = JSON.parse(readFileSync(join(DIR, f), "utf8")) as Record<string, string>;
+      expect(t[disclaimer], `${f} missing ${disclaimer}`).toBeTruthy();
+      for (const [k, v] of Object.entries(t)) {
+        expect(v, `${f} ${k}`).not.toMatch(/Sponsor/);
+      }
+    }
+  });
 });
 
 describe("source catalogue", () => {

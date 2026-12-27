@@ -29,5 +29,9 @@
   "How do you handle fake stars and malware lures?": "가짜 스타와 악성코드 미끼는 어떻게 다루나요?",
   "The malware guard and lure checks hide matching repos from lists. They stay stored, not deleted, and a flagged dossier still opens with a warning. The star check samples recent stargazer activity and counts new or empty accounts. These are signals: they can miss things, and they are not an audit. See the <0>malware guard</0> and <1>star check</1> notes in Docs.": "malware guard와 미끼 검사는 해당하는 저장소를 목록에서 숨깁니다. 삭제하지 않고 보관하며, 표시된 상세 페이지는 경고와 함께 열립니다. star check는 최근 스타 활동을 표본으로 보고 새 계정이나 빈 계정을 셉니다. 이는 신호이며 놓칠 수 있고 감사가 아닙니다. Docs의 <0>malware guard</0> 및 <1>star check</1>를 보세요.",
   "Is this investment or financial advice?": "이것은 투자 또는 금융 조언인가요?",
-  "No. Omnivarus rates public code projects, not tokens or companies. <0>Read the disclaimer</0>.": "아니요. Omnivarus는 공개 코드 프로젝트를 평가하며, 토큰이나 회사를 평가하지 않습니다. <0>면책 조항 읽기</0>."
+  "No. Omnivarus rates public code projects, not tokens or companies. <0>Read the disclaimer</0>.": "아니요. Omnivarus는 공개 코드 프로젝트를 평가하며, 토큰이나 회사를 평가하지 않습니다. <0>면책 조항 읽기</0>.",
+  "Signals are not advice and scans are not security audits.": "신호는 조언이 아니며, 스캔은 보안 감사가 아닙니다.",
+  "Home page: public tools, clearer claims and two FAQ answers": "홈 페이지: 공개 도구, 더 명확한 설명, FAQ 답변 두 개",
+  "The home page lists public tools, clearer growth wording and two new FAQ answers. Display only: no score, label, flag or Call changes.": "홈 페이지에 공개 도구, 더 명확한 성장 설명, 새 FAQ 답변 두 개가 추가되었습니다. 표시 변경만 있으며 점수, 라벨, 플래그, Call은 바뀌지 않습니다.",
+  "Public tools": "공개 도구"
 }

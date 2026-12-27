@@ -3592,7 +3592,7 @@
   "No stored flag. A clean result is not a guarantee.": "Nenhuma marca guardada. Um resultado limpo não é uma garantia.",
   "{days} days since last push": "{days} dias desde o último push",
   "Public tools": "Ferramentas públicas",
-  "Home page: public tools, clearer claims and two FAQ answers": "- Home Sponsor: ferramentas públicas, reivindicações mais claras e duas respostas frequentes.",
+  "Home page: public tools, clearer claims and two FAQ answers": "Página inicial: ferramentas públicas, afirmações mais claras e duas respostas de FAQ",
   "Movers": "Altas",
   "Public API": "API pública",
   "RSS feeds": "Feeds RSS",
@@ -3602,7 +3602,7 @@
   "No. Omnivarus rates public code projects, not tokens or companies. <0>Read the disclaimer</0>.": "Não. O Omnivarus avalia projetos de código públicos, não tokens nem empresas. <0>Ler o aviso</0>.",
   "A ranked radar and a filterable screener show which projects are growing, measured hourly from stars, forks and commits, by sector, language or license.": "Um radar ranqueado e um screener com filtros mostram quais projetos estão crescendo, com crescimento medido a cada hora a partir de estrelas, forks e commits, por setor, linguagem ou licença.",
   "Every project has a dossier: star history, whether commits and forks back the stars up, who maintains it and its license. Each dossier runs a malware guard and basic safety checks: signals, not an audit. Compare up to four side by side.": "Cada projeto tem um dossiê: histórico de estrelas, se commits e forks as sustentam, quem mantém e a licença. Cada dossiê executa um malware guard e verificações básicas de segurança: sinais, não uma auditoria. Compare até quatro lado a lado.",
-  "Signals are not advice and scans are not security audits.": "- Não Sponsor. Sinais não são conselhos e varreduras não são auditorias de segurança.",
+  "Signals are not advice and scans are not security audits.": "Sinais não são conselhos e varreduras não são auditorias de segurança.",
   "Measured signals, honest history, no hype.": "Sinais medidos, histórico honesto, sem hype.",
   "Omnivarus is a free website that watches public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, not just already popular. It is made for developers and writers who want to know what is rising while it is still small.": "Omnivarus é um site gratuito que observa projetos de código públicos (repositórios) no GitHub em {SECTOR_COUNT} setores. A cada hora registra stars, forks e commits, para mostrar quais projetos estão realmente acelerando, não só os que já são populares. É feito para desenvolvedores e redatores que querem saber o que está subindo enquanto ainda é pequeno.",
   "The home page lists public tools, clearer growth wording and two new FAQ answers. Display only: no score, label, flag or Call changes.": "A página inicial lista ferramentas públicas, um texto mais claro sobre crescimento e duas novas respostas de FAQ. Só apresentação: nenhuma mudança de pontuação, etiqueta, flag ou Call."

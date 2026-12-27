@@ -29,5 +29,7 @@
   "How do you handle fake stars and malware lures?": "Como vocês lidam com estrelas falsas e iscas de malware?",
   "The malware guard and lure checks hide matching repos from lists. They stay stored, not deleted, and a flagged dossier still opens with a warning. The star check samples recent stargazer activity and counts new or empty accounts. These are signals: they can miss things, and they are not an audit. See the <0>malware guard</0> and <1>star check</1> notes in Docs.": "O malware guard e as checagens de isca ocultam das listas os repositórios correspondentes. Eles continuam armazenados, não são apagados, e um dossiê sinalizado ainda abre com um aviso. O star check amostra a atividade recente de stargazers e conta contas novas ou vazias. São sinais: podem deixar passar casos e não são uma auditoria. Veja as notas de <0>malware guard</0> e <1>star check</1> em Docs.",
   "Is this investment or financial advice?": "Isto é conselho de investimento ou conselho financeiro?",
-  "No. Omnivarus rates public code projects, not tokens or companies. <0>Read the disclaimer</0>.": "Não. O Omnivarus avalia projetos de código públicos, não tokens nem empresas. <0>Ler o aviso</0>."
+  "No. Omnivarus rates public code projects, not tokens or companies. <0>Read the disclaimer</0>.": "Não. O Omnivarus avalia projetos de código públicos, não tokens nem empresas. <0>Ler o aviso</0>.",
+  "Signals are not advice and scans are not security audits.": "Sinais não são conselhos e varreduras não são auditorias de segurança.",
+  "Home page: public tools, clearer claims and two FAQ answers": "Página inicial: ferramentas públicas, afirmações mais claras e duas respostas de FAQ"
 }
