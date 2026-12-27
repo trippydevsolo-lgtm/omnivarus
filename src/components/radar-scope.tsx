@@ -31,7 +31,10 @@ import { msg, useT } from "@/i18n";
 const GROUPS: { label: string; sectors: string[] | null }[] = [
   { label: msg("All"), sectors: null },
   { label: "AI", sectors: ["AI & Agents", "Coding Agents", "LLMs", "Data & Analytics"] },
-  { label: msg("Languages"), sectors: ["Rust", "Go", "Python", "TypeScript", "Systems"] },
+  {
+    label: msg("Languages"),
+    sectors: ["Rust", "Go", "Python", "TypeScript", "Systems", "Formal Methods"],
+  },
   {
     label: msg("Web"),
     sectors: ["Frontend", "Frameworks", "Mobile", "DevTools", "Creative Coding", "GameDev"],

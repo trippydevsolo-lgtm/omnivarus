@@ -18,6 +18,7 @@ export const NEW_PAGES: Record<string, string> = {
 export const NEW_SECTORS: Record<string, string> = {
   "Coding Agents": "2026-12-24",
   Observability: "2026-12-24",
+  "Formal Methods": "2026-12-28",
 };
 
 /** True from the go-live day until NEW_FOR_DAYS whole days after it (UTC). */

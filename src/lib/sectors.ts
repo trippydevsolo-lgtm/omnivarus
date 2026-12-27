@@ -39,6 +39,8 @@ export const SECTORS = [
     name: "Identity & Crypto",
     queries: ["topic:authentication", "topic:cryptography", "topic:secrets-management"],
   },
+  // Proof assistants, verified code and model checkers. Last, so a sector named by another sweep topic wins.
+  { name: "Formal Methods", queries: ["language:Lean", "topic:lean4"] },
 ] as const;
 
 export const SECTOR_NAMES: readonly string[] = SECTORS.map((s) => s.name);
@@ -176,6 +178,23 @@ const TOPIC_ALIASES: Record<string, string> = {
   benchmarks: "Data & Analytics",
   dataset: "Data & Analytics",
   datasets: "Data & Analytics",
+  // Added 28 Dec 2026 with the Formal Methods sector.
+  lean: "Formal Methods",
+  mathlib: "Formal Methods",
+  "formal-verification": "Formal Methods",
+  "formal-methods": "Formal Methods",
+  "theorem-proving": "Formal Methods",
+  "theorem-prover": "Formal Methods",
+  "proof-assistant": "Formal Methods",
+  autoformalization: "Formal Methods",
+  coq: "Formal Methods",
+  rocq: "Formal Methods",
+  isabelle: "Formal Methods",
+  agda: "Formal Methods",
+  dafny: "Formal Methods",
+  "tla-plus": "Formal Methods",
+  tlaplus: "Formal Methods",
+  "model-checking": "Formal Methods",
 };
 
 /** Languages that place a repo when no topic does. Only languages with one clear home; JavaScript, Java and C# stay unplaced. */
@@ -198,6 +217,12 @@ const LANGUAGE_ALIASES: Record<string, string> = {
   "Jupyter Notebook": "Data & Analytics",
   R: "Data & Analytics",
   GDScript: "GameDev",
+  Coq: "Formal Methods",
+  Rocq: "Formal Methods",
+  Isabelle: "Formal Methods",
+  Agda: "Formal Methods",
+  Dafny: "Formal Methods",
+  TLA: "Formal Methods",
 };
 
 /**
@@ -251,7 +276,12 @@ export function topicSector(topics: readonly string[]): string | null {
 }
 
 const CODING_AGENTS = "Coding Agents";
-const CODING_AGENTS_TAKES_FROM: ReadonlySet<string> = new Set(["AI & Agents", "DevTools"]);
+// Formal Methods too: an agent skill tagged formal-verification is still a coding-agent skill.
+const CODING_AGENTS_TAKES_FROM: ReadonlySet<string> = new Set([
+  "AI & Agents",
+  "DevTools",
+  "Formal Methods",
+]);
 
 function broadTopicSector(topics: readonly string[]): string | null {
   const unique = [...new Set(topics)];
@@ -273,7 +303,7 @@ function broadTopicSector(topics: readonly string[]): string | null {
 }
 
 /**
- * Sector for a repo a sweep found. A language sweep (Rust, Go, Python, TypeScript, C) is only where the repo was
+ * Sector for a repo a sweep found. A language sweep (Rust, Go, Python, TypeScript, C, Lean) is only where the repo was
  * found, not what it is: its topics decide first and the language sector is the fallback. Topic sweeps keep their sector.
  */
 export function sweepSector(
