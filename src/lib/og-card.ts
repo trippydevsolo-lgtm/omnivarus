@@ -251,3 +251,102 @@ export function compareCardSvg(c: CompareCard): string {
 ${cols}`;
   return frame(inner, "HEAD-TO-HEAD");
 }
+
+/** A list line on a card: a name on the left and its measured figure on the right. */
+function listRow(y: number, rank: number, name: string, figure: string) {
+  const fig = drawable(figure);
+  const figW = Math.round(width(fig, 30, "stat")) + 8;
+  const label = fitLine(drawable(name), 30, OG_W - 128 - 60 - figW - 24, 20, "body");
+  return `<g transform="translate(64 ${y})">
+  <text x="0" y="0" font-family="JetBrains Mono Medium" font-size="24" fill="${MUTED}">${rank}</text>
+  <text x="52" y="0" font-family="Space Grotesk" font-weight="700" font-size="${label.size}" fill="#ffffff">${esc(label.text)}</text>
+  <text x="${OG_W - 128}" y="0" text-anchor="end" font-family="Space Grotesk" font-weight="700" font-size="30" fill="${GREEN}">${esc(fig)}</text>
+</g>`;
+}
+
+export type BuilderCard = {
+  login: string;
+  /** Listed repos (flagged and adult repos are never counted). */
+  repos: number;
+  stars: string;
+  /** The builder's busiest repo by measured momentum, or null when none is measured yet. */
+  topRepo: string | null;
+  /** Stars gained in 7 days across measured repos, or null when none has a 7-day reading. */
+  gained7: string | null;
+};
+
+/** A Builder profile's link preview: who, how many tracked repos and their measured numbers. */
+export function builderCardSvg(c: BuilderCard): string {
+  const title = fitLine(drawable(c.login).toUpperCase(), 72, OG_W - 128, 36, "display");
+  const titleY = 176 + title.size;
+  const inner = `
+<text x="64" y="${titleY}" font-family="Unbounded ExtraBold" font-size="${title.size}" fill="#ffffff">${esc(title.text)}</text>
+<text x="64" y="${titleY + 56}" font-family="Space Grotesk Medium" font-size="30" fill="#c9ccd1">${esc(c.repos === 0 ? "No listed repositories on the radar yet." : `${c.repos} ${c.repos === 1 ? "repository" : "repositories"} on the radar, measured every hour.`)}</text>
+${stat(64, 420, "Repos tracked", String(c.repos), true)}
+${stat(336, 420, "Total stars", drawable(c.stars))}
+${stat(608, 420, "Stars in 7 days", c.gained7 ? drawable(c.gained7) : "Warming up")}
+${stat(880, 420, "Top repo", c.topRepo ? drawable(c.topRepo) : "Warming up")}`;
+  return frame(inner, "BUILDER");
+}
+
+export type SectorCard = {
+  sector: string;
+  count: number;
+  /** Median momentum, one decimal, or null when no repo in it is measured yet. */
+  median: string | null;
+  /** "12 of 30": repos up in 24 hours out of those with a measured 24-hour reading. */
+  rising: string | null;
+  loudest: string | null;
+};
+
+/** A sector page's link preview: the sector's typical repo, not just its loudest one. */
+export function sectorCardSvg(c: SectorCard): string {
+  const title = fitLine(drawable(c.sector).toUpperCase(), 72, OG_W - 128, 36, "display");
+  const titleY = 176 + title.size;
+  const inner = `
+<text x="64" y="${titleY}" font-family="Unbounded ExtraBold" font-size="${title.size}" fill="#ffffff">${esc(title.text)}</text>
+<text x="64" y="${titleY + 56}" font-family="Space Grotesk Medium" font-size="30" fill="#c9ccd1">What is accelerating in this sector, from hourly readings.</text>
+${stat(64, 420, "Repos tracked", String(c.count), true)}
+${stat(336, 420, "Median momentum", c.median ?? "Warming up")}
+${stat(608, 420, "Up in 24h", c.rising ? drawable(c.rising) : "Warming up")}
+${stat(880, 420, "Loudest", c.loudest ? drawable(c.loudest) : "Warming up")}`;
+  return frame(inner, "SECTOR");
+}
+
+export type SectorsCard = {
+  sectors: number;
+  repos: number;
+  /** Up to three sectors, hottest first, each with its median momentum. */
+  top: { sector: string; median: string }[];
+};
+
+/** The Sectors page's link preview: how many sectors and which three run hottest right now. */
+export function sectorsCardSvg(c: SectorsCard): string {
+  const rows = c.top
+    .slice(0, 3)
+    .map((t, i) => listRow(360 + i * 60, i + 1, t.sector, `${t.median} median`))
+    .join("");
+  const inner = `
+<text x="64" y="232" font-family="Unbounded ExtraBold" font-size="64" fill="#ffffff">SECTORS<tspan fill="${GREEN}">.</tspan></text>
+<text x="64" y="284" font-family="Space Grotesk Medium" font-size="28" fill="#c9ccd1">${esc(`${c.repos.toLocaleString("en-US")} repos in ${c.sectors} sectors, ranked by their typical repo.`)}</text>
+${rows || `<text x="64" y="360" font-family="Space Grotesk Medium" font-size="30" fill="${MUTED}">Warming up</text>`}`;
+  return frame(inner, "WHERE IT MOVES");
+}
+
+export type MoversCard = {
+  /** Up to four repos, most stars gained first, each with its measured 7-day gain ("+1.2k"). */
+  top: { fullName: string; gained: string }[];
+};
+
+/** The Weekly movers preview: the repos that gained the most stars in a measured 7 days. */
+export function moversCardSvg(c: MoversCard): string {
+  const rows = c.top
+    .slice(0, 4)
+    .map((t, i) => listRow(352 + i * 50, i + 1, t.fullName, t.gained))
+    .join("");
+  const inner = `
+<text x="64" y="232" font-family="Unbounded ExtraBold" font-size="64" fill="#ffffff">WEEKLY MOVERS<tspan fill="${GREEN}">.</tspan></text>
+<text x="64" y="284" font-family="Space Grotesk Medium" font-size="28" fill="#c9ccd1">Most stars gained in a measured 7 days.</text>
+${rows || `<text x="64" y="360" font-family="Space Grotesk Medium" font-size="30" fill="${MUTED}">Warming up</text>`}`;
+  return frame(inner, "THIS WEEK");
+}

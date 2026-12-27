@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-27",
+    title: msg("Share row on dossiers and previews for Builders, Sectors and Movers"),
+    body: msg(
+      "Each dossier now has a Share row: Copy link, Post on X with the repo name and the link, and the phone's share menu where it has one. Flagged and adult repos get none. Builder profiles, sector pages, the Sectors page and Weekly movers now show their own picture when shared, drawn from stored readings only, with Warming up wherever a number isn't measured yet. No score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-27",
     title: msg("Hourly evidence step starts all four repos at once"),
     body: msg(
       "After the four-second deadline went live, the hourly outside-evidence step saved 0 and then 2 of its 4 repos. It ran them two at a time, and one repo takes about two seconds, so the second pair had no time left to start. All four repos now start together, each still with up to three seconds inside the same four-second deadline. How repos are picked, scored and flagged is unchanged.",

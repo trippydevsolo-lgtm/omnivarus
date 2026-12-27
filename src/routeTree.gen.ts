@@ -67,6 +67,8 @@ import { Route as ApiPublicJobsTickRouteImport } from './routes/api.public.jobs.
 import { Route as ApiPublicOgCallsRouteImport } from './routes/api.public.og.calls'
 import { Route as ApiPublicOgCompareRouteImport } from './routes/api.public.og.compare'
 import { Route as ApiPublicOgHomeRouteImport } from './routes/api.public.og.home'
+import { Route as ApiPublicOgMoversRouteImport } from './routes/api.public.og.movers'
+import { Route as ApiPublicOgSectorsRouteImport } from './routes/api.public.og.sectors'
 import { Route as ApiPublicV1IndexRouteImport } from './routes/api.public.v1.index'
 import { Route as ApiPublicV1CallsRouteImport } from './routes/api.public.v1.calls'
 import { Route as ApiPublicV1SignalsRouteImport } from './routes/api.public.v1.signals'
@@ -75,7 +77,9 @@ import { Route as RepoOwnerNameTabRouteImport } from './routes/repo.$owner.$name
 import { Route as ApiPublicBadgeOwnerNameRouteImport } from './routes/api.public.badge.$owner.$name'
 import { Route as ApiPublicCardOwnerNameRouteImport } from './routes/api.public.card.$owner.$name'
 import { Route as ApiPublicEmbedOwnerNameRouteImport } from './routes/api.public.embed.$owner.$name'
+import { Route as ApiPublicOgAuthorLoginRouteImport } from './routes/api.public.og.author.$login'
 import { Route as ApiPublicOgCallNRouteImport } from './routes/api.public.og.call.$n'
+import { Route as ApiPublicOgSectorNameRouteImport } from './routes/api.public.og.sector.$name'
 import { Route as ApiPublicOgRepoOwnerNameRouteImport } from './routes/api.public.og.repo.$owner.$name'
 import { Route as ApiPublicV1ReposOwnerNameRouteImport } from './routes/api.public.v1.repos.$owner.$name'
 
@@ -371,6 +375,16 @@ const ApiPublicOgHomeRoute = ApiPublicOgHomeRouteImport.update({
   path: '/api/public/og/home',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicOgMoversRoute = ApiPublicOgMoversRouteImport.update({
+  id: '/api/public/og/movers',
+  path: '/api/public/og/movers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicOgSectorsRoute = ApiPublicOgSectorsRouteImport.update({
+  id: '/api/public/og/sectors',
+  path: '/api/public/og/sectors',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicV1IndexRoute = ApiPublicV1IndexRouteImport.update({
   id: '/api/public/v1/',
   path: '/api/public/v1/',
@@ -412,9 +426,19 @@ const ApiPublicEmbedOwnerNameRoute = ApiPublicEmbedOwnerNameRouteImport.update({
   path: '/api/public/embed/$owner/$name',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicOgAuthorLoginRoute = ApiPublicOgAuthorLoginRouteImport.update({
+  id: '/api/public/og/author/$login',
+  path: '/api/public/og/author/$login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicOgCallNRoute = ApiPublicOgCallNRouteImport.update({
   id: '/api/public/og/call/$n',
   path: '/api/public/og/call/$n',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicOgSectorNameRoute = ApiPublicOgSectorNameRouteImport.update({
+  id: '/api/public/og/sector/$name',
+  path: '/api/public/og/sector/$name',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicOgRepoOwnerNameRoute =
@@ -489,6 +513,8 @@ export interface FileRoutesByFullPath {
   '/api/public/og/calls': typeof ApiPublicOgCallsRoute
   '/api/public/og/compare': typeof ApiPublicOgCompareRoute
   '/api/public/og/home': typeof ApiPublicOgHomeRoute
+  '/api/public/og/movers': typeof ApiPublicOgMoversRoute
+  '/api/public/og/sectors': typeof ApiPublicOgSectorsRoute
   '/api/public/v1/calls': typeof ApiPublicV1CallsRoute
   '/api/public/v1/signals': typeof ApiPublicV1SignalsRoute
   '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
@@ -497,7 +523,9 @@ export interface FileRoutesByFullPath {
   '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
   '/api/public/card/$owner/$name': typeof ApiPublicCardOwnerNameRoute
   '/api/public/embed/$owner/$name': typeof ApiPublicEmbedOwnerNameRoute
+  '/api/public/og/author/$login': typeof ApiPublicOgAuthorLoginRoute
   '/api/public/og/call/$n': typeof ApiPublicOgCallNRoute
+  '/api/public/og/sector/$name': typeof ApiPublicOgSectorNameRoute
   '/api/public/og/repo/$owner/$name': typeof ApiPublicOgRepoOwnerNameRoute
   '/api/public/v1/repos/$owner/$name': typeof ApiPublicV1ReposOwnerNameRoute
 }
@@ -560,6 +588,8 @@ export interface FileRoutesByTo {
   '/api/public/og/calls': typeof ApiPublicOgCallsRoute
   '/api/public/og/compare': typeof ApiPublicOgCompareRoute
   '/api/public/og/home': typeof ApiPublicOgHomeRoute
+  '/api/public/og/movers': typeof ApiPublicOgMoversRoute
+  '/api/public/og/sectors': typeof ApiPublicOgSectorsRoute
   '/api/public/v1/calls': typeof ApiPublicV1CallsRoute
   '/api/public/v1/signals': typeof ApiPublicV1SignalsRoute
   '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
@@ -568,7 +598,9 @@ export interface FileRoutesByTo {
   '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
   '/api/public/card/$owner/$name': typeof ApiPublicCardOwnerNameRoute
   '/api/public/embed/$owner/$name': typeof ApiPublicEmbedOwnerNameRoute
+  '/api/public/og/author/$login': typeof ApiPublicOgAuthorLoginRoute
   '/api/public/og/call/$n': typeof ApiPublicOgCallNRoute
+  '/api/public/og/sector/$name': typeof ApiPublicOgSectorNameRoute
   '/api/public/og/repo/$owner/$name': typeof ApiPublicOgRepoOwnerNameRoute
   '/api/public/v1/repos/$owner/$name': typeof ApiPublicV1ReposOwnerNameRoute
 }
@@ -632,6 +664,8 @@ export interface FileRoutesById {
   '/api/public/og/calls': typeof ApiPublicOgCallsRoute
   '/api/public/og/compare': typeof ApiPublicOgCompareRoute
   '/api/public/og/home': typeof ApiPublicOgHomeRoute
+  '/api/public/og/movers': typeof ApiPublicOgMoversRoute
+  '/api/public/og/sectors': typeof ApiPublicOgSectorsRoute
   '/api/public/v1/calls': typeof ApiPublicV1CallsRoute
   '/api/public/v1/signals': typeof ApiPublicV1SignalsRoute
   '/api/workflows/$workflowId/steps': typeof ApiWorkflowsWorkflowIdStepsRoute
@@ -640,7 +674,9 @@ export interface FileRoutesById {
   '/api/public/badge/$owner/$name': typeof ApiPublicBadgeOwnerNameRoute
   '/api/public/card/$owner/$name': typeof ApiPublicCardOwnerNameRoute
   '/api/public/embed/$owner/$name': typeof ApiPublicEmbedOwnerNameRoute
+  '/api/public/og/author/$login': typeof ApiPublicOgAuthorLoginRoute
   '/api/public/og/call/$n': typeof ApiPublicOgCallNRoute
+  '/api/public/og/sector/$name': typeof ApiPublicOgSectorNameRoute
   '/api/public/og/repo/$owner/$name': typeof ApiPublicOgRepoOwnerNameRoute
   '/api/public/v1/repos/$owner/$name': typeof ApiPublicV1ReposOwnerNameRoute
 }
@@ -705,6 +741,8 @@ export interface FileRouteTypes {
     | '/api/public/og/calls'
     | '/api/public/og/compare'
     | '/api/public/og/home'
+    | '/api/public/og/movers'
+    | '/api/public/og/sectors'
     | '/api/public/v1/calls'
     | '/api/public/v1/signals'
     | '/api/workflows/$workflowId/steps'
@@ -713,7 +751,9 @@ export interface FileRouteTypes {
     | '/api/public/badge/$owner/$name'
     | '/api/public/card/$owner/$name'
     | '/api/public/embed/$owner/$name'
+    | '/api/public/og/author/$login'
     | '/api/public/og/call/$n'
+    | '/api/public/og/sector/$name'
     | '/api/public/og/repo/$owner/$name'
     | '/api/public/v1/repos/$owner/$name'
   fileRoutesByTo: FileRoutesByTo
@@ -776,6 +816,8 @@ export interface FileRouteTypes {
     | '/api/public/og/calls'
     | '/api/public/og/compare'
     | '/api/public/og/home'
+    | '/api/public/og/movers'
+    | '/api/public/og/sectors'
     | '/api/public/v1/calls'
     | '/api/public/v1/signals'
     | '/api/workflows/$workflowId/steps'
@@ -784,7 +826,9 @@ export interface FileRouteTypes {
     | '/api/public/badge/$owner/$name'
     | '/api/public/card/$owner/$name'
     | '/api/public/embed/$owner/$name'
+    | '/api/public/og/author/$login'
     | '/api/public/og/call/$n'
+    | '/api/public/og/sector/$name'
     | '/api/public/og/repo/$owner/$name'
     | '/api/public/v1/repos/$owner/$name'
   id:
@@ -847,6 +891,8 @@ export interface FileRouteTypes {
     | '/api/public/og/calls'
     | '/api/public/og/compare'
     | '/api/public/og/home'
+    | '/api/public/og/movers'
+    | '/api/public/og/sectors'
     | '/api/public/v1/calls'
     | '/api/public/v1/signals'
     | '/api/workflows/$workflowId/steps'
@@ -855,7 +901,9 @@ export interface FileRouteTypes {
     | '/api/public/badge/$owner/$name'
     | '/api/public/card/$owner/$name'
     | '/api/public/embed/$owner/$name'
+    | '/api/public/og/author/$login'
     | '/api/public/og/call/$n'
+    | '/api/public/og/sector/$name'
     | '/api/public/og/repo/$owner/$name'
     | '/api/public/v1/repos/$owner/$name'
   fileRoutesById: FileRoutesById
@@ -919,6 +967,8 @@ export interface RootRouteChildren {
   ApiPublicOgCallsRoute: typeof ApiPublicOgCallsRoute
   ApiPublicOgCompareRoute: typeof ApiPublicOgCompareRoute
   ApiPublicOgHomeRoute: typeof ApiPublicOgHomeRoute
+  ApiPublicOgMoversRoute: typeof ApiPublicOgMoversRoute
+  ApiPublicOgSectorsRoute: typeof ApiPublicOgSectorsRoute
   ApiPublicV1CallsRoute: typeof ApiPublicV1CallsRoute
   ApiPublicV1SignalsRoute: typeof ApiPublicV1SignalsRoute
   ApiWorkflowsWorkflowIdStepsRoute: typeof ApiWorkflowsWorkflowIdStepsRoute
@@ -927,7 +977,9 @@ export interface RootRouteChildren {
   ApiPublicBadgeOwnerNameRoute: typeof ApiPublicBadgeOwnerNameRoute
   ApiPublicCardOwnerNameRoute: typeof ApiPublicCardOwnerNameRoute
   ApiPublicEmbedOwnerNameRoute: typeof ApiPublicEmbedOwnerNameRoute
+  ApiPublicOgAuthorLoginRoute: typeof ApiPublicOgAuthorLoginRoute
   ApiPublicOgCallNRoute: typeof ApiPublicOgCallNRoute
+  ApiPublicOgSectorNameRoute: typeof ApiPublicOgSectorNameRoute
   ApiPublicOgRepoOwnerNameRoute: typeof ApiPublicOgRepoOwnerNameRoute
   ApiPublicV1ReposOwnerNameRoute: typeof ApiPublicV1ReposOwnerNameRoute
 }
@@ -1340,6 +1392,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicOgHomeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/og/movers': {
+      id: '/api/public/og/movers'
+      path: '/api/public/og/movers'
+      fullPath: '/api/public/og/movers'
+      preLoaderRoute: typeof ApiPublicOgMoversRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/og/sectors': {
+      id: '/api/public/og/sectors'
+      path: '/api/public/og/sectors'
+      fullPath: '/api/public/og/sectors'
+      preLoaderRoute: typeof ApiPublicOgSectorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/v1/': {
       id: '/api/public/v1/'
       path: '/api/public/v1'
@@ -1396,11 +1462,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicEmbedOwnerNameRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/og/author/$login': {
+      id: '/api/public/og/author/$login'
+      path: '/api/public/og/author/$login'
+      fullPath: '/api/public/og/author/$login'
+      preLoaderRoute: typeof ApiPublicOgAuthorLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/og/call/$n': {
       id: '/api/public/og/call/$n'
       path: '/api/public/og/call/$n'
       fullPath: '/api/public/og/call/$n'
       preLoaderRoute: typeof ApiPublicOgCallNRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/og/sector/$name': {
+      id: '/api/public/og/sector/$name'
+      path: '/api/public/og/sector/$name'
+      fullPath: '/api/public/og/sector/$name'
+      preLoaderRoute: typeof ApiPublicOgSectorNameRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/og/repo/$owner/$name': {
@@ -1480,6 +1560,8 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicOgCallsRoute: ApiPublicOgCallsRoute,
   ApiPublicOgCompareRoute: ApiPublicOgCompareRoute,
   ApiPublicOgHomeRoute: ApiPublicOgHomeRoute,
+  ApiPublicOgMoversRoute: ApiPublicOgMoversRoute,
+  ApiPublicOgSectorsRoute: ApiPublicOgSectorsRoute,
   ApiPublicV1CallsRoute: ApiPublicV1CallsRoute,
   ApiPublicV1SignalsRoute: ApiPublicV1SignalsRoute,
   ApiWorkflowsWorkflowIdStepsRoute: ApiWorkflowsWorkflowIdStepsRoute,
@@ -1488,7 +1570,9 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicBadgeOwnerNameRoute: ApiPublicBadgeOwnerNameRoute,
   ApiPublicCardOwnerNameRoute: ApiPublicCardOwnerNameRoute,
   ApiPublicEmbedOwnerNameRoute: ApiPublicEmbedOwnerNameRoute,
+  ApiPublicOgAuthorLoginRoute: ApiPublicOgAuthorLoginRoute,
   ApiPublicOgCallNRoute: ApiPublicOgCallNRoute,
+  ApiPublicOgSectorNameRoute: ApiPublicOgSectorNameRoute,
   ApiPublicOgRepoOwnerNameRoute: ApiPublicOgRepoOwnerNameRoute,
   ApiPublicV1ReposOwnerNameRoute: ApiPublicV1ReposOwnerNameRoute,
 }

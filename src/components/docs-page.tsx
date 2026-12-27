@@ -372,6 +372,9 @@ const SECTIONS: {
       msg(
         "The pictures are drawn from the readings Omnivarus already has; making one never starts a new GitHub lookup. A repo with no measured growth reads Warming up instead of an estimate, a 7-day figure that is not measured yet reads Warming up, and a hit rate reads Pending until a call has been graded. A repo that isn't tracked, or is hidden by the malware guard or the adult filter, gets a plain card with only its name. Apps keep their own copy of a preview, so a picture you shared earlier can show older numbers than the page does now. Characters outside basic Latin (such as emoji or Chinese text in a description) are left out of the picture.",
       ),
+      msg(
+        "Builder profiles, sector pages, the Sectors page and Weekly movers have their own pictures too, from the same stored readings. A Builder picture shows how many of their repos are tracked, their total stars, the stars gained in 7 days across repos with a measured week, and their top repo by measured momentum. A sector picture shows its repos, median momentum, how many measured repos rose in 24 hours and its loudest repo. The Sectors picture shows the three sectors with the highest median momentum, and the Weekly movers picture shows the four repos that gained the most stars in a measured 7 days. Anything not measured yet reads Warming up. Each dossier also has a Share row: Copy link, Post on X with the repo name and the link, and your phone's share menu where it has one. Repos hidden or held for review by the malware guard, and adult repos, get no Share row.",
+      ),
     ],
   },
   {

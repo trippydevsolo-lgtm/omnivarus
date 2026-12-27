@@ -1,5 +1,5 @@
 import { rateText } from "@/lib/early";
-import { previewText } from "@/lib/feeds";
+import { previewText, shareImage } from "@/lib/feeds";
 import { RouteError } from "@/components/route-states";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
@@ -44,7 +44,10 @@ export const Route = createFileRoute("/author/$login")({
               ),
             },
             { property: "og:type", content: "profile" },
-            { name: "twitter:card", content: "summary" },
+            ...shareImage(
+              `/api/public/og/author/${encodeURIComponent(loaderData.owner)}`,
+              `${loaderData.owner} on Omnivarus`,
+            ),
           ],
         }
       : {
