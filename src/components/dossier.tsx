@@ -5,6 +5,8 @@ import { AdultDossierGate, AdultTag } from "@/components/adult-gate";
 import { isAdult } from "@/lib/adult";
 import { useAdultOk } from "@/lib/adult-consent";
 import { CompareButton } from "@/components/compare-tray";
+import { dossierShareText, ShareRow } from "@/components/share-row";
+import { repoPath } from "@/lib/feeds";
 import { recordRecent } from "@/hooks/use-recent";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
@@ -479,6 +481,16 @@ export function Dossier({
               : tr("· kept on file if GitHub is unreachable")}
           </p>
           <FoundLine repo={repo} />
+          {/* Flagged and adult repos get no share row: Omnivarus doesn't help spread them. */}
+          {!repo.flagged && repo.flag_reasons.length === 0 && !isAdult(repo) ? (
+            <div className="mt-4">
+              <ShareRow
+                url={`${SITE_ORIGIN}${repoPath(repo.full_name)}`}
+                title={`${repo.full_name} on Omnivarus`}
+                xText={dossierShareText(repo.full_name)}
+              />
+            </div>
+          ) : null}
           {repo.formerNames.length > 0 ? (
             <p className="mt-2 text-sm text-muted-foreground">
               {tr("Moved on GitHub. Formerly")}{" "}
