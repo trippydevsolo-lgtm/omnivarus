@@ -37,7 +37,14 @@ import { guessSector } from "./sectors";
 import { guardFlags, lureFlag, mergeHourlyFlags, type GuardFlag } from "./guard";
 import { flagKey, saveFlags } from "./radar.server";
 import { READING_PARTS_COUNT } from "./job-constants";
-import { budgeted, staleFirst, stepsFor, unfinished } from "./job-plan";
+import {
+  budgeted,
+  readingSlice,
+  READING_SLICE_COUNT,
+  staleFirst,
+  stepsFor,
+  unfinished,
+} from "./job-plan";
 
 const TICK_URL = "https://omnivarus.dev/api/public/jobs/tick";
 
@@ -82,8 +89,9 @@ async function finished(job: string, startedMs: number): Promise<void> {
   console.log(`[job] ${job} done in ${Date.now() - startedMs}ms`);
 }
 
-/** The discovery sweep runs once a day, counted from its last finished run. */
-export const DISCOVERY_GAP_SECONDS = 20 * 3600;
+/** The discovery sweep runs once a day, counted from its last finished run. 19.5 h so a tick that
+ * lands a few seconds before a 20 h gap still counts as due (25 Dec skipped for that reason). */
+export const DISCOVERY_GAP_SECONDS = 19.5 * 3600;
 /** A run that was cut off before it finished tries again after this, not a whole day later. */
 export const DISCOVERY_RETRY_SECONDS = 55 * 60;
 /** Repos saved per database call, so each save stays well inside the statement limit. */
@@ -117,8 +125,10 @@ type GqlRepo = {
   nameWithOwner?: string;
 };
 
-/** The hourly readings are split into this many parts, one scheduled call each, so every call finishes in seconds. */
+/** The hourly readings schedule still has this many ticks, one scheduled call each. */
 export const READING_PARTS = READING_PARTS_COUNT;
+/** Star readings themselves are split across the ticks that still fetch them. */
+export const READING_SLICES = READING_SLICE_COUNT;
 
 /** The UTC hour each day when the readings also cover archived repos. */
 export const ARCHIVED_READ_HOUR = 3;
@@ -137,7 +147,7 @@ export async function refreshReadings(part: number, minGapSeconds = 50 * 60): Pr
     let q = db.from("repos").select("id, owner, name");
     if (!withArchived) q = q.eq("archived", false);
     const { data } = await q.order("id").range(from, from + 999);
-    repos.push(...(data ?? []).filter((r) => r.id % READING_PARTS === part));
+    repos.push(...(data ?? []).filter((r) => r.id % READING_SLICES === part));
     if (!data || data.length < 1000) break;
   }
   const chunks: (typeof repos)[] = [];
@@ -440,46 +450,52 @@ async function evidenceFor(repo: {
 }
 
 /** Repos looked at per hourly run, how many at once, and when to stop starting new ones. */
-export const ENRICH_LIMIT = 8;
-export const ENRICH_WIDTH = 4;
-export const ENRICH_BUDGET_MS = 6000;
+export const ENRICH_LIMIT = 4;
+export const ENRICH_WIDTH = 2;
+/** Counted from the step's start. The tick answers at 3 s; background work must stay well under 10 s. */
+export const ENRICH_BUDGET_MS = 5000;
 
-/** Gathers outside evidence for the most promising repos that have none yet, or whose evidence is 3 days old. */
+/** Oldest evidence first: never enriched, then the longest since enriched. */
+export function enrichOrder<T extends { id: number; ext_at: string | null }>(rows: T[]): T[] {
+  const at = new Map<number, number>();
+  for (const r of rows) if (r.ext_at) at.set(r.id, Date.parse(r.ext_at));
+  return staleFirst(rows, at);
+}
+
+/** Gathers outside evidence for repos that have none yet, or whose evidence is 3 days old, oldest first. */
 export async function enrich(limit = ENRICH_LIMIT): Promise<number> {
   await warnIfUnfinished("enrich");
   if (!(await claim("enrich", 50 * 60))) return 0;
   const startedMs = Date.now();
   const db = await admin();
   const stale = new Date(Date.now() - 3 * 86_400_000).toISOString();
-  const due = () =>
-    db
-      .from("repos")
-      .select("id, full_name, owner, repo_created_at")
-      .eq("archived", false)
-      .or(`ext_at.is.null,ext_at.lt.${stale}`);
-  // Half by score once scores are out of warm-up (a call needs evidence), the rest by raw momentum.
-  const [byScore, byMomentum] = await Promise.all([
-    due()
-      .gte("early_days", 7)
-      .order("early_score", { ascending: false, nullsFirst: false })
-      .limit(Math.ceil(limit / 2)),
-    due().order("momentum", { ascending: false }).order("stars", { ascending: false }).limit(limit),
-  ]);
-  const data = [
-    ...new Map(
-      [...(byScore.data ?? []), ...(byMomentum.data ?? [])].map((r) => [r.id, r]),
-    ).values(),
-  ].slice(0, limit);
+  const { data } = await db
+    .from("repos")
+    .select("id, full_name, owner, repo_created_at, ext_at")
+    .eq("archived", false)
+    .or(`ext_at.is.null,ext_at.lt.${stale}`)
+    .order("ext_at", { ascending: true, nullsFirst: true })
+    .limit(limit);
+  const due = enrichOrder(data ?? []).slice(0, limit);
   // A few at a time, and none started after the budget, so the step ends inside the host's limit.
   // One repo that fails is reported and skipped, so it can't stop the step for the rest.
-  const results = await budgeted(data, ENRICH_WIDTH, ENRICH_BUDGET_MS, async (r) => {
-    try {
-      return await enrichOne(db, r);
-    } catch (error) {
-      reportError(error, { runtime: "server", url: TICK_URL, where: `job:enrich:${r.full_name}` });
-      return null;
-    }
-  });
+  const results = await budgeted(
+    due,
+    ENRICH_WIDTH,
+    Math.max(0, ENRICH_BUDGET_MS - (Date.now() - startedMs)),
+    async (r) => {
+      try {
+        return await enrichOne(db, r);
+      } catch (error) {
+        reportError(error, {
+          runtime: "server",
+          url: TICK_URL,
+          where: `job:enrich:${r.full_name}`,
+        });
+        return null;
+      }
+    },
+  );
   await finished("enrich", startedMs);
   return results.filter((id) => id !== null).length;
 }
@@ -614,13 +630,63 @@ function storedSpike(r: {
   );
 }
 
+/** How many repos the guard checks at once, and when to stop starting new ones. */
+export const GUARD_WIDTH = 4;
+/** Counted from the step's start. The tick answers at 3 s; background work must stay well under 10 s. */
+export const GUARD_BUDGET_MS = 6000;
+const GUARD_CHECKED_KEY = "guard_checked";
+
+type GuardRepo = {
+  id: number;
+  full_name: string;
+  description: string | null;
+  topics: string[] | null;
+  flag_reasons: unknown;
+  homepage: string | null;
+  gain_24h: number | null;
+  repo_created_at: string | null;
+  details: unknown;
+};
+
+async function loadGuardChecked(
+  db: Awaited<ReturnType<typeof admin>>,
+): Promise<Map<number, number>> {
+  const { data } = await db
+    .from("site_settings")
+    .select("value")
+    .eq("key", GUARD_CHECKED_KEY)
+    .maybeSingle();
+  const raw = data?.value;
+  const map = new Map<number, number>();
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return map;
+  for (const [k, v] of Object.entries(raw as Record<string, unknown>)) {
+    const id = Number(k);
+    if (Number.isFinite(id) && typeof v === "number") map.set(id, v);
+  }
+  return map;
+}
+
+async function saveGuardChecked(
+  db: Awaited<ReturnType<typeof admin>>,
+  checkedAt: Map<number, number>,
+  liveIds: Set<number>,
+): Promise<void> {
+  const value: Record<string, number> = {};
+  for (const [id, at] of checkedAt) if (liveIds.has(id)) value[String(id)] = at;
+  await db.from("site_settings").upsert({
+    key: GUARD_CHECKED_KEY,
+    value: value as never,
+    updated_at: new Date().toISOString(),
+  });
+}
+
 /** Hourly pass of the malware guard: wording in every repo's description and topics, and the fresh-account lure check from stored details. Other deeper flags are kept. */
 export async function guardSweep(): Promise<number | null> {
   await warnIfUnfinished("guard");
   if (!(await claim("guard", 50 * 60))) return null;
   const startedMs = Date.now();
   const db = await admin();
-  let changed = 0;
+  const repos: GuardRepo[] = [];
   for (let from = 0; ; from += 1000) {
     const { data } = await db
       .from("repos")
@@ -629,8 +695,16 @@ export async function guardSweep(): Promise<number | null> {
       )
       .order("id")
       .range(from, from + 999);
-    if (!data || data.length === 0) break;
-    for (const r of data) {
+    repos.push(...((data ?? []) as GuardRepo[]));
+    if (!data || data.length < 1000) break;
+  }
+  const checkedAt = await loadGuardChecked(db);
+  const ordered = staleFirst(repos, checkedAt);
+  const done = await budgeted(
+    ordered,
+    GUARD_WIDTH,
+    Math.max(0, GUARD_BUDGET_MS - (Date.now() - startedMs)),
+    async (r) => {
       const stored = Array.isArray(r.flag_reasons)
         ? (r.flag_reasons as unknown as GuardFlag[])
         : [];
@@ -638,22 +712,28 @@ export async function guardSweep(): Promise<number | null> {
       const spike = storedSpike(r);
       const next = mergeHourlyFlags(
         stored,
-        { description: r.description, topics: r.topics },
+        { description: r.description, topics: r.topics ?? [] },
         spike,
         lure,
       );
+      let changed = 0;
       if (flagKey(stored) !== flagKey(next)) {
         await saveFlags(r.id, stored, next, {
           fullName: r.full_name,
           source: "Hourly check (wording and fresh-account lure)",
         });
-        changed += 1;
+        changed = 1;
       }
-    }
-    if (data.length < 1000) break;
-  }
+      checkedAt.set(r.id, Date.now());
+      return changed;
+    },
+  );
+  await saveGuardChecked(db, checkedAt, new Set(repos.map((r) => r.id)));
+  // A clean budget stop is not a cut-off: mark it finished so the next hour is not reported as a silent failure.
+  // staleFirst picks up the rest next hour.
   await finished("guard", startedMs);
-  return changed;
+  console.log(`[job] guard checked ${done.length}/${repos.length} repos`);
+  return done.reduce((n, c) => n + c, 0);
 }
 
 /** Scores saved per store_early call. */
@@ -790,8 +870,8 @@ export async function runSignals() {
   // The steps that write whole batches of repos run one after another, never side by side.
   const discovered = await discover();
   let readings = 0;
-  for (let part = 0; part < READING_PARTS; part += 1)
-    readings += await refreshReadings(part, 65 * 60); // fallback only: the hourly schedule normally gets there first
+  for (let slice = 0; slice < READING_SLICES; slice += 1)
+    readings += await refreshReadings(slice, 65 * 60); // fallback only: the hourly schedule normally gets there first
   const enriched = await enrich();
   const guarded = await guardSweep();
   const scored = await recompute();
@@ -818,8 +898,10 @@ export async function runJob(job: string, part: number) {
   } = {};
   for (const step of stepsFor(job, part)) {
     try {
-      if (step === "readings") result.readings = await refreshReadings(part);
-      else if (step === "qday") result.qday = await runQday();
+      if (step === "readings") {
+        const slice = readingSlice(part);
+        if (slice !== null) result.readings = await refreshReadings(slice);
+      } else if (step === "qday") result.qday = await runQday();
       else if (step === "discovery") result.discovered = await discover();
       else if (step === "sweep") result.sweep = await runSweep();
       else if (step === "enrich") result.enriched = await enrich();
