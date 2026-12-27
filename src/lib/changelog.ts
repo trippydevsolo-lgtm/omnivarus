@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-28",
+    title: msg("A plain-words summary on every dossier"),
+    body: msg(
+      "Each dossier's front page now has a short summary in plain words under the description: its sector and language, its stars and forks, its measured growth, what the stored dependency scan counted, any stored warnings and its Call. It is built from stored data only, says so plainly wherever a reading is missing, and never treats finding nothing as proof of safety. Search engines get the same summary as the page description, so dossiers no longer all read alike. No score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-28",
     title: msg("New sector: Formal Methods"),
     body: msg(
       "Formal Methods gathers proof assistants, verified code and model checkers: Lean, Coq, Isabelle, Agda, Dafny and TLA+ projects. It gets its own sector page and shows Basic checks, because its main risk is a proof that isn't really finished or sound, and Omnivarus doesn't check proofs. Omnivarus now sweeps 26 sectors. New repos with these topics land here, and so do unsorted repos the sweep finds again; repos already in another sector stay where they are. No score, label, flag or Call changes.",

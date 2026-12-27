@@ -1,5 +1,6 @@
 // One repo's dossier: the overview at /repo/<owner>/<name> and one page per section at
 // /repo/<owner>/<name>/<tab>, sharing the header and the tab strip.
+import { dossierSummary } from "@/lib/dossier-summary";
 import { authorLabel, isRealLogin } from "@/lib/people";
 import { AdultDossierGate, AdultTag } from "@/components/adult-gate";
 import { isAdult } from "@/lib/adult";
@@ -458,6 +459,11 @@ export function Dossier({
           ) : null}
           {tab === "signal" && repo.description ? (
             <TranslateControl text={repo.description} what={tr("the description")} />
+          ) : null}
+          {tab === "signal" ? (
+            <p data-testid="dossier-summary" className="mt-3 max-w-3xl text-sm text-foreground/90">
+              {dossierSummary(repo, tr, num)}
+            </p>
           ) : null}
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
             <SignalBadge repo={repo} />

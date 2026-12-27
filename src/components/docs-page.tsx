@@ -232,6 +232,9 @@ const SECTIONS: {
       msg(
         "The anomaly radar raises review indicators, never verdicts: under 0.5% forks at 5,000+ stars; a measured 24-hour climb of 25% or more at 1,000+ stars; the heartbeat rule; 200+ stars in a day with no commits in a week; forks outgrowing stars by 50 or more in a day; and 5,000+ stars within 14 days of creation. Growth rules only use measured windows.",
       ),
+      msg(
+        "The summary under a dossier's description is written from stored data only: sector, language, star and fork counts, measured growth over 7 days (or over the last day while 7 days aren't ready), the stored dependency scan, stored warnings and the repo's Call. A window that isn't measured yet says so instead of guessing, a scan that found nothing is never described as proof of safety, and Web3 summaries say the checks are not a smart-contract audit. The same text, cut to whole sentences, is the page's search description.",
+      ),
     ],
   },
   {
