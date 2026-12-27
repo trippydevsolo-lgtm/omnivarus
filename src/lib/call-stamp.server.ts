@@ -16,13 +16,14 @@ const dayMonth = (ms: number) =>
 
 export async function loadRepoCall(repoId: number): Promise<RepoCall | null> {
   const db = publicDb();
-  const { data: c } = await db
+  const { data: c, error } = await db
     .from("calls")
     .select("id, called_at, stars_at_call, stars_7d, checked_7d_at")
     .eq("repo_id", repoId)
     .order("called_at", { ascending: false })
     .limit(1)
     .maybeSingle();
+  if (error) throw new Error(error.message);
   if (!c) return null;
   // Same order as loadCall: by time, then id, so the number always matches /calls/<n>.
   const [before, tie] = await Promise.all([
@@ -33,7 +34,7 @@ export async function loadRepoCall(repoId: number): Promise<RepoCall | null> {
       .eq("called_at", c.called_at)
       .lt("id", c.id),
   ]);
-  if (before.error || tie.error) return null;
+  if (before.error || tie.error) throw new Error("Call stamp unavailable");
   const outcome = callOutcome(c.stars_at_call, c.stars_7d, HIT_7D, c.checked_7d_at);
   return {
     n: (before.count ?? 0) + (tie.count ?? 0) + 1,

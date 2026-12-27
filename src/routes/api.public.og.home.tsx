@@ -18,6 +18,7 @@ export const Route = createFileRoute("/api/public/og/home")({
             db.from("repos_listed").select("id", { count: "exact", head: true }),
             db.from("calls").select("id", { count: "exact", head: true }),
           ]);
+          if (repos.error || calls.error) throw new Error("Home preview unavailable");
           return pngResponse(
             await svgToPng(
               homeCardSvg({

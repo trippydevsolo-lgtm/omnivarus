@@ -15,18 +15,20 @@ export const Route = createFileRoute("/feeds/calls.xml")({
         try {
           const origin = originOf(request);
           const db = publicDb();
-          const { data } = await db
+          const { data, error } = await db
             .from("calls")
             .select(
               "id, repo_id, full_name, called_at, score, confidence, stars_at_call, stars_7d, stars_30d, checked_7d_at, checked_30d_at",
             )
             .order("called_at", { ascending: false })
             .limit(50);
+          if (error) throw new Error(error.message);
           const calls = data ?? [];
           const ids = [...new Set(calls.map((c) => c.repo_id))];
-          const { data: flaggedRows } = ids.length
+          const { data: flaggedRows, error: flaggedError } = ids.length
             ? await db.from("repos").select("id").in("id", ids).eq("flagged", true)
-            : { data: [] as { id: number }[] };
+            : { data: [] as { id: number }[], error: null };
+          if (flaggedError) throw new Error(flaggedError.message);
           const flagged = new Set((flaggedRows ?? []).map((r) => r.id));
           const items = calls
             .filter((c) => !flagged.has(c.repo_id))

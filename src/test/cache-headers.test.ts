@@ -18,22 +18,48 @@ vi.mock("@/lib/calls-ledger.server", () => ({
   loadCallRecords: vi.fn(async () => []),
 }));
 
-vi.mock("@/lib/embed.server", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("@/lib/embed.server")>();
-  return { ...actual, loadEmbedRepo: vi.fn(async () => null) };
-});
+const dbState = vi.hoisted(() => ({
+  error: null as { message: string } | null,
+}));
 
 vi.mock("@/lib/radar.server", () => {
-  const result = { data: [] as unknown[], error: null, count: 0 };
+  const result = () => ({
+    data: dbState.error ? null : ([] as unknown[]),
+    error: dbState.error,
+    count: dbState.error ? null : 0,
+  });
   const q: Record<string, unknown> = {};
   const chain = () => q;
-  for (const m of ["select", "eq", "not", "or", "gt", "gte", "order", "limit", "ilike", "in"]) {
+  for (const m of [
+    "select",
+    "eq",
+    "not",
+    "or",
+    "gt",
+    "gte",
+    "order",
+    "limit",
+    "ilike",
+    "in",
+    "lt",
+  ]) {
     q[m] = chain;
   }
-  q["then"] = (resolve: (v: typeof result) => unknown, reject?: (e: unknown) => unknown) =>
-    Promise.resolve(result).then(resolve, reject);
-  q["maybeSingle"] = async () => ({ data: null, error: null });
-  return { publicDb: () => ({ from: () => q }) };
+  q["then"] = (
+    resolve: (v: ReturnType<typeof result>) => unknown,
+    reject?: (e: unknown) => unknown,
+  ) => Promise.resolve(result()).then(resolve, reject);
+  q["maybeSingle"] = async () => ({ data: null, error: dbState.error });
+  return {
+    publicDb: () => ({
+      from: () => q,
+      rpc: async () => result(),
+    }),
+    withSparks: async (rows: unknown[]) => {
+      if (dbState.error) throw new Error(dbState.error.message);
+      return rows;
+    },
+  };
 });
 
 vi.mock("@/lib/og-image.server", async (importOriginal) => {
@@ -72,6 +98,7 @@ const { Route: tickRoute } = await import("@/routes/api.public.jobs.tick");
 const { Route: inboundRoute } = await import("@/routes/api.public.inbound-email");
 const { Route: v1CallsRoute } = await import("@/routes/api.public.v1.calls");
 const { Route: screenerCsvRoute } = await import("@/routes/api.public.screener[.]csv");
+const { Route: callsFeedRoute } = await import("@/routes/feeds.calls[.]xml");
 
 type Handler = (ctx: {
   request: Request;
@@ -87,9 +114,12 @@ function handler(route: { options: unknown }, method: "GET" | "POST"): Handler {
 
 const req = (path: string, init?: RequestInit) => new Request(`https://omnivarus.dev${path}`, init);
 
-beforeEach(() => {
+beforeEach(async () => {
+  dbState.error = null;
   delete process.env["RESEND_WEBHOOK_SECRET"];
   process.env["LOVABLE_CRON_SECRET"] = "test-cron-secret";
+  const { publicApiCache } = await import("@/lib/memo-cache");
+  publicApiCache.clear();
 });
 
 describe("public read-only GET cache headers", () => {
@@ -239,6 +269,45 @@ describe("errors and private routes stay uncached", () => {
     }
     expect(last.status).toBe(429);
     expect(last.headers.get("cache-control")).toBe(NO_STORE_CACHE_CONTROL);
+  });
+
+  it("does not store a badge read when the catalogue query fails", async () => {
+    dbState.error = { message: "catalogue unavailable" };
+    const res = await handler(
+      badgeRoute,
+      "GET",
+    )({
+      request: req("/api/public/badge/acme/rocket"),
+      params: { owner: "acme", name: "rocket" },
+    });
+    expect(res.status).toBe(503);
+    expect(res.headers.get("cache-control")).toBe(NO_STORE_CACHE_CONTROL);
+    const { publicApiCache } = await import("@/lib/memo-cache");
+    expect(publicApiCache.size()).toBe(0);
+  });
+
+  it("does not store a home preview when the count query fails", async () => {
+    dbState.error = { message: "catalogue unavailable" };
+    const res = await handler(
+      ogHomeRoute,
+      "GET",
+    )({
+      request: req("/api/public/og/home"),
+    });
+    expect(res.status).toBe(503);
+    expect(res.headers.get("cache-control")).toBe(NO_STORE_CACHE_CONTROL);
+  });
+
+  it("does not store a Calls feed when the calls query fails", async () => {
+    dbState.error = { message: "calls unavailable" };
+    const res = await handler(
+      callsFeedRoute,
+      "GET",
+    )({
+      request: req("/feeds/calls.xml"),
+    });
+    expect(res.status).toBe(503);
+    expect(res.headers.get("cache-control")).toBe(NO_STORE_CACHE_CONTROL);
   });
 
   it("keeps the profile export on a signed-in POST, never a public GET", () => {

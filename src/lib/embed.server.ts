@@ -31,11 +31,12 @@ async function readEmbedRepo(
 ): Promise<EmbedRepo | null> {
   if (!validName(owner, name)) return null;
   const full = `${owner}/${name}`.replace(/[\\%_]/g, (c) => `\\${c}`);
-  const { data } = await publicDb()
+  const { data, error } = await publicDb()
     .from("repos")
     .select(COLS)
     .ilike("full_name", full)
     .maybeSingle();
+  if (error) throw new Error(error.message);
   if (!data) return null;
   const spark = opts.spark && !data.flagged ? ((await withSparks([data]))[0]?.spark ?? []) : [];
   let pq: number | null | undefined;

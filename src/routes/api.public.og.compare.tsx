@@ -22,7 +22,7 @@ export const Route = createFileRoute("/api/public/og/compare")({
             .slice(0, 4);
           const found = await Promise.all(
             wanted.map(async (full) => {
-              const { data } = await publicDb()
+              const { data, error } = await publicDb()
                 .from("repos")
                 .select("full_name, description, topics, stars, v7d, v7d_measured, flagged")
                 .ilike(
@@ -30,6 +30,7 @@ export const Route = createFileRoute("/api/public/og/compare")({
                   full.replace(/[\\%_]/g, (c) => `\\${c}`),
                 )
                 .maybeSingle();
+              if (error) throw new Error(error.message);
               return data && !data.flagged && !isAdult(data) ? data : null;
             }),
           );

@@ -12,11 +12,12 @@ export const Route = createFileRoute("/api/public/og/calls")({
     handlers: {
       GET: async () => {
         try {
-          const { data } = await publicDb()
+          const { data, error } = await publicDb()
             .from("calls")
             .select("stars_at_call, stars_7d, stars_30d, checked_7d_at, checked_30d_at")
             .order("called_at", { ascending: false })
             .limit(1000);
+          if (error) throw new Error(error.message);
           return pngResponse(await svgToPng(callsCardSvg(hitRecord(data ?? []))));
         } catch (error) {
           console.error("Calls preview failed", error);

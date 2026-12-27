@@ -22,13 +22,14 @@ export const Route = createFileRoute("/api/public/og/repo/$owner/$name")({
           });
           if (valid.test(params.owner) && valid.test(params.name)) {
             const full = `${params.owner}/${params.name}`.replace(/[\\%_]/g, (c) => `\\${c}`);
-            const { data } = await publicDb()
+            const { data, error } = await publicDb()
               .from("repos")
               .select(
                 "id, full_name, description, stars, momentum, v7d, v24h, v1h_measured, v24h_measured, v7d_measured, early_score, early_days, flagged",
               )
               .ilike("full_name", full)
               .maybeSingle();
+            if (error) throw new Error(error.message);
             if (data && !data.flagged) {
               const growth = hasGrowthEvidence(data);
               const call = await loadRepoCall(data.id);

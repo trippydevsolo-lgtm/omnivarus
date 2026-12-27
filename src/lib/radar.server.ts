@@ -31,7 +31,8 @@ export async function withSparks<T extends { id: number }>(
   rows: T[],
 ): Promise<(T & { spark: number[] })[]> {
   if (rows.length === 0) return [];
-  const { data } = await publicDb().rpc("repo_sparks", { ids: rows.map((r) => r.id) });
+  const { data, error } = await publicDb().rpc("repo_sparks", { ids: rows.map((r) => r.id) });
+  if (error) throw new Error(error.message);
   const byId = new Map((data ?? []).map((d) => [d.repo_id, d.points]));
   return rows.map((r) => ({
     ...("momentum" in r ? withoutStarlessEstimates(r as T & Estimable) : r),
