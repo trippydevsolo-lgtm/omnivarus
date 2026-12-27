@@ -3,7 +3,8 @@
 // instead of sharing one (where the malware guard and enrich were cut off).
 import { READING_PARTS_COUNT } from "./job-constants";
 
-export type Step = "readings" | "guard" | "early" | "discovery" | "sweep" | "enrich" | "qday";
+export type Step =
+  "readings" | "guard" | "early" | "discovery" | "sweep" | "enrich" | "qday" | "ledger";
 
 /** The readings tick that runs only the malware guard, and the one that also scores Early Signal. */
 export const GUARD_PART = READING_PARTS_COUNT - 2;
@@ -12,7 +13,8 @@ export const EARLY_PART = READING_PARTS_COUNT - 1;
 export function stepsFor(job: string, part: number): Step[] {
   if (job === "qday") return ["qday"];
   if (job === "readings") {
-    if (part === GUARD_PART) return ["guard"];
+    // Guard first (PR #91), then the Calls-fingerprint backup: this tick has no star readings.
+    if (part === GUARD_PART) return ["guard", "ledger"];
     // Early Signal first: on 25 Dec the run was cut off right after the readings write, before
     // scoring began. Scoring uses the readings already stored, so it needn't wait for this hour's.
     if (part === EARLY_PART) return ["early", "readings"];

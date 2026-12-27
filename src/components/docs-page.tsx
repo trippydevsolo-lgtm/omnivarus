@@ -452,6 +452,9 @@ const SECTIONS: {
         "Once a day, between 01:00 and 02:00 UTC, Omnivarus publishes a fingerprint of every call to the calls-ledger branch of its public GitHub repository, trippydevsolo-lgtm/omnivarus. Each day gets one new file, ledger/YYYY-MM-DD.json, and earlier files are never edited or replaced. GitHub's commit history shows when each file was added, so the record sits outside this site.",
       ),
       msg(
+        "If the daily fingerprint is missed, an hourly backup publishes it later the same day, from 02:00 UTC onward. The 01:00 UTC Workflow stays the primary path.",
+      ),
+      msg(
         "A fingerprint is a SHA-256 hash. Each call gets up to three. The call fingerprint covers everything fixed when the call is made: join with | the text v1, the call id, the repo id, the repo name, the call time as Unix milliseconds, the score, the confidence, stars at call, forks at call, and the reasons as JSON with keys sorted and no spaces. The 7-day and 30-day result fingerprints cover v1, the call id, 7d or 30d, the star count recorded and the time it was recorded as Unix milliseconds; they are empty until that result exists. The file also carries one fingerprint for the whole list (each line is id:call:7-day:30-day, with - for an empty result, joined by line breaks) and the previous day's fingerprint, so the files form a chain.",
       ),
       msg(

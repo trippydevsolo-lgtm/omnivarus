@@ -28,7 +28,7 @@ import {
   type GhRepo,
 } from "./radar.server";
 import { isPublicRepo } from "./visibility";
-import { loadLedgerRows } from "./calls-ledger.server";
+import { backupLedgerNow, loadLedgerRows } from "./calls-ledger.server";
 import { postDiscordAlerts } from "./discord-alerts.server";
 import { watchGithubRateLimit } from "./rate-limit.server";
 import { reportError } from "./sentry";
@@ -50,10 +50,11 @@ async function claim(job: string, gapSeconds: number): Promise<boolean> {
 }
 
 /** When a job last finished, from the same lease table; null when it never has. */
-async function lastDone(job: string): Promise<number | null> {
-  const { data } = await (
-    await admin()
-  )
+async function lastDone(
+  job: string,
+  db?: Awaited<ReturnType<typeof admin>>,
+): Promise<number | null> {
+  const { data } = await (db ?? (await admin()))
     .from("job_state")
     .select("last_run_at")
     .eq("name", job)
@@ -66,7 +67,8 @@ async function lastDone(job: string): Promise<number | null> {
  * so a cut-off run shows up instead of failing silently.
  */
 async function warnIfUnfinished(job: string): Promise<void> {
-  const [startedAt, doneAt] = await Promise.all([lastDone(job), lastDone(`${job}:done`)]);
+  const db = await admin();
+  const [startedAt, doneAt] = await Promise.all([lastDone(job, db), lastDone(`${job}:done`, db)]);
   if (!unfinished(startedAt, doneAt, Date.now())) return;
   reportError(
     new Error(
@@ -676,6 +678,11 @@ function storedSpike(r: {
 export const GUARD_WIDTH = 4;
 /** Counted from the step's start. The tick answers at 3 s; background work must stay well under 10 s. */
 export const GUARD_BUDGET_MS = 6000;
+/**
+ * Guard tick cap from the tick's start: guard 6 s, then the ledger backup uses whatever remains.
+ * Leaves ~2 s of the 10 s host window for snapshots. A cut-off backup retries next hour.
+ */
+export const GUARD_TICK_BUDGET_MS = 8000;
 const GUARD_CHECKED_KEY = "guard_checked";
 
 type GuardRepo = {
@@ -938,8 +945,10 @@ export async function runJob(job: string, part: number) {
     scored?: { updated: number; calls: number } | null;
     discord?: unknown;
     rateLimit?: unknown;
+    ledger?: unknown;
     failed?: string[];
   } = {};
+  const tickStartedMs = Date.now();
   for (const step of stepsFor(job, part)) {
     try {
       if (step === "readings") result.readings = await refreshReadings(part);
@@ -948,6 +957,7 @@ export async function runJob(job: string, part: number) {
       else if (step === "sweep") result.sweep = await runSweep();
       else if (step === "enrich") result.enriched = await enrich();
       else if (step === "guard") result.guarded = await guardSweep();
+      else if (step === "ledger") result.ledger = await runLedgerBackup(tickStartedMs);
       else if (step === "early") {
         const scored = await recompute();
         result.scored = scored;
@@ -961,6 +971,14 @@ export async function runJob(job: string, part: number) {
   }
   if (job === "signals") result.rateLimit = await watchGithubRateLimit();
   return result;
+}
+
+/** Runs the fingerprint backup inside the guard tick's remaining time budget. */
+async function runLedgerBackup(tickStartedMs: number) {
+  const remaining = Math.max(0, GUARD_TICK_BUDGET_MS - (Date.now() - tickStartedMs));
+  const ran = await budgeted([true], 1, remaining, async () => backupLedgerNow());
+  if (ran.length === 0) throw new Error('Scheduled step "ledger" was cut off by the time budget');
+  return ran[0];
 }
 
 const CALL_COLS =

@@ -3623,7 +3623,10 @@
   "Hourly malware guard and evidence step finish again": "17508d217a",
   "The malware guard and the evidence step had not finished an hourly run since 27 December, because each shared a short run with slower work. The guard now has its own scheduled run and a time budget. Evidence runs first on the signals tick, also on a time budget. Star readings take the stalest repos first, at most today's eighth of the catalogue, and a run that stops early covers the rest next tick. Early Signal is unchanged. How repos are scored and flagged is unchanged.": "c55c77030e",
   "Daily discovery waits 19.5 hours": "76ff93c99d",
-  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd"
+  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd",
+  "If the daily fingerprint is missed, an hourly backup publishes it later the same day": "012396acb9",
+  "If the daily fingerprint is missed, an hourly backup publishes it later the same day, from 02:00 UTC onward. The 01:00 UTC Workflow stays the primary path.": "b97ea402f8",
+  "The daily Calls fingerprint still publishes from the 01:00 UTC Workflow. If that run is skipped, the hourly malware-guard tick checks from 02:00 UTC whether today's fingerprint is already recorded and, only if it is missing, publishes it with the same repeat-safe job. The next hour retries on its own. No score, label, flag or Call changes.": "8ebd427f2b"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -7249,7 +7252,10 @@
   "Hourly malware guard and evidence step finish again": "17508d217a",
   "The malware guard and the evidence step had not finished an hourly run since 27 December, because each shared a short run with slower work. The guard now has its own scheduled run and a time budget. Evidence runs first on the signals tick, also on a time budget. Star readings take the stalest repos first, at most today's eighth of the catalogue, and a run that stops early covers the rest next tick. Early Signal is unchanged. How repos are scored and flagged is unchanged.": "c55c77030e",
   "Daily discovery waits 19.5 hours": "76ff93c99d",
-  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd"
+  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd",
+  "If the daily fingerprint is missed, an hourly backup publishes it later the same day": "012396acb9",
+  "If the daily fingerprint is missed, an hourly backup publishes it later the same day, from 02:00 UTC onward. The 01:00 UTC Workflow stays the primary path.": "b97ea402f8",
+  "The daily Calls fingerprint still publishes from the 01:00 UTC Workflow. If that run is skipped, the hourly malware-guard tick checks from 02:00 UTC whether today's fingerprint is already recorded and, only if it is missing, publishes it with the same repeat-safe job. The next hour retries on its own. No score, label, flag or Call changes.": "8ebd427f2b"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -10878,7 +10884,10 @@
   "Hourly malware guard and evidence step finish again": "17508d217a",
   "The malware guard and the evidence step had not finished an hourly run since 27 December, because each shared a short run with slower work. The guard now has its own scheduled run and a time budget. Evidence runs first on the signals tick, also on a time budget. Star readings take the stalest repos first, at most today's eighth of the catalogue, and a run that stops early covers the rest next tick. Early Signal is unchanged. How repos are scored and flagged is unchanged.": "c55c77030e",
   "Daily discovery waits 19.5 hours": "76ff93c99d",
-  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd"
+  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd",
+  "If the daily fingerprint is missed, an hourly backup publishes it later the same day": "012396acb9",
+  "If the daily fingerprint is missed, an hourly backup publishes it later the same day, from 02:00 UTC onward. The 01:00 UTC Workflow stays the primary path.": "b97ea402f8",
+  "The daily Calls fingerprint still publishes from the 01:00 UTC Workflow. If that run is skipped, the hourly malware-guard tick checks from 02:00 UTC whether today's fingerprint is already recorded and, only if it is missing, publishes it with the same repeat-safe job. The next hour retries on its own. No score, label, flag or Call changes.": "8ebd427f2b"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -14504,7 +14513,10 @@
   "Hourly malware guard and evidence step finish again": "17508d217a",
   "The malware guard and the evidence step had not finished an hourly run since 27 December, because each shared a short run with slower work. The guard now has its own scheduled run and a time budget. Evidence runs first on the signals tick, also on a time budget. Star readings take the stalest repos first, at most today's eighth of the catalogue, and a run that stops early covers the rest next tick. Early Signal is unchanged. How repos are scored and flagged is unchanged.": "c55c77030e",
   "Daily discovery waits 19.5 hours": "76ff93c99d",
-  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd"
+  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd",
+  "If the daily fingerprint is missed, an hourly backup publishes it later the same day": "012396acb9",
+  "If the daily fingerprint is missed, an hourly backup publishes it later the same day, from 02:00 UTC onward. The 01:00 UTC Workflow stays the primary path.": "b97ea402f8",
+  "The daily Calls fingerprint still publishes from the 01:00 UTC Workflow. If that run is skipped, the hourly malware-guard tick checks from 02:00 UTC whether today's fingerprint is already recorded and, only if it is missing, publishes it with the same repeat-safe job. The next hour retries on its own. No score, label, flag or Call changes.": "8ebd427f2b"
  },
  "ar": {
   "chrome.skip": "be504f616f",
@@ -18110,7 +18122,10 @@
   "Hourly malware guard and evidence step finish again": "17508d217a",
   "The malware guard and the evidence step had not finished an hourly run since 27 December, because each shared a short run with slower work. The guard now has its own scheduled run and a time budget. Evidence runs first on the signals tick, also on a time budget. Star readings take the stalest repos first, at most today's eighth of the catalogue, and a run that stops early covers the rest next tick. Early Signal is unchanged. How repos are scored and flagged is unchanged.": "c55c77030e",
   "Daily discovery waits 19.5 hours": "76ff93c99d",
-  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd"
+  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd",
+  "If the daily fingerprint is missed, an hourly backup publishes it later the same day": "012396acb9",
+  "If the daily fingerprint is missed, an hourly backup publishes it later the same day, from 02:00 UTC onward. The 01:00 UTC Workflow stays the primary path.": "b97ea402f8",
+  "The daily Calls fingerprint still publishes from the 01:00 UTC Workflow. If that run is skipped, the hourly malware-guard tick checks from 02:00 UTC whether today's fingerprint is already recorded and, only if it is missing, publishes it with the same repeat-safe job. The next hour retries on its own. No score, label, flag or Call changes.": "8ebd427f2b"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -21716,7 +21731,10 @@
   "Hourly malware guard and evidence step finish again": "17508d217a",
   "The malware guard and the evidence step had not finished an hourly run since 27 December, because each shared a short run with slower work. The guard now has its own scheduled run and a time budget. Evidence runs first on the signals tick, also on a time budget. Star readings take the stalest repos first, at most today's eighth of the catalogue, and a run that stops early covers the rest next tick. Early Signal is unchanged. How repos are scored and flagged is unchanged.": "c55c77030e",
   "Daily discovery waits 19.5 hours": "76ff93c99d",
-  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd"
+  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd",
+  "If the daily fingerprint is missed, an hourly backup publishes it later the same day": "012396acb9",
+  "If the daily fingerprint is missed, an hourly backup publishes it later the same day, from 02:00 UTC onward. The 01:00 UTC Workflow stays the primary path.": "b97ea402f8",
+  "The daily Calls fingerprint still publishes from the 01:00 UTC Workflow. If that run is skipped, the hourly malware-guard tick checks from 02:00 UTC whether today's fingerprint is already recorded and, only if it is missing, publishes it with the same repeat-safe job. The next hour retries on its own. No score, label, flag or Call changes.": "8ebd427f2b"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -25322,7 +25340,10 @@
   "Hourly malware guard and evidence step finish again": "17508d217a",
   "The malware guard and the evidence step had not finished an hourly run since 27 December, because each shared a short run with slower work. The guard now has its own scheduled run and a time budget. Evidence runs first on the signals tick, also on a time budget. Star readings take the stalest repos first, at most today's eighth of the catalogue, and a run that stops early covers the rest next tick. Early Signal is unchanged. How repos are scored and flagged is unchanged.": "c55c77030e",
   "Daily discovery waits 19.5 hours": "76ff93c99d",
-  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd"
+  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd",
+  "If the daily fingerprint is missed, an hourly backup publishes it later the same day": "012396acb9",
+  "If the daily fingerprint is missed, an hourly backup publishes it later the same day, from 02:00 UTC onward. The 01:00 UTC Workflow stays the primary path.": "b97ea402f8",
+  "The daily Calls fingerprint still publishes from the 01:00 UTC Workflow. If that run is skipped, the hourly malware-guard tick checks from 02:00 UTC whether today's fingerprint is already recorded and, only if it is missing, publishes it with the same repeat-safe job. The next hour retries on its own. No score, label, flag or Call changes.": "8ebd427f2b"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -28948,7 +28969,10 @@
   "Hourly malware guard and evidence step finish again": "17508d217a",
   "The malware guard and the evidence step had not finished an hourly run since 27 December, because each shared a short run with slower work. The guard now has its own scheduled run and a time budget. Evidence runs first on the signals tick, also on a time budget. Star readings take the stalest repos first, at most today's eighth of the catalogue, and a run that stops early covers the rest next tick. Early Signal is unchanged. How repos are scored and flagged is unchanged.": "c55c77030e",
   "Daily discovery waits 19.5 hours": "76ff93c99d",
-  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd"
+  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd",
+  "If the daily fingerprint is missed, an hourly backup publishes it later the same day": "012396acb9",
+  "If the daily fingerprint is missed, an hourly backup publishes it later the same day, from 02:00 UTC onward. The 01:00 UTC Workflow stays the primary path.": "b97ea402f8",
+  "The daily Calls fingerprint still publishes from the 01:00 UTC Workflow. If that run is skipped, the hourly malware-guard tick checks from 02:00 UTC whether today's fingerprint is already recorded and, only if it is missing, publishes it with the same repeat-safe job. The next hour retries on its own. No score, label, flag or Call changes.": "8ebd427f2b"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -32577,7 +32601,10 @@
   "Hourly malware guard and evidence step finish again": "17508d217a",
   "The malware guard and the evidence step had not finished an hourly run since 27 December, because each shared a short run with slower work. The guard now has its own scheduled run and a time budget. Evidence runs first on the signals tick, also on a time budget. Star readings take the stalest repos first, at most today's eighth of the catalogue, and a run that stops early covers the rest next tick. Early Signal is unchanged. How repos are scored and flagged is unchanged.": "c55c77030e",
   "Daily discovery waits 19.5 hours": "76ff93c99d",
-  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd"
+  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd",
+  "If the daily fingerprint is missed, an hourly backup publishes it later the same day": "012396acb9",
+  "If the daily fingerprint is missed, an hourly backup publishes it later the same day, from 02:00 UTC onward. The 01:00 UTC Workflow stays the primary path.": "b97ea402f8",
+  "The daily Calls fingerprint still publishes from the 01:00 UTC Workflow. If that run is skipped, the hourly malware-guard tick checks from 02:00 UTC whether today's fingerprint is already recorded and, only if it is missing, publishes it with the same repeat-safe job. The next hour retries on its own. No score, label, flag or Call changes.": "8ebd427f2b"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -36183,7 +36210,10 @@
   "Hourly malware guard and evidence step finish again": "17508d217a",
   "The malware guard and the evidence step had not finished an hourly run since 27 December, because each shared a short run with slower work. The guard now has its own scheduled run and a time budget. Evidence runs first on the signals tick, also on a time budget. Star readings take the stalest repos first, at most today's eighth of the catalogue, and a run that stops early covers the rest next tick. Early Signal is unchanged. How repos are scored and flagged is unchanged.": "c55c77030e",
   "Daily discovery waits 19.5 hours": "76ff93c99d",
-  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd"
+  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd",
+  "If the daily fingerprint is missed, an hourly backup publishes it later the same day": "012396acb9",
+  "If the daily fingerprint is missed, an hourly backup publishes it later the same day, from 02:00 UTC onward. The 01:00 UTC Workflow stays the primary path.": "b97ea402f8",
+  "The daily Calls fingerprint still publishes from the 01:00 UTC Workflow. If that run is skipped, the hourly malware-guard tick checks from 02:00 UTC whether today's fingerprint is already recorded and, only if it is missing, publishes it with the same repeat-safe job. The next hour retries on its own. No score, label, flag or Call changes.": "8ebd427f2b"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -39810,6 +39840,9 @@
   "Hourly malware guard and evidence step finish again": "17508d217a",
   "The malware guard and the evidence step had not finished an hourly run since 27 December, because each shared a short run with slower work. The guard now has its own scheduled run and a time budget. Evidence runs first on the signals tick, also on a time budget. Star readings take the stalest repos first, at most today's eighth of the catalogue, and a run that stops early covers the rest next tick. Early Signal is unchanged. How repos are scored and flagged is unchanged.": "c55c77030e",
   "Daily discovery waits 19.5 hours": "76ff93c99d",
-  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd"
+  "The daily discovery sweep now runs after 19.5 hours instead of 20 hours, so a tick that lands a few seconds early still counts as due. Outside evidence still picks half by Early Signal score once a repo has 7 days of readings, and the rest by momentum. Oldest evidence time only breaks ties. No score, label or Call changes.": "fde88b52cd",
+  "If the daily fingerprint is missed, an hourly backup publishes it later the same day": "012396acb9",
+  "If the daily fingerprint is missed, an hourly backup publishes it later the same day, from 02:00 UTC onward. The 01:00 UTC Workflow stays the primary path.": "b97ea402f8",
+  "The daily Calls fingerprint still publishes from the 01:00 UTC Workflow. If that run is skipped, the hourly malware-guard tick checks from 02:00 UTC whether today's fingerprint is already recorded and, only if it is missing, publishes it with the same repeat-safe job. The next hour retries on its own. No score, label, flag or Call changes.": "8ebd427f2b"
  }
 }

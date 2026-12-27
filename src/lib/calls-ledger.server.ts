@@ -9,6 +9,7 @@ import {
   type CallRecord,
   type Ledger,
 } from "./calls-ledger";
+import { backupLedger, type LedgerBackupResult } from "./ledger-backup";
 import { ghSend, publicDb } from "./radar.server";
 
 const RECORD_COLS =
@@ -195,6 +196,27 @@ export async function publishLedgerNow(): Promise<PublishResult> {
       if (error) throw new Error(`Fingerprint record could not be saved: ${error.message}`);
     },
     send: ghSend,
+  });
+}
+
+/** One read: whether `calls_ledger` already has a row for this UTC day. No GitHub, no Calls. */
+export async function hasTodayLedger(day: string): Promise<boolean> {
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data, error } = await supabaseAdmin
+    .from("calls_ledger")
+    .select("day")
+    .eq("day", day)
+    .maybeSingle();
+  if (error) throw new Error(`Fingerprint record could not be read: ${error.message}`);
+  return data?.day === day;
+}
+
+/** Hourly backup: cheap day check, then the same repeat-safe publish as the Workflow. */
+export async function backupLedgerNow(): Promise<LedgerBackupResult> {
+  return backupLedger({
+    now: () => new Date(),
+    hasToday: hasTodayLedger,
+    publish: publishLedgerNow,
   });
 }
 
