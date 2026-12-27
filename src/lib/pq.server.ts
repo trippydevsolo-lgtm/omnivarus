@@ -36,20 +36,28 @@ export async function readScan(owner: string, name: string) {
   const db = publicDb();
   const cols = "full_name, score, result, scanned_at";
   const full = `${owner}/${name}`.replace(/[\\%_]/g, (c) => `\\${c}`);
-  let { data } = await db.from("pq_scans").select(cols).ilike("full_name", full).maybeSingle();
+  let { data, error } = await db
+    .from("pq_scans")
+    .select(cols)
+    .ilike("full_name", full)
+    .maybeSingle();
+  if (error) throw new Error(error.message);
   if (!data) {
     // A repo that moved or was renamed keeps its report: look the old name up.
-    const { data: alias } = await db
+    const { data: alias, error: aliasError } = await db
       .from("repo_aliases")
       .select("repo_id")
       .eq("old_name", `${owner}/${name}`.toLowerCase())
       .maybeSingle();
-    if (alias)
-      ({ data } = await db
+    if (aliasError) throw new Error(aliasError.message);
+    if (alias) {
+      ({ data, error } = await db
         .from("pq_scans")
         .select(cols)
         .eq("repo_id", alias.repo_id)
         .maybeSingle());
+      if (error) throw new Error(error.message);
+    }
   }
   if (!data) return null;
   return {

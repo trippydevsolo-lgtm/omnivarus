@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { authenticateCronRequest } from "@/integrations/supabase/cron-auth";
 import { READING_PARTS, runJob } from "@/lib/early.server";
+import { withNoStore } from "@/lib/http-cache";
 import { broadcastLive } from "@/lib/live.server";
 import { runTickWithHourlyCheckIn } from "@/lib/sentry-cron";
 import { refreshSnapshots } from "@/lib/snapshot-refresh.server";
@@ -12,7 +13,7 @@ export const Route = createFileRoute("/api/public/jobs/tick")({
     handlers: {
       POST: async ({ request }) => {
         const authFailure = await authenticateCronRequest(request);
-        if (authFailure) return authFailure;
+        if (authFailure) return withNoStore(authFailure);
         const body = (await request.json().catch(() => ({}))) as { job?: string; part?: number };
         const part =
           Number.isInteger(body.part) && (body.part ?? 0) >= 0 && (body.part ?? 0) < READING_PARTS
@@ -32,7 +33,7 @@ export const Route = createFileRoute("/api/public/jobs/tick")({
         const snapshots = await refreshSnapshots();
         // Open tabs refetch on this ping (throttled); a failed ping never fails the job.
         const live = await broadcastLive({ kind: job });
-        return Response.json({ ok: true, result, snapshots, live });
+        return withNoStore(Response.json({ ok: true, result, snapshots, live }));
       },
     },
   },

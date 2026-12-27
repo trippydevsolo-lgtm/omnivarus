@@ -70,7 +70,7 @@ export function parseRepoSitemapPage(raw: string): number | null {
 }
 
 export function sitemapResponse(body: string): Response {
-  return xmlResponse(body, "application/xml", 3600);
+  return xmlResponse(body, "application/xml", SITEMAP_CACHE_CONTROL);
 }
 
 export function sitemapNotFound(): Response {

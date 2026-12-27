@@ -4,6 +4,7 @@
  * Early Signal stays hidden for its first 7 days, estimates are marked as estimates.
  */
 import { earlyView } from "@/lib/early";
+import { HOURLY_CACHE_CONTROL, NO_STORE_CACHE_CONTROL } from "@/lib/http-cache";
 import { pqGrade } from "@/lib/pq";
 import { SECTOR_NAMES } from "@/lib/sectors";
 import { classifySignal, hasGrowthEvidence } from "@/lib/signals";
@@ -111,11 +112,11 @@ export function parseListParams(q: URLSearchParams): {
     : { limit, sort, sector };
 }
 
-export const apiHeaders = (maxAge = 300) => ({
-  "Cache-Control": `public, max-age=${maxAge}, s-maxage=${maxAge}`,
+export const apiHeaders = (cacheControl = HOURLY_CACHE_CONTROL) => ({
+  "Cache-Control": cacheControl,
   "Access-Control-Allow-Origin": "*",
   "X-Content-Type-Options": "nosniff",
 });
 
 export const apiError = (status: number, error: string) =>
-  Response.json({ v: API_VERSION, error }, { status, headers: apiHeaders(60) });
+  Response.json({ v: API_VERSION, error }, { status, headers: apiHeaders(NO_STORE_CACHE_CONTROL) });

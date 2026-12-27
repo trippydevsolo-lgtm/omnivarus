@@ -2,6 +2,7 @@ import { docsHref } from "@/lib/docs-topics";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { SITE_ORIGIN } from "@/lib/feeds";
+import { DAILY_CACHE_CONTROL } from "@/lib/http-cache";
 import { API_LIMIT_MAX, API_SORTS, API_VERSION, apiHeaders } from "@/lib/public-api";
 
 // Public API v1: what's here. Free, read-only, no key.
@@ -24,7 +25,7 @@ export const Route = createFileRoute("/api/public/v1/")({
               "Not financial or security advice. See the Terms.",
             ],
           },
-          { headers: apiHeaders(3600) },
+          { headers: apiHeaders(DAILY_CACHE_CONTROL) },
         ),
     },
   },

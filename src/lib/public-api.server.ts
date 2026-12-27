@@ -19,11 +19,12 @@ export function apiLoadRepo(owner: string, name: string) {
 async function readRepo(owner: string, name: string) {
   if (!VALID.test(owner) || !VALID.test(name)) return null;
   const full = `${owner}/${name}`.replace(/[\\%_]/g, (c) => `\\${c}`);
-  const { data } = await publicDb()
+  const { data, error } = await publicDb()
     .from("repos")
     .select(COLS)
     .ilike("full_name", full)
     .maybeSingle();
+  if (error) throw new Error(error.message);
   if (!data || data.flagged) return null;
   const scan = await readScan(data.owner, data.name);
   return {

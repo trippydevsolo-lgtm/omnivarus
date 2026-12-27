@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-27",
+    title: msg("Public reads send cache headers"),
+    body: msg(
+      "Public JSON, badges, cards, widgets, feeds and preview pictures now say how long a browser or cache may reuse them. Hourly readings last five minutes, then may be served stale for ten more. Daily Calls files last one hour. Error responses, the job tick, inbound mail and signed-in exports stay uncached. Sitemap headers are unchanged. No score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-27",
     title: msg("Backup and recovery: hourly job alarm, smoke check and weekly Calls export"),
     body: msg(
       "Sentry now gets one cron check-in from the hourly malware-guard tick, so two missed hours raise an alarm. A free GitHub Actions smoke check loads the public pages every 30 minutes, and a weekly export saves public Calls and ledger fingerprints for 90 days. Docs explain how to recover. The export is not a full database backup. Hourly readings, the ledger backup and Early Signal are unchanged. No score, label, flag or Call changes.",

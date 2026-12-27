@@ -1094,6 +1094,7 @@ export async function loadCall(n: number) {
   const c = row.data?.[0];
   if (!c) return { call: null, n, total: total.count ?? 0 };
   const live = await db.from("repos").select("stars").eq("id", c.repo_id).maybeSingle();
+  if (live.error) throw new Error("Call unavailable");
   return { call: { ...c, stars_now: live.data?.stars ?? null }, n, total: total.count ?? 0 };
 }
 

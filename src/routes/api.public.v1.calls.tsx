@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { LEDGER_FORMAT, LEDGER_VERSION } from "@/lib/calls-ledger";
 import { loadCallRecords } from "@/lib/calls-ledger.server";
 import { CALLS_CACHE_MS, publicApiCache } from "@/lib/memo-cache";
+import { DAILY_CACHE_CONTROL } from "@/lib/http-cache";
 import { API_VERSION, apiError, apiHeaders } from "@/lib/public-api";
 
 // Public API v1: every Call as stored, the same rows as /api/public/calls.json (Docs #calls-proof).
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/api/public/v1/calls")({
               count: calls.length,
               calls,
             },
-            { headers: apiHeaders(60) },
+            { headers: apiHeaders(DAILY_CACHE_CONTROL) },
           );
         } catch (error) {
           console.error("API calls failed", error);
