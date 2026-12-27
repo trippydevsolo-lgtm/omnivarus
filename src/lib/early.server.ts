@@ -605,6 +605,14 @@ export async function enrich(limit = ENRICH_LIMIT): Promise<number> {
     const skipped = data.length - completed;
     await finished("enrich", startedMs);
     console.log(`[job] enrich done: ${completed} of ${data.length}, skipped ${skipped}`);
+    // A finished marker must not hide a run that saved nothing.
+    if (data.length > 0 && completed === 0) {
+      reportError(new Error(`enrich finished 0 of ${data.length}, all timed out or failed`), {
+        runtime: "server",
+        url: TICK_URL,
+        where: "job:enrich",
+      });
+    }
   }
 }
 

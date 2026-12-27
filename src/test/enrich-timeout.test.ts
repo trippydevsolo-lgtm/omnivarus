@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { ENRICH_LIMIT, ENRICH_REPO_MS, ENRICH_WIDTH } from "@/lib/early.server";
+import { ENRICH_BUDGET_MS, ENRICH_LIMIT, ENRICH_REPO_MS, ENRICH_WIDTH } from "@/lib/early.server";
+import { reportError } from "@/lib/sentry";
 
 type Candidate = {
   id: number;
@@ -66,6 +67,7 @@ const state = vi.hoisted(() => ({
   claims: [] as string[],
   updated: [] as { id: number; ext_at: string }[],
   hangSignals: [] as AbortSignal[],
+  hangAll: false,
   candidates: [
     {
       id: 1,
@@ -116,7 +118,7 @@ const state = vi.hoisted(() => ({
 
 const ghMock = vi.hoisted(() =>
   vi.fn(async (path: string, _post?: unknown, signal?: AbortSignal) => {
-    const hang = path.includes("hang/slow") || path.includes('"hang"');
+    const hang = state.hangAll || path.includes("hang/slow") || path.includes('"hang"');
     if (hang) {
       if (signal) state.hangSignals.push(signal);
       return await new Promise(() => undefined);
@@ -132,7 +134,8 @@ vi.mock("@/lib/radar.server", async (importOriginal) => {
   return { ...orig, gh: ghMock };
 });
 
-vi.mock("@/lib/sentry", () => ({ reportError: vi.fn(), flushReports: vi.fn() }));
+const sentry = vi.hoisted(() => ({ reportError: vi.fn(), flushReports: vi.fn() }));
+vi.mock("@/lib/sentry", () => sentry);
 
 vi.mock("@/integrations/supabase/client.server", () => {
   const reposQuery = () => {
@@ -173,7 +176,9 @@ describe("hourly enrich timeout", () => {
     state.claims = [];
     state.updated = [];
     state.hangSignals = [];
+    state.hangAll = false;
     ghMock.mockClear();
+    sentry.reportError.mockReset();
     vi.stubGlobal(
       "fetch",
       vi.fn(async (input: RequestInfo | URL) => {
@@ -186,7 +191,7 @@ describe("hourly enrich timeout", () => {
         }
         if (parsed.hostname === "hn.algolia.com") {
           const query = parsed.searchParams.get("query") ?? "";
-          if (query.includes("hang/slow")) {
+          if (state.hangAll || query.includes("hang/slow")) {
             return await new Promise(() => undefined);
           }
           return { ok: true, json: async () => ({ hits: [] }) };
@@ -222,6 +227,35 @@ describe("hourly enrich timeout", () => {
     expect(console.log).toHaveBeenCalledWith("[job] enrich done: 3 of 4, skipped 1");
     expect(console.log).toHaveBeenCalledWith(
       expect.stringMatching(/^\[job] enrich hang\/slow \d+ms$/),
+    );
+    expect(sentry.reportError).not.toHaveBeenCalled();
+  });
+
+  it("still starts the second pair after a 3 s first wave, inside the 5 s budget", async () => {
+    expect(ENRICH_BUDGET_MS).toBe(5000);
+    expect(ENRICH_REPO_MS).toBe(3000);
+    const { enrich } = await import("@/lib/early.server");
+    const pending = enrich();
+    await vi.advanceTimersByTimeAsync(ENRICH_REPO_MS);
+    expect(await pending).toBe(3);
+    expect(state.updated.map((u) => u.id).sort((a, b) => a - b)).toEqual([2, 3, 4]);
+  });
+
+  it("reports once to Sentry when every picked repo times out, and still writes enrich:done", async () => {
+    state.hangAll = true;
+    const { enrich } = await import("@/lib/early.server");
+    const pending = enrich();
+    await vi.advanceTimersByTimeAsync(ENRICH_REPO_MS * 2);
+    expect(await pending).toBe(0);
+    expect(state.updated).toEqual([]);
+    expect(state.claims).toContain("enrich:done");
+    expect(console.log).toHaveBeenCalledWith("[job] enrich done: 0 of 4, skipped 4");
+    expect(reportError).toHaveBeenCalledTimes(1);
+    expect(reportError).toHaveBeenCalledWith(
+      expect.objectContaining({
+        message: "enrich finished 0 of 4, all timed out or failed",
+      }),
+      expect.objectContaining({ where: "job:enrich" }),
     );
   });
 });
