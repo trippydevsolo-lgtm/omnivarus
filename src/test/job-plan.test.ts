@@ -14,7 +14,9 @@ import {
   EARLY_BATCH,
   EARLY_BUDGET_MS,
   ENRICH_BUDGET_MS,
+  ENRICH_DEADLINE_MS,
   ENRICH_LIMIT,
+  ENRICH_MIN_REMAINING_MS,
   ENRICH_REPO_MS,
   ENRICH_WIDTH,
   enrichPick,
@@ -190,6 +192,10 @@ describe("step budgets fit the host window", () => {
     expect(ENRICH_LIMIT).toBe(4);
     expect(ENRICH_WIDTH).toBe(2);
     expect(ENRICH_REPO_MS).toBe(3000);
+    expect(ENRICH_DEADLINE_MS).toBe(4000);
+    expect(ENRICH_MIN_REMAINING_MS).toBe(1000);
+    expect(ENRICH_DEADLINE_MS).toBeLessThanOrEqual(HOST_BACKGROUND_MS - BACKGROUND_MARGIN_MS);
+    expect(ENRICH_REPO_MS).toBeLessThan(ENRICH_DEADLINE_MS);
     expect(ENRICH_REPO_MS).toBeLessThan(ENRICH_BUDGET_MS);
     expect(GUARD_WIDTH).toBe(4);
   });

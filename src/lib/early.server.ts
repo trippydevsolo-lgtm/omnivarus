@@ -488,8 +488,30 @@ export const ENRICH_LIMIT = 4;
 export const ENRICH_WIDTH = 2;
 /** Counted from the step's start. The tick answers at 3 s; background work must stay well under 10 s. */
 export const ENRICH_BUDGET_MS = 5000;
+/**
+ * Whole-step deadline from enrich start. Started repos finish or abort by then, so enrich:done
+ * lands before about 4.2 s — inside the host's ~5–7 s cutoff.
+ */
+export const ENRICH_DEADLINE_MS = 4000;
+/** Do not start a new repo when less than this remains before the deadline. */
+export const ENRICH_MIN_REMAINING_MS = 1000;
 /** Hard cap for one repo. A slow lookup is abandoned and that repo is picked again next hour. */
 export const ENRICH_REPO_MS = 3000;
+
+/** Milliseconds left before the enrich step deadline. */
+export function enrichRemainingMs(startedMs: number, now = Date.now()): number {
+  return ENRICH_DEADLINE_MS - (now - startedMs);
+}
+
+/** A new repo may start only when at least ENRICH_MIN_REMAINING_MS remains. */
+export function enrichCanStart(remainingMs: number): boolean {
+  return remainingMs >= ENRICH_MIN_REMAINING_MS;
+}
+
+/** Per-repo abort timeout: the hard cap, or less when the step deadline is closer. */
+export function enrichRepoTimeoutMs(remainingMs: number): number {
+  return Math.min(ENRICH_REPO_MS, Math.max(0, remainingMs));
+}
 
 function abortError(): Error {
   return Object.assign(new Error("enrich repo timed out"), { name: "AbortError" });
@@ -546,9 +568,9 @@ export function enrichPick(
 
 /** Gathers outside evidence for the most promising repos that have none yet, or whose evidence is 3 days old. */
 export async function enrich(limit = ENRICH_LIMIT): Promise<number> {
+  const startedMs = Date.now();
   await warnIfUnfinished("enrich");
   if (!(await claim("enrich", 50 * 60))) return 0;
-  const startedMs = Date.now();
   const db = await admin();
   const stale = new Date(Date.now() - 3 * 86_400_000).toISOString();
   const due = () =>
@@ -575,28 +597,32 @@ export async function enrich(limit = ENRICH_LIMIT): Promise<number> {
       .limit(pool),
   ]);
   const data = enrichPick(byScore.data ?? [], byMomentum.data ?? [], limit);
-  // A few at a time, and none started after the budget, so the step ends inside the host's limit.
+  // A few at a time. None start with under 1 s left before the 4 s deadline, and each repo's
+  // abort timeout shrinks to the time left, so started work ends by the deadline.
   // One repo that fails is reported and skipped, so it can't stop the step for the rest.
-  // Each repo also has a hard time limit: a hang is abandoned and ext_at is left as-is.
+  // A hang or skip leaves ext_at as-is, so that repo is picked again next hour.
   let completed = 0;
   try {
-    const results = await budgeted(
-      data,
-      ENRICH_WIDTH,
-      Math.max(0, ENRICH_BUDGET_MS - (Date.now() - startedMs)),
-      async (r) => {
+    const results: (number | null)[] = [];
+    let next = 0;
+    const worker = async () => {
+      while (next < data.length) {
+        const left = enrichRemainingMs(startedMs);
+        if (!enrichCanStart(left)) break;
+        const r = data[next++] as (typeof data)[number];
         try {
-          return await enrichOne(db, r);
+          results.push(await enrichOne(db, r, left));
         } catch (error) {
           reportError(error, {
             runtime: "server",
             url: TICK_URL,
             where: `job:enrich:${r.full_name}`,
           });
-          return null;
+          results.push(null);
         }
-      },
-    );
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(ENRICH_WIDTH, data.length) }, worker));
     completed = results.filter((id) => id !== null).length;
     return completed;
   } finally {
@@ -619,10 +645,11 @@ export async function enrich(limit = ENRICH_LIMIT): Promise<number> {
 async function enrichOne(
   db: Awaited<ReturnType<typeof admin>>,
   r: { id: number; full_name: string; owner: string; repo_created_at: string },
+  remainingMs: number,
 ) {
   const started = Date.now();
   const ac = new AbortController();
-  const timer = setTimeout(() => ac.abort(abortError()), ENRICH_REPO_MS);
+  const timer = setTimeout(() => ac.abort(abortError()), enrichRepoTimeoutMs(remainingMs));
   const work = evidenceFor(r, ac.signal);
   // If the timeout wins the race, a later abort rejection must not become unhandled.
   void work.catch(() => undefined);
