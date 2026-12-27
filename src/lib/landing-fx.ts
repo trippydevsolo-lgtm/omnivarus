@@ -67,7 +67,8 @@ type EarlyRanked = {
 };
 
 /**
- * Home "Top 5 right now": rank the already-loaded radar rows by Early Signal.
+ * Home "Top 5 right now": re-rank the already-loaded radar rows by Early Signal.
+ * Those rows were picked by momentum, so this is not the catalogue-wide Early Signal top 5.
  * Only a score `earlyView` would show counts; warming-up and thin scores sit after ready ones.
  * Ties keep the louder momentum. Display order only: stored scores are unchanged.
  */

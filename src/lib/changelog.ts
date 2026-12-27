@@ -8,7 +8,7 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
     date: "2026-12-27",
     title: msg("Home page formulas, lists and dossier match the live data"),
     body: msg(
-      "The home page Method formulas now match the code: Momentum uses measured windows only, each capped at +100%, and the post-quantum score names the library terms and caps instead of ± libraries. The What is Omnivarus copy no longer lists investors or community rooms, and it no longer repeats the repo count. The Top 3 strip under the hero is gone because Top 5 covers it. Top 5 right now is ranked by Early Signal score, not the same momentum order as the hero. The dossier chapter shows a live mini-dossier of the second repo on the radar, with recorded numbers only. Display only: no score, label or Call changes.",
+      "The home page Method formulas now match the code: Momentum uses measured windows only, each capped at +100%, and the post-quantum score names the library terms and caps instead of ± libraries. The What is Omnivarus copy no longer lists investors or community rooms, and it no longer repeats the repo count. The Top 3 strip under the hero is gone because Top 5 covers it. Top 5 right now re-ranks the repos already on the radar by Early Signal score, and says so: those rows were picked by momentum, so a quieter repo with a higher Early Signal is not claimed. Warming-up scores still sit after ready ones. The dossier chapter shows a live mini-dossier of the second repo on the radar, with recorded numbers only. Display only: no score, label or Call changes.",
     ),
   },
   {

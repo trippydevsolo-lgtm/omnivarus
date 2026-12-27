@@ -62,7 +62,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Hourly measured growth, Early Signal Calls with a public hit/miss record, malware and safety checks (not audits), builder profiles, post-quantum scanner.",
+          "Free radar for GitHub open source: hourly measured growth, dated Early Signal Calls with every hit and miss, safety checks (not audits) and builder profiles.",
       },
       {
         property: "og:title",
@@ -71,7 +71,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content: previewText(
-          "Hourly measured growth, Early Signal Calls with a public hit/miss record, malware and safety checks (not audits), builder profiles, post-quantum scanner.",
+          "Free radar for GitHub open source: hourly measured growth, dated Early Signal Calls with every hit and miss, safety checks (not audits) and builder profiles.",
         ),
       },
       { property: "og:type", content: "website" },
@@ -629,9 +629,11 @@ function Index() {
           </div>
           <div className="min-w-0">
             <SectionLabel>{tr("Top 5 right now")}</SectionLabel>
-            <h2 className={H2}>{tr("Highest Early Signals")}</h2>
+            <h2 className={H2}>{tr("Highest Early Signals on the radar now")}</h2>
             <p className="mt-3 text-sm text-muted-foreground">
-              {tr("Ranked by Early Signal score. Warming-up scores sit after ready ones.")}
+              {tr(
+                "Among the repos on the radar now, ranked by Early Signal score. Warming-up scores sit after ready ones.",
+              )}
             </p>
             <div className="mt-6 border border-signal">
               {earlyTop.length === 0 ? (
