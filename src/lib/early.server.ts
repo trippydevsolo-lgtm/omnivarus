@@ -483,9 +483,13 @@ async function evidenceFor(
   };
 }
 
-/** Repos looked at per hourly run, how many at once, and when to stop starting new ones. */
+/**
+ * Repos looked at per hourly run, and how many at once. All four start together: one repo needs
+ * about 1.5 to 2.5 s, so running them in two pairs left the second pair no time inside the 4 s
+ * deadline (27 Dec 2026: 0 and 2 of 4 saved after PR #97).
+ */
 export const ENRICH_LIMIT = 4;
-export const ENRICH_WIDTH = 2;
+export const ENRICH_WIDTH = 4;
 /** Counted from the step's start. The tick answers at 3 s; background work must stay well under 10 s. */
 export const ENRICH_BUDGET_MS = 5000;
 /**
@@ -597,8 +601,10 @@ export async function enrich(limit = ENRICH_LIMIT): Promise<number> {
       .limit(pool),
   ]);
   const data = enrichPick(byScore.data ?? [], byMomentum.data ?? [], limit);
-  // A few at a time. None start with under 1 s left before the 4 s deadline, and each repo's
-  // abort timeout shrinks to the time left, so started work ends by the deadline.
+  // All picked repos at once (ENRICH_WIDTH = ENRICH_LIMIT). None start with under 1 s left before
+  // the 4 s deadline, and each repo's abort timeout shrinks to the time left, so started work ends
+  // by the deadline. The deadline still counts from the step's start, so the warning and pick
+  // queries stay inside it and the whole step stays inside the host cutoff.
   // One repo that fails is reported and skipped, so it can't stop the step for the rest.
   // A hang or skip leaves ext_at as-is, so that repo is picked again next hour.
   let completed = 0;

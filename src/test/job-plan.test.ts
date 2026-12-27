@@ -190,7 +190,8 @@ describe("step budgets fit the host window", () => {
     expect(guardBudgetAfterPublish(8000)).toBe(0);
     expect(READINGS_BUDGET_MS).toBeLessThanOrEqual(HOST_BACKGROUND_MS - BACKGROUND_MARGIN_MS);
     expect(ENRICH_LIMIT).toBe(4);
-    expect(ENRICH_WIDTH).toBe(2);
+    expect(ENRICH_WIDTH).toBe(4);
+    expect(ENRICH_WIDTH).toBe(ENRICH_LIMIT);
     expect(ENRICH_REPO_MS).toBe(3000);
     expect(ENRICH_DEADLINE_MS).toBe(4000);
     expect(ENRICH_MIN_REMAINING_MS).toBe(1000);
