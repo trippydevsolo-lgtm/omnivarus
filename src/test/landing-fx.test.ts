@@ -8,6 +8,7 @@ import {
   CHAPTERS,
   countAt,
   easeOutCubic,
+  rankByEarlySignal,
 } from "@/lib/landing-fx";
 
 describe("landing chapters", () => {
@@ -49,5 +50,36 @@ describe("count-up maths", () => {
     expect(countAt(30, 1)).toBe(30);
     expect(countAt(30, 1.4)).toBe(30);
     expect(countAt(15, 0.5)).toBeLessThanOrEqual(15);
+  });
+});
+
+describe("home Top 5 Early Signal order", () => {
+  const row = (
+    id: number,
+    extra: Partial<{
+      early_score: number | null;
+      early_prev: number | null;
+      early_days: number;
+      early_conf: number | null;
+      momentum: number;
+    }> = {},
+  ) => ({
+    id,
+    early_score: 40,
+    early_prev: 40,
+    early_days: 10,
+    early_conf: 80,
+    momentum: id,
+    ...extra,
+  });
+
+  it("ranks ready Early Signal scores ahead of warming-up rows, then by momentum", () => {
+    const ranked = rankByEarlySignal([
+      row(1, { momentum: 90, early_score: 20 }),
+      row(2, { momentum: 80, early_days: 3, early_score: 99 }),
+      row(3, { momentum: 10, early_score: 70 }),
+      row(4, { momentum: 50, early_score: 70 }),
+    ]);
+    expect(ranked.map((r) => r.id)).toEqual([4, 3, 1, 2]);
   });
 });

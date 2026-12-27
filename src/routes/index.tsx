@@ -2,7 +2,7 @@ import { RouteError } from "@/components/route-states";
 import { RecentStrip } from "@/components/recent-strip";
 import { ChapterHead, ChapterRail, CountUp } from "@/components/landing-fx";
 import { useLandingFx } from "@/hooks/use-landing-fx";
-import { chapter, stagger } from "@/lib/landing-fx";
+import { chapter, rankByEarlySignal, stagger } from "@/lib/landing-fx";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Check, Search, ShieldCheck } from "lucide-react";
@@ -17,7 +17,6 @@ import { LazyInView } from "@/components/lazy-in-view";
 import { QdayTopThree } from "@/components/qday-top-three";
 import { SectorHeatBoard, SectorHeatGrid } from "@/components/sector-heat";
 import { HeroDossier } from "@/components/hero-dossier";
-import { TopThree } from "@/components/top-three";
 import { RepoLine, SectionLabel } from "@/components/repo-bits";
 import {
   Accordion,
@@ -62,7 +61,8 @@ export const Route = createFileRoute("/")({
       { title: "Omnivarus — the intelligence behind what's next" },
       {
         name: "description",
-        content: `A live radar for open source. Omnivarus sweeps ${SECTOR_COUNT} developer sectors on GitHub, measures star velocity and ranks the repos gaining momentum right now.`,
+        content:
+          "Free radar for GitHub open source: hourly measured growth, dated Early Signal Calls with every hit and miss, safety checks (not audits) and builder profiles.",
       },
       {
         property: "og:title",
@@ -71,7 +71,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content: previewText(
-          `A live radar for open source: ${SECTOR_COUNT} sectors, measured momentum, zero noise.`,
+          "Free radar for GitHub open source: hourly measured growth, dated Early Signal Calls with every hit and miss, safety checks (not audits) and builder profiles.",
         ),
       },
       { property: "og:type", content: "website" },
@@ -284,6 +284,9 @@ function Index() {
   const firstCall = warmupOver ? null : firstCallDay(data.since);
   const empty = overview.repos === 0;
   const leader = top[0];
+  const dossierRepo = top[1] ?? null;
+  const dossierLink = dossierRepo ?? leader;
+  const earlyTop = rankByEarlySignal(top);
   const measuredShare = overview.repos > 0 ? overview.measured / overview.repos : 0;
   const sectorMap = new Map(overview.sectors.map((s) => [s.sector, s]));
   // Counted in the database across every tracked repo, refreshed every minute.
@@ -462,28 +465,14 @@ function Index() {
         </div>
       </section>
 
-      {/* Top 3 blips: the three loudest repos from the rows the hero already loaded */}
-      <TopThree
-        repos={top.slice(0, 3)}
-        readAt={
-          top
-            .slice(0, 3)
-            .map((r) => r.fetched_at)
-            .sort()
-            .at(-1) ?? null
-        }
-      />
-
       <RecentStrip className={`${WRAP} pt-8`} />
 
       {/* What Omnivarus is, in plain words */}
       <section {...chapter("what")} className={`scroll-mt-20 ${WRAP} ${PAD}`}>
         <ChapterHead id="what" />
         <Head label={tr("What is Omnivarus")} title={tr("A radar for open-source code")}>
-          {tr("Omnivarus is a free website that watches")}{" "}
-          {overview.repos > 0 ? num(overview.repos) : tr("thousands of")}{" "}
           {tr(
-            "public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, before they reach the trending lists. It is made for developers, investors and writers who want to know what is rising while it is still small.",
+            "Omnivarus is a free website that watches public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, before they reach the trending lists. It is made for developers and writers who want to know what is rising while it is still small.",
             { SECTOR_COUNT },
           )}
         </Head>
@@ -511,11 +500,7 @@ function Index() {
           <Link to="/graph" className="text-signal underline underline-offset-4">
             {tr("builder graph")}
           </Link>
-          ,{" "}
-          <Link to="/community" className="text-signal underline underline-offset-4">
-            {tr("community rooms")}
-          </Link>
-          , a{" "}
+          {tr(", a")}{" "}
           <Link to="/watchlist" className="text-signal underline underline-offset-4">
             {tr("watchlist")}
           </Link>{" "}
@@ -569,11 +554,7 @@ function Index() {
               ))}
             </ol>
             <p className="mt-3 text-xs text-muted-foreground">
-              {counts
-                ? tr("Counted across all {total} tracked repos, updated as readings come in.", {
-                    total: num(counts.total),
-                  })
-                : tr("Counted across every tracked repo, updated as readings come in.")}
+              {tr("Counted across every tracked repo, updated as readings come in.")}
             </p>
             <DocsLink to="labels" className="mt-4">
               {tr("How labels work / why Breakout can be 0")}
@@ -648,16 +629,19 @@ function Index() {
           </div>
           <div className="min-w-0">
             <SectionLabel>{tr("Top 5 right now")}</SectionLabel>
-            <h2 className={H2}>{tr("Loudest signals")}</h2>
+            <h2 className={H2}>{tr("Highest Early Signals on the radar now")}</h2>
+            <p className="mt-3 text-sm text-muted-foreground">
+              {tr(
+                "Among the repos on the radar now, ranked by Early Signal score. Warming-up scores sit after ready ones.",
+              )}
+            </p>
             <div className="mt-6 border border-signal">
-              {top.length === 0 ? (
+              {earlyTop.length === 0 ? (
                 <StateBox kind="warming" className="border-0">
                   {tr("First sweep in progress — contacts appear within a minute.")}
                 </StateBox>
               ) : (
-                top
-                  .slice(0, 5)
-                  .map((repo, i) => <RepoLine key={repo.id} repo={repo} rank={i + 1} />)
+                earlyTop.map((repo, i) => <RepoLine key={repo.id} repo={repo} rank={i + 1} />)
               )}
             </div>
             <Link
@@ -726,46 +710,24 @@ function Index() {
               </li>
             ))}
           </ul>
-          {leader ? (
+          {dossierLink ? (
             <Link
               to="/repo/$owner/$name"
-              params={{ owner: leader.owner, name: leader.name }}
+              params={{ owner: dossierLink.owner, name: dossierLink.name }}
               className="mt-8 inline-flex items-center gap-2 border border-signal px-5 py-3 font-display text-sm font-bold uppercase text-signal hover:bg-signal hover:text-primary-foreground"
             >
               {tr("Open a live dossier")} <ArrowRight className="size-4" />
             </Link>
           ) : null}
         </div>
-        <div
-          className="fx-unfold min-w-0 border border-border bg-surface p-5 sm:p-8"
-          aria-hidden="true"
-        >
-          <p className="label-mono text-muted-foreground">{tr("Do the stars hold up?")}</p>
-          <p className="num mt-2 text-6xl">
-            3<span className="text-2xl text-muted-foreground"> / 3</span>
-          </p>
-          <ul className="mt-6 divide-y divide-border border border-border">
-            {["24h star delta", "Commits in 7 days", "Forks ÷ stars ≥ 2%"].map((c) => (
-              <li
-                key={c}
-                className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 bg-background p-3"
-              >
-                <Check className="size-4 text-signal" />
-                <span className="label-mono text-muted-foreground">{c}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-6 grid grid-cols-[repeat(14,minmax(0,1fr))] gap-1">
-            {Array.from({ length: 28 }, (_, i) => (
-              <span
-                key={i}
-                className={`aspect-square border ${[2, 3, 4, 9, 10, 11, 12, 13, 17, 18, 22, 23, 24, 25, 26, 27].includes(i) ? "border-signal bg-signal" : "border-border"}`}
-              />
-            ))}
-          </div>
-          <p className="label-mono mt-3 text-muted-foreground">
-            {tr("Trending streak · illustration")}
-          </p>
+        <div className="fx-unfold min-w-0">
+          {dossierRepo ? (
+            <HeroDossier repo={dossierRepo} variant="chapter" nameId="chapter-dossier-name" />
+          ) : (
+            <StateBox kind="warming">
+              {tr("A second live dossier appears here once two repos are on the radar.")}
+            </StateBox>
+          )}
         </div>
       </section>
 
@@ -844,14 +806,45 @@ function Index() {
             <h2 className={H2_SPLIT}>{tr("Formulas, in the open")}</h2>
             <div className="mt-6 divide-y divide-border border border-border">
               {[
-                ["Momentum", "3·v_1h + 1.5·v_24h + 0.5·v_7d"],
-                ["Velocity", "(stars_now − stars_then) / stars_then × 100"],
-                ["Builder ratio", "forks / stars × 100"],
-                ["PQC readiness", "100 − 20·vulnerable + 25·ML-KEM + 25·ML-DSA ± libraries"],
-              ].map(([name, formula]) => (
-                <div key={name} className="bg-background p-4">
-                  <p className="label-mono text-signal">{name}</p>
-                  <code className="mt-1 block break-words font-mono text-sm">{formula}</code>
+                {
+                  name: "Momentum",
+                  formula: "3·min(v_1h, 100) + 1.5·min(v_24h, 100) + 0.5·min(v_7d, 100)",
+                  note: msg(
+                    "Measured windows only: an ≈ estimate adds 0. Each window adds at most +100%.",
+                  ),
+                  docs: "momentum",
+                },
+                {
+                  name: "Velocity",
+                  formula: "(stars_now − stars_snapshot) / stars_snapshot × 100",
+                  note: msg(
+                    "Compared with the latest snapshot old enough for that window. Until then a ≈ estimate is shown.",
+                  ),
+                  docs: "velocity",
+                },
+                {
+                  name: "Builder ratio",
+                  formula: "forks / stars × 100",
+                  note: msg("0 when the repo has no stars."),
+                  docs: "builder-ratio",
+                },
+                {
+                  name: "PQC readiness",
+                  formula:
+                    "100 − 20·vulnerable families − min(20, 5·classical libraries) + 25·ML-KEM + 25·ML-DSA + min(20, 10·PQC libraries)",
+                  note: msg(
+                    "Then capped at 50 with no post-quantum evidence, or 79 when that evidence is thin. Full rules in Docs.",
+                  ),
+                  docs: "post-quantum",
+                },
+              ].map((row) => (
+                <div key={row.name} className="bg-background p-4">
+                  <p className="label-mono text-signal">{row.name}</p>
+                  <code className="mt-1 block break-words font-mono text-sm">{row.formula}</code>
+                  <p className="mt-2 text-sm text-muted-foreground">{tr(row.note)}</p>
+                  <DocsLink to={row.docs} className="mt-2">
+                    {tr("Full formula in Docs")}
+                  </DocsLink>
                 </div>
               ))}
             </div>
