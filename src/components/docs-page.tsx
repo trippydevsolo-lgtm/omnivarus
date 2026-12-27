@@ -388,7 +388,7 @@ const SECTIONS: {
         "For any other language, More languages opens the current page through Google Translate. That sends the page to Google under Google's own terms, and on that copy sign-in and live updates may not work. The English Terms of Service and Privacy policy are the ones that count; a translation of them is only a help.",
       ),
       msg(
-        "Live text has its own Translate button: a repository's description, its \"What it is\" summary and each discussion post. It translates into the language you picked in the menu, or your browser's first language while the site is in English.",
+        'Live text has its own Translate button: a repository\'s description, its "What it is" summary and each discussion post. It translates into the language you picked in the menu. While the site is in English, that target is English, so a description written in another language can be read in English.',
       ),
       msg(
         "Where the browser has built-in language detection and on-device translation (recent Chrome and Edge on desktop, at the time of writing), the text is translated inside your browser. Omnivarus's servers are not involved and nothing is sent anywhere, though the browser may download a language pack the first time. If the browser reads the text as already being in your language, it says so and does nothing.",

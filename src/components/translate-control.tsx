@@ -7,8 +7,8 @@ import {
   googleTranslateUrl,
   languageName,
   pickDetected,
-  targetLanguage,
   translatePlan,
+  translateTarget,
 } from "@/lib/translate";
 
 import { useI18n, useT } from "@/i18n";
@@ -35,7 +35,7 @@ type State =
 /**
  * Translate one piece of live text (a repo description, a discussion post): on this device where the
  * browser can, else a Google link. The target is the site language the visitor picked, or their
- * browser's language while the site is in English. `compact` hides the Docs link, for long lists.
+ * site language, including English, so a description in another language can be read in English.
  */
 export function TranslateControl({
   text,
@@ -53,7 +53,7 @@ export function TranslateControl({
   async function run() {
     setState({ kind: "busy" });
     const ai = globalThis as unknown as BrowserAI;
-    const target = locale !== "en" ? locale : targetLanguage(navigator.languages);
+    const target = translateTarget(locale);
     let source: string | null = null;
     try {
       if (ai.LanguageDetector)
