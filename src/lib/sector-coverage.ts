@@ -262,6 +262,14 @@ export const SECTOR_COVERAGE: Record<string, SectorCoverage> = {
       "Whether the proofs are finished and sound: unfinished steps such as sorry or admit, extra axioms, and what the proof checker really accepted. Nothing is compiled or checked.",
     ),
   },
+  "Desktop Apps": {
+    level: "basic",
+    panels: [],
+    adds: "",
+    notChecked: msg(
+      "Whether the app you download is built from this code: signed or notarized builds, how updates are fetched, and what the app can reach on your computer. Nothing is downloaded, installed or run.",
+    ),
+  },
 };
 
 export function sectorCoverage(sector: string | null | undefined): SectorCoverage | null {

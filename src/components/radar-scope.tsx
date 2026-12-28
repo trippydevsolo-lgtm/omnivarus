@@ -37,7 +37,15 @@ const GROUPS: { label: string; sectors: string[] | null }[] = [
   },
   {
     label: msg("Web"),
-    sectors: ["Frontend", "Frameworks", "Mobile", "DevTools", "Creative Coding", "GameDev"],
+    sectors: [
+      "Frontend",
+      "Frameworks",
+      "Mobile",
+      "Desktop Apps",
+      "DevTools",
+      "Creative Coding",
+      "GameDev",
+    ],
   },
   {
     label: msg("Infra"),

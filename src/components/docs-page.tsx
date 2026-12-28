@@ -63,7 +63,7 @@ const SECTIONS: {
     title: msg("Data source"),
     body: [
       msg(
-        "All repository data comes from the official GitHub API. Each sweep searches a batch of the 26 sectors, alternating between fresh launches (created within the last year, over 250 stars) and established projects (over 2,000 stars, pushed within 30 days).",
+        "All repository data comes from the official GitHub API. Each sweep searches a batch of the 27 sectors, alternating between fresh launches (created within the last year, over 250 stars) and established projects (over 2,000 stars, pushed within 30 days).",
       ),
       msg(
         "A repository found outside the sector sweeps is placed in a sector by its topics first, then by its language when that language has one clear home (C++ to Systems, Swift and Kotlin to Mobile, HTML and CSS to Frontend, Shell to DevOps). JavaScript, Java and C# repositories with no matching topic stay Uncatalogued rather than being guessed.",
@@ -895,7 +895,7 @@ const SECTIONS: {
         "Standard checks (11): DevTools, Frameworks, Rust, Go, Cybersecurity, Databases, Frontend, GameDev, Creative Coding, AppSec & Scanners and Web3. Web3 gets Smart contract project hygiene, but stays standard on purpose: its main risk is the contracts themselves, and Omnivarus does no smart-contract audits. Some of these pick up a deeper panel when the repo's own files match, such as C and C++ memory safety for a C++ game engine or Containers and infrastructure for a database that ships Compose files, but none of those panels is built for the sector's main risk.",
       ),
       msg(
-        "Basic checks (1): Formal Methods. Its main risk is a proof that isn't really finished or sound, and Omnivarus doesn't check proofs: nothing is compiled or run through a proof checker. LLMs and Data & Analytics moved up from basic on 24 Dec 2026 when the Model and data files panel arrived. A repo pulled in on demand that has no sector yet shows no label.",
+        "Basic checks (2): Formal Methods and Desktop Apps. Formal Methods' main risk is a proof that isn't really finished or sound, and Omnivarus doesn't check proofs: nothing is compiled or run through a proof checker. Desktop Apps' main risk is the app you download, and Omnivarus doesn't download, install or run it. LLMs and Data & Analytics moved up from basic on 24 Dec 2026 when the Model and data files panel arrived. A repo pulled in on demand that has no sector yet shows no label.",
       ),
       msg(
         "The labels are written by hand from what each panel reads, and each sector names what it doesn't check. A deeper panel still only shows when the repo's own files match it, so a label says what Omnivarus can look at for repos like this one, not what it found in this one. The label is the same for every repo in a sector, nothing is saved, and it never changes momentum, Early Signal, Called it or the Q-Day score, or flags or hides a repo. It is not a security audit, and a deeper label does not mean a repo is safer.",

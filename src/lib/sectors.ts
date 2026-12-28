@@ -41,6 +41,9 @@ export const SECTORS = [
   },
   // Proof assistants, verified code and model checkers. Last, so a sector named by another sweep topic wins.
   { name: "Formal Methods", queries: ["language:Lean", "topic:lean4"] },
+  // Apps you install on a Mac, Windows or Linux computer. Last for the same reason: a security tool or a coding agent
+  // that ships as a Mac app keeps its own sector.
+  { name: "Desktop Apps", queries: ["topic:macos-app", "topic:desktop-app"] },
 ] as const;
 
 export const SECTOR_NAMES: readonly string[] = SECTORS.map((s) => s.name);
@@ -195,6 +198,17 @@ const TOPIC_ALIASES: Record<string, string> = {
   "tla-plus": "Formal Methods",
   tlaplus: "Formal Methods",
   "model-checking": "Formal Methods",
+  // Added 28 Dec 2026 with the Desktop Apps sector. Only tags that say "an app"; macos or windows alone also
+  // marks command-line tools and libraries that merely run there.
+  "mac-app": "Desktop Apps",
+  "macos-application": "Desktop Apps",
+  "menu-bar-app": "Desktop Apps",
+  "menubar-app": "Desktop Apps",
+  "desktop-application": "Desktop Apps",
+  "desktop-apps": "Desktop Apps",
+  "electron-app": "Desktop Apps",
+  "tauri-app": "Desktop Apps",
+  "windows-app": "Desktop Apps",
 };
 
 /** Languages that place a repo when no topic does. Only languages with one clear home; JavaScript, Java and C# stay unplaced. */
@@ -247,7 +261,7 @@ const WEAK_TOPICS: ReadonlySet<string> = new Set([
   "server",
 ]);
 
-/** Topics that mark a desktop Mac app: no sector covers those, so Swift or Objective-C doesn't send it to Mobile. */
+/** Topics that mark a desktop Mac app: Swift, Objective-C or Kotlin with one of these goes to Desktop Apps, not Mobile. */
 const MAC_TOPICS: ReadonlySet<string> = new Set([
   "macos",
   "macos-app",
@@ -276,11 +290,13 @@ export function topicSector(topics: readonly string[]): string | null {
 }
 
 const CODING_AGENTS = "Coding Agents";
-// Formal Methods too: an agent skill tagged formal-verification is still a coding-agent skill.
+// Formal Methods too: an agent skill tagged formal-verification is still a coding-agent skill. Desktop Apps too: a
+// Mac app for running Claude Code or Codex sessions is coding-agent tooling first.
 const CODING_AGENTS_TAKES_FROM: ReadonlySet<string> = new Set([
   "AI & Agents",
   "DevTools",
   "Formal Methods",
+  "Desktop Apps",
 ]);
 
 function broadTopicSector(topics: readonly string[]): string | null {
@@ -319,6 +335,7 @@ export function sweepSector(
 }
 
 const FORMAL_METHODS = "Formal Methods";
+const DESKTOP_APPS = "Desktop Apps";
 
 /** Words that mark proofs or verification. Matched against topics, the repo name and its description. */
 const FORMAL_SIGNAL =
@@ -356,7 +373,7 @@ export function guessSector(
     }
     const fromLanguage = LANGUAGE_ALIASES[language] ?? null;
     if (fromLanguage === FORMAL_METHODS && !looksFormal(topics, text)) return null;
-    if (fromLanguage === "Mobile" && topics.some((t) => MAC_TOPICS.has(t))) return null;
+    if (fromLanguage === "Mobile" && topics.some((t) => MAC_TOPICS.has(t))) return DESKTOP_APPS;
     return fromLanguage;
   }
   return null;
