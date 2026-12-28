@@ -26,7 +26,7 @@ At today's write rate the table plateaus once the first deletes start (from abou
 
 ## Plan
 
-1. **Before the first deletes (by 12 Jan 2027): apply `0050_repo_snapshots_taken_at_idx.sql`** (already written, not applied). Without it the hourly `taken_at < …` delete scans the whole table. Short lock on apply; run it at a quiet hour with approval.
+1. **Before the first deletes: the `taken_at` index.** Done: applied 28 Dec 2026 as `0050_add_repo_snapshots_taken_at_index.sql` (`repo_snapshots_taken_at_idx`), so the hourly `taken_at < …` delete won't scan the whole table.
 2. **Downsample only when needed.** Trigger: snapshots past 250 MB, or tracked repos past about 5,000. Then thin readings older than 8 days to one per repo per 6 hours (keep the last reading of each 6-hour block), still excluding repos with an ungraded Call. That cuts the plateau by about 60% while momentum, Movers and Calls keep every reading they use; the 30-day dossier chart gets 4 points a day instead of 24.
 3. **Longer history (optional, a product decision):** keep one reading per repo per UTC day beyond 30 days. About 2,600 rows a day today (≈ 90 MB a year). Only worth it if dossiers get a 90-day or 1-year chart; the Docs line "keeps 30 days of history" changes with it.
 
