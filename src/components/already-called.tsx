@@ -4,7 +4,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
-import { DAY, dayTime, day, growth, type CallRow } from "@/components/call-receipt";
+import { DAY, TargetTag, dayTime, day, growth, type CallRow } from "@/components/call-receipt";
 import { GradeCountdown } from "@/components/grade-countdown";
 import { HIT_30D, HIT_7D, NO_REPEAT_DAYS, callOutcome, callProgress } from "@/lib/early";
 import { coolingDown } from "@/lib/called-list";
@@ -40,6 +40,9 @@ export function CalledRow({ c, n, now }: { c: CallRow; n: number; now: number })
         : c.checked_7d_at;
   const progress = latest === null ? callProgress(c.stars_at_call, c.stars_now, HIT_7D) : null;
   const pct = progress ? Math.round(progress.toTarget * 100) : 0;
+  // After the 7-day grade, progress toward +25% by day 30, from the same start point.
+  const p30 = latest === 7 ? callProgress(c.stars_at_call, c.stars_now, HIT_30D) : null;
+  const pct30 = p30 ? Math.round(p30.toTarget * 100) : 0;
   return (
     <li className="grid grid-cols-1 gap-4 border border-border bg-background p-4 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.2fr)_auto] md:items-center">
       <div className="min-w-0">
@@ -111,6 +114,29 @@ export function CalledRow({ c, n, now }: { c: CallRow; n: number; now: number })
                 {tr("Stars read {when}", { when: dayTime(readAt) })}
               </span>
             ) : null}
+            {latest === 7 && p30 ? (
+              <>
+                <span
+                  className="mt-1 block h-1.5 bg-border/60"
+                  role="img"
+                  aria-label={tr("{pct}% of the way to the 30-day target", { pct: pct30 })}
+                >
+                  <span
+                    className={cn(
+                      "block h-full",
+                      p30.toTarget >= 1 ? "bg-signal" : "bg-foreground/60",
+                    )}
+                    style={{ width: `${Math.max(2, pct30)}%` }}
+                  />
+                </span>
+                <span className="flex flex-wrap items-center gap-2">
+                  <TargetTag reached={p30.toTarget >= 1} />
+                  <span className="text-xs text-muted-foreground">
+                    {tr("{pct}% toward +{need}%", { pct: pct30, need: HIT_30D * 100 })}
+                  </span>
+                </span>
+              </>
+            ) : null}
             {latest === 7 ? (
               <GradeCountdown due={calledAt + 30 * DAY} start={calledAt + 7 * DAY} />
             ) : null}
@@ -130,9 +156,12 @@ export function CalledRow({ c, n, now }: { c: CallRow; n: number; now: number })
                 style={{ width: `${Math.max(2, pct)}%` }}
               />
             </span>
-            <p className="mt-1.5 text-xs text-muted-foreground">
-              {tr("{pct}% toward +{need}%", { pct, need: HIT_7D * 100 })}
-            </p>
+            <div className="mt-1.5 flex flex-wrap items-center gap-2">
+              <TargetTag reached={progress.toTarget >= 1} />
+              <p className="text-xs text-muted-foreground">
+                {tr("{pct}% toward +{need}%", { pct, need: HIT_7D * 100 })}
+              </p>
+            </div>
             <GradeCountdown due={calledAt + 7 * DAY} />
           </>
         ) : (
