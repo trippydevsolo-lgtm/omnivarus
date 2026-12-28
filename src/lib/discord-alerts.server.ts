@@ -42,7 +42,12 @@ export async function postDiscordAlerts(
     const db = await admin();
     const [stateRow, calls, repos] = await Promise.all([
       db.from("site_settings").select("value").eq("key", STATE_KEY).maybeSingle(),
-      db.from("calls").select(CALL_COLS).order("called_at", { ascending: false }).limit(500),
+      db
+        .from("calls")
+        .select(CALL_COLS)
+        .order("called_at", { ascending: false })
+        .order("id", { ascending: false })
+        .limit(500),
       db
         .from("repos")
         .select(

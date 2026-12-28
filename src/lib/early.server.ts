@@ -1130,7 +1130,13 @@ export async function loadCalls() {
   const db = publicDb();
   // The top of the ranking now lives on the Call board (loadCallBoard), one page at a time.
   const [calls, first, evidence, scored, ledger, nearest] = await Promise.all([
-    db.from("calls").select(CALL_COLS).order("called_at", { ascending: false }).limit(200),
+    db
+      .from("calls")
+      .select(CALL_COLS)
+      // Same order as /calls/<n>: time, then id for Calls made at the same reading.
+      .order("called_at", { ascending: false })
+      .order("id", { ascending: false })
+      .limit(200),
     db.from("repo_snapshots").select("taken_at").order("taken_at", { ascending: true }).limit(1),
     db
       .from("repos")

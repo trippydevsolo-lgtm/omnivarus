@@ -21,6 +21,7 @@ export const Route = createFileRoute("/feeds/calls.xml")({
               "id, repo_id, full_name, called_at, score, confidence, stars_at_call, stars_7d, stars_30d, checked_7d_at, checked_30d_at",
             )
             .order("called_at", { ascending: false })
+            .order("id", { ascending: false })
             .limit(50);
           if (error) throw new Error(error.message);
           const calls = data ?? [];
