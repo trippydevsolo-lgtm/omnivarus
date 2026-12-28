@@ -37,6 +37,13 @@ import { reportError } from "./sentry";
 import { ADULT_FILTER } from "./adult";
 import { guessSector } from "./sectors";
 import { guardFlags, lureFlag, mergeHourlyFlags, type GuardFlag } from "./guard";
+import {
+  LURE_PRECHECK_AGAIN_MS,
+  LURE_PRECHECK_CALL_MS,
+  LURE_PRECHECK_MIN_LEFT_MS,
+  LURE_PRECHECK_STEP_MS,
+  lurePrecheckPick,
+} from "./lure-precheck";
 import { flagKey, saveFlags } from "./radar.server";
 import { READING_PARTS_COUNT } from "./job-constants";
 import { budgeted, readingsCap, staleFirst, stepsFor, unfinished } from "./job-plan";
@@ -756,6 +763,7 @@ function storedLure(r: {
   full_name: string;
   homepage: string | null;
   gain_24h: number | null;
+  stars: number | null;
   repo_created_at: string | null;
   details: unknown;
 }): GuardFlag | null | undefined {
@@ -768,6 +776,7 @@ function storedLure(r: {
     description: null,
     topics: [],
     gain24h: r.gain_24h,
+    stars: r.stars,
     ownerAgeDays: daysSince(d.owner.since),
     repoAgeDays: daysSince(r.repo_created_at),
     commits90d: d.commits.sampled,
@@ -821,6 +830,7 @@ type GuardRepo = {
   flag_reasons: unknown;
   homepage: string | null;
   gain_24h: number | null;
+  stars: number | null;
   repo_created_at: string | null;
   details: unknown;
 };
@@ -857,6 +867,100 @@ async function saveGuardChecked(
   });
 }
 
+const LURE_PRECHECK_KEY = "lure_prechecked";
+
+/**
+ * Reads the owner's account age and the repo's recent commits for the few fresh repos lurePrecheckPick returns,
+ * and runs the lure check on them. Every read is cut off after LURE_PRECHECK_CALL_MS, and the whole step after
+ * the time left. A repo whose reads failed is tried again next hour; one read cleanly is left for 7 days.
+ */
+async function lurePrecheck(
+  db: Awaited<ReturnType<typeof admin>>,
+  repos: GuardRepo[],
+  leftMs: number,
+): Promise<number> {
+  if (leftMs < LURE_PRECHECK_MIN_LEFT_MS) return 0;
+  const started = Date.now();
+  const { data } = await db
+    .from("site_settings")
+    .select("value")
+    .eq("key", LURE_PRECHECK_KEY)
+    .maybeSingle();
+  const readAt = new Map<number, number>();
+  const raw = data?.value;
+  if (raw && typeof raw === "object" && !Array.isArray(raw))
+    for (const [k, v] of Object.entries(raw as Record<string, unknown>))
+      if (Number.isFinite(Number(k)) && typeof v === "number") readAt.set(Number(k), v);
+  const picked = lurePrecheckPick(repos, readAt, Date.now());
+  if (picked.length === 0) return 0;
+  const callMs = Math.min(
+    LURE_PRECHECK_CALL_MS,
+    Math.max(0, leftMs - (Date.now() - started) - 500),
+  );
+  if (callMs <= 0) return 0;
+  const since = new Date(Date.now() - 90 * 86_400_000).toISOString();
+  const hits = await Promise.all(
+    picked.map(async (r) => {
+      try {
+        const signal = AbortSignal.timeout(callMs);
+        const owner = r.full_name.split("/")[0] ?? "";
+        const [user, commits] = await Promise.all([
+          gh<{ created_at?: string }>(`/users/${owner}`, undefined, signal),
+          gh<unknown[]>(
+            `/repos/${r.full_name}/commits?since=${since}&per_page=16`,
+            undefined,
+            signal,
+          ),
+        ]);
+        if (!user?.created_at || !Array.isArray(commits)) return 0;
+        readAt.set(r.id, Date.now());
+        const lure = lureFlag({
+          description: null,
+          topics: [],
+          gain24h: r.gain_24h,
+          stars: r.stars,
+          ownerAgeDays: daysSince(user.created_at),
+          repoAgeDays: daysSince(r.repo_created_at),
+          commits90d: commits.length,
+          homepage: r.homepage,
+          fullName: r.full_name,
+        });
+        if (!lure) return 0;
+        const stored = Array.isArray(r.flag_reasons)
+          ? (r.flag_reasons as unknown as GuardFlag[])
+          : [];
+        const next = mergeHourlyFlags(
+          stored,
+          { description: r.description, topics: r.topics ?? [] },
+          undefined,
+          lure,
+        );
+        await saveFlags(r.id, stored, next, {
+          fullName: r.full_name,
+          source: "Hourly lure precheck (owner age and commits read for a fresh repo)",
+        });
+        return 1;
+      } catch (error) {
+        console.error(`[job] lure precheck ${r.full_name} failed`, error);
+        return 0;
+      }
+    }),
+  );
+  const now = Date.now();
+  const value: Record<string, number> = {};
+  for (const [id, at] of readAt) if (now - at < LURE_PRECHECK_AGAIN_MS) value[String(id)] = at;
+  await db.from("site_settings").upsert({
+    key: LURE_PRECHECK_KEY,
+    value: value as never,
+    updated_at: new Date().toISOString(),
+  });
+  const flagged = hits.filter((h) => h === 1).length;
+  console.log(
+    `[job] lure precheck read ${picked.length}, flagged ${flagged}, ${Date.now() - started}ms`,
+  );
+  return flagged;
+}
+
 /** Hourly pass of the malware guard: wording in every repo's description and topics, and the fresh-account lure check from stored details. Other deeper flags are kept. */
 export async function guardSweep(budgetMs = GUARD_BUDGET_MS): Promise<number | null> {
   await warnIfUnfinished("guard");
@@ -868,12 +972,24 @@ export async function guardSweep(budgetMs = GUARD_BUDGET_MS): Promise<number | n
     const { data } = await db
       .from("repos")
       .select(
-        "id, full_name, description, topics, flag_reasons, homepage, gain_24h, repo_created_at, details",
+        "id, full_name, description, topics, flag_reasons, homepage, gain_24h, stars, repo_created_at, details",
       )
       .order("id")
       .range(from, from + 999);
     repos.push(...((data ?? []) as GuardRepo[]));
     if (!data || data.length < 1000) break;
+  }
+  // First, fresh look-alike lures with no stored details get their owner age and commits read directly.
+  // Bounded to LURE_PRECHECK_STEP_MS so the wording pass keeps most of the budget.
+  let prechecked = 0;
+  try {
+    prechecked = await lurePrecheck(
+      db,
+      repos,
+      Math.min(LURE_PRECHECK_STEP_MS, budgetMs - (Date.now() - startedMs)),
+    );
+  } catch (error) {
+    console.error("[job] lure precheck failed", error);
   }
   const checkedAt = await loadGuardChecked(db);
   const ordered = staleFirst(repos, checkedAt);
@@ -910,7 +1026,7 @@ export async function guardSweep(budgetMs = GUARD_BUDGET_MS): Promise<number | n
   // staleFirst picks up the rest next hour.
   await finished("guard", startedMs);
   console.log(`[job] guard checked ${done.length}/${repos.length} repos`);
-  return done.reduce((n, c) => n + c, 0);
+  return done.reduce((n, c) => n + c, 0) + prechecked;
 }
 
 /** Scores saved per store_early call. */

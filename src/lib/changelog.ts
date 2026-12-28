@@ -1276,6 +1276,13 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 export const METHOD_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-28",
+    title: msg("Malware guard: lures caught after their star burst"),
+    body: msg(
+      "The fresh-account lure check no longer needs to catch a repo on the day its stars jump. A brand-new repo that averaged 50 or more stars a day since it was made now counts the same, and each hour up to 4 fresh look-alike repos get their owner's account age and commit count read directly instead of waiting for someone to open their dossier. This came from one network of 183 fake download repos for paid audio plugins and copies of popular projects, all made on 21 and 22 December: 93 were hidden on their burst day, and the other 90 stayed listed until a manual review hid them. Other checks are unchanged, and no repo the check doesn't flag changes score.",
+    ),
+  },
+  {
+    date: "2026-12-28",
     title: msg("Malware guard: fake download pages that redirect"),
     body: msg(
       'A new file check catches repos that are only a fake "preparing your download" page: a near-empty repo whose top-level page sends visitors to a site outside GitHub and reads their operating system or talks about a download. It reads at most three small top-level files and never runs them. On an account or repo under 30 days old it hides the repo like the other guard flags; older repos stay listed and are marked Needs review. It runs when a dossier\'s details are next read, at most once a day. No change to scores of repos it does not flag.',

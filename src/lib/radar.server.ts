@@ -508,6 +508,7 @@ export function flagsFor(
     repo_created_at: string | null;
     homepage?: string | null;
     full_name?: string | null;
+    stars?: number | null;
   },
   details: RepoDetails | null,
   maliciousDeps: number | null,
@@ -519,6 +520,7 @@ export function flagsFor(
     readmeHits: details?.readmeHits,
     root: details?.root,
     gain24h: repo.gain_24h,
+    stars: repo.stars ?? null,
     ownerAgeDays: since ? Math.floor((Date.now() - new Date(since).getTime()) / 86_400_000) : null,
     commits90d: details ? details.commits.sampled : null,
     repoAgeDays: repo.repo_created_at
