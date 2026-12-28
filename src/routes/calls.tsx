@@ -19,6 +19,7 @@ import {
 import { shareImage, previewText } from "@/lib/feeds";
 import { callsQuery } from "@/lib/radar.queries";
 import { DAY, Outcome, Receipt, day, type CallRow } from "@/components/call-receipt";
+import { GradeCountdown } from "@/components/grade-countdown";
 import { dueAt, judgedStars, pctGain, progress, topCalls } from "@/lib/called-list";
 import { formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
@@ -375,7 +376,8 @@ function TopCalls({ calls }: { calls: CallRow[] }) {
           const [owner = "", name = ""] = c.full_name.split("/");
           const p = progress(c) ?? 0;
           const pct = pctGain(c) ?? 0;
-          const graded = dueAt(c) === null;
+          const due = dueAt(c);
+          const graded = due === null;
           const outcome = callOutcome(c.stars_at_call, c.stars_7d, HIT_7D, c.checked_7d_at ?? null);
           const bar = Math.round(Math.max(0, Math.min(1, p)) * 100);
           return (
@@ -458,6 +460,11 @@ function TopCalls({ calls }: { calls: CallRow[] }) {
                       : tr("Live · not graded yet")}
                   </span>
                 )}
+                {due !== null ? (
+                  <span className="mt-1 block md:text-right">
+                    <GradeCountdown due={due} />
+                  </span>
+                ) : null}
               </span>
             </li>
           );

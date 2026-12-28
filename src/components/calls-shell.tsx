@@ -9,6 +9,7 @@ import { NewTag } from "@/components/new-tag";
 import { useEdgeFade } from "@/lib/use-edge-fade";
 import { cn } from "@/lib/utils";
 import { DAY, day, daysUntil, type CallRow } from "@/components/call-receipt";
+import { GradeCountdown } from "@/components/grade-countdown";
 import {
   HIT_30D,
   HIT_7D,
@@ -170,7 +171,14 @@ export function CallsShell({
           />
           <Tile
             label={tr("Next result")}
-            value={nextDue ? day(nextDue) : null}
+            value={
+              nextDue ? (
+                <>
+                  {day(nextDue)}
+                  {nextDue > Date.now() ? <GradeCountdown due={nextDue} /> : null}
+                </>
+              ) : null
+            }
             pending={!nextDue}
             hint={
               nextDue
