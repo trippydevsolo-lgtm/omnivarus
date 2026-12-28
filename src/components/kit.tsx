@@ -28,9 +28,9 @@ export function InfoTip({ term, className }: { term: GlossaryKey; className?: st
       <PopoverContent
         align="start"
         collisionPadding={12}
-        className="w-72 max-w-[calc(100vw-1.5rem)] rounded-none border-signal/50 bg-popover p-4 text-left font-sans text-sm normal-case tracking-normal"
+        className="w-72 max-w-[calc(100vw-1.5rem)] rounded-none border-border bg-popover p-4 text-left font-sans text-sm normal-case tracking-normal"
       >
-        <p className="label-mono text-signal">{tr(g.title)}</p>
+        <p className="label-mono text-muted-foreground">{tr(g.title)}</p>
         <p className="mt-2 leading-relaxed text-popover-foreground">{tr(g.body)}</p>
         <Link
           {...docsTo(g.anchor)}
@@ -222,9 +222,9 @@ export function Panel({
     <section id={id} className={cn("min-w-0", className)}>
       <div className="flex items-center gap-1">
         {level === 2 ? (
-          <h2 className="label-mono min-w-0 text-signal">// {title}</h2>
+          <h2 className="label-mono min-w-0 text-muted-foreground">// {title}</h2>
         ) : (
-          <h3 className="label-mono min-w-0 text-signal">// {title}</h3>
+          <h3 className="label-mono min-w-0 text-muted-foreground">// {title}</h3>
         )}
         {info ? <InfoTip term={info} className="-my-1" /> : null}
       </div>
@@ -308,7 +308,7 @@ export const T = {
   headRow: "border-b border-border",
   th: "label-mono px-3 py-3 text-left font-normal text-muted-foreground",
   thNum: "label-mono px-3 py-3 text-right font-normal text-muted-foreground",
-  row: "border-b border-dashed border-border/70 transition-colors hover:bg-accent/40",
+  row: "border-b border-dashed border-border/70 transition-colors hover:bg-muted/60",
   td: "px-3 py-3",
   tdNum: "px-3 py-3 text-right font-mono tabular-nums",
 } as const;

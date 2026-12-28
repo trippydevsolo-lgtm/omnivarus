@@ -256,7 +256,7 @@ export function CallsNextCard({
   return (
     <li>
       <Link to={to} className="panel row-tap group flex h-full min-h-32 flex-col p-5">
-        <span className="label-mono text-signal">// {label}</span>
+        <span className="label-mono text-muted-foreground">// {label}</span>
         <span className="mt-2 font-display text-xl font-bold uppercase group-hover:text-signal">
           {title}&nbsp;→
         </span>
