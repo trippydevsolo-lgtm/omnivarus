@@ -53,7 +53,7 @@ function WatchlistAlertDot({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "inline-flex min-w-4 items-center justify-center rounded-full bg-signal px-1 font-mono text-[0.625rem] font-bold leading-4 text-primary-foreground ring-1 ring-background",
+        "inline-flex min-w-4 items-center justify-center bg-signal px-1 font-mono text-[0.625rem] font-bold leading-4 text-primary-foreground ring-1 ring-background",
         className,
       )}
     >
