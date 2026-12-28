@@ -145,7 +145,7 @@ export function Board({ view }: { view: StatusView }) {
         {view.components.length === 0 ? (
           <StateBox>{tr("No parts could be read right now.")}</StateBox>
         ) : (
-          <ul className="divide-y divide-border border border-border">
+          <ul className="panel divide-y divide-border">
             {view.components.map((c) => (
               <PartRow key={c.id} part={c} now={Date.parse(view.checkedAt)} />
             ))}
@@ -162,7 +162,7 @@ export function Board({ view }: { view: StatusView }) {
           >
             <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               {UPTIME_WINDOWS.map((w) => (
-                <li key={w} className="border border-border p-4">
+                <li key={w} className="panel p-4">
                   <p className="label-mono text-muted-foreground">{tr(WINDOW_LABEL[w])}</p>
                   <p className="mt-1 font-display text-3xl font-black">
                     {view.uptime[w] === null ? "—" : `${view.uptime[w]}%`}
@@ -346,15 +346,15 @@ function Answer({ response }: { response: ResponseTimes | null }) {
   return (
     <>
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <li className="border border-border p-4">
+        <li className="panel p-4">
           <p className="label-mono text-muted-foreground">{tr("Typical")}</p>
           <p className="mt-1 font-display text-3xl font-black">{sec(response.p50)}</p>
         </li>
-        <li className="border border-border p-4">
+        <li className="panel p-4">
           <p className="label-mono text-muted-foreground">{tr("Slowest 5%")}</p>
           <p className="mt-1 font-display text-3xl font-black">{sec(response.p95)}</p>
         </li>
-        <li className="border border-border p-4">
+        <li className="panel p-4">
           <p className="label-mono text-muted-foreground">{tr("Checks counted")}</p>
           <p className="mt-1 font-display text-3xl font-black">{response.checks}</p>
         </li>
