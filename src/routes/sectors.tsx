@@ -98,7 +98,7 @@ function SectorsPage() {
   const tracked = heat.reduce((n, s) => n + s.count, 0);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
       <PageHeader
         crumbs={
           <Breadcrumbs>

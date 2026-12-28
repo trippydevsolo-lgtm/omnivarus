@@ -129,7 +129,7 @@ export function SectorHeatGrid({
   const limit = showAll ? Infinity : (max ?? 8);
   if (heat.length === 0) {
     return (
-      <ul id="sector-grid" className={GRID}>
+      <ul id="sector-grid" className={cn(GRID, showAll && "xl:grid-cols-5")}>
         {fallback.slice(0, limit).map((f, i) => (
           <CountTile
             key={f.sector}
@@ -143,7 +143,7 @@ export function SectorHeatGrid({
   }
   const maxMedian = Math.max(0, ...heat.map((h) => h.median));
   return (
-    <ol id="sector-grid" className={GRID}>
+    <ol id="sector-grid" className={cn(GRID, showAll && "xl:grid-cols-5")}>
       {heat.slice(0, limit).map((s, i) => (
         <HeatTile
           key={s.sector}
