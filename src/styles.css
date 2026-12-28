@@ -320,6 +320,28 @@
     color: var(--hot);
     box-shadow: inset 0 -2px 0 var(--hot);
   }
+  /* v3 sizes: btn-lg for page-level calls to action (display face),
+     btn-sm for compact controls inside rows and toolbars. */
+  .btn-lg {
+    min-height: 3rem;
+    padding: 0 1.5rem;
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .btn-sm {
+    min-height: 2.25rem;
+    padding: 0 0.75rem;
+  }
+  .btn-danger {
+    border-color: color-mix(in oklab, var(--hot) 55%, transparent);
+    color: var(--hot);
+  }
+  .btn-danger:hover {
+    background: var(--hot);
+    color: var(--background);
+  }
   .chip,
   .chip-signal {
     min-height: 2rem;

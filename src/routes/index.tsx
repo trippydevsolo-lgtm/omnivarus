@@ -217,10 +217,7 @@ function HeroSearch() {
           className="h-14 min-w-0 flex-1 bg-transparent font-mono text-sm outline-hidden placeholder:text-muted-foreground sm:text-base"
         />
       </label>
-      <button
-        type="submit"
-        className="bg-signal px-5 font-display text-sm font-bold uppercase text-primary-foreground sm:px-8"
-      >
+      <button type="submit" className="btn-solid btn-lg min-h-0 sm:px-8">
         {tr("Scan")}
       </button>
     </form>
@@ -660,7 +657,7 @@ function Index() {
               <Link
                 to="/repo/$owner/$name"
                 params={{ owner: dossierLink.owner, name: dossierLink.name }}
-                className="mt-8 inline-flex items-center gap-2 border border-signal px-5 py-3 font-display text-sm font-bold uppercase text-signal hover:bg-signal hover:text-primary-foreground"
+                className="btn-line btn-lg mt-8"
               >
                 {tr("Open a live dossier")} <ArrowRight className="size-4" />
               </Link>
@@ -708,10 +705,7 @@ function Index() {
               </li>
             ))}
           </ol>
-          <Link
-            to="/scanner"
-            className="mt-8 inline-flex items-center gap-2 bg-signal px-6 py-4 font-display text-sm font-bold uppercase text-primary-foreground transition-transform hover:-translate-y-0.5"
-          >
+          <Link to="/scanner" className="btn-solid btn-lg mt-8 min-h-14 px-6">
             <ShieldCheck className="size-4" /> {tr("Open the scanner")}
           </Link>
           <LazyInView fallback={<div className="mt-16 min-h-[44rem]" aria-hidden="true" />}>

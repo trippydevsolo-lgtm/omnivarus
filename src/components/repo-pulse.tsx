@@ -98,7 +98,7 @@ export function RepoPulse({
       ))}
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger
-          className="label-mono inline-flex min-h-8 items-center border border-border px-2.5 text-foreground/85 transition-colors hover:border-signal hover:text-signal"
+          className="btn-ghost btn-sm min-h-8 px-2.5"
           aria-label={tr("Community signals for {fullName}: view and vote", { fullName })}
         >
           {tr("Vote")}

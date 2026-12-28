@@ -54,16 +54,10 @@ export const Route = createFileRoute("/sector/$name")({
           {tr("That sector isn't on the radar")}
         </h1>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link
-            to="/"
-            className="label-mono inline-flex min-h-11 items-center border border-signal px-4 text-signal"
-          >
+          <Link to="/" className="btn-line">
             {tr("Back to the radar")}
           </Link>
-          <Link
-            to="/screener"
-            className="label-mono inline-flex min-h-11 items-center border border-border px-4 text-foreground hover:text-signal"
-          >
+          <Link to="/screener" className="btn-ghost">
             {tr("Browse every sector in the Screener")}
           </Link>
         </div>

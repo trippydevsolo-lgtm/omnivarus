@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-28",
+    title: msg("Matching buttons everywhere"),
+    body: msg(
+      "Buttons and button links on Home, the Screener, Calls, dossiers, sector and builder pages, the Add repo box and the error pages now share one style: solid for the main action, outlined for the next one, plain for the rest, and red for delete. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-28",
     title: msg("Filled cards everywhere else"),
     body: msg(
       "The Scanner, Graph, Q-Day pages, Badge maker, profile, community votes, the dossier preview on Home and the score breakdown now use the same filled card with a cut corner as the rest of the site, and their small headings are grey. Display only: no number, score, label, flag or Call changes.",

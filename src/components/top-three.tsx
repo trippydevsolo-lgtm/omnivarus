@@ -132,10 +132,7 @@ function TopCard({ repo, rank }: { repo: RepoLike; rank: number }) {
         to="/repo/$owner/$name"
         params={{ owner: repo.owner, name: repo.name }}
         aria-label={tr("Open dossier for {full}", { full: `${repo.owner}/${repo.name}` })}
-        className={cn(
-          "mt-auto inline-flex min-h-11 items-center justify-center gap-2 border border-signal font-display text-sm font-bold uppercase",
-          first ? "bg-signal text-primary-foreground" : "text-signal hover:bg-signal/10",
-        )}
+        className={cn("btn-lg mt-auto", first ? "btn-solid" : "btn-line")}
       >
         {tr("Open dossier")} <ArrowUpRight className="size-4" aria-hidden="true" />
       </Link>

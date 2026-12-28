@@ -612,7 +612,7 @@ function Screener() {
               from="/screener"
               to="/screener"
               search={(prev) => ({ ...prev, sector: "", page: 1 })}
-              className="label-mono inline-flex items-center gap-1.5 border border-signal px-2.5 py-1.5 text-signal"
+              className="btn-line btn-sm gap-1.5 px-2.5"
             >
               {search.sector} <X className="size-3" aria-label={tr("Remove sector filter")} />
             </Link>
@@ -622,7 +622,7 @@ function Screener() {
               from="/screener"
               to="/screener"
               search={(prev) => ({ ...prev, lang: "", page: 1 })}
-              className="label-mono inline-flex items-center gap-1.5 border border-signal px-2.5 py-1.5 text-signal"
+              className="btn-line btn-sm gap-1.5 px-2.5"
             >
               {search.lang} <X className="size-3" aria-label={tr("Remove language filter")} />
             </Link>
@@ -726,7 +726,7 @@ function Screener() {
                 ? tr("Lowest first. Switch to highest first")
                 : tr("Highest first. Switch to lowest first")
             }
-            className="label-mono inline-flex min-h-9 items-center gap-1.5 border border-border/60 px-3 text-muted-foreground transition-colors hover:text-foreground"
+            className="btn-ghost btn-sm gap-1.5 text-muted-foreground"
           >
             {search.asc ? (
               <ArrowUp className="size-3.5" aria-hidden="true" />

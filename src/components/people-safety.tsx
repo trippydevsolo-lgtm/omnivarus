@@ -261,18 +261,11 @@ function SectorCoverageBlock({
               {c.panels.map((p) => (
                 <li key={p}>
                   {p === "qday" ? (
-                    <Link
-                      to="/scanner"
-                      search={{ repo: full }}
-                      className="inline-flex min-h-11 items-center border border-border px-2 text-xs hover:border-signal"
-                    >
+                    <Link to="/scanner" search={{ repo: full }} className="btn-ghost px-2">
                       {title(p)}
                     </Link>
                   ) : state(p) === "match" ? (
-                    <a
-                      href={`#panel-${p}`}
-                      className="inline-flex min-h-11 items-center border border-signal px-2 text-xs text-signal"
-                    >
+                    <a href={`#panel-${p}`} className="btn-line px-2">
                       {title(p)}
                     </a>
                   ) : (

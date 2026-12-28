@@ -94,10 +94,7 @@ function QdayCard({ row, rank, now }: { row: QdayTopRow; rank: number; now: numb
         to="/scanner"
         search={{ repo: row.repo }}
         aria-label={tr("Open scan for {full}", { full: row.repo })}
-        className={cn(
-          "mt-4 inline-flex min-h-11 items-center justify-center gap-2 border border-signal font-display text-sm font-bold uppercase",
-          first ? "bg-signal text-primary-foreground" : "text-signal hover:bg-signal/10",
-        )}
+        className={cn("btn-lg mt-4", first ? "btn-solid" : "btn-line")}
       >
         {tr("Open scan")} <ArrowUpRight className="size-4" aria-hidden="true" />
       </Link>

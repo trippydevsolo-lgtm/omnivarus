@@ -225,7 +225,7 @@ export function Discussion({ room, title, intro }: { room: string; title: string
                         type="button"
                         onClick={() => remove.mutate(m.id)}
                         disabled={remove.isPending}
-                        className="label-mono border border-hot px-2 py-1 text-hot hover:bg-hot hover:text-background"
+                        className="btn-danger btn-sm"
                       >
                         {remove.isPending ? tr("Deleting…") : tr("Delete")}
                       </button>

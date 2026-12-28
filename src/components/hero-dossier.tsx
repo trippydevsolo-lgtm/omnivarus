@@ -149,7 +149,7 @@ export function HeroDossier({
         <Link
           to="/repo/$owner/$name"
           params={{ owner: repo.owner, name: repo.name }}
-          className="inline-flex min-h-11 items-center gap-2 bg-signal px-5 font-display text-sm font-bold uppercase text-primary-foreground"
+          className="btn-solid btn-lg"
         >
           {tr("Open dossier")} <ArrowUpRight className="size-4" aria-hidden="true" />
         </Link>

@@ -298,11 +298,7 @@ export function Receipt({
         </div>
       </dl>
       {standalone ? null : (
-        <Link
-          to="/calls/$n"
-          params={{ n: String(n) }}
-          className="row-above mt-4 inline-flex min-h-11 items-center justify-center gap-2 border border-signal px-4 font-mono text-sm text-signal hover:bg-signal hover:text-background"
-        >
+        <Link to="/calls/$n" params={{ n: String(n) }} className="btn-line row-above mt-4">
           {tr("Open receipt and share")}
           <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
