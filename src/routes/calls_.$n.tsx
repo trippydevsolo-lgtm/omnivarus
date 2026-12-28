@@ -100,11 +100,7 @@ function CallPage() {
         </ol>
         <div className="lg:sticky lg:top-24">
           <div className="mt-6 flex flex-wrap items-center gap-3 lg:mt-0">
-            <button
-              type="button"
-              onClick={copy}
-              className="label-mono inline-flex min-h-11 items-center gap-2 border border-signal px-4 text-signal hover:bg-signal/10"
-            >
+            <button type="button" onClick={copy} className="btn-line">
               {copied ? (
                 <Check className="size-4" aria-hidden="true" />
               ) : (
@@ -116,7 +112,7 @@ function CallPage() {
               href={`https://x.com/intent/post?text=${encodeURIComponent(xText)}&url=${encodeURIComponent(url)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="label-mono inline-flex min-h-11 items-center border border-border px-4 hover:border-signal hover:text-signal"
+              className="btn-ghost"
             >
               {tr("Post on X")}
             </a>
@@ -126,7 +122,7 @@ function CallPage() {
                 owner: c.full_name.split("/")[0] ?? "",
                 name: c.full_name.split("/")[1] ?? "",
               }}
-              className="label-mono inline-flex min-h-11 items-center border border-border px-4 hover:border-signal hover:text-signal"
+              className="btn-ghost"
             >
               {tr("Open the dossier")}
             </Link>
@@ -183,10 +179,7 @@ function NoCall() {
       <p className="mt-4 text-muted-foreground">
         {tr("Calls are numbered in the order they were made. This number hasn't been reached.")}
       </p>
-      <Link
-        to="/calls"
-        className="label-mono mt-6 inline-block border border-signal px-4 py-2 text-signal"
-      >
+      <Link to="/calls" className="btn-line mt-6">
         {tr("See all calls")}
       </Link>
     </div>

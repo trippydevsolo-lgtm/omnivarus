@@ -84,10 +84,7 @@ function NoAuthor() {
       <p className="mt-4 text-muted-foreground">
         {tr("None of this author's repositories is on the radar yet.")}
       </p>
-      <Link
-        to="/authors"
-        className="label-mono mt-6 inline-block border border-signal px-4 py-2 text-signal"
-      >
+      <Link to="/authors" className="btn-line mt-6">
         {tr("Back to authors")}
       </Link>
     </div>

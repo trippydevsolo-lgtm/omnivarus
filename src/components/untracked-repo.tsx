@@ -66,22 +66,16 @@ export function UntrackedRepo({ owner, name }: { owner: string; name: string }) 
             type="button"
             onClick={() => add.mutate()}
             disabled={add.isPending}
-            className="label-mono min-h-11 border border-signal bg-signal px-4 py-2 text-primary-foreground disabled:opacity-60"
+            className="btn-solid disabled:opacity-60"
           >
             {add.isPending ? tr("Adding…") : tr("Add to Omnivarus")}
           </button>
         ) : (
-          <Link
-            to="/auth"
-            className="label-mono inline-flex min-h-11 items-center border border-signal bg-signal px-4 py-2 text-primary-foreground"
-          >
+          <Link to="/auth" className="btn-solid">
             {tr("Sign in to add")}
           </Link>
         )}
-        <Link
-          to="/screener"
-          className="label-mono inline-flex min-h-11 items-center border border-signal px-4 py-2 text-signal"
-        >
+        <Link to="/screener" className="btn-line">
           {tr("Back to screener")}
         </Link>
       </div>
