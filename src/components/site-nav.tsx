@@ -47,6 +47,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { label: "nav.calls", hint: "Every Call, hit or miss", to: "/calls", exact: true },
       { label: "Call board", hint: "Repos closest to a Call", to: "/calls/board" },
       { label: "Already called", hint: "Every Call so far, sortable", to: "/calls/called" },
+      { label: "Results", hint: "Every grade, and how each Call did since", to: "/calls/results" },
       { label: "Sweep finds", hint: "What each sweep found, by date", to: "/calls/finds" },
       { label: "Tamper-proof record", hint: "The signed, dated log", to: "/calls/record" },
       { label: "How it works", hint: "How Calls are made and graded", to: "/calls/method" },

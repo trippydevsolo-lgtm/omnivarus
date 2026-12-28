@@ -27,6 +27,7 @@ const PAGES = [
   { label: msg("Called it — track record"), to: "/calls" },
   { label: msg("Call board"), to: "/calls/board" },
   { label: msg("Already called"), to: "/calls/called" },
+  { label: msg("Results"), to: "/calls/results" },
   { label: msg("Sweep finds"), to: "/calls/finds" },
   { label: msg("Weekly movers"), to: "/movers" },
   { label: msg("Builders"), to: "/authors" },

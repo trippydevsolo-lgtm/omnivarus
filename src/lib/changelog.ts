@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-28",
+    title: msg("Results: every grade side by side, and how each Call did since"),
+    body: msg(
+      "A new Results tab under Called it lists every Call with its stars at the call, its 7-day and 30-day grades and its stars today, with the 7-day and 30-day hit rates on top. Since the grade shows whether a hit is still above its target or a miss got there later. It is a separate label: a grade never changes once written. Filter by hits, misses or not graded yet, and sort by the biggest gain. Built from the stored Calls data only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-28",
     title: msg("The grade countdown now runs the whole week, then the 30 days"),
     body: msg(
       "Every Call's 7-day grade now has a live countdown from the moment it's called, with days in front, instead of only in the last 48 hours. Once the 7-day mark passes, the 30-day grade's countdown takes over on the receipt and Already called. At zero it still says the Call is graded at the next hourly reading. Display only: no number, score, label, flag or Call changes.",
