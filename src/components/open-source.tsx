@@ -78,7 +78,7 @@ export function OpenSource() {
           {people.isPending ? (
             <ul className="mt-3 flex flex-wrap gap-2" aria-hidden="true">
               {Array.from({ length: 6 }, (_, i) => (
-                <li key={i} className="size-10 animate-pulse bg-surface" />
+                <li key={i} className="skel size-10" />
               ))}
             </ul>
           ) : people.data && people.data.length > 0 ? (

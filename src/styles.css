@@ -473,6 +473,31 @@
     background: var(--border);
     clip-path: polygon(0 0, calc(100% - 0.375rem) 0, 100% 0.375rem, 100% 100%, 0 100%);
   }
+  .panel.panel-warn {
+    box-shadow:
+      inset 2px 0 0 var(--warn),
+      inset 0 1px 0 color-mix(in oklab, white 7%, transparent);
+  }
+  /* Loading placeholder: a small-notched grey block with a slow light sweep; still when the
+   * visitor asks for less motion. */
+  .skel {
+    background:
+      linear-gradient(
+          100deg,
+          transparent 30%,
+          color-mix(in oklab, var(--foreground) 7%, transparent) 50%,
+          transparent 70%
+        )
+        0 0 / 250% 100% no-repeat,
+      color-mix(in oklab, var(--foreground) 7%, transparent);
+    clip-path: polygon(0 0, calc(100% - 0.25rem) 0, 100% 0.25rem, 100% 100%, 0 100%);
+    animation: skel-sweep 1.6s var(--ease-out) infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skel {
+      animation: none;
+    }
+  }
   .panel.panel-hit {
     box-shadow:
       inset 2px 0 0 var(--signal),
@@ -1121,4 +1146,13 @@ main section[data-chapter] {
   );
   border-top: 2px solid color-mix(in oklab, var(--signal) 70%, transparent);
   box-shadow: 0 -10px 40px color-mix(in oklab, var(--signal) 30%, transparent);
+}
+
+@keyframes skel-sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
 }
