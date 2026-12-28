@@ -1,10 +1,10 @@
-// The countdown to a Call's grade: only in the last 48 hours, never claims a result at zero.
+// The countdown to a Call's grade: the whole week for 7 days, then the 30 days; never claims a result at zero.
 import { act, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { Outcome } from "@/components/call-receipt";
-import { COUNTDOWN_WINDOW, GradeCountdown, clock } from "@/components/grade-countdown";
-import { HIT_7D } from "@/lib/early";
+import { GradeCountdown, clock, split } from "@/components/grade-countdown";
+import { HIT_30D, HIT_7D } from "@/lib/early";
 
 const H = 3_600_000;
 const DUE = Date.parse("2026-12-28T11:41:12Z");
@@ -15,12 +15,23 @@ describe("grade countdown", () => {
   it("formats as HH:MM:SS with hours past a day kept in the hours", () => {
     expect(clock(0)).toBe("00:00:00");
     expect(clock(3 * H + 5 * 60_000 + 9_000)).toBe("03:05:09");
-    expect(clock(COUNTDOWN_WINDOW - 1000)).toBe("47:59:59");
+    expect(clock(48 * H - 1000)).toBe("47:59:59");
     expect(clock(-5000)).toBe("00:00:00");
   });
 
-  it("stays hidden more than 48 hours out", () => {
-    render(<GradeCountdown due={DUE} now={DUE - COUNTDOWN_WINDOW - 1000} />);
+  it("splits whole days off the clock", () => {
+    expect(split(7 * 24 * H - 1000)).toEqual([6, "23:59:59"]);
+    expect(split(2 * H)).toEqual([0, "02:00:00"]);
+    expect(split(-1)).toEqual([0, "00:00:00"]);
+  });
+
+  it("counts the whole week, with days in front", () => {
+    render(<GradeCountdown due={DUE} now={DUE - 6 * 24 * H - 4 * H} />);
+    expect(screen.getByRole("timer")).toHaveTextContent("6d 04:00:00");
+  });
+
+  it("stays hidden before its start", () => {
+    render(<GradeCountdown due={DUE} start={DUE - 23 * 24 * H} now={DUE - 23 * 24 * H - 1000} />);
     expect(screen.queryByTestId("grade-countdown")).toBeNull();
   });
 
@@ -67,5 +78,26 @@ describe("grade countdown", () => {
       />,
     );
     expect(screen.queryByTestId("grade-countdown")).toBeNull();
+  });
+
+  it("starts the 30-day clock once the 7-day mark has passed", () => {
+    vi.useFakeTimers();
+    const calledAt = DUE - 7 * 86_400_000;
+    const cell = (
+      <Outcome
+        at={18_013}
+        later={null}
+        needed={HIT_30D}
+        calledAt={new Date(calledAt).toISOString()}
+        afterDays={30}
+      />
+    );
+    vi.setSystemTime(DUE - H);
+    const { unmount } = render(cell);
+    expect(screen.queryByTestId("grade-countdown")).toBeNull();
+    unmount();
+    vi.setSystemTime(DUE + H);
+    render(cell);
+    expect(screen.getByRole("timer")).toHaveTextContent("22d 23:00:00");
   });
 });

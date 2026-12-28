@@ -51,13 +51,16 @@ export function Outcome({
     );
   }
   if (result === "pending" || later === null) {
-    const due = new Date(calledAt).getTime() + afterDays * DAY;
+    const t = new Date(calledAt).getTime();
+    const due = t + afterDays * DAY;
+    // The 30-day clock takes over once the 7-day mark has passed.
+    const start = afterDays > 7 ? t + 7 * DAY : undefined;
     return (
       <span className="inline-flex flex-col items-end gap-1 text-right">
         <span className="label-mono text-muted-foreground">
           {tr("Due")} {day(due)}
         </span>
-        <GradeCountdown due={due} />
+        <GradeCountdown due={due} start={start} />
       </span>
     );
   }
