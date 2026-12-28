@@ -189,14 +189,14 @@ function AuthorPage() {
           />
         </TileGrid>
         <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div className="border border-border bg-surface p-4">
-            <dt className="label-mono text-signal">{tr("Follows on Omnivarus")}</dt>
+          <div className="panel p-4">
+            <dt className="label-mono text-muted-foreground">{tr("Follows on Omnivarus")}</dt>
             <dd className="num mt-1 text-2xl">{author.follows}</dd>
             <dd className="mt-1 text-xs text-muted-foreground">
               {tr("Signed-in Omnivarus members following this builder. Totals only.")}
             </dd>
           </div>
-          <div className="border border-border bg-surface p-4">
+          <div className="panel p-4">
             <dt className="label-mono text-muted-foreground">{tr("GitHub followers")}</dt>
             <dd className="num mt-1 text-2xl">
               {author.followers !== null ? formatCompact(author.followers) : "—"}
@@ -215,7 +215,7 @@ function AuthorPage() {
         {launches.length > 0 ? (
           <div className="mt-12">
             <SectionLabel>{tr("Recent launches")}</SectionLabel>
-            <div className="mt-4 border border-border">
+            <div className="panel mt-4">
               {launches.map((r, i) => (
                 <RepoLine key={r.id} repo={r} rank={i + 1} />
               ))}
@@ -235,7 +235,7 @@ function AuthorPage() {
               )}
             </StateBox>
           ) : (
-            <div className="mt-4 border border-border">
+            <div className="panel mt-4">
               {author.repos.map((r, i) => (
                 <RepoLine key={r.id} repo={r} rank={i + 1} />
               ))}
@@ -259,7 +259,7 @@ function AuthorPage() {
             {author.contributes.length === 0 ? (
               <StateBox>{tr("No commits to other tracked repos seen yet.")}</StateBox>
             ) : (
-              <ul className="border border-border">
+              <ul className="panel">
                 {author.contributes.map((c) => (
                   <li
                     key={c.full_name}

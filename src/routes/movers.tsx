@@ -193,7 +193,7 @@ function MoversPage() {
         />
       </div>
 
-      <div className="mt-3 border border-border">
+      <div className="panel mt-3">
         {data.movers.length === 0 ? (
           <StateBox className="border-0">
             {tr("No measured gains in this sector this week yet.")}
@@ -203,7 +203,7 @@ function MoversPage() {
             {data.movers.map((r, i) => (
               <li
                 key={r.id}
-                className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 border-b border-border bg-background px-4 py-3 last:border-b-0 sm:grid-cols-[auto_minmax(0,1fr)_auto_auto] xl:odd:border-r xl:[&:nth-child(odd):nth-last-child(2)]:border-b-0"
+                className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 border-b border-border px-4 py-3 last:border-b-0 sm:grid-cols-[auto_minmax(0,1fr)_auto_auto] xl:odd:border-r xl:[&:nth-child(odd):nth-last-child(2)]:border-b-0"
               >
                 <span className="num min-w-7 text-lg tabular-nums text-muted-foreground">
                   {String(deps.asc ? data.total - (data.offset + i) : data.offset + i + 1).padStart(

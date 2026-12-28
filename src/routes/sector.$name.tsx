@@ -147,7 +147,7 @@ function SectorPage() {
       <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <section>
           <SectionLabel>{tr("Loudest signals in {name}", { name })}</SectionLabel>
-          <div className="mt-4 border border-border">
+          <div className="panel mt-4">
             {top.length === 0 ? (
               <StateBox className="border-0">{tr("No repos in this band yet.")}</StateBox>
             ) : (

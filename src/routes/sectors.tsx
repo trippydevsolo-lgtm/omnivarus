@@ -215,12 +215,12 @@ function SectorTable({ heat, sort, asc }: { heat: SectorHeat[]; sort: TableSort;
     );
   };
   return (
-    <div className="mt-8 overflow-x-auto border border-border">
+    <div className="panel mt-8 overflow-x-auto">
       <table className="w-full min-w-[40rem] text-sm">
         <caption className="sr-only">
           {tr("Sectors with their tracked repos, median momentum and 24-hour readings")}
         </caption>
-        <thead className="border-b border-border bg-surface text-left">
+        <thead className="border-b border-border text-left">
           <tr>
             <th scope="col" className="label-mono px-3 py-2 font-normal text-muted-foreground">
               #
@@ -314,7 +314,7 @@ function SectorChart({ heat, metric }: { heat: SectorHeat[]; metric: SectorMetri
           ))}
         </ul>
       </nav>
-      <div className="mt-6 border border-border bg-background p-3 sm:p-4">
+      <div className="panel mt-6 p-3 sm:p-4">
         <SectorBars
           heat={heat}
           metric={metric}

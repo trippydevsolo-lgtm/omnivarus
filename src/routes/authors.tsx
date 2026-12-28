@@ -204,11 +204,11 @@ function Authors() {
                     {tr("No builder's newest repo is outrunning their own history right now.")}
                   </StateBox>
                 ) : (
-                  <ul className="border border-border">
+                  <ul className="panel">
                     {builders.rising.map((r) => (
                       <li
                         key={r.owner}
-                        className="row-tap grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border p-3 last:border-b-0 hover:bg-surface/60"
+                        className="row-tap grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border p-3 last:border-b-0 hover:bg-foreground/5"
                       >
                         <div className="min-w-0">
                           <Link
@@ -262,7 +262,7 @@ function Authors() {
                     )}
                   </StateBox>
                 ) : (
-                  <ul className="border border-border">
+                  <ul className="panel">
                     {builders.moves.map((m) => (
                       <li
                         key={`${m.login}/${m.repo.full_name}`}
@@ -304,7 +304,9 @@ function Authors() {
                 className="mt-12 flex scroll-mt-28 flex-wrap items-center justify-between gap-3"
               >
                 <div>
-                  <h2 className="label-mono text-signal">{tr("// Ranked by top 3 repos")}</h2>
+                  <h2 className="label-mono text-muted-foreground">
+                    {tr("// Ranked by top 3 repos")}
+                  </h2>
                   <p className="label-mono mt-1 text-muted-foreground">
                     {num(total)} {tr("builders")}
                     {pages > 1 ? ` · ${num(offset + 1)}–${num(offset + shown.length)}` : ""}
@@ -392,12 +394,9 @@ function Authors() {
               ) : (
                 <>
                   {page === 1 && (
-                    <ol className="mt-10 hidden grid-cols-1 border-l border-t border-border md:grid md:grid-cols-3">
+                    <ol className="panel mt-10 hidden grid-cols-1 md:grid md:grid-cols-3">
                       {podium.map((a, i) => (
-                        <li
-                          key={a.owner}
-                          className="border-b border-r border-border bg-surface p-6"
-                        >
+                        <li key={a.owner} className="p-6 shadow-[-1px_-1px_0_0_var(--border)]">
                           <p className="font-display text-5xl font-black text-outline">
                             {String(i + 1).padStart(2, "0")}
                           </p>

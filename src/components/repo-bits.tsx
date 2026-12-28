@@ -328,7 +328,7 @@ export function RepoLine({ repo, rank }: { repo: RepoLike; rank?: number }) {
   return (
     <div
       className={cn(
-        "grid grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-3 border-b border-border bg-background px-4 py-3 last:border-b-0",
+        "grid grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-3 border-b border-border px-4 py-3 last:border-b-0",
         hot && "hot-row",
       )}
     >
