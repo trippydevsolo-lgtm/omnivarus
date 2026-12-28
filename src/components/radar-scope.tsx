@@ -353,7 +353,7 @@ function ContactDialog({
               alt=""
               width={40}
               height={40}
-              className="size-10 shrink-0 border border-border"
+              className="avatar size-10 shrink-0"
             />
           ) : null}
           <DialogTitle className="min-w-0 break-words font-mono text-lg font-medium leading-tight">

@@ -443,7 +443,7 @@ export function Dossier({
                 alt=""
                 width={56}
                 height={56}
-                className="size-14 shrink-0 border border-border"
+                className="avatar size-14 shrink-0"
               />
             ) : null}
             <h1 className="min-w-0 break-words font-display text-2xl font-black sm:text-4xl">
@@ -991,7 +991,7 @@ export function Dossier({
                   width={48}
                   height={48}
                   loading="lazy"
-                  className="size-12 shrink-0 border border-border"
+                  className="avatar size-12 shrink-0"
                 />
               ) : (
                 <span />

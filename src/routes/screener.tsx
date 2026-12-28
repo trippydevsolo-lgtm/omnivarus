@@ -924,7 +924,7 @@ function Screener() {
                                     width={20}
                                     height={20}
                                     loading="lazy"
-                                    className="size-5 shrink-0"
+                                    className="avatar size-5 shrink-0"
                                   />
                                 ) : null}
                                 <span className="truncate font-mono text-[0.95rem] group-hover:text-signal">

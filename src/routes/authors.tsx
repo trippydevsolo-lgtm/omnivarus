@@ -223,7 +223,7 @@ function Authors() {
                                 width={20}
                                 height={20}
                                 loading="lazy"
-                                className="size-5 shrink-0"
+                                className="avatar size-5 shrink-0"
                               />
                             ) : null}
                             <span className="truncate font-mono text-sm">{r.owner}</span>
@@ -407,7 +407,7 @@ function Authors() {
                                 alt=""
                                 width={56}
                                 height={56}
-                                className="size-14 shrink-0 border border-border"
+                                className="avatar size-14 shrink-0"
                               />
                             ) : null}
                             <div className="min-w-0">
@@ -502,7 +502,7 @@ function Authors() {
                                     width={20}
                                     height={20}
                                     loading="lazy"
-                                    className="size-5 shrink-0"
+                                    className="avatar size-5 shrink-0"
                                   />
                                 ) : null}
                                 <span className="truncate font-mono">{a.owner}</span>

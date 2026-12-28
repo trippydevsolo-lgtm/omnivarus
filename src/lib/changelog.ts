@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-28",
+    title: msg("Avatars with a cut corner"),
+    body: msg(
+      "Builder and owner pictures across the site no longer have a frame: each is a filled tile with a small cut corner, the same as the cards, so a picture that fails to load still reads as a square. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-28",
     title: msg("Charts and bars in the new look"),
     body: msg(
       "The star chart on a dossier now sits in a soft filled box with no frame, with its range buttons as a filled switch and the floating reading as a cut-corner card. The Compare chart gets faint dotted grid lines so growth is easier to read. Every bar and progress meter now uses the same quiet grey track. Display only: no number, score, label, flag or Call changes.",

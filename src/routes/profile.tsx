@@ -110,7 +110,7 @@ function Profile() {
                     width={64}
                     height={64}
                     referrerPolicy="no-referrer"
-                    className="size-16 border border-border"
+                    className="avatar size-16"
                   />
                 ) : (
                   <span

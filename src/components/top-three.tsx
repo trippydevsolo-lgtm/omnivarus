@@ -50,7 +50,7 @@ function TopCard({ repo, rank }: { repo: RepoLike; rank: number }) {
           height={56}
           loading="lazy"
           decoding="async"
-          className="mx-auto mt-3 size-14 border border-border"
+          className="avatar mx-auto mt-3 size-14"
         />
       ) : (
         <span className="mx-auto mt-3 block size-14 border border-border" aria-hidden="true" />

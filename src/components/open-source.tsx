@@ -98,7 +98,7 @@ export function OpenSource() {
                       width={40}
                       height={40}
                       loading="lazy"
-                      className="size-10"
+                      className="avatar size-10"
                     />
                   </a>
                 </li>

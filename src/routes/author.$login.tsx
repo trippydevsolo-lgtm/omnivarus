@@ -125,7 +125,7 @@ function AuthorPage() {
                   alt=""
                   width={56}
                   height={56}
-                  className="size-14 shrink-0 border border-border"
+                  className="avatar size-14 shrink-0"
                 />
               ) : null}
               <span className="min-w-0 break-words text-3xl sm:text-5xl">{author.owner}</span>
