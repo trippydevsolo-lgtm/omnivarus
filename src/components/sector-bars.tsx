@@ -65,7 +65,7 @@ export function SectorBars({
                 </span>
                 <NewTag sector={s.sector} className="text-signal" />
               </span>
-              <span className="block h-2 bg-border" aria-hidden="true">
+              <span className="track block h-2" aria-hidden="true">
                 <span
                   className="hue-bg block h-full opacity-80 group-hover:opacity-100"
                   style={{ width: `${width}%` }}

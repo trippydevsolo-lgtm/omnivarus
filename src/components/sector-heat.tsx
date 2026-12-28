@@ -55,7 +55,7 @@ export function HeatTile({
           <span className="num text-2xl">{s.median.toFixed(1)}</span>
           <span className="label-mono text-muted-foreground">{tr("median momentum")}</span>
         </span>
-        <span className="mt-3 block h-1 bg-border" aria-hidden="true">
+        <span className="track mt-3 block h-1" aria-hidden="true">
           <span className="hue-bg block h-full opacity-80" style={{ width: `${share}%` }} />
         </span>
         <span className="label-mono mt-2 block text-muted-foreground">

@@ -145,7 +145,7 @@ export function StarChart({
         <div
           role="group"
           aria-label={tr("Chart range")}
-          className="inline-flex flex-wrap border border-border"
+          className="well inline-flex flex-wrap gap-0.5 p-0.5"
         >
           {RANGES.map((r) => {
             const notYet = r.ms > 0 && tracked > now - r.ms && r.ms > 7 * DAY;
@@ -231,7 +231,7 @@ export function StarChart({
             onKeyDown={onKey}
             onFocus={() => idx == null && setActive(inWindow.length - 1)}
             onBlur={() => setActive(null)}
-            className="relative h-[200px] w-full cursor-crosshair touch-pan-y select-none border border-border bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal"
+            className="well relative h-[200px] w-full cursor-crosshair touch-pan-y select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal"
           >
             <svg
               viewBox={`0 0 ${W} ${H}`}
@@ -327,17 +327,17 @@ export function StarChart({
                 />
               ) : null}
             </svg>
-            <span className="label-mono pointer-events-none absolute right-2 top-1 bg-surface/80 px-1 text-muted-foreground">
+            <span className="label-mono pointer-events-none absolute right-2 top-1 bg-background/70 px-1 text-muted-foreground">
               {fmt(maxY)}
             </span>
-            <span className="label-mono pointer-events-none absolute bottom-1 right-2 bg-surface/80 px-1 text-muted-foreground">
+            <span className="label-mono pointer-events-none absolute bottom-1 right-2 bg-background/70 px-1 text-muted-foreground">
               {fmt(minY)}
             </span>
             {markIn != null ? (
               <span
                 aria-hidden
                 className={cn(
-                  "label-mono pointer-events-none absolute top-1 bg-surface/90 px-1 text-hot",
+                  "label-mono pointer-events-none absolute top-1 bg-background/70 px-1 text-hot",
                   markIn > 70 ? "-translate-x-[calc(100%+4px)]" : "translate-x-1",
                 )}
                 style={{ left: `${markIn}%` }}
@@ -349,7 +349,7 @@ export function StarChart({
               <span
                 aria-hidden
                 className={cn(
-                  "label-mono pointer-events-none absolute top-6 bg-surface/90 px-1 text-hot",
+                  "label-mono pointer-events-none absolute top-6 bg-background/70 px-1 text-hot",
                   gradeIn > 70 ? "-translate-x-[calc(100%+4px)]" : "translate-x-1",
                 )}
                 style={{ left: `${gradeIn}%` }}
@@ -360,7 +360,7 @@ export function StarChart({
             {barIn != null ? (
               <span
                 aria-hidden
-                className="label-mono pointer-events-none absolute left-2 -translate-y-full bg-surface/80 px-1 text-hot/80"
+                className="label-mono pointer-events-none absolute left-2 -translate-y-full bg-background/70 px-1 text-hot/80"
                 style={{ top: `${barIn}%` }}
               >
                 {tr("+10% bar {stars}", { stars: fmt(mark!.bar) })}
@@ -378,7 +378,7 @@ export function StarChart({
           {pt ? (
             <div
               className={cn(
-                "pointer-events-none absolute top-2 z-10 min-w-[11rem] border border-signal/40 bg-background/95 px-3 py-2 shadow-lg backdrop-blur",
+                "overlay pointer-events-none absolute top-2 z-10 min-w-[11rem] px-3 py-2",
                 left > 60 ? "-translate-x-[calc(100%+12px)]" : "translate-x-3",
               )}
               style={{ left: `${left}%` }}

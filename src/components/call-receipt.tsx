@@ -228,7 +228,7 @@ export function Receipt({
             <p className="label-mono text-foreground/85">{Math.round(progress.toTarget * 100)}%</p>
           </div>
           <span
-            className="mt-2 block h-1.5 bg-border/60"
+            className="mt-2 block h-1.5 track"
             role="img"
             aria-label={
               next.days === 7

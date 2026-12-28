@@ -117,7 +117,7 @@ export function CalledRow({ c, n, now }: { c: CallRow; n: number; now: number })
             {latest === 7 && p30 ? (
               <>
                 <span
-                  className="mt-1 block h-1.5 bg-border/60"
+                  className="mt-1 block h-1.5 track"
                   role="img"
                   aria-label={tr("{pct}% of the way to the 30-day target", { pct: pct30 })}
                 >
@@ -144,7 +144,7 @@ export function CalledRow({ c, n, now }: { c: CallRow; n: number; now: number })
         ) : progress ? (
           <>
             <span
-              className="mt-2 block h-1.5 bg-border/60"
+              className="mt-2 block h-1.5 track"
               role="img"
               aria-label={tr("{pct}% of the way to the 7-day target", { pct })}
             >

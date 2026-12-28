@@ -444,11 +444,7 @@ function OverlayChart({ items }: { items: Derived[] }) {
             )}
           </p>
         </div>
-        <div
-          role="group"
-          aria-label={tr("Chart range")}
-          className="inline-flex border border-border"
-        >
+        <div role="group" aria-label={tr("Chart range")} className="well inline-flex gap-0.5 p-0.5">
           {RANGES.map((r) => (
             <button
               key={r}
@@ -481,6 +477,19 @@ function OverlayChart({ items }: { items: Derived[] }) {
               })
               .join(", ")}`}
           >
+            {[0.25, 0.5, 0.75].map((f) => (
+              <line
+                key={f}
+                x1="0"
+                x2={W}
+                y1={H * f}
+                y2={H * f}
+                className="stroke-border"
+                strokeOpacity="0.6"
+                strokeDasharray="2 6"
+                strokeWidth="1"
+              />
+            ))}
             <line x1="0" x2={W} y1={y(0)} y2={y(0)} className="stroke-border" strokeWidth="1" />
             {series.map((s, i) =>
               s ? (

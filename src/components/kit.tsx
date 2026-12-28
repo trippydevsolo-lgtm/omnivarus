@@ -324,7 +324,7 @@ export function Bars({
           className="grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)_3.5rem] items-center gap-3"
         >
           <span className="truncate font-mono text-sm">{r.label}</span>
-          <span className="h-3 bg-muted">
+          <span className="track h-3">
             <span
               className={cn("block h-full", hue ? "hue-bg" : "bg-signal")}
               style={{ width: `${(r.count / max) * 100}%` }}
