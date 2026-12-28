@@ -134,7 +134,7 @@ export function CalledItView({
               : tr("First call possible after 7 days of readings")}
         </p>
       ) : (
-        <ol className="mt-3 border border-border">
+        <ol className="well mt-3">
           {rows.map(({ c, n }) => (
             <CallLine key={c.id} c={c} n={n} />
           ))}

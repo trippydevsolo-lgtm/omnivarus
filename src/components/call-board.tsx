@@ -137,7 +137,7 @@ export function CallBoard({
 
   return (
     <div ref={top} className="scroll-mt-44">
-      <div className="flex flex-col gap-3 border border-border bg-surface/40 p-3 lg:flex-row lg:items-center">
+      <div className="well flex flex-col gap-3 p-3 lg:flex-row lg:items-center">
         <div className="flex flex-wrap gap-1.5" role="group" aria-label={tr("Show")}>
           {views.map(([v, label]) => (
             <button
@@ -247,10 +247,7 @@ export function CallBoard({
             {rows.map((r, i) => {
               const s = boardStatus(r, called.get(r.full_name) ?? null, now);
               return (
-                <li
-                  key={r.id}
-                  className="row-tap border border-border bg-background p-3 hover:border-signal/60"
-                >
+                <li key={r.id} className="panel row-tap p-3">
                   <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3">
                     <span className="num w-10 text-lg text-muted-foreground">
                       {String(offset + i + 1).padStart(2, "0")}

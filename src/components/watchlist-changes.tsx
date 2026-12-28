@@ -145,7 +145,7 @@ export function WatchlistChanges({ repos }: { repos: RepoRow[] }) {
               </>
             ) : null}
           </p>
-          <ul className="mt-3 border border-border">
+          <ul className="well mt-3">
             {changes.slice(0, 12).map((c) => (
               <ChangeRow key={c.full_name} c={c} />
             ))}

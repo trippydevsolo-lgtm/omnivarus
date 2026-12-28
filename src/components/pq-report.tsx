@@ -85,7 +85,7 @@ export function PqReport({
 
   return (
     <div className="space-y-12">
-      <div className="grid grid-cols-1 gap-px border border-border bg-border md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+      <div className="well-grid grid grid-cols-1 gap-px md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <div className="bg-surface p-6">
           <p className="label-mono flex items-center gap-1 text-muted-foreground">
             <span className="min-w-0 break-words">
@@ -157,7 +157,7 @@ export function PqReport({
         <SectionLabel>
           <span id="pq-evidence">{tr("Post-quantum evidence")}</span>
         </SectionLabel>
-        <ol className="mt-4 grid grid-cols-1 gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="well-grid mt-4 grid grid-cols-1 gap-px sm:grid-cols-2 lg:grid-cols-4">
           {EVIDENCE_STEPS.map((step, i) => {
             const reached =
               step.id === "mentioned"
@@ -240,10 +240,7 @@ export function PqReport({
             {/* Phone: cards */}
             <ul className="mt-4 grid grid-cols-1 gap-3 md:hidden">
               {[...classical, ...pqcDeps].map((d) => (
-                <li
-                  key={`${d.ecosystem}:${d.name}`}
-                  className="border border-border bg-background p-4"
-                >
+                <li key={`${d.ecosystem}:${d.name}`} className="well p-4">
                   <p className="break-all font-mono text-sm">
                     {d.name}{" "}
                     <span className="text-muted-foreground">
@@ -319,7 +316,7 @@ export function PqReport({
             {tr("Nothing to migrate from what this scan could see.")}
           </StateBox>
         ) : (
-          <ol className="mt-4 divide-y divide-border border border-border">
+          <ol className="well mt-4 divide-y divide-border">
             {guide.map((g, i) => (
               <li
                 key={`${g.finding}-${i}`}
@@ -344,7 +341,7 @@ export function PqReport({
 
       <section>
         <SectionLabel>{tr("Other security risks")}</SectionLabel>
-        <dl className="mt-4 grid grid-cols-1 gap-px border border-border bg-border md:grid-cols-2">
+        <dl className="well-grid mt-4 grid grid-cols-1 gap-px md:grid-cols-2">
           <Row
             label={tr("Published security advisories")}
             value={

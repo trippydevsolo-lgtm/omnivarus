@@ -166,7 +166,7 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
 
       {listOpen ? (
         <ol
-          className="mt-4 max-h-[26rem] overflow-y-auto border border-border bg-background/80"
+          className="well mt-4 max-h-[26rem] overflow-y-auto"
           aria-label={tr("Repos on the radar")}
         >
           {blips.map((b) => (

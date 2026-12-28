@@ -31,7 +31,7 @@ export function OpenSource() {
           href={REPO_URL}
           target="_blank"
           rel="noreferrer"
-          className="fx-spot group block border border-border bg-background p-6 transition-colors hover:border-signal sm:p-8"
+          className="panel row-tap fx-spot group block p-6 sm:p-8"
         >
           <div className="flex items-center gap-3">
             <Github className="size-7 text-signal" aria-hidden="true" />
@@ -90,7 +90,7 @@ export function OpenSource() {
                     target="_blank"
                     rel="noreferrer"
                     title={`${p.login} · ${p.commits} commit${p.commits === 1 ? "" : "s"}`}
-                    className="block border border-border transition-colors hover:border-signal focus-visible:border-signal"
+                    className="panel row-tap block"
                   >
                     <img
                       src={`${p.avatar}&s=80`}

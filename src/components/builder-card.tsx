@@ -25,10 +25,7 @@ export function BuilderCard({
   const share = momentumShare(author.momentum, yardstick);
   const nameId = `builder-${author.owner}`;
   return (
-    <li
-      aria-labelledby={nameId}
-      className="flex min-w-0 flex-col border border-border bg-background p-4 transition-colors hover:border-signal/60 focus-within:border-signal/60"
-    >
+    <li aria-labelledby={nameId} className="panel row-tap flex min-w-0 flex-col p-4">
       <div className="flex min-w-0 items-start gap-3">
         {author.avatar_url ? (
           <img

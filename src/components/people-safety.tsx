@@ -111,7 +111,7 @@ function FitBlock({
       ) : (
         <div className="space-y-4">
           {matched.length ? (
-            <ul className="divide-y divide-border border border-border">
+            <ul className="well divide-y divide-border">
               {matched.map((r) => (
                 <li key={r.id} className="bg-background p-3">
                   <a
@@ -162,7 +162,7 @@ function FitBlock({
             </Link>
           ) : null}
           {none.length ? (
-            <details className="group border border-border">
+            <details className="well group">
               <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 p-3 text-sm [&::-webkit-details-marker]:hidden">
                 <ChevronRight
                   className="size-4 shrink-0 transition-transform group-open:rotate-90"
@@ -218,13 +218,13 @@ function SectorCoverageBlock({
       docsLabel={tr("Coverage by sector")}
     >
       {!sector || !c ? (
-        <p className="border border-border bg-background p-3 text-sm text-muted-foreground">
+        <p className="well p-3 text-sm text-muted-foreground">
           {tr(
             "This repo isn't in a sector yet, so it has no coverage label. The checks every repo gets still apply, and the panels below are matched to its own files.",
           )}
         </p>
       ) : (
-        <div className="space-y-3 border border-border bg-background p-3 text-sm">
+        <div className="well space-y-3 p-3 text-sm">
           <div className="flex flex-wrap items-center gap-2">
             <Link
               to="/sector/$name"
@@ -293,7 +293,7 @@ function NotApplicable({ count, children }: { count: number; children: ReactNode
   const [open, setOpen] = useState(false);
   return (
     <details
-      className="group min-w-0 border border-border"
+      className="well group min-w-0"
       onToggle={(e) => setOpen((e.currentTarget as HTMLDetailsElement).open)}
     >
       <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 p-3 text-sm [&::-webkit-details-marker]:hidden">

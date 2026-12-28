@@ -88,7 +88,7 @@ export function BuildIntegrityPanel({ owner, name }: { owner: string; name: stri
                   />
                 </TileGrid>
               )}
-              <ul className="mt-4 divide-y divide-border border border-border">
+              <ul className="well mt-4 divide-y divide-border">
                 {b.checks.map((c) => (
                   <Row key={c.id} c={c} />
                 ))}
@@ -96,7 +96,7 @@ export function BuildIntegrityPanel({ owner, name }: { owner: string; name: stri
               <p className="label-mono mt-4 text-muted-foreground">
                 {tr("Cloud identity, partly visible")}
               </p>
-              <ul className="mt-2 divide-y divide-border border border-border">
+              <ul className="well mt-2 divide-y divide-border">
                 <Row c={b.cloud} />
               </ul>
               <p className="mt-2 text-xs text-muted-foreground">
@@ -138,7 +138,7 @@ export function SecretsHygienePanel({ owner, name }: { owner: string; name: stri
         </StateBox>
       ) : (
         <>
-          <ul className="divide-y divide-border border border-border">
+          <ul className="well divide-y divide-border">
             {data.secrets.checks.map((c) => (
               <Row key={c.id} c={c} />
             ))}

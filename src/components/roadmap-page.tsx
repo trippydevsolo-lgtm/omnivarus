@@ -698,7 +698,7 @@ function SuggestForm({ requests, totals }: { requests: Request[]; totals: Totals
               </div>
             ) : null}
             {!result && dupId ? (
-              <p className="border border-border p-3 text-muted-foreground">
+              <p className="well p-3 text-muted-foreground">
                 <Rich
                   text={msg(
                     "A similar request already exists: <0>{title}</0>. Sending this adds your upvote to it.",

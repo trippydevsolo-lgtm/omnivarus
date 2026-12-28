@@ -94,7 +94,7 @@ export function EmbedPanel({
       docs="badges"
       docsLabel={tr("How badges and embeds work")}
     >
-      <div className="space-y-3 border border-border bg-background p-4">
+      <div className="well space-y-3 p-4">
         <Toggle label={tr("What to embed")} value={kind} options={KINDS} onChange={setKind} />
         <p className="text-sm text-muted-foreground">{tr(NOTES[kind])}</p>
         {kind === "badge" ? (

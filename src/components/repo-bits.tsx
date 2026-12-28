@@ -409,12 +409,7 @@ export function RepoCard({
   const mid = sortStat(repo, sort, hideEstimates, ago);
   const statLabel = (on: boolean) => cn("label-mono", on ? "text-signal" : "text-muted-foreground");
   return (
-    <article
-      className={cn(
-        "flex h-full flex-col border border-border/60 bg-background p-4 transition-colors hover:border-signal/70",
-        hot && "hot-row",
-      )}
-    >
+    <article className={cn("panel row-tap flex h-full flex-col p-4", hot && "hot-row")}>
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
         <RepoHover repo={repo}>
           <Link

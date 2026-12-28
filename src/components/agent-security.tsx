@@ -104,7 +104,7 @@ export function AgentSecurityPanel({ owner, name }: { owner: string; name: strin
               {tr("Frameworks:")} {data.result.frameworks.join(", ")}
             </p>
           ) : null}
-          <ul className="mt-4 divide-y divide-border border border-border">
+          <ul className="well mt-4 divide-y divide-border">
             {data.result.safeguards.map((s) => (
               <Row key={s.id} s={s} />
             ))}

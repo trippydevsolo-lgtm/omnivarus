@@ -105,10 +105,7 @@ export function SharePanel({
     }
   };
   return (
-    <section
-      aria-labelledby="share-report"
-      className="mt-10 border border-border bg-surface p-5 sm:p-6"
-    >
+    <section aria-labelledby="share-report" className="well mt-10 p-5 sm:p-6">
       <h2 id="share-report" className="font-display text-xl font-bold">
         {tr("Share this reading")}
       </h2>

@@ -95,7 +95,7 @@ export function ModelSafetyPanel({ owner, name }: { owner: string; name: string 
             <Tile label={tr("Notebooks")} value={String(data.counts.notebooks)} />
             <Tile label={tr("Python files read")} value={String(data.counts.sourcesRead)} />
           </TileGrid>
-          <ul className="mt-4 divide-y divide-border border border-border">
+          <ul className="well mt-4 divide-y divide-border">
             {data.checks.map((c) => (
               <Row key={c.id} c={c} />
             ))}
@@ -159,7 +159,7 @@ export function ContractSafetyPanel({ owner, name }: { owner: string; name: stri
             <Tile label={tr("Framework files")} value={String(data.counts.frameworks)} />
             <Tile label={tr("CI workflows read")} value={String(data.counts.workflowsRead)} />
           </TileGrid>
-          <ul className="mt-4 divide-y divide-border border border-border">
+          <ul className="well mt-4 divide-y divide-border">
             {data.checks.map((c) => (
               <Row key={c.id} c={c} />
             ))}

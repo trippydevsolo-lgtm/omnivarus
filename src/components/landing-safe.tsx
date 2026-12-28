@@ -49,7 +49,7 @@ export function SafeChecklist({
           {repo.owner}/{repo.name}
         </Link>
       </p>
-      <ul className="mt-3 divide-y divide-border border border-border">
+      <ul className="well mt-3 divide-y divide-border">
         {checks.map((c) => (
           <li
             key={c.id}

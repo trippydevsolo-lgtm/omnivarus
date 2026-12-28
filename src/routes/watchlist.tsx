@@ -114,7 +114,7 @@ function Watchlist() {
         ) : (
           <>
             <WatchlistChanges repos={data ?? []} />
-            <div className="mt-10 border border-border">
+            <div className="well mt-10">
               {(data ?? []).map((repo, i) => (
                 <div
                   key={repo.id}
@@ -180,7 +180,7 @@ function Watchlist() {
               {tr("to keep them here.")}
             </StateBox>
           ) : (
-            <ul className="mt-4 border border-border">
+            <ul className="well mt-4">
               {follows.list.map((login) => (
                 <li
                   key={login}

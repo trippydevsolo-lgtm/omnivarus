@@ -58,7 +58,7 @@ function Method() {
               "The score is a signal, not advice. The rules are fixed in advance so a call can't be picked after the fact.",
             )}
           >
-            <ol className="divide-y divide-border border border-border text-sm">
+            <ol className="well divide-y divide-border text-sm">
               {[
                 [
                   "The line",
@@ -114,7 +114,7 @@ function Method() {
                 {tr("Gathering — the first findings appear within a few hours.")}
               </StateBox>
             ) : (
-              <ul className="divide-y divide-border border border-border">
+              <ul className="well divide-y divide-border">
                 {data.evidence.map(({ repo, ext }) => (
                   <li
                     key={repo.id}

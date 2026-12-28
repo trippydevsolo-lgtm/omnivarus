@@ -1223,7 +1223,7 @@ export function Dossier({
               <ul
                 tabIndex={0}
                 aria-label={tr("Root files")}
-                className="mt-4 grid max-h-48 grid-cols-2 gap-x-4 gap-y-1 overflow-y-auto border border-border bg-surface p-3 md:grid-cols-3"
+                className="well mt-4 grid max-h-48 grid-cols-2 gap-x-4 gap-y-1 overflow-y-auto p-3 md:grid-cols-3"
               >
                 {root.map((e) => (
                   <li
@@ -1264,7 +1264,7 @@ export function Dossier({
             <pre
               tabIndex={0}
               aria-label={tr("Quick launch commands")}
-              className="mt-3 overflow-x-auto border border-border bg-surface p-4 font-mono text-xs leading-6"
+              className="well mt-3 overflow-x-auto p-4 font-mono text-xs leading-6"
             >
               <code>
                 <span className="text-muted-foreground">$ </span>
@@ -1381,7 +1381,7 @@ export function Dossier({
                 sector: repo.sector ?? "same sector",
               })}
             >
-              <div className="border border-border">
+              <div className="well">
                 {repo.alternatives.map((r) => (
                   <RepoLine key={r.id} repo={r} />
                 ))}
