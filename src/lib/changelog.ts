@@ -1205,6 +1205,13 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 
 export const METHOD_CHANGES: ChangeEntry[] = [
   {
+    date: "2026-12-28",
+    title: msg("Malware guard: fake download pages that redirect"),
+    body: msg(
+      'A new file check catches repos that are only a fake "preparing your download" page: a near-empty repo whose top-level page sends visitors to a site outside GitHub and reads their operating system or talks about a download. It reads at most three small top-level files and never runs them. On an account or repo under 30 days old it hides the repo like the other guard flags; older repos stay listed and are marked Needs review. It runs when a dossier\'s details are next read, at most once a day. No change to scores of repos it does not flag.',
+    ),
+  },
+  {
     date: "2026-12-27",
     title: msg("Daily discovery waits 19.5 hours"),
     body: msg(
