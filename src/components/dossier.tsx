@@ -78,7 +78,7 @@ import { SITE_ORIGIN } from "@/lib/feeds";
 import { msg, useT, useNum } from "@/i18n";
 function Flag({ ok, label, value }: { ok: boolean; label: string; value: string }) {
   return (
-    <li className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 bg-background p-3">
+    <li className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 p-3">
       {ok ? (
         <Check className="size-4 text-signal" aria-hidden="true" />
       ) : (
@@ -183,7 +183,7 @@ function Glance({
     <li className="min-w-0">
       <Link
         {...dossierTo(owner, name, tab)}
-        className="group block h-full bg-background p-4 transition-colors hover:bg-surface focus-visible:bg-surface"
+        className="group block h-full p-4 transition-colors hover:bg-foreground/5 focus-visible:bg-foreground/5"
       >
         <span className="label-mono block text-muted-foreground group-hover:text-signal">
           {label}
@@ -544,7 +544,7 @@ export function Dossier({
           <h2 id="glance-h" className="sr-only">
             {tr("At a glance")}
           </h2>
-          <ul className="grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-3 xl:grid-cols-6">
+          <ul className="panel grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 [&>li]:shadow-[-1px_-1px_0_0_var(--border)]">
             <Glance
               owner={repo.owner}
               name={repo.name}
@@ -661,11 +661,11 @@ export function Dossier({
       />
 
       <Group tab={tab} id="signal" title={tr("Signal")} hint={tr("How fast, and for how long")}>
-        <div className="grid grid-cols-1 border-l border-t border-border lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+        <div className="panel grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           <div
-            className={`border-b border-r border-border bg-surface p-6 ${signal === "BREAKOUT" ? "hot-row" : ""}`}
+            className={`p-6 ${signal === "BREAKOUT" ? "shadow-[-1px_-1px_0_0_var(--border),inset_3px_0_0_var(--hot),inset_56px_0_48px_-40px_color-mix(in_oklab,var(--hot)_32%,transparent)]" : "shadow-[-1px_-1px_0_0_var(--border)]"}`}
           >
-            <p className="label-mono text-signal">{tr("Momentum score")}</p>
+            <p className="label-mono text-muted-foreground">{tr("Momentum score")}</p>
             <p className="num mt-2 text-6xl sm:text-7xl">
               <Momentum repo={repo} />
             </p>
@@ -681,7 +681,7 @@ export function Dossier({
                 ["7D velocity", repo.v7d, repo.v7d_measured],
               ] as const
             ).map(([label, v, m]) => (
-              <div key={label} className="border-b border-r border-border bg-background p-4 sm:p-6">
+              <div key={label} className="p-4 sm:p-6 shadow-[-1px_-1px_0_0_var(--border)]">
                 <dt className="label-mono text-muted-foreground">{label}</dt>
                 <dd className="mt-2 text-lg sm:text-3xl">
                   <Velocity value={v} measured={m} />
@@ -768,9 +768,11 @@ export function Dossier({
               )}
             >
               {about ? (
-                <div className="border border-border bg-surface p-4 text-sm leading-relaxed">
+                <div className="panel p-4 text-sm leading-relaxed">
                   <p>
-                    <span className="label-mono mb-1 block text-signal">{tr("What it is")}</span>
+                    <span className="label-mono mb-1 block text-muted-foreground">
+                      {tr("What it is")}
+                    </span>
                     {about}
                   </p>
                   <TranslateControl text={about} what={tr("the What it is summary")} />
@@ -783,10 +785,10 @@ export function Dossier({
                   )}
                 </StateBox>
               ) : (
-                <ul className="mt-3 divide-y divide-border border border-border">
+                <ul className="panel mt-3 divide-y divide-border">
                   {why.map(([title, text]) => (
-                    <li key={title} className="bg-background p-4">
-                      <p className="label-mono text-signal">{tr(title)}</p>
+                    <li key={title} className="p-4">
+                      <p className="label-mono text-foreground">{tr(title)}</p>
                       <p className="mt-1 text-sm text-muted-foreground">{text}</p>
                     </li>
                   ))}
@@ -875,8 +877,8 @@ export function Dossier({
               "Low corroboration only means the star gain lacks a commit heartbeat or fork follow-through. It is not evidence of manipulation, quality or security.",
             )}
           >
-            <div className="grid grid-cols-1 border-l border-t border-border sm:grid-cols-[10rem_minmax(0,1fr)]">
-              <div className="border-b border-r border-border bg-surface p-4">
+            <div className="panel grid grid-cols-1 sm:grid-cols-[10rem_minmax(0,1fr)]">
+              <div className="p-4 shadow-[-1px_-1px_0_0_var(--border)]">
                 <p className="num text-5xl">
                   {passed}
                   <span className="text-2xl text-muted-foreground"> / 3</span>
@@ -885,7 +887,7 @@ export function Dossier({
                   {tr("Corroborating signals")}
                 </p>
               </div>
-              <ul className="divide-y divide-border border-b border-r border-border">
+              <ul className="divide-y divide-border shadow-[-1px_-1px_0_0_var(--border)]">
                 {checks.map((c) => (
                   <Flag key={tr(c.label)} ok={c.ok} label={tr(c.label)} value={c.value} />
                 ))}
@@ -903,7 +905,7 @@ export function Dossier({
             )}
           >
             {flags.length === 0 ? (
-              <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 border border-border bg-background p-5">
+              <div className="panel grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 p-5">
                 <span className="relative flex size-12 items-center justify-center rounded-full border border-signal">
                   <span className="size-2 rounded-full bg-signal" />
                 </span>
@@ -981,7 +983,7 @@ export function Dossier({
               "Other tracked repos are the ones Omnivarus follows, not the owner's full GitHub profile.",
             )}
           >
-            <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 border border-border bg-background p-4">
+            <div className="panel grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 p-4">
               {repo.avatar_url ? (
                 <img
                   src={`${repo.avatar_url}&s=96`}
@@ -1076,67 +1078,69 @@ export function Dossier({
               "Read from public metadata. Not a security audit, reliability guarantee or legal opinion.",
             )}
           >
-            <div className="border border-border bg-background p-4">
-              <p className="num text-2xl">{tier}</p>
-              <p className="label-mono mt-1 text-muted-foreground">
-                {detected.length === 1
-                  ? tr("License file matches the wording of {detected}", {
-                      detected: detected[0] ?? "",
-                    })
-                  : detected.length > 1
-                    ? tr("License file holds the wording of several licenses: {join}", {
-                        join: detected.join(", "),
+            <div className="panel">
+              <div className="p-4">
+                <p className="num text-2xl">{tier}</p>
+                <p className="label-mono mt-1 text-muted-foreground">
+                  {detected.length === 1
+                    ? tr("License file matches the wording of {detected}", {
+                        detected: detected[0] ?? "",
                       })
-                    : licenseLabel(repo.license)}
-              </p>
-              {ccNote && <p className="mt-2 text-sm text-muted-foreground">{ccNote}</p>}
-              {repo.license === "NOASSERTION" && detected.length > 0 && (
-                <p className="mt-2 text-sm text-muted-foreground">
-                  {tr(
-                    "GitHub couldn't name this file, so Omnivarus read it and found the standard wording above. The file can still add terms of its own, so read it before reusing the code. Not legal advice.",
-                  )}
+                    : detected.length > 1
+                      ? tr("License file holds the wording of several licenses: {join}", {
+                          join: detected.join(", "),
+                        })
+                      : licenseLabel(repo.license)}
                 </p>
-              )}
-              {repo.license === "NOASSERTION" && detected.length === 0 && (
-                <p className="mt-2 text-sm text-muted-foreground">
-                  {tr(
-                    "This repo has a license file, but GitHub can't match it to a standard license: it is the project's own terms, several licenses in one file, or a standard license with extra text. Omnivarus can't tell which, so read the file before reusing the code. It is rechecked at most once an hour when this page is opened.",
-                  )}
-                </p>
-              )}
+                {ccNote && <p className="mt-2 text-sm text-muted-foreground">{ccNote}</p>}
+                {repo.license === "NOASSERTION" && detected.length > 0 && (
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    {tr(
+                      "GitHub couldn't name this file, so Omnivarus read it and found the standard wording above. The file can still add terms of its own, so read it before reusing the code. Not legal advice.",
+                    )}
+                  </p>
+                )}
+                {repo.license === "NOASSERTION" && detected.length === 0 && (
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    {tr(
+                      "This repo has a license file, but GitHub can't match it to a standard license: it is the project's own terms, several licenses in one file, or a standard license with extra text. Omnivarus can't tell which, so read the file before reusing the code. It is rechecked at most once an hour when this page is opened.",
+                    )}
+                  </p>
+                )}
+              </div>
+              <ul className="divide-y divide-border border-t border-border">
+                <Flag
+                  ok={(d?.workflows ?? 0) > 0}
+                  label={tr("CI/CD workflows")}
+                  value={d ? (d.workflows > 0 ? `${d.workflows} found` : "No signal") : "Not read"}
+                />
+                <Flag
+                  ok={d?.securityPolicy ?? false}
+                  label={tr("Security policy")}
+                  value={
+                    d?.securityPolicy
+                      ? d.securityPolicyOrg
+                        ? "Present (owner-wide default)"
+                        : "Present"
+                      : "No signal"
+                  }
+                />
+                <Flag
+                  ok={d?.dependabot ?? false}
+                  label={tr("Dependency updates")}
+                  value={d?.dependabot ? "Configured" : "No signal"}
+                />
+                <Flag
+                  ok={daysSincePush !== null && daysSincePush <= 30}
+                  label={tr("Pushed in 30 days")}
+                  value={daysSincePush === null ? "Unknown" : `${daysSincePush}d ago`}
+                />
+              </ul>
             </div>
-            <ul className="divide-y divide-border border border-t-0 border-border">
-              <Flag
-                ok={(d?.workflows ?? 0) > 0}
-                label={tr("CI/CD workflows")}
-                value={d ? (d.workflows > 0 ? `${d.workflows} found` : "No signal") : "Not read"}
-              />
-              <Flag
-                ok={d?.securityPolicy ?? false}
-                label={tr("Security policy")}
-                value={
-                  d?.securityPolicy
-                    ? d.securityPolicyOrg
-                      ? "Present (owner-wide default)"
-                      : "Present"
-                    : "No signal"
-                }
-              />
-              <Flag
-                ok={d?.dependabot ?? false}
-                label={tr("Dependency updates")}
-                value={d?.dependabot ? "Configured" : "No signal"}
-              />
-              <Flag
-                ok={daysSincePush !== null && daysSincePush <= 30}
-                label={tr("Pushed in 30 days")}
-                value={daysSincePush === null ? "Unknown" : `${daysSincePush}d ago`}
-              />
-            </ul>
             <Link
               to="/scanner"
               search={{ repo: repo.full_name }}
-              className="mt-4 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 border border-border bg-surface p-4 hover:border-signal"
+              className="panel row-tap mt-4 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 p-4"
             >
               <ShieldCheck className="size-6 text-signal" aria-hidden="true" />
               <span className="min-w-0">
