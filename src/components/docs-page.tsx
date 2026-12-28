@@ -98,6 +98,12 @@ const SECTIONS: {
       msg(
         "A repo with a Call on the public record gets a marker on its chart at the moment of the Call, a dashed line at the +10% bar its 7-day grade needs, and, once graded, a second marker with the result. The marker uses the Call's stored time and star count, so it can't be moved after the fact.",
       ),
+      msg(
+        "Under the chart, a growth phase line reads the daily gains from these snapshots: a day's level is its highest reading and its gain is that minus the day before. Only full UTC days count, today is left out, and a missing day ends the run, so no gain is ever filled in. Spike: the latest day is at least 3 times the median of the 7 days before it. Second wind: the gain rose two days running to at least 1.5 times a low point that had cooled to 60% of the peak before it. Cooling: the gain fell on at least 4 of the last 5 days and the median of the last 3 days is at most 60% of the 3 before, so one blip day doesn't end it. Steady: the last 7 days all sit within 35% of their median.",
+      ),
+      msg(
+        "The line needs at least 5 full days in a row and a day of 10 or more stars; otherwise it says why it shows no phase. It describes past readings only. It is not a forecast, never feeds a score, Early Signal, a Call, Breakout or a flag.",
+      ),
     ],
   },
   {
