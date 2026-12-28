@@ -111,8 +111,8 @@ function Groups() {
   const shown = showHidden ? clusters : clusters.filter((c) => c.listed.length > 0);
   const tab = (active: boolean) =>
     cn(
-      "label-mono min-h-11 border px-3",
-      active ? "border-signal text-signal" : "border-border text-foreground/80 hover:border-signal",
+      "label-mono inline-flex min-h-11 items-center px-3 md:min-h-9",
+      active ? "bg-signal text-primary-foreground" : "text-muted-foreground hover:text-signal",
     );
 
   return (
@@ -183,7 +183,7 @@ function GroupCard({ c }: { c: Cluster }) {
     setCopied(true);
   };
   return (
-    <li className="border border-border bg-background p-4">
+    <li className="panel p-4">
       <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <span className="font-display text-lg">
           {c.members.length} repos · {c.listed.length} listed · {c.flagged} hidden
@@ -203,16 +203,12 @@ function GroupCard({ c }: { c: Cluster }) {
       </ul>
       {c.listed.length > 0 ? (
         <>
-          <ul className="mt-4 divide-y divide-border border border-border">
+          <ul className="mt-4 divide-y divide-border border-y border-border">
             {c.listed.map((m) => (
               <Member key={m.id} m={m} />
             ))}
           </ul>
-          <button
-            type="button"
-            onClick={() => void copy()}
-            className="label-mono mt-3 min-h-9 border border-border px-3 text-foreground/85 hover:border-signal hover:text-signal"
-          >
+          <button type="button" onClick={() => void copy()} className="btn-line btn-sm mt-3">
             {copied ? "Copied ids and names" : "Copy listed ids and names"}
           </button>
         </>
@@ -222,7 +218,7 @@ function GroupCard({ c }: { c: Cluster }) {
           <summary className="label-mono cursor-pointer text-muted-foreground">
             {c.flagged} already hidden
           </summary>
-          <ul className="mt-2 divide-y divide-border border border-border">
+          <ul className="mt-2 divide-y divide-border border-y border-border">
             {c.members
               .filter((m) => m.flagged)
               .map((m) => (

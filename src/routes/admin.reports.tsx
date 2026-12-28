@@ -97,11 +97,10 @@ function Review() {
   const shown = filter === "open" ? all.filter((r) => r.status === "open") : all;
   const tab = (active: boolean) =>
     cn(
-      "label-mono min-h-11 border px-3",
-      active ? "border-signal text-signal" : "border-border text-foreground/80 hover:border-signal",
+      "label-mono inline-flex min-h-11 items-center px-3 md:min-h-9",
+      active ? "bg-signal text-primary-foreground" : "text-muted-foreground hover:text-signal",
     );
-  const btn =
-    "label-mono min-h-9 border border-border px-3 text-foreground/85 hover:border-signal hover:text-signal disabled:opacity-50";
+  const btn = "btn-line btn-sm disabled:opacity-50";
 
   return (
     <>
@@ -151,7 +150,7 @@ function Review() {
         ) : shown.length === 0 ? (
           <StateBox>{filter === "open" ? "No open reports." : "No reports yet."}</StateBox>
         ) : (
-          <ul className="divide-y divide-border border border-border">
+          <ul className="panel divide-y divide-border">
             {shown.map((r) => {
               const [owner = "", name = ""] = r.full_name.split("/");
               const why = readReason(r.reason);
@@ -256,7 +255,7 @@ function Review() {
         ) : (log.data ?? []).length === 0 ? (
           <StateBox>No guard decisions logged yet.</StateBox>
         ) : (
-          <ul className="divide-y divide-border border border-border">
+          <ul className="panel divide-y divide-border">
             {(log.data ?? []).map((l) => (
               <li key={l.id} className="bg-background p-3">
                 <p className="flex flex-wrap items-center gap-x-3 gap-y-1">

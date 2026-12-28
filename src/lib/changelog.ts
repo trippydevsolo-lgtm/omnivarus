@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-28",
+    title: msg("Admin screens match the site"),
+    body: msg(
+      "The private admin pages (reports, clusters and site settings) now use the same filter tabs, filled cards and buttons as the public pages. Only the site's admins can see them. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-28",
     title: msg("Tags and key hints get the cut corner"),
     body: msg(
       "Status tags now carry a tiny cut corner like the cards, and the leftover hand-made labels (sector coverage, roadmap status, adult notice, people-safety levels and repo bits) use the shared tag. Key hints such as / and ? sit in small dark keys, map and radar tooltips use the pop-up style, and the error page button matches the rest. Display only: no number, score, label, flag or Call changes.",
