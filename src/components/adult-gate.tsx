@@ -29,10 +29,7 @@ export function AdultTag({ repo, className }: { repo: AdultLike; className?: str
   if (!isAdult(repo)) return null;
   return (
     <span
-      className={cn(
-        "label-mono inline-flex shrink-0 items-center border border-warn/70 px-1.5 py-0.5 text-warn",
-        className,
-      )}
+      className={cn("tag shrink-0 border-warn/70 text-warn", className)}
       title={tr("Marked as adult content by its name, description or topics")}
     >
       18+

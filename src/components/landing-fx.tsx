@@ -118,7 +118,7 @@ export function ChapterRail() {
             <span
               className={`block w-1 transition-all duration-300 group-focus-visible:ring-2 group-focus-visible:ring-signal ${on ? "h-5 bg-signal glow-signal" : i < activeIndex ? "h-2 bg-signal/50" : "h-2 bg-border group-hover:bg-muted-foreground"}`}
             />
-            <span className="label-mono pointer-events-none absolute left-7 whitespace-nowrap border border-border bg-background px-2 py-1 text-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+            <span className="label-mono pointer-events-none absolute left-7 whitespace-nowrap overlay px-2 py-1 text-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
               {chapterNumber(c.id)} · {c.label}
             </span>
             <span className="sr-only">{`${chapterNumber(c.id)} ${c.label}`}</span>

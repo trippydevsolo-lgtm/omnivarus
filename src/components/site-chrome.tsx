@@ -238,7 +238,7 @@ export function SiteHeader() {
               <span className="xl:hidden 2xl:inline">{t("search.repos")}</span>
             </span>
             <span className="sr-only sm:hidden">{t("search.full")}</span>
-            <kbd className="hidden border border-border px-1 sm:inline">/</kbd>
+            <kbd className="kbd hidden sm:inline-block">/</kbd>
           </button>
         </div>
         <AccountControl />
