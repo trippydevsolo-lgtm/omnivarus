@@ -343,7 +343,7 @@ function ContactDialog({
       }}
     >
       <div className="p-5 pr-12">
-        <p className="label-mono text-signal" aria-live="polite">
+        <p className="label-mono text-muted-foreground" aria-live="polite">
           {tr("// Contact {rank} of {total}", { rank, total })}
         </p>
         <div className="mt-3 flex min-w-0 items-center gap-3">

@@ -60,7 +60,9 @@ export function PageHeader({
   return (
     <header>
       {crumbs}
-      <p className="label-mono text-signal">// {label}</p>
+      <p className="label-mono text-muted-foreground">
+        <span className="text-signal">//</span> {label}
+      </p>
       <h1 className="mt-2 break-words font-display text-4xl font-black uppercase leading-none sm:text-6xl">
         {title}
       </h1>

@@ -84,9 +84,9 @@ export function CalledItView({
   const rows = calls ? latestCalled(calls) : [];
   return (
     <div className="mt-6 min-w-0">
-      <p className="label-mono text-signal">{tr("Called it")}</p>
+      <p className="label-mono text-muted-foreground">{tr("Called it")}</p>
       <div className="mt-2 border-l-2 border-signal px-3 py-1">
-        <p className="label-mono text-signal">{tr("Called it hit rate")}</p>
+        <p className="label-mono text-muted-foreground">{tr("Called it hit rate")}</p>
         {record.calls === 0 ? (
           <p className="mt-1 text-sm text-foreground/85">
             {warmupOver

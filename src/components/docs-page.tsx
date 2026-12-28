@@ -1391,7 +1391,7 @@ function DocsResults({ q, onPick }: { q: string; onPick: () => void }) {
   const hits = useMemo(() => searchDocs(SECTIONS, q, tr), [q, tr]);
   return (
     <section aria-label={tr("Search results")} className="mt-8">
-      <h2 className="label-mono text-signal" aria-live="polite">
+      <h2 className="label-mono text-muted-foreground" aria-live="polite">
         //{" "}
         {hits.length === 0
           ? tr("No sections match")
@@ -1501,7 +1501,7 @@ export function DocsPage({ topic }: { topic: DocsTopic }) {
             <OpenAll group="docs" />
           </div>
           <Fold
-            summary={<span className="label-mono text-signal">{tr("Contents")}</span>}
+            summary={<span className="label-mono text-muted-foreground">{tr("Contents")}</span>}
             hint={tr("Every section on every Docs page")}
             className="mt-6 border-y border-border lg:hidden"
             bodyClassName="pb-6 pt-2"

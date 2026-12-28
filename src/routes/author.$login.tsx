@@ -77,7 +77,7 @@ function NoAuthor() {
   const { login } = Route.useParams();
   return (
     <div className="mx-auto max-w-3xl px-4 py-24 sm:px-6">
-      <p className="label-mono text-signal">{tr("// Builder")}</p>
+      <p className="label-mono text-muted-foreground">{tr("// Builder")}</p>
       <h1 className="mt-2 break-words font-display text-3xl font-bold">
         {tr("Builder")} <span className="normal-case">{login}</span>
       </h1>

@@ -244,7 +244,7 @@ function Leaderboard() {
 
       <h2
         ref={listTop}
-        className="label-mono mt-12 scroll-mt-[calc(var(--header-h)+1.5rem)] text-signal"
+        className="label-mono mt-12 scroll-mt-[calc(var(--header-h)+1.5rem)] text-muted-foreground"
       >
         {tr("// Ranked by first-pass reading")}
         {pages > 1 ? (

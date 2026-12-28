@@ -151,7 +151,7 @@ export function QdayTopThree() {
   if (!isPending && (!data || data.length === 0)) return null;
   return (
     <div className="mt-16 border-t border-border pt-12">
-      <p className="label-mono text-center text-signal">
+      <p className="label-mono text-center text-muted-foreground">
         {tr("First-pass readings · not a security audit")}
       </p>
       <h3

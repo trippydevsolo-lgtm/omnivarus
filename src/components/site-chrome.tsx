@@ -554,7 +554,7 @@ export function SiteFooter() {
         {/* Tablet and up: three columns */}
         {FOOTER.map((g) => (
           <div key={g.title} className="hidden md:block">
-            <p className="label-mono text-signal">{t(g.title)}</p>
+            <p className="label-mono text-muted-foreground">{t(g.title)}</p>
             <FooterLinks links={g.links} />
           </div>
         ))}

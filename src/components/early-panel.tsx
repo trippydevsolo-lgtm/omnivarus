@@ -88,7 +88,7 @@ export function EarlyPanel({
       )}
       {facts?.youngMedian7 != null ? (
         <p className="mt-4 border-l-2 border-signal pl-3 text-sm text-muted-foreground">
-          <span className="label-mono mr-2 text-signal">{tr("Age group")}</span>
+          <span className="label-mono mr-2 text-foreground">{tr("Age group")}</span>
           {tr(
             "Compared with repos under {days} days old. Star and fork growth only count for how far they beat a typical young repo, which grew {pct}% in its last 7 days.",
             { days: YOUNG_DAYS, pct: Math.round(facts.youngMedian7 * 100) },
