@@ -201,7 +201,7 @@ export function HelpHelper() {
           )}
           {phone ? null : (
             <section aria-labelledby="help-shortcuts" className="mt-6 border-t border-border pt-4">
-              <h3 id="help-shortcuts" className="label-mono text-signal">
+              <h3 id="help-shortcuts" className="label-mono text-muted-foreground">
                 {tr("// keyboard shortcuts")}
               </h3>
               <dl className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-sm">

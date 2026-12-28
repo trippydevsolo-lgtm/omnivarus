@@ -87,7 +87,7 @@ function Method() {
                 ["No repeats", "The same repo isn't called again within 30 days."],
               ].map(([title, text]) => (
                 <li key={title} className="bg-background p-4">
-                  <p className="label-mono text-signal">{title}</p>
+                  <p className="label-mono text-muted-foreground">{title}</p>
                   <p className="mt-1 text-muted-foreground">{text}</p>
                 </li>
               ))}

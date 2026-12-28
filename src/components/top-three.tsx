@@ -218,7 +218,9 @@ export function TopThree({ repos, readAt }: { repos: RepoLike[]; readAt: string 
       className="top3-band relative overflow-hidden border-b border-border"
     >
       <div className="relative mx-auto max-w-[100rem] px-4 py-12 sm:px-6 lg:py-14">
-        <p className="label-mono text-center text-signal">{tr("Ranked by measured momentum")}</p>
+        <p className="label-mono text-center text-muted-foreground">
+          {tr("Ranked by measured momentum")}
+        </p>
         <h2
           id="top3-title"
           className="mt-2 text-center font-display text-4xl font-black uppercase leading-[0.95] sm:text-6xl"

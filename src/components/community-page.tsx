@@ -187,7 +187,7 @@ export function CommunityPage({ tab }: { tab: CommunityTab }) {
         <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <section aria-labelledby="feed-title">
             <div className="flex flex-wrap items-end justify-between gap-3">
-              <h2 id="feed-title" className="label-mono text-signal">
+              <h2 id="feed-title" className="label-mono text-muted-foreground">
                 <Rich text={msg("// Latest posts")} parts={[]} />
               </h2>
               <div role="group" aria-label={tr("Show posts from")} className="flex gap-1">
@@ -257,7 +257,7 @@ export function CommunityPage({ tab }: { tab: CommunityTab }) {
 
           <aside>
             <section className="text-sm text-muted-foreground">
-              <h2 className="label-mono text-signal">
+              <h2 className="label-mono text-muted-foreground">
                 <Rich text={msg("// How rooms work")} parts={[]} />
               </h2>
               <ul className="mt-3 list-disc space-y-1 pl-5">
@@ -288,7 +288,7 @@ export function CommunityPage({ tab }: { tab: CommunityTab }) {
       ) : (
         <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
           <section aria-labelledby="hot-title">
-            <h2 id="hot-title" className="label-mono text-signal">
+            <h2 id="hot-title" className="label-mono text-muted-foreground">
               <Rich text={msg("// Busiest rooms · 24h")} parts={[]} />
             </h2>
             {stats.hot.length === 0 || stats.hot.every(([, r]) => r.day === 0) ? (
@@ -319,7 +319,7 @@ export function CommunityPage({ tab }: { tab: CommunityTab }) {
           </section>
 
           <section aria-labelledby="rooms-title">
-            <h2 id="rooms-title" className="label-mono text-signal">
+            <h2 id="rooms-title" className="label-mono text-muted-foreground">
               <Rich text={msg("// Sector rooms")} parts={[]} />
             </h2>
             <ul className="mt-4 grid grid-cols-1 gap-px bg-border sm:grid-cols-2">

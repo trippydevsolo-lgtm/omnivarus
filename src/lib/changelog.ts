@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-28",
+    title: msg("Less green in headings"),
+    body: msg(
+      "Small headings above sections and panels (such as Builder, Called it, Next in line and the footer groups) are now grey, with only the // in green. Green stays for links, actions, live states and what actually means something. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-28",
     title: msg("Switch, FAQ and the last round corners"),
     body: msg(
       "The on/off switch now uses the green signal when on and a quiet grey track when off, with no shadows. The fold-out questions on the home page get a hairline between each and turn green on hover instead of underlining. The Top 3 slider's previous/next buttons, its dots, the watchlist counter and the filter panel on a phone are now square. Display only: no number, score, label, flag or Call changes.",

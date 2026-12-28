@@ -114,7 +114,9 @@ function Board() {
       <section id="board" className="scroll-mt-44" aria-labelledby="board-heading">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="label-mono text-signal">// {tr("Next in line")}</p>
+            <p className="label-mono text-muted-foreground">
+              <span className="text-signal">//</span> {tr("Next in line")}
+            </p>
             <h2
               id="board-heading"
               className="mt-1 font-display text-2xl font-bold uppercase sm:text-3xl"

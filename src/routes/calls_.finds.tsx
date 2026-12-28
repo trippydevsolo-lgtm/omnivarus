@@ -84,7 +84,9 @@ function Finds() {
       <section id="finds" className="scroll-mt-44" aria-labelledby="finds-heading">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="label-mono text-signal">// {tr("Discovery sweep")}</p>
+            <p className="label-mono text-muted-foreground">
+              <span className="text-signal">//</span> {tr("Discovery sweep")}
+            </p>
             <h2
               id="finds-heading"
               className="mt-1 font-display text-2xl font-bold uppercase sm:text-3xl"
