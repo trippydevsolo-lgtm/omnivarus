@@ -15,7 +15,8 @@ import { callsQuery } from "@/lib/radar.queries";
 import { msg, useT, useNum } from "@/i18n";
 
 export const Route = createFileRoute("/calls_/method")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(callsQuery),
+  loader: ({ context }) =>
+    context.queryClient.ensureQueryData({ ...callsQuery, revalidateIfStale: true }),
   head: () => ({
     meta: [
       { title: "How a call is made — Called it — Omnivarus" },

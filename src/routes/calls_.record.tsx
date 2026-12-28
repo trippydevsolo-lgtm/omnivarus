@@ -11,7 +11,8 @@ import { callsQuery } from "@/lib/radar.queries";
 import { msg } from "@/i18n";
 
 export const Route = createFileRoute("/calls_/record")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(callsQuery),
+  loader: ({ context }) =>
+    context.queryClient.ensureQueryData({ ...callsQuery, revalidateIfStale: true }),
   head: () => ({
     meta: [
       { title: "Tamper-proof record — Called it — Omnivarus" },

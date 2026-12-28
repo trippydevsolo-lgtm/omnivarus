@@ -96,6 +96,9 @@ export const callsQuery = queryOptions({
   queryKey: ["radar", "calls"],
   queryFn: () => getCalls(),
   staleTime: 60_000,
+  // An open Calls tab picks up a new grade by itself (only while the tab is visible). The server
+  // answer is at most 5 minutes old, so polling faster would show nothing new.
+  refetchInterval: 2 * 60_000,
 });
 
 export const callBoardQuery = (input: {

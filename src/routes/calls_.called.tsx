@@ -1,7 +1,7 @@
 // /calls/called: every Call, 25 a page, with Next/Previous, Go to page and sorts. Repos called in
 // the last 30 days can't be called again yet, so they live here instead of on the Call board.
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useId, useMemo } from "react";
 import { z } from "zod";
 
@@ -12,7 +12,7 @@ import { Pager } from "@/components/pager";
 import { RouteError } from "@/components/route-states";
 import { StateBox } from "@/components/kit";
 import {
-  CALLED_SORTS,
+  CALLED_PAGE_SORTS,
   coolingDown,
   numbered,
   pageOf,
@@ -27,21 +27,20 @@ import { msg, useT, useNum } from "@/i18n";
 
 const searchSchema = z.object({
   page: z.number().int().min(1).max(2000).optional().catch(undefined),
-  sort: z.enum(CALLED_SORTS).optional().catch(undefined),
+  sort: z.enum(CALLED_PAGE_SORTS).optional().catch(undefined),
 });
 
-const SORT_LABELS: Record<CalledSort, string> = {
+const SORT_LABELS: Record<(typeof CALLED_PAGE_SORTS)[number], string> = {
   newest: msg("Newest first"),
   oldest: msg("Oldest first"),
   progress: msg("Closest to target"),
   due: msg("Grade due soonest"),
-  gain: msg("Most stars gained"),
-  pct: msg("Biggest % gain"),
 };
 
 export const Route = createFileRoute("/calls_/called")({
   validateSearch: searchSchema,
-  loader: ({ context }) => context.queryClient.ensureQueryData(callsQuery),
+  loader: ({ context }) =>
+    context.queryClient.ensureQueryData({ ...callsQuery, revalidateIfStale: true }),
   head: () => ({
     meta: [
       { title: "Already called — Called it — Omnivarus" },
@@ -112,6 +111,15 @@ function CalledPage() {
           {" · "}
           {tr("{n} can't be called again yet", { n: cooling })}
         </p>
+        <p className="mt-2 text-sm text-muted-foreground">
+          {tr("Final grades, hit rates and how each Call has done since:")}{" "}
+          <Link
+            to="/calls/results"
+            className="underline decoration-border underline-offset-4 hover:text-signal"
+          >
+            {tr("Results")}
+          </Link>
+        </p>
 
         {calls.length === 0 ? (
           <StateBox className="mt-6">{tr("No calls yet. The first one shows here.")}</StateBox>
@@ -130,14 +138,16 @@ function CalledPage() {
                     void navigate({
                       search: {
                         sort:
-                          e.target.value === "newest" ? undefined : (e.target.value as CalledSort),
+                          e.target.value === "newest"
+                            ? undefined
+                            : (e.target.value as (typeof CALLED_PAGE_SORTS)[number]),
                       },
                       resetScroll: false,
                     })
                   }
                   className="label-mono h-11 border border-border bg-background px-3 text-foreground md:h-9"
                 >
-                  {CALLED_SORTS.map((k) => (
+                  {CALLED_PAGE_SORTS.map((k) => (
                     <option key={k} value={k}>
                       {tr(SORT_LABELS[k])}
                     </option>
@@ -152,7 +162,7 @@ function CalledPage() {
                 compact
               />
             </div>
-            {sort === "progress" || sort === "gain" || sort === "pct" ? (
+            {sort === "progress" ? (
               <p className="mt-2 text-xs text-muted-foreground">
                 {tr(
                   "Graded calls use their 7-day reading; calls still running use the latest reading, so their place can change until the grade. Every call has the same +{need}% target.",
