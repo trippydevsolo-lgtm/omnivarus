@@ -1,0 +1,1 @@
+create index if not exists repo_snapshots_taken_at_idx on public.repo_snapshots (taken_at);

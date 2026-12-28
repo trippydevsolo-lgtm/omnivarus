@@ -351,6 +351,13 @@
       "when": 1798343088327,
       "tag": "0049_fix_store_early_call_grading",
       "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1798463797497,
+      "tag": "0050_add_repo_snapshots_taken_at_index",
+      "breakpoints": true
     }
   ]
 }
