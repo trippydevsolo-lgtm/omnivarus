@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-28",
+    title: msg("Home and Screener get filled cards"),
+    body: msg(
+      "The Home page number grids, Top 5 box and formula list, and the Screener's signal leader and open-a-repo box now use the same filled card with a cut corner. The leader card only gets a pink edge when it really is a Breakout. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-28",
     title: msg("Filled cards across the site"),
     body: msg(
       "Number grids, empty and loading boxes, and the link cards at the foot of pages now use the same filled card with a cut corner as the Called it pages, and their small headings are grey. Long lists stay as plain rows. Display only: no number, score, label, flag or Call changes.",

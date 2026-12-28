@@ -485,12 +485,12 @@ function Index() {
             {/* The four signal labels, counted live across every tracked repo */}
             <ol
               aria-label={tr("Signal labels across every tracked repo")}
-              className="mt-8 grid grid-cols-2 border-l border-t border-border"
+              className="panel mt-8 grid grid-cols-2"
             >
               {SIGNALS.map(([label, rule]) => (
                 <li
                   key={label}
-                  className={`border-b border-r border-border bg-background p-4 ${label === "BREAKOUT" ? "hot-row" : ""}`}
+                  className={`p-4 ${label === "BREAKOUT" ? "shadow-[-1px_-1px_0_0_var(--border),inset_3px_0_0_var(--hot),inset_56px_0_48px_-40px_color-mix(in_oklab,var(--hot)_32%,transparent)]" : "shadow-[-1px_-1px_0_0_var(--border)]"}`}
                 >
                   <p
                     className={`num text-3xl ${label === "BREAKOUT" ? "text-hot" : label === "CLIMBING" ? "text-signal" : "text-foreground"}`}
@@ -541,12 +541,9 @@ function Index() {
                   { CALL_THRESHOLD },
                 )}
               </p>
-              <ol className="mt-8 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2">
+              <ol className="panel mt-8 grid grid-cols-1 sm:grid-cols-2">
                 {PARTS.map((p, i) => (
-                  <li
-                    key={p.key}
-                    className="fx-spot border-b border-r border-border bg-background p-4"
-                  >
+                  <li key={p.key} className="fx-spot p-4 shadow-[-1px_-1px_0_0_var(--border)]">
                     <p className="flex items-baseline justify-between gap-3">
                       <span className="font-display text-sm font-bold uppercase">{p.label}</span>
                       <span className="num text-lg text-signal">
@@ -584,7 +581,7 @@ function Index() {
                   "Among the repos on the radar now, ranked by Early Signal score. Warming-up scores sit after ready ones.",
                 )}
               </p>
-              <div className="mt-6 border border-signal">
+              <div className="panel mt-6">
                 {earlyTop.length === 0 ? (
                   <StateBox kind="warming" className="border-0">
                     {tr("First sweep in progress — contacts appear within a minute.")}
@@ -755,7 +752,7 @@ function Index() {
           <div className="min-w-0">
             <SectionLabel>{tr("Transparent methodology")}</SectionLabel>
             <h2 className={H2_SPLIT}>{tr("Formulas, in the open")}</h2>
-            <div className="mt-6 divide-y divide-border border border-border">
+            <div className="panel mt-6 divide-y divide-border">
               {[
                 {
                   name: "Momentum",
@@ -789,8 +786,8 @@ function Index() {
                   docs: "post-quantum",
                 },
               ].map((row) => (
-                <div key={row.name} className="bg-background p-4">
-                  <p className="label-mono text-signal">{row.name}</p>
+                <div key={row.name} className="p-4">
+                  <p className="label-mono text-foreground">{row.name}</p>
                   <code className="mt-1 block break-words font-mono text-sm">{row.formula}</code>
                   <p className="mt-2 text-sm text-muted-foreground">{tr(row.note)}</p>
                   <DocsLink to={row.docs} className="mt-2">
