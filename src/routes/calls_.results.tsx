@@ -1,0 +1,377 @@
+// /calls/results: every Call's 7- and 30-day grades side by side, with today's stars and how each
+// graded Call has done since. Grades never change here; "Since the grade" is a separate, labelled
+// comparison with the same target. Reads the same stored Calls data as the other tabs: no new query.
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+import { useId, useMemo } from "react";
+import { z } from "zod";
+
+import { Outcome, day, growth, type CallRow } from "@/components/call-receipt";
+import { CallsShell } from "@/components/calls-shell";
+import { StateBox, Tile, TileGrid } from "@/components/kit";
+import { Pager } from "@/components/pager";
+import { RouteError } from "@/components/route-states";
+import {
+  RESULT_SHOWS,
+  RESULT_SORTS,
+  resultRows,
+  showRows,
+  sortResults,
+  summarize,
+  type ResultRow,
+  type ResultShow,
+  type ResultSort,
+  type SinceGrade,
+} from "@/lib/call-results";
+import { CALLED_PAGE_SIZE, pageOf } from "@/lib/called-list";
+import { HIT_30D, HIT_7D, MIN_RATE_CALLS, rateText } from "@/lib/early";
+import { shareImage, previewText } from "@/lib/feeds";
+import { callsQuery } from "@/lib/radar.queries";
+import { cn } from "@/lib/utils";
+
+import { msg, useT, useNum } from "@/i18n";
+
+const searchSchema = z.object({
+  page: z.number().int().min(1).max(2000).optional().catch(undefined),
+  sort: z.enum(RESULT_SORTS).optional().catch(undefined),
+  show: z.enum(RESULT_SHOWS).optional().catch(undefined),
+});
+
+const SORT_LABELS: Record<ResultSort, string> = {
+  newest: msg("Newest first"),
+  oldest: msg("Oldest first"),
+  pct7: msg("Biggest 7-day gain"),
+  pct30: msg("Biggest 30-day gain"),
+  now: msg("Biggest gain today"),
+};
+
+const SHOW_LABELS: Record<ResultShow, string> = {
+  all: msg("All"),
+  hits: msg("Hits"),
+  misses: msg("Misses"),
+  waiting: msg("Not graded yet"),
+};
+
+const SINCE_LABELS: Record<SinceGrade, string> = {
+  holding: msg("Still above target"),
+  slipped: msg("Back under target"),
+  late: msg("Reached target later"),
+  below: msg("Still under target"),
+  gone: msg("No reading today"),
+};
+
+export const Route = createFileRoute("/calls_/results")({
+  validateSearch: searchSchema,
+  loader: ({ context }) => context.queryClient.ensureQueryData(callsQuery),
+  head: () => ({
+    meta: [
+      { title: "Results — Called it — Omnivarus" },
+      {
+        name: "description",
+        content:
+          "Every Omnivarus Call's 7-day and 30-day grade side by side, with its stars today and how it has done since the grade. Grades never change.",
+      },
+      { property: "og:title", content: previewText("Call results — Omnivarus") },
+      {
+        property: "og:description",
+        content: previewText(
+          "Every grade side by side, hits and misses, and which ones held up since.",
+        ),
+      },
+      { property: "og:type", content: "website" },
+      ...shareImage("/api/public/og/calls", "Omnivarus Calls: public track record"),
+    ],
+  }),
+  component: ResultsPage,
+  errorComponent: ({ reset }) => (
+    <RouteError reset={reset}>{msg("The results could not load. Try again shortly.")}</RouteError>
+  ),
+});
+
+function ResultsPage() {
+  const tr = useT();
+  const num = useNum();
+  const sortId = useId();
+  const { data } = useSuspenseQuery({ ...callsQuery, initialData: Route.useLoaderData() });
+  const calls = data.calls as CallRow[];
+  const search = Route.useSearch();
+  const sort: ResultSort = search.sort ?? "newest";
+  const show: ResultShow = search.show ?? "all";
+  const navigate = useNavigate({ from: Route.fullPath });
+  const all = useMemo(() => resultRows(calls), [calls]);
+  const sum = useMemo(() => summarize(all), [all]);
+  const rows = useMemo(() => sortResults(showRows(all, show), sort), [all, show, sort]);
+  const view = pageOf(rows, search.page ?? 1);
+  const go = (page: number) => {
+    void navigate({
+      search: (prev) => ({ ...prev, page: page === 1 ? undefined : page }),
+      resetScroll: false,
+    });
+    document.getElementById("results-list")?.scrollIntoView({ block: "start" });
+  };
+  const rate = (hits: number, graded: number) => (graded === 0 ? null : rateText(hits, graded));
+  const few = (graded: number, none: string) =>
+    graded === 0
+      ? none
+      : graded < MIN_RATE_CALLS
+        ? graded === 1
+          ? tr("1 call graded: too few to judge yet")
+          : tr("{n} calls graded: too few to judge yet", { n: graded })
+        : tr("Of {n} checked calls", { n: graded });
+  const hitsGraded = sum.since.holding + sum.since.slipped;
+
+  return (
+    <CallsShell data={data} tab="results">
+      <section aria-labelledby="results-heading">
+        <p className="label-mono text-signal">// {tr("Every grade, side by side")}</p>
+        <h2
+          id="results-heading"
+          className="mt-1 font-display text-2xl font-bold uppercase sm:text-3xl"
+        >
+          {tr("Results")}
+        </h2>
+        <p className="mt-3 max-w-3xl text-muted-foreground">
+          {tr(
+            "Every Call's 7-day and 30-day grade side by side, with its stars today. A grade is final once it's written and never changes. Since the grade only compares today's stars with the same target the grade used (+{need7}% at 7 days, +{need30}% at 30 days), so you can see which hits held up and which misses got there later.",
+            { need7: HIT_7D * 100, need30: HIT_30D * 100 },
+          )}
+        </p>
+
+        <TileGrid className="mt-8 grid-cols-2 md:grid-cols-4">
+          <Tile
+            label={tr("7-day hit rate")}
+            info="hitRate"
+            value={rate(sum.hits7, sum.graded7)}
+            pending={sum.graded7 === 0}
+            hint={few(sum.graded7, tr("Needs calls 7 days old"))}
+            tone="signal"
+          />
+          <Tile
+            label={tr("30-day hit rate")}
+            info="hitRate"
+            value={rate(sum.hits30, sum.graded30)}
+            pending={sum.graded30 === 0}
+            hint={few(sum.graded30, tr("Needs calls 30 days old"))}
+            tone="signal"
+          />
+          <Tile
+            label={tr("Hits still above target")}
+            value={hitsGraded === 0 ? null : `${sum.since.holding} / ${hitsGraded}`}
+            pending={hitsGraded === 0}
+            hint={hitsGraded === 0 ? tr("No graded hits yet") : tr("Since the grade")}
+          />
+          <Tile
+            label={tr("Not graded yet")}
+            value={num(sum.waiting)}
+            hint={calls.length === 1 ? tr("1 call") : tr("{n} calls", { n: num(calls.length) })}
+          />
+        </TileGrid>
+
+        {calls.length === 0 ? (
+          <StateBox className="mt-8">{tr("No calls yet. The first one shows here.")}</StateBox>
+        ) : (
+          <>
+            <div
+              id="results-list"
+              className="mt-10 flex scroll-mt-44 flex-wrap items-center justify-between gap-3"
+            >
+              <div className="flex flex-wrap items-center gap-3">
+                <div role="group" aria-label={tr("Show")} className="flex flex-wrap gap-1">
+                  {RESULT_SHOWS.map((k) => (
+                    <button
+                      key={k}
+                      type="button"
+                      aria-pressed={k === show}
+                      onClick={() =>
+                        void navigate({
+                          search: (prev) => ({
+                            ...prev,
+                            show: k === "all" ? undefined : k,
+                            page: undefined,
+                          }),
+                          resetScroll: false,
+                        })
+                      }
+                      className={cn(
+                        "label-mono inline-flex min-h-11 items-center border px-3 md:min-h-9",
+                        k === show
+                          ? "border-signal text-signal"
+                          : "border-border text-muted-foreground hover:border-signal hover:text-signal",
+                      )}
+                    >
+                      {tr(SHOW_LABELS[k])}
+                    </button>
+                  ))}
+                </div>
+                <label htmlFor={sortId} className="inline-flex items-center gap-2">
+                  <span className="label-mono text-muted-foreground">{tr("Sort")}</span>
+                  <select
+                    id={sortId}
+                    value={sort}
+                    onChange={(e) =>
+                      void navigate({
+                        search: (prev) => ({
+                          ...prev,
+                          sort:
+                            e.target.value === "newest"
+                              ? undefined
+                              : (e.target.value as ResultSort),
+                          page: undefined,
+                        }),
+                        resetScroll: false,
+                      })
+                    }
+                    className="label-mono h-11 border border-border bg-background px-3 text-foreground md:h-9"
+                  >
+                    {RESULT_SORTS.map((k) => (
+                      <option key={k} value={k}>
+                        {tr(SORT_LABELS[k])}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              <Pager
+                page={view.page}
+                pages={view.pages}
+                onPage={go}
+                label={tr("Results pages, top")}
+                compact
+              />
+            </div>
+
+            {view.rows.length === 0 ? (
+              <StateBox className="mt-4">{tr("No calls match. Try All.")}</StateBox>
+            ) : (
+              <ol className="mt-4 grid gap-2">
+                {view.rows.map((r) => (
+                  <ResultItem key={r.c.id} r={r} />
+                ))}
+              </ol>
+            )}
+            <Pager
+              className="mt-6"
+              page={view.page}
+              pages={view.pages}
+              onPage={go}
+              label={tr("Results pages")}
+            />
+            {view.total > 0 ? (
+              <p className="label-mono mt-3 text-muted-foreground">
+                {tr("{from}–{to} of {total}", {
+                  from: (view.page - 1) * CALLED_PAGE_SIZE + 1,
+                  to: (view.page - 1) * CALLED_PAGE_SIZE + view.rows.length,
+                  total: view.total,
+                })}
+              </p>
+            ) : null}
+          </>
+        )}
+      </section>
+    </CallsShell>
+  );
+}
+
+function ResultItem({ r }: { r: ResultRow<CallRow> }) {
+  const tr = useT();
+  const num = useNum();
+  const { c, n } = r;
+  const [owner = "", name = ""] = c.full_name.split("/");
+  return (
+    <li
+      className="grid grid-cols-1 gap-4 border border-border bg-background p-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,2.4fr)_minmax(0,1fr)] lg:items-center"
+      data-testid="result-row"
+    >
+      <div className="min-w-0">
+        <p className="label-mono text-muted-foreground">
+          {tr("Call #{n}", { n })} · {day(c.called_at)}
+        </p>
+        <Link
+          to="/repo/$owner/$name"
+          params={{ owner, name }}
+          className="mt-1 inline-flex min-h-11 items-center break-all font-mono text-base hover:text-signal"
+        >
+          <span className="text-muted-foreground">{owner}/</span>
+          {name}
+        </Link>
+      </div>
+      <dl className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
+        <div>
+          <dt className="label-mono text-muted-foreground">{tr("Stars at call")}</dt>
+          <dd className="mt-1 font-mono tabular-nums">{num(c.stars_at_call)}</dd>
+        </div>
+        <div>
+          <dt className="label-mono text-muted-foreground">{tr("7 days later")}</dt>
+          <dd className="mt-1 [&>span]:items-start [&>span]:justify-start [&>span]:text-left">
+            <Outcome
+              at={c.stars_at_call}
+              later={c.stars_7d}
+              checkedAt={c.checked_7d_at ?? null}
+              needed={HIT_7D}
+              calledAt={c.called_at}
+              afterDays={7}
+            />
+          </dd>
+        </div>
+        <div>
+          <dt className="label-mono text-muted-foreground">{tr("30 days later")}</dt>
+          <dd className="mt-1 [&>span]:items-start [&>span]:justify-start [&>span]:text-left">
+            <Outcome
+              at={c.stars_at_call}
+              later={c.stars_30d}
+              checkedAt={c.checked_30d_at ?? null}
+              needed={HIT_30D}
+              calledAt={c.called_at}
+              afterDays={30}
+            />
+          </dd>
+        </div>
+        <div>
+          <dt className="label-mono text-muted-foreground">{tr("Stars now")}</dt>
+          <dd className="mt-1 font-mono tabular-nums">
+            {c.stars_now === null ? (
+              "—"
+            ) : (
+              <>
+                {num(c.stars_now)}{" "}
+                <span className="text-muted-foreground">
+                  ({growth(c.stars_at_call, c.stars_now)})
+                </span>
+              </>
+            )}
+          </dd>
+        </div>
+      </dl>
+      <div className="flex flex-wrap items-center justify-between gap-3 lg:flex-col lg:items-end">
+        {r.since ? (
+          <span className="flex flex-col gap-1 lg:items-end">
+            <span className="label-mono text-muted-foreground">{tr("Since the grade")}</span>
+            <span
+              className={cn(
+                "tag",
+                r.since === "holding" || r.since === "late"
+                  ? "border-signal text-signal"
+                  : "border-foreground text-foreground",
+              )}
+              data-testid="since-grade"
+            >
+              {tr(SINCE_LABELS[r.since])}
+            </span>
+          </span>
+        ) : (
+          <span className="label-mono text-muted-foreground">{tr("Not graded yet")}</span>
+        )}
+        <Link
+          to="/calls/$n"
+          params={{ n: String(n) }}
+          className="btn-line inline-flex min-h-11 items-center gap-1.5 md:min-h-9"
+          aria-label={tr("Open the receipt for Call #{n}", { n })}
+        >
+          {tr("Receipt")}
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
+      </div>
+    </li>
+  );
+}

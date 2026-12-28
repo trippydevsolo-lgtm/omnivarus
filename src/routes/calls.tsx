@@ -240,6 +240,7 @@ const HASH_TO_PAGE = {
   board: "/calls/board",
   "already-called": "/calls/called",
   called: "/calls/called",
+  results: "/calls/results",
   closest: "/calls/board",
   finds: "/calls/finds",
   proof: "/calls/record",
@@ -309,6 +310,12 @@ function Calls() {
             label={tr("Track record")}
             title={tr("Already called")}
             text={tr("Every call so far, 25 a page, sorted the way you want.")}
+          />
+          <CallsNextCard
+            to="/calls/results"
+            label={tr("Every grade, side by side")}
+            title={tr("Results")}
+            text={tr("Every grade, and how each Call did since")}
           />
           <CallsNextCard
             to="/calls/board"

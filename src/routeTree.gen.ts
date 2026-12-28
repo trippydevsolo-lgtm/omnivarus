@@ -47,6 +47,7 @@ import { Route as CallsCalledRouteImport } from './routes/calls_.called'
 import { Route as CallsFindsRouteImport } from './routes/calls_.finds'
 import { Route as CallsMethodRouteImport } from './routes/calls_.method'
 import { Route as CallsRecordRouteImport } from './routes/calls_.record'
+import { Route as CallsResultsRouteImport } from './routes/calls_.results'
 import { Route as ChangelogMethodRouteImport } from './routes/changelog_.method'
 import { Route as CommunityRoomsRouteImport } from './routes/community_.rooms'
 import { Route as DocsTopicRouteImport } from './routes/docs_.$topic'
@@ -274,6 +275,11 @@ const CallsRecordRoute = CallsRecordRouteImport.update({
   path: '/calls/record',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CallsResultsRoute = CallsResultsRouteImport.update({
+  id: '/calls_/results',
+  path: '/calls/results',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ChangelogMethodRoute = ChangelogMethodRouteImport.update({
   id: '/changelog_/method',
   path: '/changelog/method',
@@ -493,6 +499,7 @@ export interface FileRoutesByFullPath {
   '/calls/finds': typeof CallsFindsRoute
   '/calls/method': typeof CallsMethodRoute
   '/calls/record': typeof CallsRecordRoute
+  '/calls/results': typeof CallsResultsRoute
   '/changelog/method': typeof ChangelogMethodRoute
   '/community/rooms': typeof CommunityRoomsRoute
   '/docs/$topic': typeof DocsTopicRoute
@@ -568,6 +575,7 @@ export interface FileRoutesByTo {
   '/calls/finds': typeof CallsFindsRoute
   '/calls/method': typeof CallsMethodRoute
   '/calls/record': typeof CallsRecordRoute
+  '/calls/results': typeof CallsResultsRoute
   '/changelog/method': typeof ChangelogMethodRoute
   '/community/rooms': typeof CommunityRoomsRoute
   '/docs/$topic': typeof DocsTopicRoute
@@ -644,6 +652,7 @@ export interface FileRoutesById {
   '/calls_/finds': typeof CallsFindsRoute
   '/calls_/method': typeof CallsMethodRoute
   '/calls_/record': typeof CallsRecordRoute
+  '/calls_/results': typeof CallsResultsRoute
   '/changelog_/method': typeof ChangelogMethodRoute
   '/community_/rooms': typeof CommunityRoomsRoute
   '/docs_/$topic': typeof DocsTopicRoute
@@ -721,6 +730,7 @@ export interface FileRouteTypes {
     | '/calls/finds'
     | '/calls/method'
     | '/calls/record'
+    | '/calls/results'
     | '/changelog/method'
     | '/community/rooms'
     | '/docs/$topic'
@@ -796,6 +806,7 @@ export interface FileRouteTypes {
     | '/calls/finds'
     | '/calls/method'
     | '/calls/record'
+    | '/calls/results'
     | '/changelog/method'
     | '/community/rooms'
     | '/docs/$topic'
@@ -871,6 +882,7 @@ export interface FileRouteTypes {
     | '/calls_/finds'
     | '/calls_/method'
     | '/calls_/record'
+    | '/calls_/results'
     | '/changelog_/method'
     | '/community_/rooms'
     | '/docs_/$topic'
@@ -947,6 +959,7 @@ export interface RootRouteChildren {
   CallsFindsRoute: typeof CallsFindsRoute
   CallsMethodRoute: typeof CallsMethodRoute
   CallsRecordRoute: typeof CallsRecordRoute
+  CallsResultsRoute: typeof CallsResultsRoute
   ChangelogMethodRoute: typeof ChangelogMethodRoute
   CommunityRoomsRoute: typeof CommunityRoomsRoute
   DocsTopicRoute: typeof DocsTopicRoute
@@ -1252,6 +1265,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CallsRecordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/calls_/results': {
+      id: '/calls_/results'
+      path: '/calls/results'
+      fullPath: '/calls/results'
+      preLoaderRoute: typeof CallsResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/changelog_/method': {
       id: '/changelog_/method'
       path: '/changelog/method'
@@ -1539,6 +1559,7 @@ const rootRouteChildren: RootRouteChildren = {
   CallsFindsRoute: CallsFindsRoute,
   CallsMethodRoute: CallsMethodRoute,
   CallsRecordRoute: CallsRecordRoute,
+  CallsResultsRoute: CallsResultsRoute,
   ChangelogMethodRoute: ChangelogMethodRoute,
   CommunityRoomsRoute: CommunityRoomsRoute,
   DocsTopicRoute: DocsTopicRoute,

@@ -17,6 +17,7 @@ export const SITEMAP_PAGES = [
   "/calls",
   "/calls/board",
   "/calls/called",
+  "/calls/results",
   "/calls/finds",
   "/calls/record",
   "/calls/method",

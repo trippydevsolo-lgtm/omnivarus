@@ -12,6 +12,7 @@ export const NEW_PAGES: Record<string, string> = {
   "/graph": "2026-12-24",
   "/calls/called": "2026-12-24",
   "/sectors": "2026-12-24",
+  "/calls/results": "2026-12-28",
 };
 
 /** Sector name → the UTC day it was added. */
