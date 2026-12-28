@@ -177,8 +177,8 @@ function ResultsPage() {
           />
           <Tile
             label={tr("Still in play")}
-            value={num(sum.waiting)}
-            hint={calls.length === 1 ? tr("1 call") : tr("{n} calls", { n: num(calls.length) })}
+            value={`${num(sum.waiting)} / ${num(calls.length)}`}
+            hint={tr("Not graded yet")}
           />
         </TileGrid>
 

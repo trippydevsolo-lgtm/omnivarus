@@ -6,9 +6,10 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 import { Breadcrumbs, DocsLink, PageHeader, Tile, TileGrid } from "@/components/kit";
 import { NewTag } from "@/components/new-tag";
-import { useEdgeFade } from "@/lib/use-edge-fade";
+import { EdgeArrows } from "@/components/page-tabs";
+import { fadeClass, useScrollEdges } from "@/lib/use-edge-fade";
 import { cn } from "@/lib/utils";
-import { DAY, day, daysUntil, type CallRow } from "@/components/call-receipt";
+import { DAY, day, type CallRow } from "@/components/call-receipt";
 import { GradeCountdown } from "@/components/grade-countdown";
 import {
   HIT_30D,
@@ -62,7 +63,8 @@ export function CallsShell({
     const left = on.offsetLeft - (ul.clientWidth - on.offsetWidth) / 2;
     ul.scrollLeft = Math.max(0, left);
   }, [tab]);
-  const fade = useEdgeFade(strip, tab);
+  const edges = useScrollEdges(strip, tab);
+  const fade = fadeClass(edges);
   const calls = data.calls as CallRow[];
   const rate = (pick: (c: CallRow) => "hit" | "miss" | "pending") => {
     const done = calls.map(pick).filter((r) => r !== "pending");
@@ -182,14 +184,14 @@ export function CallsShell({
             }
             pending={!nextDue}
             hint={
+              // The countdown above already says how long is left, so the hint gives the mark's
+              // time instead of a second, differently rounded day count.
               nextDue
-                ? daysUntil(nextDue, Date.now()) > 1
-                  ? tr("In {n} days", { n: daysUntil(nextDue, Date.now()) })
-                  : daysUntil(nextDue, Date.now()) === 1
-                    ? tr("Tomorrow")
-                    : nextDue > Date.now()
-                      ? tr("Later today")
-                      : tr("At the next reading")
+                ? nextDue > Date.now()
+                  ? tr("Mark at {time} UTC", {
+                      time: new Date(nextDue).toISOString().slice(11, 16),
+                    })
+                  : tr("At the next reading")
                 : tr("Comes 7 days after the first call")
             }
           />
@@ -200,29 +202,32 @@ export function CallsShell({
         aria-label={tr("Called it pages")}
         className={`sticky top-(--header-h) z-30 -mx-4 ${tab === "calls" ? "mt-10" : "mt-6"} border-y border-border bg-background/95 px-4 backdrop-blur-md sm:-mx-6 sm:px-6`}
       >
-        <ul
-          ref={strip}
-          className={cn("relative flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]", fade)}
-        >
-          {TABS.map(([id, to, label]) => (
-            <li key={id} className="shrink-0">
-              <Link
-                to={to}
-                aria-current={id === tab ? "page" : undefined}
-                activeOptions={{ exact: true }}
-                data-open-tab={id === tab ? "" : undefined}
-                className={
-                  id === tab
-                    ? "label-mono inline-flex min-h-11 items-center bg-signal px-3 text-primary-foreground md:min-h-9"
-                    : "label-mono inline-flex min-h-11 items-center px-3 text-muted-foreground hover:text-signal md:min-h-9"
-                }
-              >
-                {tr(label)}
-                <NewTag path={to} className="ml-1.5" />
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="relative">
+          <ul
+            ref={strip}
+            className={cn("relative flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]", fade)}
+          >
+            {TABS.map(([id, to, label]) => (
+              <li key={id} className="shrink-0">
+                <Link
+                  to={to}
+                  aria-current={id === tab ? "page" : undefined}
+                  activeOptions={{ exact: true }}
+                  data-open-tab={id === tab ? "" : undefined}
+                  className={
+                    id === tab
+                      ? "label-mono inline-flex min-h-11 items-center bg-signal px-3 text-primary-foreground md:min-h-9"
+                      : "label-mono inline-flex min-h-11 items-center px-3 text-muted-foreground hover:text-signal md:min-h-9"
+                  }
+                >
+                  {tr(label)}
+                  <NewTag path={to} className="ml-1.5" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <EdgeArrows edges={edges} />
+        </div>
       </nav>
 
       <div className="mt-10">{children}</div>

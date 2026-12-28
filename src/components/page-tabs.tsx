@@ -5,7 +5,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, type ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
-import { useEdgeFade } from "@/lib/use-edge-fade";
+import { fadeClass, useScrollEdges } from "@/lib/use-edge-fade";
 
 export type PageTab = {
   id: string;
@@ -42,7 +42,8 @@ export function PageTabs({
     const left = on.offsetLeft - (ul.clientWidth - on.offsetWidth) / 2;
     ul.scrollLeft = Math.max(0, left);
   }, [current]);
-  const fade = useEdgeFade(strip, current);
+  const edges = useScrollEdges(strip, current);
+  const fade = fadeClass(edges);
   return (
     <nav
       aria-label={label}
@@ -51,32 +52,64 @@ export function PageTabs({
         className,
       )}
     >
-      <ul
-        ref={strip}
-        className={cn("relative flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]", fade)}
-      >
-        {tabs.map((t) => (
-          <li key={t.id} className="shrink-0">
-            <Link
-              to={t.to as never}
-              params={t.params as never}
-              {...(t.search ? { search: t.search as never } : {})}
-              aria-current={t.id === current ? "page" : undefined}
-              activeOptions={{ exact: true }}
-              data-open-tab={t.id === current ? "" : undefined}
-              className={
-                t.id === current
-                  ? "label-mono inline-flex min-h-11 items-center bg-signal px-3 text-primary-foreground md:min-h-9"
-                  : "label-mono inline-flex min-h-11 items-center px-3 text-muted-foreground hover:text-signal md:min-h-9"
-              }
-            >
-              {t.label}
-            </Link>
-          </li>
-        ))}
-        {extra ? <li className="ml-auto shrink-0 self-center pl-2">{extra}</li> : null}
-      </ul>
+      <div className="relative">
+        <ul
+          ref={strip}
+          className={cn("relative flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]", fade)}
+        >
+          {tabs.map((t) => (
+            <li key={t.id} className="shrink-0">
+              <Link
+                to={t.to as never}
+                params={t.params as never}
+                {...(t.search ? { search: t.search as never } : {})}
+                aria-current={t.id === current ? "page" : undefined}
+                activeOptions={{ exact: true }}
+                data-open-tab={t.id === current ? "" : undefined}
+                className={
+                  t.id === current
+                    ? "label-mono inline-flex min-h-11 items-center bg-signal px-3 text-primary-foreground md:min-h-9"
+                    : "label-mono inline-flex min-h-11 items-center px-3 text-muted-foreground hover:text-signal md:min-h-9"
+                }
+              >
+                {t.label}
+              </Link>
+            </li>
+          ))}
+          {extra ? <li className="ml-auto shrink-0 self-center pl-2">{extra}</li> : null}
+        </ul>
+        <EdgeArrows edges={edges} />
+      </div>
     </nav>
+  );
+}
+
+/**
+ * Arrows over the cut-off ends of a sideways-scrolling strip. The fade alone was easy to miss on a
+ * phone, where a label cut in half read as a typo instead of "scroll for more".
+ */
+export function EdgeArrows({ edges }: { edges: { start: boolean; end: boolean } }) {
+  return (
+    <>
+      {edges.start ? (
+        <span
+          aria-hidden="true"
+          data-testid="tabs-less"
+          className="pointer-events-none absolute inset-y-0 left-0 flex items-center bg-background px-1.5 font-mono text-lg text-signal"
+        >
+          ‹
+        </span>
+      ) : null}
+      {edges.end ? (
+        <span
+          aria-hidden="true"
+          data-testid="tabs-more"
+          className="pointer-events-none absolute inset-y-0 right-0 flex items-center bg-background px-1.5 font-mono text-lg text-signal"
+        >
+          ›
+        </span>
+      ) : null}
+    </>
   );
 }
 

@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-28",
+    title: msg("Calls pages read better on a phone"),
+    body: msg(
+      "On a phone, the Called it tabs and the other page tabs now show an arrow where the strip goes on, so a cut-off label reads as more to scroll to. A receipt no longer puts a day count next to its live countdown, which rounded differently (in 23 days beside 22d 21h): it gives the grade's date, and the Next result tile gives the mark's time in UTC. Results now shows Still in play as 4 / 5, like the tile beside it, with Not graded yet under it. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-28",
     title: msg("Calls show progress toward day 30, and Behind target as plainly as a win"),
     body: msg(
       "After its 7-day grade, a call's receipt and its Already called row now show progress toward the 30-day target, +25% from the same stars at the call; a 7-day hit doesn't settle day 30. A call under the line of its next grade is tagged Behind target, the same size and place as Target reached early, and the top 5 says Behind target instead of Live. 7-day misses in the top 5 are no longer greyed out. No grade, score or target changes.",
