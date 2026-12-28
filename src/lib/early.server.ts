@@ -233,7 +233,7 @@ export async function discover(): Promise<number> {
     .filter(isPublicRepo);
   const rows = [
     ...new Map(
-      found.map((r) => [r.id, toRow(r, guessSector(r.topics ?? [], r.language))]),
+      found.map((r) => [r.id, toRow(r, guessSector(r.topics ?? [], r.language, r))]),
     ).values(),
   ];
   // An empty answer means GitHub search failed (it always returns new repos): retry next hour.
