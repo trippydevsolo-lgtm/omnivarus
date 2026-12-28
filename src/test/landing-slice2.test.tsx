@@ -110,7 +110,7 @@ describe("landing Called it states", { timeout: 20_000 }, () => {
     expect(within(rows[1]!).getByText("Miss").className).toBe(
       within(rows[0]!)
         .getByText("Hit")
-        .className.replace("border-signal text-signal", "border-foreground text-foreground"),
+        .className.replace("border-signal text-signal", "border-destructive text-destructive"),
     );
   });
 

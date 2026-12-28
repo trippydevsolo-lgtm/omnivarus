@@ -313,7 +313,7 @@ function ResultItem({ r }: { r: ResultRow<CallRow> }) {
   const [owner = "", name = ""] = c.full_name.split("/");
   return (
     <li
-      className="grid grid-cols-1 gap-4 border border-border bg-background p-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,2.4fr)_minmax(0,1fr)] lg:items-center"
+      className="panel grid grid-cols-1 gap-4 p-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,2.4fr)_minmax(0,1fr)] lg:items-center"
       data-testid="result-row"
     >
       <div className="min-w-0">

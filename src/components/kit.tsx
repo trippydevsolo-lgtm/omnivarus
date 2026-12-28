@@ -118,9 +118,27 @@ export function DocsLink({
 }
 
 /** Grid of tiles with hairline dividers. Empty trailing cells stay blank. */
-export function TileGrid({ className, children }: { className?: string; children: ReactNode }) {
+export function TileGrid({
+  className,
+  children,
+  boxed = false,
+}: {
+  className?: string;
+  children: ReactNode;
+  /** One filled, notched scoreboard with hairlines between the tiles, for a page's headline numbers. */
+  boxed?: boolean;
+}) {
   return (
-    <dl className={cn("grid gap-y-5 [&>*]:border-l [&>*]:border-border", className)}>{children}</dl>
+    <dl
+      className={cn(
+        boxed
+          ? "notch grid gap-px bg-border [&>*]:bg-surface [&>*]:py-3"
+          : "grid gap-y-5 [&>*]:border-l [&>*]:border-border",
+        className,
+      )}
+    >
+      {children}
+    </dl>
   );
 }
 

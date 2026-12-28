@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-28",
+    title: msg("Called it pages get filled cards and calmer colours"),
+    body: msg(
+      "The Called it pages now use filled cards with a cut corner instead of outlined boxes, and the four track-record numbers sit in one scoreboard. The open tab is underlined instead of a solid green block, so green stands out where it matters. Status labels have a dark tint of their own colour, a graded hit has a green edge, and a Miss is now red, the same size and place as a Hit. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-28",
     title: msg("Build with us loads for everyone, and the Screener opens repos by name"),
     body: msg(
       "The home page's Build with us numbers and contributors are now read by our server and shared by every visitor. Before, each browser asked GitHub itself, and GitHub allows 60 such asks an hour per internet address, so people on shared mobile networks often saw nothing. They can now be up to 10 minutes behind GitHub. In the Screener, a search for owner/name or a pasted GitHub link that isn't in the results now shows a row to open that repo's page, where signed-in members can add it, the same as the home page search. Repos members add from now on say Added by a signed-in member on their dossier's Source line. No score, label, flag or Call changes.",
