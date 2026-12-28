@@ -26,7 +26,7 @@ function Row({ c }: { c: CheckView }) {
   const tr = useT();
   const Icon = ICON[c.state];
   return (
-    <li className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 bg-background p-3">
+    <li className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 p-3">
       <Icon
         className={`mt-0.5 size-4 ${c.state === "pass" ? "text-signal" : c.state === "fail" ? "text-warn" : "text-muted-foreground"}`}
         aria-hidden="true"
@@ -55,13 +55,13 @@ function BasicChecks({ checks }: { checks: BasicCheck[] }) {
       <p className="label-mono text-muted-foreground">
         {tr("Basic checks instead")} · {tr(BASIC_SOURCE)}
       </p>
-      <ul className="mt-2 divide-y divide-border border border-border">
+      <ul className="panel mt-2 divide-y divide-border">
         {checks.map((c) => {
           const Icon = icon[c.state];
           return (
             <li
               key={c.id}
-              className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 bg-background p-3"
+              className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 p-3"
             >
               <span className="label-mono flex items-center gap-2 text-foreground">
                 <Icon
@@ -157,7 +157,7 @@ export function SupplyChainPanel({
               {tr("Older than 30 days: the repo may have changed since.")}
             </p>
           ) : null}
-          <ul className="mt-4 divide-y divide-border border border-border">
+          <ul className="panel mt-4 divide-y divide-border">
             {supplyChecks(data).map((c) => (
               <Row key={c.name} c={c} />
             ))}
