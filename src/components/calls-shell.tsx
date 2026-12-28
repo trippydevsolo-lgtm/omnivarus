@@ -136,7 +136,7 @@ export function CallsShell({
       </div>
 
       {tab === "calls" ? (
-        <TileGrid boxed className="mt-10 grid-cols-2 md:grid-cols-4">
+        <TileGrid className="mt-10 grid-cols-2 md:grid-cols-4">
           <Tile
             label={tr("Calls made")}
             info="call"

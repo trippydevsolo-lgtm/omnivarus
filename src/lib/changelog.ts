@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-28",
+    title: msg("Filled cards across the site"),
+    body: msg(
+      "Number grids, empty and loading boxes, and the link cards at the foot of pages now use the same filled card with a cut corner as the Called it pages, and their small headings are grey. Long lists stay as plain rows. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-28",
     title: msg("Less green on cards"),
     body: msg(
       "Cards now have a plain near-black fill with no green tint, and section headings are grey instead of green. Green is kept for what it means: a Hit, stars that reached the target, live readings and the open tab. Display only: no number, score, label, flag or Call changes.",

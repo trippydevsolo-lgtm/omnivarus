@@ -117,23 +117,15 @@ export function DocsLink({
   );
 }
 
-/** Grid of tiles with hairline dividers. Empty trailing cells stay blank. */
-export function TileGrid({
-  className,
-  children,
-  boxed = false,
-}: {
-  className?: string;
-  children: ReactNode;
-  /** One filled, notched scoreboard with hairlines between the tiles, for a page's headline numbers. */
-  boxed?: boolean;
-}) {
+/** Grid of tiles: one filled, notched box with hairlines between the tiles (the Calls scoreboard
+ * look, used site-wide since the 28 Dec 2026 card pass). Empty trailing cells stay blank. */
+export function TileGrid({ className, children }: { className?: string; children: ReactNode }) {
+  // Each tile draws a hairline on its top and left edge as a shadow; the notch clips the ones on
+  // the outer edge, so only the lines between tiles show and a blank trailing cell stays filled.
   return (
     <dl
       className={cn(
-        boxed
-          ? "notch grid gap-px bg-border [&>*]:bg-surface [&>*]:py-3"
-          : "grid gap-y-5 [&>*]:border-l [&>*]:border-border",
+        "notch grid bg-surface [&>*]:py-3 [&>*]:shadow-[-1px_-1px_0_0_var(--border)]",
         className,
       )}
     >
@@ -279,7 +271,7 @@ export function StateBox({
     <p
       role={kind === "error" ? "alert" : kind === "loading" ? "status" : undefined}
       className={cn(
-        "label-mono flex items-center gap-2.5 border border-dashed border-border bg-background p-6",
+        "panel label-mono flex items-center gap-2.5 p-6",
         kind === "error" ? "text-warn" : "text-muted-foreground",
         className,
       )}

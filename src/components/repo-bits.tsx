@@ -41,7 +41,7 @@ export function BrandMark({ className }: { className?: string }) {
 }
 
 export function SectionLabel({ children }: { children: React.ReactNode }) {
-  return <p className="label-mono text-signal">// {children}</p>;
+  return <p className="label-mono text-muted-foreground">// {children}</p>;
 }
 
 const SIGNAL_STYLES = {

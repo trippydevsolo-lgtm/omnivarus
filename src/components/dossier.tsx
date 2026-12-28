@@ -1009,7 +1009,7 @@ export function Dossier({
                 </p>
               </div>
             </div>
-            <TileGrid className="grid-cols-2 border-t-0">
+            <TileGrid className="grid-cols-2">
               <Tile label={tr("Other tracked repos")} value={repo.ownerRepos.count} />
               <Tile
                 label={tr("Their tracked stars")}
