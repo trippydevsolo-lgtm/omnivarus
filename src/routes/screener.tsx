@@ -397,7 +397,7 @@ function Screener() {
             side={phone ? "bottom" : "left"}
             className={cn(
               "flex flex-col gap-0 border-border bg-background p-0",
-              phone ? "max-h-[85dvh] rounded-t-xl" : "w-[min(22rem,88vw)]",
+              phone ? "max-h-[85dvh]" : "w-[min(22rem,88vw)]",
             )}
           >
             {phone ? (

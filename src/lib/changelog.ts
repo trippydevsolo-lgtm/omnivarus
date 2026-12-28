@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-28",
+    title: msg("Switch, FAQ and the last round corners"),
+    body: msg(
+      "The on/off switch now uses the green signal when on and a quiet grey track when off, with no shadows. The fold-out questions on the home page get a hairline between each and turn green on hover instead of underlining. The Top 3 slider's previous/next buttons, its dots, the watchlist counter and the filter panel on a phone are now square. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-28",
     title: msg("Avatars with a cut corner"),
     body: msg(
       "Builder and owner pictures across the site no longer have a frame: each is a filled tile with a small cut corner, the same as the cards, so a picture that fails to load still reads as a square. Display only: no number, score, label, flag or Call changes.",

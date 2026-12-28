@@ -166,7 +166,7 @@ export function PodiumControls({
         type="button"
         onClick={() => slider.step(-1)}
         aria-label={prevLabel}
-        className="grid size-11 place-items-center rounded-full border border-signal text-signal"
+        className="well grid size-11 place-items-center text-foreground transition-colors hover:text-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal"
       >
         <ChevronLeft className="size-5" aria-hidden="true" />
       </button>
@@ -182,7 +182,7 @@ export function PodiumControls({
           >
             <span
               className={cn(
-                "block h-2.5 rounded-full transition-all",
+                "block h-2.5 transition-all",
                 i === slider.active ? "w-6 bg-signal" : "w-2.5 bg-border",
               )}
             />
@@ -193,7 +193,7 @@ export function PodiumControls({
         type="button"
         onClick={() => slider.step(1)}
         aria-label={nextLabel}
-        className="grid size-11 place-items-center rounded-full border border-signal text-signal"
+        className="well grid size-11 place-items-center text-foreground transition-colors hover:text-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal"
       >
         <ChevronRight className="size-5" aria-hidden="true" />
       </button>
