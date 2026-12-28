@@ -120,16 +120,17 @@ describe("rules from the 25 Dec Uncatalogued review", () => {
     );
   });
   it("keep Mac apps out of Mobile", () => {
-    expect(guessSector(["macos", "menu-bar-app", "display"], "Swift")).toBeNull();
+    // Since 28 Dec they go to Desktop Apps instead of staying unsorted.
+    expect(guessSector(["macos", "menu-bar-app", "display"], "Swift")).toBe("Desktop Apps");
     expect(guessSector([], "Swift")).toBe("Mobile");
   });
 });
 
 describe("Formal Methods sector (28 Dec)", () => {
-  it("is a sector with a Lean sweep, last in the list", () => {
+  it("is a sector with a Lean sweep, after the older sectors", () => {
     expect(SECTOR_NAMES).toContain("Formal Methods");
-    expect(SECTOR_NAMES.at(-1)).toBe("Formal Methods");
-    expect(SECTOR_NAMES).toHaveLength(26);
+    expect(SECTOR_NAMES.at(-2)).toBe("Formal Methods");
+    expect(SECTOR_NAMES).toHaveLength(27);
   });
 
   it("places proof and verification repos by topic", () => {

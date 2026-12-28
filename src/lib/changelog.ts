@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-28",
+    title: msg("New sector: Desktop Apps"),
+    body: msg(
+      "Desktop Apps gathers apps you install on a Mac, Windows or Linux computer: menu bar tools, music players, display managers and the like. It gets its own sector page and shows Basic checks, because its main risk is the app you download, and Omnivarus doesn't download, install or run it. Omnivarus now sweeps 27 sectors. Repos tagged as Mac or desktop apps land here, and Swift, Objective-C or Kotlin repos tagged for the Mac no longer stay unsorted; repos already in another sector stay where they are. No score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-28",
     title: msg("Calls pages read better on a phone"),
     body: msg(
       "On a phone, the Called it tabs and the other page tabs now show an arrow where the strip goes on, so a cut-off label reads as more to scroll to. A receipt no longer puts a day count next to its live countdown, which rounded differently (in 23 days beside 22d 21h): it gives the grade's date, and the Next result tile gives the mark's time in UTC. Results now shows Still in play as 4 / 5, like the tile beside it, with Not graded yet under it. Display only: no number, score, label, flag or Call changes.",
