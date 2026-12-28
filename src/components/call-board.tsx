@@ -164,7 +164,7 @@ export function CallBoard({
             id={`${searchId}-sector`}
             value={search.sector}
             onChange={(e) => onSearch({ sector: e.target.value, page: 1 })}
-            className="label-mono min-h-11 border border-border bg-background px-2 md:min-h-9"
+            className="field label-mono min-h-11 px-2 md:min-h-9"
           >
             <option value="">{tr("All sectors")}</option>
             {SECTOR_NAMES.map((s) => (
@@ -187,7 +187,7 @@ export function CallBoard({
               value={draft}
               onChange={(e) => setDraft(e.target.value)}
               placeholder={tr("Find a repo")}
-              className="min-h-11 w-full border border-border bg-background pl-8 pr-9 font-mono text-sm focus-visible:border-signal md:min-h-9"
+              className="field min-h-11 w-full pl-8 pr-9 font-mono text-sm md:min-h-9"
             />
             {draft ? (
               <button

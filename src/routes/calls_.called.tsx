@@ -145,7 +145,7 @@ function CalledPage() {
                       resetScroll: false,
                     })
                   }
-                  className="label-mono h-11 border border-border bg-background px-3 text-foreground md:h-9"
+                  className="field label-mono h-11 px-3 text-foreground md:h-9"
                 >
                   {CALLED_PAGE_SORTS.map((k) => (
                     <option key={k} value={k}>

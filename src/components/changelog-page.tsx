@@ -166,7 +166,7 @@ function Changes({
               }}
               placeholder={tr("e.g. calls, compare, speed")}
               autoComplete="off"
-              className="mt-1 h-11 w-full border border-input bg-background px-3 font-mono text-sm focus:border-signal"
+              className="field mt-1 h-11 w-full px-3 font-mono text-sm"
             />
           </form>
           <div className="lg:mt-5">
@@ -186,7 +186,7 @@ function Changes({
                   page: undefined,
                 })
               }
-              className="mt-1 h-11 w-full border border-input bg-background px-3 font-mono text-sm focus:border-signal"
+              className="field mt-1 h-11 w-full px-3 font-mono text-sm"
             >
               <option value="newest">{tr("Newest first")}</option>
               <option value="oldest">{tr("Oldest first")}</option>
@@ -210,7 +210,7 @@ function Changes({
                 page: undefined,
               })
             }
-            className="mt-1 h-11 w-full border border-input bg-background px-3 font-mono text-sm focus:border-signal"
+            className="field mt-1 h-11 w-full px-3 font-mono text-sm"
           >
             <option value="">{tr("Any time")}</option>
             <option value="7d">{tr("Last 7 days")}</option>
@@ -240,7 +240,7 @@ function Changes({
                       true,
                     )
                   }
-                  className="mt-1 h-11 w-full min-w-0 border border-input bg-background px-2 font-mono text-sm focus:border-signal"
+                  className="field mt-1 h-11 w-full min-w-0 px-2 font-mono text-sm"
                 />
               </div>
               <div className="min-w-0">
@@ -255,7 +255,7 @@ function Changes({
                   onChange={(ev) =>
                     onSearch({ ...search, to: ev.target.value || undefined, page: undefined }, true)
                   }
-                  className="mt-1 h-11 w-full min-w-0 border border-input bg-background px-2 font-mono text-sm focus:border-signal"
+                  className="field mt-1 h-11 w-full min-w-0 px-2 font-mono text-sm"
                 />
               </div>
             </div>

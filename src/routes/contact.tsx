@@ -34,10 +34,8 @@ export const Route = createFileRoute("/contact")({
 });
 
 const A = "text-signal underline underline-offset-4";
-const FIELD =
-  "mt-1.5 w-full border border-border bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-signal";
-const BTN =
-  "label-mono inline-flex min-h-11 items-center justify-center border border-signal bg-signal px-4 py-2 text-background transition-colors disabled:opacity-50";
+const FIELD = "field mt-1.5 w-full px-3 py-2.5 text-sm text-foreground";
+const BTN = "btn-solid disabled:opacity-50";
 
 /** The page they came from, only when it is on this site. */
 function referrerPath(): string {

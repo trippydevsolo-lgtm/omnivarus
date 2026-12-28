@@ -137,7 +137,7 @@ export function Pager({ page, pages, onPage, label, className, compact }: Props)
             onChange={(e) => setDraft(e.target.value.replace(/[^0-9]/g, "").slice(0, 5))}
             onFocus={(e) => e.currentTarget.select()}
             aria-describedby={`${inputId}-of`}
-            className="min-h-11 w-16 border border-border bg-background px-2 text-center font-mono tabular-nums focus-visible:border-signal md:min-h-9"
+            className="field min-h-11 w-16 px-2 text-center font-mono tabular-nums md:min-h-9"
           />
           <span id={`${inputId}-of`} className="label-mono text-muted-foreground">
             {tr("of")} {num(pages)}

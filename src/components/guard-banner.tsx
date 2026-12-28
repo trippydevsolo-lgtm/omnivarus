@@ -192,7 +192,7 @@ export function ReportRepo({
         maxLength={MAX_REASON}
         rows={3}
         required
-        className="mt-2 w-full border border-border bg-background p-2 text-sm"
+        className="field mt-2 w-full p-2 text-sm"
       />
       <p className="mt-2 text-xs text-muted-foreground">
         {kind === "false-positive"

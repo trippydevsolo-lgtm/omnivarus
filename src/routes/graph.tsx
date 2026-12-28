@@ -304,7 +304,7 @@ export function GraphView({ data }: { data: GraphData }) {
                     setNotFound(false);
                   }}
                   placeholder={tr("login or owner/name")}
-                  className="min-h-11 w-full border border-border bg-background px-3 font-mono text-sm md:min-h-9"
+                  className="field min-h-11 w-full px-3 font-mono text-sm md:min-h-9"
                 />
                 <datalist id="graph-names">
                   {data.builders.map((b) => (
@@ -327,7 +327,7 @@ export function GraphView({ data }: { data: GraphData }) {
                   setSector(e.target.value);
                   setPicked(null);
                 }}
-                className="min-h-11 w-full border border-border bg-background px-3 text-sm md:min-h-9"
+                className="field min-h-11 w-full px-3 text-sm md:min-h-9"
               >
                 <option value="">{tr("All sectors")}</option>
                 {model.sectors.map((s) => (

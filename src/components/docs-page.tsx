@@ -1380,7 +1380,7 @@ function DocsSearch({ q, setQ }: { q: string; setQ: (q: string) => void }) {
         onChange={(e) => setQ(e.target.value)}
         placeholder={tr("e.g. momentum, grade, star check")}
         autoComplete="off"
-        className="mt-1 h-11 w-full border border-input bg-background px-3 font-mono text-sm focus:border-signal"
+        className="field mt-1 h-11 w-full px-3 font-mono text-sm"
       />
     </form>
   );

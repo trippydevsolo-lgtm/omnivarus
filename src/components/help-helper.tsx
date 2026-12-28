@@ -156,7 +156,7 @@ export function HelpHelper() {
               onChange={(e) => setText(e.target.value)}
               placeholder={tr("e.g. why is a repo missing?")}
               autoComplete="off"
-              className="w-full border border-border bg-background px-3 py-2.5 text-base outline-none focus-visible:border-signal focus-visible:ring-2 focus-visible:ring-signal/40 sm:text-sm"
+              className="field w-full px-3 py-2.5 text-base sm:text-sm"
             />
           </label>
         </SheetHeader>

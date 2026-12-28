@@ -218,7 +218,7 @@ function ScannerPage() {
           autoComplete="off"
           spellCheck={false}
           aria-describedby={formError ? "scan-error" : undefined}
-          className="h-12 min-w-0 border border-border bg-surface px-4 font-mono outline-hidden focus-visible:border-signal"
+          className="field h-12 min-w-0 px-4 font-mono"
         />
         <button
           type="submit"
