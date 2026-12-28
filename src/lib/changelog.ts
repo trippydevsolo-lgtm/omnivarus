@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-28",
+    title: msg("Growth phase on every dossier star chart"),
+    body: msg(
+      "Under each dossier's star chart, one line now names the growth phase its measured daily gains show: Spike, Second wind, Cooling or Steady, with the numbers behind it. It uses full UTC days of stored readings only, shows no phase and says why when there are too few days or too few stars, and the thresholds are in Docs under Snapshots. It is display-only: no score, Early Signal, Call, Breakout or flag changes.",
+    ),
+  },
+  {
+    date: "2026-12-28",
     title: msg("A plain-words summary on every dossier"),
     body: msg(
       "Each dossier's front page now has a short summary in plain words under the description: its sector and language, its stars and forks, its measured growth, what the stored dependency scan counted, any stored warnings and its Call. It is built from stored data only, says so plainly wherever a reading is missing, and never treats finding nothing as proof of safety. Search engines get the same summary as the page description, so dossiers no longer all read alike. No score, label, flag or Call changes.",

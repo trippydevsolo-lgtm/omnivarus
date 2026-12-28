@@ -44,6 +44,7 @@ import {
 import { EarlyPanel } from "@/components/early-panel";
 import { EmbedPanel } from "@/components/embed-panel";
 import { StarChart } from "@/components/star-chart";
+import { GrowthPhaseLine } from "@/components/growth-phase";
 import { PageTabs } from "@/components/page-tabs";
 import { hashId } from "@/lib/fold";
 import { PeopleSafetyPanels } from "@/components/people-safety";
@@ -820,6 +821,7 @@ export function Dossier({
               )}
             >
               <StarChart points={repo.snapshots} now={now} call={repo.call} />
+              <GrowthPhaseLine points={repo.snapshots} now={now} />
             </Panel>
 
             <Panel
