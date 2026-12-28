@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-28",
+    title: msg("Build with us loads for everyone, and the Screener opens repos by name"),
+    body: msg(
+      "The home page's Build with us numbers and contributors are now read by our server and shared by every visitor. Before, each browser asked GitHub itself, and GitHub allows 60 such asks an hour per internet address, so people on shared mobile networks often saw nothing. They can now be up to 10 minutes behind GitHub. In the Screener, a search for owner/name or a pasted GitHub link that isn't in the results now shows a row to open that repo's page, where signed-in members can add it, the same as the home page search. Repos members add from now on say Added by a signed-in member on their dossier's Source line. No score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-28",
     title: msg("New sector: Desktop Apps"),
     body: msg(
       "Desktop Apps gathers apps you install on a Mac, Windows or Linux computer: menu bar tools, music players, display managers and the like. It gets its own sector page and shows Basic checks, because its main risk is the app you download, and Omnivarus doesn't download, install or run it. Omnivarus now sweeps 27 sectors. Repos tagged as Mac or desktop apps land here, and Swift, Objective-C or Kotlin repos tagged for the Mac no longer stay unsorted; repos already in another sector stay where they are. No score, label, flag or Call changes.",

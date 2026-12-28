@@ -36,6 +36,7 @@ import {
 } from "@/components/ui/sheet";
 import { listQuery, overviewQuery } from "@/lib/radar.queries";
 import { SECTOR_NAMES } from "@/lib/sectors";
+import { parseRepoRef } from "@/lib/repo-ref";
 import { classifySignal, formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
@@ -351,7 +352,10 @@ function Screener() {
         className="mt-8 grid grid-cols-[minmax(0,1fr)_auto] gap-3 lg:grid-cols-[minmax(0,1fr)_14rem_auto]"
         onSubmit={(e) => {
           e.preventDefault();
-          const q = String(new FormData(e.currentTarget).get("q") ?? "").trim();
+          const typed = String(new FormData(e.currentTarget).get("q") ?? "").trim();
+          // A pasted GitHub link searches as owner/name, which is how the catalogue stores it.
+          const ref = parseRepoRef(typed);
+          const q = ref ? `${ref.owner}/${ref.name}` : typed;
           void navigate({ search: (prev) => ({ ...prev, q, page: 1 }) });
         }}
       >
@@ -766,6 +770,8 @@ function Screener() {
         compact
       />
 
+      <OpenRepoRow q={search.q} rows={data.rows} />
+
       {data.rows.length === 0 ? (
         <StateBox className="mt-3">{tr("No repos match these filters.")}</StateBox>
       ) : (
@@ -1025,6 +1031,40 @@ function Screener() {
         label={tr("Pagination")}
         className="mt-6"
       />
+    </div>
+  );
+}
+
+/**
+ * A search that names one repo (owner/name or a GitHub link) that isn't in these results gets a row
+ * to open its page. The page adds it for signed-in members when we don't track it yet, the same as
+ * the home page search; a hidden or flagged repo opens with its warning.
+ */
+function OpenRepoRow({ q, rows }: { q: string; rows: readonly { full_name: string }[] }) {
+  const tr = useT();
+  const ref = parseRepoRef(q);
+  if (!ref) return null;
+  const full = `${ref.owner}/${ref.name}`.toLowerCase();
+  if (rows.some((r) => r.full_name.toLowerCase() === full)) return null;
+  return (
+    <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border border-signal bg-background p-4">
+      <p className="min-w-0 text-sm">
+        <span className="font-mono font-bold">
+          {ref.owner}/{ref.name}
+        </span>{" "}
+        <span className="text-muted-foreground">
+          {tr(
+            "isn't in these results. Open its page: if we don't track it yet, signed-in members can add it there.",
+          )}
+        </span>
+      </p>
+      <Link
+        to="/repo/$owner/$name"
+        params={{ owner: ref.owner, name: ref.name }}
+        className="label-mono shrink-0 bg-signal px-4 py-2 font-bold text-primary-foreground"
+      >
+        {tr("Open and add")}
+      </Link>
     </div>
   );
 }

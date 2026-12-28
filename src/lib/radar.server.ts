@@ -584,6 +584,9 @@ export async function saveFlags(
  * (`addRepo`, the scanner). Signed-out reads never reach GitHub for a new name, so nobody can
  * fill the catalogue or spend the GitHub quota without an account.
  */
+/** `found_by` for a repo a signed-in member added by name (Add repo, the Q-Day scanner). */
+export const ADDED_BY_MEMBER = "added";
+
 export async function loadRepo(owner: string, name: string, opts: { addUnknown?: boolean } = {}) {
   if (!NAME_RE.test(owner) || !NAME_RE.test(name)) return null;
   const db = publicDb();
@@ -613,10 +616,21 @@ export async function loadRepo(owner: string, name: string, opts: { addUnknown?:
     // Private repos the GitHub connection happens to see are never stored or shown.
     if (!fresh || !isPublicRepo(fresh)) return null;
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    // A renamed repo we already track is not a new add, so its source stays as it was.
+    const known = await db.from("repos").select("id").eq("id", fresh.id).maybeSingle();
     await supabaseAdmin.rpc("ingest_repos", { payload: [toRow(fresh, null)] as unknown as Json });
     // GitHub answers with the current name, which differs when the repo was renamed.
     ({ data: repo } = await find(fresh.full_name));
     if (!repo) return null;
+    // Record that a signed-in member added it, so the dossier's Source line can say so.
+    if (!known.error && !known.data && repo.found_by === "sector") {
+      const marked = await supabaseAdmin
+        .from("repos")
+        .update({ found_by: ADDED_BY_MEMBER })
+        .eq("id", repo.id)
+        .eq("found_by", "sector");
+      if (!marked.error) repo = { ...repo, found_by: ADDED_BY_MEMBER };
+    }
     // Remember the name that was asked for, so old links and saved names keep working.
     if (fresh.full_name.toLowerCase() !== asked)
       await supabaseAdmin

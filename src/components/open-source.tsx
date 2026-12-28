@@ -1,43 +1,28 @@
 import { useQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, GitFork, Github, Star } from "lucide-react";
 
 import { formatCompact } from "@/lib/signals";
 import { stagger } from "@/lib/landing-fx";
-import {
-  cleanContributors,
-  cleanRepoStats,
-  HELP_WAYS,
-  REPO_NAME,
-  REPO_OWNER,
-  REPO_URL,
-} from "@/lib/open-source";
+import { getOpenSource } from "@/lib/open-source.functions";
+import { HELP_WAYS, REPO_NAME, REPO_OWNER, REPO_URL } from "@/lib/open-source";
 
 import { useT } from "@/i18n";
-const API = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}`;
-const HOUR = 3_600_000;
+const TEN_MIN = 600_000;
 
-async function gh(path: string) {
-  const res = await fetch(`${API}${path}`, { headers: { Accept: "application/vnd.github+json" } });
-  if (!res.ok) throw new Error(`GitHub ${res.status}`);
-  return res.json() as Promise<unknown>;
-}
-
-/** The repo, its contributors and ways to help. Read live from GitHub by the visitor's browser. */
+/** The repo, its contributors and ways to help. Read by our server from GitHub and shared by every visitor. */
 export function OpenSource() {
   const tr = useT();
-  const stats = useQuery({
-    queryKey: ["github", "self", "stats"],
-    queryFn: async () => cleanRepoStats(await gh("")),
-    staleTime: HOUR,
-    retry: false,
+  const load = useServerFn(getOpenSource);
+  const q = useQuery({
+    queryKey: ["github", "self"],
+    queryFn: () => load(),
+    staleTime: TEN_MIN,
+    retry: 1,
   });
-  const people = useQuery({
-    queryKey: ["github", "self", "contributors"],
-    queryFn: async () => cleanContributors(await gh("/contributors?per_page=50")),
-    staleTime: HOUR,
-    retry: false,
-  });
+  const stats = { data: q.data?.stats ?? undefined };
+  const people = { isPending: q.isPending, data: q.data?.contributors };
 
   return (
     <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
@@ -78,6 +63,11 @@ export function OpenSource() {
               </div>
             ))}
           </dl>
+          {q.data?.statsFrom === "reading" ? (
+            <p className="mt-2 text-xs text-muted-foreground">
+              {tr("GitHub didn't answer, so these are from our last hourly reading.")}
+            </p>
+          ) : null}
           <span className="label-mono mt-6 inline-flex items-center gap-2 text-signal">
             {tr("Star or fork on GitHub")} <ArrowUpRight className="size-3.5" />
           </span>
