@@ -779,7 +779,7 @@ function Compare() {
                     alt=""
                     width={36}
                     height={36}
-                    className="size-9 shrink-0"
+                    className="avatar size-9 shrink-0"
                   />
                 ) : null}
                 <span className="min-w-0 break-words font-display text-base font-bold">

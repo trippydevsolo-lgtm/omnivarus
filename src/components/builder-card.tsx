@@ -34,7 +34,7 @@ export function BuilderCard({
             width={40}
             height={40}
             loading="lazy"
-            className="size-10 shrink-0 border border-border"
+            className="avatar size-10 shrink-0"
           />
         ) : (
           <span aria-hidden="true" className="size-10 shrink-0 border border-border bg-surface" />
@@ -122,7 +122,7 @@ export function BuilderRow({ author, rank }: { author: Author; rank: number }) {
           width={32}
           height={32}
           loading="lazy"
-          className="size-8 border border-border"
+          className="avatar size-8"
         />
       ) : (
         <span aria-hidden="true" className="size-8 border border-border bg-surface" />

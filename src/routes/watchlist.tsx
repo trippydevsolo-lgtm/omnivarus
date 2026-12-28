@@ -197,7 +197,7 @@ function Watchlist() {
                       width={28}
                       height={28}
                       loading="lazy"
-                      className="size-7 shrink-0 border border-border"
+                      className="avatar size-7 shrink-0"
                     />
                     <span className="truncate font-mono text-sm">{login}</span>
                   </Link>

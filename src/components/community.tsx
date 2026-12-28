@@ -195,7 +195,7 @@ export function Discussion({ room, title, intro }: { room: string; title: string
                     height={32}
                     loading="lazy"
                     referrerPolicy="no-referrer"
-                    className="size-8 shrink-0 border border-border"
+                    className="avatar size-8 shrink-0"
                   />
                 ) : (
                   <span
