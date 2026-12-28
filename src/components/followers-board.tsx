@@ -48,7 +48,7 @@ export function FollowersBoard({ rows }: { rows: FollowTotal[] }) {
             )}
           </StateBox>
         ) : (
-          <ol className="border border-border">
+          <ol className="well">
             {t.ranked.map((r, i) => (
               <li
                 key={r.login}

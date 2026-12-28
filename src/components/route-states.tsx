@@ -87,7 +87,7 @@ export function RoutePending() {
         <div className="h-3 w-40 animate-pulse bg-muted motion-reduce:animate-none" />
         <div className="h-9 w-2/3 max-w-xl animate-pulse bg-muted motion-reduce:animate-none" />
         <div className="h-4 w-full max-w-2xl animate-pulse bg-muted/70 motion-reduce:animate-none" />
-        <div className="grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-3 xl:grid-cols-6">
+        <div className="well-grid grid grid-cols-2 gap-px sm:grid-cols-3 xl:grid-cols-6">
           {Array.from({ length: 6 }, (_, i) => (
             <div key={i} className="space-y-2 bg-background p-4">
               <div className="h-2.5 w-16 animate-pulse bg-muted motion-reduce:animate-none" />
@@ -95,7 +95,7 @@ export function RoutePending() {
             </div>
           ))}
         </div>
-        <div className="space-y-px border border-border bg-border">
+        <div className="well space-y-px bg-border">
           {Array.from({ length: 6 }, (_, i) => (
             <div key={i} className="flex items-center gap-4 bg-background p-4">
               <div className="h-4 w-1/3 animate-pulse bg-muted motion-reduce:animate-none" />

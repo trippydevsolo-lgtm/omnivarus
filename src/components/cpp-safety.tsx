@@ -78,7 +78,7 @@ export function CppSafetyPanel({ owner, name }: { owner: string; name: string })
             <Tile label={tr("Workflows read")} value={String(data.read.workflow)} />
             <Tile label={tr("Source files sampled")} value={String(data.read.source)} />
           </TileGrid>
-          <ul className="mt-4 divide-y divide-border border border-border">
+          <ul className="well mt-4 divide-y divide-border">
             {data.checks.map((c) => (
               <Row key={c.id} c={c} />
             ))}

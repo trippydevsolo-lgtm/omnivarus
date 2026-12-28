@@ -378,7 +378,7 @@ export function GraphView({ data }: { data: GraphData }) {
           ) : null}
 
           <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
-            <div className="relative overflow-hidden border border-border bg-background">
+            <div className="well relative overflow-hidden">
               <svg
                 ref={svgRef}
                 viewBox={`0 0 ${W} ${H}`}

@@ -122,7 +122,7 @@ export function HeroDossier({
             />
           </svg>
         ) : (
-          <p className="mt-2 border border-dashed border-border px-3 py-6 text-center text-sm text-muted-foreground">
+          <p className="well mt-2 px-3 py-6 text-center text-sm text-muted-foreground">
             {tr("The star line appears after two readings.")}
           </p>
         )}

@@ -330,7 +330,7 @@ function AllPages({ onPick }: { onPick: () => void }) {
           <h3 id={`nav-sheet-${g.id}`} className="label-mono mb-2 text-muted-foreground">
             {t(g.label)}
           </h3>
-          <ul className="grid grid-cols-2 gap-px border border-border bg-border [&>li:last-child:nth-child(odd)]:col-span-2">
+          <ul className="well-grid grid grid-cols-2 gap-px [&>li:last-child:nth-child(odd)]:col-span-2">
             {g.pages.map((p) => {
               const current = isCurrent(p, pathname, tab);
               return (

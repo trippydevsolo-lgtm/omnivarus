@@ -70,7 +70,7 @@ export function InfraSafetyPanel({ owner, name }: { owner: string; name: string 
             <Tile label={tr("Kubernetes workloads")} value={String(data.read.k8s)} />
             <Tile label={tr("Terraform files")} value={String(data.read.terraform)} />
           </TileGrid>
-          <ul className="mt-4 divide-y divide-border border border-border">
+          <ul className="well mt-4 divide-y divide-border">
             {data.checks.map((c) => (
               <Row key={c.id} c={c} />
             ))}

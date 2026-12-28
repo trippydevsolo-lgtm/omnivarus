@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-28",
+    title: msg("No frames inside cards"),
+    body: msg(
+      "Boxes inside cards (safety checks, the quantum report, builder cards, dossier lists and more) no longer draw their own outline. They use a soft fill with hairlines between rows, so cards never stack frame inside frame. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-28",
     title: msg("Admin screens match the site"),
     body: msg(
       "The private admin pages (reports, clusters and site settings) now use the same filter tabs, filled cards and buttons as the public pages. Only the site's admins can see them. Display only: no number, score, label, flag or Call changes.",

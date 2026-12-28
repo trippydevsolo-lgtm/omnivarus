@@ -91,7 +91,7 @@ function TopCard({ repo, rank }: { repo: RepoLike; rank: number }) {
           <path d={chart.line} fill="none" stroke={stroke} strokeWidth="2" />
         </svg>
       ) : (
-        <p className="mt-3 flex h-14 items-center justify-center border border-dashed border-border text-xs text-muted-foreground">
+        <p className="well mt-3 flex h-14 items-center justify-center text-xs text-muted-foreground">
           {tr("The star line appears after two readings.")}
         </p>
       )}

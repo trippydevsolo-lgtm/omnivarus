@@ -63,7 +63,7 @@ export function LegalPage({
           </Link>
         </nav>
         {locale !== "en" ? (
-          <p className="mt-6 border border-border p-3 text-sm text-muted-foreground">
+          <p className="well mt-6 p-3 text-sm text-muted-foreground">
             {tr(
               "This page is a translation for convenience. The English version is the one that applies if the two differ.",
             )}

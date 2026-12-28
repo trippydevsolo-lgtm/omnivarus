@@ -3791,5 +3791,7 @@
   "Tags and key hints get the cut corner": "标签和按键提示加上切角",
   "Status tags now carry a tiny cut corner like the cards, and the leftover hand-made labels (sector coverage, roadmap status, adult notice, people-safety levels and repo bits) use the shared tag. Key hints such as / and ? sit in small dark keys, map and radar tooltips use the pop-up style, and the error page button matches the rest. Display only: no number, score, label, flag or Call changes.": "状态标签现在带有和卡片一样的小切角，剩下的手工标签（板块覆盖、路线图状态、成人提示、人员安全等级和仓库信息）也改用统一标签。/ 和 ? 等按键提示显示为小号深色按键，地图和雷达的提示框使用弹出层样式，错误页面的按钮也与其他页面一致。仅为显示变化：数字、评分、标签、标记和 Call 均不变。",
   "Admin screens match the site": "管理页面与网站统一",
-  "The private admin pages (reports, clusters and site settings) now use the same filter tabs, filled cards and buttons as the public pages. Only the site's admins can see them. Display only: no number, score, label, flag or Call changes.": "私有管理页面（举报、集群和站点设置）现在使用与公开页面相同的筛选标签、填充卡片和按钮。只有站点管理员可以看到。仅为显示变化：数字、评分、标签、标记和 Call 均不变。"
+  "The private admin pages (reports, clusters and site settings) now use the same filter tabs, filled cards and buttons as the public pages. Only the site's admins can see them. Display only: no number, score, label, flag or Call changes.": "私有管理页面（举报、集群和站点设置）现在使用与公开页面相同的筛选标签、填充卡片和按钮。只有站点管理员可以看到。仅为显示变化：数字、评分、标签、标记和 Call 均不变。",
+  "No frames inside cards": "卡片内不再有边框",
+  "Boxes inside cards (safety checks, the quantum report, builder cards, dossier lists and more) no longer draw their own outline. They use a soft fill with hairlines between rows, so cards never stack frame inside frame. Display only: no number, score, label, flag or Call changes.": "卡片内的方框（安全检查、量子报告、开发者卡片、档案列表等）不再有单独的边框，改为柔和的填充和行间细线，避免框中套框。仅为显示变化：数字、评分、标签、标记和 Call 均不变。"
 }

@@ -57,7 +57,7 @@ export function IdentityPasskeysPanel({ owner, name }: { owner: string; name: st
         </StateBox>
       ) : (
         <>
-          <ol className="grid grid-cols-2 gap-px border border-border bg-border">
+          <ol className="well-grid grid grid-cols-2 gap-px">
             {PASSKEY_STEPS.map((step, i) => {
               const reached =
                 step.id === "mentioned"
@@ -100,7 +100,7 @@ export function IdentityPasskeysPanel({ owner, name }: { owner: string; name: st
               .
             </p>
           ) : null}
-          <ul className="mt-4 divide-y divide-border border border-border">
+          <ul className="well mt-4 divide-y divide-border">
             {data.result.methods.map((m) => (
               <Row key={m.id} m={m} />
             ))}

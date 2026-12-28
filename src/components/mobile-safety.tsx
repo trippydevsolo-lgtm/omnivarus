@@ -80,7 +80,7 @@ export function MobileSafetyPanel({ owner, name }: { owner: string; name: string
               value={String(data.read.plist + data.read.entitlements)}
             />
           </TileGrid>
-          <ul className="mt-4 divide-y divide-border border border-border">
+          <ul className="well mt-4 divide-y divide-border">
             {data.checks.map((c) => (
               <Row key={c.id} c={c} />
             ))}
