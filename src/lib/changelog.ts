@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-28",
+    title: msg("Less green on cards"),
+    body: msg(
+      "Cards now have a plain near-black fill with no green tint, and section headings are grey instead of green. Green is kept for what it means: a Hit, stars that reached the target, live readings and the open tab. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-28",
     title: msg("Called it pages get filled cards and calmer colours"),
     body: msg(
       "The Called it pages now use filled cards with a cut corner instead of outlined boxes, and the four track-record numbers sit in one scoreboard. The open tab is underlined instead of a solid green block, so green stands out where it matters. Status labels have a dark tint of their own colour, a graded hit has a green edge, and a Miss is now red, the same size and place as a Hit. Display only: no number, score, label, flag or Call changes.",
