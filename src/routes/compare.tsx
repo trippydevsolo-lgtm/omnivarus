@@ -468,7 +468,7 @@ function OverlayChart({ items }: { items: Derived[] }) {
         </div>
       </div>
       {drawn ? (
-        <div className="mt-4 border border-border bg-background p-3">
+        <div className="panel mt-4 p-3">
           <svg
             viewBox={`0 0 ${W} ${H}`}
             className="h-auto w-full"
@@ -744,7 +744,7 @@ function Compare() {
           )}
         >
           {items.map(({ repo }, i) => (
-            <li key={repo.id} className="flex min-w-0 flex-col border border-border bg-surface p-4">
+            <li key={repo.id} className="panel flex min-w-0 flex-col p-4">
               <p className={cn("label-mono flex items-center gap-2", SERIES[i]?.text)}>
                 <svg viewBox="0 0 28 4" className="h-1 w-7 shrink-0" aria-hidden="true">
                   <line
@@ -842,10 +842,10 @@ function Compare() {
             <h2 id="verdict-heading" className="font-display text-2xl font-bold uppercase">
               {tr("Verdicts")}
             </h2>
-            <ul className="mt-4 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 xl:grid-cols-4">
+            <ul className="panel mt-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
               {verdictList.map(([title, verdict]) => (
-                <li key={title} className="border-b border-r border-border bg-background p-5">
-                  <p className="label-mono text-signal">{title}</p>
+                <li key={title} className="p-5 shadow-[-1px_-1px_0_0_var(--border)]">
+                  <p className="label-mono text-muted-foreground">{title}</p>
                   <p
                     className={cn(
                       "mt-2 break-words font-display text-lg font-bold",
@@ -874,7 +874,7 @@ function Compare() {
                 {g.rows.map((row) => {
                   const win = winners(row);
                   return (
-                    <li key={tr(row.label)} className="border border-border bg-background p-4">
+                    <li key={tr(row.label)} className="panel p-4">
                       <p className="label-mono flex items-center gap-1 text-muted-foreground">
                         {tr(row.label)}
                         {row.info ? <InfoTip term={row.info} className="-my-1" /> : null}
