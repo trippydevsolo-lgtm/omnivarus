@@ -322,12 +322,13 @@ function Screener() {
       {leader ? (
         <div
           className={cn(
-            "mt-8 grid grid-cols-1 gap-6 border bg-surface p-6 md:grid-cols-[minmax(0,1fr)_auto]",
-            classifySignal(leader) === "BREAKOUT" ? "border-hot hot-row" : "border-signal",
+            "panel mt-8 grid grid-cols-1 gap-6 p-6 md:grid-cols-[minmax(0,1fr)_auto]",
+            // Pink edge only when the leader really is a Breakout.
+            classifySignal(leader) === "BREAKOUT" && "hot-row",
           )}
         >
           <div className="min-w-0">
-            <p className="label-mono text-signal">{tr("Current signal leader")}</p>
+            <p className="label-mono text-muted-foreground">{tr("Current signal leader")}</p>
             <Link
               to="/repo/$owner/$name"
               params={{ owner: leader.owner, name: leader.name }}
@@ -1047,7 +1048,7 @@ function OpenRepoRow({ q, rows }: { q: string; rows: readonly { full_name: strin
   const full = `${ref.owner}/${ref.name}`.toLowerCase();
   if (rows.some((r) => r.full_name.toLowerCase() === full)) return null;
   return (
-    <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border border-signal bg-background p-4">
+    <div className="panel mt-3 flex flex-wrap items-center justify-between gap-3 p-4">
       <p className="min-w-0 text-sm">
         <span className="font-mono font-bold">
           {ref.owner}/{ref.name}
