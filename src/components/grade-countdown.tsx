@@ -1,12 +1,13 @@
-// A live countdown to a Call's grade, shown only in its last 48 hours. Display only: the grade is
-// still written by the hourly job from the stored reading at the mark, so at zero it says so
-// instead of claiming a result. Renders nothing until mounted, so server and browser HTML agree.
+// A live countdown to a Call's grade. The 7-day cell counts from the call itself; the 30-day cell
+// starts counting once the 7-day mark has passed, so a receipt always has one clock running.
+// Display only: the grade is still written by the hourly job from the stored reading at the mark,
+// so at zero it says so instead of claiming a result. Renders nothing until mounted, so server and
+// browser HTML agree.
 import { useEffect, useState } from "react";
 
 import { useT } from "@/i18n";
 
-/** How close a grade must be before the countdown shows. */
-export const COUNTDOWN_WINDOW = 48 * 3_600_000;
+const DAY_MS = 86_400_000;
 
 /** `ms` as HH:MM:SS, with whole hours past 24 kept in the hours (47:59:59). */
 export const clock = (ms: number) => {
@@ -15,7 +16,23 @@ export const clock = (ms: number) => {
   return `${pad(Math.floor(s / 3600))}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}`;
 };
 
-export function GradeCountdown({ due, now: fixedNow }: { due: number; now?: number }) {
+/** Whole days left and the rest as HH:MM:SS: 6 days 4 h reads as [6, "04:00:00"]. */
+export const split = (ms: number): [number, string] => {
+  const left = Math.max(0, ms);
+  const days = Math.floor(left / DAY_MS);
+  return [days, clock(left - days * DAY_MS)];
+};
+
+export function GradeCountdown({
+  due,
+  start,
+  now: fixedNow,
+}: {
+  due: number;
+  /** When the clock starts showing. Leave out to show it all the way to the grade. */
+  start?: number | undefined;
+  now?: number;
+}) {
   const tr = useT();
   const [now, setNow] = useState<number | null>(fixedNow ?? null);
   useEffect(() => {
@@ -25,8 +42,8 @@ export function GradeCountdown({ due, now: fixedNow }: { due: number; now?: numb
     return () => window.clearInterval(id);
   }, [fixedNow]);
   if (now === null) return null;
+  if (start !== undefined && now < start) return null;
   const left = due - now;
-  if (left > COUNTDOWN_WINDOW) return null;
   if (left <= 0) {
     return (
       <span className="label-mono block text-signal" data-testid="grade-countdown">
@@ -34,6 +51,7 @@ export function GradeCountdown({ due, now: fixedNow }: { due: number; now?: numb
       </span>
     );
   }
+  const [days, rest] = split(left);
   return (
     <span className="label-mono block text-signal" data-testid="grade-countdown">
       {tr("Grades in")}{" "}
@@ -43,7 +61,7 @@ export function GradeCountdown({ due, now: fixedNow }: { due: number; now?: numb
         className="tabular-nums"
         dateTime={new Date(due).toISOString()}
       >
-        {clock(left)}
+        {days > 0 ? `${tr("{n}d", { n: days })} ${rest}` : rest}
       </time>
     </span>
   );

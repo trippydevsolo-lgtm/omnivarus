@@ -3700,5 +3700,8 @@
   "Grades in": "距离判定",
   "Grading at the next hourly reading": "将在下一次每小时读数时判定",
   "Live countdown to a Call's grade": "Call 判定的实时倒计时",
-  "In the last 48 hours before a Call is graded, its due date now shows a live countdown on the Calls board, each receipt, Already called and the home page. At zero it says the Call is graded at the next hourly reading, because the hourly job writes the grade from the stored reading, not the countdown. Display only: no number, score, label, flag or Call changes.": "在 Call 判定前的最后 48 小时，其到期日现在会在 Calls 看板、每张凭证、Already called 和首页上显示实时倒计时。归零时会说明 Call 将在下一次每小时读数时判定，因为判定由每小时任务根据存储的读数写入，而不是根据倒计时。仅为显示：任何数字、评分、标签、标记或 Call 都不变。"
+  "In the last 48 hours before a Call is graded, its due date now shows a live countdown on the Calls board, each receipt, Already called and the home page. At zero it says the Call is graded at the next hourly reading, because the hourly job writes the grade from the stored reading, not the countdown. Display only: no number, score, label, flag or Call changes.": "在 Call 判定前的最后 48 小时，其到期日现在会在 Calls 看板、每张凭证、Already called 和首页上显示实时倒计时。归零时会说明 Call 将在下一次每小时读数时判定，因为判定由每小时任务根据存储的读数写入，而不是根据倒计时。仅为显示：任何数字、评分、标签、标记或 Call 都不变。",
+  "{n}d": "{n}天",
+  "The grade countdown now runs the whole week, then the 30 days": "评分倒计时现在贯穿整周，然后是 30 天",
+  "Every Call's 7-day grade now has a live countdown from the moment it's called, with days in front, instead of only in the last 48 hours. Once the 7-day mark passes, the 30-day grade's countdown takes over on the receipt and Already called. At zero it still says the Call is graded at the next hourly reading. Display only: no number, score, label, flag or Call changes.": "每个 Call 的 7 天评分现在从发出那一刻起就有带天数的实时倒计时，而不只在最后 48 小时显示。7 天节点过后，收据和 Already called 上会换成 30 天评分的倒计时。归零时仍会说明该 Call 将在下一次每小时读数时评分。仅为显示：数字、分数、标签、标记和 Call 均不变。"
 }

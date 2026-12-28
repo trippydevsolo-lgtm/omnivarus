@@ -3724,7 +3724,10 @@
   "Grades in": "5c056a0e7f",
   "Grading at the next hourly reading": "fa35aab170",
   "Live countdown to a Call's grade": "4a60e49f14",
-  "In the last 48 hours before a Call is graded, its due date now shows a live countdown on the Calls board, each receipt, Already called and the home page. At zero it says the Call is graded at the next hourly reading, because the hourly job writes the grade from the stored reading, not the countdown. Display only: no number, score, label, flag or Call changes.": "7c1656a90c"
+  "In the last 48 hours before a Call is graded, its due date now shows a live countdown on the Calls board, each receipt, Already called and the home page. At zero it says the Call is graded at the next hourly reading, because the hourly job writes the grade from the stored reading, not the countdown. Display only: no number, score, label, flag or Call changes.": "7c1656a90c",
+  "{n}d": "fde65f8487",
+  "The grade countdown now runs the whole week, then the 30 days": "565408bd4c",
+  "Every Call's 7-day grade now has a live countdown from the moment it's called, with days in front, instead of only in the last 48 hours. Once the 7-day mark passes, the 30-day grade's countdown takes over on the receipt and Already called. At zero it still says the Call is graded at the next hourly reading. Display only: no number, score, label, flag or Call changes.": "f5caf96d0d"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -7454,7 +7457,10 @@
   "Grades in": "5c056a0e7f",
   "Grading at the next hourly reading": "fa35aab170",
   "Live countdown to a Call's grade": "4a60e49f14",
-  "In the last 48 hours before a Call is graded, its due date now shows a live countdown on the Calls board, each receipt, Already called and the home page. At zero it says the Call is graded at the next hourly reading, because the hourly job writes the grade from the stored reading, not the countdown. Display only: no number, score, label, flag or Call changes.": "7c1656a90c"
+  "In the last 48 hours before a Call is graded, its due date now shows a live countdown on the Calls board, each receipt, Already called and the home page. At zero it says the Call is graded at the next hourly reading, because the hourly job writes the grade from the stored reading, not the countdown. Display only: no number, score, label, flag or Call changes.": "7c1656a90c",
+  "{n}d": "fde65f8487",
+  "The grade countdown now runs the whole week, then the 30 days": "565408bd4c",
+  "Every Call's 7-day grade now has a live countdown from the moment it's called, with days in front, instead of only in the last 48 hours. Once the 7-day mark passes, the 30-day grade's countdown takes over on the receipt and Already called. At zero it still says the Call is graded at the next hourly reading. Display only: no number, score, label, flag or Call changes.": "f5caf96d0d"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -11184,7 +11190,10 @@
   "Grades in": "5c056a0e7f",
   "Grading at the next hourly reading": "fa35aab170",
   "Live countdown to a Call's grade": "4a60e49f14",
-  "In the last 48 hours before a Call is graded, its due date now shows a live countdown on the Calls board, each receipt, Already called and the home page. At zero it says the Call is graded at the next hourly reading, because the hourly job writes the grade from the stored reading, not the countdown. Display only: no number, score, label, flag or Call changes.": "7c1656a90c"
+  "In the last 48 hours before a Call is graded, its due date now shows a live countdown on the Calls board, each receipt, Already called and the home page. At zero it says the Call is graded at the next hourly reading, because the hourly job writes the grade from the stored reading, not the countdown. Display only: no number, score, label, flag or Call changes.": "7c1656a90c",
+  "{n}d": "fde65f8487",
+  "The grade countdown now runs the whole week, then the 30 days": "565408bd4c",
+  "Every Call's 7-day grade now has a live countdown from the moment it's called, with days in front, instead of only in the last 48 hours. Once the 7-day mark passes, the 30-day grade's countdown takes over on the receipt and Already called. At zero it still says the Call is graded at the next hourly reading. Display only: no number, score, label, flag or Call changes.": "f5caf96d0d"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -14911,7 +14920,10 @@
   "Grades in": "5c056a0e7f",
   "Grading at the next hourly reading": "fa35aab170",
   "Live countdown to a Call's grade": "4a60e49f14",
-  "In the last 48 hours before a Call is graded, its due date now shows a live countdown on the Calls board, each receipt, Already called and the home page. At zero it says the Call is graded at the next hourly reading, because the hourly job writes the grade from the stored reading, not the countdown. Display only: no number, score, label, flag or Call changes.": "7c1656a90c"
+  "In the last 48 hours before a Call is graded, its due date now shows a live countdown on the Calls board, each receipt, Already called and the home page. At zero it says the Call is graded at the next hourly reading, because the hourly job writes the grade from the stored reading, not the countdown. Display only: no number, score, label, flag or Call changes.": "7c1656a90c",
+  "{n}d": "fde65f8487",
+  "The grade countdown now runs the whole week, then the 30 days": "565408bd4c",
+  "Every Call's 7-day grade now has a live countdown from the moment it's called, with days in front, instead of only in the last 48 hours. Once the 7-day mark passes, the 30-day grade's countdown takes over on the receipt and Already called. At zero it still says the Call is graded at the next hourly reading. Display only: no number, score, label, flag or Call changes.": "f5caf96d0d"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -18638,7 +18650,10 @@
   "Grades in": "5c056a0e7f",
   "Grading at the next hourly reading": "fa35aab170",
   "Live countdown to a Call's grade": "4a60e49f14",
-  "In the last 48 hours before a Call is graded, its due date now shows a live countdown on the Calls board, each receipt, Already called and the home page. At zero it says the Call is graded at the next hourly reading, because the hourly job writes the grade from the stored reading, not the countdown. Display only: no number, score, label, flag or Call changes.": "7c1656a90c"
+  "In the last 48 hours before a Call is graded, its due date now shows a live countdown on the Calls board, each receipt, Already called and the home page. At zero it says the Call is graded at the next hourly reading, because the hourly job writes the grade from the stored reading, not the countdown. Display only: no number, score, label, flag or Call changes.": "7c1656a90c",
+  "{n}d": "fde65f8487",
+  "The grade countdown now runs the whole week, then the 30 days": "565408bd4c",
+  "Every Call's 7-day grade now has a live countdown from the moment it's called, with days in front, instead of only in the last 48 hours. Once the 7-day mark passes, the 30-day grade's countdown takes over on the receipt and Already called. At zero it still says the Call is graded at the next hourly reading. Display only: no number, score, label, flag or Call changes.": "f5caf96d0d"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -22345,7 +22360,10 @@
   "Grades in": "5c056a0e7f",
   "Grading at the next hourly reading": "fa35aab170",
   "Live countdown to a Call's grade": "4a60e49f14",
-  "In the last 48 hours before a Call is graded, its due date now shows a live countdown on the Calls board, each receipt, Already called and the home page. At zero it says the Call is graded at the next hourly reading, because the hourly job writes the grade from the stored reading, not the countdown. Display only: no number, score, label, flag or Call changes.": "7c1656a90c"
+  "In the last 48 hours before a Call is graded, its due date now shows a live countdown on the Calls board, each receipt, Already called and the home page. At zero it says the Call is graded at the next hourly reading, because the hourly job writes the grade from the stored reading, not the countdown. Display only: no number, score, label, flag or Call changes.": "7c1656a90c",
+  "{n}d": "fde65f8487",
+  "The grade countdown now runs the whole week, then the 30 days": "565408bd4c",
+  "Every Call's 7-day grade now has a live countdown from the moment it's called, with days in front, instead of only in the last 48 hours. Once the 7-day mark passes, the 30-day grade's countdown takes over on the receipt and Already called. At zero it still says the Call is graded at the next hourly reading. Display only: no number, score, label, flag or Call changes.": "f5caf96d0d"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -26073,7 +26091,10 @@
   "Grades in": "5c056a0e7f",
   "Grading at the next hourly reading": "fa35aab170",
   "Live countdown to a Call's grade": "4a60e49f14",
-  "In the last 48 hours before a Call is graded, its due date now shows a live countdown on the Calls board, each receipt, Already called and the home page. At zero it says the Call is graded at the next hourly reading, because the hourly job writes the grade from the stored reading, not the countdown. Display only: no number, score, label, flag or Call changes.": "7c1656a90c"
+  "In the last 48 hours before a Call is graded, its due date now shows a live countdown on the Calls board, each receipt, Already called and the home page. At zero it says the Call is graded at the next hourly reading, because the hourly job writes the grade from the stored reading, not the countdown. Display only: no number, score, label, flag or Call changes.": "7c1656a90c",
+  "{n}d": "fde65f8487",
+  "The grade countdown now runs the whole week, then the 30 days": "565408bd4c",
+  "Every Call's 7-day grade now has a live countdown from the moment it's called, with days in front, instead of only in the last 48 hours. Once the 7-day mark passes, the 30-day grade's countdown takes over on the receipt and Already called. At zero it still says the Call is graded at the next hourly reading. Display only: no number, score, label, flag or Call changes.": "f5caf96d0d"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -29800,7 +29821,10 @@
   "Grades in": "5c056a0e7f",
   "Grading at the next hourly reading": "fa35aab170",
   "Live countdown to a Call's grade": "4a60e49f14",
-  "In the last 48 hours before a Call is graded, its due date now shows a live countdown on the Calls board, each receipt, Already called and the home page. At zero it says the Call is graded at the next hourly reading, because the hourly job writes the grade from the stored reading, not the countdown. Display only: no number, score, label, flag or Call changes.": "7c1656a90c"
+  "In the last 48 hours before a Call is graded, its due date now shows a live countdown on the Calls board, each receipt, Already called and the home page. At zero it says the Call is graded at the next hourly reading, because the hourly job writes the grade from the stored reading, not the countdown. Display only: no number, score, label, flag or Call changes.": "7c1656a90c",
+  "{n}d": "fde65f8487",
+  "The grade countdown now runs the whole week, then the 30 days": "565408bd4c",
+  "Every Call's 7-day grade now has a live countdown from the moment it's called, with days in front, instead of only in the last 48 hours. Once the 7-day mark passes, the 30-day grade's countdown takes over on the receipt and Already called. At zero it still says the Call is graded at the next hourly reading. Display only: no number, score, label, flag or Call changes.": "f5caf96d0d"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -33507,7 +33531,10 @@
   "Grades in": "5c056a0e7f",
   "Grading at the next hourly reading": "fa35aab170",
   "Live countdown to a Call's grade": "4a60e49f14",
-  "In the last 48 hours before a Call is graded, its due date now shows a live countdown on the Calls board, each receipt, Already called and the home page. At zero it says the Call is graded at the next hourly reading, because the hourly job writes the grade from the stored reading, not the countdown. Display only: no number, score, label, flag or Call changes.": "7c1656a90c"
+  "In the last 48 hours before a Call is graded, its due date now shows a live countdown on the Calls board, each receipt, Already called and the home page. At zero it says the Call is graded at the next hourly reading, because the hourly job writes the grade from the stored reading, not the countdown. Display only: no number, score, label, flag or Call changes.": "7c1656a90c",
+  "{n}d": "fde65f8487",
+  "The grade countdown now runs the whole week, then the 30 days": "565408bd4c",
+  "Every Call's 7-day grade now has a live countdown from the moment it's called, with days in front, instead of only in the last 48 hours. Once the 7-day mark passes, the 30-day grade's countdown takes over on the receipt and Already called. At zero it still says the Call is graded at the next hourly reading. Display only: no number, score, label, flag or Call changes.": "f5caf96d0d"
  },
  "ar": {
   "chrome.skip": "be504f616f",
@@ -37214,7 +37241,10 @@
   "Grades in": "5c056a0e7f",
   "Grading at the next hourly reading": "fa35aab170",
   "Live countdown to a Call's grade": "4a60e49f14",
-  "In the last 48 hours before a Call is graded, its due date now shows a live countdown on the Calls board, each receipt, Already called and the home page. At zero it says the Call is graded at the next hourly reading, because the hourly job writes the grade from the stored reading, not the countdown. Display only: no number, score, label, flag or Call changes.": "7c1656a90c"
+  "In the last 48 hours before a Call is graded, its due date now shows a live countdown on the Calls board, each receipt, Already called and the home page. At zero it says the Call is graded at the next hourly reading, because the hourly job writes the grade from the stored reading, not the countdown. Display only: no number, score, label, flag or Call changes.": "7c1656a90c",
+  "{n}d": "fde65f8487",
+  "The grade countdown now runs the whole week, then the 30 days": "565408bd4c",
+  "Every Call's 7-day grade now has a live countdown from the moment it's called, with days in front, instead of only in the last 48 hours. Once the 7-day mark passes, the 30-day grade's countdown takes over on the receipt and Already called. At zero it still says the Call is graded at the next hourly reading. Display only: no number, score, label, flag or Call changes.": "f5caf96d0d"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -40921,6 +40951,9 @@
   "Grades in": "5c056a0e7f",
   "Grading at the next hourly reading": "fa35aab170",
   "Live countdown to a Call's grade": "4a60e49f14",
-  "In the last 48 hours before a Call is graded, its due date now shows a live countdown on the Calls board, each receipt, Already called and the home page. At zero it says the Call is graded at the next hourly reading, because the hourly job writes the grade from the stored reading, not the countdown. Display only: no number, score, label, flag or Call changes.": "7c1656a90c"
+  "In the last 48 hours before a Call is graded, its due date now shows a live countdown on the Calls board, each receipt, Already called and the home page. At zero it says the Call is graded at the next hourly reading, because the hourly job writes the grade from the stored reading, not the countdown. Display only: no number, score, label, flag or Call changes.": "7c1656a90c",
+  "{n}d": "fde65f8487",
+  "The grade countdown now runs the whole week, then the 30 days": "565408bd4c",
+  "Every Call's 7-day grade now has a live countdown from the moment it's called, with days in front, instead of only in the last 48 hours. Once the 7-day mark passes, the 30-day grade's countdown takes over on the receipt and Already called. At zero it still says the Call is graded at the next hourly reading. Display only: no number, score, label, flag or Call changes.": "f5caf96d0d"
  }
 }

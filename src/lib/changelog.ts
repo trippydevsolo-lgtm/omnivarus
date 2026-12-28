@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-28",
+    title: msg("The grade countdown now runs the whole week, then the 30 days"),
+    body: msg(
+      "Every Call's 7-day grade now has a live countdown from the moment it's called, with days in front, instead of only in the last 48 hours. Once the 7-day mark passes, the 30-day grade's countdown takes over on the receipt and Already called. At zero it still says the Call is graded at the next hourly reading. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-28",
     title: msg("Live countdown to a Call's grade"),
     body: msg(
       "In the last 48 hours before a Call is graded, its due date now shows a live countdown on the Calls board, each receipt, Already called and the home page. At zero it says the Call is graded at the next hourly reading, because the hourly job writes the grade from the stored reading, not the countdown. Display only: no number, score, label, flag or Call changes.",
