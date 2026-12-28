@@ -24,10 +24,10 @@ export function firstReading(
   return { stars: oldest.stars, at: oldest.taken_at };
 }
 
-/** How the repo came onto Omnivarus. Only the discovery sweep is recorded on its own; everything
- * else (sector sweeps and repos a visitor opened by name) shares one stored value. */
+/** How the repo came onto Omnivarus. Repos added by members are recorded from 28 Dec 2026; older
+ * ones share one stored value with the sector sweeps. */
 export function sourceLabel(foundBy: string | null | undefined): string {
-  return foundBy === "discovery"
-    ? msg("Daily discovery sweep")
-    : msg("Sector sweep or a visitor's search");
+  if (foundBy === "discovery") return msg("Daily discovery sweep");
+  if (foundBy === "added") return msg("Added by a signed-in member");
+  return msg("Sector sweep or a visitor's search");
 }

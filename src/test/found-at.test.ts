@@ -17,5 +17,6 @@ describe("found at", () => {
   it("labels the source honestly", () => {
     expect(sourceLabel("discovery")).toBe("Daily discovery sweep");
     expect(sourceLabel("sector")).toBe("Sector sweep or a visitor's search");
+    expect(sourceLabel("added")).toBe("Added by a signed-in member");
   });
 });

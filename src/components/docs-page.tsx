@@ -1233,7 +1233,7 @@ const SECTIONS: {
     title: msg("Open source and contributing"),
     body: [
       msg(
-        "The code is public at github.com/trippydevsolo-lgtm/omnivarus under AGPL-3.0. The home page's Build with us section shows the repo's stars, forks, open issues and contributors, read live from GitHub by your browser and kept for an hour; bots are left out of the contributor list. If GitHub doesn't answer, it links to the list on GitHub instead.",
+        "The code is public at github.com/trippydevsolo-lgtm/omnivarus under AGPL-3.0. The home page's Build with us section shows the repo's stars, forks, open issues and contributors. Our server reads them from GitHub and keeps them for 10 minutes, so they can be up to 10 minutes behind; bots are left out of the contributor list. If GitHub doesn't answer, the numbers come from our last hourly reading of the repo and say so, and the contributor list links to GitHub instead.",
       ),
       msg(
         "To contribute, read CONTRIBUTING.md and agree to the Contributor License Agreement (CLA.md) in your first pull request. You keep the copyright in your work.",

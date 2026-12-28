@@ -1,4 +1,5 @@
 import { RouteError } from "@/components/route-states";
+import { parseRepoRef } from "@/lib/repo-ref";
 import { RecentStrip } from "@/components/recent-strip";
 import { ChapterHead, ChapterRail, CountUp } from "@/components/landing-fx";
 import { useLandingFx } from "@/hooks/use-landing-fx";
@@ -180,8 +181,6 @@ const FAQ = [
   [LANDING_FAQ_ADVICE.q, LANDING_FAQ_ADVICE.a],
 ] as const;
 
-const REPO_RE = /^([A-Za-z0-9_.-]{1,100})\/([A-Za-z0-9_.-]{1,100})$/;
-
 /** The one search box: owner/name opens that dossier, anything else searches the screener. */
 function HeroSearch() {
   const tr = useT();
@@ -193,15 +192,12 @@ function HeroSearch() {
       className="mt-8 grid max-w-2xl grid-cols-[minmax(0,1fr)_auto] border border-signal bg-background/90 backdrop-blur-sm focus-within:glow-signal"
       onSubmit={(e) => {
         e.preventDefault();
-        const q = value
-          .trim()
-          .replace(/^https?:\/\/github\.com\//i, "")
-          .replace(/\/+$/, "");
-        const direct = REPO_RE.exec(q);
-        if (direct && direct[1] && direct[2]) {
+        const q = value.trim();
+        const direct = parseRepoRef(q);
+        if (direct) {
           void navigate({
             to: "/repo/$owner/$name",
-            params: { owner: direct[1], name: direct[2] },
+            params: { owner: direct.owner, name: direct.name },
           });
         } else {
           void navigate({ to: "/screener", search: q ? { q } : {} });

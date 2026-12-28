@@ -74,7 +74,7 @@ function Cookies() {
           heading: msg("Other services"),
           body: [
             msg(
-              "If you sign in with Google, Google's own sign-in pages may set Google's cookies; if you sign in with GitHub, the WorkOS and GitHub sign-in pages may set their own. Fonts are served from Omnivarus itself. Profile pictures are loaded from GitHub, and the home page's Build with us section asks GitHub for the Omnivarus repo's star count and contributor list; those requests are made by your browser to GitHub.",
+              "If you sign in with Google, Google's own sign-in pages may set Google's cookies; if you sign in with GitHub, the WorkOS and GitHub sign-in pages may set their own. Fonts are served from Omnivarus itself. Profile pictures are loaded from GitHub by your browser. The home page's Build with us numbers and contributor list are asked from GitHub by our server, not by your browser.",
             ),
             <Rich
               text={msg("More detail is in the <0>Privacy policy</0>.")}
