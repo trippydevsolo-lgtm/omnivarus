@@ -285,9 +285,10 @@ export async function runSweep(): Promise<{ ran: boolean; stored: number }> {
         const data = await gh<{ items: GhRepo[] }>(
           `/search/repositories?q=${encodeURIComponent(q)}&sort=stars&order=desc&per_page=${established ? 40 : 60}`,
         );
-        return (data?.items ?? [])
-          .filter(isPublicRepo)
-          .map((r) => toRow(r, sweepSector(s, r.topics ?? [])));
+        return (data?.items ?? []).filter(isPublicRepo).flatMap((r) => {
+          const sector = sweepSector(s, r.topics ?? [], r);
+          return sector ? [toRow(r, sector)] : [];
+        });
       }),
     );
     const rows = results.flat();

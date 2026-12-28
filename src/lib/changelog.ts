@@ -13,6 +13,13 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
   },
   {
     date: "2026-12-28",
+    title: msg("Formal Methods: Lean alone no longer decides"),
+    body: msg(
+      "GitHub counted tinyobjloader, a C++ library that loads 3D models, as a Lean repo, so the Lean sweep put it in Formal Methods. A Lean repo now needs topics, a name or a description that mention proofs, theorems, verification, maths or a proof tool, or no topics at all. Repos already stored keep their sector; moving tinyobjloader out is a separate one-time change that waits for approval. No score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-28",
     title: msg("New sector: Formal Methods"),
     body: msg(
       "Formal Methods gathers proof assistants, verified code and model checkers: Lean, Coq, Isabelle, Agda, Dafny and TLA+ projects. It gets its own sector page and shows Basic checks, because its main risk is a proof that isn't really finished or sound, and Omnivarus doesn't check proofs. Omnivarus now sweeps 26 sectors. New repos with these topics land here, and so do unsorted repos the sweep finds again; repos already in another sector stay where they are. No score, label, flag or Call changes.",

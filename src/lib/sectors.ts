@@ -309,20 +309,53 @@ function broadTopicSector(topics: readonly string[]): string | null {
 export function sweepSector(
   sweep: { sector: string; query: string },
   topics: readonly string[],
-): string {
+  text: { name?: string | null; description?: string | null } = {},
+): string | null {
   if (!sweep.query.startsWith("language:")) return sweep.sector;
-  return topicSector(topics) ?? sweep.sector;
+  const byTopic = topicSector(topics);
+  if (byTopic) return byTopic;
+  if (sweep.sector === FORMAL_METHODS && !looksFormal(topics, text)) return null;
+  return sweep.sector;
+}
+
+const FORMAL_METHODS = "Formal Methods";
+
+/** Words that mark proofs or verification. Matched against topics, the repo name and its description. */
+const FORMAL_SIGNAL =
+  /(^|[^a-z])(lean\d*|mathlib\d*|proofs?|prover|proving|theorems?|lemmas?|axioms?|formal\w*|verif\w*|math\w*|coq|rocq|agda|isabelle|dafny|tla)([^a-z]|$)/i;
+
+/**
+ * Lean as a language alone is weak evidence: GitHub counts a C++ 3D-model loader that vendors Lean files as "Lean"
+ * (tinyobjloader, 28 Dec). A Lean repo only lands in Formal Methods when its topics, name or description say proofs or
+ * verification, or when it has no topics at all (a bare Lean repo is almost always proofs). Topics that point
+ * somewhere else with no such word keep it out.
+ */
+export function looksFormal(
+  topics: readonly string[],
+  text: { name?: string | null; description?: string | null } = {},
+): boolean {
+  if (topics.length === 0) return true;
+  if (topics.some((t) => FORMAL_SIGNAL.test(t))) return true;
+  return [text.name, text.description].some((v) => !!v && FORMAL_SIGNAL.test(v));
 }
 
 /** Best-fit sector for a repo found outside the sector sweeps: topics first, then language. Null when nothing fits. */
-export function guessSector(topics: readonly string[], language: string | null): string | null {
+export function guessSector(
+  topics: readonly string[],
+  language: string | null,
+  text: { name?: string | null; description?: string | null } = {},
+): string | null {
   const byTopic = topicSector(topics);
   if (byTopic) return byTopic;
   if (language) {
     for (const s of SECTORS) {
-      if (s.queries.some((q) => q === `language:${language}`)) return s.name;
+      if (s.queries.some((q) => q === `language:${language}`)) {
+        if (s.name === FORMAL_METHODS && !looksFormal(topics, text)) return null;
+        return s.name;
+      }
     }
     const fromLanguage = LANGUAGE_ALIASES[language] ?? null;
+    if (fromLanguage === FORMAL_METHODS && !looksFormal(topics, text)) return null;
     if (fromLanguage === "Mobile" && topics.some((t) => MAC_TOPICS.has(t))) return null;
     return fromLanguage;
   }
