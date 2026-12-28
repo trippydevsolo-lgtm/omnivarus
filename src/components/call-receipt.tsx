@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 // Used on /calls and on each call's own page, /calls/<number>.
 import { Link } from "@tanstack/react-router";
 
-import { HIT_30D, HIT_7D, callOutcome, callProgress } from "@/lib/early";
+import { HIT_30D, HIT_7D, callOutcome, callProgress, nextGrade } from "@/lib/early";
 import { cn } from "@/lib/utils";
 
 import { GradeCountdown } from "@/components/grade-countdown";
@@ -102,6 +102,24 @@ export function Outcome({
   );
 }
 
+/**
+ * Where a running call stands against the line of its next grade. Ahead and behind get the same tag,
+ * size and place: a miss in the making is shown as plainly as a win. Neither is a grade.
+ */
+export function TargetTag({ reached }: { reached: boolean }) {
+  const tr = useT();
+  return (
+    <span
+      className={cn(
+        "tag max-w-full whitespace-normal",
+        reached ? "border-signal text-signal" : "border-foreground text-foreground",
+      )}
+    >
+      {reached ? tr("Target reached early") : tr("Behind target")}
+    </span>
+  );
+}
+
 export type CallRow = {
   id: number;
   full_name: string;
@@ -140,12 +158,11 @@ export function Receipt({
 }) {
   const tr = useT();
   const num = useNum();
-  const calledAt = new Date(c.called_at).getTime();
-  const due7 = calledAt + 7 * DAY;
-  const graded7 =
-    callOutcome(c.stars_at_call, c.stars_7d, HIT_7D, c.checked_7d_at ?? null) !== "pending";
-  const progress = graded7 ? null : callProgress(c.stars_at_call, c.stars_now, HIT_7D);
-  const left = daysUntil(due7, Date.now());
+  // Progress toward whichever grade is still pending: +10% by day 7, then +25% by day 30.
+  const next = nextGrade(c);
+  const due = next?.due ?? 0;
+  const progress = next ? callProgress(c.stars_at_call, c.stars_now, next.needed) : null;
+  const left = daysUntil(due, Date.now());
   const [owner = "", name = ""] = c.full_name.split("/");
   return (
     <li className="row-tap flex flex-col border border-border bg-background p-5 hover:border-signal/60">
@@ -194,20 +211,28 @@ export function Receipt({
           </dd>
         </div>
       </dl>
-      {progress ? (
-        <div className="mt-4">
+      {progress && next ? (
+        <div className="mt-4" data-testid="call-progress">
           <div className="flex items-center justify-between gap-3">
             <p className="label-mono text-muted-foreground">
-              {tr("Toward the 7-day target (+{pct}%)", { pct: HIT_7D * 100 })}
+              {next.days === 7
+                ? tr("Toward the 7-day target (+{pct}%)", { pct: HIT_7D * 100 })
+                : tr("Toward the 30-day target (+{pct}%)", { pct: HIT_30D * 100 })}
             </p>
             <p className="label-mono text-foreground/85">{Math.round(progress.toTarget * 100)}%</p>
           </div>
           <span
             className="mt-2 block h-1.5 bg-border/60"
             role="img"
-            aria-label={tr("{pct}% of the way to the 7-day target", {
-              pct: Math.round(progress.toTarget * 100),
-            })}
+            aria-label={
+              next.days === 7
+                ? tr("{pct}% of the way to the 7-day target", {
+                    pct: Math.round(progress.toTarget * 100),
+                  })
+                : tr("{pct}% of the way to the 30-day target", {
+                    pct: Math.round(progress.toTarget * 100),
+                  })
+            }
           >
             <span
               className={cn(
@@ -217,20 +242,23 @@ export function Receipt({
               style={{ width: `${Math.max(2, progress.toTarget * 100)}%` }}
             />
           </span>
-          <p className="mt-2 text-xs text-muted-foreground">
-            {progress.toTarget >= 1
-              ? tr(
-                  "Target reached early. This is progress, not a hit: the grade is the reading on {d}, and it can still fall below the target before then.",
-                  { d: day(due7) },
-                )
-              : left > 1
-                ? tr("So far, not a grade. Graded on {d}, in {n} days.", { d: day(due7), n: left })
-                : left === 1
-                  ? tr("So far, not a grade. Graded tomorrow, {d}.", { d: day(due7) })
-                  : due7 > Date.now()
-                    ? tr("So far, not a grade. Graded later today.")
-                    : tr("So far, not a grade. Graded at the next reading.")}
-          </p>
+          <div className="mt-2 flex flex-wrap items-start gap-2">
+            <TargetTag reached={progress.toTarget >= 1} />
+            <p className="min-w-0 flex-1 text-xs text-muted-foreground">
+              {progress.toTarget >= 1
+                ? tr(
+                    "Target reached early. This is progress, not a hit: the grade is the reading on {d}, and it can still fall below the target before then.",
+                    { d: day(due) },
+                  )
+                : left > 1
+                  ? tr("So far, not a grade. Graded on {d}, in {n} days.", { d: day(due), n: left })
+                  : left === 1
+                    ? tr("So far, not a grade. Graded tomorrow, {d}.", { d: day(due) })
+                    : due > Date.now()
+                      ? tr("So far, not a grade. Graded later today.")
+                      : tr("So far, not a grade. Graded at the next reading.")}
+            </p>
+          </div>
         </div>
       ) : null}
       <dl className="mt-auto grid grid-cols-1 gap-2 border-t border-border pt-4 text-sm [&:not(:first-child)]:mt-4">

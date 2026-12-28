@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-28",
+    title: msg("Calls show progress toward day 30, and Behind target as plainly as a win"),
+    body: msg(
+      "After its 7-day grade, a call's receipt and its Already called row now show progress toward the 30-day target, +25% from the same stars at the call; a 7-day hit doesn't settle day 30. A call under the line of its next grade is tagged Behind target, the same size and place as Target reached early, and the top 5 says Behind target instead of Live. 7-day misses in the top 5 are no longer greyed out. No grade, score or target changes.",
+    ),
+  },
+  {
+    date: "2026-12-28",
     title: msg("A grade's time is now the star reading it used"),
     body: msg(
       "The time under each Hit or Miss now reads Stars read, because it is the time of the hourly star reading the grade was measured from, not the moment the grade was written. The grade is written at an hourly run after its mark, so the two times can differ. Display only: no number, score, label, flag or Call changes.",

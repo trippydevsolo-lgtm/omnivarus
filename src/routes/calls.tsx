@@ -442,10 +442,7 @@ function TopCalls({ calls }: { calls: CallRow[] }) {
               <span className="col-span-2 justify-self-start md:col-span-1 md:justify-self-end">
                 {graded ? (
                   <span
-                    className={cn(
-                      "tag",
-                      outcome === "hit" ? "text-signal" : "text-muted-foreground",
-                    )}
+                    className={cn("tag", outcome === "hit" ? "text-signal" : "text-foreground")}
                   >
                     {outcome === "hit" ? tr("7-day hit") : tr("7-day miss")}
                   </span>
@@ -453,7 +450,7 @@ function TopCalls({ calls }: { calls: CallRow[] }) {
                   <span
                     className={cn(
                       "tag max-w-full whitespace-normal",
-                      p >= 1 ? "border-signal/60 text-signal" : "text-muted-foreground",
+                      p >= 1 ? "border-signal/60 text-signal" : "border-foreground text-foreground",
                     )}
                     title={
                       p >= 1
@@ -465,7 +462,7 @@ function TopCalls({ calls }: { calls: CallRow[] }) {
                   >
                     {p >= 1
                       ? tr("Target reached early · not graded yet")
-                      : tr("Live · not graded yet")}
+                      : tr("Behind target · not graded yet")}
                   </span>
                 )}
                 {due !== null ? (

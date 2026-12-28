@@ -533,6 +533,26 @@ export function callProgress(atCall: number, now: number | null, needed: number)
   return { change, toTarget: Math.max(0, Math.min(1, change / needed)) };
 }
 
+/**
+ * The next grade a call is still waiting for: the 7-day one, then the 30-day one, each against the
+ * same fixed start (stars at the call). A 7-day hit does not settle day 30. Null once both are graded.
+ */
+export function nextGrade(c: {
+  called_at: string;
+  stars_at_call: number;
+  stars_7d: number | null;
+  stars_30d: number | null;
+  checked_7d_at?: string | null;
+  checked_30d_at?: string | null;
+}): { days: 7 | 30; needed: number; due: number } | null {
+  const at = new Date(c.called_at).getTime();
+  if (callOutcome(c.stars_at_call, c.stars_7d, HIT_7D, c.checked_7d_at ?? null) === "pending")
+    return { days: 7, needed: HIT_7D, due: at + 7 * 86_400_000 };
+  if (callOutcome(c.stars_at_call, c.stars_30d, HIT_30D, c.checked_30d_at ?? null) === "pending")
+    return { days: 30, needed: HIT_30D, due: at + 30 * 86_400_000 };
+  return null;
+}
+
 /** "About 3 h" / "About 2 days": how far a repo is from its own 7 days of readings. */
 export function untilWarm(days: number): { n: number; unit: "h" | "days" } {
   const hours = Math.max(1, Math.ceil((WARMUP_DAYS - days) * 24));
