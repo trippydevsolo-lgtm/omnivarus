@@ -267,7 +267,7 @@ function Screener() {
         onChange={(e) =>
           void navigate({ search: (prev) => ({ ...prev, lang: e.target.value, page: 1 }) })
         }
-        className="label-mono h-11 w-full border border-border bg-background px-3 text-foreground"
+        className="field label-mono h-11 w-full px-3 text-foreground"
       >
         <option value="">{tr("All languages")}</option>
         {languages.map((l) => (
@@ -360,7 +360,7 @@ function Screener() {
           void navigate({ search: (prev) => ({ ...prev, q, page: 1 }) });
         }}
       >
-        <label className="flex min-w-0 items-center gap-2 border border-border bg-background px-3 focus-within:border-signal">
+        <label className="field flex min-w-0 items-center gap-2 px-3">
           <Search className="size-4 shrink-0 text-muted-foreground" />
           <span className="sr-only">{tr("Search repositories")}</span>
           <input
@@ -571,7 +571,7 @@ function Screener() {
                 search: (prev) => ({ ...prev, sort: e.target.value, asc: false, page: 1 }),
               })
             }
-            className="label-mono h-11 w-full truncate border border-border bg-background px-3 text-foreground"
+            className="field label-mono h-11 w-full truncate px-3 text-foreground"
           >
             {Object.entries(SORT_LABELS).map(([key, label]) => (
               <option key={key} value={key}>
@@ -700,7 +700,7 @@ function Screener() {
                   search: (prev) => ({ ...prev, sort: e.target.value, asc: false, page: 1 }),
                 })
               }
-              className="label-mono h-9 border border-border bg-background px-2 text-foreground"
+              className="field label-mono h-9 px-2 text-foreground"
             >
               {Object.entries(SORT_LABELS).map(([key, label]) => (
                 <option key={key} value={key}>

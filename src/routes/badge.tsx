@@ -113,7 +113,7 @@ function BadgePage() {
             placeholder="owner/name or github.com/owner/name"
             autoComplete="off"
             spellCheck={false}
-            className="min-h-11 flex-1 border border-border bg-background px-3 font-mono text-sm focus:border-signal focus:outline-none"
+            className="field min-h-11 flex-1 px-3 font-mono text-sm"
           />
           <button type="submit" className="btn-solid min-h-11 px-5">
             {tr("Get badge")}

@@ -59,7 +59,7 @@ export function LanguagePicker() {
           setLocale(v);
           void router.invalidate();
         }}
-        className="label-mono min-h-9 w-[4.75rem] cursor-pointer appearance-none border border-border bg-background py-2 pe-2 ps-7 text-transparent transition-colors hover:border-signal focus-visible:border-signal max-[20rem]:w-9 max-[20rem]:pe-0"
+        className="field label-mono min-h-9 w-[4.75rem] cursor-pointer appearance-none py-2 pe-2 ps-7 text-transparent transition-colors max-[20rem]:w-9 max-[20rem]:pe-0"
       >
         {LOCALES.map((l) => (
           <option key={l.code} value={l.code} lang={l.code} className="text-foreground">

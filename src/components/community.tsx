@@ -119,7 +119,7 @@ export function Discussion({ room, title, intro }: { room: string; title: string
 
       {user ? (
         <form
-          className="mt-4 border border-border bg-surface p-3 focus-within:border-signal"
+          className="field mt-4 p-3"
           onSubmit={(e) => {
             e.preventDefault();
             submit();
@@ -142,7 +142,7 @@ export function Discussion({ room, title, intro }: { room: string; title: string
             rows={3}
             aria-describedby={`post-hint-${room}`}
             placeholder={tr("What are you seeing? Setup notes, benchmarks, why it's rising…")}
-            className="block w-full resize-y bg-background p-3 text-sm outline-hidden"
+            className="block w-full resize-y bg-transparent p-3 text-sm outline-hidden"
           />
           <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
             <span id={`post-hint-${room}`} className="label-mono text-muted-foreground">

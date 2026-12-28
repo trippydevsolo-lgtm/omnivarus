@@ -138,7 +138,7 @@ function Maintenance() {
               rows={3}
               onChange={(e) => setMessage(e.target.value)}
               placeholder={MAINTENANCE_DEFAULT}
-              className="mt-2 block w-full border border-border bg-background p-3 text-sm outline-hidden focus-visible:border-signal"
+              className="field mt-2 block w-full p-3 text-sm"
             />
             <p className="mt-2 text-sm text-muted-foreground">
               {cleanMessage(message).length}/{MAINTENANCE_MAX} characters. Left empty, the banner

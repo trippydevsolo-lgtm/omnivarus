@@ -203,7 +203,7 @@ function Review() {
                       value={notes[r.id] ?? ""}
                       onChange={(e) => setNotes((n) => ({ ...n, [r.id]: e.target.value }))}
                       maxLength={500}
-                      className="mt-1 w-full border border-border bg-background px-2 py-1.5 text-sm"
+                      className="field mt-1 w-full px-2 py-1.5 text-sm"
                     />
                     <div className="mt-2 flex flex-wrap gap-2">
                       <button
