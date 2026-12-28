@@ -377,7 +377,7 @@ function ContactDialog({
         </div>
       </div>
 
-      <TileGrid className="grid-cols-2 border-l-0 sm:grid-cols-4 [&>*:nth-child(2n)]:border-r-0 sm:[&>*:nth-child(2n)]:border-r sm:[&>*:nth-child(4n)]:border-r-0 [&>*]:bg-transparent">
+      <TileGrid className="grid-cols-2 sm:grid-cols-4">
         <Tile label={tr("Stars")} value={formatCompact(repo.stars)} />
         <Tile
           label={tr("Momentum")}

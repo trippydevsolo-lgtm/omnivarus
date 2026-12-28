@@ -135,9 +135,9 @@ export function NextCard({
         to={to as never}
         params={params as never}
         {...(hash ? { hash } : {})}
-        className="group flex h-full min-h-32 flex-col border border-border bg-background p-5 hover:border-signal/60"
+        className="panel row-tap group flex h-full min-h-32 flex-col p-5"
       >
-        <span className="label-mono text-signal">// {label}</span>
+        <span className="label-mono text-muted-foreground">// {label}</span>
         <span className="mt-2 font-display text-xl font-bold uppercase group-hover:text-signal">
           {title}&nbsp;→
         </span>

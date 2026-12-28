@@ -1511,7 +1511,7 @@ export function DocsPage({ topic }: { topic: DocsTopic }) {
             </nav>
           </Fold>
           <section aria-label={tr(group.title)} className="mt-10">
-            <h2 className="label-mono text-signal">// {tr(group.title)}</h2>
+            <h2 className="label-mono text-muted-foreground">// {tr(group.title)}</h2>
             <div className="mt-3 border-t border-border">
               {group.sections.map((s) => (
                 <Fold
@@ -1529,7 +1529,7 @@ export function DocsPage({ topic }: { topic: DocsTopic }) {
           </section>
           {topic === "start" ? (
             <section aria-label={tr("Other Docs pages")} className="mt-12">
-              <h2 className="label-mono text-signal">// {tr("Other Docs pages")}</h2>
+              <h2 className="label-mono text-muted-foreground">// {tr("Other Docs pages")}</h2>
               <ul className="mt-4 grid gap-4 sm:grid-cols-2">
                 {GROUPS.filter((g) => g.slug !== "start").map((g) => (
                   <NextCard
