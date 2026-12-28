@@ -96,7 +96,7 @@ export function Outcome({
     <span className="inline-flex flex-col items-end gap-1 text-right">
       {graded}
       <span className="label-mono text-muted-foreground" data-testid="graded-at">
-        {tr("Graded {when}", { when: dayTime(checkedAt) })}
+        {tr("Stars read {when}", { when: dayTime(checkedAt) })}
       </span>
     </span>
   );

@@ -29,7 +29,15 @@ export function CalledRow({ c, n, now }: { c: CallRow; n: number; now: number })
   // Latest grade only: the full 7- and 30-day numbers live on Results and the receipt.
   const latest = g30 !== "pending" ? 30 : g7 !== "pending" ? 7 : null;
   const grade = latest === 30 ? g30 : g7;
-  const gradedAt = latest === 30 ? c.checked_30d_at : c.checked_7d_at;
+  // The time of the star reading the grade used. A repo gone at its mark has no reading, so no time.
+  const readAt =
+    latest === 30
+      ? c.stars_30d === null
+        ? null
+        : c.checked_30d_at
+      : c.stars_7d === null
+        ? null
+        : c.checked_7d_at;
   const progress = latest === null ? callProgress(c.stars_at_call, c.stars_now, HIT_7D) : null;
   const pct = progress ? Math.round(progress.toTarget * 100) : 0;
   return (
@@ -98,9 +106,9 @@ export function CalledRow({ c, n, now }: { c: CallRow; n: number; now: number })
                 {latest === 30 ? tr("30 days later") : tr("7 days later")}
               </span>
             </span>
-            {gradedAt ? (
+            {readAt ? (
               <span className="label-mono text-muted-foreground">
-                {tr("Graded {when}", { when: dayTime(gradedAt) })}
+                {tr("Stars read {when}", { when: dayTime(readAt) })}
               </span>
             ) : null}
             {latest === 7 ? (

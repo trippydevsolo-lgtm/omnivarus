@@ -3752,7 +3752,7 @@
   "Every grade, and how each Call did since": "792f54d2d3",
   "Results: every grade side by side, and how each Call did since": "b40ba37fd8",
   "A new Results tab under Called it lists every Call with its stars at the call, its 7-day and 30-day grades and its stars today, with the 7-day and 30-day hit rates on top. Since the grade shows whether a hit is still above its target or a miss got there later. It is a separate label: a grade never changes once written. Filter by hits, misses or not graded yet, and sort by the biggest gain. Built from the stored Calls data only: no number, score, label, flag or Call changes.": "5705523292",
-  "Graded {when}": "2bcc183b8c",
+  "Stars read {when}": "3fb23c8454",
   "{pct}% toward +{need}%": "e96d632bcd",
   "Final grades, hit rates and how each Call has done since:": "fcb4545443",
   "Still in play": "9389a6e74f",
@@ -3760,7 +3760,9 @@
   "No Call is graded yet. The first 7-day grade is due {date}; until then every Call is on": "cfa0878df2",
   "No Call is graded yet. Until the first grade, every Call is on": "3d6973ba60",
   "Already called is the live log, Results the scorecard": "1a6894577c",
-  "Already called now shows each Call compactly: stars at the call and today, a live countdown while it's in play, and its latest Hit or Miss once graded. Results lists graded Calls only, with the full 7-day and 30-day numbers, and links to the Calls still in play. Every Call shows the time it was called, and every grade the time it was recorded, in UTC. Open Calls pages now pick up a new grade without a reload. Display only: no number, score, label, flag or Call changes.": "bfaf50680c"
+  "Already called now shows each Call compactly: stars at the call and today, a live countdown while it's in play, and its latest Hit or Miss once graded. Results lists graded Calls only, with the full 7-day and 30-day numbers, and links to the Calls still in play. Every Call shows the time it was called, and every grade the time it was recorded, in UTC. Open Calls pages now pick up a new grade without a reload. Display only: no number, score, label, flag or Call changes.": "bfaf50680c",
+  "A grade's time is now the star reading it used": "624a00bf1b",
+  "The time under each Hit or Miss now reads Stars read, because it is the time of the hourly star reading the grade was measured from, not the moment the grade was written. The grade is written at an hourly run after its mark, so the two times can differ. Display only: no number, score, label, flag or Call changes.": "4bfa8bb4c5"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -7518,7 +7520,7 @@
   "Every grade, and how each Call did since": "792f54d2d3",
   "Results: every grade side by side, and how each Call did since": "b40ba37fd8",
   "A new Results tab under Called it lists every Call with its stars at the call, its 7-day and 30-day grades and its stars today, with the 7-day and 30-day hit rates on top. Since the grade shows whether a hit is still above its target or a miss got there later. It is a separate label: a grade never changes once written. Filter by hits, misses or not graded yet, and sort by the biggest gain. Built from the stored Calls data only: no number, score, label, flag or Call changes.": "5705523292",
-  "Graded {when}": "2bcc183b8c",
+  "Stars read {when}": "3fb23c8454",
   "{pct}% toward +{need}%": "e96d632bcd",
   "Final grades, hit rates and how each Call has done since:": "fcb4545443",
   "Still in play": "9389a6e74f",
@@ -7526,7 +7528,9 @@
   "No Call is graded yet. The first 7-day grade is due {date}; until then every Call is on": "cfa0878df2",
   "No Call is graded yet. Until the first grade, every Call is on": "3d6973ba60",
   "Already called is the live log, Results the scorecard": "1a6894577c",
-  "Already called now shows each Call compactly: stars at the call and today, a live countdown while it's in play, and its latest Hit or Miss once graded. Results lists graded Calls only, with the full 7-day and 30-day numbers, and links to the Calls still in play. Every Call shows the time it was called, and every grade the time it was recorded, in UTC. Open Calls pages now pick up a new grade without a reload. Display only: no number, score, label, flag or Call changes.": "bfaf50680c"
+  "Already called now shows each Call compactly: stars at the call and today, a live countdown while it's in play, and its latest Hit or Miss once graded. Results lists graded Calls only, with the full 7-day and 30-day numbers, and links to the Calls still in play. Every Call shows the time it was called, and every grade the time it was recorded, in UTC. Open Calls pages now pick up a new grade without a reload. Display only: no number, score, label, flag or Call changes.": "bfaf50680c",
+  "A grade's time is now the star reading it used": "624a00bf1b",
+  "The time under each Hit or Miss now reads Stars read, because it is the time of the hourly star reading the grade was measured from, not the moment the grade was written. The grade is written at an hourly run after its mark, so the two times can differ. Display only: no number, score, label, flag or Call changes.": "4bfa8bb4c5"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -11284,7 +11288,7 @@
   "Every grade, and how each Call did since": "792f54d2d3",
   "Results: every grade side by side, and how each Call did since": "b40ba37fd8",
   "A new Results tab under Called it lists every Call with its stars at the call, its 7-day and 30-day grades and its stars today, with the 7-day and 30-day hit rates on top. Since the grade shows whether a hit is still above its target or a miss got there later. It is a separate label: a grade never changes once written. Filter by hits, misses or not graded yet, and sort by the biggest gain. Built from the stored Calls data only: no number, score, label, flag or Call changes.": "5705523292",
-  "Graded {when}": "2bcc183b8c",
+  "Stars read {when}": "3fb23c8454",
   "{pct}% toward +{need}%": "e96d632bcd",
   "Final grades, hit rates and how each Call has done since:": "fcb4545443",
   "Still in play": "9389a6e74f",
@@ -11292,7 +11296,9 @@
   "No Call is graded yet. The first 7-day grade is due {date}; until then every Call is on": "cfa0878df2",
   "No Call is graded yet. Until the first grade, every Call is on": "3d6973ba60",
   "Already called is the live log, Results the scorecard": "1a6894577c",
-  "Already called now shows each Call compactly: stars at the call and today, a live countdown while it's in play, and its latest Hit or Miss once graded. Results lists graded Calls only, with the full 7-day and 30-day numbers, and links to the Calls still in play. Every Call shows the time it was called, and every grade the time it was recorded, in UTC. Open Calls pages now pick up a new grade without a reload. Display only: no number, score, label, flag or Call changes.": "bfaf50680c"
+  "Already called now shows each Call compactly: stars at the call and today, a live countdown while it's in play, and its latest Hit or Miss once graded. Results lists graded Calls only, with the full 7-day and 30-day numbers, and links to the Calls still in play. Every Call shows the time it was called, and every grade the time it was recorded, in UTC. Open Calls pages now pick up a new grade without a reload. Display only: no number, score, label, flag or Call changes.": "bfaf50680c",
+  "A grade's time is now the star reading it used": "624a00bf1b",
+  "The time under each Hit or Miss now reads Stars read, because it is the time of the hourly star reading the grade was measured from, not the moment the grade was written. The grade is written at an hourly run after its mark, so the two times can differ. Display only: no number, score, label, flag or Call changes.": "4bfa8bb4c5"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -15047,7 +15053,7 @@
   "Every grade, and how each Call did since": "792f54d2d3",
   "Results: every grade side by side, and how each Call did since": "b40ba37fd8",
   "A new Results tab under Called it lists every Call with its stars at the call, its 7-day and 30-day grades and its stars today, with the 7-day and 30-day hit rates on top. Since the grade shows whether a hit is still above its target or a miss got there later. It is a separate label: a grade never changes once written. Filter by hits, misses or not graded yet, and sort by the biggest gain. Built from the stored Calls data only: no number, score, label, flag or Call changes.": "5705523292",
-  "Graded {when}": "2bcc183b8c",
+  "Stars read {when}": "3fb23c8454",
   "{pct}% toward +{need}%": "e96d632bcd",
   "Final grades, hit rates and how each Call has done since:": "fcb4545443",
   "Still in play": "9389a6e74f",
@@ -15055,7 +15061,9 @@
   "No Call is graded yet. The first 7-day grade is due {date}; until then every Call is on": "cfa0878df2",
   "No Call is graded yet. Until the first grade, every Call is on": "3d6973ba60",
   "Already called is the live log, Results the scorecard": "1a6894577c",
-  "Already called now shows each Call compactly: stars at the call and today, a live countdown while it's in play, and its latest Hit or Miss once graded. Results lists graded Calls only, with the full 7-day and 30-day numbers, and links to the Calls still in play. Every Call shows the time it was called, and every grade the time it was recorded, in UTC. Open Calls pages now pick up a new grade without a reload. Display only: no number, score, label, flag or Call changes.": "bfaf50680c"
+  "Already called now shows each Call compactly: stars at the call and today, a live countdown while it's in play, and its latest Hit or Miss once graded. Results lists graded Calls only, with the full 7-day and 30-day numbers, and links to the Calls still in play. Every Call shows the time it was called, and every grade the time it was recorded, in UTC. Open Calls pages now pick up a new grade without a reload. Display only: no number, score, label, flag or Call changes.": "bfaf50680c",
+  "A grade's time is now the star reading it used": "624a00bf1b",
+  "The time under each Hit or Miss now reads Stars read, because it is the time of the hourly star reading the grade was measured from, not the moment the grade was written. The grade is written at an hourly run after its mark, so the two times can differ. Display only: no number, score, label, flag or Call changes.": "4bfa8bb4c5"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -18810,7 +18818,7 @@
   "Every grade, and how each Call did since": "792f54d2d3",
   "Results: every grade side by side, and how each Call did since": "b40ba37fd8",
   "A new Results tab under Called it lists every Call with its stars at the call, its 7-day and 30-day grades and its stars today, with the 7-day and 30-day hit rates on top. Since the grade shows whether a hit is still above its target or a miss got there later. It is a separate label: a grade never changes once written. Filter by hits, misses or not graded yet, and sort by the biggest gain. Built from the stored Calls data only: no number, score, label, flag or Call changes.": "5705523292",
-  "Graded {when}": "2bcc183b8c",
+  "Stars read {when}": "3fb23c8454",
   "{pct}% toward +{need}%": "e96d632bcd",
   "Final grades, hit rates and how each Call has done since:": "fcb4545443",
   "Still in play": "9389a6e74f",
@@ -18818,7 +18826,9 @@
   "No Call is graded yet. The first 7-day grade is due {date}; until then every Call is on": "cfa0878df2",
   "No Call is graded yet. Until the first grade, every Call is on": "3d6973ba60",
   "Already called is the live log, Results the scorecard": "1a6894577c",
-  "Already called now shows each Call compactly: stars at the call and today, a live countdown while it's in play, and its latest Hit or Miss once graded. Results lists graded Calls only, with the full 7-day and 30-day numbers, and links to the Calls still in play. Every Call shows the time it was called, and every grade the time it was recorded, in UTC. Open Calls pages now pick up a new grade without a reload. Display only: no number, score, label, flag or Call changes.": "bfaf50680c"
+  "Already called now shows each Call compactly: stars at the call and today, a live countdown while it's in play, and its latest Hit or Miss once graded. Results lists graded Calls only, with the full 7-day and 30-day numbers, and links to the Calls still in play. Every Call shows the time it was called, and every grade the time it was recorded, in UTC. Open Calls pages now pick up a new grade without a reload. Display only: no number, score, label, flag or Call changes.": "bfaf50680c",
+  "A grade's time is now the star reading it used": "624a00bf1b",
+  "The time under each Hit or Miss now reads Stars read, because it is the time of the hourly star reading the grade was measured from, not the moment the grade was written. The grade is written at an hourly run after its mark, so the two times can differ. Display only: no number, score, label, flag or Call changes.": "4bfa8bb4c5"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -22553,7 +22563,7 @@
   "Every grade, and how each Call did since": "792f54d2d3",
   "Results: every grade side by side, and how each Call did since": "b40ba37fd8",
   "A new Results tab under Called it lists every Call with its stars at the call, its 7-day and 30-day grades and its stars today, with the 7-day and 30-day hit rates on top. Since the grade shows whether a hit is still above its target or a miss got there later. It is a separate label: a grade never changes once written. Filter by hits, misses or not graded yet, and sort by the biggest gain. Built from the stored Calls data only: no number, score, label, flag or Call changes.": "5705523292",
-  "Graded {when}": "2bcc183b8c",
+  "Stars read {when}": "3fb23c8454",
   "{pct}% toward +{need}%": "e96d632bcd",
   "Final grades, hit rates and how each Call has done since:": "fcb4545443",
   "Still in play": "9389a6e74f",
@@ -22561,7 +22571,9 @@
   "No Call is graded yet. The first 7-day grade is due {date}; until then every Call is on": "cfa0878df2",
   "No Call is graded yet. Until the first grade, every Call is on": "3d6973ba60",
   "Already called is the live log, Results the scorecard": "1a6894577c",
-  "Already called now shows each Call compactly: stars at the call and today, a live countdown while it's in play, and its latest Hit or Miss once graded. Results lists graded Calls only, with the full 7-day and 30-day numbers, and links to the Calls still in play. Every Call shows the time it was called, and every grade the time it was recorded, in UTC. Open Calls pages now pick up a new grade without a reload. Display only: no number, score, label, flag or Call changes.": "bfaf50680c"
+  "Already called now shows each Call compactly: stars at the call and today, a live countdown while it's in play, and its latest Hit or Miss once graded. Results lists graded Calls only, with the full 7-day and 30-day numbers, and links to the Calls still in play. Every Call shows the time it was called, and every grade the time it was recorded, in UTC. Open Calls pages now pick up a new grade without a reload. Display only: no number, score, label, flag or Call changes.": "bfaf50680c",
+  "A grade's time is now the star reading it used": "624a00bf1b",
+  "The time under each Hit or Miss now reads Stars read, because it is the time of the hourly star reading the grade was measured from, not the moment the grade was written. The grade is written at an hourly run after its mark, so the two times can differ. Display only: no number, score, label, flag or Call changes.": "4bfa8bb4c5"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -26317,7 +26329,7 @@
   "Every grade, and how each Call did since": "792f54d2d3",
   "Results: every grade side by side, and how each Call did since": "b40ba37fd8",
   "A new Results tab under Called it lists every Call with its stars at the call, its 7-day and 30-day grades and its stars today, with the 7-day and 30-day hit rates on top. Since the grade shows whether a hit is still above its target or a miss got there later. It is a separate label: a grade never changes once written. Filter by hits, misses or not graded yet, and sort by the biggest gain. Built from the stored Calls data only: no number, score, label, flag or Call changes.": "5705523292",
-  "Graded {when}": "2bcc183b8c",
+  "Stars read {when}": "3fb23c8454",
   "{pct}% toward +{need}%": "e96d632bcd",
   "Final grades, hit rates and how each Call has done since:": "fcb4545443",
   "Still in play": "9389a6e74f",
@@ -26325,7 +26337,9 @@
   "No Call is graded yet. The first 7-day grade is due {date}; until then every Call is on": "cfa0878df2",
   "No Call is graded yet. Until the first grade, every Call is on": "3d6973ba60",
   "Already called is the live log, Results the scorecard": "1a6894577c",
-  "Already called now shows each Call compactly: stars at the call and today, a live countdown while it's in play, and its latest Hit or Miss once graded. Results lists graded Calls only, with the full 7-day and 30-day numbers, and links to the Calls still in play. Every Call shows the time it was called, and every grade the time it was recorded, in UTC. Open Calls pages now pick up a new grade without a reload. Display only: no number, score, label, flag or Call changes.": "bfaf50680c"
+  "Already called now shows each Call compactly: stars at the call and today, a live countdown while it's in play, and its latest Hit or Miss once graded. Results lists graded Calls only, with the full 7-day and 30-day numbers, and links to the Calls still in play. Every Call shows the time it was called, and every grade the time it was recorded, in UTC. Open Calls pages now pick up a new grade without a reload. Display only: no number, score, label, flag or Call changes.": "bfaf50680c",
+  "A grade's time is now the star reading it used": "624a00bf1b",
+  "The time under each Hit or Miss now reads Stars read, because it is the time of the hourly star reading the grade was measured from, not the moment the grade was written. The grade is written at an hourly run after its mark, so the two times can differ. Display only: no number, score, label, flag or Call changes.": "4bfa8bb4c5"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -30080,7 +30094,7 @@
   "Every grade, and how each Call did since": "792f54d2d3",
   "Results: every grade side by side, and how each Call did since": "b40ba37fd8",
   "A new Results tab under Called it lists every Call with its stars at the call, its 7-day and 30-day grades and its stars today, with the 7-day and 30-day hit rates on top. Since the grade shows whether a hit is still above its target or a miss got there later. It is a separate label: a grade never changes once written. Filter by hits, misses or not graded yet, and sort by the biggest gain. Built from the stored Calls data only: no number, score, label, flag or Call changes.": "5705523292",
-  "Graded {when}": "2bcc183b8c",
+  "Stars read {when}": "3fb23c8454",
   "{pct}% toward +{need}%": "e96d632bcd",
   "Final grades, hit rates and how each Call has done since:": "fcb4545443",
   "Still in play": "9389a6e74f",
@@ -30088,7 +30102,9 @@
   "No Call is graded yet. The first 7-day grade is due {date}; until then every Call is on": "cfa0878df2",
   "No Call is graded yet. Until the first grade, every Call is on": "3d6973ba60",
   "Already called is the live log, Results the scorecard": "1a6894577c",
-  "Already called now shows each Call compactly: stars at the call and today, a live countdown while it's in play, and its latest Hit or Miss once graded. Results lists graded Calls only, with the full 7-day and 30-day numbers, and links to the Calls still in play. Every Call shows the time it was called, and every grade the time it was recorded, in UTC. Open Calls pages now pick up a new grade without a reload. Display only: no number, score, label, flag or Call changes.": "bfaf50680c"
+  "Already called now shows each Call compactly: stars at the call and today, a live countdown while it's in play, and its latest Hit or Miss once graded. Results lists graded Calls only, with the full 7-day and 30-day numbers, and links to the Calls still in play. Every Call shows the time it was called, and every grade the time it was recorded, in UTC. Open Calls pages now pick up a new grade without a reload. Display only: no number, score, label, flag or Call changes.": "bfaf50680c",
+  "A grade's time is now the star reading it used": "624a00bf1b",
+  "The time under each Hit or Miss now reads Stars read, because it is the time of the hourly star reading the grade was measured from, not the moment the grade was written. The grade is written at an hourly run after its mark, so the two times can differ. Display only: no number, score, label, flag or Call changes.": "4bfa8bb4c5"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -33823,7 +33839,7 @@
   "Every grade, and how each Call did since": "792f54d2d3",
   "Results: every grade side by side, and how each Call did since": "b40ba37fd8",
   "A new Results tab under Called it lists every Call with its stars at the call, its 7-day and 30-day grades and its stars today, with the 7-day and 30-day hit rates on top. Since the grade shows whether a hit is still above its target or a miss got there later. It is a separate label: a grade never changes once written. Filter by hits, misses or not graded yet, and sort by the biggest gain. Built from the stored Calls data only: no number, score, label, flag or Call changes.": "5705523292",
-  "Graded {when}": "2bcc183b8c",
+  "Stars read {when}": "3fb23c8454",
   "{pct}% toward +{need}%": "e96d632bcd",
   "Final grades, hit rates and how each Call has done since:": "fcb4545443",
   "Still in play": "9389a6e74f",
@@ -33831,7 +33847,9 @@
   "No Call is graded yet. The first 7-day grade is due {date}; until then every Call is on": "cfa0878df2",
   "No Call is graded yet. Until the first grade, every Call is on": "3d6973ba60",
   "Already called is the live log, Results the scorecard": "1a6894577c",
-  "Already called now shows each Call compactly: stars at the call and today, a live countdown while it's in play, and its latest Hit or Miss once graded. Results lists graded Calls only, with the full 7-day and 30-day numbers, and links to the Calls still in play. Every Call shows the time it was called, and every grade the time it was recorded, in UTC. Open Calls pages now pick up a new grade without a reload. Display only: no number, score, label, flag or Call changes.": "bfaf50680c"
+  "Already called now shows each Call compactly: stars at the call and today, a live countdown while it's in play, and its latest Hit or Miss once graded. Results lists graded Calls only, with the full 7-day and 30-day numbers, and links to the Calls still in play. Every Call shows the time it was called, and every grade the time it was recorded, in UTC. Open Calls pages now pick up a new grade without a reload. Display only: no number, score, label, flag or Call changes.": "bfaf50680c",
+  "A grade's time is now the star reading it used": "624a00bf1b",
+  "The time under each Hit or Miss now reads Stars read, because it is the time of the hourly star reading the grade was measured from, not the moment the grade was written. The grade is written at an hourly run after its mark, so the two times can differ. Display only: no number, score, label, flag or Call changes.": "4bfa8bb4c5"
  },
  "ar": {
   "chrome.skip": "be504f616f",
@@ -37566,7 +37584,7 @@
   "Every grade, and how each Call did since": "792f54d2d3",
   "Results: every grade side by side, and how each Call did since": "b40ba37fd8",
   "A new Results tab under Called it lists every Call with its stars at the call, its 7-day and 30-day grades and its stars today, with the 7-day and 30-day hit rates on top. Since the grade shows whether a hit is still above its target or a miss got there later. It is a separate label: a grade never changes once written. Filter by hits, misses or not graded yet, and sort by the biggest gain. Built from the stored Calls data only: no number, score, label, flag or Call changes.": "5705523292",
-  "Graded {when}": "2bcc183b8c",
+  "Stars read {when}": "3fb23c8454",
   "{pct}% toward +{need}%": "e96d632bcd",
   "Final grades, hit rates and how each Call has done since:": "fcb4545443",
   "Still in play": "9389a6e74f",
@@ -37574,7 +37592,9 @@
   "No Call is graded yet. The first 7-day grade is due {date}; until then every Call is on": "cfa0878df2",
   "No Call is graded yet. Until the first grade, every Call is on": "3d6973ba60",
   "Already called is the live log, Results the scorecard": "1a6894577c",
-  "Already called now shows each Call compactly: stars at the call and today, a live countdown while it's in play, and its latest Hit or Miss once graded. Results lists graded Calls only, with the full 7-day and 30-day numbers, and links to the Calls still in play. Every Call shows the time it was called, and every grade the time it was recorded, in UTC. Open Calls pages now pick up a new grade without a reload. Display only: no number, score, label, flag or Call changes.": "bfaf50680c"
+  "Already called now shows each Call compactly: stars at the call and today, a live countdown while it's in play, and its latest Hit or Miss once graded. Results lists graded Calls only, with the full 7-day and 30-day numbers, and links to the Calls still in play. Every Call shows the time it was called, and every grade the time it was recorded, in UTC. Open Calls pages now pick up a new grade without a reload. Display only: no number, score, label, flag or Call changes.": "bfaf50680c",
+  "A grade's time is now the star reading it used": "624a00bf1b",
+  "The time under each Hit or Miss now reads Stars read, because it is the time of the hourly star reading the grade was measured from, not the moment the grade was written. The grade is written at an hourly run after its mark, so the two times can differ. Display only: no number, score, label, flag or Call changes.": "4bfa8bb4c5"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -41309,7 +41329,7 @@
   "Every grade, and how each Call did since": "792f54d2d3",
   "Results: every grade side by side, and how each Call did since": "b40ba37fd8",
   "A new Results tab under Called it lists every Call with its stars at the call, its 7-day and 30-day grades and its stars today, with the 7-day and 30-day hit rates on top. Since the grade shows whether a hit is still above its target or a miss got there later. It is a separate label: a grade never changes once written. Filter by hits, misses or not graded yet, and sort by the biggest gain. Built from the stored Calls data only: no number, score, label, flag or Call changes.": "5705523292",
-  "Graded {when}": "2bcc183b8c",
+  "Stars read {when}": "3fb23c8454",
   "{pct}% toward +{need}%": "e96d632bcd",
   "Final grades, hit rates and how each Call has done since:": "fcb4545443",
   "Still in play": "9389a6e74f",
@@ -41317,6 +41337,8 @@
   "No Call is graded yet. The first 7-day grade is due {date}; until then every Call is on": "cfa0878df2",
   "No Call is graded yet. Until the first grade, every Call is on": "3d6973ba60",
   "Already called is the live log, Results the scorecard": "1a6894577c",
-  "Already called now shows each Call compactly: stars at the call and today, a live countdown while it's in play, and its latest Hit or Miss once graded. Results lists graded Calls only, with the full 7-day and 30-day numbers, and links to the Calls still in play. Every Call shows the time it was called, and every grade the time it was recorded, in UTC. Open Calls pages now pick up a new grade without a reload. Display only: no number, score, label, flag or Call changes.": "bfaf50680c"
+  "Already called now shows each Call compactly: stars at the call and today, a live countdown while it's in play, and its latest Hit or Miss once graded. Results lists graded Calls only, with the full 7-day and 30-day numbers, and links to the Calls still in play. Every Call shows the time it was called, and every grade the time it was recorded, in UTC. Open Calls pages now pick up a new grade without a reload. Display only: no number, score, label, flag or Call changes.": "bfaf50680c",
+  "A grade's time is now the star reading it used": "624a00bf1b",
+  "The time under each Hit or Miss now reads Stars read, because it is the time of the hourly star reading the grade was measured from, not the moment the grade was written. The grade is written at an hourly run after its mark, so the two times can differ. Display only: no number, score, label, flag or Call changes.": "4bfa8bb4c5"
  }
 }
