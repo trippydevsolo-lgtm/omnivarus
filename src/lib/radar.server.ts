@@ -4,7 +4,7 @@ import { createClient } from "@supabase/supabase-js";
 import type { Database, Json } from "@/integrations/supabase/types";
 import { readmeExcerpt } from "./early";
 import { storedScore } from "./pq";
-import { guardFlags, isHidden, textHits, type GuardFlag } from "./guard";
+import { BARE_ROOT, guardFlags, isHidden, redirectPage, textHits, type GuardFlag } from "./guard";
 import { isPublicRepo } from "./visibility";
 import { ADULT_FILTER } from "./adult";
 import { SWEEP_TARGETS, sweepSector } from "./sectors";
@@ -339,6 +339,8 @@ export type RepoDetails = {
   owner: { type: string; since: string | null } | null;
   /** Malware-guard wording patterns found in the full README (ids only). */
   readmeHits?: string[];
+  /** True when a near-empty repo's top-level page is an off-site download redirect (see redirectPage). */
+  redirectPage?: boolean;
 };
 
 type GhCommit = {
@@ -380,7 +382,9 @@ async function fetchDetails(fullName: string, owner: string): Promise<RepoDetail
   const [languages, commits, tree, dotGithub, workflows, user, readme] = await Promise.all([
     gh<Record<string, number>>(`/repos/${fullName}/languages`),
     gh<GhCommit[]>(`/repos/${fullName}/commits?since=${since}&per_page=100`),
-    gh<{ tree: { path: string; type: string }[] }>(`/repos/${fullName}/git/trees/HEAD`),
+    gh<{ tree: { path: string; type: string; size?: number }[] }>(
+      `/repos/${fullName}/git/trees/HEAD`,
+    ),
     gh<GhEntry[]>(`/repos/${fullName}/contents/.github`),
     gh<GhEntry[]>(`/repos/${fullName}/contents/.github/workflows`),
     gh<{ type: string; created_at: string }>(`/users/${owner}`),
@@ -421,6 +425,7 @@ async function fetchDetails(fullName: string, owner: string): Promise<RepoDetail
       excerpt = null;
     }
   }
+  const pageText = await rootPageText(fullName, tree.tree);
   const ownPolicy =
     gitHubDir.includes("security.md") ||
     root.some((e) => e.path.toLowerCase() === "security.md") ||
@@ -447,7 +452,51 @@ async function fetchDetails(fullName: string, owner: string): Promise<RepoDetail
     ...(orgPolicy ? { securityPolicyOrg: true } : {}),
     owner: user ? { type: user.type, since: user.created_at } : null,
     readmeHits,
+    ...(redirectPage(pageText) ? { redirectPage: true } : {}),
   };
+}
+
+/** Largest page or script read for the redirect check, and how many are read at most. */
+const PAGE_MAX_BYTES = 100_000;
+const PAGE_MAX_FILES = 3;
+
+/**
+ * The text of a near-empty repo's top-level web page and scripts, for the redirect check. Only read when the top level
+ * holds an index.html and no folders, at most three files of up to 100 KB each. Null otherwise.
+ */
+async function rootPageText(
+  fullName: string,
+  tree: { path: string; type: string; size?: number }[],
+): Promise<string | null> {
+  if (tree.length === 0 || tree.length > BARE_ROOT) return null;
+  if (tree.some((e) => e.type === "tree")) return null;
+  if (!tree.some((e) => e.path.toLowerCase() === "index.html")) return null;
+  const pages = tree
+    .filter((e) => /\.(html?|m?js)$/i.test(e.path) && (e.size ?? 0) <= PAGE_MAX_BYTES)
+    .sort(
+      (a, b) =>
+        Number(b.path.toLowerCase() === "index.html") -
+        Number(a.path.toLowerCase() === "index.html"),
+    )
+    .slice(0, PAGE_MAX_FILES);
+  const files = await Promise.all(
+    pages.map((e) =>
+      gh<{ content?: string; encoding?: string }>(
+        `/repos/${fullName}/contents/${encodeURIComponent(e.path)}`,
+      ),
+    ),
+  );
+  const parts: string[] = [];
+  for (const f of files) {
+    if (f?.content && f.encoding === "base64") {
+      try {
+        parts.push(Buffer.from(f.content, "base64").toString("utf8").slice(0, PAGE_MAX_BYTES));
+      } catch {
+        // An unreadable file is skipped; the check then sees less, never more.
+      }
+    }
+  }
+  return parts.length > 0 ? parts.join("\n") : null;
 }
 
 /** The malware-guard checks for one repo, from what is on file about it. */
@@ -478,6 +527,7 @@ export function flagsFor(
     homepage: repo.homepage ?? null,
     fullName: repo.full_name ?? null,
     maliciousDeps,
+    redirectPage: details?.redirectPage,
   });
 }
 

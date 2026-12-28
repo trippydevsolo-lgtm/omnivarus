@@ -116,6 +116,38 @@ export function lureFlag(input: GuardInput): GuardFlag | null {
   };
 }
 
+// Redirect-page lure: a near-empty static page that sends visitors to another site.
+const REDIRECT =
+  /(?:window\.|document\.|top\.|self\.)?location(?:\.href)?\s*=(?!=)|location\.(?:replace|assign)\s*\(|http-equiv\s*=\s*["']?refresh/i;
+const OS_SNIFF =
+  /navigator\.(?:userAgent|platform|userAgentData|vendor)[\s\S]{0,400}\b(?:win|windows|mac|macos|darwin)\b/i;
+const DOWNLOAD_WORDS = /\b(?:download|installer|setup\.exe|preparing your)\b/i;
+const SAFE_HOSTS = /(^|\.)(github\.com|github\.io|githubusercontent\.com|w3\.org)$/i;
+
+/** Absolute web addresses in a page or script whose host is not GitHub's own. */
+export function offSiteHosts(text: string): string[] {
+  const hosts = new Set<string>();
+  for (const m of text.matchAll(/https?:\/\/([a-z0-9.-]+\.[a-z]{2,})/gi)) {
+    const host = (m[1] ?? "").toLowerCase();
+    if (host && !SAFE_HOSTS.test(host)) hosts.add(host);
+  }
+  return [...hosts];
+}
+
+/**
+ * True when the top-level page and scripts of a near-empty repo send the visitor to another site and either read
+ * the visitor's operating system or talk about a download. That is the shape of fake "preparing your download"
+ * pages that hand off to a malware site. A plain redirect with no download wording or OS check does not count.
+ */
+export function redirectPage(text: string | null | undefined): boolean {
+  if (!text) return false;
+  return (
+    REDIRECT.test(text) &&
+    offSiteHosts(text).length > 0 &&
+    (OS_SNIFF.test(text) || DOWNLOAD_WORDS.test(text))
+  );
+}
+
 /** True for flags the hourly text pass owns (the rest come from the dossier's deeper checks). */
 export const isListFlag = (id: string) => id.startsWith("text-");
 
@@ -167,6 +199,8 @@ export type GuardInput = {
   fullName?: string | null | undefined;
   /** Dependencies listed as malicious packages (OSV "MAL-" entries). */
   maliciousDeps?: number | null | undefined;
+  /** True when the dossier's file check found an off-site download redirect page (see redirectPage). */
+  redirectPage?: boolean | undefined;
 };
 
 /**
@@ -250,6 +284,23 @@ function rawFlags(input: GuardInput): GuardFlag[] {
           "File check: a near-empty repo with a pre-minified or obfuscated-looking script at the top level.",
         ),
       });
+    if (input.redirectPage) {
+      const fresh =
+        (input.ownerAgeDays != null && input.ownerAgeDays < NEW_ACCOUNT_DAYS) ||
+        (input.repoAgeDays != null && input.repoAgeDays < NEW_ACCOUNT_DAYS);
+      flags.push({
+        id: "root-redirect",
+        label: msg("A download page that sends visitors to another site"),
+        detail: fresh
+          ? msg(
+              "File check: a near-empty repo whose top-level page sends visitors to a site outside GitHub and reads their operating system or talks about a download, on an account or repo under 30 days old. Fake download pages that hand off to malware sites look like this.",
+            )
+          : msg(
+              "File check: a near-empty repo whose top-level page sends visitors to a site outside GitHub and reads their operating system or talks about a download. The account and repo are older than 30 days, so the repo stays listed and is marked for review.",
+            ),
+        ...(fresh ? {} : { level: "review" as const }),
+      });
+    }
   }
 
   if (
