@@ -342,6 +342,21 @@
     background: var(--hot);
     color: var(--background);
   }
+  /* v3 overlays (28 Dec 2026, part 2): menus, popovers, dialogs, the command palette and
+     floating bars use the card fill with a cut corner and a hairline. clip-path drops outer
+     shadows, so the edge is drawn inside. Sheets (bottom and side drawers) get the fill only. */
+  .overlay {
+    background: linear-gradient(180deg, var(--panel-top), var(--panel-bottom));
+    border: 0;
+    border-radius: 0;
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, var(--foreground) 16%, transparent),
+      inset 0 1px 0 color-mix(in oklab, white 9%, transparent);
+    clip-path: polygon(0 0, calc(100% - 0.625rem) 0, 100% 0.625rem, 100% 100%, 0 100%);
+  }
+  .sheet-panel {
+    background: linear-gradient(180deg, var(--panel-top), var(--panel-bottom));
+  }
   /* v3 form field (28 Dec 2026, part 2): a dark well with a small cut corner, a hairline at
      rest, a signal edge and underline on focus, and hot for invalid input. Works on inputs,
      selects and textareas, and on a wrapper (label or box) that holds a bare input. */

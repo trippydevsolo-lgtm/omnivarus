@@ -188,7 +188,7 @@ export function GroupMenus({
               align="start"
               sideOffset={8}
               collisionPadding={12}
-              className="w-[min(20rem,calc(100vw-1.5rem))] rounded-none border-border bg-background p-1.5"
+              className="w-[min(20rem,calc(100vw-1.5rem))] p-1.5"
             >
               {g.pages.map((p) => {
                 const current = isCurrent(p, pathname, tab);

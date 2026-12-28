@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-28",
+    title: msg("Header, menus and pop-ups match the cards"),
+    body: msg(
+      "The top bar buttons, the phone tab bar, menus, pop-ups, dialogs, the search palette, the help and More drawers, toasts, the cookie bar and the compare tray now use the same dark fill and cut corner as the cards. The open tab on the phone bar gets a green line on top. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-28",
     title: msg("One look for search boxes and forms"),
     body: msg(
       "Search boxes, filters, sort menus, page jumps and form fields on the Screener, Calls, Compare, Graph, Scanner, Badge maker, Docs, Changelog, Roadmap, Contact and community pages now share one style: a dark field with a small cut corner that lights up green while you type and red when something needs fixing. Display only: no number, score, label, flag or Call changes.",

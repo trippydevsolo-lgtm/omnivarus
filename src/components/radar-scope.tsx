@@ -251,7 +251,7 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
 
       <Dialog open={crowd.length > 0} onOpenChange={(o) => (o ? undefined : setHotspot(null))}>
         {crowd.length > 0 ? (
-          <DialogContent className="max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-md gap-0 overflow-y-auto rounded-none border-signal/60 bg-popover p-0 sm:rounded-none">
+          <DialogContent className="max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-md gap-0 overflow-y-auto p-0">
             <div className="p-5 pr-12">
               <DialogTitle className="font-display text-lg font-bold">
                 {tr("{length} repos in this hotspot", { length: crowd.length })}
@@ -334,7 +334,7 @@ function ContactDialog({
   return (
     <DialogContent
       className={cn(
-        "max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-lg gap-0 overflow-y-auto rounded-none border-signal/60 bg-popover p-0 sm:rounded-none",
+        "max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-lg gap-0 overflow-y-auto p-0",
         hot ? "glow-hot" : "glow-signal",
       )}
       onKeyDown={(e) => {

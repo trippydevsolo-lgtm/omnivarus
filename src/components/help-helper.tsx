@@ -30,7 +30,7 @@ export function HelpButton() {
       onClick={() => openHelp()}
       aria-keyshortcuts="Shift+/"
       aria-label={tr("Help: quick answers")}
-      className="label-mono inline-flex shrink-0 items-center gap-2 border border-border px-3 py-2 text-muted-foreground transition-colors hover:border-signal hover:text-signal"
+      className="btn-ghost btn-sm shrink-0 text-muted-foreground"
     >
       <CircleHelp className="size-3.5" aria-hidden="true" />
       <span className="hidden whitespace-nowrap sm:inline xl:hidden 2xl:inline">{tr("Help")}</span>
