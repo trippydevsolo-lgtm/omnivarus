@@ -315,7 +315,7 @@ export function OursTag({ owner, name }: { owner: string; name: string }) {
   if (!isOwnRepo(owner, name)) return null;
   return (
     <span
-      className="label-mono shrink-0 border border-border px-1.5 py-0.5 text-muted-foreground"
+      className="tag shrink-0 border-border text-muted-foreground"
       title={tr("This is Omnivarus's own repo")}
     >
       {tr("ours")}

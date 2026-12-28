@@ -34,7 +34,7 @@ export function HelpButton() {
     >
       <CircleHelp className="size-3.5" aria-hidden="true" />
       <span className="hidden whitespace-nowrap sm:inline xl:hidden 2xl:inline">{tr("Help")}</span>
-      <kbd className="hidden border border-border px-1 2xl:inline">?</kbd>
+      <kbd className="kbd hidden 2xl:inline-block">?</kbd>
     </button>
   );
 }
@@ -62,11 +62,7 @@ function Answer({
           className="flex w-full items-start gap-3 py-3 text-left font-bold text-foreground transition-colors hover:text-signal"
         >
           <span className="min-w-0 flex-1">
-            {r.kind === "term" ? (
-              <span className="label-mono mr-2 border border-border px-1 text-muted-foreground">
-                {tr("Term")}
-              </span>
-            ) : null}
+            {r.kind === "term" ? <span className="kbd label-mono mr-2">{tr("Term")}</span> : null}
             {tr(r.title)}
           </span>
           <ChevronDown

@@ -230,7 +230,7 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
                   rank <= 5 ? "blip-pulse size-3" : rank <= 15 ? "size-2" : "size-1.5 opacity-70",
                 )}
               />
-              <span className="pointer-events-none absolute left-1/2 top-full hidden -translate-x-1/2 whitespace-nowrap border border-border bg-popover px-2 py-1 font-mono text-xs text-popover-foreground group-hover:block group-focus-visible:block">
+              <span className="pointer-events-none absolute left-1/2 top-full hidden -translate-x-1/2 whitespace-nowrap overlay px-2 py-1 font-mono text-xs text-popover-foreground group-hover:block group-focus-visible:block">
                 #{rank} {repo.full_name} · {formatMomentum(repo) ?? tr("warming up")}
               </span>
             </button>

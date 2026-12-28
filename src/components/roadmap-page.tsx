@@ -77,16 +77,7 @@ const REQUEST_LABEL: Record<string, string> = {
 };
 
 function Chip({ kind, children }: { kind: string; children: string }) {
-  return (
-    <span
-      className={cn(
-        "label-mono inline-flex shrink-0 items-center border px-2 py-0.5",
-        STATUS_STYLE[kind],
-      )}
-    >
-      {children}
-    </span>
-  );
+  return <span className={cn("tag shrink-0", STATUS_STYLE[kind])}>{children}</span>;
 }
 
 /** Upvote toggle. Totals only; signed-out visitors are sent to sign in. */

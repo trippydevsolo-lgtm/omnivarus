@@ -129,10 +129,7 @@ function FitBlock({
                   </a>
                   <ul className="mt-1 flex flex-wrap gap-1.5 pl-6">
                     {r.evidence.map((e, i) => (
-                      <li
-                        key={i}
-                        className="border border-border px-2 py-0.5 text-xs text-muted-foreground"
-                      >
+                      <li key={i} className="tag border-border text-muted-foreground">
                         {tr(e.text, e.vars)}
                       </li>
                     ))}
@@ -238,7 +235,7 @@ function SectorCoverageBlock({
             </Link>
             <span
               className={cn(
-                "label-mono border px-2 py-0.5",
+                "tag",
                 c.level === "deep" && "border-signal text-signal",
                 c.level === "standard" && "border-border text-foreground",
                 c.level === "basic" && "border-warn text-warn",
