@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-28",
+    title: msg("Filled cards everywhere else"),
+    body: msg(
+      "The Scanner, Graph, Q-Day pages, Badge maker, profile, community votes, the dossier preview on Home and the score breakdown now use the same filled card with a cut corner as the rest of the site, and their small headings are grey. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-28",
     title: msg("Movers, Builders and Sectors get filled cards"),
     body: msg(
       "The Movers list, the Sectors table and chart, each sector's top list, the Builders podium and lists, and builder pages now sit inside the same filled card with a cut corner. Rows inside stay plain, and the small headings are grey. Display only: no number, score, label, flag or Call changes.",

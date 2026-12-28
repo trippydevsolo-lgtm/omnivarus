@@ -550,11 +550,7 @@ export function GraphView({ data }: { data: GraphData }) {
               </p>
             </div>
 
-            <aside
-              className="border border-border p-4"
-              aria-live="polite"
-              aria-label={tr("Selected node")}
-            >
+            <aside className="panel p-4" aria-live="polite" aria-label={tr("Selected node")}>
               {pickedBuilder ? (
                 <div>
                   <p className="label-mono text-muted-foreground">{tr("Builder")}</p>
@@ -667,11 +663,11 @@ export function GraphView({ data }: { data: GraphData }) {
                   {tr("No shared builders found yet. More appear as more repos are read.")}
                 </StateBox>
               ) : (
-                <ul className="border border-border">
+                <ul className="panel">
                   {(allShared ? listShared : listShared.slice(0, TOP)).map((s) => (
                     <li
                       key={s.repo.id}
-                      className="row-tap border-b border-border p-3 last:border-b-0 hover:bg-surface/60"
+                      className="row-tap border-b border-border p-3 last:border-b-0 hover:bg-foreground/5"
                     >
                       <Link
                         to="/repo/$owner/$name"
@@ -705,7 +701,7 @@ export function GraphView({ data }: { data: GraphData }) {
               title={tr("Builders and where they commit")}
               note={tr("The same connections as a list, for phones and screen readers.")}
             >
-              <ul className="border border-border">
+              <ul className="panel">
                 {(allBuilders ? listBuilders : listBuilders.slice(0, TOP)).map((b) => (
                   <li key={b.login} className="border-b border-border p-3 last:border-b-0">
                     <Link

@@ -102,7 +102,7 @@ function Profile() {
         ) : (
           <>
             {user ? (
-              <div className="mt-8 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 border border-border bg-surface p-5">
+              <div className="mt-8 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 panel p-5">
                 {account?.avatar ? (
                   <img
                     src={account.avatar}
@@ -140,7 +140,7 @@ function Profile() {
                 </div>
               </div>
             ) : (
-              <div className="mt-8 border border-dashed border-border p-6">
+              <div className="panel mt-8 p-6">
                 <p className="text-sm text-muted-foreground">
                   <Rich
                     text={msg(

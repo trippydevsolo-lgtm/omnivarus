@@ -106,13 +106,13 @@ export function EarlyPanel({
       <p className="label-mono mt-5 text-muted-foreground">
         {view.state !== "ready" ? tr("Evidence so far") : tr("What the score is made of")}
       </p>
-      <ul className="mt-2 divide-y divide-border border border-border">
+      <ul className="panel mt-2 divide-y divide-border">
         {PARTS.map((p) => {
           const v = parts ? parts[p.key] : null;
           return (
             <li
               key={p.key}
-              className="grid grid-cols-[minmax(0,1fr)_5rem_4.5rem] items-center gap-3 bg-background px-4 py-2.5 sm:grid-cols-[minmax(0,1fr)_8rem_4.5rem]"
+              className="grid grid-cols-[minmax(0,1fr)_5rem_4.5rem] items-center gap-3 px-4 py-2.5 sm:grid-cols-[minmax(0,1fr)_8rem_4.5rem]"
             >
               <span className="min-w-0 text-sm">
                 {tr(p.label)} <span className="label-mono text-muted-foreground">· {p.weight}</span>

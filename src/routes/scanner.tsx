@@ -298,7 +298,7 @@ function ScannerPage() {
               />
             </>
           ) : (
-            <div className="border border-border bg-surface p-6 sm:p-10">
+            <div className="panel p-6 sm:p-10">
               <ShieldCheck className="size-10 text-signal" aria-hidden="true" />
               <h2 className="mt-4 break-words font-display text-2xl font-bold">
                 {target.owner}/{target.name}
@@ -334,10 +334,10 @@ function ScannerPage() {
           )}
         </div>
       ) : (
-        <ul className="mt-12 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="panel mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {CHECKS.map(([title, text], i) => (
-            <li key={title} className="border-b border-r border-border bg-background p-6">
-              <p className="label-mono text-signal">{String(i + 1).padStart(2, "0")}</p>
+            <li key={title} className="p-6 shadow-[-1px_-1px_0_0_var(--border)]">
+              <p className="label-mono text-muted-foreground">{String(i + 1).padStart(2, "0")}</p>
               <h2 className="mt-2 font-display text-lg font-bold">{tr(title)}</h2>
               <p className="mt-2 text-sm text-muted-foreground">{tr(text)}</p>
             </li>
@@ -357,9 +357,9 @@ function ScannerPage() {
         {recent.length === 0 ? (
           <StateBox className="mt-4">{tr("No reports yet. Yours could be the first.")}</StateBox>
         ) : (
-          <ul className="mt-4 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="panel mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             {recent.map((r) => (
-              <li key={r.full_name} className="border-b border-r border-border bg-background">
+              <li key={r.full_name} className="shadow-[-1px_-1px_0_0_var(--border)]">
                 <Link
                   to="/scanner"
                   search={{ repo: r.full_name }}

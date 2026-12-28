@@ -81,9 +81,9 @@ export function HeroDossier({
           </p>
         ) : null}
 
-        <dl className="mt-4 grid grid-cols-2 border-l border-t border-border sm:grid-cols-3">
+        <dl className="panel mt-4 grid grid-cols-2 sm:grid-cols-3">
           {facts.map(([label, value]) => (
-            <div key={label} className="min-w-0 border-b border-r border-border px-3 py-2.5">
+            <div key={label} className="min-w-0 px-3 py-2.5 shadow-[-1px_-1px_0_0_var(--border)]">
               <dt className="label-mono text-muted-foreground">{label}</dt>
               <dd className="mt-1 break-words text-base sm:text-lg">{value}</dd>
             </div>

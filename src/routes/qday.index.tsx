@@ -211,10 +211,10 @@ function QDayClock() {
         </div>
 
         <div className="mt-14">
-          <h2 className="label-mono text-signal">{tr("// The two standards to know")}</h2>
-          <div className="mt-4 grid grid-cols-1 border-l border-t border-border md:grid-cols-2">
+          <h2 className="label-mono text-muted-foreground">{tr("// The two standards to know")}</h2>
+          <div className="panel mt-4 grid grid-cols-1 md:grid-cols-2">
             {STANDARDS.map((s) => (
-              <div key={s.name} className="border-b border-r border-border bg-surface p-6">
+              <div key={s.name} className="p-6 shadow-[-1px_-1px_0_0_var(--border)]">
                 <p className="font-display text-3xl font-bold text-signal">{s.name}</p>
                 <p className="label-mono mt-1 text-muted-foreground">
                   {tr("{fips} · formerly {was}", { fips: s.fips, was: s.was })}
@@ -238,8 +238,8 @@ function QDayClock() {
         </div>
 
         <div className="mt-14">
-          <h2 className="label-mono text-signal">{tr("// What to do about it")}</h2>
-          <ol className="mt-4 grid grid-cols-1 border-l border-t border-border md:grid-cols-3">
+          <h2 className="label-mono text-muted-foreground">{tr("// What to do about it")}</h2>
+          <ol className="panel mt-4 grid grid-cols-1 md:grid-cols-3">
             {[
               [
                 "01",
@@ -257,7 +257,7 @@ function QDayClock() {
                 "Upgrade to libraries that already ship ML-KEM and ML-DSA, hybrid first where offered.",
               ],
             ].map(([n, title, text]) => (
-              <li key={n} className="border-b border-r border-border p-6">
+              <li key={n} className="p-6 shadow-[-1px_-1px_0_0_var(--border)]">
                 <p className="font-display text-4xl font-black text-outline">{n}</p>
                 <p className="mt-3 font-display text-lg font-bold">{title}</p>
                 <p className="mt-2 text-sm text-muted-foreground">{text}</p>
