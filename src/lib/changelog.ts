@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-28",
+    title: msg("Loading blocks match the cards"),
+    body: msg(
+      "While a page loads, the placeholders now take the shape of the cards that are coming: a filled number grid and card rows, with a slow light sweep instead of a blink. They stay still if you asked for less motion. The offline message is now a card with a yellow edge. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-28",
     title: msg("No frames inside cards"),
     body: msg(
       "Boxes inside cards (safety checks, the quantum report, builder cards, dossier lists and more) no longer draw their own outline. They use a soft fill with hairlines between rows, so cards never stack frame inside frame. Display only: no number, score, label, flag or Call changes.",
