@@ -149,7 +149,7 @@ export function ReportRepo({
   const failed = send.error?.message;
   return (
     <form
-      className="w-full max-w-xl basis-full border border-border bg-surface p-4"
+      className="panel w-full max-w-xl basis-full p-4"
       onSubmit={(e) => {
         e.preventDefault();
         if (reason.trim().length >= MIN_REASON) send.mutate();
@@ -215,7 +215,7 @@ export function ReportRepo({
         <button
           type="submit"
           disabled={send.isPending}
-          className="label-mono bg-signal px-3 py-1.5 font-bold text-primary-foreground disabled:opacity-60"
+          className="btn-solid btn-sm disabled:opacity-60"
         >
           {tr("Send report")}
         </button>

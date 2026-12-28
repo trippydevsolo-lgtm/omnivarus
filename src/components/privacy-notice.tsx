@@ -35,7 +35,7 @@ export function PrivacyNotice() {
   return (
     <section
       aria-label={t("notice.label")}
-      className="fixed bottom-[calc(4.25rem+env(safe-area-inset-bottom))] left-2 right-2 z-40 border border-signal/60 bg-background/95 px-3 py-2.5 shadow-lg backdrop-blur-md md:bottom-6 md:left-6 md:right-auto md:max-w-md md:p-4"
+      className="fixed bottom-[calc(4.25rem+env(safe-area-inset-bottom))] left-2 right-2 z-40 overlay px-3 py-2.5 backdrop-blur-md md:bottom-6 md:left-6 md:right-auto md:max-w-md md:p-4"
     >
       <div className="flex items-center gap-3 md:block">
         <p className="min-w-0 flex-1 text-xs md:text-sm">
@@ -49,11 +49,7 @@ export function PrivacyNotice() {
           <span className="hidden md:inline">{t("notice.long")}</span>
         </p>
         <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 md:mt-3">
-          <button
-            type="button"
-            onClick={close}
-            className="label-mono min-h-10 bg-signal px-4 py-2 text-primary-foreground hover:opacity-90"
-          >
+          <button type="button" onClick={close} className="btn-solid btn-sm min-h-10">
             {t("notice.ok")}
           </button>
           <Link

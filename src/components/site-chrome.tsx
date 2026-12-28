@@ -174,10 +174,7 @@ function AccountControl() {
   const queryClient = useQueryClient();
   if (!user) {
     return (
-      <Link
-        to="/auth"
-        className="label-mono shrink-0 whitespace-nowrap border border-signal px-2 py-2 text-signal transition-colors hover:bg-signal hover:text-primary-foreground min-[24rem]:px-3"
-      >
+      <Link to="/auth" className="btn-line btn-sm shrink-0 whitespace-nowrap px-2 min-[24rem]:px-3">
         {t("account.signIn")}
       </Link>
     );
@@ -188,7 +185,7 @@ function AccountControl() {
         to="/profile"
         aria-label={t("account.profile")}
         title={user.email ?? t("account.profile")}
-        className="inline-flex min-h-9 min-w-9 shrink-0 items-center justify-center border border-border text-muted-foreground transition-colors hover:border-signal hover:text-signal"
+        className="btn-ghost btn-sm min-w-9 shrink-0 p-0 text-muted-foreground"
       >
         <UserRound className="size-4" aria-hidden="true" />
       </Link>
@@ -203,7 +200,7 @@ function AccountControl() {
             await supabase.auth.signOut();
           })();
         }}
-        className="label-mono inline-flex shrink-0 items-center gap-2 border border-border px-3 py-2 text-muted-foreground transition-colors hover:border-hot hover:text-hot"
+        className="btn-ghost btn-sm shrink-0 text-muted-foreground hover:text-hot hover:shadow-[inset_0_-2px_0_var(--hot)]"
       >
         <LogOut className="size-3.5" />
         <span className="hidden sm:inline">{t("account.signOut")}</span>
@@ -233,7 +230,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={openPalette}
-            className="label-mono inline-flex shrink-0 items-center gap-2 border border-border px-3 py-2 text-muted-foreground transition-colors hover:border-signal hover:text-signal"
+            className="btn-ghost btn-sm shrink-0 text-muted-foreground"
           >
             <Search className="size-3.5" />
             <span className="hidden whitespace-nowrap sm:inline">
@@ -289,7 +286,7 @@ export function MobileTabBar() {
           key={tb.to}
           to={tb.to}
           activeOptions={{ exact: tb.to === "/" }}
-          activeProps={{ className: "text-signal" }}
+          activeProps={{ className: "text-signal shadow-[inset_0_2px_0_var(--signal)]" }}
           inactiveProps={{ className: "text-foreground/80" }}
           className={tab}
         >
@@ -309,7 +306,7 @@ export function MobileTabBar() {
         </SheetTrigger>
         <SheetContent
           side="bottom"
-          className="max-h-[85dvh] overflow-y-auto border-border bg-background pb-[calc(1.5rem+env(safe-area-inset-bottom))]"
+          className="max-h-[85dvh] overflow-y-auto border-border pb-[calc(1.5rem+env(safe-area-inset-bottom))]"
         >
           <SheetHeader>
             <SheetTitle className="font-display uppercase">{t("nav.allPages")}</SheetTitle>
@@ -503,7 +500,7 @@ export function SiteFooter() {
                   target="_blank"
                   rel="me noopener noreferrer"
                   aria-label={s.aria}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-md border border-border px-3 text-sm text-muted-foreground transition-colors hover:border-signal hover:text-foreground motion-reduce:transition-none md:min-h-9"
+                  className="btn-ghost btn-sm min-h-11 text-muted-foreground md:min-h-9"
                 >
                   <svg viewBox="0 0 24 24" className="size-4 fill-current" aria-hidden="true">
                     <path d={s.icon} />

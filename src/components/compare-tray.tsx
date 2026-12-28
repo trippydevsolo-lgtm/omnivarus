@@ -62,7 +62,7 @@ export function CompareTray() {
   return (
     <aside
       aria-label={tr("Compare tray")}
-      className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] left-4 z-30 max-w-[calc(100vw-5.5rem)] border border-signal/60 bg-background/95 p-1.5 shadow-lg backdrop-blur-md md:bottom-6 md:left-6 md:max-w-[calc(100vw-7rem)]"
+      className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] left-4 z-30 max-w-[calc(100vw-5.5rem)] overlay p-1.5 backdrop-blur-md md:bottom-6 md:left-6 md:max-w-[calc(100vw-7rem)]"
     >
       <div className="flex flex-nowrap items-center gap-1.5">
         <span className="label-mono shrink-0 whitespace-nowrap px-1 text-signal">

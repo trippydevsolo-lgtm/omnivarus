@@ -73,10 +73,7 @@ export function AdultConfirm({
   return (
     // Closing goes through the two buttons (or Escape), so Yes never reads as No.
     <AlertDialog open={open}>
-      <AlertDialogContent
-        className="rounded-none border-border bg-background"
-        onEscapeKeyDown={onNo}
-      >
+      <AlertDialogContent onEscapeKeyDown={onNo}>
         <AlertDialogHeader>
           <AlertDialogTitle className="font-display uppercase">
             {tr("Are you 18 or older?")}
