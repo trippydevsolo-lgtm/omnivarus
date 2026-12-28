@@ -251,7 +251,7 @@ export function Receipt({
                     { d: day(due) },
                   )
                 : left > 1
-                  ? tr("So far, not a grade. Graded on {d}, in {n} days.", { d: day(due), n: left })
+                  ? tr("So far, not a grade. Graded on {d}.", { d: day(due) })
                   : left === 1
                     ? tr("So far, not a grade. Graded tomorrow, {d}.", { d: day(due) })
                     : due > Date.now()
