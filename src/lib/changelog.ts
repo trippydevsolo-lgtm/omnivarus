@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-28",
+    title: msg("Call receipts, Movers and Sectors use the full desktop width"),
+    body: msg(
+      "On wide screens the Call receipt pages, Weekly movers and Sectors were narrower than the rest of the site, leaving empty space at the sides. They now line up with the header like every other page: a Call receipt shows its share links and navigation beside the receipt, Weekly movers lists two columns of repos, and the Sectors heat grid shows five sectors a row. Layout only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-28",
     title: msg("Growth phase on every dossier star chart"),
     body: msg(
       "Under each dossier's star chart, one line now names the growth phase its measured daily gains show: Spike, Second wind, Cooling or Steady, with the numbers behind it. It uses full UTC days of stored readings only, shows no phase and says why when there are too few days or too few stars, and the thresholds are in Docs under Snapshots. It is display-only: no score, Early Signal, Call, Breakout or flag changes.",

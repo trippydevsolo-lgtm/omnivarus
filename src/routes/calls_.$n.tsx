@@ -77,7 +77,7 @@ function CallPage() {
   };
   const xText = `Omnivarus called ${c.full_name} on ${day(c.called_at)} with an Early Signal of ${c.score}. Graded 7 and 30 days later, hit or miss.`;
   return (
-    <div className="mx-auto max-w-3xl px-6 py-12">
+    <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
       <PageHeader
         crumbs={
           <Breadcrumbs>
@@ -93,75 +93,83 @@ function CallPage() {
           { threshold: CALL_THRESHOLD },
         )}
       />
-      <ol className="mt-8">
-        <Receipt c={c} n={num} standalone />
-      </ol>
-      <div className="mt-6 flex flex-wrap items-center gap-3">
-        <button
-          type="button"
-          onClick={copy}
-          className="label-mono inline-flex min-h-11 items-center gap-2 border border-signal px-4 text-signal hover:bg-signal/10"
-        >
-          {copied ? (
-            <Check className="size-4" aria-hidden="true" />
-          ) : (
-            <Copy className="size-4" aria-hidden="true" />
-          )}
-          {copied ? tr("Link copied") : tr("Copy link")}
-        </button>
-        <a
-          href={`https://x.com/intent/post?text=${encodeURIComponent(xText)}&url=${encodeURIComponent(url)}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="label-mono inline-flex min-h-11 items-center border border-border px-4 hover:border-signal hover:text-signal"
-        >
-          {tr("Post on X")}
-        </a>
-        <Link
-          to="/repo/$owner/$name"
-          params={{ owner: c.full_name.split("/")[0] ?? "", name: c.full_name.split("/")[1] ?? "" }}
-          className="label-mono inline-flex min-h-11 items-center border border-border px-4 hover:border-signal hover:text-signal"
-        >
-          {tr("Open the dossier")}
-        </Link>
+      {/* Desktop: receipt on the left at reading width, share and navigation beside it. */}
+      <div className="mt-8 lg:grid lg:grid-cols-[minmax(0,44rem)_minmax(0,1fr)] lg:items-start lg:gap-10">
+        <ol>
+          <Receipt c={c} n={num} standalone />
+        </ol>
+        <div className="lg:sticky lg:top-24">
+          <div className="mt-6 flex flex-wrap items-center gap-3 lg:mt-0">
+            <button
+              type="button"
+              onClick={copy}
+              className="label-mono inline-flex min-h-11 items-center gap-2 border border-signal px-4 text-signal hover:bg-signal/10"
+            >
+              {copied ? (
+                <Check className="size-4" aria-hidden="true" />
+              ) : (
+                <Copy className="size-4" aria-hidden="true" />
+              )}
+              {copied ? tr("Link copied") : tr("Copy link")}
+            </button>
+            <a
+              href={`https://x.com/intent/post?text=${encodeURIComponent(xText)}&url=${encodeURIComponent(url)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="label-mono inline-flex min-h-11 items-center border border-border px-4 hover:border-signal hover:text-signal"
+            >
+              {tr("Post on X")}
+            </a>
+            <Link
+              to="/repo/$owner/$name"
+              params={{
+                owner: c.full_name.split("/")[0] ?? "",
+                name: c.full_name.split("/")[1] ?? "",
+              }}
+              className="label-mono inline-flex min-h-11 items-center border border-border px-4 hover:border-signal hover:text-signal"
+            >
+              {tr("Open the dossier")}
+            </Link>
+          </div>
+          <nav
+            className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6"
+            aria-label={tr("Other calls")}
+          >
+            {num > 1 ? (
+              <Link
+                to="/calls/$n"
+                params={{ n: String(num - 1) }}
+                className="label-mono inline-flex min-h-6 items-center hover:text-signal"
+              >
+                ← {tr("Call #{n}", { n: num - 1 })}
+              </Link>
+            ) : (
+              <span />
+            )}
+            <Link
+              to="/calls"
+              className="label-mono inline-flex min-h-6 items-center text-muted-foreground hover:text-signal"
+            >
+              {tr("All calls ({n})", { n: numFmt(data.total) })}
+            </Link>
+            {num < data.total ? (
+              <Link
+                to="/calls/$n"
+                params={{ n: String(num + 1) }}
+                className="label-mono inline-flex min-h-6 items-center hover:text-signal"
+              >
+                {tr("Call #{n}", { n: num + 1 })} →
+              </Link>
+            ) : (
+              <span />
+            )}
+          </nav>
+          <p className="mt-6 text-xs text-muted-foreground">
+            {tr("A call is a dated signal, not advice or a forecast.")}{" "}
+            <DocsLink to="called-it">{tr("What a call does and doesn't prove")}</DocsLink>
+          </p>
+        </div>
       </div>
-      <nav
-        className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6"
-        aria-label={tr("Other calls")}
-      >
-        {num > 1 ? (
-          <Link
-            to="/calls/$n"
-            params={{ n: String(num - 1) }}
-            className="label-mono inline-flex min-h-6 items-center hover:text-signal"
-          >
-            ← {tr("Call #{n}", { n: num - 1 })}
-          </Link>
-        ) : (
-          <span />
-        )}
-        <Link
-          to="/calls"
-          className="label-mono inline-flex min-h-6 items-center text-muted-foreground hover:text-signal"
-        >
-          {tr("All calls ({n})", { n: numFmt(data.total) })}
-        </Link>
-        {num < data.total ? (
-          <Link
-            to="/calls/$n"
-            params={{ n: String(num + 1) }}
-            className="label-mono inline-flex min-h-6 items-center hover:text-signal"
-          >
-            {tr("Call #{n}", { n: num + 1 })} →
-          </Link>
-        ) : (
-          <span />
-        )}
-      </nav>
-      <p className="mt-6 text-xs text-muted-foreground">
-        {tr("A call is a dated signal, not advice or a forecast.")}{" "}
-        <DocsLink to="called-it">{tr("What a call does and doesn't prove")}</DocsLink>
-      </p>
     </div>
   );
 }
