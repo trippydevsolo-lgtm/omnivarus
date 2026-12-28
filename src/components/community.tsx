@@ -161,7 +161,7 @@ export function Discussion({ room, title, intro }: { room: string; title: string
           </div>
         </form>
       ) : (
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border border-dashed border-border p-4 text-sm text-muted-foreground">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 panel p-4 text-sm text-muted-foreground">
           <span>{tr("Reading is open to everyone. Sign in to join the conversation.")}</span>
           <Link to="/auth" className="btn-line">
             {tr("Sign in to post")}
@@ -322,12 +322,12 @@ export function CommunitySignals({ fullName }: { fullName: string }) {
   return (
     <section>
       <SectionLabel>{tr("Community signals · last 7 days")}</SectionLabel>
-      <ul className="mt-4 grid grid-cols-2 border-l border-t border-border sm:grid-cols-5">
+      <ul className="panel mt-4 grid grid-cols-2 sm:grid-cols-5">
         {KINDS.map(([kind, label]) => {
           const votes = counts?.find((c) => c.kind === kind)?.votes ?? 0;
           const on = mine?.includes(kind) ?? false;
           return (
-            <li key={kind} className="border-b border-r border-border bg-background">
+            <li key={kind} className="shadow-[-1px_-1px_0_0_var(--border)]">
               <button
                 type="button"
                 disabled={!user || toggle.isPending}
@@ -340,7 +340,7 @@ export function CommunitySignals({ fullName }: { fullName: string }) {
                       : tr("Vote {label}", { label })
                     : tr("Sign in to vote")
                 }
-                className={`block h-full w-full p-4 text-left transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:hover:bg-background ${on ? "bg-signal/10 text-signal shadow-[inset_0_-2px_0_var(--color-signal)]" : ""}`}
+                className={`block h-full w-full p-4 text-left transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:hover:bg-transparent ${on ? "bg-signal/10 text-signal shadow-[inset_0_-2px_0_var(--color-signal)]" : ""}`}
               >
                 <span className="num block text-2xl">{votes}</span>
                 <span className="label-mono text-muted-foreground">{label}</span>

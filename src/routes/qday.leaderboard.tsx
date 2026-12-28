@@ -78,7 +78,7 @@ const tone = (score: number | null) =>
 function Groups({ rows }: { rows: { key: string; scored: number; average: number | null }[] }) {
   const tr = useT();
   return (
-    <ul className="border border-border">
+    <ul className="panel">
       {rows.map((g) => (
         <li
           key={g.key}
@@ -277,7 +277,7 @@ function Leaderboard() {
       {/* Phone: cards */}
       <ol className="mt-4 grid grid-cols-1 gap-3 md:hidden">
         {shown.map((r) => (
-          <li key={r.repo} className="row-tap border border-border p-4 hover:border-signal/60">
+          <li key={r.repo} className="panel row-tap p-4">
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
               <Link
                 to="/scanner"

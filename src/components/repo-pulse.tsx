@@ -162,7 +162,7 @@ function VoteMenu({ fullName, counts }: { fullName: string; counts: PublicCounts
 
   return (
     <div>
-      <p className="label-mono text-signal">{tr("Community signals · last 7 days")}</p>
+      <p className="label-mono text-muted-foreground">{tr("Community signals · last 7 days")}</p>
       <p className="mt-1 truncate font-mono text-xs text-muted-foreground">{fullName}</p>
       <ul className="mt-3 grid gap-1.5">
         {SIGNAL_KINDS.map(([kind, label]) => {
