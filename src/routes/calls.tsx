@@ -391,7 +391,10 @@ function TopCalls({ calls }: { calls: CallRow[] }) {
           return (
             <li
               key={c.id}
-              className="row-tap relative grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 border border-border bg-background p-4 md:grid-cols-[auto_minmax(0,1.4fr)_minmax(0,1fr)_auto]"
+              className={cn(
+                "panel row-tap grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 p-4 md:grid-cols-[auto_minmax(0,1.4fr)_minmax(0,1fr)_auto]",
+                graded && outcome === "hit" && "panel-hit",
+              )}
             >
               <span className="num w-8 text-2xl text-muted-foreground">
                 {String(i + 1).padStart(2, "0")}
@@ -442,7 +445,7 @@ function TopCalls({ calls }: { calls: CallRow[] }) {
               <span className="col-span-2 justify-self-start md:col-span-1 md:justify-self-end">
                 {graded ? (
                   <span
-                    className={cn("tag", outcome === "hit" ? "text-signal" : "text-foreground")}
+                    className={cn("tag", outcome === "hit" ? "text-signal" : "text-destructive")}
                   >
                     {outcome === "hit" ? tr("7-day hit") : tr("7-day miss")}
                   </span>

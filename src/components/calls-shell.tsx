@@ -136,7 +136,7 @@ export function CallsShell({
       </div>
 
       {tab === "calls" ? (
-        <TileGrid className="mt-10 grid-cols-2 md:grid-cols-4">
+        <TileGrid boxed className="mt-10 grid-cols-2 md:grid-cols-4">
           <Tile
             label={tr("Calls made")}
             info="call"
@@ -216,7 +216,7 @@ export function CallsShell({
                   data-open-tab={id === tab ? "" : undefined}
                   className={
                     id === tab
-                      ? "label-mono inline-flex min-h-11 items-center bg-signal px-3 text-primary-foreground md:min-h-9"
+                      ? "label-mono inline-flex min-h-11 items-center px-3 text-foreground shadow-[inset_0_-2px_0_var(--signal)] md:min-h-9"
                       : "label-mono inline-flex min-h-11 items-center px-3 text-muted-foreground hover:text-signal md:min-h-9"
                   }
                 >
@@ -255,10 +255,7 @@ export function CallsNextCard({
 }) {
   return (
     <li>
-      <Link
-        to={to}
-        className="group flex h-full min-h-32 flex-col border border-border bg-background p-5 hover:border-signal/60"
-      >
+      <Link to={to} className="panel row-tap group flex h-full min-h-32 flex-col p-5">
         <span className="label-mono text-signal">// {label}</span>
         <span className="mt-2 font-display text-xl font-bold uppercase group-hover:text-signal">
           {title}&nbsp;→

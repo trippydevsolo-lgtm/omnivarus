@@ -58,7 +58,7 @@ export function Outcome({
     return (
       <span className="inline-flex flex-wrap items-center justify-end gap-2">
         <span className="text-foreground">{tr("Repo gone")}</span>
-        <span className="tag border-foreground text-foreground">{tr("Miss")}</span>
+        <span className="tag border-destructive text-destructive">{tr("Miss")}</span>
       </span>
     );
   }
@@ -84,7 +84,7 @@ export function Outcome({
       <span
         className={cn(
           "tag",
-          result === "hit" ? "border-signal text-signal" : "border-foreground text-foreground",
+          result === "hit" ? "border-signal text-signal" : "border-destructive text-destructive",
         )}
       >
         {result === "hit" ? tr("Hit") : tr("Miss")}
@@ -165,7 +165,13 @@ export function Receipt({
   const left = daysUntil(due, Date.now());
   const [owner = "", name = ""] = c.full_name.split("/");
   return (
-    <li className="row-tap flex flex-col border border-border bg-background p-5 hover:border-signal/60">
+    <li
+      className={cn(
+        "panel row-tap flex flex-col p-5",
+        callOutcome(c.stars_at_call, c.stars_7d, HIT_7D, c.checked_7d_at ?? null) === "hit" &&
+          "panel-hit",
+      )}
+    >
       <div className="flex items-center justify-between gap-3">
         <p className="label-mono text-muted-foreground">
           {standalone ? (

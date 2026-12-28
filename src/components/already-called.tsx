@@ -44,7 +44,7 @@ export function CalledRow({ c, n, now }: { c: CallRow; n: number; now: number })
   const p30 = latest === 7 ? callProgress(c.stars_at_call, c.stars_now, HIT_30D) : null;
   const pct30 = p30 ? Math.round(p30.toTarget * 100) : 0;
   return (
-    <li className="grid grid-cols-1 gap-4 border border-border bg-background p-4 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.2fr)_auto] md:items-center">
+    <li className="panel grid grid-cols-1 gap-4 p-4 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.2fr)_auto] md:items-center">
       <div className="min-w-0">
         <p className="label-mono text-muted-foreground">
           <Link
@@ -100,7 +100,7 @@ export function CalledRow({ c, n, now }: { c: CallRow; n: number; now: number })
                   "tag",
                   grade === "hit"
                     ? "border-signal text-signal"
-                    : "border-foreground text-foreground",
+                    : "border-destructive text-destructive",
                 )}
               >
                 {grade === "hit" ? tr("Hit") : tr("Miss")}
