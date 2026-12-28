@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-28",
+    title: msg("Live countdown to a Call's grade"),
+    body: msg(
+      "In the last 48 hours before a Call is graded, its due date now shows a live countdown on the Calls board, each receipt, Already called and the home page. At zero it says the Call is graded at the next hourly reading, because the hourly job writes the grade from the stored reading, not the countdown. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-28",
     title: msg("Call receipts, Movers and Sectors use the full desktop width"),
     body: msg(
       "On wide screens the Call receipt pages, Weekly movers and Sectors were narrower than the rest of the site, leaving empty space at the sides. They now line up with the header like every other page: a Call receipt shows its share links and navigation beside the receipt, Weekly movers lists two columns of repos, and the Sectors heat grid shows five sectors a row. Layout only: no number, score, label, flag or Call changes.",

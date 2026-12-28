@@ -6,6 +6,8 @@ import { Link } from "@tanstack/react-router";
 import { HIT_30D, HIT_7D, callOutcome, callProgress } from "@/lib/early";
 import { cn } from "@/lib/utils";
 
+import { GradeCountdown } from "@/components/grade-countdown";
+
 import { useT, useNum } from "@/i18n";
 
 export const DAY = 86_400_000;
@@ -49,9 +51,13 @@ export function Outcome({
     );
   }
   if (result === "pending" || later === null) {
+    const due = new Date(calledAt).getTime() + afterDays * DAY;
     return (
-      <span className="label-mono text-muted-foreground">
-        {tr("Due")} {day(new Date(calledAt).getTime() + afterDays * DAY)}
+      <span className="inline-flex flex-col items-end gap-1 text-right">
+        <span className="label-mono text-muted-foreground">
+          {tr("Due")} {day(due)}
+        </span>
+        <GradeCountdown due={due} />
       </span>
     );
   }
