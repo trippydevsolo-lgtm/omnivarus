@@ -117,7 +117,7 @@ export function EarlyPanel({
               <span className="min-w-0 text-sm">
                 {tr(p.label)} <span className="label-mono text-muted-foreground">· {p.weight}</span>
               </span>
-              <span className="h-2 bg-muted" aria-hidden="true">
+              <span className="track h-2" aria-hidden="true">
                 {v !== null ? (
                   <span
                     className="block h-full bg-signal"

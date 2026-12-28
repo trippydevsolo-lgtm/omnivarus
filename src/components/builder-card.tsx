@@ -83,7 +83,7 @@ export function BuilderCard({
             aria-valuemax={100}
             aria-valuenow={share}
             aria-valuetext={tr("{share}% of the top-10% mark for combined momentum", { share })}
-            className="mt-1 h-1.5 w-full bg-surface"
+            className="track mt-1 h-1.5 w-full"
           >
             <div
               className="h-full bg-signal motion-safe:transition-[width]"

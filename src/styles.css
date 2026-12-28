@@ -478,6 +478,10 @@
       inset 2px 0 0 var(--warn),
       inset 0 1px 0 color-mix(in oklab, white 7%, transparent);
   }
+  /* Empty part of a bar or progress meter: one quiet fill everywhere, no outline. */
+  .track {
+    background: color-mix(in oklab, var(--foreground) 8%, transparent);
+  }
   /* Loading placeholder: a small-notched grey block with a slow light sweep; still when the
    * visitor asks for less motion. */
   .skel {

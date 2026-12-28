@@ -154,7 +154,7 @@ function SectorPage() {
           <section>
             <SectionLabel>{tr("Signal mix")}</SectionLabel>
             <div
-              className="mt-4 flex h-4 overflow-hidden border border-border"
+              className="track mt-4 flex h-4 overflow-hidden"
               role="img"
               aria-label={`${b.breakouts} breakout, ${b.climbing} climbing, ${steady} steady`}
             >

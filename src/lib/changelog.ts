@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-28",
+    title: msg("Charts and bars in the new look"),
+    body: msg(
+      "The star chart on a dossier now sits in a soft filled box with no frame, with its range buttons as a filled switch and the floating reading as a cut-corner card. The Compare chart gets faint dotted grid lines so growth is easier to read. Every bar and progress meter now uses the same quiet grey track. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-28",
     title: msg("Loading blocks match the cards"),
     body: msg(
       "While a page loads, the placeholders now take the shape of the cards that are coming: a filled number grid and card rows, with a slow light sweep instead of a blink. They stay still if you asked for less motion. The offline message is now a card with a yellow edge. Display only: no number, score, label, flag or Call changes.",
