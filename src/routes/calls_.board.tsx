@@ -46,7 +46,7 @@ export const Route = createFileRoute("/calls_/board")({
     // The board page is returned with the loader data (not only prefetched) so the browser's
     // first render has the same rows as the server HTML and hydration matches.
     const [calls, board] = await Promise.all([
-      context.queryClient.ensureQueryData(callsQuery),
+      context.queryClient.ensureQueryData({ ...callsQuery, revalidateIfStale: true }),
       context.queryClient.ensureQueryData(callBoardQuery(deps)).catch(() => null),
     ]);
     return { calls, board, deps };

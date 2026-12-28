@@ -47,7 +47,8 @@ export const Route = createFileRoute("/calls")({
       throw redirect({ to: "/calls/board", search: { page, sector, q, view }, statusCode: 301 });
     if (fp) throw redirect({ to: "/calls/finds", search: { page: fp }, statusCode: 301 });
   },
-  loader: ({ context }) => context.queryClient.ensureQueryData(callsQuery),
+  loader: ({ context }) =>
+    context.queryClient.ensureQueryData({ ...callsQuery, revalidateIfStale: true }),
   head: () => ({
     meta: [
       { title: "Called it — Omnivarus's public track record" },

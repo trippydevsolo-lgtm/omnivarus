@@ -61,13 +61,13 @@ describe("call results", () => {
     expect(resultRow(graded7(1200, null), 1).since).toBe("gone");
   });
 
-  it("numbers calls oldest first and filters by the latest grade", () => {
+  it("numbers calls oldest first and lists graded calls only, filtered by the latest grade", () => {
     const rows = resultRows([call({ id: 3 }), graded7(1050, 1060), graded7(1200, 1200)]);
     expect(rows.map((r) => r.n)).toEqual([3, 2, 1]);
     expect(showRows(rows, "hits").map((r) => r.n)).toEqual([1]);
     expect(showRows(rows, "misses").map((r) => r.n)).toEqual([2]);
-    expect(showRows(rows, "waiting").map((r) => r.n)).toEqual([3]);
-    expect(showRows(rows, "all")).toHaveLength(3);
+    // Call #3 has no grade yet: it lives on Already called, not on the scorecard.
+    expect(showRows(rows, "all").map((r) => r.n)).toEqual([2, 1]);
   });
 
   it("sorts by gain with no-reading calls last", () => {

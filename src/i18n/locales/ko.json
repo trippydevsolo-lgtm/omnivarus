@@ -3727,5 +3727,14 @@
   "Results pages": "결과 페이지",
   "Every grade, and how each Call did since": "모든 판정과, 그 이후 각 Call의 흐름",
   "Results: every grade side by side, and how each Call did since": "결과: 모든 판정을 나란히, 그리고 그 이후 각 Call의 흐름",
-  "A new Results tab under Called it lists every Call with its stars at the call, its 7-day and 30-day grades and its stars today, with the 7-day and 30-day hit rates on top. Since the grade shows whether a hit is still above its target or a miss got there later. It is a separate label: a grade never changes once written. Filter by hits, misses or not graded yet, and sort by the biggest gain. Built from the stored Calls data only: no number, score, label, flag or Call changes.": "Called it 아래 새 결과 탭은 각 Call의 Call 시점 스타 수, 7일·30일 판정, 오늘의 스타 수를 보여 주고, 맨 위에 7일·30일 적중률을 표시합니다. '판정 이후'는 적중이 아직 목표 이상인지, 빗나감이 나중에 목표에 도달했는지 보여 줍니다. 별도의 라벨이며 판정은 한 번 기록되면 바뀌지 않습니다. 적중, 빗나감, 아직 판정 전으로 거르고 상승폭 순으로 정렬할 수 있습니다. 저장된 Calls 데이터로만 만들었으며 숫자, 점수, 라벨, 플래그, Call은 바뀌지 않습니다."
+  "A new Results tab under Called it lists every Call with its stars at the call, its 7-day and 30-day grades and its stars today, with the 7-day and 30-day hit rates on top. Since the grade shows whether a hit is still above its target or a miss got there later. It is a separate label: a grade never changes once written. Filter by hits, misses or not graded yet, and sort by the biggest gain. Built from the stored Calls data only: no number, score, label, flag or Call changes.": "Called it 아래 새 결과 탭은 각 Call의 Call 시점 스타 수, 7일·30일 판정, 오늘의 스타 수를 보여 주고, 맨 위에 7일·30일 적중률을 표시합니다. '판정 이후'는 적중이 아직 목표 이상인지, 빗나감이 나중에 목표에 도달했는지 보여 줍니다. 별도의 라벨이며 판정은 한 번 기록되면 바뀌지 않습니다. 적중, 빗나감, 아직 판정 전으로 거르고 상승폭 순으로 정렬할 수 있습니다. 저장된 Calls 데이터로만 만들었으며 숫자, 점수, 라벨, 플래그, Call은 바뀌지 않습니다.",
+  "Graded {when}": "판정 {when}",
+  "{pct}% toward +{need}%": "+{need}%까지 {pct}%",
+  "Final grades, hit rates and how each Call has done since:": "최종 판정, 적중률, 그 이후 각 Call의 흐름:",
+  "Still in play": "진행 중",
+  "{n} still in play, with their live countdowns, on": "진행 중인 {n}개는 실시간 카운트다운과 함께 여기에:",
+  "No Call is graded yet. The first 7-day grade is due {date}; until then every Call is on": "아직 판정된 Call이 없습니다. 첫 7일 판정은 {date}에 예정되어 있으며, 그때까지 모든 Call은 여기에:",
+  "No Call is graded yet. Until the first grade, every Call is on": "아직 판정된 Call이 없습니다. 첫 판정 전까지 모든 Call은 여기에:",
+  "Already called is the live log, Results the scorecard": "'이미 Call됨'은 실시간 기록, 결과는 성적표로",
+  "Already called now shows each Call compactly: stars at the call and today, a live countdown while it's in play, and its latest Hit or Miss once graded. Results lists graded Calls only, with the full 7-day and 30-day numbers, and links to the Calls still in play. Every Call shows the time it was called, and every grade the time it was recorded, in UTC. Open Calls pages now pick up a new grade without a reload. Display only: no number, score, label, flag or Call changes.": "'이미 Call됨'은 이제 각 Call을 간단히 보여 줍니다: Call 시점과 오늘의 스타 수, 진행 중일 때는 실시간 카운트다운, 판정 후에는 최신 적중 또는 빗나감. 결과에는 판정된 Call만 7일·30일 전체 수치와 함께 표시하고, 아직 진행 중인 Call로 연결합니다. 모든 Call에는 콜한 시각을, 모든 판정에는 기록된 시각을 UTC로 표시합니다. 열려 있는 Calls 페이지도 새로고침 없이 새 판정을 반영합니다. 표시만 바뀌며 숫자, 점수, 라벨, 플래그, Call은 바뀌지 않습니다."
 }

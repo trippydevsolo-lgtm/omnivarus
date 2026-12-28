@@ -7,7 +7,7 @@ import { ArrowRight } from "lucide-react";
 import { useId, useMemo } from "react";
 import { z } from "zod";
 
-import { Outcome, day, growth, type CallRow } from "@/components/call-receipt";
+import { DAY, Outcome, dayTime, growth, type CallRow } from "@/components/call-receipt";
 import { CallsShell } from "@/components/calls-shell";
 import { StateBox, Tile, TileGrid } from "@/components/kit";
 import { Pager } from "@/components/pager";
@@ -50,7 +50,6 @@ const SHOW_LABELS: Record<ResultShow, string> = {
   all: msg("All"),
   hits: msg("Hits"),
   misses: msg("Misses"),
-  waiting: msg("Not graded yet"),
 };
 
 const SINCE_LABELS: Record<SinceGrade, string> = {
@@ -63,7 +62,8 @@ const SINCE_LABELS: Record<SinceGrade, string> = {
 
 export const Route = createFileRoute("/calls_/results")({
   validateSearch: searchSchema,
-  loader: ({ context }) => context.queryClient.ensureQueryData(callsQuery),
+  loader: ({ context }) =>
+    context.queryClient.ensureQueryData({ ...callsQuery, revalidateIfStale: true }),
   head: () => ({
     meta: [
       { title: "Results — Called it — Omnivarus" },
@@ -120,6 +120,20 @@ function ResultsPage() {
           : tr("{n} calls graded: too few to judge yet", { n: graded })
         : tr("Of {n} checked calls", { n: graded });
   const hitsGraded = sum.since.holding + sum.since.slipped;
+  const graded = all.filter((r) => r.latest !== null).length;
+  // The first 7-day grade still to come, for the empty state.
+  const firstDue = all
+    .filter((r) => r.g7 === "pending")
+    .map((r) => new Date(r.c.called_at).getTime() + 7 * DAY)
+    .sort((a, b) => a - b)[0];
+  const toCalled = (
+    <Link
+      to="/calls/called"
+      className="underline decoration-border underline-offset-4 hover:text-signal"
+    >
+      {tr("Already called")}
+    </Link>
+  );
 
   return (
     <CallsShell data={data} tab="results">
@@ -162,14 +176,33 @@ function ResultsPage() {
             hint={hitsGraded === 0 ? tr("No graded hits yet") : tr("Since the grade")}
           />
           <Tile
-            label={tr("Not graded yet")}
+            label={tr("Still in play")}
             value={num(sum.waiting)}
             hint={calls.length === 1 ? tr("1 call") : tr("{n} calls", { n: num(calls.length) })}
           />
         </TileGrid>
 
+        {sum.waiting > 0 && graded > 0 ? (
+          <p className="mt-6 text-sm text-muted-foreground" data-testid="in-play-link">
+            {tr("{n} still in play, with their live countdowns, on", { n: num(sum.waiting) })}{" "}
+            {toCalled}
+          </p>
+        ) : null}
+
         {calls.length === 0 ? (
           <StateBox className="mt-8">{tr("No calls yet. The first one shows here.")}</StateBox>
+        ) : graded === 0 ? (
+          <StateBox className="mt-8">
+            {firstDue !== undefined
+              ? tr(
+                  "No Call is graded yet. The first 7-day grade is due {date}; until then every Call is on",
+                  {
+                    date: dayTime(firstDue),
+                  },
+                )
+              : tr("No Call is graded yet. Until the first grade, every Call is on")}{" "}
+            {toCalled}
+          </StateBox>
         ) : (
           <>
             <div
@@ -285,7 +318,7 @@ function ResultItem({ r }: { r: ResultRow<CallRow> }) {
     >
       <div className="min-w-0">
         <p className="label-mono text-muted-foreground">
-          {tr("Call #{n}", { n })} · {day(c.called_at)}
+          {tr("Call #{n}", { n })} · {dayTime(c.called_at)}
         </p>
         <Link
           to="/repo/$owner/$name"
@@ -308,6 +341,7 @@ function ResultItem({ r }: { r: ResultRow<CallRow> }) {
               at={c.stars_at_call}
               later={c.stars_7d}
               checkedAt={c.checked_7d_at ?? null}
+              stamp
               needed={HIT_7D}
               calledAt={c.called_at}
               afterDays={7}
@@ -321,6 +355,7 @@ function ResultItem({ r }: { r: ResultRow<CallRow> }) {
               at={c.stars_at_call}
               later={c.stars_30d}
               checkedAt={c.checked_30d_at ?? null}
+              stamp
               needed={HIT_30D}
               calledAt={c.called_at}
               afterDays={30}

@@ -4,7 +4,8 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
-import { DAY, Outcome, daysUntil, day, growth, type CallRow } from "@/components/call-receipt";
+import { DAY, dayTime, day, growth, type CallRow } from "@/components/call-receipt";
+import { GradeCountdown } from "@/components/grade-countdown";
 import { HIT_30D, HIT_7D, NO_REPEAT_DAYS, callOutcome, callProgress } from "@/lib/early";
 import { coolingDown } from "@/lib/called-list";
 import { cn } from "@/lib/utils";
@@ -23,10 +24,13 @@ export function CalledRow({ c, n, now }: { c: CallRow; n: number; now: number })
   const num = useNum();
   const [owner = "", name = ""] = c.full_name.split("/");
   const calledAt = new Date(c.called_at).getTime();
-  const graded7 =
-    callOutcome(c.stars_at_call, c.stars_7d, HIT_7D, c.checked_7d_at ?? null) !== "pending";
-  const progress = graded7 ? null : callProgress(c.stars_at_call, c.stars_now, HIT_7D);
-  const left = daysUntil(calledAt + 7 * DAY, now);
+  const g7 = callOutcome(c.stars_at_call, c.stars_7d, HIT_7D, c.checked_7d_at ?? null);
+  const g30 = callOutcome(c.stars_at_call, c.stars_30d, HIT_30D, c.checked_30d_at ?? null);
+  // Latest grade only: the full 7- and 30-day numbers live on Results and the receipt.
+  const latest = g30 !== "pending" ? 30 : g7 !== "pending" ? 7 : null;
+  const grade = latest === 30 ? g30 : g7;
+  const gradedAt = latest === 30 ? c.checked_30d_at : c.checked_7d_at;
+  const progress = latest === null ? callProgress(c.stars_at_call, c.stars_now, HIT_7D) : null;
   const pct = progress ? Math.round(progress.toTarget * 100) : 0;
   return (
     <li className="grid grid-cols-1 gap-4 border border-border bg-background p-4 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.2fr)_auto] md:items-center">
@@ -39,7 +43,7 @@ export function CalledRow({ c, n, now }: { c: CallRow; n: number; now: number })
           >
             {tr("Call #{n}", { n })}
           </Link>{" "}
-          · {day(c.called_at)}
+          · {dayTime(c.called_at)}
           {coolingDown(c, now) ? (
             <>
               {" · "}
@@ -77,7 +81,33 @@ export function CalledRow({ c, n, now }: { c: CallRow; n: number; now: number })
             </span>
           ) : null}
         </p>
-        {progress ? (
+        {latest !== null ? (
+          <div className="mt-2 flex flex-col gap-1" data-testid="called-status">
+            <span className="flex flex-wrap items-center gap-2">
+              <span
+                className={cn(
+                  "tag",
+                  grade === "hit"
+                    ? "border-signal text-signal"
+                    : "border-foreground text-foreground",
+                )}
+              >
+                {grade === "hit" ? tr("Hit") : tr("Miss")}
+              </span>
+              <span className="label-mono text-muted-foreground">
+                {latest === 30 ? tr("30 days later") : tr("7 days later")}
+              </span>
+            </span>
+            {gradedAt ? (
+              <span className="label-mono text-muted-foreground">
+                {tr("Graded {when}", { when: dayTime(gradedAt) })}
+              </span>
+            ) : null}
+            {latest === 7 ? (
+              <GradeCountdown due={calledAt + 30 * DAY} start={calledAt + 7 * DAY} />
+            ) : null}
+          </div>
+        ) : progress ? (
           <>
             <span
               className="mt-2 block h-1.5 bg-border/60"
@@ -93,49 +123,12 @@ export function CalledRow({ c, n, now }: { c: CallRow; n: number; now: number })
               />
             </span>
             <p className="mt-1.5 text-xs text-muted-foreground">
-              {left > 1
-                ? tr("{pct}% toward +{need}% · graded in {n} days", {
-                    pct,
-                    need: HIT_7D * 100,
-                    n: left,
-                  })
-                : left === 1
-                  ? tr("{pct}% toward +{need}% · graded tomorrow", { pct, need: HIT_7D * 100 })
-                  : calledAt + 7 * DAY > now
-                    ? tr("{pct}% toward +{need}% · graded later today", { pct, need: HIT_7D * 100 })
-                    : tr("{pct}% toward +{need}% · graded at the next reading", {
-                        pct,
-                        need: HIT_7D * 100,
-                      })}
+              {tr("{pct}% toward +{need}%", { pct, need: HIT_7D * 100 })}
             </p>
+            <GradeCountdown due={calledAt + 7 * DAY} />
           </>
         ) : (
-          <dl className="mt-2 grid gap-1.5">
-            <div className="flex items-center justify-between gap-3">
-              <dt className="label-mono text-muted-foreground">{tr("7 days later")}</dt>
-              <dd>
-                <Outcome
-                  at={c.stars_at_call}
-                  later={c.stars_7d}
-                  needed={HIT_7D}
-                  calledAt={c.called_at}
-                  afterDays={7}
-                />
-              </dd>
-            </div>
-            <div className="flex items-center justify-between gap-3">
-              <dt className="label-mono text-muted-foreground">{tr("30 days later")}</dt>
-              <dd>
-                <Outcome
-                  at={c.stars_at_call}
-                  later={c.stars_30d}
-                  needed={HIT_30D}
-                  calledAt={c.called_at}
-                  afterDays={30}
-                />
-              </dd>
-            </div>
-          </dl>
+          <GradeCountdown due={calledAt + 7 * DAY} />
         )}
       </div>
       <Link

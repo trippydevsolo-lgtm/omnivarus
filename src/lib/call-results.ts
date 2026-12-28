@@ -74,15 +74,18 @@ export function resultRow<C extends ResultCall>(c: C, n: number): ResultRow<C> {
 export const resultRows = <C extends ResultCall>(calls: C[]) =>
   calls.map((c, i) => resultRow(c, calls.length - i));
 
-export const RESULT_SHOWS = ["all", "hits", "misses", "waiting"] as const;
+export const RESULT_SHOWS = ["all", "hits", "misses"] as const;
 export type ResultShow = (typeof RESULT_SHOWS)[number];
 
-/** Filter by the latest grade: hits, misses, or calls with no grade yet. */
+/**
+ * Results is the scorecard, so it lists graded Calls only ("all" = every graded Call); Calls still
+ * in play live on Already called. Filter by the latest grade.
+ */
 export function showRows<C extends ResultCall>(rows: ResultRow<C>[], show: ResultShow) {
-  if (show === "all") return rows;
   return rows.filter((r) => {
-    const g = r.latest === 30 ? r.g30 : r.latest === 7 ? r.g7 : "pending";
-    return show === "hits" ? g === "hit" : show === "misses" ? g === "miss" : g === "pending";
+    if (r.latest === null) return false;
+    const g = r.latest === 30 ? r.g30 : r.g7;
+    return show === "all" ? true : show === "hits" ? g === "hit" : g === "miss";
   });
 }
 

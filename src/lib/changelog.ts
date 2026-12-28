@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-28",
+    title: msg("Already called is the live log, Results the scorecard"),
+    body: msg(
+      "Already called now shows each Call compactly: stars at the call and today, a live countdown while it's in play, and its latest Hit or Miss once graded. Results lists graded Calls only, with the full 7-day and 30-day numbers, and links to the Calls still in play. Every Call shows the time it was called, and every grade the time it was recorded, in UTC. Open Calls pages now pick up a new grade without a reload. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-28",
     title: msg("Results: every grade side by side, and how each Call did since"),
     body: msg(
       "A new Results tab under Called it lists every Call with its stars at the call, its 7-day and 30-day grades and its stars today, with the 7-day and 30-day hit rates on top. Since the grade shows whether a hit is still above its target or a miss got there later. It is a separate label: a grade never changes once written. Filter by hits, misses or not graded yet, and sort by the biggest gain. Built from the stored Calls data only: no number, score, label, flag or Call changes.",

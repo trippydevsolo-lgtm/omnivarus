@@ -15,6 +15,11 @@ export type CalledLike = {
 };
 
 export const CALLED_SORTS = ["newest", "oldest", "progress", "due", "gain", "pct"] as const;
+/**
+ * Sorts on the Already called page, a live log. The gain sorts belong to Results, the scorecard;
+ * an old ?sort=gain link falls back to Newest.
+ */
+export const CALLED_PAGE_SORTS = ["newest", "oldest", "due", "progress"] as const;
 export type CalledSort = (typeof CALLED_SORTS)[number];
 export const CALLED_PAGE_SIZE = 25;
 

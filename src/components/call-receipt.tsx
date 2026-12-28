@@ -24,6 +24,15 @@ export const growth = (from: number, to: number) => {
 };
 
 /** One outcome cell: the star count later with Hit or Miss, or the date the reading is due. */
+/** Date and time in UTC, e.g. "21 Dec 2026, 11:41 UTC": when a Call or a grade was recorded. */
+export const dayTime = (iso: string | number) =>
+  `${day(iso)}, ${new Date(iso).toLocaleTimeString("en-GB", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    timeZone: "UTC",
+  })} UTC`;
+
 export function Outcome({
   at,
   later,
@@ -31,6 +40,7 @@ export function Outcome({
   calledAt,
   afterDays,
   checkedAt = null,
+  stamp = false,
 }: {
   at: number;
   later: number | null;
@@ -38,6 +48,8 @@ export function Outcome({
   calledAt: string;
   afterDays: number;
   checkedAt?: string | null;
+  /** Show when the grade was recorded under it (needs checkedAt). */
+  stamp?: boolean;
 }) {
   const tr = useT();
   const num = useNum();
@@ -64,7 +76,7 @@ export function Outcome({
       </span>
     );
   }
-  return (
+  const graded = (
     <span className="inline-flex flex-wrap items-center justify-end gap-2">
       <span className="font-mono tabular-nums">
         {num(later)} <span className="text-muted-foreground">({growth(at, later)})</span>
@@ -76,6 +88,15 @@ export function Outcome({
         )}
       >
         {result === "hit" ? tr("Hit") : tr("Miss")}
+      </span>
+    </span>
+  );
+  if (!stamp || !checkedAt) return graded;
+  return (
+    <span className="inline-flex flex-col items-end gap-1 text-right">
+      {graded}
+      <span className="label-mono text-muted-foreground" data-testid="graded-at">
+        {tr("Graded {when}", { when: dayTime(checkedAt) })}
       </span>
     </span>
   );
@@ -142,7 +163,7 @@ export function Receipt({
               {tr("Call #{n}", { n })}
             </Link>
           )}{" "}
-          · {day(c.called_at)}
+          · {dayTime(c.called_at)}
         </p>
         <span className="tag border-signal text-signal">
           {tr("Early {score}", { score: c.score })}
@@ -220,6 +241,7 @@ export function Receipt({
               at={c.stars_at_call}
               later={c.stars_7d}
               checkedAt={c.checked_7d_at ?? null}
+              stamp
               needed={HIT_7D}
               calledAt={c.called_at}
               afterDays={7}
@@ -233,6 +255,7 @@ export function Receipt({
               at={c.stars_at_call}
               later={c.stars_30d}
               checkedAt={c.checked_30d_at ?? null}
+              stamp
               needed={HIT_30D}
               calledAt={c.called_at}
               afterDays={30}

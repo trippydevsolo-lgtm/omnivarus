@@ -27,7 +27,7 @@ export const Route = createFileRoute("/calls_/finds")({
   // and the browser's first render matches it. A failed read falls back to loading in the browser.
   loader: async ({ context, deps }) => {
     const [calls, finds] = await Promise.all([
-      context.queryClient.ensureQueryData(callsQuery),
+      context.queryClient.ensureQueryData({ ...callsQuery, revalidateIfStale: true }),
       context.queryClient
         .ensureQueryData(sweepFindsQuery(deps.page, deps.oldest))
         .catch(() => null),
