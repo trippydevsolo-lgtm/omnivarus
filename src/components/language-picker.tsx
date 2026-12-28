@@ -34,11 +34,11 @@ export function LanguagePicker() {
         {t("lang.label")}
       </label>
       <Languages
-        className="pointer-events-none absolute start-2.5 size-3.5 text-muted-foreground"
+        className="pointer-events-none absolute start-2.5 z-10 size-3.5 text-muted-foreground"
         aria-hidden="true"
       />
       <span
-        className="label-mono pointer-events-none absolute start-7 text-muted-foreground max-[20rem]:hidden"
+        className="label-mono pointer-events-none absolute start-7 z-10 text-muted-foreground max-[20rem]:hidden"
         aria-hidden="true"
       >
         {locale.toUpperCase()}

@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-28",
+    title: msg("Language picker and Call board search show their icons again"),
+    body: msg(
+      "The language picker at the top looked empty: the new field style covered its globe and language code (such as EN). The search icon in the Call board's search box was hidden the same way. Both show again. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-28",
     title: msg("Less green in headings"),
     body: msg(
       "Small headings above sections and panels (such as Builder, Called it, Next in line and the footer groups) are now grey, with only the // in green. Green stays for links, actions, live states and what actually means something. Display only: no number, score, label, flag or Call changes.",
