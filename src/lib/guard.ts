@@ -11,6 +11,21 @@ export const isHidden = (flags: GuardFlag[]) => flags.some((f) => f.level !== "r
 
 /** Star gain in a day that counts as a spike for the activity check. */
 export const SPIKE_GAIN_24H = 50;
+/**
+ * Average stars a day since a brand-new repo was made that count like a one-day spike for the lure check.
+ * Lure networks buy their stars in one burst, so a repo read a few days later shows a small day gain but a
+ * star total its age can't explain. Regression: 90 of one network's repos (446-472 stars at 6 days old,
+ * +32 a day at most when read) stayed listed in Dec 2026 while 93 siblings read on the burst day were hidden.
+ */
+export const LURE_AVG_GAIN = 50;
+/** Whole stars a day since the repo was made (a repo under a day old counts as one day). Null when unknown. */
+export function starPace(
+  stars: number | null | undefined,
+  repoAgeDays: number | null | undefined,
+): number | null {
+  if (stars == null || repoAgeDays == null) return null;
+  return Math.floor(stars / Math.max(1, repoAgeDays));
+}
 /** An owner account younger than this is "brand new". */
 export const NEW_ACCOUNT_DAYS = 30;
 /** At most this many commits in 90 days counts as "no real commits". */
@@ -85,33 +100,55 @@ export function ownPagesHomepage(
 }
 
 /**
- * Fresh-account lure: a brand-new account and a brand-new repo, a star spike, only a few filler commits, and a homepage
- * on the owner's own GitHub Pages site. This is the shape of fake "free download" repos for paid desktop software, which
- * avoid the wording checks and keep their files in subfolders. Returns null when something it needs was not read.
+ * Fresh-account lure: a brand-new account and a brand-new repo, a star spike (in the last day, or on average since the
+ * repo was made), only a few filler commits, and a homepage on the owner's own GitHub Pages site. This is the shape of
+ * fake "free download" repos for paid desktop software, which avoid the wording checks and keep their files in
+ * subfolders. Returns null when something it needs was not read.
  */
 export function lureFlag(input: GuardInput): GuardFlag | null {
-  if (
-    input.ownerAgeDays == null ||
-    input.repoAgeDays == null ||
-    input.commits90d == null ||
-    input.gain24h == null
-  )
+  if (input.ownerAgeDays == null || input.repoAgeDays == null || input.commits90d == null)
     return null;
+  const pace = starPace(input.stars, input.repoAgeDays);
+  if (input.gain24h == null && pace == null) return null;
+  const dayJump = input.gain24h != null && input.gain24h >= SPIKE_GAIN_24H;
+  const fastPace = pace != null && pace >= LURE_AVG_GAIN;
   const hit =
-    input.gain24h >= SPIKE_GAIN_24H &&
+    (dayJump || fastPace) &&
     input.ownerAgeDays < NEW_ACCOUNT_DAYS &&
     input.repoAgeDays < NEW_ACCOUNT_DAYS &&
     input.commits90d <= LURE_MAX_COMMITS &&
     ownPagesHomepage(input.homepage, input.fullName);
   if (!hit) return null;
+  const label = msg("Brand-new account sending visitors to its own download page");
+  if (dayJump)
+    return {
+      id: "activity-lure",
+      label,
+      detail: interpolate(
+        msg(
+          "Activity check: an owner account and repo under {newAccountDays} days old, +{gain24h} stars in a day, {commits90d} commits, and a homepage on the owner's own GitHub Pages site. Fake free-download repos for paid software look like this.",
+        ),
+        {
+          gain24h: input.gain24h ?? 0,
+          newAccountDays: NEW_ACCOUNT_DAYS,
+          commits90d: input.commits90d,
+        },
+      ),
+    };
   return {
     id: "activity-lure",
-    label: msg("Brand-new account sending visitors to its own download page"),
+    label,
     detail: interpolate(
       msg(
-        "Activity check: an owner account and repo under {newAccountDays} days old, +{gain24h} stars in a day, {commits90d} commits, and a homepage on the owner's own GitHub Pages site. Fake free-download repos for paid software look like this.",
+        "Activity check: an owner account and repo under {newAccountDays} days old, {stars} stars in {repoAgeDays} days (about {pace} a day), {commits90d} commits, and a homepage on the owner's own GitHub Pages site. Fake free-download repos for paid software look like this.",
       ),
-      { gain24h: input.gain24h, newAccountDays: NEW_ACCOUNT_DAYS, commits90d: input.commits90d },
+      {
+        newAccountDays: NEW_ACCOUNT_DAYS,
+        stars: input.stars ?? 0,
+        repoAgeDays: Math.max(1, input.repoAgeDays),
+        pace: pace ?? 0,
+        commits90d: input.commits90d,
+      },
     ),
   };
 }
@@ -188,6 +225,8 @@ export type GuardInput = {
   root?: { path: string; type: "file" | "dir" }[] | undefined;
   /** Stars gained in the last measured day; null when not measured. */
   gain24h?: number | null | undefined;
+  /** Current star count; with repoAgeDays it gives the average pace since the repo was made. */
+  stars?: number | null | undefined;
   ownerAgeDays?: number | null | undefined;
   /** Commits in the last 90 days; null when not read. */
   commits90d?: number | null | undefined;
