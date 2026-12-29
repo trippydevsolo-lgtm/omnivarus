@@ -778,7 +778,7 @@ function Compare() {
                     className="avatar size-9 shrink-0"
                   />
                 ) : null}
-                <span className="min-w-0 break-words font-display text-base font-bold">
+                <span className="min-w-0 break-words font-sans text-base font-bold">
                   {repo.full_name}
                 </span>
               </Link>

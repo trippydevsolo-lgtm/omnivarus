@@ -74,11 +74,11 @@ export function CalledRow({ c, n, now }: { c: CallRow; n: number; now: number })
       <dl className="grid grid-cols-2 gap-3 text-sm">
         <div>
           <dt className="label-mono text-muted-foreground">{tr("Score at call")}</dt>
-          <dd className="num mt-1 text-xl text-foreground">{c.score}</dd>
+          <dd className="num-display mt-1 text-xl text-foreground">{c.score}</dd>
         </div>
         <div>
           <dt className="label-mono text-muted-foreground">{tr("Score now")}</dt>
-          <dd className="num mt-1 text-xl">{c.score_now ?? "—"}</dd>
+          <dd className="num-display mt-1 text-xl">{c.score_now ?? "—"}</dd>
         </div>
       </dl>
       <div className="min-w-0 text-sm">

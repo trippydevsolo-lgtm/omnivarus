@@ -65,8 +65,8 @@ function QdayCard({ row, rank, now }: { row: QdayTopRow; rank: number; now: numb
       </h3>
 
       <p className="mt-4">
-        <span className="num text-6xl font-black text-signal">{row.score ?? "—"}</span>
-        <span className="num text-lg text-muted-foreground">/100</span>
+        <span className="num-display text-6xl font-black text-signal">{row.score ?? "—"}</span>
+        <span className="num-display text-lg text-muted-foreground">/100</span>
       </p>
       <p className="label-mono mt-1 text-foreground">{pqGrade(row.score)}</p>
 

@@ -66,7 +66,7 @@ export function EarlyPanel({
         >
           <p
             className={cn(
-              "num text-5xl leading-none min-[360px]:text-6xl",
+              "num-display text-5xl leading-none min-[360px]:text-6xl",
               view.band === "Strong" ? "text-signal" : "text-foreground",
             )}
           >

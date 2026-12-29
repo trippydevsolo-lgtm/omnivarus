@@ -159,7 +159,7 @@ export function CommunityPage({ tab }: { tab: CommunityTab }) {
           [tr("Sector rooms · plus one per repo"), num(SECTOR_NAMES.length)],
         ].map(([label, value]) => (
           <div key={label} className="bg-background p-4">
-            <p className="num text-2xl text-foreground">{value}</p>
+            <p className="num-display text-2xl text-foreground">{value}</p>
             <p className="label-mono mt-1 text-muted-foreground">{label}</p>
           </div>
         ))}

@@ -163,7 +163,7 @@ function ItemCard({
       )}
     >
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
-        <h4 className="min-w-0 font-display text-base font-bold leading-snug">{tr(item.title)}</h4>
+        <h4 className="min-w-0 font-sans text-base font-bold leading-snug">{tr(item.title)}</h4>
         <VoteButton target={`item:${item.id}`} totals={totals} label={item.title} />
       </div>
       <p className="text-sm text-muted-foreground">{tr(item.text)}</p>
@@ -552,7 +552,7 @@ function RequestRow({ r, totals, own }: { r: Request; totals: Totals; own?: bool
       )}
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          <h3 className="min-w-0 break-words font-display text-base font-bold">{r.title}</h3>
+          <h3 className="min-w-0 break-words font-sans text-base font-bold">{r.title}</h3>
           <Chip kind={r.status}>{REQUEST_LABEL[r.status] ?? r.status}</Chip>
           {r.mine && !own ? (
             <span className="label-mono text-muted-foreground">{tr("Yours")}</span>
@@ -966,7 +966,7 @@ function AdminRow({
   return (
     <li className="border-b border-border py-4">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-        <h3 className="min-w-0 break-words font-display text-base font-bold">{r.title}</h3>
+        <h3 className="min-w-0 break-words font-sans text-base font-bold">{r.title}</h3>
         <Chip kind={r.status}>{REQUEST_LABEL[r.status] ?? r.status}</Chip>
         {r.auto ? (
           <span className="label-mono text-muted-foreground">{tr("Automatic")}</span>

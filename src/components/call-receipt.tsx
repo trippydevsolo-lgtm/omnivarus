@@ -205,12 +205,14 @@ export function Receipt({
       <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-border pt-4 text-sm">
         <div>
           <dt className="label-mono text-muted-foreground">{tr("Stars at call")}</dt>
-          <dd className="num mt-1 text-2xl">{num(c.stars_at_call)}</dd>
+          <dd className="num-display mt-1 text-2xl">{num(c.stars_at_call)}</dd>
         </div>
         <div>
           <dt className="label-mono text-muted-foreground">{tr("Stars now")}</dt>
           <dd className="mt-1 flex items-baseline gap-2">
-            <span className="num text-2xl">{c.stars_now === null ? "—" : num(c.stars_now)}</span>
+            <span className="num-display text-2xl">
+              {c.stars_now === null ? "—" : num(c.stars_now)}
+            </span>
             {c.stars_now !== null ? (
               <span className="font-mono text-xs text-muted-foreground">
                 {growth(c.stars_at_call, c.stars_now)}

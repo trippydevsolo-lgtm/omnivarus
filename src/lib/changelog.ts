@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("Display font only at 18px and up"),
+    body: msg(
+      "The bold display font (Unbounded) now appears only at 18px and up: big headings, scoreboards and large figures. Smaller headings, row numbers, table figures and the main buttons use the body font in bold, which reads more clearly at small sizes. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("One heading scale"),
     body: msg(
       "Headings now use four set sizes instead of many slightly different ones, so pages line up and read the same everywhere. The smallest labels, such as the New badge and the watchlist count, are now 11px instead of 10px. Display only: no number, score, label, flag or Call changes.",

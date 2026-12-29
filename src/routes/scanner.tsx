@@ -373,7 +373,7 @@ function ScannerPage() {
                     </span>
                   </span>
                   <span
-                    className={`num text-2xl ${r.score === null ? "text-muted-foreground" : r.score >= 80 ? "text-signal" : r.score >= 55 ? "text-warn" : "text-hot"}`}
+                    className={`num-display text-2xl ${r.score === null ? "text-muted-foreground" : r.score >= 80 ? "text-signal" : r.score >= 55 ? "text-warn" : "text-hot"}`}
                   >
                     {r.score ?? "—"}
                   </span>

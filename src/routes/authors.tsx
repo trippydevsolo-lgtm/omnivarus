@@ -239,7 +239,9 @@ function Authors() {
                           </Link>
                         </div>
                         <div className="row-above flex items-center gap-3">
-                          <span className="num text-lg text-signal">×{r.ratio.toFixed(1)}</span>
+                          <span className="num-display text-lg text-signal">
+                            ×{r.ratio.toFixed(1)}
+                          </span>
                           <FollowButton login={r.owner} />
                         </div>
                       </li>
@@ -428,7 +430,9 @@ function Authors() {
                               <SectorChip sector={a.top_sector} />
                             </div>
                           </div>
-                          <p className="num mt-4 text-3xl text-signal">{fixed1(a.momentum)}</p>
+                          <p className="num-display mt-4 text-3xl text-signal">
+                            {fixed1(a.momentum)}
+                          </p>
                           <p className="label-mono text-muted-foreground">
                             {tr("combined momentum · {repos}", { repos: a.repos })}{" "}
                             {a.repos === 1 ? "repo" : "repos"}

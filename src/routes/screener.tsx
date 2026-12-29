@@ -343,7 +343,7 @@ function Screener() {
           </div>
           <div className="md:text-right">
             <p className="label-mono text-muted-foreground">{tr("Momentum")}</p>
-            <p className="num text-5xl">
+            <p className="num-display text-5xl">
               <Momentum repo={leader} />
             </p>
           </div>

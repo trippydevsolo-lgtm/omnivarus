@@ -93,7 +93,9 @@ export function PqReport({
             </span>
             <InfoTip term="pqScore" />
           </p>
-          <p className={`num mt-2 text-6xl sm:text-7xl ${gradeColour(score)}`}>{score ?? "—"}</p>
+          <p className={`num-display mt-2 text-6xl sm:text-7xl ${gradeColour(score)}`}>
+            {score ?? "—"}
+          </p>
           <p className={`label-mono mt-2 ${gradeColour(score)}`}>
             {tr(scanGrade(score, result.codeSearched))}
           </p>

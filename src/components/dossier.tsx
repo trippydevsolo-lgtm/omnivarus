@@ -188,7 +188,7 @@ function Glance({
           {label}
         </span>
         <span
-          className={`num mt-1 block text-lg leading-tight [overflow-wrap:anywhere] sm:text-xl 2xl:text-2xl ${color}`}
+          className={`num-display mt-1 block text-lg leading-tight [overflow-wrap:anywhere] sm:text-xl 2xl:text-2xl ${color}`}
         >
           {value}
         </span>
@@ -665,7 +665,7 @@ export function Dossier({
             className={`p-6 ${signal === "BREAKOUT" ? "shadow-[-1px_-1px_0_0_var(--border),inset_3px_0_0_var(--hot),inset_56px_0_48px_-40px_color-mix(in_oklab,var(--hot)_32%,transparent)]" : "shadow-[-1px_-1px_0_0_var(--border)]"}`}
           >
             <p className="label-mono text-muted-foreground">{tr("Momentum score")}</p>
-            <p className="num mt-2 text-6xl sm:text-7xl">
+            <p className="num-display mt-2 text-6xl sm:text-7xl">
               <Momentum repo={repo} />
             </p>
             <p className="mt-3 text-sm text-muted-foreground">
@@ -878,7 +878,7 @@ export function Dossier({
           >
             <div className="panel grid grid-cols-1 sm:grid-cols-[10rem_minmax(0,1fr)]">
               <div className="p-4 shadow-[-1px_-1px_0_0_var(--border)]">
-                <p className="num text-5xl">
+                <p className="num-display text-5xl">
                   {passed}
                   <span className="text-2xl text-muted-foreground"> / 3</span>
                 </p>
@@ -909,7 +909,7 @@ export function Dossier({
                   <span className="size-2 rounded-full bg-signal" />
                 </span>
                 <span>
-                  <span className="block font-display font-bold">{tr("All clear")}</span>
+                  <span className="block font-sans font-bold">{tr("All clear")}</span>
                   <span className="block text-sm text-muted-foreground">
                     {tr("No review thresholds triggered in the available readings.")}
                   </span>
@@ -1076,7 +1076,7 @@ export function Dossier({
           >
             <div className="panel">
               <div className="p-4">
-                <p className="num text-2xl">{tier}</p>
+                <p className="num-display text-2xl">{tier}</p>
                 <p className="label-mono mt-1 text-muted-foreground">
                   {detected.length === 1
                     ? tr("License file matches the wording of {detected}", {
@@ -1143,7 +1143,7 @@ export function Dossier({
                 <span className="label-mono block text-muted-foreground">
                   {tr("Post-quantum readiness")}
                 </span>
-                <span className="font-display font-bold">
+                <span className="font-sans font-bold">
                   {repo.scan
                     ? `${repo.scan.score ?? "—"} · ${scanGrade(repo.scan.score, repo.scan.codeSearched)}`
                     : tr("Not scanned yet — run a scan")}

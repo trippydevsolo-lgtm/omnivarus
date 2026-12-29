@@ -57,7 +57,7 @@ export function OpenSource() {
                   {icon}
                   {label}
                 </dt>
-                <dd className="num mt-1 text-2xl font-bold">
+                <dd className="num-display mt-1 text-2xl font-bold">
                   {value === undefined ? "–" : <Count n={value} />}
                 </dd>
               </div>

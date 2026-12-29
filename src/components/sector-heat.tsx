@@ -44,7 +44,7 @@ export function HeatTile({
         />
         <span className="flex items-baseline justify-between gap-3">
           <span className="flex min-w-0 items-center gap-2">
-            <span className="hue-text truncate font-display text-sm font-bold uppercase">
+            <span className="hue-text truncate font-sans text-sm font-bold uppercase">
               {s.sector}
             </span>
             <NewTag sector={s.sector} className="text-signal" />
@@ -52,7 +52,7 @@ export function HeatTile({
           <span className="label-mono shrink-0 text-muted-foreground">#{rank}</span>
         </span>
         <span className="mt-3 flex items-baseline gap-2">
-          <span className="num text-2xl">{s.median.toFixed(1)}</span>
+          <span className="num-display text-2xl">{s.median.toFixed(1)}</span>
           <span className="label-mono text-muted-foreground">{tr("median momentum")}</span>
         </span>
         <span className="track mt-3 block h-1" aria-hidden="true">
@@ -102,12 +102,10 @@ function CountTile({
       >
         <span aria-hidden="true" className="hue-bg absolute inset-y-0 left-0 w-1 opacity-40" />
         <span className="flex min-w-0 items-center gap-2">
-          <span className="hue-text truncate font-display text-sm font-bold uppercase">
-            {sector}
-          </span>
+          <span className="hue-text truncate font-sans text-sm font-bold uppercase">{sector}</span>
           <NewTag sector={sector} className="text-signal" />
         </span>
-        <span className="num mt-3 block text-2xl">{count}</span>
+        <span className="num-display mt-3 block text-2xl">{count}</span>
         <span className="label-mono text-muted-foreground">{tr("repos tracked")}</span>
       </Link>
     </li>

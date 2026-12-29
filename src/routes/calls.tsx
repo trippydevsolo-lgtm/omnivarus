@@ -125,7 +125,9 @@ function WarmingCalls({ since, nearest = [] }: { since?: string | null; nearest?
           <p className="mt-3 flex flex-wrap items-baseline gap-x-6 gap-y-2">
             {parts.map(([value, unit]) => (
               <span key={unit} className="inline-flex items-baseline gap-2">
-                <span className="num text-5xl sm:text-6xl">{String(value).padStart(2, "0")}</span>
+                <span className="num-display text-5xl sm:text-6xl">
+                  {String(value).padStart(2, "0")}
+                </span>
                 <span className="label-mono text-muted-foreground">{unit}</span>
               </span>
             ))}
@@ -133,7 +135,7 @@ function WarmingCalls({ since, nearest = [] }: { since?: string | null; nearest?
         ) : left !== null ? (
           <p className="display-md mt-3 uppercase">{tr("Calls are open")}</p>
         ) : (
-          <p className="mt-3 num text-4xl">{day(first)}</p>
+          <p className="mt-3 num-display text-4xl">{day(first)}</p>
         )}
         <p className="mt-4 text-sm text-muted-foreground">
           {tr("No call can be made before a repo has {WARMUP_DAYS} days of readings.", {
@@ -392,7 +394,7 @@ function TopCalls({ calls }: { calls: CallRow[] }) {
                 graded && outcome === "hit" && "panel-hit",
               )}
             >
-              <span className="num w-8 text-2xl text-muted-foreground">
+              <span className="num-display w-8 text-2xl text-muted-foreground">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div className="min-w-0">
