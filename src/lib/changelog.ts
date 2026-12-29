@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("Is a sector's growth broad, or one hit?"),
+    body: msg(
+      "Each sector page now says whether its week of star growth is spread across many repos, led by a few, or carried by one hit. It shows how much of the week's stars came from the top repo and the next two, how many measured repos grew, and how few repos brought half the gain. It uses only measured 7-day readings already stored; repos without one are left out, and the page says how many were measured. No score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("Clearer sector pages and heatmap"),
     body: msg(
       "A sector page now shows median momentum instead of the average, the same figure as the Sectors page, so one runaway repo can't make a whole sector look hot. On phones, a row of links at the top jumps straight to each part of a sector page. The heatmap key now shows real numbers: how fast the fastest growing sector is, and how far the fastest shrinking one fell, with stronger colours that are easier to tell apart. On phones, tiles too small for a name carry a number that matches the list under the map. No score, label, flag or Call changes.",
