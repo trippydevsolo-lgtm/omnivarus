@@ -154,10 +154,7 @@ export function QdayTopThree() {
       <p className="label-mono text-center text-muted-foreground">
         {tr("First-pass readings · not a security audit")}
       </p>
-      <h3
-        id="qday3-title"
-        className="mt-2 text-center font-display text-3xl font-black uppercase leading-[0.95] sm:text-5xl"
-      >
+      <h3 id="qday3-title" className="display-lg mt-2 text-center uppercase">
         {tr("Q-Day top 3")}
       </h3>
       <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-muted-foreground">

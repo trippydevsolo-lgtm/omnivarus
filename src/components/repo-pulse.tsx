@@ -193,7 +193,7 @@ function VoteMenu({ fullName, counts }: { fullName: string; counts: PublicCounts
               >
                 <span className="label-mono truncate">{label}</span>
                 <span className="num text-base">{counts[kind]}</span>
-                <span className="label-mono w-[5.5rem] text-right text-[0.65rem] text-muted-foreground">
+                <span className="label-mono w-[5.5rem] text-right text-muted-foreground">
                   {!user ? tr("Sign in") : on ? tr("✓ Your vote") : tr("+ Vote")}
                 </span>
               </button>

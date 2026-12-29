@@ -114,16 +114,14 @@ function Profile() {
                   />
                 ) : (
                   <span
-                    className="avatar flex size-16 items-center justify-center font-display text-2xl text-signal"
+                    className="display-md avatar flex size-16 items-center justify-center text-signal"
                     aria-hidden="true"
                   >
                     {(account?.name ?? user.email ?? "?").slice(0, 1).toUpperCase()}
                   </span>
                 )}
                 <div className="min-w-0">
-                  <p className="truncate font-display text-xl font-bold">
-                    {account?.name ?? "Member"}
-                  </p>
+                  <p className="display-sm truncate">{account?.name ?? "Member"}</p>
                   <p className="truncate text-sm text-muted-foreground">
                     {user.email ?? tr("No email on this account")}
                   </p>

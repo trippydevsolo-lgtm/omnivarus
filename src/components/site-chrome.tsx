@@ -53,7 +53,7 @@ function WatchlistAlertDot({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "inline-flex min-w-4 items-center justify-center bg-signal px-1 font-mono text-[0.625rem] font-bold leading-4 text-primary-foreground ring-1 ring-background",
+        "inline-flex min-w-4 items-center justify-center bg-signal px-1 font-mono text-[0.6875rem] font-bold leading-4 text-primary-foreground ring-1 ring-background",
         className,
       )}
     >
@@ -482,7 +482,7 @@ export function SiteFooter() {
     <footer className="mt-16 border-t border-border bg-surface pb-16 md:mt-24 md:pb-0">
       <div className="mx-auto grid max-w-[100rem] grid-cols-1 gap-6 px-4 py-8 sm:px-6 md:grid-cols-[minmax(0,2fr)_repeat(3,minmax(0,1fr))] md:gap-8 md:py-12">
         <div>
-          <p className="font-display text-2xl font-bold">
+          <p className="display-md">
             OMNI<span className="text-signal">VARUS</span>
           </p>
           <p className="mt-3 max-w-md text-sm text-muted-foreground">{t("footer.tagline")}</p>

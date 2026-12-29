@@ -138,9 +138,7 @@ export function NextCard({
         className="panel row-tap group flex h-full min-h-32 flex-col p-5"
       >
         <span className="label-mono text-muted-foreground">// {label}</span>
-        <span className="mt-2 font-display text-xl font-bold uppercase group-hover:text-signal">
-          {title}&nbsp;→
-        </span>
+        <span className="display-sm mt-2 uppercase group-hover:text-signal">{title}&nbsp;→</span>
         <span className="mt-2 text-sm text-muted-foreground">{text}</span>
       </Link>
     </li>

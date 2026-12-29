@@ -167,7 +167,8 @@
   }
 }
 
-/* Small uppercase mono label used all over the terminal. */
+/* Small uppercase mono label used all over the terminal. Labels come in two sizes:
+   label-mono (11px, the smallest text on the site) and text-xs mono (12px). */
 @utility label-mono {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
@@ -195,6 +196,49 @@
   box-shadow:
     inset 3px 0 0 var(--hot),
     inset 56px 0 48px -40px color-mix(in oklab, var(--hot) 32%, transparent);
+}
+
+/* Heading scale (v3 type pass, 29 Dec 2026): Unbounded at four sizes only, never under 18px.
+   xl: page and big section titles, lg: section titles, md: sub-sections, sm: card and list titles. */
+@utility display-xl {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 2.25rem;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  @media (width >= 40rem) {
+    font-size: 3.75rem;
+  }
+}
+
+@utility display-lg {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.875rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  @media (width >= 40rem) {
+    font-size: 2.25rem;
+  }
+}
+
+@utility display-md {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  @media (width >= 40rem) {
+    font-size: 1.875rem;
+  }
+}
+
+@utility display-sm {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
 }
 
 /* Big numbers: one style everywhere. */

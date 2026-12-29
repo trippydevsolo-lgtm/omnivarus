@@ -333,7 +333,7 @@ function Screener() {
             <Link
               to="/repo/$owner/$name"
               params={{ owner: leader.owner, name: leader.name }}
-              className="mt-2 block truncate font-display text-2xl font-bold hover:text-signal sm:text-3xl"
+              className="display-md mt-2 block truncate hover:text-signal"
             >
               {leader.full_name}
             </Link>

@@ -303,7 +303,7 @@ export function RoadmapPage({ tab }: { tab: RoadmapTab }) {
       {tab === "main" ? (
         <section id="main" className={cn(WRAP, ANCHOR, "mt-12")}>
           <SectionLabel>{tr("Main roadmap")}</SectionLabel>
-          <h2 className="mt-2 font-display text-3xl font-black uppercase sm:text-4xl">
+          <h2 className="display-lg mt-2 uppercase">
             <Rich text={msg("Ten years, five phases")} parts={[]} />
           </h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">
@@ -323,7 +323,7 @@ export function RoadmapPage({ tab }: { tab: RoadmapTab }) {
         <section id="future" className={cn(ANCHOR, "mt-12")}>
           <div className={WRAP}>
             <SectionLabel>{tr("Future roadmap")}</SectionLabel>
-            <h2 className="mt-2 font-display text-3xl font-black uppercase sm:text-4xl">
+            <h2 className="display-lg mt-2 uppercase">
               <Rich text={msg("Ideas, not promises")} parts={[]} />
             </h2>
             <p className="mt-3 max-w-2xl text-muted-foreground">
@@ -348,7 +348,7 @@ export function RoadmapPage({ tab }: { tab: RoadmapTab }) {
       {tab === "requests" ? (
         <section id="community" className={cn(WRAP, ANCHOR, "mt-12")}>
           <SectionLabel>{tr("Community requested")}</SectionLabel>
-          <h2 className="mt-2 font-display text-3xl font-black uppercase sm:text-4xl">
+          <h2 className="display-lg mt-2 uppercase">
             <Rich text={msg("Asked for by you")} parts={[]} />
           </h2>
           <p className="mt-3 max-w-2xl text-muted-foreground">
@@ -513,7 +513,7 @@ function PhaseTabs({ totals }: { totals: Totals }) {
           {/* Keeps the old #phase links working: the id sits on the panel heading. */}
           <div id={phase.id} className={cn(ANCHOR, "min-w-0")}>
             <p className="num text-sm text-signal">{tr("Phase {n}", { n: i + 1 })}</p>
-            <h3 className="mt-1 font-display text-2xl font-bold uppercase">{phase.name}</h3>
+            <h3 className="display-md mt-1 uppercase">{phase.name}</h3>
             <p className="label-mono mt-2 text-foreground/80">{phase.when}</p>
             <p className="mt-3 text-sm text-muted-foreground">{phase.aim}</p>
           </div>
@@ -620,7 +620,7 @@ function SuggestForm({ requests, totals }: { requests: Request[]; totals: Totals
       aria-labelledby="suggest-title"
       className="min-w-0 self-start border border-signal bg-background p-5 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]"
     >
-      <h3 id="suggest-title" className="font-display text-xl font-bold uppercase">
+      <h3 id="suggest-title" className="display-sm uppercase">
         <Rich text={msg("Suggest a feature")} parts={[]} />
       </h3>
       {!user ? (
@@ -846,7 +846,7 @@ function AdminPanel() {
   return (
     <section id="admin" aria-labelledby="admin-title" className={cn(WRAP, ANCHOR, "mt-20")}>
       <SectionLabel>{tr("Admins only")}</SectionLabel>
-      <h2 id="admin-title" className="mt-2 font-display text-3xl font-black uppercase sm:text-4xl">
+      <h2 id="admin-title" className="display-lg mt-2 uppercase">
         <Rich text={msg("Request review")} parts={[]} />
       </h2>
       <p className="mt-3 max-w-2xl text-muted-foreground">

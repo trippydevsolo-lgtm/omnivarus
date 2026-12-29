@@ -164,7 +164,7 @@ export function Board({ view }: { view: StatusView }) {
               {UPTIME_WINDOWS.map((w) => (
                 <li key={w} className="panel p-4">
                   <p className="label-mono text-muted-foreground">{tr(WINDOW_LABEL[w])}</p>
-                  <p className="mt-1 font-display text-3xl font-black">
+                  <p className="display-lg mt-1">
                     {view.uptime[w] === null ? "—" : `${view.uptime[w]}%`}
                   </p>
                   <Measured days={view.days} window={w} />
@@ -348,15 +348,15 @@ function Answer({ response }: { response: ResponseTimes | null }) {
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <li className="panel p-4">
           <p className="label-mono text-muted-foreground">{tr("Typical")}</p>
-          <p className="mt-1 font-display text-3xl font-black">{sec(response.p50)}</p>
+          <p className="display-lg mt-1">{sec(response.p50)}</p>
         </li>
         <li className="panel p-4">
           <p className="label-mono text-muted-foreground">{tr("Slowest 5%")}</p>
-          <p className="mt-1 font-display text-3xl font-black">{sec(response.p95)}</p>
+          <p className="display-lg mt-1">{sec(response.p95)}</p>
         </li>
         <li className="panel p-4">
           <p className="label-mono text-muted-foreground">{tr("Checks counted")}</p>
-          <p className="mt-1 font-display text-3xl font-black">{response.checks}</p>
+          <p className="display-lg mt-1">{response.checks}</p>
         </li>
       </ul>
       <ol className="mt-4 flex h-16 items-end gap-px" aria-label={tr("Latest answer times")}>
@@ -438,7 +438,7 @@ function Headline({
               : "border-border",
       )}
     >
-      <p className="flex items-center gap-3 font-display text-2xl font-black">
+      <p className="display-md flex items-center gap-3">
         <span
           aria-hidden="true"
           className={cn(

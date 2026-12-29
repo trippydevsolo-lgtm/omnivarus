@@ -131,7 +131,7 @@ function WarmingCalls({ since, nearest = [] }: { since?: string | null; nearest?
             ))}
           </p>
         ) : left !== null ? (
-          <p className="mt-3 font-display text-2xl font-bold uppercase">{tr("Calls are open")}</p>
+          <p className="display-md mt-3 uppercase">{tr("Calls are open")}</p>
         ) : (
           <p className="mt-3 num text-4xl">{day(first)}</p>
         )}
@@ -268,10 +268,7 @@ function Calls() {
   return (
     <CallsShell data={data} tab="calls">
       <section aria-labelledby="calls-heading">
-        <h2
-          id="calls-heading"
-          className="scroll-mt-32 font-display text-2xl font-bold uppercase sm:text-3xl"
-        >
+        <h2 id="calls-heading" className="display-md scroll-mt-32 uppercase">
           {tr("The calls")}
         </h2>
         {calls.length === 0 ? (
@@ -280,7 +277,7 @@ function Calls() {
           <>
             <TopCalls calls={calls} />
             <div className="mt-12 flex flex-wrap items-end justify-between gap-3">
-              <h3 className="font-display text-lg font-bold uppercase">{tr("Newest calls")}</h3>
+              <h3 className="display-sm uppercase">{tr("Newest calls")}</h3>
               <Link
                 to="/calls/called"
                 className="btn-line inline-flex min-h-11 items-center gap-1.5 md:min-h-9"
@@ -367,7 +364,7 @@ function TopCalls({ calls }: { calls: CallRow[] }) {
   return (
     <section aria-labelledby="top-calls-heading" className="mt-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 id="top-calls-heading" className="font-display text-lg font-bold uppercase">
+        <h3 id="top-calls-heading" className="display-sm uppercase">
           {tr("Top {n} calls so far", { n: top.length })}
         </h3>
         <p className="label-mono text-muted-foreground">{tr("By progress to the 7-day target")}</p>

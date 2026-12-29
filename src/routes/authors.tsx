@@ -421,7 +421,7 @@ function Authors() {
                               <Link
                                 to="/author/$login"
                                 params={{ login: a.owner }}
-                                className="block truncate font-display text-xl font-bold hover:text-signal"
+                                className="display-sm block truncate hover:text-signal"
                               >
                                 {a.owner}
                               </Link>

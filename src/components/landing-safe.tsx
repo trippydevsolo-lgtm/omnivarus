@@ -22,9 +22,7 @@ export function SafeChecklist({
   if (!repo) {
     return (
       <div className="mt-6 min-w-0">
-        <h3 className="font-display text-2xl font-black uppercase leading-none sm:text-3xl">
-          {tr("Is it safe?")}
-        </h3>
+        <h3 className="display-md uppercase">{tr("Is it safe?")}</h3>
         <StateBox kind="warming" className="mt-3 p-3">
           {tr("A third repo appears here once three repos are on the radar.")}
         </StateBox>
@@ -34,9 +32,7 @@ export function SafeChecklist({
   const checks = landingSafeChecks(repo, now);
   return (
     <div className="mt-6 min-w-0">
-      <h3 className="font-display text-2xl font-black uppercase leading-none sm:text-3xl">
-        {tr("Is it safe?")}
-      </h3>
+      <h3 className="display-md uppercase">{tr("Is it safe?")}</h3>
       <p className="mt-2 text-sm text-muted-foreground">
         {tr("We can't promise. Here's what we checked, and what we didn't.")}
       </p>

@@ -87,10 +87,7 @@ function Finds() {
             <p className="label-mono text-muted-foreground">
               <span className="text-signal">//</span> {tr("Discovery sweep")}
             </p>
-            <h2
-              id="finds-heading"
-              className="mt-1 font-display text-2xl font-bold uppercase sm:text-3xl"
-            >
+            <h2 id="finds-heading" className="display-md mt-1 uppercase">
               {tr("Sweep finds")}
             </h2>
           </div>

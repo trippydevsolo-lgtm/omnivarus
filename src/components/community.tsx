@@ -345,7 +345,7 @@ export function CommunitySignals({ fullName }: { fullName: string }) {
                 <span className="num block text-2xl">{votes}</span>
                 <span className="label-mono text-muted-foreground">{label}</span>
                 <span
-                  className={`label-mono mt-1 block text-[0.65rem] ${on ? "text-signal" : "text-muted-foreground/70"}`}
+                  className={`label-mono mt-1 block ${on ? "text-signal" : "text-muted-foreground/70"}`}
                 >
                   {!user ? tr("Sign in") : on ? tr("✓ Your vote") : tr("+ Vote")}
                 </span>

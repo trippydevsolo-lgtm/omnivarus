@@ -117,10 +117,7 @@ function Board() {
             <p className="label-mono text-muted-foreground">
               <span className="text-signal">//</span> {tr("Next in line")}
             </p>
-            <h2
-              id="board-heading"
-              className="mt-1 font-display text-2xl font-bold uppercase sm:text-3xl"
-            >
+            <h2 id="board-heading" className="display-md mt-1 uppercase">
               {tr("Call board")}
             </h2>
           </div>

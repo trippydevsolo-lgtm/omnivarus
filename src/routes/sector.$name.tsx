@@ -51,9 +51,7 @@ export const Route = createFileRoute("/sector/$name")({
     return (
       <div className="mx-auto max-w-3xl px-6 py-24">
         <p className="label-mono text-hot">{tr("Unknown band")}</p>
-        <h1 className="mt-2 font-display text-3xl font-bold">
-          {tr("That sector isn't on the radar")}
-        </h1>
+        <h1 className="display-lg mt-2">{tr("That sector isn't on the radar")}</h1>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link to="/" className="btn-line">
             {tr("Back to the radar")}

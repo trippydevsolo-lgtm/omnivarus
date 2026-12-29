@@ -179,7 +179,7 @@ function ScannerPage() {
       <div className="mt-6">
         <SectionLabel>{tr("Post-quantum scanner · free")}</SectionLabel>
       </div>
-      <h1 className="mt-2 max-w-4xl font-display text-4xl font-black uppercase leading-none sm:text-6xl">
+      <h1 className="display-xl mt-2 max-w-4xl uppercase">
         {tr("Will this repo survive")} <span className="text-hot">{tr("Q-day?")}</span>
       </h1>
       <p className="mt-4 max-w-2xl text-muted-foreground">
@@ -300,7 +300,7 @@ function ScannerPage() {
           ) : (
             <div className="panel p-6 sm:p-10">
               <ShieldCheck className="size-10 text-signal" aria-hidden="true" />
-              <h2 className="mt-4 break-words font-display text-2xl font-bold">
+              <h2 className="display-md mt-4 break-words">
                 {target.owner}/{target.name}
               </h2>
               <p className="mt-2 max-w-xl text-muted-foreground">
@@ -338,7 +338,7 @@ function ScannerPage() {
           {CHECKS.map(([title, text], i) => (
             <li key={title} className="p-6 shadow-[-1px_-1px_0_0_var(--border)]">
               <p className="label-mono text-muted-foreground">{String(i + 1).padStart(2, "0")}</p>
-              <h2 className="mt-2 font-display text-lg font-bold">{tr(title)}</h2>
+              <h2 className="display-sm mt-2">{tr(title)}</h2>
               <p className="mt-2 text-sm text-muted-foreground">{tr(text)}</p>
             </li>
           ))}

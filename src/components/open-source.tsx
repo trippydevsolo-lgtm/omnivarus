@@ -139,7 +139,7 @@ export function OpenSource() {
               <p className="font-display text-3xl font-black text-outline">
                 {String(i + 1).padStart(2, "0")}
               </p>
-              <h3 className="mt-3 flex items-center gap-2 font-display text-lg font-bold">
+              <h3 className="display-sm mt-3 flex items-center gap-2">
                 {w.title}
                 <ArrowUpRight className="size-4 text-signal" aria-hidden="true" />
               </h3>
