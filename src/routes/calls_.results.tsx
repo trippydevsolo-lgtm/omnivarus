@@ -211,7 +211,7 @@ function ResultsPage() {
               id="results-list"
               className="mt-10 flex scroll-mt-44 flex-wrap items-center justify-between gap-3"
             >
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex min-w-0 max-w-full flex-wrap items-center gap-3">
                 <div role="group" aria-label={tr("Show")} className="flex flex-wrap gap-1">
                   {RESULT_SHOWS.map((k) => (
                     <button
@@ -239,7 +239,10 @@ function ResultsPage() {
                     </button>
                   ))}
                 </div>
-                <label htmlFor={sortId} className="inline-flex items-center gap-2">
+                <label
+                  htmlFor={sortId}
+                  className="flex w-full min-w-0 items-center gap-2 sm:inline-flex sm:w-auto"
+                >
                   <span className="label-mono text-muted-foreground">{tr("Sort")}</span>
                   <select
                     id={sortId}
@@ -257,7 +260,7 @@ function ResultsPage() {
                         resetScroll: false,
                       })
                     }
-                    className="field label-mono h-11 px-3 text-foreground md:h-9"
+                    className="field label-mono h-11 min-w-0 flex-1 truncate px-3 text-foreground sm:max-w-xs sm:flex-none md:h-9"
                   >
                     {RESULT_SORTS.map((k) => (
                       <option key={k} value={k} disabled={k !== sort && !ready(k)}>
