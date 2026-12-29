@@ -65,6 +65,16 @@ export const Route = createFileRoute("/sector/$name")({
   },
 });
 
+/** Section jump links for phones, where the page is one long column. */
+const JUMPS = [
+  { id: "loudest", label: msg("Loudest repos") },
+  { id: "mix", label: msg("Signal mix") },
+  { id: "languages", label: msg("Languages") },
+  { id: "licenses", label: msg("License tiers") },
+  { id: "topics", label: msg("Common topics") },
+  { id: "room", label: msg("Discussion") },
+] as const;
+
 function SectorPage() {
   const num = useNum();
   const tr = useT();
@@ -129,16 +139,28 @@ function SectorPage() {
         <Tile label={tr("Total stars")} value={<Count n={b.stars} />} />
         <Tile label={tr("Total forks")} value={<Count n={b.forks} />} />
         <Tile
-          label={tr("Avg momentum")}
+          label={tr("Median momentum")}
           info="avgMomentum"
-          value={fixed1(b.avg_momentum)}
-          pending={b.repos > 0 && b.avg_momentum < 0.05}
+          value={b.median_momentum === null ? "—" : fixed1(b.median_momentum)}
+          pending={b.repos > 0 && (b.median_momentum ?? 0) < 0.05}
         />
         <Tile label={tr("Launched < 30 days")} value={num(b.fresh)} />
       </TileGrid>
 
+      <nav aria-label={tr("On this page")} className="mt-8 md:hidden">
+        <ul className="flex flex-wrap gap-1.5">
+          {JUMPS.map((j) => (
+            <li key={j.id}>
+              <a href={`#${j.id}`} className="chip min-h-11">
+                {tr(j.label)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
       <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <section>
+        <section id="loudest" className="scroll-mt-32">
           <SectionLabel>{tr("Loudest signals in {name}", { name })}</SectionLabel>
           <div className="panel mt-4">
             {top.length === 0 ? (
@@ -150,7 +172,7 @@ function SectorPage() {
         </section>
 
         <div className="space-y-12">
-          <section>
+          <section id="mix" className="scroll-mt-32">
             <SectionLabel>{tr("Signal mix")}</SectionLabel>
             <div
               className="track mt-4 flex h-4 overflow-hidden"
@@ -171,13 +193,13 @@ function SectorPage() {
               <span>{tr("{steady} steady", { steady })}</span>
             </p>
           </section>
-          <section>
+          <section id="languages" className="scroll-mt-32">
             <SectionLabel>{tr("Languages")}</SectionLabel>
             <div className="mt-4">
               <Bars hue rows={b.languages.map((l) => ({ label: l.language, count: l.count }))} />
             </div>
           </section>
-          <section>
+          <section id="licenses" className="scroll-mt-32">
             <SectionLabel>{tr("License tiers")}</SectionLabel>
             <div className="mt-4">
               <Bars hue rows={tiers} />
@@ -186,7 +208,7 @@ function SectorPage() {
               {tr("First-pass grouping of declared licenses, not legal advice.")}
             </p>
           </section>
-          <section>
+          <section id="topics" className="scroll-mt-32">
             <SectionLabel>{tr("Common topics")}</SectionLabel>
             <ul className="mt-4 flex flex-wrap gap-1">
               {b.topics.map((t) => (
@@ -200,7 +222,7 @@ function SectorPage() {
           </section>
         </div>
       </div>
-      <div className="mt-16 max-w-3xl">
+      <div id="room" className="mt-16 max-w-3xl scroll-mt-32">
         <Discussion
           room={sectorRoom(name)}
           title={`${name} room`}

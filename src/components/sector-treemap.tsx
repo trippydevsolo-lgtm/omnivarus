@@ -18,15 +18,21 @@ const LAYOUTS = [
 
 const HATCH = "repeating-linear-gradient(135deg, var(--color-border) 0 1px, transparent 1px 7px)";
 
+/** Colour strength of the faintest and the strongest growth tile, in percent of the signal colour. */
+const TONE_MIN = 14;
+const TONE_MAX = 46;
+const mixOf = (v: string, n: number) =>
+  `color-mix(in oklab, var(${v}) ${n}%, var(--color-background))`;
+
 /** Background for a tile: signal green for growth, red for shrinking, hatched for no reading. */
 export function tileTone(median: number | null, maxUp: number, maxDown: number) {
   if (median === null) return { backgroundImage: HATCH };
   if (Math.abs(median) < 0.05) return { backgroundColor: "var(--color-card)" };
   const up = median > 0;
   const t = Math.sqrt(Math.min(1, Math.abs(median) / ((up ? maxUp : maxDown) || 1)));
-  const mix = Math.round(8 + 32 * t);
+  const mix = Math.round(TONE_MIN + (TONE_MAX - TONE_MIN) * t);
   return {
-    backgroundColor: `color-mix(in oklab, var(${up ? "--color-signal" : "--color-destructive"}) ${mix}%, var(--color-background))`,
+    backgroundColor: mixOf(up ? "--color-signal" : "--color-destructive", mix),
   };
 }
 
@@ -114,77 +120,90 @@ export function SectorTreemap({
         </ul>
       </nav>
 
-      {layouts.map((l) => (
-        <ol
-          key={l.id}
-          aria-label={tr("Sectors sized by repos tracked")}
-          className={cn("panel relative mt-4 overflow-hidden p-0", l.box, l.className)}
-        >
-          {l.tiles.map(({ s, r }) => {
-            const w = s.windows[window];
-            const px = { w: r.w, h: r.h };
-            const full = px.w >= 120 && px.h >= 84;
-            const mid = !full && fits(px);
-            const picked = selected.includes(s.sector);
-            return (
-              <li
-                key={s.sector}
-                className="absolute"
-                style={{
-                  left: `${(r.x / l.w) * 100}%`,
-                  top: `${(r.y / l.h) * 100}%`,
-                  width: `${(r.w / l.w) * 100}%`,
-                  height: `${(r.h / l.h) * 100}%`,
-                }}
-              >
-                <Link
-                  to="/sector/$name"
-                  params={{ name: s.sector }}
-                  aria-label={label(s)}
-                  title={label(s)}
-                  style={tileTone(w.median, maxUp, maxDown)}
-                  className={cn(
-                    "absolute inset-0 flex flex-col overflow-hidden border-b border-r border-border p-2 transition-[filter] hover:brightness-125 focus-visible:z-10 motion-reduce:transition-none sm:p-3",
-                    picked && "outline outline-2 -outline-offset-2 outline-signal",
-                  )}
+      {layouts.map((l) => {
+        // Tiles with no room for a name get a number that matches the list under the map.
+        const small = l.tiles.filter((t) => !fits(t.r)).map((t) => t.s.sector);
+        return (
+          <ol
+            key={l.id}
+            aria-label={tr("Sectors sized by repos tracked")}
+            className={cn("panel relative mt-4 overflow-hidden p-0", l.box, l.className)}
+          >
+            {l.tiles.map(({ s, r }) => {
+              const w = s.windows[window];
+              const px = { w: r.w, h: r.h };
+              const full = px.w >= 120 && px.h >= 84;
+              const mid = !full && fits(px);
+              const picked = selected.includes(s.sector);
+              return (
+                <li
+                  key={s.sector}
+                  className="absolute"
+                  style={{
+                    left: `${(r.x / l.w) * 100}%`,
+                    top: `${(r.y / l.h) * 100}%`,
+                    width: `${(r.w / l.w) * 100}%`,
+                    height: `${(r.h / l.h) * 100}%`,
+                  }}
                 >
-                  {full || mid ? (
-                    <span aria-hidden="true" className="flex min-w-0 flex-col gap-1">
-                      <span className="flex min-w-0 items-center gap-1.5">
-                        <span className="truncate font-sans text-xs font-bold uppercase sm:text-sm">
-                          {s.sector}
+                  <Link
+                    to="/sector/$name"
+                    params={{ name: s.sector }}
+                    aria-label={label(s)}
+                    title={label(s)}
+                    style={tileTone(w.median, maxUp, maxDown)}
+                    className={cn(
+                      "absolute inset-0 flex flex-col overflow-hidden border-b border-r border-border p-2 transition-[filter] hover:brightness-125 focus-visible:z-10 motion-reduce:transition-none sm:p-3",
+                      picked && "outline outline-2 -outline-offset-2 outline-signal",
+                    )}
+                  >
+                    {full || mid ? (
+                      <span aria-hidden="true" className="flex min-w-0 flex-col gap-1">
+                        <span className="flex min-w-0 items-center gap-1.5">
+                          <span className="truncate font-sans text-xs font-bold uppercase sm:text-sm">
+                            {s.sector}
+                          </span>
+                          {full ? <NewTag sector={s.sector} className="text-signal" /> : null}
                         </span>
-                        {full ? <NewTag sector={s.sector} className="text-signal" /> : null}
-                      </span>
-                      <span className="num text-sm sm:text-base">
-                        {w.median !== null
-                          ? pct(w.median)
-                          : w.state === "insufficient"
-                            ? tr("Too few")
-                            : tr("Not yet")}
-                      </span>
-                      {full ? (
-                        <span className="label-mono text-foreground/85">
-                          {tr("{n} repos", { n: num(s.count) })}
+                        <span className="num text-sm sm:text-base">
+                          {w.median !== null
+                            ? pct(w.median)
+                            : w.state === "insufficient"
+                              ? tr("Too few")
+                              : tr("Not yet")}
                         </span>
-                      ) : null}
-                    </span>
-                  ) : null}
-                </Link>
-              </li>
-            );
-          })}
-        </ol>
-      ))}
+                        {full ? (
+                          <span className="label-mono text-foreground/85">
+                            {tr("{n} repos", { n: num(s.count) })}
+                          </span>
+                        ) : null}
+                      </span>
+                    ) : l.id === "phone" ? (
+                      <span
+                        aria-hidden="true"
+                        className="num m-auto text-[11px] leading-none text-foreground/85"
+                      >
+                        {small.indexOf(s.sector) + 1}
+                      </span>
+                    ) : null}
+                  </Link>
+                </li>
+              );
+            })}
+          </ol>
+        );
+      })}
 
       {(() => {
         const phone = layouts.find((l) => l.id === "phone");
         const small = phone ? phone.tiles.filter((t) => !fits(t.r)) : [];
         return small.length > 0 ? (
           <div className="mt-3 sm:hidden">
-            <p className="label-mono text-muted-foreground">{tr("Too small to label here")}</p>
+            <p className="label-mono text-muted-foreground">
+              {tr("Numbered tiles, too small to label")}
+            </p>
             <ul className="mt-1 grid grid-cols-2 gap-x-4 gap-y-1">
-              {small.map(({ s }) => {
+              {small.map(({ s }, i) => {
                 const w = s.windows[window];
                 return (
                   <li key={s.sector} className="min-w-0">
@@ -193,7 +212,15 @@ export function SectorTreemap({
                       params={{ name: s.sector }}
                       className="flex min-h-9 min-w-0 items-center justify-between gap-2 text-sm hover:text-signal"
                     >
-                      <span className="truncate">{s.sector}</span>
+                      <span className="flex min-w-0 items-baseline gap-2">
+                        <span
+                          aria-hidden="true"
+                          className="num w-4 shrink-0 text-xs text-muted-foreground"
+                        >
+                          {i + 1}
+                        </span>
+                        <span className="truncate">{s.sector}</span>
+                      </span>
                       <span className="num shrink-0 text-muted-foreground">
                         {w.median !== null
                           ? pct(w.median)
@@ -212,17 +239,41 @@ export function SectorTreemap({
 
       <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
         <span className="flex items-center gap-2">
-          <span className="label-mono text-muted-foreground">{tr("Slower")}</span>
           <span
             aria-hidden="true"
-            className="block h-2 w-28 border border-border"
-            style={{
-              backgroundImage:
-                "linear-gradient(90deg, color-mix(in oklab, var(--color-signal) 8%, var(--color-background)), color-mix(in oklab, var(--color-signal) 40%, var(--color-background)))",
-            }}
+            className="block size-3 border border-border"
+            style={{ backgroundColor: "var(--color-card)" }}
           />
-          <span className="label-mono text-muted-foreground">{tr("Faster growth")}</span>
+          <span className="label-mono text-muted-foreground">{tr("About 0%")}</span>
         </span>
+        {maxUp > 0 && (
+          <span className="flex items-center gap-2">
+            <span className="label-mono text-muted-foreground">{tr("Growing")}</span>
+            <span
+              aria-hidden="true"
+              className="block h-2 w-28 border border-border"
+              style={{
+                backgroundImage: `linear-gradient(90deg, ${mixOf("--color-signal", TONE_MIN)}, ${mixOf("--color-signal", TONE_MAX)})`,
+              }}
+            />
+            <span className="label-mono text-foreground">{tr("up to {g}", { g: pct(maxUp) })}</span>
+          </span>
+        )}
+        {maxDown > 0 && (
+          <span className="flex items-center gap-2">
+            <span className="label-mono text-muted-foreground">{tr("Shrinking")}</span>
+            <span
+              aria-hidden="true"
+              className="block h-2 w-28 border border-border"
+              style={{
+                backgroundImage: `linear-gradient(90deg, ${mixOf("--color-destructive", TONE_MIN)}, ${mixOf("--color-destructive", TONE_MAX)})`,
+              }}
+            />
+            <span className="label-mono text-foreground">
+              {tr("down to {g}", { g: pct(-maxDown) })}
+            </span>
+          </span>
+        )}
         <span className="flex items-center gap-2">
           <span
             aria-hidden="true"
@@ -234,7 +285,7 @@ export function SectorTreemap({
       </div>
       <p className="label-mono mt-3 text-muted-foreground">
         {tr(
-          "Tile size is how many repos a sector tracks. Colour is the median measured growth of its repos over {window}; fewer than 3 measured repos is hatched instead of coloured. {shown} of {total} sectors have a {window} reading. Read {when}.",
+          "Tile size is how many repos a sector tracks. Colour is the median measured growth of its repos over {window}: the strongest colour is the fastest sector in this window, so shades compare sectors with each other, not with a fixed target. Under 0.05% either way stays plain; fewer than 3 measured repos is hatched instead of coloured. {shown} of {total} sectors have a {window} reading. Read {when}.",
           {
             window,
             shown: num(shown),

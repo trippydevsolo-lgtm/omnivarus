@@ -22,7 +22,7 @@ import { ADULT_FILTER } from "./adult";
 import { effectiveAsc, type VoteActivity } from "./sort-availability";
 import { SECTOR_NAMES } from "./sectors";
 import { sectorHeat, unsortedCount, type HeatInput, type SectorHeatData } from "./sector-heat";
-import { sectorIntel, type IntelInput, type SectorIntelData } from "./sector-intel";
+import { median, sectorIntel, type IntelInput, type SectorIntelData } from "./sector-intel";
 import { HISTORY_DAYS, utcDay, type SectorDayRow } from "./sector-history";
 
 export type Overview = {
@@ -550,6 +550,8 @@ export type SectorBreakdown = {
   stars: number;
   forks: number;
   avg_momentum: number;
+  /** Median momentum of the same unflagged, non-adult repos the Sectors page counts. */
+  median_momentum: number | null;
   fresh: number;
   breakouts: number;
   climbing: number;
@@ -562,7 +564,7 @@ export const getSector = createServerFn({ method: "GET" })
   .inputValidator((d) => z.object({ name: z.string().max(40) }).parse(d))
   .handler(async ({ data }) => {
     const db = publicDb();
-    const [breakdown, top] = await Promise.all([
+    const [breakdown, top, moms] = await Promise.all([
       db.rpc("sector_breakdown", { sector_name: data.name }),
       db
         .from("repos")
@@ -575,10 +577,25 @@ export const getSector = createServerFn({ method: "GET" })
         .order("momentum", { ascending: false })
         .order("stars", { ascending: false })
         .limit(10),
+      db
+        .from("repos")
+        .select("momentum")
+        .eq("sector", data.name)
+        .eq("flagged", false)
+        .not("full_name", "imatch", ADULT_FILTER.name)
+        .or(ADULT_FILTER.description)
+        .not("topics", "ov", ADULT_FILTER.topics)
+        .limit(1000),
     ]);
     if (breakdown.error) throw new Error("Sector unavailable");
+    const momentum = moms.error
+      ? null
+      : median((moms.data ?? []).map((r) => Number(r.momentum ?? 0)));
     return {
-      breakdown: breakdown.data as unknown as SectorBreakdown,
+      breakdown: {
+        ...(breakdown.data as unknown as SectorBreakdown),
+        median_momentum: momentum,
+      },
       top: await withSparks(top.data ?? []),
     };
   });
