@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("Sectors Heatmap, and the Table fits a phone"),
+    body: msg(
+      "The Heat view is now a heatmap: each sector is a tile sized by how many repos it tracks and coloured by the median measured growth of its repos over 1 hour, 24 hours or 7 days, so it shows where growth is happening rather than repeating the Table. A sector with fewer than 3 measured repos for that window is hatched and says Too few or Not yet instead of taking a colour. On phones and tablets the Table now shows each sector as a card with its figures in full and a Sort by menu, instead of a wide table you had to scroll sideways. Sector readings now load with the page. No score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("Sectors Table: compare, filter and download"),
     body: msg(
       "The Sectors Table now shows what the other views don't: each sector's measured 1-hour, 24-hour and 7-day growth with how many repos it rests on, stars gained in the last 24 hours, its Breakout, Climbing, Steady and Cooling counts, and how many repos launched on GitHub in the last 30 days. Search it, filter it, open a row for its loudest repos, tick up to 4 sectors to compare side by side, and download what you see as a CSV. A growth figure from fewer than 3 measured repos shows Too few instead of a number, and estimated readings are never counted as measured. Everything comes from data Omnivarus already stores. No score, label, flag or Call changes.",

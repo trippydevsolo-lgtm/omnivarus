@@ -1,0 +1,250 @@
+// Sector Heatmap: a treemap where a tile's size is how many repos the sector tracks and its colour
+// is the sector's median measured growth over one window. Sectors with too few measured repos are
+// hatched and say so, never coloured as if they had a reading.
+import { Link } from "@tanstack/react-router";
+import { useMemo } from "react";
+
+import { NewTag } from "@/components/new-tag";
+import { useNum, useT } from "@/i18n";
+import { pct, WINDOWS, type SectorIntel, type WindowId } from "@/lib/sector-intel";
+import { squarify, type TreemapRect } from "@/lib/treemap";
+import { cn } from "@/lib/utils";
+
+/** The layout is worked out for these boxes, in px, so labels know how much room a tile has. */
+const LAYOUTS = [
+  { id: "phone", w: 361, h: 620, className: "sm:hidden", box: "h-[620px]" },
+  { id: "wide", w: 1232, h: 640, className: "max-sm:hidden", box: "h-[640px]" },
+] as const;
+
+const HATCH = "repeating-linear-gradient(135deg, var(--color-border) 0 1px, transparent 1px 7px)";
+
+/** Background for a tile: signal green for growth, red for shrinking, hatched for no reading. */
+export function tileTone(median: number | null, maxUp: number, maxDown: number) {
+  if (median === null) return { backgroundImage: HATCH };
+  if (Math.abs(median) < 0.05) return { backgroundColor: "var(--color-card)" };
+  const up = median > 0;
+  const t = Math.sqrt(Math.min(1, Math.abs(median) / ((up ? maxUp : maxDown) || 1)));
+  const mix = Math.round(8 + 32 * t);
+  return {
+    backgroundColor: `color-mix(in oklab, var(${up ? "--color-signal" : "--color-destructive"}) ${mix}%, var(--color-background))`,
+  };
+}
+
+type Tile = { s: SectorIntel; r: TreemapRect };
+
+/** Room for at least the name and the growth figure. */
+const fits = (r: { w: number; h: number }) => r.w >= 60 && r.h >= 44;
+
+export function SectorTreemap({
+  sectors,
+  window,
+  selected,
+  readAt,
+}: {
+  sectors: SectorIntel[];
+  window: WindowId;
+  selected: string[];
+  readAt: string;
+}) {
+  const tr = useT();
+  const num = useNum();
+  const bySector = useMemo(() => new Map(sectors.map((s) => [s.sector, s])), [sectors]);
+  const layouts = useMemo(
+    () =>
+      LAYOUTS.map((l) => ({
+        ...l,
+        tiles: squarify(
+          sectors.map((s) => ({ id: s.sector, value: s.count })),
+          l.w,
+          l.h,
+        )
+          .map((r) => ({ s: bySector.get(r.id), r }))
+          .filter((t): t is Tile => !!t.s),
+      })),
+    [sectors, bySector],
+  );
+  const medians = sectors
+    .map((s) => s.windows[window].median)
+    .filter((m): m is number => m !== null);
+  const maxUp = Math.max(0, ...medians);
+  const maxDown = Math.max(0, ...medians.map((m) => -m));
+  const shown = sectors.filter((s) => s.windows[window].median !== null).length;
+  const read = new Date(readAt);
+
+  const label = (s: SectorIntel) => {
+    const w = s.windows[window];
+    const growth =
+      w.median !== null
+        ? tr("median growth {g} over {window} from {n} measured repos", {
+            g: pct(w.median),
+            window,
+            n: num(w.measured),
+          })
+        : w.state === "insufficient"
+          ? tr("too few measured repos for {window}", { window })
+          : tr("no measured {window} reading yet", { window });
+    return tr("{sector}: {repos} repos, {growth}", {
+      sector: s.sector,
+      repos: num(s.count),
+      growth,
+    });
+  };
+
+  return (
+    <div className="mt-8">
+      <nav aria-label={tr("Growth window")}>
+        <ul className="flex flex-wrap gap-1.5">
+          {WINDOWS.map((w) => (
+            <li key={w}>
+              <Link
+                to="/sectors"
+                search={{
+                  w: w === "24h" ? undefined : w,
+                  sel: selected.length > 0 ? selected : undefined,
+                }}
+                replace
+                resetScroll={false}
+                aria-current={window === w ? "true" : undefined}
+                className={cn("chip min-h-9", window === w && "border-signal text-signal")}
+              >
+                {w}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {layouts.map((l) => (
+        <ol
+          key={l.id}
+          aria-label={tr("Sectors sized by repos tracked")}
+          className={cn("panel relative mt-4 overflow-hidden p-0", l.box, l.className)}
+        >
+          {l.tiles.map(({ s, r }) => {
+            const w = s.windows[window];
+            const px = { w: r.w, h: r.h };
+            const full = px.w >= 120 && px.h >= 84;
+            const mid = !full && fits(px);
+            const picked = selected.includes(s.sector);
+            return (
+              <li
+                key={s.sector}
+                className="absolute"
+                style={{
+                  left: `${(r.x / l.w) * 100}%`,
+                  top: `${(r.y / l.h) * 100}%`,
+                  width: `${(r.w / l.w) * 100}%`,
+                  height: `${(r.h / l.h) * 100}%`,
+                }}
+              >
+                <Link
+                  to="/sector/$name"
+                  params={{ name: s.sector }}
+                  aria-label={label(s)}
+                  title={label(s)}
+                  style={tileTone(w.median, maxUp, maxDown)}
+                  className={cn(
+                    "absolute inset-0 flex flex-col overflow-hidden border-b border-r border-border p-2 transition-[filter] hover:brightness-125 focus-visible:z-10 motion-reduce:transition-none sm:p-3",
+                    picked && "outline outline-2 -outline-offset-2 outline-signal",
+                  )}
+                >
+                  {full || mid ? (
+                    <span aria-hidden="true" className="flex min-w-0 flex-col gap-1">
+                      <span className="flex min-w-0 items-center gap-1.5">
+                        <span className="truncate font-sans text-xs font-bold uppercase sm:text-sm">
+                          {s.sector}
+                        </span>
+                        {full ? <NewTag sector={s.sector} className="text-signal" /> : null}
+                      </span>
+                      <span className="num text-sm sm:text-base">
+                        {w.median !== null
+                          ? pct(w.median)
+                          : w.state === "insufficient"
+                            ? tr("Too few")
+                            : tr("Not yet")}
+                      </span>
+                      {full ? (
+                        <span className="label-mono text-foreground/85">
+                          {tr("{n} repos", { n: num(s.count) })}
+                        </span>
+                      ) : null}
+                    </span>
+                  ) : null}
+                </Link>
+              </li>
+            );
+          })}
+        </ol>
+      ))}
+
+      {(() => {
+        const phone = layouts.find((l) => l.id === "phone");
+        const small = phone ? phone.tiles.filter((t) => !fits(t.r)) : [];
+        return small.length > 0 ? (
+          <div className="mt-3 sm:hidden">
+            <p className="label-mono text-muted-foreground">{tr("Too small to label here")}</p>
+            <ul className="mt-1 grid grid-cols-2 gap-x-4 gap-y-1">
+              {small.map(({ s }) => {
+                const w = s.windows[window];
+                return (
+                  <li key={s.sector} className="min-w-0">
+                    <Link
+                      to="/sector/$name"
+                      params={{ name: s.sector }}
+                      className="flex min-h-9 min-w-0 items-center justify-between gap-2 text-sm hover:text-signal"
+                    >
+                      <span className="truncate">{s.sector}</span>
+                      <span className="num shrink-0 text-muted-foreground">
+                        {w.median !== null
+                          ? pct(w.median)
+                          : w.state === "insufficient"
+                            ? tr("Too few")
+                            : tr("Not yet")}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ) : null;
+      })()}
+
+      <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <span className="flex items-center gap-2">
+          <span className="label-mono text-muted-foreground">{tr("Slower")}</span>
+          <span
+            aria-hidden="true"
+            className="block h-2 w-28 border border-border"
+            style={{
+              backgroundImage:
+                "linear-gradient(90deg, color-mix(in oklab, var(--color-signal) 8%, var(--color-background)), color-mix(in oklab, var(--color-signal) 40%, var(--color-background)))",
+            }}
+          />
+          <span className="label-mono text-muted-foreground">{tr("Faster growth")}</span>
+        </span>
+        <span className="flex items-center gap-2">
+          <span
+            aria-hidden="true"
+            className="block size-3 border border-border"
+            style={{ backgroundImage: HATCH }}
+          />
+          <span className="label-mono text-muted-foreground">{tr("Too few or not yet")}</span>
+        </span>
+      </div>
+      <p className="label-mono mt-3 text-muted-foreground">
+        {tr(
+          "Tile size is how many repos a sector tracks. Colour is the median measured growth of its repos over {window}; fewer than 3 measured repos is hatched instead of coloured. {shown} of {total} sectors have a {window} reading. Read {when}.",
+          {
+            window,
+            shown: num(shown),
+            total: num(sectors.length),
+            when: Number.isNaN(read.getTime())
+              ? "—"
+              : `${read.toISOString().slice(0, 16).replace("T", " ")} UTC`,
+          },
+        )}
+      </p>
+    </div>
+  );
+}

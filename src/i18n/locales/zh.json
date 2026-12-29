@@ -3902,5 +3902,20 @@
   "{n} of {m} repos have all three windows measured": "{m} 个仓库中有 {n} 个三个时间窗都有实测",
   "{window} move": "{window} 变动",
   "Sectors Table: compare, filter and download": "领域表格：比较、筛选和下载",
-  "The Sectors Table now shows what the other views don't: each sector's measured 1-hour, 24-hour and 7-day growth with how many repos it rests on, stars gained in the last 24 hours, its Breakout, Climbing, Steady and Cooling counts, and how many repos launched on GitHub in the last 30 days. Search it, filter it, open a row for its loudest repos, tick up to 4 sectors to compare side by side, and download what you see as a CSV. A growth figure from fewer than 3 measured repos shows Too few instead of a number, and estimated readings are never counted as measured. Everything comes from data Omnivarus already stores. No score, label, flag or Call changes.": "领域表格现在会显示其他视图没有的内容：每个领域在 1 小时、24 小时和 7 天的实测增长及其依据的仓库数、过去 24 小时获得的星标、Breakout、上升、平稳和降温的数量，以及过去 30 天在 GitHub 上发布的仓库数。可以搜索、筛选，展开一行查看最受关注的仓库，勾选最多 4 个领域并排比较，并把当前看到的内容下载为 CSV。实测仓库少于 3 个时，增长显示“太少”而不是数字，估算读数绝不算作实测。所有数据都来自 Omnivarus 已存储的数据。评分、标签、标记和 Call 均无变化。"
+  "The Sectors Table now shows what the other views don't: each sector's measured 1-hour, 24-hour and 7-day growth with how many repos it rests on, stars gained in the last 24 hours, its Breakout, Climbing, Steady and Cooling counts, and how many repos launched on GitHub in the last 30 days. Search it, filter it, open a row for its loudest repos, tick up to 4 sectors to compare side by side, and download what you see as a CSV. A growth figure from fewer than 3 measured repos shows Too few instead of a number, and estimated readings are never counted as measured. Everything comes from data Omnivarus already stores. No score, label, flag or Call changes.": "领域表格现在会显示其他视图没有的内容：每个领域在 1 小时、24 小时和 7 天的实测增长及其依据的仓库数、过去 24 小时获得的星标、Breakout、上升、平稳和降温的数量，以及过去 30 天在 GitHub 上发布的仓库数。可以搜索、筛选，展开一行查看最受关注的仓库，勾选最多 4 个领域并排比较，并把当前看到的内容下载为 CSV。实测仓库少于 3 个时，增长显示“太少”而不是数字，估算读数绝不算作实测。所有数据都来自 Omnivarus 已存储的数据。评分、标签、标记和 Call 均无变化。",
+  "Sectors sized by repos tracked": "按追踪仓库数确定大小的板块",
+  "too few measured repos for {window}": "{window} 的已测量仓库太少",
+  "{sector}: {repos} repos, {growth}": "{sector}：{repos} 个仓库，{growth}",
+  "Faster growth": "增长更快",
+  "no measured {window} reading yet": "尚无 {window} 的测量数据",
+  "{n} repos": "{n} 个仓库",
+  "Sectors Heatmap, and the Table fits a phone": "板块热力图，表格也适配手机",
+  "median growth {g} over {window} from {n} measured repos": "基于 {n} 个已测量仓库，{window} 增长中位数 {g}",
+  "Growth window": "增长时间窗",
+  "Slower": "较慢",
+  "Breakouts": "Breakouts",
+  "Too few or not yet": "太少或尚无",
+  "Tile size is how many repos a sector tracks. Colour is the median measured growth of its repos over {window}; fewer than 3 measured repos is hatched instead of coloured. {shown} of {total} sectors have a {window} reading. Read {when}.": "方块大小是该板块追踪的仓库数。颜色是其仓库在 {window} 内已测量增长的中位数；已测量仓库少于 3 个时用斜线表示而不上色。{total} 个板块中有 {shown} 个有 {window} 数据。读取于 {when}。",
+  "The Heat view is now a heatmap: each sector is a tile sized by how many repos it tracks and coloured by the median measured growth of its repos over 1 hour, 24 hours or 7 days, so it shows where growth is happening rather than repeating the Table. A sector with fewer than 3 measured repos for that window is hatched and says Too few or Not yet instead of taking a colour. On phones and tablets the Table now shows each sector as a card with its figures in full and a Sort by menu, instead of a wide table you had to scroll sideways. Sector readings now load with the page. No score, label, flag or Call changes.": "热度视图现在是热力图：每个板块是一个方块，大小为其追踪的仓库数，颜色为其仓库在 1 小时、24 小时或 7 天内已测量增长的中位数，从而显示增长发生在哪里，而不是重复表格。该时间窗内已测量仓库少于 3 个的板块用斜线表示，并显示“太少”或“尚无”，而不上色。在手机和平板上，表格现在把每个板块显示为一张卡片，包含全部数字和“排序方式”菜单，不再是需要横向滚动的宽表格。板块数据现在随页面一起加载。评分、标签、标记和 Calls 均无变化。",
+  "Too small to label here": "太小，此处无法标注"
 }
