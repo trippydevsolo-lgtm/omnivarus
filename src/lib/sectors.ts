@@ -209,6 +209,15 @@ const TOPIC_ALIASES: Record<string, string> = {
   "electron-app": "Desktop Apps",
   "tauri-app": "Desktop Apps",
   "windows-app": "Desktop Apps",
+  // Windows and cross-platform desktop UI stacks (system-lens: C# + wpf; CushtyUI: C# + desktop, 29 Dec).
+  desktop: "Desktop Apps",
+  "windows-desktop": "Desktop Apps",
+  wpf: "Desktop Apps",
+  winforms: "Desktop Apps",
+  winui: "Desktop Apps",
+  winui3: "Desktop Apps",
+  avalonia: "Desktop Apps",
+  avaloniaui: "Desktop Apps",
 };
 
 /** Languages that place a repo when no topic does. Only languages with one clear home; JavaScript, Java and C# stay unplaced. */

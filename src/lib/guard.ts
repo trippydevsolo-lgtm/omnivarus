@@ -185,6 +185,42 @@ export function redirectPage(text: string | null | undefined): boolean {
   );
 }
 
+// README download-button lure: a README whose buttons or links fetch a program, script or archive straight from a
+// file address, in a repo that holds nothing but documents. Shape of kathaleenprahm/Disk-sentinel-cli (hidden
+// 29 Dec 2026): README and LICENSE only, "Download PS1" and "Download MSI" badges and a "git clone" of a .rar, with
+// no homepage, so the fresh-account lure check (which needs the owner's own GitHub Pages site) never fired.
+const PROGRAM_LINK =
+  /https?:\/\/[^\s)"'<>]+?\.(?:exe|msi|scr|pif|ps1|bat|cmd|vbs|zip|rar|7z)(?=[\s)"'<>?#]|$)/i;
+/** Top-level files that are only documents, images or Git settings. */
+const DOC_FILE =
+  /^(?:(?:readme|license|licence|copying|notice|changelog|changes|security|contributing|code_of_conduct|authors)(?:\.[a-z]+)?|\.git\w*|\.editorconfig|[^/]+\.(?:md|markdown|txt|rst|png|jpe?g|gif|svg|webp))$/i;
+/** Top-level folders that hold only pictures or docs in such repos. */
+const DOC_DIR = /^(?:assets|images?|img|imgs|media|screenshots?|docs|\.github)$/i;
+
+/** True when the README links straight to a downloadable program, script or archive file. */
+export function readmeProgramLink(text: string | null | undefined): boolean {
+  return !!text && PROGRAM_LINK.test(text);
+}
+
+/** True when a repo's top level holds documents only: no source code, build file or program folder. */
+export function docsOnlyRoot(
+  root: { path: string; type: "file" | "dir" }[] | null | undefined,
+): boolean {
+  if (!root || root.length === 0 || root.length > BARE_ROOT) return false;
+  return root.every((e) => (e.type === "dir" ? DOC_DIR.test(e.path) : DOC_FILE.test(e.path)));
+}
+
+/**
+ * README download lure: a documents-only repo whose README links straight to a program, script or archive file.
+ * The code it describes is not in the repo, so the only thing a visitor can get from it is that download.
+ */
+export function readmeDownload(
+  readme: string | null | undefined,
+  root: { path: string; type: "file" | "dir" }[] | null | undefined,
+): boolean {
+  return docsOnlyRoot(root) && readmeProgramLink(readme);
+}
+
 /** True for flags the hourly text pass owns (the rest come from the dossier's deeper checks). */
 export const isListFlag = (id: string) => id.startsWith("text-");
 
@@ -240,6 +276,8 @@ export type GuardInput = {
   maliciousDeps?: number | null | undefined;
   /** True when the dossier's file check found an off-site download redirect page (see redirectPage). */
   redirectPage?: boolean | undefined;
+  /** True when a documents-only repo's README links straight to a program, script or archive (see readmeDownload). */
+  readmeDownload?: boolean | undefined;
 };
 
 /**
@@ -340,6 +378,25 @@ function rawFlags(input: GuardInput): GuardFlag[] {
         ...(fresh ? {} : { level: "review" as const }),
       });
     }
+  }
+
+  if (input.readmeDownload && docsOnlyRoot(root)) {
+    // Only a brand-new owner account hides the repo. Real closed-source apps ship this way too, from older
+    // accounts with checksums and thousands of downloads (saieno/FF6-HD2D, ConnorAILaurent/PawMuse, 29 Dec):
+    // those stay listed and are marked for review, because Omnivarus can't see the code behind the download.
+    const fresh = input.ownerAgeDays != null && input.ownerAgeDays < NEW_ACCOUNT_DAYS;
+    flags.push({
+      id: "root-download",
+      label: msg("README download buttons with no code in the repo"),
+      detail: fresh
+        ? msg(
+            "File check: the repo holds only documents, and its README links straight to a program, script or archive file to download, on an owner account under 30 days old. Fake tool repos that hand out malware look like this.",
+          )
+        : msg(
+            "File check: the repo holds only documents, and its README links straight to a program, script or archive file to download. The owner account is older than 30 days, so the repo stays listed and is marked for review: Omnivarus can't see the code behind the download.",
+          ),
+      ...(fresh ? {} : { level: "review" as const }),
+    });
   }
 
   if (

@@ -36,12 +36,13 @@ import { watchGithubRateLimit } from "./rate-limit.server";
 import { reportError } from "./sentry";
 import { ADULT_FILTER } from "./adult";
 import { guessSector } from "./sectors";
-import { guardFlags, lureFlag, mergeHourlyFlags, type GuardFlag } from "./guard";
+import { guardFlags, lureFlag, mergeHourlyFlags, readmeDownload, type GuardFlag } from "./guard";
 import {
   LURE_PRECHECK_AGAIN_MS,
   LURE_PRECHECK_CALL_MS,
   LURE_PRECHECK_MIN_LEFT_MS,
   LURE_PRECHECK_STEP_MS,
+  downloadPrecheckPick,
   lurePrecheckPick,
 } from "./lure-precheck";
 import { flagKey, saveFlags } from "./radar.server";
@@ -897,15 +898,74 @@ async function lurePrecheck(
     for (const [k, v] of Object.entries(raw as Record<string, unknown>))
       if (Number.isFinite(Number(k)) && typeof v === "number") readAt.set(Number(k), v);
   const picked = lurePrecheckPick(repos, readAt, Date.now());
-  if (picked.length === 0) return 0;
+  const downloads = downloadPrecheckPick(repos, readAt, Date.now());
+  if (picked.length === 0 && downloads.length === 0) return 0;
   const callMs = Math.min(
     LURE_PRECHECK_CALL_MS,
     Math.max(0, leftMs - (Date.now() - started) - 500),
   );
   if (callMs <= 0) return 0;
   const since = new Date(Date.now() - 90 * 86_400_000).toISOString();
-  const hits = await Promise.all(
-    picked.map(async (r) => {
+  const downloadHits = downloads.map(async (r) => {
+    try {
+      const signal = AbortSignal.timeout(callMs);
+      const owner = r.full_name.split("/")[0] ?? "";
+      const [tree, readme, user] = await Promise.all([
+        gh<{ tree: { path: string; type: string }[] }>(
+          `/repos/${r.full_name}/git/trees/HEAD`,
+          undefined,
+          signal,
+        ),
+        gh<{ content?: string; encoding?: string }>(
+          `/repos/${r.full_name}/readme`,
+          undefined,
+          signal,
+        ),
+        gh<{ created_at?: string }>(`/users/${owner}`, undefined, signal),
+      ]);
+      if (!tree || !Array.isArray(tree.tree)) return 0;
+      readAt.set(r.id, Date.now());
+      const root = tree.tree.slice(0, 80).map((e) => ({
+        path: e.path,
+        type: e.type === "tree" ? ("dir" as const) : ("file" as const),
+      }));
+      const text =
+        readme?.content && readme.encoding === "base64"
+          ? Buffer.from(readme.content, "base64").toString("utf8").slice(0, 20_000)
+          : null;
+      if (!readmeDownload(text, root)) return 0;
+      const flag = guardFlags({
+        description: null,
+        topics: [],
+        root,
+        readmeDownload: true,
+        ownerAgeDays: daysSince(user?.created_at),
+        repoAgeDays: daysSince(r.repo_created_at),
+      }).find((f) => f.id === "root-download");
+      if (!flag) return 0;
+      const stored = Array.isArray(r.flag_reasons)
+        ? (r.flag_reasons as unknown as GuardFlag[])
+        : [];
+      const merged = mergeHourlyFlags(
+        stored,
+        { description: r.description, topics: r.topics ?? [] },
+        undefined,
+        undefined,
+      );
+      const next = merged.some((f) => f.id === flag.id) ? merged : [...merged, flag];
+      await saveFlags(r.id, stored, next, {
+        fullName: r.full_name,
+        source: "Hourly download precheck (top level and README read for a fresh repo)",
+      });
+      return 1;
+    } catch (error) {
+      console.error(`[job] download precheck ${r.full_name} failed`, error);
+      return 0;
+    }
+  });
+  const hits = await Promise.all([
+    ...downloadHits,
+    ...picked.map(async (r) => {
       try {
         const signal = AbortSignal.timeout(callMs);
         const owner = r.full_name.split("/")[0] ?? "";
@@ -950,7 +1010,7 @@ async function lurePrecheck(
         return 0;
       }
     }),
-  );
+  ]);
   const now = Date.now();
   const value: Record<string, number> = {};
   for (const [id, at] of readAt) if (now - at < LURE_PRECHECK_AGAIN_MS) value[String(id)] = at;
@@ -961,7 +1021,7 @@ async function lurePrecheck(
   });
   const flagged = hits.filter((h) => h === 1).length;
   console.log(
-    `[job] lure precheck read ${picked.length}, flagged ${flagged}, ${Date.now() - started}ms`,
+    `[job] lure precheck read ${picked.length} + ${downloads.length} for downloads, flagged ${flagged}, ${Date.now() - started}ms`,
   );
   return flagged;
 }
