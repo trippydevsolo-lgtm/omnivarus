@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   budgeted,
+  deferEnrich,
   EARLY_PART,
   GUARD_PART,
   readingsCap,
@@ -237,5 +238,14 @@ describe("enrich pick", () => {
       row(2, { early_score: 90, momentum: 1, stars: 1, ext_at: "2026-12-26T00:00:00Z" }),
     ];
     expect(enrichPick(byScore, byMomentum, 4).map((r) => r.id)).toEqual([3, 2, 5, 4]);
+  });
+});
+
+describe("enrich waits when discovery ran in the same tick", () => {
+  it("defers enrich on the hour the daily discovery run did its work", () => {
+    expect(deferEnrich(true)).toBe(true);
+  });
+  it("runs enrich on every other hour", () => {
+    expect(deferEnrich(false)).toBe(false);
   });
 });

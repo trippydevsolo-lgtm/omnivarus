@@ -22,8 +22,17 @@ export function stepsFor(job: string, part: number): Step[] {
   }
   // Discovery first: it returns after one read unless its daily run is due, and from 28 Dec it was
   // cut off every hour after enrich and never finished. On the one hour a day it runs, enrich
-  // gets a little less time and picks up the rest next hour.
+  // skips that tick (see deferEnrich) and runs next hour.
   return ["discovery", "enrich", "sweep"];
+}
+
+/**
+ * Whether enrich should wait for next hour's tick: the daily discovery run already used this tick's
+ * time, and enrich started after it was cut off (29 Dec 10:25). Enrich runs hourly, so one hour late
+ * is harmless, and a cut-off run would leave it half done.
+ */
+export function deferEnrich(discoveryRan: boolean): boolean {
+  return discoveryRan;
 }
 
 /** Today's star-reading slice size: at most one eighth of the catalogue, never more than before. */
