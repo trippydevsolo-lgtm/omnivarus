@@ -11,8 +11,9 @@ export const GUARD_PART = READING_PARTS_COUNT - 2;
 export const EARLY_PART = READING_PARTS_COUNT - 1;
 
 export function stepsFor(job: string, part: number): Step[] {
-  // Sector history after the scan: a cheap check, and one closed day at most when a day is missing.
-  if (job === "qday") return ["qday", "history"];
+  // Sector history first: a cheap check, and one closed day at most when a day is missing. It ran
+  // after the scan at first and never got its turn: a slow scan used the tick, a cut-off one ended it.
+  if (job === "qday") return ["history", "qday"];
   if (job === "readings") {
     // Cheap fingerprint check first; publish only when today is missing, then the guard.
     if (part === GUARD_PART) return ["ledger", "guard"];
@@ -85,6 +86,15 @@ export async function budgeted<T, R>(
   return out;
 }
 
-/** Sector history starts only if this much of the tick is left, and writes only before its end. */
-export const HISTORY_START_BY_MS = 5000;
-export const HISTORY_DEADLINE_MS = 8500;
+/** Sector history writes only before this much of the tick has passed. */
+export const HISTORY_DEADLINE_MS = 7000;
+
+/**
+ * Whether the Q-Day scan waits for the next tick, ten minutes on: a history day was written (or
+ * started) in this one, so the two don't share the host's 10 seconds. Only while days are missing:
+ * the first 15 ticks, then once a day.
+ */
+export function deferQday(history: unknown): boolean {
+  const status = (history as { status?: string } | undefined)?.status;
+  return status === "recorded" || status === "out-of-time";
+}

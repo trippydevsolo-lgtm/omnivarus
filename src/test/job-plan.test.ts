@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   budgeted,
   deferEnrich,
+  deferQday,
   EARLY_PART,
   GUARD_PART,
   readingsCap,
@@ -55,7 +56,7 @@ describe("hourly job steps run in separate ticks", () => {
     expect(stepsFor("readings", 5)).toEqual(["readings"]);
   });
   it("records sector history after the Q-Day scan, never before it", () => {
-    expect(stepsFor("qday", 0)).toEqual(["qday", "history"]);
+    expect(stepsFor("qday", 0)).toEqual(["history", "qday"]);
   });
   it("runs every step somewhere in the hour", () => {
     const all = new Set(
@@ -251,5 +252,16 @@ describe("enrich waits when discovery ran in the same tick", () => {
   });
   it("runs enrich on every other hour", () => {
     expect(deferEnrich(false)).toBe(false);
+  });
+});
+
+describe("deferQday", () => {
+  it("waits when a history day was written or started", () => {
+    expect(deferQday({ status: "recorded", day: "2026-12-15" })).toBe(true);
+    expect(deferQday({ status: "out-of-time", day: "2026-12-15" })).toBe(true);
+  });
+  it("scans when history is up to date or failed", () => {
+    expect(deferQday({ status: "up-to-date" })).toBe(false);
+    expect(deferQday(undefined)).toBe(false);
   });
 });

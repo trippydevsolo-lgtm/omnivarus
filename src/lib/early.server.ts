@@ -51,7 +51,7 @@ import {
   budgeted,
   deferEnrich,
   HISTORY_DEADLINE_MS,
-  HISTORY_START_BY_MS,
+  deferQday,
   readingsCap,
   staleFirst,
   stepsFor,
@@ -1280,6 +1280,10 @@ export async function runJob(job: string, part: number) {
     try {
       if (step === "readings") result.readings = await refreshReadings(part);
       else if (step === "qday") {
+        if (deferQday(result.history)) {
+          result.qday = { status: "deferred" };
+          continue;
+        }
         // Start and finish markers, so a scan cut off mid-run is reported on the next tick.
         await warnIfUnfinished("qday");
         await claim("qday", 0);
@@ -1287,13 +1291,8 @@ export async function runJob(job: string, part: number) {
         result.qday = await runQday();
         await finished("qday", startedMs);
       } else if (step === "history") {
-        // A slow scan leaves no room: the missing day waits for the next tick, ten minutes on.
-        if (Date.now() - tickStartedMs > HISTORY_START_BY_MS)
-          result.history = { status: "skipped" };
-        else {
-          const { recordSectorDay } = await import("./sector-history.server");
-          result.history = await recordSectorDay(tickStartedMs + HISTORY_DEADLINE_MS);
-        }
+        const { recordSectorDay } = await import("./sector-history.server");
+        result.history = await recordSectorDay(tickStartedMs + HISTORY_DEADLINE_MS);
       } else if (step === "discovery") {
         const discovered = await discover();
         result.discovered = discovered ?? 0;

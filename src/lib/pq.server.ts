@@ -121,6 +121,7 @@ export async function runScan(
   owner: string,
   name: string,
   allowAdd: () => boolean = () => true,
+  budgetMs: number = SCAN_BUDGET_MS,
 ): Promise<ScanOutcome> {
   // Only reached through startScan, which requires sign-in, so a new name may be added, within
   // the same hourly cap as "Add repo".
@@ -141,7 +142,7 @@ export async function runScan(
   if (!claimed) return { status: "busy" };
 
   const full = repo.full_name;
-  const budget = AbortSignal.timeout(SCAN_BUDGET_MS);
+  const budget = AbortSignal.timeout(budgetMs);
   const searchTerm = (term: string) =>
     withinBudget(
       gh<CodeSearch>(

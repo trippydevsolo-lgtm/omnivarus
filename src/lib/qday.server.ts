@@ -9,6 +9,12 @@ import { reportError } from "./sentry";
 const TICK_URL = "https://omnivarus.dev/api/public/jobs/tick";
 /** The scheduler hangs up after 5 s; a scan slower than this is reported, since it is close to being cut off. */
 export const QDAY_SLOW_MS = 4_000;
+/**
+ * A scheduled scan's budget. The host stops background work about 10 seconds after the tick
+ * replies, so the 15-second budget of a scan someone starts was longer than the run itself: from
+ * 29 Dec 18:30 every scheduled scan was cut off before it could stop cleanly and save its report.
+ */
+export const QDAY_SCAN_BUDGET_MS = 6_000;
 
 /** What a scheduled scan outcome should say in Sentry, or null when it went as expected. */
 export function qdayProblem(
@@ -40,7 +46,7 @@ export async function runQday() {
   const startedMs = Date.now();
   // Logged before the scan, so a run that is still cut off names the repo it was on.
   console.log(`[qday] scanning ${repo}`);
-  const outcome = await runScan(owner, name);
+  const outcome = await runScan(owner, name, undefined, QDAY_SCAN_BUDGET_MS);
   const tookMs = Date.now() - startedMs;
   console.log(`[qday] ${repo} ${outcome.status} in ${tookMs}ms`);
   const problem = qdayProblem(repo, outcome, tookMs);

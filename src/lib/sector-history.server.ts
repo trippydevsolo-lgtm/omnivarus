@@ -1,7 +1,7 @@
 /**
  * Records one closed UTC day of sector history per call, oldest missing day first, so the first
  * runs fill the days since stored star readings began and later runs add yesterday. Runs in the
- * Q-Day tick after its scan, inside the host's 10-second window: a cheap check returns at once when
+ * Q-Day tick before its scan (which then waits ten minutes), inside the host's 10-second window: a cheap check returns at once when
  * every closed day is in, and a run that would pass its deadline stops before writing anything.
  */
 import { readIntelRows } from "./radar.functions";
