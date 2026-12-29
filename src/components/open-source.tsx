@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
+import { Count } from "@/components/count";
 import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, GitFork, Github, Star } from "lucide-react";
 
-import { formatCompact } from "@/lib/signals";
 import { stagger } from "@/lib/landing-fx";
 import { getOpenSource } from "@/lib/open-source.functions";
 import { HELP_WAYS, REPO_NAME, REPO_OWNER, REPO_URL } from "@/lib/open-source";
@@ -58,7 +58,7 @@ export function OpenSource() {
                   {label}
                 </dt>
                 <dd className="num mt-1 text-2xl font-bold">
-                  {value === undefined ? "–" : formatCompact(value)}
+                  {value === undefined ? "–" : <Count n={value} />}
                 </dd>
               </div>
             ))}

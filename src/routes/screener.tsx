@@ -1,4 +1,5 @@
 import { AdultListGate, AdultTag } from "@/components/adult-gate";
+import { Count } from "@/components/count";
 import { previewText } from "@/lib/feeds";
 import { RouteError } from "@/components/route-states";
 import { CompareButton } from "@/components/compare-tray";
@@ -37,7 +38,7 @@ import {
 import { listQuery, overviewQuery } from "@/lib/radar.queries";
 import { SECTOR_NAMES } from "@/lib/sectors";
 import { parseRepoRef } from "@/lib/repo-ref";
-import { classifySignal, formatCompact } from "@/lib/signals";
+import { classifySignal } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
 import { msg, useT, useTimeAgo, useNum } from "@/i18n";
@@ -960,14 +961,18 @@ function Screener() {
                         </td>
                         {extraCol ? (
                           <td className={cn(T.tdNum, SORTED_CELL)}>
-                            {search.sort === "stars_per_day"
-                              ? formatCompact(Number(r.stars_per_day ?? 0))
-                              : r.repo_created_at
-                                ? ago(r.repo_created_at, Date.now())
-                                : "—"}
+                            {search.sort === "stars_per_day" ? (
+                              <Count n={Number(r.stars_per_day ?? 0)} />
+                            ) : r.repo_created_at ? (
+                              ago(r.repo_created_at, Date.now())
+                            ) : (
+                              "—"
+                            )}
                           </td>
                         ) : null}
-                        <td className={cn(T.tdNum, cell("stars", ""))}>{formatCompact(r.stars)}</td>
+                        <td className={cn(T.tdNum, cell("stars", ""))}>
+                          <Count n={r.stars} />
+                        </td>
                         <td
                           className={cn(
                             T.tdNum,
@@ -975,7 +980,7 @@ function Screener() {
                             cell("forks", "hidden xl:table-cell"),
                           )}
                         >
-                          {formatCompact(r.forks)}
+                          <Count n={r.forks} />
                         </td>
                         <td className={cn(T.tdNum, cell("v1h", "hidden lg:table-cell"))}>
                           <Velocity value={r.v1h} measured={r.v1h_measured} estimate="hide" />

@@ -5,7 +5,7 @@ import { noStoreText } from "@/lib/http-cache";
 import { compareCardSvg } from "@/lib/og-card";
 import { pngResponse, svgToPng } from "@/lib/og-image.server";
 import { publicDb } from "@/lib/radar.server";
-import { formatCompact, formatVelocity } from "@/lib/signals";
+import { exactCount, formatVelocity } from "@/lib/signals";
 
 // Link-preview picture for a comparison (/compare?a=…&b=…). Reads stored readings only and never
 // starts a GitHub lookup. Untracked, flagged and adult repos are left off the picture.
@@ -38,7 +38,7 @@ export const Route = createFileRoute("/api/public/og/compare")({
             .filter((r): r is NonNullable<typeof r> => r !== null)
             .map((r) => ({
               fullName: r.full_name,
-              stars: formatCompact(r.stars),
+              stars: exactCount(r.stars),
               growth7: r.v7d_measured ? formatVelocity(r.v7d, true) : "Warming up",
             }));
           return pngResponse(await svgToPng(compareCardSvg({ repos })));

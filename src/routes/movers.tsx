@@ -1,4 +1,5 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
+import { Count } from "@/components/count";
 import { previewText, shareImage } from "@/lib/feeds";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { z } from "zod";
@@ -12,7 +13,6 @@ import { msg, useT, useNum } from "@/i18n";
 import { MOVER_SORTS } from "@/lib/movers";
 import { moversQuery } from "@/lib/radar.queries";
 import { SECTOR_NAMES } from "@/lib/sectors";
-import { formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
 const DESCRIPTION =
@@ -236,7 +236,7 @@ function MoversPage() {
                     <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
                       {r.sector ? <SectorChip sector={r.sector} /> : null}
                       <span className="label-mono text-muted-foreground">
-                        ★ {formatCompact(r.starsWeekAgo)} → {formatCompact(r.stars)}
+                        ★ <Count n={r.starsWeekAgo} /> → <Count n={r.stars} />
                       </span>
                     </span>
                   </Link>

@@ -8,7 +8,6 @@ import { OrderToggle } from "@/components/order-toggle";
 import { Pager } from "@/components/pager";
 import { SectorChip } from "@/components/repo-bits";
 import { sweepFindsQuery } from "@/lib/radar.queries";
-import { formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
 import { useT, useNum } from "@/i18n";
@@ -180,11 +179,9 @@ export function SweepFinds({
                   </td>
                   <td className={cn(T.tdNum, "whitespace-nowrap")}>
                     {r.found_stars !== null ? (
-                      <span className="text-muted-foreground">
-                        {formatCompact(r.found_stars)} →{" "}
-                      </span>
+                      <span className="text-muted-foreground">{num(r.found_stars)} → </span>
                     ) : null}
-                    {formatCompact(r.stars)}
+                    {num(r.stars)}
                   </td>
                   <td className={cn(T.tdNum, "hidden sm:table-cell")}>
                     {r.early_score === null ? (

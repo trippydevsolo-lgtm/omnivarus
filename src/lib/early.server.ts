@@ -1303,15 +1303,25 @@ export async function loadCalls() {
   const callRows = calls.data ?? [];
   const ids = [...new Set(callRows.map((c) => c.repo_id))];
   const live = ids.length
-    ? await db.from("repos").select("id, stars, early_score").in("id", ids)
-    : { data: [] as { id: number; stars: number; early_score: number | null }[] };
+    ? await db.from("repos").select("id, stars, early_score, fetched_at").in("id", ids)
+    : {
+        data: [] as {
+          id: number;
+          stars: number;
+          early_score: number | null;
+          fetched_at: string;
+        }[],
+      };
   const starsNow = new Map((live.data ?? []).map((r) => [r.id, r.stars]));
+  // When those stars were read, shown beside Stars now so the number is never undated.
+  const starsNowAt = new Map((live.data ?? []).map((r) => [r.id, r.fetched_at]));
   // Today's Early Signal, shown beside the score at the call. Display only: it never grades a call.
   const scoreNow = new Map((live.data ?? []).map((r) => [r.id, r.early_score]));
   return {
     calls: callRows.map((c) => ({
       ...c,
       stars_now: starsNow.get(c.repo_id) ?? null,
+      stars_now_at: starsNowAt.get(c.repo_id) ?? null,
       score_now: scoreNow.get(c.repo_id) ?? null,
     })),
     since: first.data?.[0]?.taken_at ?? null,
@@ -1337,9 +1347,17 @@ export async function loadCall(n: number) {
   if (row.error || total.error) throw new Error("Call unavailable");
   const c = row.data?.[0];
   if (!c) return { call: null, n, total: total.count ?? 0 };
-  const live = await db.from("repos").select("stars").eq("id", c.repo_id).maybeSingle();
+  const live = await db.from("repos").select("stars, fetched_at").eq("id", c.repo_id).maybeSingle();
   if (live.error) throw new Error("Call unavailable");
-  return { call: { ...c, stars_now: live.data?.stars ?? null }, n, total: total.count ?? 0 };
+  return {
+    call: {
+      ...c,
+      stars_now: live.data?.stars ?? null,
+      stars_now_at: live.data?.fetched_at ?? null,
+    },
+    n,
+    total: total.count ?? 0,
+  };
 }
 
 export const BOARD_SIZE = 25;

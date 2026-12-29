@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { Count } from "@/components/count";
 import {
   ArrowLeft,
   ArrowRight,
@@ -24,7 +25,7 @@ import {
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import type { RepoLike as RepoRow } from "@/lib/radar.queries";
 import { SECTOR_NAMES, sectorHue } from "@/lib/sectors";
-import { classifySignal, formatCompact, formatMomentum } from "@/lib/signals";
+import { classifySignal, formatMomentum } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
 import { msg, useT } from "@/i18n";
@@ -378,7 +379,7 @@ function ContactDialog({
       </div>
 
       <TileGrid className="grid-cols-2 sm:grid-cols-4">
-        <Tile label={tr("Stars")} value={formatCompact(repo.stars)} />
+        <Tile label={tr("Stars")} value={<Count n={repo.stars} />} />
         <Tile
           label={tr("Momentum")}
           value={formatMomentum(repo) ?? undefined}

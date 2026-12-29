@@ -1,4 +1,5 @@
 import { licenseShort } from "@/lib/signals";
+import { Count } from "@/components/count";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -8,7 +9,7 @@ import { DocsLink } from "@/components/kit";
 import { Momentum, SignalBadge, Velocity, WatchButton } from "@/components/repo-bits";
 import { heroReasons, starPath } from "@/lib/hero-dossier";
 import type { RepoRow } from "@/lib/radar.queries";
-import { classifySignal, formatCompact, timeAgo } from "@/lib/signals";
+import { classifySignal, timeAgo } from "@/lib/signals";
 
 import { useI18n, useT, useTimeAgo, useNum } from "@/i18n";
 /** The home hero's right column: a live mini-dossier of the loudest blip, with real actions. */
@@ -40,7 +41,12 @@ export function HeroDossier({
   const facts: [string, React.ReactNode][] = [
     ["Momentum", <Momentum repo={repo} className={accent} />],
     ["24h", <Velocity value={repo.v24h} measured={repo.v24h_measured} />],
-    ["Stars", <span className="num">{formatCompact(repo.stars)}</span>],
+    [
+      "Stars",
+      <span className="num">
+        <Count n={repo.stars} />
+      </span>,
+    ],
     ["Language", repo.language ?? "Not stated"],
     ["License", licenseShort(repo.license)],
     [

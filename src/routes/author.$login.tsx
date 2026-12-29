@@ -1,4 +1,5 @@
 import { rateText } from "@/lib/early";
+import { Count } from "@/components/count";
 import { previewText, shareImage } from "@/lib/feeds";
 import { RouteError } from "@/components/route-states";
 import { useSuspenseQuery } from "@tanstack/react-query";
@@ -18,7 +19,7 @@ import {
 } from "@/components/kit";
 import { RepoLine, SectionLabel, SectorChip } from "@/components/repo-bits";
 import { authorQuery } from "@/lib/radar.queries";
-import { formatCompact, fixed1 } from "@/lib/signals";
+import { fixed1 } from "@/lib/signals";
 
 import { msg, useT } from "@/i18n";
 export const Route = createFileRoute("/author/$login")({
@@ -161,7 +162,7 @@ function AuthorPage() {
 
         <TileGrid className="mt-8 grid-cols-2 md:grid-cols-4">
           <Tile label={tr("Tracked repos")} value={author.repos.length} />
-          <Tile label={tr("Tracked stars")} value={formatCompact(stars)} />
+          <Tile label={tr("Tracked stars")} value={<Count n={stars} />} />
           <Tile
             label={tr("Combined momentum")}
             info="momentum"
@@ -196,7 +197,7 @@ function AuthorPage() {
           <div className="panel p-4">
             <dt className="label-mono text-muted-foreground">{tr("GitHub followers")}</dt>
             <dd className="num mt-1 text-2xl">
-              {author.followers !== null ? formatCompact(author.followers) : "—"}
+              {author.followers !== null ? <Count n={author.followers} /> : "—"}
             </dd>
             <dd className="mt-1 text-xs text-muted-foreground">
               {author.followers !== null

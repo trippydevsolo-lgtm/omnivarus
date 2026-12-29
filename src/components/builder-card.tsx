@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { Count } from "@/components/count";
 import { Check, Link2, Share2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -7,7 +8,7 @@ import { FollowButton } from "@/components/follow-button";
 import { SectorChip } from "@/components/repo-bits";
 import { builderShareText, momentumShare } from "@/lib/builders";
 import type { Author } from "@/lib/radar.functions";
-import { formatCompact, fixed1 } from "@/lib/signals";
+import { fixed1 } from "@/lib/signals";
 import { SITE_ORIGIN } from "@/lib/feeds";
 
 import { useT } from "@/i18n";
@@ -62,7 +63,9 @@ export function BuilderCard({
         </div>
         <div>
           <dt className="label-mono text-muted-foreground">{tr("Stars")}</dt>
-          <dd className="font-mono text-sm tabular-nums">{formatCompact(author.stars)}</dd>
+          <dd className="font-mono text-sm tabular-nums">
+            <Count n={author.stars} />
+          </dd>
         </div>
         <div>
           <dt className="label-mono text-muted-foreground">{tr("Momentum")}</dt>
@@ -137,7 +140,7 @@ export function BuilderRow({ author, rank }: { author: Author; rank: number }) {
           {author.owner}
         </Link>
         <span className="label-mono block truncate text-muted-foreground">
-          {author.repos} {author.repos === 1 ? "repo" : "repos"} · {formatCompact(author.stars)}★ ·{" "}
+          {author.repos} {author.repos === 1 ? "repo" : "repos"} · <Count n={author.stars} />★ ·{" "}
           {author.top_repo}
         </span>
       </span>

@@ -1,4 +1,5 @@
 import { AdultListGate } from "@/components/adult-gate";
+import { Count } from "@/components/count";
 import { previewText } from "@/lib/feeds";
 import { RouteError } from "@/components/route-states";
 import { useQuery } from "@tanstack/react-query";
@@ -21,7 +22,7 @@ import { RISING_RATIO } from "@/lib/builders";
 import type { getBuilders } from "@/lib/builders.functions";
 import type { getAuthorsPage } from "@/lib/radar.functions";
 import { authorsQuery, buildersQuery, followersQuery } from "@/lib/radar.queries";
-import { formatCompact, fixed1 } from "@/lib/signals";
+import { fixed1 } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
 import { msg, useT, useNum } from "@/i18n";
@@ -286,7 +287,13 @@ function Authors() {
                           </Link>
                         </p>
                         <p className="label-mono mt-1 text-muted-foreground">
-                          {m.followers !== null ? `${formatCompact(m.followers)} followers · ` : ""}
+                          {m.followers !== null ? (
+                            <>
+                              <Count n={m.followers} /> followers ·{" "}
+                            </>
+                          ) : (
+                            ""
+                          )}
                           {tr("seen")} {m.moved_at.slice(0, 10)}
                         </p>
                       </li>
@@ -518,7 +525,9 @@ function Authors() {
                               </Link>
                             </td>
                             <td className={T.tdNum}>{a.repos}</td>
-                            <td className={T.tdNum}>{formatCompact(a.stars)}</td>
+                            <td className={T.tdNum}>
+                              <Count n={a.stars} />
+                            </td>
                             <td className={`${T.td} num text-right`}>{fixed1(a.momentum)}</td>
                           </tr>
                         ))}
