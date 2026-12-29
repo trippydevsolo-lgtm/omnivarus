@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("Who builds a sector, and which sectors are next door?"),
+    body: msg(
+      "Each sector page now says whether its repos come from many builders or a few, names the builders with two or more repos there, shows how many also build in other sectors and who holds the most stars. It also lists up to three sectors next door: the ones whose repos share the most topics, with topics found across many sectors counting for less, and how many builders the two share. It uses only owners and topics already stored. No score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("Is a sector alive, or going stale?"),
     body: msg(
       "Each sector page now says whether its repos are still being worked on. It sorts them by commits on their main branch in the past week: busy with 10 or more, some with 1 to 9, quiet this week, no push in 30 days, or archived, and shows what share of the week's stars went to repos with no commits, with the top few named. It uses only commit counts already stored when each repo's details were read; repos never read are left out, and the page says how many were checked. No score, label, flag or Call changes.",
