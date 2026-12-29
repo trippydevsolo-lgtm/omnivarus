@@ -1,0 +1,541 @@
+// Sector Intelligence table: sort, search, filter, open a row, pick sectors to compare, and
+// download exactly the rows on screen. Everything is worked out once from one cached read.
+import { Link, useNavigate } from "@tanstack/react-router";
+import { ArrowDown, ArrowUp, ChevronDown, Download, Minus } from "lucide-react";
+import { Fragment, useMemo, useState } from "react";
+
+import { StateBox, T } from "@/components/kit";
+import { NewTag } from "@/components/new-tag";
+import { hueStyle } from "@/components/repo-bits";
+import { useNum, useT } from "@/i18n";
+import { LEVEL_LABEL, sectorCoverage } from "@/lib/sector-coverage";
+import {
+  INTEL_FILTERS,
+  MAX_COMPARE,
+  WINDOWS,
+  filterIntel,
+  intelCsv,
+  pct,
+  rankOf,
+  sortIntel,
+  type IntelFilter,
+  type IntelSort,
+  type SectorIntel,
+  type WindowId,
+  type WindowStat,
+} from "@/lib/sector-intel";
+import { cn } from "@/lib/utils";
+
+const FILTER_LABELS: Record<IntelFilter, string> = {
+  breakout: "Has a Breakout",
+  cooling: "Has a Cooling repo",
+  launches: "Launched in 30 days",
+  measured: "24h measured",
+};
+
+/** A window's median growth with an arrow that also reads out, or why there's no figure. */
+export function Movement({ w, window }: { w: WindowStat; window: WindowId }) {
+  const tr = useT();
+  const num = useNum();
+  if (w.median === null)
+    return (
+      <span
+        className="label-mono text-muted-foreground"
+        title={
+          w.state === "insufficient"
+            ? tr("Only {n} repos have a measured {window} reading, fewer than 3", {
+                n: num(w.measured),
+                window,
+              })
+            : tr("No repo here has a measured {window} reading yet", { window })
+        }
+      >
+        {w.state === "insufficient" ? tr("Too few") : tr("Not yet")}
+      </span>
+    );
+  const dir = w.median > 0.05 ? "up" : w.median < -0.05 ? "down" : "flat";
+  const Icon = dir === "up" ? ArrowUp : dir === "down" ? ArrowDown : Minus;
+  return (
+    <span
+      className={cn(
+        "num inline-flex items-center justify-end gap-1",
+        dir === "up" ? "text-signal" : dir === "down" ? "text-ice" : "text-muted-foreground",
+      )}
+    >
+      <Icon className="size-3" aria-hidden="true" />
+      <span className="sr-only">
+        {dir === "up" ? tr("Up") : dir === "down" ? tr("Down") : tr("Flat")}
+      </span>
+      {pct(w.median)}
+    </span>
+  );
+}
+
+function SignalMix({ s }: { s: SectorIntel }) {
+  const tr = useT();
+  const num = useNum();
+  const parts = [
+    { k: "BREAKOUT", a: "B", n: s.signals.BREAKOUT, c: "bg-hot", label: tr("Breakout") },
+    { k: "CLIMBING", a: "Cl", n: s.signals.CLIMBING, c: "bg-signal", label: tr("Climbing") },
+    { k: "STEADY", a: "S", n: s.signals.STEADY, c: "bg-muted-foreground/40", label: tr("Steady") },
+    { k: "COOLING", a: "Co", n: s.signals.COOLING, c: "bg-ice", label: tr("Cooling") },
+  ] as const;
+  return (
+    <span className="flex min-w-[9rem] flex-col gap-1">
+      <span className="flex h-1.5 w-full overflow-hidden bg-border" aria-hidden="true">
+        {parts.map((p) =>
+          p.n > 0 ? (
+            <span key={p.k} className={p.c} style={{ width: `${(p.n / s.count) * 100}%` }} />
+          ) : null,
+        )}
+      </span>
+      <span className="label-mono flex gap-2 text-muted-foreground">
+        {parts.map((p) => (
+          <span key={p.k} title={p.label}>
+            <span className="sr-only">{p.label} </span>
+            <span aria-hidden="true">{p.a}</span>
+            <span className="num">{num(p.n)}</span>
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+}
+
+function downloadCsv(rows: SectorIntel[], readAt: string) {
+  const blob = new Blob([intelCsv(rows, readAt)], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `omnivarus-sectors-${readAt.slice(0, 10)}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export type IntelSearch = {
+  sort?: IntelSort | undefined;
+  asc?: boolean | undefined;
+  q?: string | undefined;
+  has?: IntelFilter | undefined;
+  sel?: string[] | undefined;
+};
+
+export function SectorIntelTable({
+  data,
+  readAt,
+  search,
+}: {
+  data: SectorIntel[];
+  readAt: string;
+  search: IntelSearch;
+}) {
+  const tr = useT();
+  const num = useNum();
+  const navigate = useNavigate({ from: "/sectors" });
+  const [open, setOpen] = useState<string | null>(null);
+  const sort = search.sort ?? "median";
+  const asc = !!search.asc;
+  const sel = useMemo(() => search.sel ?? [], [search.sel]);
+  const ranks = useMemo(() => rankOf(data), [data]);
+  const rows = useMemo(
+    () => sortIntel(filterIntel(data, search.q, search.has), sort, asc),
+    [data, search.q, search.has, sort, asc],
+  );
+  const picked = useMemo(
+    () => sel.map((n) => data.find((s) => s.sector === n)).filter((s): s is SectorIntel => !!s),
+    [data, sel],
+  );
+
+  const setSearch = (patch: Partial<IntelSearch>) =>
+    void navigate({
+      search: (prev) => ({ ...prev, ...patch }),
+      replace: true,
+      resetScroll: false,
+    });
+  const toggle = (name: string) => {
+    const next = sel.includes(name) ? sel.filter((s) => s !== name) : [...sel, name];
+    if (next.length > MAX_COMPARE) return;
+    setSearch({ sel: next.length ? next : undefined });
+  };
+
+  const head = (id: IntelSort, label: string, right = true) => {
+    const on = sort === id;
+    const up = on && asc;
+    return (
+      <th
+        scope="col"
+        aria-sort={on ? ((id === "name") !== up ? "ascending" : "descending") : "none"}
+        className={cn("px-3 py-2 font-normal", right && "text-right")}
+      >
+        <button
+          type="button"
+          onClick={() =>
+            setSearch({
+              sort: id === "median" ? undefined : id,
+              asc: on && !asc ? true : undefined,
+            })
+          }
+          className={cn(
+            "label-mono inline-flex min-h-9 items-center gap-1 hover:text-signal",
+            on ? "text-signal" : "text-muted-foreground",
+          )}
+        >
+          {label}
+          {on ? (
+            (id === "name") !== up ? (
+              <ArrowUp className="size-3" aria-hidden="true" />
+            ) : (
+              <ArrowDown className="size-3" aria-hidden="true" />
+            )
+          ) : null}
+        </button>
+      </th>
+    );
+  };
+
+  return (
+    <div className="mt-8 grid gap-4">
+      <div className="flex flex-wrap items-end gap-3">
+        <label className="grid gap-1">
+          <span className="label-mono text-muted-foreground">{tr("Find a sector")}</span>
+          <input
+            type="search"
+            defaultValue={search.q ?? ""}
+            onChange={(e) => setSearch({ q: e.target.value.slice(0, 60) || undefined })}
+            className="field min-h-10 w-56 max-w-full"
+            placeholder={tr("Rust, AI, DevOps…")}
+          />
+        </label>
+        <div role="group" aria-label={tr("Show only")} className="flex flex-wrap gap-1.5">
+          {INTEL_FILTERS.map((f) => (
+            <button
+              key={f}
+              type="button"
+              aria-pressed={search.has === f}
+              onClick={() => setSearch({ has: search.has === f ? undefined : f })}
+              className={cn("chip min-h-9", search.has === f && "border-signal text-signal")}
+            >
+              {tr(FILTER_LABELS[f])}
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          onClick={() => downloadCsv(rows, readAt)}
+          disabled={rows.length === 0}
+          className="btn-line ml-auto inline-flex min-h-10 items-center gap-2"
+        >
+          <Download className="size-4" aria-hidden="true" />
+          {tr("Download CSV ({n} rows)", { n: num(rows.length) })}
+        </button>
+      </div>
+
+      {picked.length > 0 ? <ComparePanel picked={picked} onRemove={toggle} /> : null}
+
+      {rows.length === 0 ? (
+        <StateBox kind="empty">{tr("No sector matches. Clear the search or the filter.")}</StateBox>
+      ) : (
+        <div className="panel overflow-x-auto">
+          <table className="w-full min-w-[62rem] text-sm">
+            <caption className="sr-only">
+              {tr(
+                "Sectors with their tracked repos, median momentum, 24-hour movement, signals and recent launches",
+              )}
+            </caption>
+            <thead className="text-left">
+              <tr className={T.headRow}>
+                <th
+                  scope="col"
+                  className="label-mono w-10 px-3 py-2 font-normal text-muted-foreground"
+                >
+                  <span className="sr-only">{tr("Compare")}</span>
+                </th>
+                <th scope="col" className="label-mono px-3 py-2 font-normal text-muted-foreground">
+                  #
+                </th>
+                {head("name", tr("Sector"), false)}
+                {head("count", tr("Repos"))}
+                {head("median", tr("Median momentum"))}
+                {head("move", tr("24h move"))}
+                {head("gained", tr("Stars in 24h"))}
+                {head("breakout", tr("Signals"), false)}
+                {head("launches", tr("Launched 30d"))}
+                <th scope="col" className="w-10 px-3 py-2">
+                  <span className="sr-only">{tr("Details")}</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((s) => {
+                const isOpen = open === s.sector;
+                const checked = sel.includes(s.sector);
+                const full = !checked && sel.length >= MAX_COMPARE;
+                const cov = sectorCoverage(s.sector);
+                const detailId = `intel-${s.sector.replace(/\W+/g, "-")}`;
+                return (
+                  <Fragment key={s.sector}>
+                    <tr style={hueStyle(s.sector)} className={T.row}>
+                      <td className="px-3 py-2">
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          disabled={full}
+                          onChange={() => toggle(s.sector)}
+                          aria-label={tr("Compare {sector}", { sector: s.sector })}
+                          title={full ? tr("Up to 4 sectors at once") : undefined}
+                          className="size-5 accent-(--color-signal)"
+                        />
+                      </td>
+                      <td className="label-mono px-3 py-2 text-muted-foreground">
+                        {ranks.get(s.sector)}
+                      </td>
+                      <td className="px-3 py-2">
+                        <span className="flex flex-wrap items-center gap-2">
+                          <Link
+                            to="/sector/$name"
+                            params={{ name: s.sector }}
+                            className="hue-text inline-flex min-h-9 items-center font-sans text-sm font-bold uppercase hover:underline"
+                          >
+                            {s.sector}
+                          </Link>
+                          <NewTag sector={s.sector} className="text-signal" />
+                          {cov ? (
+                            <span className="label-mono text-muted-foreground">
+                              {tr(LEVEL_LABEL[cov.level])}
+                            </span>
+                          ) : null}
+                        </span>
+                      </td>
+                      <td className="num px-3 py-2 text-right">{num(s.count)}</td>
+                      <td className="num px-3 py-2 text-right">
+                        <span
+                          title={
+                            s.medianState === "estimated"
+                              ? tr(
+                                  "Estimated: fewer than half these repos have all three windows measured",
+                                )
+                              : undefined
+                          }
+                        >
+                          {s.medianState === "estimated" ? "≈" : ""}
+                          {s.median.toFixed(1)}
+                        </span>
+                      </td>
+                      <td className="px-3 py-2 text-right">
+                        <Movement w={s.windows["24h"]} window="24h" />
+                        <span className="label-mono block text-muted-foreground">
+                          {tr("{n} measured", { n: num(s.windows["24h"].measured) })}
+                        </span>
+                      </td>
+                      <td className="num px-3 py-2 text-right">
+                        {s.windows["24h"].measured > 0 ? (
+                          `+${num(s.gained24h)}`
+                        ) : (
+                          <span className="label-mono text-muted-foreground">{tr("Not yet")}</span>
+                        )}
+                      </td>
+                      <td className="px-3 py-2">
+                        <SignalMix s={s} />
+                      </td>
+                      <td className="num px-3 py-2 text-right">{num(s.launches30d)}</td>
+                      <td className="px-3 py-2">
+                        <button
+                          type="button"
+                          aria-expanded={isOpen}
+                          aria-controls={detailId}
+                          onClick={() => setOpen(isOpen ? null : s.sector)}
+                          className="inline-flex size-9 items-center justify-center text-muted-foreground hover:text-signal"
+                        >
+                          <ChevronDown
+                            className={cn(
+                              "size-4 transition-transform motion-reduce:transition-none",
+                              isOpen && "rotate-180",
+                            )}
+                            aria-hidden="true"
+                          />
+                          <span className="sr-only">
+                            {tr("Details for {sector}", { sector: s.sector })}
+                          </span>
+                        </button>
+                      </td>
+                    </tr>
+                    {isOpen ? (
+                      <tr id={detailId} className="border-b border-border/60">
+                        <td colSpan={10} className="px-3 pb-4 pt-1">
+                          <RowDetail s={s} />
+                        </td>
+                      </tr>
+                    ) : null}
+                  </Fragment>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+      <p className="label-mono text-muted-foreground">
+        {tr(
+          "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals: B Breakout, Cl Climbing, S Steady, Co Cooling, the same rules as every repo badge.",
+        )}
+      </p>
+    </div>
+  );
+}
+
+function RowDetail({ s }: { s: SectorIntel }) {
+  const tr = useT();
+  const num = useNum();
+  return (
+    // Sticks to the left edge so a phone sees the whole panel without scrolling the wide table.
+    <div className="sticky left-0 grid w-[min(100%,calc(100vw-3rem))] gap-4 sm:grid-cols-3 lg:w-auto">
+      <div className="well p-3">
+        <p className="label-mono text-muted-foreground">{tr("Median growth by window")}</p>
+        <dl className="mt-2 grid gap-1">
+          {WINDOWS.map((w) => (
+            <div key={w} className="flex items-center justify-between gap-3">
+              <dt className="label-mono">{w}</dt>
+              <dd className="text-right">
+                <Movement w={s.windows[w]} window={w} />
+                <span className="label-mono ml-2 text-muted-foreground">
+                  {tr("{n} measured", { n: num(s.windows[w].measured) })}
+                </span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <div className="well p-3">
+        <p className="label-mono text-muted-foreground">{tr("Recent launches")}</p>
+        <p className="mt-2 text-sm">
+          {tr("{a} in 7 days · {b} in 30 days", { a: num(s.launches7d), b: num(s.launches30d) })}
+        </p>
+        <p className="label-mono mt-1 text-muted-foreground">
+          {tr("{n} of {m} repos have all three windows measured", {
+            n: num(s.fullyMeasured),
+            m: num(s.count),
+          })}
+        </p>
+      </div>
+      <div className="well p-3">
+        <p className="label-mono text-muted-foreground">{tr("Loudest repos")}</p>
+        {s.top.length ? (
+          <ol className="mt-2 grid gap-1">
+            {s.top.map((r) => (
+              <li key={`${r.owner}/${r.name}`} className="flex items-center justify-between gap-2">
+                <Link
+                  to="/repo/$owner/$name"
+                  params={{ owner: r.owner, name: r.name }}
+                  className="truncate font-mono text-sm hover:text-signal"
+                >
+                  {r.owner}/{r.name}
+                </Link>
+                <span className="num shrink-0 text-muted-foreground">{r.momentum.toFixed(1)}</span>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p className="label-mono mt-2 text-muted-foreground">{tr("No growth evidence yet")}</p>
+        )}
+        <Link
+          to="/sector/$name"
+          params={{ name: s.sector }}
+          className="label-mono mt-2 inline-flex min-h-9 items-center underline underline-offset-4 hover:text-signal"
+        >
+          {tr("Open {sector}", { sector: s.sector })}
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+function ComparePanel({
+  picked,
+  onRemove,
+}: {
+  picked: SectorIntel[];
+  onRemove: (s: string) => void;
+}) {
+  const tr = useT();
+  const num = useNum();
+  const rowsDef: { label: string; cell: (s: SectorIntel) => React.ReactNode }[] = [
+    { label: tr("Repos"), cell: (s) => num(s.count) },
+    {
+      label: tr("Median momentum"),
+      cell: (s) => `${s.medianState === "estimated" ? "≈" : ""}${s.median.toFixed(1)}`,
+    },
+    ...WINDOWS.map((w) => ({
+      label: tr("{window} move", { window: w }),
+      cell: (s: SectorIntel) => <Movement w={s.windows[w]} window={w} />,
+    })),
+    {
+      label: tr("Stars in 24h"),
+      cell: (s) => (s.windows["24h"].measured > 0 ? `+${num(s.gained24h)}` : tr("Not yet")),
+    },
+    { label: tr("Breakout"), cell: (s) => num(s.signals.BREAKOUT) },
+    { label: tr("Climbing"), cell: (s) => num(s.signals.CLIMBING) },
+    { label: tr("Cooling"), cell: (s) => num(s.signals.COOLING) },
+    { label: tr("Launched 30d"), cell: (s) => num(s.launches30d) },
+  ];
+  return (
+    <section aria-label={tr("Sector comparison")} className="panel overflow-x-auto p-3">
+      <table className="w-full text-sm">
+        <caption className="label-mono mb-2 text-left text-muted-foreground">
+          {picked.length === 1
+            ? tr("Pick one more sector to compare")
+            : tr("Comparing {n} sectors", { n: picked.length })}
+        </caption>
+        <thead>
+          <tr className={T.headRow}>
+            <th
+              scope="col"
+              className="label-mono px-3 py-2 text-left font-normal text-muted-foreground"
+            >
+              <span className="sr-only">{tr("Figure")}</span>
+            </th>
+            {picked.map((s) => (
+              <th
+                key={s.sector}
+                scope="col"
+                style={hueStyle(s.sector)}
+                className="px-3 py-2 text-right font-normal"
+              >
+                <span className="inline-flex items-center gap-1">
+                  <span className="hue-text font-sans text-sm font-bold uppercase">{s.sector}</span>
+                  <button
+                    type="button"
+                    onClick={() => onRemove(s.sector)}
+                    className="inline-flex size-8 items-center justify-center text-muted-foreground hover:text-foreground"
+                  >
+                    <span aria-hidden="true">×</span>
+                    <span className="sr-only">
+                      {tr("Stop comparing {sector}", { sector: s.sector })}
+                    </span>
+                  </button>
+                </span>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rowsDef.map((r) => (
+            <tr key={r.label} className={T.row}>
+              <th
+                scope="row"
+                className="label-mono px-3 py-2 text-left font-normal text-muted-foreground"
+              >
+                {r.label}
+              </th>
+              {picked.map((s) => (
+                <td key={s.sector} className="num px-3 py-2 text-right">
+                  {r.cell(s)}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  );
+}

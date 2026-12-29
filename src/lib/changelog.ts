@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("Sectors Table: compare, filter and download"),
+    body: msg(
+      "The Sectors Table now shows what the other views don't: each sector's measured 1-hour, 24-hour and 7-day growth with how many repos it rests on, stars gained in the last 24 hours, its Breakout, Climbing, Steady and Cooling counts, and how many repos launched on GitHub in the last 30 days. Search it, filter it, open a row for its loudest repos, tick up to 4 sectors to compare side by side, and download what you see as a CSV. A growth figure from fewer than 3 measured repos shows Too few instead of a number, and estimated readings are never counted as measured. Everything comes from data Omnivarus already stores. No score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("New sector: Networking & VPN"),
     body: msg(
       "Networking & VPN gathers VPNs, tunnels, proxies, DNS resolvers, mesh networks and network monitors, such as Tailscale, headscale, frp and Sniffnet. It gets its own sector page and shows Basic checks, because its main risk is what a tool does with the traffic it carries, and Omnivarus doesn't connect to or run it. Omnivarus now sweeps 28 sectors, adding the vpn and wireguard topics. 26 tracked repos that are networking tools first moved in after a repo-by-repo review. Repos that only mention networking, such as blockchains, LLM proxies, remote desktops and security tools, stay where they are, and no repo's GitHub topics were changed. No score, label, flag or Call changes.",

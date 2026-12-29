@@ -21,6 +21,7 @@ import { LIST_COLS, SEED_STEPS, loadRepo, publicDb, runSweep, withSparks } from 
 import { ADULT_FILTER } from "./adult";
 import { SECTOR_NAMES } from "./sectors";
 import { sectorHeat, unsortedCount, type HeatInput, type SectorHeatData } from "./sector-heat";
+import { sectorIntel, type IntelInput, type SectorIntelData } from "./sector-intel";
 
 export type Overview = {
   repos: number;
@@ -578,6 +579,51 @@ export const getSectorHeat = createServerFn({ method: "GET" }).handler(
     } catch (e) {
       if (!(e instanceof NotCached)) console.error(e);
       return { heat: [], unsorted: 0 };
+    }
+  },
+);
+
+/**
+ * Sector Intelligence for the Sectors page: one read of the catalogue, kept for two minutes and
+ * shared by the Heatmap, Table and Charts views. Flagged and adult repos are never read.
+ */
+export const getSectorIntel = createServerFn({ method: "GET" }).handler(
+  async (): Promise<SectorIntelData> => {
+    try {
+      return await pageCache.get("sector-intel:v1", async () => {
+        const db = publicDb();
+        const rows: IntelInput[] = [];
+        for (let page = 0; page < HEAT_MAX_PAGES; page++) {
+          const { data, error } = await db
+            .from("repos")
+            .select(
+              "sector, owner, name, stars, momentum, v1h, v24h, v7d, v1h_measured, v24h_measured, v7d_measured, gain_24h, repo_created_at",
+            )
+            .eq("flagged", false)
+            .not("full_name", "imatch", ADULT_FILTER.name)
+            .or(ADULT_FILTER.description)
+            .not("topics", "ov", ADULT_FILTER.topics)
+            .order("id", { ascending: true })
+            .range(page * HEAT_PAGE, page * HEAT_PAGE + HEAT_PAGE - 1);
+          if (error) throw new NotCached(error.message);
+          rows.push(...((data ?? []) as IntelInput[]));
+          if (!data || data.length < HEAT_PAGE) break;
+        }
+        const now = Date.now();
+        const sectors = sectorIntel(rows, SECTOR_NAMES, now);
+        if (sectors.length === 0) throw new NotCached("no sector readings");
+        return {
+          sectors,
+          unsorted: unsortedCount(rows, SECTOR_NAMES),
+          readAt: new Date(now).toISOString(),
+        };
+      });
+    } catch (e) {
+      // No readings yet is a warming-up state, not an error; a failed read is an error the page can retry.
+      if (e instanceof NotCached && e.message === "no sector readings")
+        return { sectors: [], unsorted: 0, readAt: new Date().toISOString() };
+      console.error(e);
+      throw new Error("Sector readings could not load.");
     }
   },
 );
