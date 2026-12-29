@@ -15,7 +15,13 @@ function strip(widths: number[], open: number, clientWidth: number) {
     offsetWidth: widths[open],
     parentElement: lis[open],
   };
-  const ul = { scrollWidth: x - 4, clientWidth, scrollLeft: 0, style: { paddingInlineEnd: "" } };
+  const ul = {
+    scrollWidth: x - 4,
+    clientWidth,
+    scrollLeft: 0,
+    style: { paddingInlineEnd: "" },
+    children: lis,
+  };
   revealTab(ul as unknown as HTMLElement, on as unknown as HTMLElement);
   return { ul, lis };
 }
@@ -38,6 +44,11 @@ describe("revealTab", () => {
     expect(end.style.paddingInlineEnd).toBe(
       `${lis[3]!.offsetLeft - STRIP_PAD - (end.scrollWidth - end.clientWidth)}px`,
     );
+  });
+  it("scrolls to the end rather than open a blank over a third of the strip", () => {
+    const { ul } = strip([90, 100, 130, 60, 250, 110], 5, 300);
+    expect(ul.scrollLeft).toBe(ul.scrollWidth - ul.clientWidth);
+    expect(ul.style.paddingInlineEnd).toBe("");
   });
   it("leaves a strip that fits alone", () => {
     expect(strip([60, 60], 1, 300).ul.scrollLeft).toBe(0);

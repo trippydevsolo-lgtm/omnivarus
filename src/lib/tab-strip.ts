@@ -16,10 +16,12 @@ export function revealTab(ul: HTMLElement, on: HTMLElement) {
     prev && fits(prev.offsetLeft - STRIP_PAD)
       ? prev.offsetLeft - STRIP_PAD
       : on.offsetLeft - STRIP_PAD;
-  const left = Math.max(0, want);
+  let left = Math.max(0, want);
   // Near the end the strip can't scroll far enough to start on a whole tab, so the first one
-  // showed half cut ("‹ DS"). A little room after the last tab lets it.
-  if (left > max) ul.style.paddingInlineEnd = `${Math.ceil(left - max)}px`;
+  // showed half cut ("‹ DS"). A little room after the last tab lets it; but a blank over a third
+  // of the strip hides more than a half-cut tab would, so then it just goes to the end.
+  if (left - max > ul.clientWidth / 3) left = max;
+  else if (left > max) ul.style.paddingInlineEnd = `${Math.ceil(left - max)}px`;
   ul.scrollLeft = left;
 }
 

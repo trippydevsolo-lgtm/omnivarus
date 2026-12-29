@@ -99,7 +99,7 @@ export function EdgeArrows({ edges }: { edges: { start: boolean; end: boolean } 
         <span
           aria-hidden="true"
           data-testid="tabs-less"
-          className="pointer-events-none absolute inset-y-0 left-0 flex items-center bg-background px-1.5 font-mono text-lg text-signal"
+          className="pointer-events-none absolute inset-y-0 left-0 flex w-7 items-center justify-center bg-background font-mono text-lg text-signal"
         >
           ‹
         </span>
@@ -108,7 +108,7 @@ export function EdgeArrows({ edges }: { edges: { start: boolean; end: boolean } 
         <span
           aria-hidden="true"
           data-testid="tabs-more"
-          className="pointer-events-none absolute inset-y-0 right-0 flex items-center bg-background px-1.5 font-mono text-lg text-signal"
+          className="pointer-events-none absolute inset-y-0 right-0 flex w-7 items-center justify-center bg-background font-mono text-lg text-signal"
         >
           ›
         </span>
