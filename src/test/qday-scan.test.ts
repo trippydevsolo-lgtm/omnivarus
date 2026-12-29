@@ -40,3 +40,17 @@ describe("qdayProblem", () => {
     expect(qdayProblem("a/b", { status: "done" }, QDAY_SLOW_MS + 1)).toContain("took");
   });
 });
+
+describe("scan budget", () => {
+  it("turns a request cut off by the budget into a failed answer", async () => {
+    const { withinBudget } = await import("@/lib/pq.server");
+    const cut = Promise.reject(new DOMException("The operation timed out.", "TimeoutError"));
+    expect(await withinBudget(cut)).toBeNull();
+    expect(await withinBudget(Promise.resolve({ total_count: 2 }))).toEqual({ total_count: 2 });
+  });
+  it("reports a scan that ran out of time and kept its earlier report", () => {
+    expect(
+      qdayProblem("a/b", { status: "kept", failedSearches: 0, timedOut: true }, 15_000),
+    ).toContain("ran out of time");
+  });
+});

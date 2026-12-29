@@ -13,10 +13,12 @@ export const QDAY_SLOW_MS = 4_000;
 /** What a scheduled scan outcome should say in Sentry, or null when it went as expected. */
 export function qdayProblem(
   repo: string,
-  outcome: { status: string; failedSearches?: number },
+  outcome: { status: string; failedSearches?: number; timedOut?: boolean },
   tookMs: number,
 ): string | null {
   if (outcome.status === "not_found") return `Q-Day scan: ${repo} not found on GitHub`;
+  if (outcome.status === "kept" && outcome.timedOut)
+    return `Q-Day scan: ${repo} kept its earlier report, the scan ran out of time (${outcome.failedSearches ?? 0} of 9 code searches failed)`;
   if (outcome.status === "kept")
     return `Q-Day scan: ${repo} kept its earlier report, ${outcome.failedSearches ?? "some"} of 9 code searches failed`;
   if (outcome.status === "cached")
@@ -36,6 +38,8 @@ export async function runQday() {
   if (!repo) return { repo: null, status: "all fresh" };
   const [owner = "", name = ""] = repo.split("/");
   const startedMs = Date.now();
+  // Logged before the scan, so a run that is still cut off names the repo it was on.
+  console.log(`[qday] scanning ${repo}`);
   const outcome = await runScan(owner, name);
   const tookMs = Date.now() - startedMs;
   console.log(`[qday] ${repo} ${outcome.status} in ${tookMs}ms`);

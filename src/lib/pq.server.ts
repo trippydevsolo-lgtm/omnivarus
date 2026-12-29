@@ -38,8 +38,27 @@ export type ScanOutcome =
       scannedAt: string;
       fullName: string;
       failedSearches: number;
+      /** True when the scan budget ran out before every request answered. */
+      timedOut?: boolean;
     }
   | { status: "busy" | "not_found" | "limited" };
+
+/**
+ * Every GitHub and OSV request of one scan shares this budget. A request with no time limit (a big
+ * repo's SBOM, a slow OSV batch) could hang until the background run was killed, with nothing saved
+ * or reported: most likely why three scheduled scans on 29 Dec were cut off. Past the budget the scan stops,
+ * keeps any complete earlier report and says so.
+ */
+export const SCAN_BUDGET_MS = 15_000;
+
+/** A request cut off by the scan budget counts as a failed answer, never as an empty one. */
+export async function withinBudget<T>(work: Promise<T | null>): Promise<T | null> {
+  try {
+    return await work;
+  } catch {
+    return null;
+  }
+}
 
 /** Code searches in flight at once: fast enough to finish well inside a scheduled run, gentle enough for GitHub's burst limits. */
 export const SEARCH_CONCURRENCY = 3;
@@ -122,16 +141,25 @@ export async function runScan(
   if (!claimed) return { status: "busy" };
 
   const full = repo.full_name;
+  const budget = AbortSignal.timeout(SCAN_BUDGET_MS);
   const searchTerm = (term: string) =>
-    gh<CodeSearch>(`/search/code?q=${encodeURIComponent(`${term} repo:${full}`)}&per_page=1`);
+    withinBudget(
+      gh<CodeSearch>(
+        `/search/code?q=${encodeURIComponent(`${term} repo:${full}`)}&per_page=1`,
+        undefined,
+        budget,
+      ),
+    );
   // A family's hit count is its best single term, so a file matching two terms is not counted twice.
   // Code search allows 10 requests a minute for the whole app; one scan makes nine, and the shared
   // scan gap keeps scans a minute apart. Up to three run at once so a scan ends in seconds, not tens.
   const families = [...VULNERABLE_FAMILIES, ...PQC_FAMILIES];
   const terms = families.flatMap((f) => f.terms.map((term) => ({ id: f.id, term })));
   const [sbom, advisories, answers] = await Promise.all([
-    gh<Sbom>(`/repos/${full}/dependency-graph/sbom`),
-    gh<Advisory[]>(`/repos/${full}/security-advisories?per_page=20`),
+    withinBudget(gh<Sbom>(`/repos/${full}/dependency-graph/sbom`, undefined, budget)),
+    withinBudget(
+      gh<Advisory[]>(`/repos/${full}/security-advisories?per_page=20`, undefined, budget),
+    ),
     mapLimited(terms, SEARCH_CONCURRENCY, (t) => searchTerm(t.term)),
   ]);
   const failedSearches = answers.filter((a) => a === null).length;
@@ -161,12 +189,13 @@ export async function runScan(
   // Known vulnerabilities for pinned dependency versions, from the OSV database.
   let vulnerablePackages: ScanResult["vulnerablePackages"] = null;
   const pinned = [...new Set(purls)].filter((p) => /@[0-9][0-9A-Za-z.+-]*$/.test(p)).slice(0, 500);
-  if (pinned.length > 0) {
+  if (pinned.length > 0 && !budget.aborted) {
     try {
       const res = await fetch("https://api.osv.dev/v1/querybatch", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ queries: pinned.map((purl) => ({ package: { purl } })) }),
+        signal: budget,
       });
       if (res.ok) {
         const body = (await res.json()) as { results: { vulns?: { id: string }[] }[] };
@@ -209,9 +238,11 @@ export async function runScan(
   };
   const score = pqScore(result);
   const scannedAt = new Date().toISOString();
-  // Keep a complete earlier report rather than replacing it with a partial search.
-  if (!result.codeSearched && existing?.result.codeSearched) {
-    return { status: "kept", ...existing, failedSearches };
+  // Keep a complete earlier report rather than replacing it with a partial search, or with one
+  // whose dependency list or advisories were cut off by the budget.
+  const timedOut = budget.aborted;
+  if ((!result.codeSearched || timedOut) && existing?.result.codeSearched) {
+    return { status: "kept", ...existing, failedSearches, ...(timedOut ? { timedOut } : {}) };
   }
   const { error } = await supabaseAdmin.from("pq_scans").upsert({
     repo_id: repo.id,
