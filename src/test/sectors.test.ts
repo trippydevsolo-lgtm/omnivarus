@@ -129,8 +129,8 @@ describe("rules from the 25 Dec Uncatalogued review", () => {
 describe("Formal Methods sector (28 Dec)", () => {
   it("is a sector with a Lean sweep, after the older sectors", () => {
     expect(SECTOR_NAMES).toContain("Formal Methods");
-    expect(SECTOR_NAMES.at(-2)).toBe("Formal Methods");
-    expect(SECTOR_NAMES).toHaveLength(27);
+    expect(SECTOR_NAMES.at(-3)).toBe("Formal Methods");
+    expect(SECTOR_NAMES).toHaveLength(28);
   });
 
   it("places proof and verification repos by topic", () => {

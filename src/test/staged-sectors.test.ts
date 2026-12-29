@@ -26,9 +26,9 @@ describe("staged sectors", () => {
   });
 
   it("matches by topic, case-insensitively, or by language", () => {
-    const net = STAGED_SECTORS.find((s) => s.name === "Networking & VPN")!;
+    const net = STAGED_SECTORS.find((s) => s.name === "Privacy")!;
     const jvm = STAGED_SECTORS.find((s) => s.name.startsWith("JVM"))!;
-    expect(stagedMatches(net, repo({ topics: ["WireGuard"] }))).toBe(true);
+    expect(stagedMatches(net, repo({ topics: ["Tor"] }))).toBe(true);
     expect(stagedMatches(net, repo({ topics: ["react"] }))).toBe(false);
     expect(stagedMatches(jvm, repo({ language: "Kotlin" }))).toBe(true);
   });
@@ -36,11 +36,14 @@ describe("staged sectors", () => {
   it("counts where matches sit now and overlaps between staged sectors", () => {
     const [p] = previewStaged(
       [
-        repo({ id: 1, stars: 2000, topics: ["vpn", "privacy"] }),
-        repo({ id: 2, stars: 5, sector: "Uncatalogued", topics: ["dns"] }),
+        repo({ id: 1, stars: 2000, topics: ["audio", "privacy"] }),
+        repo({ id: 2, stars: 5, sector: "Uncatalogued", topics: ["music"] }),
         repo({ id: 3, topics: ["react"] }),
       ],
-      [STAGED_SECTORS[0]!, STAGED_SECTORS.find((s) => s.name === "Privacy")!],
+      [
+        STAGED_SECTORS.find((s) => s.name === "Audio & Music")!,
+        STAGED_SECTORS.find((s) => s.name === "Privacy")!,
+      ],
     );
     expect(p!.repos.map((r) => r.id)).toEqual([1, 2]);
     expect(p!.big).toBe(1);
@@ -53,8 +56,8 @@ describe("staged sectors", () => {
   });
 
   it("says how many staged sectors must go to stay under the ceiling", () => {
-    expect(SECTOR_CEILING).toBe(40);
-    expect(slotsLeft(SECTOR_NAMES.length, 16)).toEqual({ left: 13, over: 3 });
-    expect(slotsLeft(38, 1)).toEqual({ left: 2, over: 0 });
+    expect(SECTOR_CEILING).toBe(43);
+    expect(slotsLeft(SECTOR_NAMES.length, 15)).toEqual({ left: 15, over: 0 });
+    expect(slotsLeft(42, 2)).toEqual({ left: 1, over: 1 });
   });
 });

@@ -1,9 +1,9 @@
-// Staged sectors: candidates for sector slots 28 to 40. Admin preview only.
+// Staged sectors: candidates for sector slots 29 to 43. Admin preview only.
 // Nothing here sorts, moves, sweeps or scores a repo. The live sectors are in sectors.ts; a staged
 // sector only becomes real when it is added there and its repos are moved by a reviewed change.
 
-/** The most sectors Omnivarus will ever have. */
-export const SECTOR_CEILING = 40;
+/** The most sectors Omnivarus will have: 43, raised from 40 on 29 Dec 2026. Not raised again without agreement. */
+export const SECTOR_CEILING = 43;
 
 export type StagedSector = {
   name: string;
@@ -16,7 +16,6 @@ export type StagedSector = {
 };
 
 export const STAGED_SECTORS: readonly StagedSector[] = [
-  { name: "Networking & VPN", topics: ["networking", "vpn", "proxy", "wireguard", "dns", "p2p"] },
   {
     name: "Learning & Lists",
     topics: [

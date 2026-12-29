@@ -44,6 +44,9 @@ export const SECTORS = [
   // Apps you install on a Mac, Windows or Linux computer. Last for the same reason: a security tool or a coding agent
   // that ships as a Mac app keeps its own sector.
   { name: "Desktop Apps", queries: ["topic:macos-app", "topic:desktop-app"] },
+  // VPNs, tunnels, proxies, DNS resolvers and network monitors (29 Dec 2026). Last, so a repo that another sweep topic
+  // names keeps that sector. Only vpn and wireguard are swept: proxy and dns also tag LLM gateways and deploy tools.
+  { name: "Networking & VPN", queries: ["topic:vpn", "topic:wireguard"] },
 ] as const;
 
 export const SECTOR_NAMES: readonly string[] = SECTORS.map((s) => s.name);
@@ -60,6 +63,23 @@ export function sectorHue(sector: string): number {
 }
 
 const TOPIC_ALIASES: Record<string, string> = {
+  // Networking & VPN (29 Dec 2026). Only tags that name a network tool; proxy, dns, p2p and networking alone are left
+  // out, because LLM proxies, domain tools, blockchains and libraries carry them too.
+  tailscale: "Networking & VPN",
+  ipsec: "Networking & VPN",
+  "vpn-server": "Networking & VPN",
+  "vpn-client": "Networking & VPN",
+  socks5: "Networking & VPN",
+  shadowsocks: "Networking & VPN",
+  v2ray: "Networking & VPN",
+  xray: "Networking & VPN",
+  vless: "Networking & VPN",
+  vmess: "Networking & VPN",
+  "dns-resolver": "Networking & VPN",
+  "dns-over-https": "Networking & VPN",
+  "network-monitoring": "Networking & VPN",
+  "packet-capture": "Networking & VPN",
+  "kubernetes-networking": "Networking & VPN",
   ai: "AI & Agents",
   agents: "AI & Agents",
   "ai-agent": "AI & Agents",

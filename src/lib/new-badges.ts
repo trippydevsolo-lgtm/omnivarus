@@ -21,6 +21,7 @@ export const NEW_SECTORS: Record<string, string> = {
   Observability: "2026-12-24",
   "Formal Methods": "2026-12-28",
   "Desktop Apps": "2026-12-28",
+  "Networking & VPN": "2026-12-29",
 };
 
 /** True from the go-live day until NEW_FOR_DAYS whole days after it (UTC). */
