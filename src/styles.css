@@ -142,6 +142,13 @@
     border-color: var(--color-border);
   }
 
+  /* Thin dark scrollbars on every scrolling box: grey thumb, no track. */
+  html,
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklch, var(--color-muted-foreground) 35%, transparent) transparent;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);

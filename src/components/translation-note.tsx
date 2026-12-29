@@ -60,7 +60,7 @@ export function TranslationNote() {
           onClick={hide}
           aria-label={t("lang.hideNote")}
           title={t("lang.hideNote")}
-          className="-me-2 inline-flex size-11 shrink-0 items-center justify-center hover:text-foreground md:size-8"
+          className="-me-2 inline-flex size-11 shrink-0 items-center justify-center transition-colors hover:bg-signal/10 hover:text-signal md:size-8"
         >
           <X className="size-4" aria-hidden="true" />
         </button>
