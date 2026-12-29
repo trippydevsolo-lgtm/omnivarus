@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("Big figures line up"),
+    body: msg(
+      "The large outlined rank numbers and the Status page figures now use even-width digits, like every other number on the site, so columns of figures line up instead of shifting with each digit. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("Display font only at 18px and up"),
     body: msg(
       "The bold display font (Unbounded) now appears only at 18px and up: big headings, scoreboards and large figures. Smaller headings, row numbers, table figures and the main buttons use the body font in bold, which reads more clearly at small sizes. Display only: no number, score, label, flag or Call changes.",
