@@ -376,6 +376,11 @@ function ResultItem({ r }: { r: ResultRow<CallRow> }) {
               </>
             )}
           </dd>
+          {c.stars_now !== null && c.stars_now_at ? (
+            <dd className="label-mono mt-1 text-muted-foreground">
+              {tr("Stars read {when}", { when: dayTime(c.stars_now_at) })}
+            </dd>
+          ) : null}
         </div>
       </dl>
       <div className="flex flex-wrap items-center justify-between gap-3 lg:flex-col lg:items-end">

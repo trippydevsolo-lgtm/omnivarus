@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { Count } from "@/components/count";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -11,7 +12,7 @@ import {
 import { EarlyChip, Momentum, SignalBadge, Velocity } from "@/components/repo-bits";
 import { starPath } from "@/lib/hero-dossier";
 import type { RepoLike } from "@/lib/radar.queries";
-import { classifySignal, formatCompact, licenseShort } from "@/lib/signals";
+import { classifySignal, licenseShort } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
 import { useT, useTimeAgo, useNum } from "@/i18n";
@@ -105,11 +106,15 @@ function TopCard({ repo, rank }: { repo: RepoLike; rank: number }) {
         </div>
         <div>
           <dt className="label-mono text-muted-foreground">{tr("Stars")}</dt>
-          <dd className="num mt-0.5 text-lg">{formatCompact(repo.stars)}</dd>
+          <dd className="num mt-0.5 text-lg">
+            <Count n={repo.stars} />
+          </dd>
         </div>
         <div>
           <dt className="label-mono text-muted-foreground">{tr("Forks")}</dt>
-          <dd className="num mt-0.5 text-lg">{formatCompact(repo.forks)}</dd>
+          <dd className="num mt-0.5 text-lg">
+            <Count n={repo.forks} />
+          </dd>
         </div>
       </dl>
 

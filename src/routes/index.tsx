@@ -1,4 +1,5 @@
 import { RouteError } from "@/components/route-states";
+import { Count } from "@/components/count";
 import { parseRepoRef } from "@/lib/repo-ref";
 import { RecentStrip } from "@/components/recent-strip";
 import { ChapterHead, ChapterRail, CountUp } from "@/components/landing-fx";
@@ -32,7 +33,6 @@ import {
 import { overviewQuery, signalCountsQuery } from "@/lib/radar.queries";
 import { CALL_THRESHOLD, PARTS, WARMUP_DAYS, type PartKey } from "@/lib/early";
 import { SECTOR_NAMES } from "@/lib/sectors";
-import { formatCompact } from "@/lib/signals";
 
 import { msg, useT, useNum } from "@/i18n";
 const SECTOR_COUNT = SECTOR_NAMES.length;
@@ -383,7 +383,7 @@ function Index() {
               <Tile label={tr("Repos on the radar")} value={num(overview.repos)} pending={empty} />
               <Tile
                 label={tr("Stars monitored")}
-                value={formatCompact(overview.stars)}
+                value={<Count n={overview.stars} />}
                 pending={empty}
               />
               <Tile label={tr("Signal sectors")} value={SECTOR_COUNT} />

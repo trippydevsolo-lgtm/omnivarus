@@ -1,11 +1,11 @@
 // "Since your last visit": what moved on the watchlist, worked out on this device only.
 import { Link } from "@tanstack/react-router";
+import { Count } from "@/components/count";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 import { Panel } from "@/components/kit";
 import type { RepoRow } from "@/lib/radar.queries";
-import { formatCompact } from "@/lib/signals";
 import {
   alertsOf,
   diffSnapshot,
@@ -37,7 +37,7 @@ function Delta({ value, unit }: { value: number; unit: string }) {
     >
       <Icon className="size-3" aria-hidden="true" />
       <span className="sr-only">{up ? "up" : "down"} </span>
-      {formatCompact(Math.abs(value))} {unit}
+      <Count n={Math.abs(value)} /> {unit}
     </span>
   );
 }

@@ -1,4 +1,5 @@
 import { RouteError } from "@/components/route-states";
+import { Count } from "@/components/count";
 import { previewText, shareImage } from "@/lib/feeds";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
@@ -9,7 +10,7 @@ import { Bars, Breadcrumbs, PageHeader, StateBox, Tile, TileGrid } from "@/compo
 import { hueStyle, RepoLine, SectionLabel } from "@/components/repo-bits";
 import { sectorQuery } from "@/lib/radar.queries";
 import { matchSectorName, SECTOR_NAMES } from "@/lib/sectors";
-import { formatCompact, LICENSE_TIERS, licenseTier, fixed1 } from "@/lib/signals";
+import { LICENSE_TIERS, licenseTier, fixed1 } from "@/lib/signals";
 
 import { msg, useT, useNum } from "@/i18n";
 export const Route = createFileRoute("/sector/$name")({
@@ -127,8 +128,8 @@ function SectorPage() {
 
       <TileGrid className="mt-10 grid-cols-2 md:grid-cols-5">
         <Tile label={tr("Repos tracked")} value={num(b.repos)} />
-        <Tile label={tr("Total stars")} value={formatCompact(b.stars)} />
-        <Tile label={tr("Total forks")} value={formatCompact(b.forks)} />
+        <Tile label={tr("Total stars")} value={<Count n={b.stars} />} />
+        <Tile label={tr("Total forks")} value={<Count n={b.forks} />} />
         <Tile
           label={tr("Avg momentum")}
           info="avgMomentum"

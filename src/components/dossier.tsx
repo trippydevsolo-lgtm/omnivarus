@@ -66,7 +66,6 @@ import { pqGrade, scanGrade } from "@/lib/pq";
 import {
   builderRatio,
   classifySignal,
-  formatCompact,
   formatMomentum,
   formatVelocity,
   creativeCommonsNote,
@@ -331,7 +330,7 @@ export function Dossier({
       msg("Fresh launch"),
       tr("Created {ageDays}d ago and already at {stars} stars.", {
         ageDays,
-        stars: formatCompact(repo.stars),
+        stars: num(repo.stars),
       }),
     ]);
   if (!repo.v24h_measured)
@@ -365,8 +364,8 @@ export function Dossier({
     ? ([
         [
           "Total stars",
-          formatCompact(repo.stars),
-          formatCompact(rival.stars),
+          num(repo.stars),
+          num(rival.stars),
           repo.stars > rival.stars,
           rival.stars > repo.stars,
         ],
@@ -379,8 +378,8 @@ export function Dossier({
         ],
         [
           "Stars / day",
-          formatCompact(repo.stars_per_day),
-          formatCompact(rival.stars_per_day),
+          num(Math.round(repo.stars_per_day)),
+          num(Math.round(rival.stars_per_day)),
           repo.stars_per_day > rival.stars_per_day,
           rival.stars_per_day > repo.stars_per_day,
         ],
@@ -550,7 +549,7 @@ export function Dossier({
               name={repo.name}
               tab="signal"
               label={tr("Stars")}
-              value={formatCompact(repo.stars)}
+              value={num(repo.stars)}
               hint={
                 repo.gain_24h === null
                   ? tr("24h gain warming up")
@@ -697,15 +696,15 @@ export function Dossier({
         <TileGrid className="mt-6 grid-cols-2 md:grid-cols-4">
           <Tile
             label={tr("Stars")}
-            value={formatCompact(repo.stars)}
+            value={num(repo.stars)}
             hint={tr("{starsPerDay} / day lifetime", {
-              starsPerDay: formatCompact(repo.stars_per_day),
+              starsPerDay: num(Math.round(repo.stars_per_day)),
             })}
           />
           <Tile
             label={tr("Forks")}
             info="builderRatio"
-            value={formatCompact(repo.forks)}
+            value={num(repo.forks)}
             hint={tr("Builder ratio {ratio}%", { ratio: ratio.toFixed(1) })}
           />
           <Tile
@@ -736,7 +735,7 @@ export function Dossier({
           />
           <Tile
             label={tr("Open issues")}
-            value={formatCompact(repo.open_issues)}
+            value={num(repo.open_issues)}
             hint={tr("Includes pull requests")}
           />
           <Tile
@@ -1013,10 +1012,7 @@ export function Dossier({
             </div>
             <TileGrid className="grid-cols-2">
               <Tile label={tr("Other tracked repos")} value={repo.ownerRepos.count} />
-              <Tile
-                label={tr("Their tracked stars")}
-                value={formatCompact(repo.ownerRepos.stars)}
-              />
+              <Tile label={tr("Their tracked stars")} value={num(repo.ownerRepos.stars)} />
             </TileGrid>
             <a
               href={`${gh}/issues?q=${encodeURIComponent('is:issue is:open label:"good first issue"')}`}
@@ -1423,13 +1419,14 @@ function FoundLine({
   };
 }) {
   const tr = useT();
+  const num = useNum();
   const first = firstReading(repo.snapshots[0]);
   return (
     <p className="label-mono mt-2 text-muted-foreground">
       {first ? (
         <>
-          {tr("Found at")} {formatCompact(first.stars)} ★ {tr("on")} {first.at.slice(0, 10)} ·{" "}
-          {tr("now")} {formatCompact(repo.stars)} ·{" "}
+          {tr("Found at")} {num(first.stars)} ★ {tr("on")} {first.at.slice(0, 10)} · {tr("now")}{" "}
+          {num(repo.stars)} ·{" "}
         </>
       ) : null}
       {tr("Source:")} {tr(sourceLabel(repo.found_by))}

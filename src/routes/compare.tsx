@@ -17,7 +17,6 @@ import { pqGrade } from "@/lib/pq";
 import { listQuery, repoQuery, type RepoFull } from "@/lib/radar.queries";
 import {
   builderRatio,
-  formatCompact,
   formatMomentum,
   formatVelocity,
   hasGrowthEvidence,
@@ -633,7 +632,7 @@ function Compare() {
           name: d.repo.full_name,
           stats: [
             ["Momentum", formatMomentum(d.repo) ?? "Warming up"],
-            ["Stars", formatCompact(d.repo.stars)],
+            ["Stars", num(d.repo.stars)],
             ["24h", formatVelocity(d.repo.v24h, d.repo.v24h_measured)],
             [
               "Early Signal",
@@ -714,10 +713,7 @@ function Compare() {
         </button>
         <datalist id="compare-suggestions">
           {(suggest.data?.rows ?? []).map((r) => (
-            <option
-              key={r.id}
-              value={r.full_name}
-            >{`★ ${formatCompact(r.stars)} · ${r.sector}`}</option>
+            <option key={r.id} value={r.full_name}>{`★ ${num(r.stars)} · ${r.sector}`}</option>
           ))}
         </datalist>
       </form>

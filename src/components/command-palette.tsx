@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { Count } from "@/components/count";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
@@ -15,7 +16,6 @@ import { openHelp } from "@/components/help-helper";
 import { useRecent } from "@/hooks/use-recent";
 import { searchHelp } from "@/lib/help";
 import { listQuery } from "@/lib/radar.queries";
-import { formatCompact } from "@/lib/signals";
 
 import { msg, useT } from "@/i18n";
 const OPEN_EVENT = "firstblip:palette";
@@ -145,7 +145,7 @@ export function CommandPalette() {
                   >
                     <span className="min-w-0 flex-1 truncate font-mono">{r.full_name}</span>
                     <span className="label-mono shrink-0 text-muted-foreground">
-                      ★ {formatCompact(r.stars)}
+                      ★ <Count n={r.stars} />
                     </span>
                   </CommandItem>
                 ))}

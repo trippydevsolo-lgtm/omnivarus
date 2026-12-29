@@ -1,4 +1,5 @@
 import { AdultTag } from "@/components/adult-gate";
+import { Count } from "@/components/count";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 import { CompareButton } from "@/components/compare-tray";
 import { Link } from "@tanstack/react-router";
@@ -12,7 +13,6 @@ import { sectorHue } from "@/lib/sectors";
 import { earlyView } from "@/lib/early";
 import {
   classifySignal,
-  formatCompact,
   formatMomentum,
   formatVelocity,
   hasGrowthEvidence,
@@ -260,9 +260,10 @@ export function Spark({
  */
 export function RepoHover({ repo, children }: { repo: RepoLike; children: React.ReactElement }) {
   const tr = useT();
+  const num = useNum();
   const rows: [string, React.ReactNode][] = [
-    ["stars", formatCompact(repo.stars)],
-    ["forks", formatCompact(repo.forks)],
+    ["stars", num(repo.stars)],
+    ["forks", num(repo.forks)],
     ["24h", <Velocity value={repo.v24h} measured={repo.v24h_measured} estimate="hide" />],
     ["momentum", formatMomentum(repo) ?? "warming"],
     ["language", repo.language ?? "not stated"],
@@ -365,7 +366,9 @@ export function RepoLine({ repo, rank }: { repo: RepoLike; rank?: number }) {
           </span>
           <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
             <SectorChip sector={repo.sector} />
-            <span className="label-mono text-muted-foreground">★ {formatCompact(repo.stars)}</span>
+            <span className="label-mono text-muted-foreground">
+              ★ <Count n={repo.stars} />
+            </span>
             <EarlyChip repo={repo} />
           </span>
         </Link>
@@ -464,7 +467,9 @@ export function RepoCard({
         <dl className="grid grid-cols-3 gap-3">
           <div>
             <dt className={statLabel(sort === "stars")}>{tr("Stars")}</dt>
-            <dd className="font-mono text-sm tabular-nums">{formatCompact(repo.stars)}</dd>
+            <dd className="font-mono text-sm tabular-nums">
+              <Count n={repo.stars} />
+            </dd>
           </div>
           <div>
             <dt className={statLabel(mid.active)}>
@@ -502,7 +507,11 @@ function sortStat(
     case "forks":
       return {
         label: msg("Forks"),
-        value: <span className="font-mono tabular-nums">{formatCompact(repo.forks)}</span>,
+        value: (
+          <span className="font-mono tabular-nums">
+            <Count n={repo.forks} />
+          </span>
+        ),
         active: true,
       };
     case "v1h":
@@ -522,7 +531,7 @@ function sortStat(
         label: msg("Stars/day"),
         value: (
           <span className="font-mono tabular-nums">
-            {formatCompact(Number(repo.stars_per_day ?? 0))}
+            <Count n={Number(repo.stars_per_day ?? 0)} />
           </span>
         ),
         active: true,

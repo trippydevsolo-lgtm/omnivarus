@@ -6,7 +6,7 @@ import { noStoreText } from "@/lib/http-cache";
 import { callCardSvg } from "@/lib/og-card";
 import { pngResponse, svgToPng } from "@/lib/og-image.server";
 import { CALLS_CACHE_MS, pageCache } from "@/lib/memo-cache";
-import { formatCompact } from "@/lib/signals";
+import { exactCount } from "@/lib/signals";
 
 const day = (iso: string) =>
   new Date(iso).toLocaleDateString("en-GB", {
@@ -42,8 +42,8 @@ export const Route = createFileRoute("/api/public/og/call/$n")({
                 fullName: c.full_name,
                 calledAt: day(c.called_at),
                 score: c.score,
-                starsAtCall: formatCompact(c.stars_at_call),
-                starsNow: c.stars_now === null ? null : formatCompact(c.stars_now),
+                starsAtCall: exactCount(c.stars_at_call),
+                starsNow: c.stars_now === null ? null : exactCount(c.stars_now),
                 result7: outcome === "hit" ? "Hit" : outcome === "miss" ? "Miss" : `Due ${due}`,
               }),
             ),

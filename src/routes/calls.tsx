@@ -21,7 +21,6 @@ import { callsQuery } from "@/lib/radar.queries";
 import { DAY, Outcome, Receipt, day, type CallRow } from "@/components/call-receipt";
 import { GradeCountdown } from "@/components/grade-countdown";
 import { dueAt, judgedStars, pctGain, progress, topCalls } from "@/lib/called-list";
-import { formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
 import { msg, useT, useNum } from "@/i18n";

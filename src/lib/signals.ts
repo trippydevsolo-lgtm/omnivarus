@@ -178,10 +178,22 @@ export function formatVelocity(value: number, measured: boolean): string {
   return `${measured ? "" : "≈"}${sign}${abs.toFixed(digits)}%`;
 }
 
+/**
+ * A short count for tight spots: 1.5K, 23K, 1.2M. Always rounded down, so a short count never
+ * shows more than the real number (1,555 is 1.5K, not 1.6K). Integer steps, so no float drift.
+ * Evidence shows the exact count instead; pages pair this with it via <Count>.
+ */
+/** The exact count, en-US, for places with no page language and no hover (share images). */
+export const exactCount = (n: number) => Math.round(n).toLocaleString("en-US");
+
 export function formatCompact(n: number): string {
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(n >= 10_000_000 ? 0 : 1)}M`;
-  if (n >= 1_000) return `${(n / 1_000).toFixed(n >= 100_000 ? 0 : 1)}K`;
-  return String(Math.round(n));
+  const sign = n < 0 ? "-" : "";
+  const a = Math.abs(n);
+  if (a >= 10_000_000) return `${sign}${Math.floor(a / 1_000_000)}M`;
+  if (a >= 1_000_000) return `${sign}${(Math.floor(a / 100_000) / 10).toFixed(1)}M`;
+  if (a >= 100_000) return `${sign}${Math.floor(a / 1_000)}K`;
+  if (a >= 1_000) return `${sign}${(Math.floor(a / 100) / 10).toFixed(1)}K`;
+  return `${sign}${Math.round(a)}`;
 }
 
 /** Forks relative to stars, as a percentage. An audience-shape clue, not proof of use. */

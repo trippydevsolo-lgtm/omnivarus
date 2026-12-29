@@ -12,7 +12,6 @@ import { SectorChip } from "@/components/repo-bits";
 import { CALL_MIN_CONFIDENCE, CALL_THRESHOLD, boardStatus, type BoardStatus } from "@/lib/early";
 import { callBoardQuery } from "@/lib/radar.queries";
 import { SECTOR_NAMES } from "@/lib/sectors";
-import { formatCompact } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
 import { useT, useNum } from "@/i18n";
@@ -263,9 +262,7 @@ export function CallBoard({
                       </Link>
                       <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
                         <SectorChip sector={r.sector} />
-                        <span className="label-mono text-muted-foreground">
-                          ★ {formatCompact(r.stars)}
-                        </span>
+                        <span className="label-mono text-muted-foreground">★ {num(r.stars)}</span>
                       </span>
                     </span>
                     <span className="num text-2xl">{r.early_score ?? 0}</span>
@@ -393,7 +390,7 @@ export function CallBoard({
                           />
                         </span>
                       </td>
-                      <td className={T.tdNum}>{formatCompact(r.stars)}</td>
+                      <td className={T.tdNum}>{num(r.stars)}</td>
                       <td className={cn(T.td, "text-right")}>
                         <StatusTag s={s} />
                       </td>

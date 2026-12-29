@@ -132,6 +132,8 @@ export type CallRow = {
   checked_7d_at?: string | null;
   checked_30d_at?: string | null;
   stars_now: number | null;
+  /** When Stars now was read (the repo's latest hourly reading). */
+  stars_now_at?: string | null;
   /** Today's Early Signal for the repo. Display only: a call is graded on stars, never on this. */
   score_now?: number | null;
 };
@@ -215,6 +217,11 @@ export function Receipt({
               </span>
             ) : null}
           </dd>
+          {c.stars_now !== null && c.stars_now_at ? (
+            <dd className="label-mono mt-1 text-muted-foreground">
+              {tr("Stars read {when}", { when: dayTime(c.stars_now_at) })}
+            </dd>
+          ) : null}
         </div>
       </dl>
       {progress && next ? (
