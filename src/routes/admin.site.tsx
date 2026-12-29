@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
 import { AdminGate } from "@/components/admin-gate";
-import { Breadcrumbs, DocsLink, PageHeader, Panel, StateBox } from "@/components/kit";
+import { Breadcrumbs, DocsLink, PageHeader, Panel, StateBox, T } from "@/components/kit";
 import { Switch } from "@/components/ui/switch";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -198,40 +198,40 @@ function GithubRateLimit() {
         </StateBox>
       ) : (
         <div className="grid gap-4">
-          <table className="w-full text-left text-sm">
+          <table className={T.table}>
             <caption className="sr-only">GitHub rate limits</caption>
-            <thead className="label-mono text-muted-foreground">
-              <tr>
-                <th scope="col" className="py-2 pr-3 font-normal">
+            <thead>
+              <tr className={T.headRow}>
+                <th scope="col" className={T.th}>
                   Limit
                 </th>
-                <th scope="col" className="py-2 pr-3 font-normal">
+                <th scope="col" className={T.th}>
                   Left
                 </th>
-                <th scope="col" className="py-2 pr-3 font-normal">
+                <th scope="col" className={T.th}>
                   Resets
                 </th>
-                <th scope="col" className="py-2 font-normal">
+                <th scope="col" className={T.th}>
                   State
                 </th>
               </tr>
             </thead>
             <tbody>
               {limits.data.buckets.map((b) => (
-                <tr key={b.resource} className="border-t border-border">
-                  <th scope="row" className="py-2 pr-3 font-normal">
+                <tr key={b.resource} className={T.row}>
+                  <th scope="row" className={`${T.td} text-left font-normal`}>
                     {RESOURCE_NAME[b.resource]}
                   </th>
-                  <td className="py-2 pr-3 tabular-nums">
+                  <td className={`${T.td} tabular-nums`}>
                     {b.remaining.toLocaleString()} of {b.limit.toLocaleString()}
                   </td>
-                  <td className="py-2 pr-3 tabular-nums">
+                  <td className={`${T.td} tabular-nums`}>
                     {new Date(b.reset * 1000).toLocaleTimeString([], {
                       hour: "2-digit",
                       minute: "2-digit",
                     })}
                   </td>
-                  <td className="py-2">
+                  <td className={T.td}>
                     <span className={LEVEL_TAG[b.level].className}>{LEVEL_TAG[b.level].text}</span>
                   </td>
                 </tr>

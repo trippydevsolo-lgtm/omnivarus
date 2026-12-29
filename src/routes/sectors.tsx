@@ -4,7 +4,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { z } from "zod";
 
-import { Breadcrumbs, DocsLink, PageHeader, StateBox } from "@/components/kit";
+import { Breadcrumbs, DocsLink, PageHeader, StateBox, T } from "@/components/kit";
 import { NewTag } from "@/components/new-tag";
 import { PageTabs } from "@/components/page-tabs";
 import { hueStyle } from "@/components/repo-bits";
@@ -220,8 +220,8 @@ function SectorTable({ heat, sort, asc }: { heat: SectorHeat[]; sort: TableSort;
         <caption className="sr-only">
           {tr("Sectors with their tracked repos, median momentum and 24-hour readings")}
         </caption>
-        <thead className="border-b border-border text-left">
-          <tr>
+        <thead className="text-left">
+          <tr className={T.headRow}>
             <th scope="col" className="label-mono px-3 py-2 font-normal text-muted-foreground">
               #
             </th>
@@ -236,11 +236,7 @@ function SectorTable({ heat, sort, asc }: { heat: SectorHeat[]; sort: TableSort;
         </thead>
         <tbody>
           {rows.map((s) => (
-            <tr
-              key={s.sector}
-              style={hueStyle(s.sector)}
-              className="border-b border-border last:border-b-0"
-            >
+            <tr key={s.sector} style={hueStyle(s.sector)} className={T.row}>
               <td className="label-mono px-3 py-2 text-muted-foreground">{rankOf.get(s.sector)}</td>
               <td className="px-3 py-2">
                 <span className="flex items-center gap-2">

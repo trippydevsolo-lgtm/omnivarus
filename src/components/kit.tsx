@@ -302,7 +302,7 @@ export const T = {
   headRow: "border-b border-border",
   th: "label-mono px-3 py-3 text-left font-normal text-muted-foreground",
   thNum: "label-mono px-3 py-3 text-right font-normal text-muted-foreground",
-  row: "border-b border-dashed border-border/70 transition-colors hover:bg-muted/60",
+  row: "border-b border-border/60 transition-colors last:border-b-0 hover:bg-foreground/[0.035]",
   td: "px-3 py-3",
   tdNum: "px-3 py-3 text-right font-mono tabular-nums",
 } as const;
