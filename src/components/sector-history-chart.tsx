@@ -13,6 +13,7 @@ import {
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 
 import { StateBox } from "@/components/kit";
+import { SectionLabel } from "@/components/repo-bits";
 import { useI18n, useNum, useT } from "@/i18n";
 import { formatNumber } from "@/i18n/number";
 import {
@@ -78,10 +79,18 @@ export function SectorHistoryChart({
   rows,
   metric,
   selected,
+  only,
+  onMetric,
+  className = "mt-8",
 }: {
   rows: SectorDayRow[];
   metric: HistoryMetric;
   selected: string[];
+  /** On a sector's own page: draw just this sector, with no compare picker. */
+  only?: string;
+  /** With `only`: the reading is picked in place rather than in the /sectors address. */
+  onMetric?: (m: HistoryMetric) => void;
+  className?: string;
 }) {
   const tr = useT();
   const num = useNum();
@@ -89,8 +98,8 @@ export function SectorHistoryChart({
   const days = useMemo(() => historyDays(rows), [rows]);
   const picked = selected.length > 0;
   const sectors = useMemo(
-    () => (picked ? selected : defaultSectors(rows, MAX_COMPARE)),
-    [picked, selected, rows],
+    () => (only ? [only] : picked ? selected : defaultSectors(rows, MAX_COMPARE)),
+    [only, picked, selected, rows],
   );
   const lines = useMemo(
     () => sectors.map((s) => ({ sector: s, points: series(rows, s, metric, days) })),
@@ -118,7 +127,7 @@ export function SectorHistoryChart({
   }, []);
   useEffect(() => () => ro.current?.disconnect(), []);
   const H = W < 640 ? H_PHONE : H_WIDE;
-  const cur = useSearch({ from: "/sectors" });
+  const cur = useSearch({ from: "/sectors", shouldThrow: false }) ?? {};
 
   const values = lines.flatMap((l) => l.points.map((p) => p.value)).filter((v) => v !== null);
   const hasData = values.length > 0;
@@ -169,63 +178,85 @@ export function SectorHistoryChart({
   const selParam = (list: string[]) => (list.length > 0 ? list : undefined);
 
   return (
-    <section className="mt-8" aria-labelledby="sector-history-h">
-      <h2 id="sector-history-h" className="font-sans text-base font-bold uppercase">
-        {tr("Sector history")}
-      </h2>
+    <section className={className} aria-labelledby="sector-history-h">
+      {only ? (
+        <SectionLabel>
+          <span id="sector-history-h">{tr("Day by day in {name}", { name: only })}</span>
+        </SectionLabel>
+      ) : (
+        <h2 id="sector-history-h" className="font-sans text-base font-bold uppercase">
+          {tr("Sector history")}
+        </h2>
+      )}
       <nav aria-label={tr("History reading")} className="mt-3">
         <ul className="flex flex-wrap gap-1.5">
           {HISTORY_METRICS.map((m) => (
             <li key={m}>
-              <Link
-                to="/sectors"
-                search={{ ...cur, view: "chart", hm: m === "gained" ? undefined : m }}
-                replace
-                resetScroll={false}
-                aria-current={metric === m ? "true" : undefined}
-                className={cn("chip min-h-9", metric === m && "border-signal text-signal")}
-              >
-                {tr(HISTORY_LABELS[m])}
-              </Link>
+              {only ? (
+                <button
+                  type="button"
+                  onClick={() => onMetric?.(m)}
+                  aria-pressed={metric === m}
+                  className={cn(
+                    "chip min-h-11 md:min-h-9",
+                    metric === m && "border-signal text-signal",
+                  )}
+                >
+                  {tr(HISTORY_LABELS[m])}
+                </button>
+              ) : (
+                <Link
+                  to="/sectors"
+                  search={{ ...cur, view: "chart", hm: m === "gained" ? undefined : m }}
+                  replace
+                  resetScroll={false}
+                  aria-current={metric === m ? "true" : undefined}
+                  className={cn("chip min-h-9", metric === m && "border-signal text-signal")}
+                >
+                  {tr(HISTORY_LABELS[m])}
+                </Link>
+              )}
             </li>
           ))}
         </ul>
       </nav>
 
-      <div className="mt-3 flex flex-wrap items-center gap-1.5">
-        <span className="label-mono text-muted-foreground">
-          {picked ? tr("Comparing") : tr("Most stars gained, last 7 days")}
-        </span>
-        {sectors.map((s, i) => (
-          <span key={s} className="chip min-h-9 gap-2">
-            <svg width="18" height="6" aria-hidden="true">
-              <line
-                x1="0"
-                y1="3"
-                x2="18"
-                y2="3"
-                stroke={COLORS[i]}
-                strokeWidth="2.5"
-                strokeDasharray={DASH[i]}
-              />
-            </svg>
-            <span>{s}</span>
-            {sectors.length > 1 ? (
-              <Link
-                to="/sectors"
-                search={{ ...cur, view: "chart", sel: selParam(sectors.filter((o) => o !== s)) }}
-                replace
-                resetScroll={false}
-                aria-label={tr("Remove {sector}", { sector: s })}
-                className="-mr-1 inline-flex min-h-6 min-w-6 items-center justify-center text-muted-foreground hover:text-foreground"
-              >
-                ×
-              </Link>
-            ) : null}
+      {only ? null : (
+        <div className="mt-3 flex flex-wrap items-center gap-1.5">
+          <span className="label-mono text-muted-foreground">
+            {picked ? tr("Comparing") : tr("Most stars gained, last 7 days")}
           </span>
-        ))}
-        {sectors.length < MAX_COMPARE ? <AddSector others={others} sectors={sectors} /> : null}
-      </div>
+          {sectors.map((s, i) => (
+            <span key={s} className="chip min-h-9 gap-2">
+              <svg width="18" height="6" aria-hidden="true">
+                <line
+                  x1="0"
+                  y1="3"
+                  x2="18"
+                  y2="3"
+                  stroke={COLORS[i]}
+                  strokeWidth="2.5"
+                  strokeDasharray={DASH[i]}
+                />
+              </svg>
+              <span>{s}</span>
+              {sectors.length > 1 ? (
+                <Link
+                  to="/sectors"
+                  search={{ ...cur, view: "chart", sel: selParam(sectors.filter((o) => o !== s)) }}
+                  replace
+                  resetScroll={false}
+                  aria-label={tr("Remove {sector}", { sector: s })}
+                  className="-mr-1 inline-flex min-h-6 min-w-6 items-center justify-center text-muted-foreground hover:text-foreground"
+                >
+                  ×
+                </Link>
+              ) : null}
+            </span>
+          ))}
+          {sectors.length < MAX_COMPARE ? <AddSector others={others} sectors={sectors} /> : null}
+        </div>
+      )}
 
       {!hasData ? (
         <StateBox kind="warming" className="mt-4">
@@ -368,6 +399,17 @@ export function SectorHistoryChart({
         </p>
       ) : null}
 
+      {only ? (
+        <p className="mt-3">
+          <Link
+            to="/sectors"
+            search={{ view: "chart", sel: [only], hm: metric === "gained" ? undefined : metric }}
+            className="btn-ghost inline-flex min-h-11 items-center md:min-h-9"
+          >
+            {tr("Compare {name} with other sectors", { name: only })} →
+          </Link>
+        </p>
+      ) : null}
       {hasData ? (
         <details className="mt-1">
           <summary className="label-mono cursor-pointer py-3.5 text-muted-foreground hover:text-foreground">

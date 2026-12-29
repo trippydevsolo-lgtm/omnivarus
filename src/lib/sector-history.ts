@@ -217,3 +217,88 @@ export function firstCloseDay(rows: SectorDayRow[]): string | null {
     if (r.source === "daily" && (first === null || r.day < first)) first = r.day;
   return first;
 }
+
+// ---- One sector's own history ----
+
+/** Each half of the comparison is this many recorded days. */
+export const TREND_WINDOW = 7;
+/** A half needs at least this many days with a median growth reading to be compared. */
+export const TREND_MIN_DAYS = 5;
+/** The typical repo's growth must move by at least this share to count as faster or slower. */
+export const TREND_CHANGE = 0.2;
+/**
+ * Below this median growth (percent a day) the typical repo is barely moving, and a ratio of two
+ * tiny numbers would call 0.006% to 0.011% "speeding up". Both weeks under it read as quiet.
+ */
+export const TREND_QUIET = 0.02;
+
+export type TrendHalf = {
+  from: string;
+  to: string;
+  /** Stars the sector's measured repos gained over the half. */
+  gained: number;
+  /** The most repos measured on one day of the half, for scale. */
+  measured: number;
+  /** Median of the half's daily median growth, in percent per day. Null with too few days. */
+  growth: number | null;
+};
+
+export type SectorTrend = {
+  /** Days with a row for this sector. */
+  recorded: number;
+  last: TrendHalf | null;
+  prev: TrendHalf | null;
+  /** Faster, steady or slower, judged on the typical repo's growth so a bigger catalogue can't fake it. */
+  verdict: "faster" | "steady" | "slower" | "quiet" | null;
+  /** This sector's share of every sector's stars gained over the last half, in percent. */
+  share: number | null;
+};
+
+function half(rows: SectorDayRow[], days: string[]): TrendHalf | null {
+  if (days.length < TREND_WINDOW) return null;
+  const set = new Set(days);
+  const mine = rows.filter((r) => set.has(r.day));
+  const growth = mine.map((r) => r.median_growth).filter((g): g is number => g !== null);
+  return {
+    from: days[0]!,
+    to: days[days.length - 1]!,
+    gained: mine.reduce((s, r) => s + (r.stars_measured > 0 ? r.stars_gained : 0), 0),
+    measured: mine.reduce((m, r) => Math.max(m, r.stars_measured), 0),
+    growth: growth.length >= TREND_MIN_DAYS ? median(growth) : null,
+  };
+}
+
+/**
+ * The last TREND_WINDOW recorded days against the TREND_WINDOW before them, for one sector.
+ * `all` is every sector's rows, so the share counts the whole catalogue.
+ */
+export function sectorTrend(all: SectorDayRow[], sector: string): SectorTrend {
+  const rows = all.filter((r) => r.sector === sector);
+  const days = historyDays(all);
+  const lastDays = days.slice(-TREND_WINDOW);
+  const prevDays = days.slice(-2 * TREND_WINDOW, -TREND_WINDOW);
+  const last = half(rows, lastDays);
+  const prev = half(rows, prevDays);
+  let verdict: SectorTrend["verdict"] = null;
+  if (last?.growth != null && prev?.growth != null) {
+    const a = last.growth;
+    const b = prev.growth;
+    if (a < TREND_QUIET && b < TREND_QUIET) verdict = "quiet";
+    else if (b < TREND_QUIET) verdict = "faster";
+    else {
+      const ratio = a / b;
+      verdict =
+        ratio >= 1 + TREND_CHANGE ? "faster" : ratio <= 1 - TREND_CHANGE ? "slower" : "steady";
+    }
+  }
+  let share: number | null = null;
+  if (last) {
+    const from = last.from;
+    const to = last.to;
+    const total = all
+      .filter((r) => r.day >= from && r.day <= to && r.stars_measured > 0)
+      .reduce((s, r) => s + r.stars_gained, 0);
+    share = total > 0 ? (last.gained / total) * 100 : null;
+  }
+  return { recorded: rows.length, last, prev, verdict, share };
+}
