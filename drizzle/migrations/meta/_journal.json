@@ -358,6 +358,13 @@
       "when": 1798463797497,
       "tag": "0050_add_repo_snapshots_taken_at_index",
       "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1798565986958,
+      "tag": "0051_create_sector_daily_history",
+      "breakpoints": true
     }
   ]
 }

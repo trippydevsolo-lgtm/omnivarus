@@ -834,6 +834,55 @@ export type Database = {
         }
         Relationships: []
       }
+      sector_daily: {
+        Row: {
+          breakout: number | null
+          climbing: number | null
+          cooling: number | null
+          day: string
+          median_growth: number | null
+          median_momentum: number | null
+          recorded_at: string
+          repos: number
+          sector: string
+          source: string
+          stars_gained: number
+          stars_measured: number
+          steady: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          breakout?: number | null
+          climbing?: number | null
+          cooling?: number | null
+          day: string
+          median_growth?: number | null
+          median_momentum?: number | null
+          recorded_at?: string
+          repos: number
+          sector: string
+          source: string
+          stars_gained: number
+          stars_measured: number
+          steady?: number | null
+        }
+        Update: {
+          breakout?: number | null
+          climbing?: number | null
+          cooling?: number | null
+          day?: string
+          median_growth?: number | null
+          median_momentum?: number | null
+          recorded_at?: string
+          repos?: number
+          sector?: string
+          source?: string
+          stars_gained?: number
+          stars_measured?: number
+          steady?: number | null
+        }
+        Relationships: []
+      }
       site_settings: {
         Row: {
           key: string
@@ -1192,6 +1241,14 @@ export type Database = {
       }
       radar_overview: { Args: Record<PropertyKey, never>; Returns: Json }
       rename_repos: { Args: { payload: Json }; Returns: number }
+      repo_day_close: {
+        Args: { from_day: string; to_day: string }
+        Returns: {
+          day: string
+          repo_id: number
+          stars: number
+        }[]
+      }
       repo_public_counts: {
         Args: { names: string[] }
         Returns: {
