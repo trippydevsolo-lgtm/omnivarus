@@ -7,6 +7,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { Breadcrumbs, DocsLink, PageHeader, Tile, TileGrid } from "@/components/kit";
 import { NewTag } from "@/components/new-tag";
 import { EdgeArrows } from "@/components/page-tabs";
+import { revealTab, STRIP_SNAP } from "@/lib/tab-strip";
 import { fadeClass, useScrollEdges } from "@/lib/use-edge-fade";
 import { cn } from "@/lib/utils";
 import { DAY, day, type CallRow } from "@/components/call-receipt";
@@ -60,8 +61,7 @@ export function CallsShell({
     // Select by our own marker: the router also sets aria-current on the parent /calls link.
     const on = ul?.querySelector<HTMLElement>("[data-open-tab]");
     if (!ul || !on) return;
-    const left = on.offsetLeft - (ul.clientWidth - on.offsetWidth) / 2;
-    ul.scrollLeft = Math.max(0, left);
+    revealTab(ul, on);
   }, [tab]);
   const edges = useScrollEdges(strip, tab);
   const fade = fadeClass(edges);
@@ -205,10 +205,14 @@ export function CallsShell({
         <div className="relative">
           <ul
             ref={strip}
-            className={cn("relative flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]", fade)}
+            className={cn(
+              "relative flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]",
+              STRIP_SNAP,
+              fade,
+            )}
           >
             {TABS.map(([id, to, label]) => (
-              <li key={id} className="shrink-0">
+              <li key={id} className="shrink-0 snap-start">
                 <Link
                   to={to}
                   aria-current={id === tab ? "page" : undefined}
