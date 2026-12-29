@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("No sideways scroll on People and risk"),
+    body: msg(
+      "On a phone, long evidence labels on a dossier's People and risk tab, such as 167 pinned versions in GitHub's dependency list, stayed on one line and pushed the page wider than the screen. They now wrap inside their tag. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("Square help buttons"),
     body: msg(
       "The small ? buttons that explain a term now sit in a filled square with the site's cut corner instead of a round icon, so they match the other small controls. They still open the same explanation, keep the same tap area and show a focus ring for keyboard users. Display only: no number, score, label, flag or Call changes.",

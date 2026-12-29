@@ -855,7 +855,7 @@
   "Not read yet": "لم يقرأ بعد",
   "{rootBinaries} binary or minified file{s}": "{rootBinaries} binary or minified file{s}",
   "Clean root": "الجذور النظيفة",
-  "People & risk": "المخاطر التي يتعرض لها الناس",
+  "People & risk": "الأشخاص والمخاطر",
   "Who builds it, and what to check": "من يبنيه، وماذا يتأكد",
   "How builder counts work": "كيف يحسب البنّاء العمل",
   "Author": "المؤلف",
@@ -3821,5 +3821,7 @@
   "Unused code removed": "إزالة شيفرة غير مستخدمة",
   "35 interface parts the site never showed and 26 libraries only they used are gone, so there is less code to keep patched and less to check for security fixes. Nothing you see changes: no number, score, label, flag or Call changes.": "أُزيل 35 جزءًا من الواجهة لم يعرضها الموقع قط و26 مكتبة لم يستخدمها غيرها، فصار هناك كود أقل يحتاج إلى تحديث وأقل يحتاج إلى فحص للإصلاحات الأمنية. لا يتغير شيء مما تراه: لا تغيير في أي رقم أو نتيجة أو تصنيف أو علامة أو Call.",
   "Square help buttons": "أزرار مساعدة مربعة",
-  "The small ? buttons that explain a term now sit in a filled square with the site's cut corner instead of a round icon, so they match the other small controls. They still open the same explanation, keep the same tap area and show a focus ring for keyboard users. Display only: no number, score, label, flag or Call changes.": "أزرار ? الصغيرة التي تشرح مصطلحًا أصبحت داخل مربع ممتلئ بزاوية الموقع المقطوعة بدلًا من أيقونة دائرية، لتتناسق مع عناصر التحكم الصغيرة الأخرى. ما زالت تفتح الشرح نفسه، وتحتفظ بمساحة اللمس نفسها، وتُظهر حلقة تركيز لمستخدمي لوحة المفاتيح. للعرض فقط: لا تغيير في أي رقم أو نتيجة أو تصنيف أو علامة أو Call."
+  "The small ? buttons that explain a term now sit in a filled square with the site's cut corner instead of a round icon, so they match the other small controls. They still open the same explanation, keep the same tap area and show a focus ring for keyboard users. Display only: no number, score, label, flag or Call changes.": "أزرار ? الصغيرة التي تشرح مصطلحًا أصبحت داخل مربع ممتلئ بزاوية الموقع المقطوعة بدلًا من أيقونة دائرية، لتتناسق مع عناصر التحكم الصغيرة الأخرى. ما زالت تفتح الشرح نفسه، وتحتفظ بمساحة اللمس نفسها، وتُظهر حلقة تركيز لمستخدمي لوحة المفاتيح. للعرض فقط: لا تغيير في أي رقم أو نتيجة أو تصنيف أو علامة أو Call.",
+  "No sideways scroll on People and risk": "لا تمرير جانبي بعد الآن في «الأشخاص والمخاطر»",
+  "On a phone, long evidence labels on a dossier's People and risk tab, such as 167 pinned versions in GitHub's dependency list, stayed on one line and pushed the page wider than the screen. They now wrap inside their tag. Display only: no number, score, label, flag or Call changes.": "على الهاتف، كانت تسميات الأدلة الطويلة في تبويب «الأشخاص والمخاطر» في صفحة الملف، مثل 167 إصدارًا مثبتًا في قائمة اعتماديات GitHub، تبقى في سطر واحد وتجعل الصفحة أعرض من الشاشة. أصبحت الآن تلتف داخل تسميتها. تغيير في العرض فقط: لا يتغير أي رقم أو نتيجة أو تصنيف أو علامة أو Call."
 }
