@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("Sector pages use the whole desktop screen"),
+    body: msg(
+      "On desktop, sector pages now keep a list of their sections pinned on the right, with the part you're reading marked, so you can jump around a long page. On wide screens the four short panels, growth spread, alive or stale, builders and newcomers, sit two side by side, so there is less scrolling. Phones and tablets get the row of section links at the top. No score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("Are newcomers winning a sector?"),
     body: msg(
       "Each sector page now says whether repos created on GitHub in the last 90 days are winning its week of star growth, punching above their weight, keeping pace, or trailing established repos. It compares their share of measured repos with their share of the week's stars, names the top newcomers with their age, and shows how much of their part came from the single biggest one. It uses only creation dates and measured 7-day readings already stored, and needs at least three measured newcomers for a verdict. No score, label, flag or Call changes.",
