@@ -1,9 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { docsTo } from "@/lib/docs-topics";
 import { ArrowUpRight, Languages } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import {
+  autoTranslates,
   googleTranslateUrl,
   languageName,
   pickDetected,
@@ -29,26 +30,56 @@ type State =
   | { kind: "idle" }
   | { kind: "busy" }
   | { kind: "same"; lang: string }
-  | { kind: "done"; text: string; from: string; to: string }
+  | { kind: "done"; text: string; from: string; to: string; auto?: boolean }
   | { kind: "google"; url: string; to: string };
 
 /**
  * Translate one piece of live text (a repo description, a discussion post): on this device where the
  * browser can, else a Google link. The target is the site language the visitor picked, or their
  * site language, including English, so a description in another language can be read in English.
+ * With auto, it translates by itself when the page opens, but only on the device with a language
+ * pack the browser already has; otherwise it waits for the button as before.
  */
 export function TranslateControl({
   text,
   what,
   compact = false,
+  auto = false,
 }: {
   text: string;
   what: string;
   compact?: boolean;
+  auto?: boolean;
 }) {
   const tr = useT();
   const { locale } = useI18n();
   const [state, setState] = useState<State>({ kind: "idle" });
+
+  useEffect(() => {
+    if (!auto || !text.trim()) return;
+    const ai = globalThis as unknown as BrowserAI;
+    if (!ai.LanguageDetector || !ai.Translator) return;
+    let gone = false;
+    const target = translateTarget(locale);
+    void (async () => {
+      try {
+        const source = pickDetected(await (await ai.LanguageDetector!.create()).detect(text));
+        if (!source || gone) return;
+        const pair = { sourceLanguage: source, targetLanguage: target };
+        const availability = await ai.Translator!.availability(pair);
+        if (gone || !autoTranslates({ source, target, availability })) return;
+        const out = await (await ai.Translator!.create(pair)).translate(text);
+        if (!gone && out.trim())
+          setState({ kind: "done", text: out, from: source, to: target, auto: true });
+      } catch {
+        // Stay on the button.
+      }
+    })();
+    return () => {
+      gone = true;
+      setState({ kind: "idle" });
+    };
+  }, [auto, text, locale]);
 
   async function run() {
     setState({ kind: "busy" });
@@ -132,9 +163,18 @@ export function TranslateControl({
           <div className="mt-2 border-l-2 border-signal pl-3">
             <p className="break-words text-sm leading-relaxed text-foreground">{state.text}</p>
             <p className="mt-1 text-xs text-muted-foreground">
-              {tr("Machine translation from")} {name(state.from)} {tr("to")} {name(state.to)}
-              {tr(
-                ", made on this device by your browser. Nothing was sent to Omnivarus or anyone else. It can be wrong.",
+              {state.auto ? (
+                tr(
+                  "Translated automatically from {from} to {to}, on this device by your browser. Nothing was sent to Omnivarus or anyone else. It can be wrong.",
+                  { from: name(state.from), to: name(state.to) },
+                )
+              ) : (
+                <>
+                  {tr("Machine translation from")} {name(state.from)} {tr("to")} {name(state.to)}
+                  {tr(
+                    ", made on this device by your browser. Nothing was sent to Omnivarus or anyone else. It can be wrong.",
+                  )}
+                </>
               )}
             </p>
           </div>

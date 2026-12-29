@@ -78,3 +78,16 @@ export function languageName(code: string, locale = "en"): string {
     return code;
   }
 }
+
+/**
+ * Whether the control translates by itself when it appears: only on the device, only when the
+ * browser already holds the language pack ("available", so nothing is downloaded unasked), and only
+ * when the text is in another language than the target. Everything else waits for the button.
+ */
+export function autoTranslates(o: {
+  source: string | null;
+  target: string;
+  availability: string | null;
+}): boolean {
+  return !!o.source && !sameLanguage(o.source, o.target) && o.availability === "available";
+}

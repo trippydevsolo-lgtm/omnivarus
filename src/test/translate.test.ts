@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   GOOGLE_MAX_CHARS,
+  autoTranslates,
   baseLang,
   googleTranslateUrl,
   pickDetected,
@@ -56,5 +57,16 @@ describe("translate control rules", () => {
     const long = new URL(googleTranslateUrl("word ".repeat(1000), "en")).searchParams.get("text")!;
     expect(long.length).toBeLessThanOrEqual(GOOGLE_MAX_CHARS);
     expect(long.endsWith("word")).toBe(true);
+  });
+
+  it("translates by itself only on the device, with a pack already there, for another language", () => {
+    expect(autoTranslates({ source: "zh", target: "en", availability: "available" })).toBe(true);
+    expect(autoTranslates({ source: "zh", target: "en", availability: "downloadable" })).toBe(
+      false,
+    );
+    expect(autoTranslates({ source: "zh", target: "en", availability: "unavailable" })).toBe(false);
+    expect(autoTranslates({ source: "en", target: "en", availability: "available" })).toBe(false);
+    expect(autoTranslates({ source: null, target: "en", availability: "available" })).toBe(false);
+    expect(autoTranslates({ source: "zh", target: "en", availability: null })).toBe(false);
   });
 });

@@ -415,6 +415,9 @@ const SECTIONS: {
         "Where the browser has built-in language detection and on-device translation (recent Chrome and Edge on desktop, at the time of writing), the text is translated inside your browser. Omnivarus's servers are not involved and nothing is sent anywhere, though the browser may download a language pack the first time. If the browser reads the text as already being in your language, it says so and does nothing.",
       ),
       msg(
+        "On a dossier, the description and the What it is summary translate by themselves when the page opens, if the browser reads them as another language and already has the language pack. Nothing is downloaded or sent for this; Hide translation puts it away. In other browsers, or when a pack would have to be downloaded first, they wait for the Translate button.",
+      ),
+      msg(
         "In every other browser, or for a language pair the browser cannot handle, the button shows a link to Google Translate instead. Opening that link sends the text to Google, under Google's own terms; nothing is sent unless you open it. Text over 1,500 characters is cut for the link.",
       ),
       msg(
