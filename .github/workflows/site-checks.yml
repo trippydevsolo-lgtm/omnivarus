@@ -1,0 +1,39 @@
+name: Site checks
+
+# Read-only checks of the published site: accessibility (axe, WCAG 2 A/AA) on the main pages
+# and every internal link on the hub pages. Runs daily and on demand, not on pull requests,
+# because a pull request isn't live yet. A failure emails the repo owner.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-checks
+  cancel-in-progress: true
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Install checker (pinned, not added to the app)
+        run: |
+          mkdir -p /tmp/sc && cd /tmp/sc
+          npm init -y >/dev/null
+          npm i --no-audit --no-fund playwright@1.65.2 axe-core@4.14.1
+          npx playwright install --with-deps chromium
+      - name: Check omnivarus.dev
+        env:
+          SITE: https://omnivarus.dev
+          NODE_PATH: /tmp/sc/node_modules
+        run: cp scripts/site-check.mjs /tmp/sc/ && node /tmp/sc/site-check.mjs
