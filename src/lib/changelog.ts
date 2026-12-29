@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("Added repos get a sector"),
+    body: msg(
+      "A repo you add with Add to Omnivarus or the Q-Day scanner is now placed in its best-fit sector from its topics and language, the same way as repos found outside the sector sweeps, instead of always landing in Uncatalogued. When nothing fits it stays Uncatalogued, and a repo already on file keeps its sector. No number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("Big figures line up"),
     body: msg(
       "The large outlined rank numbers and the Status page figures now use even-width digits, like every other number on the site, so columns of figures line up instead of shifting with each digit. Display only: no number, score, label, flag or Call changes.",
