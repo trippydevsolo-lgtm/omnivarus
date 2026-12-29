@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { sectorActivity, type ActivityInput } from "./sector-activity";
 import { sectorBreadth, type BreadthInput } from "./sector-breadth";
+import { sectorBuilders, type BuilderRow } from "./sector-builders";
 import { CALLS_CACHE_MS, NotCached, pageCache } from "./memo-cache";
 import { mark, timed } from "./server-timing";
 import { snapshotGet } from "./page-snapshots.server";
@@ -562,6 +563,33 @@ export type SectorBreakdown = {
   topics: { topic: string; count: number }[];
 };
 
+/**
+ * Sector, owner, stars and topics for every unflagged, non-adult repo, read once and kept for two
+ * minutes so every sector page can compare itself with the others without its own catalogue read.
+ */
+function readBuilderRows(): Promise<BuilderRow[]> {
+  return pageCache.get("sector-builders:v1", async () => {
+    const db = publicDb();
+    const rows: BuilderRow[] = [];
+    for (let page = 0; page < HEAT_MAX_PAGES; page++) {
+      const { data, error } = await db
+        .from("repos")
+        .select("sector, owner, stars, topics")
+        .eq("flagged", false)
+        .not("full_name", "imatch", ADULT_FILTER.name)
+        .or(ADULT_FILTER.description)
+        .not("topics", "ov", ADULT_FILTER.topics)
+        .order("id", { ascending: true })
+        .range(page * HEAT_PAGE, page * HEAT_PAGE + HEAT_PAGE - 1);
+      if (error) throw new NotCached(error.message);
+      rows.push(...((data ?? []) as BuilderRow[]));
+      if (!data || data.length < HEAT_PAGE) break;
+    }
+    if (rows.length === 0) throw new NotCached("no repos");
+    return rows;
+  });
+}
+
 export const getSector = createServerFn({ method: "GET" })
   .inputValidator((d) => z.object({ name: z.string().max(40) }).parse(d))
   .handler(async ({ data }) => {
@@ -592,6 +620,17 @@ export const getSector = createServerFn({ method: "GET" })
         .limit(1000),
     ]);
     if (breakdown.error) throw new Error("Sector unavailable");
+    let builders = null;
+    try {
+      const rows = await readBuilderRows();
+      builders = sectorBuilders(
+        data.name,
+        rows,
+        SECTOR_NAMES.filter((n) => n !== "Uncatalogued"),
+      );
+    } catch (e) {
+      if (!(e instanceof NotCached)) console.error(e);
+    }
     const momentum = moms.error
       ? null
       : median((moms.data ?? []).map((r) => Number(r.momentum ?? 0)));
@@ -602,6 +641,7 @@ export const getSector = createServerFn({ method: "GET" })
       },
       breadth: moms.error ? null : sectorBreadth((moms.data ?? []) as BreadthInput[]),
       activity: moms.error ? null : sectorActivity((moms.data ?? []) as unknown as ActivityInput[]),
+      builders,
       top: await withSparks(top.data ?? []),
     };
   });
