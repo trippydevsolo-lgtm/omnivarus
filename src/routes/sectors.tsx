@@ -14,11 +14,11 @@ import {
   risingShare,
   type SectorMetric,
 } from "@/components/sector-bars";
-import { SectorHeatGrid } from "@/components/sector-heat";
+import { SectorTreemap } from "@/components/sector-treemap";
 import { SectorIntelTable } from "@/components/sector-intel-table";
 import { msg, useT, useNum } from "@/i18n";
 import { sectorHeatQuery, sectorIntelQuery } from "@/lib/radar.queries";
-import { INTEL_FILTERS, INTEL_SORTS, MAX_COMPARE } from "@/lib/sector-intel";
+import { INTEL_FILTERS, INTEL_SORTS, MAX_COMPARE, WINDOWS } from "@/lib/sector-intel";
 import type { SectorHeat } from "@/lib/sector-heat";
 import { SECTOR_NAMES } from "@/lib/sectors";
 import { cn } from "@/lib/utils";
@@ -47,14 +47,27 @@ const searchSchema = z.object({
   q: z.string().max(60).optional().catch(undefined),
   has: z.enum(INTEL_FILTERS).optional().catch(undefined),
   sel: selSchema,
+  w: z.enum(WINDOWS).optional().catch(undefined),
 });
 
 export const Route = createFileRoute("/sectors")({
   validateSearch: searchSchema,
-  loader: ({ context }) => context.queryClient.ensureQueryData(sectorHeatQuery),
+  loaderDeps: ({ search }) => ({ view: search.view }),
+  loader: async ({ context, deps }) => {
+    // Heatmap and Table read the sector intelligence too: fetch it with the page, not after it,
+    // and never let it fail the page (each view shows its own error).
+    const [heat, intel] = await Promise.all([
+      context.queryClient.ensureQueryData(sectorHeatQuery),
+      deps.view === "chart"
+        ? undefined
+        : context.queryClient.ensureQueryData(sectorIntelQuery).catch(() => undefined),
+    ]);
+    return { heat, intel };
+  },
   head: ({ match }) => {
     const s = match.search as z.infer<typeof searchSchema>;
-    const variant = !!s.view || !!s.sort || !!s.asc || !!s.metric || !!s.q || !!s.has || !!s.sel;
+    const variant =
+      !!s.view || !!s.sort || !!s.asc || !!s.metric || !!s.q || !!s.has || !!s.sel || !!s.w;
     const title = "Sectors: where open source is moving — Omnivarus";
     return {
       meta: [
@@ -85,7 +98,10 @@ function SectorsPage() {
   const tr = useT();
   const search = Route.useSearch();
   const view: View = search.view ?? "heat";
-  const { data } = useSuspenseQuery({ ...sectorHeatQuery, initialData: Route.useLoaderData() });
+  const { data } = useSuspenseQuery({
+    ...sectorHeatQuery,
+    initialData: Route.useLoaderData().heat,
+  });
   const heat = data?.heat ?? [];
   const unsorted = data?.unsorted ?? 0;
   const missing = SECTOR_NAMES.length - heat.length;
@@ -159,7 +175,7 @@ function SectorsPage() {
       ) : view === "chart" ? (
         <SectorChart heat={heat} metric={search.metric ?? "median"} />
       ) : (
-        <SectorHeatGrid heat={heat} fallback={[]} showAll />
+        <HeatmapView search={search} />
       )}
 
       {heat.length > 0 && missing > 0 ? (
@@ -214,9 +230,40 @@ function SectorChart({ heat, metric }: { heat: SectorHeat[]; metric: SectorMetri
 }
 
 /** The Table reads Sector Intelligence on its own, so the Heat view never pays for it. */
+/** The reading the page was served with, so the first client render matches the server's. */
+function useIntel() {
+  const intel = Route.useLoaderData().intel;
+  return useQuery({ ...sectorIntelQuery, ...(intel ? { initialData: intel } : {}) });
+}
+
+function HeatmapView({ search }: { search: z.infer<typeof searchSchema> }) {
+  const tr = useT();
+  const q = useIntel();
+  if (q.isPending)
+    return (
+      <StateBox kind="loading" className="mt-8">
+        {tr("Reading every sector…")}
+      </StateBox>
+    );
+  if (q.isError || !q.data)
+    return (
+      <StateBox kind="error" className="mt-8" onRetry={() => void q.refetch()}>
+        {tr("Sector readings could not load.")}
+      </StateBox>
+    );
+  return (
+    <SectorTreemap
+      sectors={q.data.sectors}
+      window={search.w ?? "24h"}
+      selected={search.sel ?? []}
+      readAt={q.data.readAt}
+    />
+  );
+}
+
 function IntelTableView({ search }: { search: z.infer<typeof searchSchema> }) {
   const tr = useT();
-  const q = useQuery(sectorIntelQuery);
+  const q = useIntel();
   if (q.isPending)
     return (
       <StateBox kind="loading" className="mt-8">

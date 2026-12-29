@@ -3902,5 +3902,20 @@
   "{n} of {m} repos have all three windows measured": "{m}개 중 {n}개 저장소가 세 기간 모두 측정됨",
   "{window} move": "{window} 변동",
   "Sectors Table: compare, filter and download": "섹터 표: 비교, 필터, 다운로드",
-  "The Sectors Table now shows what the other views don't: each sector's measured 1-hour, 24-hour and 7-day growth with how many repos it rests on, stars gained in the last 24 hours, its Breakout, Climbing, Steady and Cooling counts, and how many repos launched on GitHub in the last 30 days. Search it, filter it, open a row for its loudest repos, tick up to 4 sectors to compare side by side, and download what you see as a CSV. A growth figure from fewer than 3 measured repos shows Too few instead of a number, and estimated readings are never counted as measured. Everything comes from data Omnivarus already stores. No score, label, flag or Call changes.": "섹터 표가 이제 다른 보기에서 볼 수 없는 정보를 보여 줍니다. 각 섹터의 1시간·24시간·7일 측정 성장률과 그 근거가 된 저장소 수, 최근 24시간 동안 얻은 스타, Breakout·상승 중·안정·냉각 개수, 최근 30일 동안 GitHub에 출시된 저장소 수입니다. 검색하고 필터링하고, 행을 열어 가장 주목받는 저장소를 보고, 최대 4개 섹터를 나란히 비교하고, 보이는 내용을 CSV로 다운로드할 수 있습니다. 측정된 저장소가 3개 미만인 성장률은 숫자 대신 너무 적음으로 표시하며, 추정값은 절대 측정값으로 세지 않습니다. 모두 Omnivarus가 이미 저장한 데이터에서 나옵니다. 점수, 라벨, 플래그, Call은 바뀌지 않습니다."
+  "The Sectors Table now shows what the other views don't: each sector's measured 1-hour, 24-hour and 7-day growth with how many repos it rests on, stars gained in the last 24 hours, its Breakout, Climbing, Steady and Cooling counts, and how many repos launched on GitHub in the last 30 days. Search it, filter it, open a row for its loudest repos, tick up to 4 sectors to compare side by side, and download what you see as a CSV. A growth figure from fewer than 3 measured repos shows Too few instead of a number, and estimated readings are never counted as measured. Everything comes from data Omnivarus already stores. No score, label, flag or Call changes.": "섹터 표가 이제 다른 보기에서 볼 수 없는 정보를 보여 줍니다. 각 섹터의 1시간·24시간·7일 측정 성장률과 그 근거가 된 저장소 수, 최근 24시간 동안 얻은 스타, Breakout·상승 중·안정·냉각 개수, 최근 30일 동안 GitHub에 출시된 저장소 수입니다. 검색하고 필터링하고, 행을 열어 가장 주목받는 저장소를 보고, 최대 4개 섹터를 나란히 비교하고, 보이는 내용을 CSV로 다운로드할 수 있습니다. 측정된 저장소가 3개 미만인 성장률은 숫자 대신 너무 적음으로 표시하며, 추정값은 절대 측정값으로 세지 않습니다. 모두 Omnivarus가 이미 저장한 데이터에서 나옵니다. 점수, 라벨, 플래그, Call은 바뀌지 않습니다.",
+  "Sectors sized by repos tracked": "추적 저장소 수로 크기를 정한 섹터",
+  "too few measured repos for {window}": "{window} 측정 저장소가 너무 적음",
+  "{sector}: {repos} repos, {growth}": "{sector}: 저장소 {repos}개, {growth}",
+  "Faster growth": "더 빠른 성장",
+  "no measured {window} reading yet": "아직 {window} 측정값 없음",
+  "{n} repos": "저장소 {n}개",
+  "Sectors Heatmap, and the Table fits a phone": "섹터 히트맵, 그리고 휴대폰에 맞는 표",
+  "median growth {g} over {window} from {n} measured repos": "측정된 저장소 {n}개 기준 {window} 성장 중앙값 {g}",
+  "Growth window": "성장 기간",
+  "Slower": "느림",
+  "Breakouts": "Breakouts",
+  "Too few or not yet": "너무 적음 또는 아직",
+  "Tile size is how many repos a sector tracks. Colour is the median measured growth of its repos over {window}; fewer than 3 measured repos is hatched instead of coloured. {shown} of {total} sectors have a {window} reading. Read {when}.": "타일 크기는 섹터가 추적하는 저장소 수입니다. 색은 해당 저장소들의 {window} 측정 성장 중앙값이며, 측정된 저장소가 3개 미만이면 색 대신 빗금으로 표시합니다. 섹터 {total}개 중 {shown}개에 {window} 측정값이 있습니다. 읽은 시각 {when}.",
+  "The Heat view is now a heatmap: each sector is a tile sized by how many repos it tracks and coloured by the median measured growth of its repos over 1 hour, 24 hours or 7 days, so it shows where growth is happening rather than repeating the Table. A sector with fewer than 3 measured repos for that window is hatched and says Too few or Not yet instead of taking a colour. On phones and tablets the Table now shows each sector as a card with its figures in full and a Sort by menu, instead of a wide table you had to scroll sideways. Sector readings now load with the page. No score, label, flag or Call changes.": "히트 보기가 이제 히트맵입니다. 각 섹터는 타일로, 크기는 추적하는 저장소 수이고 색은 해당 저장소들의 1시간, 24시간 또는 7일 측정 성장 중앙값입니다. 그래서 표를 반복하는 대신 어디서 성장이 일어나는지 보여 줍니다. 해당 기간에 측정된 저장소가 3개 미만인 섹터는 빗금으로 표시되고 색 대신 너무 적음 또는 아직이라고 나옵니다. 휴대폰과 태블릿에서는 옆으로 스크롤해야 했던 넓은 표 대신 각 섹터를 모든 수치와 정렬 기준 메뉴가 있는 카드로 보여 줍니다. 섹터 데이터는 이제 페이지와 함께 불러옵니다. 점수, 라벨, 플래그, Calls 변경은 없습니다.",
+  "Too small to label here": "여기서 라벨을 달기엔 너무 작음"
 }

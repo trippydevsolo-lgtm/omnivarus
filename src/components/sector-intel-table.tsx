@@ -11,6 +11,7 @@ import { useNum, useT } from "@/i18n";
 import { LEVEL_LABEL, sectorCoverage } from "@/lib/sector-coverage";
 import {
   INTEL_FILTERS,
+  INTEL_SORTS,
   MAX_COMPARE,
   WINDOWS,
   filterIntel,
@@ -31,6 +32,16 @@ const FILTER_LABELS: Record<IntelFilter, string> = {
   cooling: "Has a Cooling repo",
   launches: "Launched in 30 days",
   measured: "24h measured",
+};
+
+const SORT_LABELS: Record<IntelSort, string> = {
+  median: "Median momentum",
+  count: "Repos",
+  move: "24h move",
+  gained: "Stars in 24h",
+  breakout: "Breakouts",
+  launches: "Launched 30d",
+  name: "Sector",
 };
 
 /** A window's median growth with an arrow that also reads out, or why there's no figure. */
@@ -196,7 +207,7 @@ export function SectorIntelTable({
   };
 
   return (
-    <div className="mt-8 grid gap-4">
+    <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-4">
       <div className="flex flex-wrap items-end gap-3">
         <label className="grid gap-1">
           <span className="label-mono text-muted-foreground">{tr("Find a sector")}</span>
@@ -237,143 +248,302 @@ export function SectorIntelTable({
       {rows.length === 0 ? (
         <StateBox kind="empty">{tr("No sector matches. Clear the search or the filter.")}</StateBox>
       ) : (
-        <div className="panel overflow-x-auto">
-          <table className="w-full min-w-[62rem] text-sm">
-            <caption className="sr-only">
-              {tr(
-                "Sectors with their tracked repos, median momentum, 24-hour movement, signals and recent launches",
-              )}
-            </caption>
-            <thead className="text-left">
-              <tr className={T.headRow}>
-                <th
-                  scope="col"
-                  className="label-mono w-10 px-3 py-2 font-normal text-muted-foreground"
+        <>
+          <div className="grid gap-1 lg:hidden">
+            <span id="intel-sort-label" className="label-mono text-muted-foreground">
+              {tr("Sort by")}
+            </span>
+            <div className="flex gap-2">
+              <select
+                aria-labelledby="intel-sort-label"
+                value={sort}
+                onChange={(e) => {
+                  const id = e.target.value as IntelSort;
+                  setSearch({ sort: id === "median" ? undefined : id, asc: undefined });
+                }}
+                className="field min-h-10 min-w-0 flex-1 sm:w-72 sm:flex-none"
+              >
+                {INTEL_SORTS.map((id) => (
+                  <option key={id} value={id}>
+                    {tr(SORT_LABELS[id])}
+                  </option>
+                ))}
+              </select>
+              <button
+                type="button"
+                onClick={() => setSearch({ asc: asc ? undefined : true })}
+                aria-label={
+                  asc
+                    ? tr("Low: sorted lowest first. Switch to highest first")
+                    : tr("High: sorted highest first. Switch to lowest first")
+                }
+                className="btn-ghost min-h-10 shrink-0 gap-1.5"
+              >
+                {asc ? (
+                  <ArrowUp className="size-4" aria-hidden="true" />
+                ) : (
+                  <ArrowDown className="size-4" aria-hidden="true" />
+                )}
+                {asc ? tr("Low") : tr("High")}
+              </button>
+            </div>
+          </div>
+          <ul aria-label={tr("Sectors")} className="grid gap-3 md:grid-cols-2 lg:hidden">
+            {rows.map((s) => {
+              const isOpen = open === s.sector;
+              const checked = sel.includes(s.sector);
+              const full = !checked && sel.length >= MAX_COMPARE;
+              const cov = sectorCoverage(s.sector);
+              const detailId = `intel-card-${s.sector.replace(/\W+/g, "-")}`;
+              return (
+                <li
+                  key={s.sector}
+                  style={hueStyle(s.sector)}
+                  className="panel grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 p-3"
                 >
-                  <span className="sr-only">{tr("Compare")}</span>
-                </th>
-                <th scope="col" className="label-mono px-3 py-2 font-normal text-muted-foreground">
-                  #
-                </th>
-                {head("name", tr("Sector"), false)}
-                {head("count", tr("Repos"))}
-                {head("median", tr("Median momentum"))}
-                {head("move", tr("24h move"))}
-                {head("gained", tr("Stars in 24h"))}
-                {head("breakout", tr("Signals"), false)}
-                {head("launches", tr("Launched 30d"))}
-                <th scope="col" className="w-10 px-3 py-2">
-                  <span className="sr-only">{tr("Details")}</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((s) => {
-                const isOpen = open === s.sector;
-                const checked = sel.includes(s.sector);
-                const full = !checked && sel.length >= MAX_COMPARE;
-                const cov = sectorCoverage(s.sector);
-                const detailId = `intel-${s.sector.replace(/\W+/g, "-")}`;
-                return (
-                  <Fragment key={s.sector}>
-                    <tr style={hueStyle(s.sector)} className={T.row}>
-                      <td className="px-3 py-2">
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          disabled={full}
-                          onChange={() => toggle(s.sector)}
-                          aria-label={tr("Compare {sector}", { sector: s.sector })}
-                          title={full ? tr("Up to 4 sectors at once") : undefined}
-                          className="size-5 accent-(--color-signal)"
-                        />
-                      </td>
-                      <td className="label-mono px-3 py-2 text-muted-foreground">
-                        {ranks.get(s.sector)}
-                      </td>
-                      <td className="px-3 py-2">
-                        <span className="flex flex-wrap items-center gap-2">
-                          <Link
-                            to="/sector/$name"
-                            params={{ name: s.sector }}
-                            className="hue-text inline-flex min-h-9 items-center font-sans text-sm font-bold uppercase hover:underline"
-                          >
-                            {s.sector}
-                          </Link>
-                          <NewTag sector={s.sector} className="text-signal" />
-                          {cov ? (
-                            <span className="label-mono text-muted-foreground">
-                              {tr(LEVEL_LABEL[cov.level])}
-                            </span>
-                          ) : null}
+                  <div className="flex items-start gap-3">
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      disabled={full}
+                      onChange={() => toggle(s.sector)}
+                      aria-label={tr("Compare {sector}", { sector: s.sector })}
+                      title={full ? tr("Up to 4 sectors at once") : undefined}
+                      className="mt-2 size-5 shrink-0 accent-(--color-signal)"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <span className="flex flex-wrap items-center gap-x-2">
+                        <span className="label-mono text-muted-foreground">
+                          #{ranks.get(s.sector)}
                         </span>
-                      </td>
-                      <td className="num px-3 py-2 text-right">{num(s.count)}</td>
-                      <td className="num px-3 py-2 text-right">
-                        <span
-                          title={
-                            s.medianState === "estimated"
-                              ? tr(
-                                  "Estimated: fewer than half these repos have all three windows measured",
-                                )
-                              : undefined
-                          }
+                        <Link
+                          to="/sector/$name"
+                          params={{ name: s.sector }}
+                          className="hue-text inline-flex min-h-9 min-w-0 items-center font-sans text-sm font-bold uppercase hover:underline"
                         >
-                          {s.medianState === "estimated" ? "≈" : ""}
-                          {s.median.toFixed(1)}
+                          <span className="truncate">{s.sector}</span>
+                        </Link>
+                        <NewTag sector={s.sector} className="text-signal" />
+                      </span>
+                      {cov ? (
+                        <span className="label-mono block text-muted-foreground">
+                          {tr(LEVEL_LABEL[cov.level])}
                         </span>
-                      </td>
-                      <td className="px-3 py-2 text-right">
+                      ) : null}
+                    </div>
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={detailId}
+                      onClick={() => setOpen(isOpen ? null : s.sector)}
+                      className="inline-flex size-9 shrink-0 items-center justify-center text-muted-foreground hover:text-signal"
+                    >
+                      <ChevronDown
+                        className={cn(
+                          "size-4 transition-transform motion-reduce:transition-none",
+                          isOpen && "rotate-180",
+                        )}
+                        aria-hidden="true"
+                      />
+                      <span className="sr-only">
+                        {tr("Details for {sector}", { sector: s.sector })}
+                      </span>
+                    </button>
+                  </div>
+                  <dl className="grid grid-cols-2 gap-x-4 gap-y-2">
+                    <div>
+                      <dt className="label-mono text-muted-foreground">{tr("Repos")}</dt>
+                      <dd className="num">{num(s.count)}</dd>
+                    </div>
+                    <div>
+                      <dt className="label-mono text-muted-foreground">{tr("Median momentum")}</dt>
+                      <dd className="num">
+                        {s.medianState === "estimated" ? "≈" : ""}
+                        {s.median.toFixed(1)}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="label-mono text-muted-foreground">{tr("24h move")}</dt>
+                      <dd>
                         <Movement w={s.windows["24h"]} window="24h" />
                         <span className="label-mono block text-muted-foreground">
                           {tr("{n} measured", { n: num(s.windows["24h"].measured) })}
                         </span>
-                      </td>
-                      <td className="num px-3 py-2 text-right">
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="label-mono text-muted-foreground">{tr("Stars in 24h")}</dt>
+                      <dd className="num">
                         {s.windows["24h"].measured > 0 ? (
                           `+${num(s.gained24h)}`
                         ) : (
                           <span className="label-mono text-muted-foreground">{tr("Not yet")}</span>
                         )}
-                      </td>
-                      <td className="px-3 py-2">
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="label-mono text-muted-foreground">{tr("Launched 30d")}</dt>
+                      <dd className="num">{num(s.launches30d)}</dd>
+                    </div>
+                    <div className="col-span-2">
+                      <dt className="label-mono mb-1 text-muted-foreground">{tr("Signals")}</dt>
+                      <dd>
                         <SignalMix s={s} />
-                      </td>
-                      <td className="num px-3 py-2 text-right">{num(s.launches30d)}</td>
-                      <td className="px-3 py-2">
-                        <button
-                          type="button"
-                          aria-expanded={isOpen}
-                          aria-controls={detailId}
-                          onClick={() => setOpen(isOpen ? null : s.sector)}
-                          className="inline-flex size-9 items-center justify-center text-muted-foreground hover:text-signal"
-                        >
-                          <ChevronDown
-                            className={cn(
-                              "size-4 transition-transform motion-reduce:transition-none",
-                              isOpen && "rotate-180",
-                            )}
-                            aria-hidden="true"
+                      </dd>
+                    </div>
+                  </dl>
+                  {isOpen ? (
+                    <div id={detailId}>
+                      <RowDetail s={s} stacked />
+                    </div>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
+          <div className="panel overflow-x-auto max-lg:hidden">
+            <table className="w-full min-w-[62rem] text-sm">
+              <caption className="sr-only">
+                {tr(
+                  "Sectors with their tracked repos, median momentum, 24-hour movement, signals and recent launches",
+                )}
+              </caption>
+              <thead className="text-left">
+                <tr className={T.headRow}>
+                  <th
+                    scope="col"
+                    className="label-mono w-10 px-3 py-2 font-normal text-muted-foreground"
+                  >
+                    <span className="sr-only">{tr("Compare")}</span>
+                  </th>
+                  <th
+                    scope="col"
+                    className="label-mono px-3 py-2 font-normal text-muted-foreground"
+                  >
+                    #
+                  </th>
+                  {head("name", tr("Sector"), false)}
+                  {head("count", tr("Repos"))}
+                  {head("median", tr("Median momentum"))}
+                  {head("move", tr("24h move"))}
+                  {head("gained", tr("Stars in 24h"))}
+                  {head("breakout", tr("Signals"), false)}
+                  {head("launches", tr("Launched 30d"))}
+                  <th scope="col" className="w-10 px-3 py-2">
+                    <span className="sr-only">{tr("Details")}</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((s) => {
+                  const isOpen = open === s.sector;
+                  const checked = sel.includes(s.sector);
+                  const full = !checked && sel.length >= MAX_COMPARE;
+                  const cov = sectorCoverage(s.sector);
+                  const detailId = `intel-${s.sector.replace(/\W+/g, "-")}`;
+                  return (
+                    <Fragment key={s.sector}>
+                      <tr style={hueStyle(s.sector)} className={T.row}>
+                        <td className="px-3 py-2">
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            disabled={full}
+                            onChange={() => toggle(s.sector)}
+                            aria-label={tr("Compare {sector}", { sector: s.sector })}
+                            title={full ? tr("Up to 4 sectors at once") : undefined}
+                            className="size-5 accent-(--color-signal)"
                           />
-                          <span className="sr-only">
-                            {tr("Details for {sector}", { sector: s.sector })}
+                        </td>
+                        <td className="label-mono px-3 py-2 text-muted-foreground">
+                          {ranks.get(s.sector)}
+                        </td>
+                        <td className="px-3 py-2">
+                          <span className="flex flex-wrap items-center gap-2">
+                            <Link
+                              to="/sector/$name"
+                              params={{ name: s.sector }}
+                              className="hue-text inline-flex min-h-9 items-center font-sans text-sm font-bold uppercase hover:underline"
+                            >
+                              {s.sector}
+                            </Link>
+                            <NewTag sector={s.sector} className="text-signal" />
+                            {cov ? (
+                              <span className="label-mono text-muted-foreground">
+                                {tr(LEVEL_LABEL[cov.level])}
+                              </span>
+                            ) : null}
                           </span>
-                        </button>
-                      </td>
-                    </tr>
-                    {isOpen ? (
-                      <tr id={detailId} className="border-b border-border/60">
-                        <td colSpan={10} className="px-3 pb-4 pt-1">
-                          <RowDetail s={s} />
+                        </td>
+                        <td className="num px-3 py-2 text-right">{num(s.count)}</td>
+                        <td className="num px-3 py-2 text-right">
+                          <span
+                            title={
+                              s.medianState === "estimated"
+                                ? tr(
+                                    "Estimated: fewer than half these repos have all three windows measured",
+                                  )
+                                : undefined
+                            }
+                          >
+                            {s.medianState === "estimated" ? "≈" : ""}
+                            {s.median.toFixed(1)}
+                          </span>
+                        </td>
+                        <td className="px-3 py-2 text-right">
+                          <Movement w={s.windows["24h"]} window="24h" />
+                          <span className="label-mono block text-muted-foreground">
+                            {tr("{n} measured", { n: num(s.windows["24h"].measured) })}
+                          </span>
+                        </td>
+                        <td className="num px-3 py-2 text-right">
+                          {s.windows["24h"].measured > 0 ? (
+                            `+${num(s.gained24h)}`
+                          ) : (
+                            <span className="label-mono text-muted-foreground">
+                              {tr("Not yet")}
+                            </span>
+                          )}
+                        </td>
+                        <td className="px-3 py-2">
+                          <SignalMix s={s} />
+                        </td>
+                        <td className="num px-3 py-2 text-right">{num(s.launches30d)}</td>
+                        <td className="px-3 py-2">
+                          <button
+                            type="button"
+                            aria-expanded={isOpen}
+                            aria-controls={detailId}
+                            onClick={() => setOpen(isOpen ? null : s.sector)}
+                            className="inline-flex size-9 items-center justify-center text-muted-foreground hover:text-signal"
+                          >
+                            <ChevronDown
+                              className={cn(
+                                "size-4 transition-transform motion-reduce:transition-none",
+                                isOpen && "rotate-180",
+                              )}
+                              aria-hidden="true"
+                            />
+                            <span className="sr-only">
+                              {tr("Details for {sector}", { sector: s.sector })}
+                            </span>
+                          </button>
                         </td>
                       </tr>
-                    ) : null}
-                  </Fragment>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
+                      {isOpen ? (
+                        <tr id={detailId} className="border-b border-border/60">
+                          <td colSpan={10} className="px-3 pb-4 pt-1">
+                            <RowDetail s={s} />
+                          </td>
+                        </tr>
+                      ) : null}
+                    </Fragment>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
       <p className="label-mono text-muted-foreground">
         {tr(
@@ -384,13 +554,19 @@ export function SectorIntelTable({
   );
 }
 
-function RowDetail({ s }: { s: SectorIntel }) {
+function RowDetail({ s, stacked = false }: { s: SectorIntel; stacked?: boolean }) {
   const tr = useT();
   const num = useNum();
   return (
     // Sticks to the left edge so a phone sees the whole panel without scrolling the wide table.
-    <div className="sticky left-0 grid w-[min(100%,calc(100vw-3rem))] gap-4 sm:grid-cols-3 lg:w-auto">
-      <div className="well p-3">
+    <div
+      className={
+        stacked
+          ? "grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3"
+          : "sticky left-0 grid w-[min(100%,calc(100vw-3rem))] gap-4 sm:grid-cols-3 lg:w-auto"
+      }
+    >
+      <div className="well min-w-0 p-3">
         <p className="label-mono text-muted-foreground">{tr("Median growth by window")}</p>
         <dl className="mt-2 grid gap-1">
           {WINDOWS.map((w) => (
@@ -406,7 +582,7 @@ function RowDetail({ s }: { s: SectorIntel }) {
           ))}
         </dl>
       </div>
-      <div className="well p-3">
+      <div className="well min-w-0 p-3">
         <p className="label-mono text-muted-foreground">{tr("Recent launches")}</p>
         <p className="mt-2 text-sm">
           {tr("{a} in 7 days · {b} in 30 days", { a: num(s.launches7d), b: num(s.launches30d) })}
@@ -418,16 +594,16 @@ function RowDetail({ s }: { s: SectorIntel }) {
           })}
         </p>
       </div>
-      <div className="well p-3">
+      <div className="well min-w-0 p-3">
         <p className="label-mono text-muted-foreground">{tr("Loudest repos")}</p>
         {s.top.length ? (
-          <ol className="mt-2 grid gap-1">
+          <ol className="mt-2 grid grid-cols-[minmax(0,1fr)] gap-1">
             {s.top.map((r) => (
               <li key={`${r.owner}/${r.name}`} className="flex items-center justify-between gap-2">
                 <Link
                   to="/repo/$owner/$name"
                   params={{ owner: r.owner, name: r.name }}
-                  className="truncate font-mono text-sm hover:text-signal"
+                  className="min-w-0 truncate font-mono text-sm hover:text-signal"
                 >
                   {r.owner}/{r.name}
                 </Link>
