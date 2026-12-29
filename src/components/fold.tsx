@@ -94,15 +94,37 @@ export function Fold({
             </span>
           ) : null}
         </span>
-        <span className="mt-1 well inline-flex size-7 shrink-0 items-center justify-center text-muted-foreground transition-colors group-hover/fold:bg-signal/10 group-hover/fold:text-signal">
-          <ChevronDown
-            className="size-4 transition-transform group-open/fold:rotate-180 motion-reduce:transition-none"
-            aria-hidden="true"
-          />
-        </span>
+        <FoldChevron named className="mt-1" />
       </summary>
       <div className={bodyClassName}>{lazy && !seen ? null : children}</div>
     </details>
+  );
+}
+
+/**
+ * The one open/close mark every fold-out row uses: a small filled box on the
+ * right with a chevron that turns over when open. `named` is for rows inside a
+ * `group/fold` parent (Fold); others sit inside a plain `group`.
+ */
+export function FoldChevron({ named, className }: { named?: boolean; className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "well inline-flex size-7 shrink-0 items-center justify-center text-muted-foreground transition-colors",
+        named
+          ? "group-hover/fold:bg-signal/10 group-hover/fold:text-signal"
+          : "group-hover:bg-signal/10 group-hover:text-signal",
+        className,
+      )}
+    >
+      <ChevronDown
+        className={cn(
+          "size-4 transition-transform motion-reduce:transition-none",
+          named ? "group-open/fold:rotate-180" : "group-open:rotate-180",
+        )}
+      />
+    </span>
   );
 }
 

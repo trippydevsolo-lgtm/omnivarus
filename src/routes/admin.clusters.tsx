@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 
 import { AdminGate } from "@/components/admin-gate";
+import { FoldChevron } from "@/components/fold";
 import { Breadcrumbs, DocsLink, PageHeader, Panel, StateBox } from "@/components/kit";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -214,9 +215,10 @@ function GroupCard({ c }: { c: Cluster }) {
         </>
       ) : null}
       {c.flagged > 0 ? (
-        <details className="mt-3">
-          <summary className="label-mono cursor-pointer text-muted-foreground">
+        <details className="group mt-3">
+          <summary className="label-mono flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 text-muted-foreground [&::-webkit-details-marker]:hidden">
             {c.flagged} already hidden
+            <FoldChevron />
           </summary>
           <ul className="mt-2 divide-y divide-border border-y border-border">
             {c.members

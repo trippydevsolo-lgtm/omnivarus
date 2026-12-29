@@ -1,7 +1,8 @@
 import { useQueries } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, Check, ChevronRight, Minus } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check, Minus } from "lucide-react";
+import { FoldChevron } from "@/components/fold";
 
 import { Panel, StateBox } from "@/components/kit";
 import { AgentSecurityPanel } from "@/components/agent-security";
@@ -163,12 +164,11 @@ function FitBlock({
           ) : null}
           {none.length ? (
             <details className="well group">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 p-3 text-sm [&::-webkit-details-marker]:hidden">
-                <ChevronRight
-                  className="size-4 shrink-0 transition-transform group-open:rotate-90"
-                  aria-hidden="true"
-                />
-                {tr("Checked, doesn't apply here ({n})", { n: none.length })}
+              <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 p-3 text-sm [&::-webkit-details-marker]:hidden">
+                <span className="min-w-0 flex-1">
+                  {tr("Checked, doesn't apply here ({n})", { n: none.length })}
+                </span>
+                <FoldChevron />
               </summary>
               <ul className="space-y-2 border-t border-border p-3">
                 {none.map((r) => (
@@ -296,14 +296,13 @@ function NotApplicable({ count, children }: { count: number; children: ReactNode
       className="well group min-w-0"
       onToggle={(e) => setOpen((e.currentTarget as HTMLDetailsElement).open)}
     >
-      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 p-3 text-sm [&::-webkit-details-marker]:hidden">
-        <ChevronRight
-          className="size-4 shrink-0 transition-transform group-open:rotate-90"
-          aria-hidden="true"
-        />
-        {count === 1
-          ? tr("1 panel that doesn't apply to this repo")
-          : tr("{n} panels that don't apply to this repo", { n: count })}
+      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 p-3 text-sm [&::-webkit-details-marker]:hidden">
+        <span className="min-w-0 flex-1">
+          {count === 1
+            ? tr("1 panel that doesn't apply to this repo")
+            : tr("{n} panels that don't apply to this repo", { n: count })}
+        </span>
+        <FoldChevron />
       </summary>
       {open ? <div className="space-y-10 border-t border-border p-4">{children}</div> : null}
     </details>
