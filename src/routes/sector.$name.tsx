@@ -11,22 +11,30 @@ import { SectorActivity } from "@/components/sector-activity";
 import { SectorNewcomers } from "@/components/sector-newcomers";
 import { SectorBuilders } from "@/components/sector-builders";
 import { SectorBreadth } from "@/components/sector-breadth";
+import { SectorHistory } from "@/components/sector-history";
 import { Bars, Breadcrumbs, PageHeader, StateBox, Tile, TileGrid } from "@/components/kit";
 import { hueStyle, RepoLine, SectionLabel } from "@/components/repo-bits";
-import { sectorQuery } from "@/lib/radar.queries";
+import { sectorHistoryForQuery, sectorQuery } from "@/lib/radar.queries";
 import { matchSectorName, SECTOR_NAMES } from "@/lib/sectors";
 import { LICENSE_TIERS, licenseTier, fixed1 } from "@/lib/signals";
 
 import { msg, useT, useNum } from "@/i18n";
 export const Route = createFileRoute("/sector/$name")({
-  loader: ({ context, params }) => {
+  loader: async ({ context, params }) => {
     if (!SECTOR_NAMES.includes(params.name)) {
       // /sector/rust or /sector/ai-agents: send to the sector's real address instead of a dead end.
       const match = matchSectorName(params.name);
       if (match) throw redirect({ to: "/sector/$name", params: { name: match }, statusCode: 301 });
       throw notFound();
     }
-    return context.queryClient.ensureQueryData(sectorQuery(params.name));
+    // History is read alongside; if it fails the page still loads and its section shows the error.
+    const [sector, history] = await Promise.all([
+      context.queryClient.ensureQueryData(sectorQuery(params.name)),
+      context.queryClient
+        .ensureQueryData(sectorHistoryForQuery(params.name))
+        .catch(() => undefined),
+    ]);
+    return { sector, history };
   },
   head: ({ params }) => ({
     meta: [
@@ -76,6 +84,7 @@ const JUMPS = [
   { id: "alive", label: msg("Alive or stale") },
   { id: "builders", label: msg("Builders") },
   { id: "newcomers", label: msg("Newcomers") },
+  { id: "history", label: msg("Day by day") },
   { id: "loudest", label: msg("Loudest repos") },
   { id: "mix", label: msg("Signal mix") },
   { id: "languages", label: msg("Languages") },
@@ -88,7 +97,8 @@ function SectorPage() {
   const num = useNum();
   const tr = useT();
   const { name } = Route.useParams();
-  const { data } = useSuspenseQuery({ ...sectorQuery(name), initialData: Route.useLoaderData() });
+  const loaded = Route.useLoaderData();
+  const { data } = useSuspenseQuery({ ...sectorQuery(name), initialData: loaded.sector });
   const { breakdown: b, top } = data;
   const steady = Math.max(0, b.repos - b.breakouts - b.climbing);
   const tiers = LICENSE_TIERS.map((tier) => ({
@@ -185,6 +195,10 @@ function SectorPage() {
               <SectorNewcomers newcomers={data.newcomers} />
             </section>
           </div>
+
+          <section id="history" className="mt-12 max-w-5xl scroll-mt-32 lg:max-w-none">
+            <SectorHistory name={name} initial={loaded.history} />
+          </section>
 
           <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <section id="loudest" className="scroll-mt-32">

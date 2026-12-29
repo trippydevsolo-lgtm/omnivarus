@@ -5,6 +5,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
+    date: "2026-12-30",
+    title: msg("Is a sector speeding up or slowing down?"),
+    body: msg(
+      "Each sector page now has its own day-by-day history: stars gained, median growth, momentum and the share climbing, for that sector alone, with a link to compare it with others on the Sectors chart. Above it, a verdict says whether the typical repo grew faster, slower or at the same pace over the last 7 recorded days than the 7 before, judged on median daily growth so a bigger catalogue can't fake it, and shows the sector's share of every sector's stars. It needs two full weeks of recorded days, and calls a sector barely moving when the typical repo gained almost nothing in both. No database, score, label, flag or Call changes.",
+    ),
+  },
+  {
     date: "2026-12-29",
     title: msg("Sector pages use the whole desktop screen"),
     body: msg(

@@ -19,6 +19,7 @@ import {
   getSectorHeat,
   getSectorIntel,
   getSectorHistory,
+  getSectorHistoryFor,
   getVoteActivity,
 } from "./radar.functions";
 
@@ -174,6 +175,14 @@ export const sectorHistoryQuery = queryOptions({
   queryFn: () => getSectorHistory(),
   staleTime: 600_000,
 });
+
+/** One sector's history and its last week against the week before, for the sector page. */
+export const sectorHistoryForQuery = (name: string) =>
+  queryOptions({
+    queryKey: ["radar", "sector-history", name],
+    queryFn: () => getSectorHistoryFor({ data: { name } }),
+    staleTime: 600_000,
+  });
 
 export const moversQuery = (o: {
   sector: string | null;

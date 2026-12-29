@@ -27,7 +27,13 @@ import { effectiveAsc, type VoteActivity } from "./sort-availability";
 import { SECTOR_NAMES } from "./sectors";
 import { sectorHeat, unsortedCount, type HeatInput, type SectorHeatData } from "./sector-heat";
 import { median, sectorIntel, type IntelInput, type SectorIntelData } from "./sector-intel";
-import { HISTORY_DAYS, utcDay, type SectorDayRow } from "./sector-history";
+import {
+  HISTORY_DAYS,
+  sectorTrend,
+  utcDay,
+  type SectorDayRow,
+  type SectorTrend,
+} from "./sector-history";
 
 export type Overview = {
   repos: number;
@@ -726,35 +732,62 @@ export async function readIntelRows(): Promise<(IntelInput & { id: number })[]> 
  * Sector history for the Chart: up to HISTORY_DAYS days of `sector_daily`, oldest first. Public
  * rows, read once per page-cache period.
  */
+/** Every sector's history, read once per page-cache period and shared by the Chart and sector pages. */
+function readSectorHistory(): Promise<{ rows: SectorDayRow[]; readAt: string }> {
+  return pageCache.get("sector-history:v1", async () => {
+    const db = publicDb();
+    const from = utcDay(Date.now() - HISTORY_DAYS * 86_400_000);
+    const rows: SectorDayRow[] = [];
+    for (let page = 0; page < 10; page++) {
+      const { data, error } = await db
+        .from("sector_daily")
+        .select(
+          "day, sector, repos, stars_measured, stars_gained, median_growth, median_momentum, breakout, climbing, steady, cooling, source",
+        )
+        .gte("day", from)
+        .order("day", { ascending: true })
+        .order("sector", { ascending: true })
+        .range(page * 1000, page * 1000 + 999);
+      if (error) throw new NotCached(error.message);
+      rows.push(...((data ?? []) as SectorDayRow[]));
+      if (!data || data.length < 1000) break;
+    }
+    return { rows, readAt: new Date().toISOString() };
+  });
+}
+
 export const getSectorHistory = createServerFn({ method: "GET" }).handler(
   async (): Promise<{ rows: SectorDayRow[]; readAt: string }> => {
     try {
-      return await pageCache.get("sector-history:v1", async () => {
-        const db = publicDb();
-        const from = utcDay(Date.now() - HISTORY_DAYS * 86_400_000);
-        const rows: SectorDayRow[] = [];
-        for (let page = 0; page < 10; page++) {
-          const { data, error } = await db
-            .from("sector_daily")
-            .select(
-              "day, sector, repos, stars_measured, stars_gained, median_growth, median_momentum, breakout, climbing, steady, cooling, source",
-            )
-            .gte("day", from)
-            .order("day", { ascending: true })
-            .order("sector", { ascending: true })
-            .range(page * 1000, page * 1000 + 999);
-          if (error) throw new NotCached(error.message);
-          rows.push(...((data ?? []) as SectorDayRow[]));
-          if (!data || data.length < 1000) break;
-        }
-        return { rows, readAt: new Date().toISOString() };
-      });
+      return await readSectorHistory();
     } catch (e) {
       console.error(e);
       throw new Error("Sector history could not load.");
     }
   },
 );
+
+/**
+ * One sector's history for its own page: its rows only, plus the last week against the week
+ * before. The share needs every sector, so it is worked out here rather than in the browser.
+ */
+export const getSectorHistoryFor = createServerFn({ method: "GET" })
+  .inputValidator((d) => z.object({ name: z.string().max(40) }).parse(d))
+  .handler(
+    async ({ data }): Promise<{ rows: SectorDayRow[]; trend: SectorTrend; readAt: string }> => {
+      try {
+        const all = await readSectorHistory();
+        return {
+          rows: all.rows.filter((r) => r.sector === data.name),
+          trend: sectorTrend(all.rows, data.name),
+          readAt: all.readAt,
+        };
+      } catch (e) {
+        console.error(e);
+        throw new Error("Sector history could not load.");
+      }
+    },
+  );
 
 export const getSectorIntel = createServerFn({ method: "GET" }).handler(
   async (): Promise<SectorIntelData> => {
