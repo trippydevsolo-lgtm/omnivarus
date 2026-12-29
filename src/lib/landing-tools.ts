@@ -46,6 +46,7 @@ export const LANDING_TOOLS_OMITTED = [
   "/admin/site",
   "/admin/reports",
   "/admin/clusters",
+  "/admin/sectors",
   "/profile",
   "/auth",
 ] as const;
