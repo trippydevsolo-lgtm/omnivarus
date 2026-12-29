@@ -178,7 +178,7 @@ export function Tile({
       ) : (
         <dd
           className={cn(
-            "num mt-1 break-words text-2xl",
+            "num-display mt-1 break-words text-2xl",
             tone === "signal" && "text-signal",
             tone === "hot" && "text-hot",
             tone === "muted" && "text-muted-foreground",

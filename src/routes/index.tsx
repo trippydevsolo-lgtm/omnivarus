@@ -490,11 +490,11 @@ function Index() {
                   className={`p-4 ${label === "BREAKOUT" ? "shadow-[-1px_-1px_0_0_var(--border),inset_3px_0_0_var(--hot),inset_56px_0_48px_-40px_color-mix(in_oklab,var(--hot)_32%,transparent)]" : "shadow-[-1px_-1px_0_0_var(--border)]"}`}
                 >
                   <p
-                    className={`num text-3xl ${label === "BREAKOUT" ? "text-hot" : label === "CLIMBING" ? "text-signal" : "text-foreground"}`}
+                    className={`num-display text-3xl ${label === "BREAKOUT" ? "text-hot" : label === "CLIMBING" ? "text-signal" : "text-foreground"}`}
                   >
                     {signalCount(label)}
                   </p>
-                  <h3 className="mt-2 font-display text-sm font-bold">{label}</h3>
+                  <h3 className="mt-2 font-sans text-sm font-bold">{label}</h3>
                   <p className="label-mono mt-1 text-muted-foreground">{tr(rule)}</p>
                 </li>
               ))}
@@ -542,8 +542,8 @@ function Index() {
                 {PARTS.map((p, i) => (
                   <li key={p.key} className="fx-spot p-4 shadow-[-1px_-1px_0_0_var(--border)]">
                     <p className="flex items-baseline justify-between gap-3">
-                      <span className="font-display text-sm font-bold uppercase">{p.label}</span>
-                      <span className="num text-lg text-signal">
+                      <span className="font-sans text-sm font-bold uppercase">{p.label}</span>
+                      <span className="num-display text-lg text-signal">
                         <CountUp value={p.weight} />
                       </span>
                     </p>
@@ -803,7 +803,7 @@ function Index() {
             <Accordion type="single" collapsible className="mt-4">
               {FAQ.map(([q, a]) => (
                 <AccordionItem key={q} value={q}>
-                  <AccordionTrigger className="py-3 text-left font-display text-sm font-medium">
+                  <AccordionTrigger className="py-3 text-left font-sans text-sm font-medium">
                     {tr(q)}
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground">
@@ -828,7 +828,7 @@ function Index() {
           </p>
           <Link
             to="/screener"
-            className="mt-8 inline-flex items-center gap-2 bg-background px-6 py-4 font-display text-sm font-bold uppercase text-foreground transition-transform hover:-translate-y-0.5"
+            className="mt-8 inline-flex items-center gap-2 bg-background px-6 py-4 font-sans text-sm font-bold uppercase text-foreground transition-transform hover:-translate-y-0.5"
           >
             {tr("Explore the radar")} <ArrowUpRight className="size-4" />
           </Link>

@@ -241,12 +241,19 @@
   letter-spacing: -0.005em;
 }
 
-/* Big numbers: one style everywhere. */
-@utility num {
+/* Numbers. Unbounded only at 18px and up (num-display, for scoreboards and big figures);
+   smaller figures in rows, tables and chips use num, the body face, bold and tabular. */
+@utility num-display {
   font-family: var(--font-display);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
+}
+
+@utility num {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 @utility no-scrollbar {
@@ -371,15 +378,15 @@
     color: var(--hot);
     box-shadow: inset 0 -2px 0 var(--hot);
   }
-  /* v3 sizes: btn-lg for page-level calls to action (display face),
+  /* v3 sizes: btn-lg for page-level calls to action (body face, bold caps: Unbounded stays 18px and up),
      btn-sm for compact controls inside rows and toolbars. */
   .btn-lg {
     min-height: 3rem;
     padding: 0 1.5rem;
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
     font-size: 0.875rem;
     font-weight: 700;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
   }
   .btn-sm {
     min-height: 2.25rem;

@@ -93,7 +93,7 @@ function Groups({ rows }: { rows: { key: string; scored: number; average: number
             </div>
           </div>
           {g.average !== null ? (
-            <span className={cn("num text-lg", tone(g.average))}>
+            <span className={cn("num-display text-lg", tone(g.average))}>
               {g.average}
               <span className="text-xs text-muted-foreground">/100</span>
             </span>
@@ -290,7 +290,7 @@ function Leaderboard() {
                 <span className="break-words font-mono text-sm">{r.repo}</span>
               </Link>
               {r.scannedAt ? (
-                <span className={cn("num text-xl", tone(r.score))}>{r.score ?? "—"}</span>
+                <span className={cn("num-display text-xl", tone(r.score))}>{r.score ?? "—"}</span>
               ) : (
                 <span className="label-mono text-muted-foreground">{tr("Queued")}</span>
               )}

@@ -100,19 +100,19 @@ function TopCard({ repo, rank }: { repo: RepoLike; rank: number }) {
       <dl className="mt-3 grid grid-cols-3 border-y border-border py-2.5">
         <div>
           <dt className="label-mono text-muted-foreground">{tr("Momentum")}</dt>
-          <dd className={cn("num mt-0.5 text-lg", hot ? "text-hot" : "text-signal")}>
+          <dd className={cn("num-display mt-0.5 text-lg", hot ? "text-hot" : "text-signal")}>
             <Momentum repo={repo} />
           </dd>
         </div>
         <div>
           <dt className="label-mono text-muted-foreground">{tr("Stars")}</dt>
-          <dd className="num mt-0.5 text-lg">
+          <dd className="num-display mt-0.5 text-lg">
             <Count n={repo.stars} />
           </dd>
         </div>
         <div>
           <dt className="label-mono text-muted-foreground">{tr("Forks")}</dt>
-          <dd className="num mt-0.5 text-lg">
+          <dd className="num-display mt-0.5 text-lg">
             <Count n={repo.forks} />
           </dd>
         </div>

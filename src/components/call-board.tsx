@@ -248,7 +248,7 @@ export function CallBoard({
               return (
                 <li key={r.id} className="panel row-tap p-3">
                   <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3">
-                    <span className="num w-10 text-lg text-muted-foreground">
+                    <span className="num-display w-10 text-lg text-muted-foreground">
                       {String(offset + i + 1).padStart(2, "0")}
                     </span>
                     <span className="min-w-0">
@@ -265,7 +265,7 @@ export function CallBoard({
                         <span className="label-mono text-muted-foreground">★ {num(r.stars)}</span>
                       </span>
                     </span>
-                    <span className="num text-2xl">{r.early_score ?? 0}</span>
+                    <span className="num-display text-2xl">{r.early_score ?? 0}</span>
                   </div>
                   <div className="mt-3 grid grid-cols-2 gap-3">
                     <span>
@@ -366,7 +366,7 @@ export function CallBoard({
                       </td>
                       <td className={T.td}>
                         <span className="flex items-center gap-3">
-                          <span className="num w-8 text-lg">{score}</span>
+                          <span className="num-display w-8 text-lg">{score}</span>
                           <Meter
                             value={score}
                             line={CALL_THRESHOLD}

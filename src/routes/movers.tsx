@@ -205,7 +205,7 @@ function MoversPage() {
                 key={r.id}
                 className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 border-b border-border px-4 py-3 last:border-b-0 sm:grid-cols-[auto_minmax(0,1fr)_auto_auto] xl:odd:border-r xl:[&:nth-child(odd):nth-last-child(2)]:border-b-0"
               >
-                <span className="num min-w-7 text-lg tabular-nums text-muted-foreground">
+                <span className="num-display min-w-7 text-lg tabular-nums text-muted-foreground">
                   {String(deps.asc ? data.total - (data.offset + i) : data.offset + i + 1).padStart(
                     2,
                     "0",

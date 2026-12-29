@@ -74,7 +74,7 @@ export function FollowersBoard({ rows }: { rows: FollowTotal[] }) {
                 </Link>
                 <div className="flex items-center gap-3">
                   <span className="text-right">
-                    <span className="num block text-lg text-signal">{r.follows}</span>
+                    <span className="num-display block text-lg text-signal">{r.follows}</span>
                     <span className="label-mono text-muted-foreground">
                       {r.follows === 1 ? "follow" : "follows"}
                       {r.recent > 0 ? tr(" · +{recent} this week", { recent: r.recent }) : ""}

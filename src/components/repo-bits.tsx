@@ -88,7 +88,7 @@ export function Momentum({
       </span>
     );
   }
-  return <span className={cn("num", className)}>{text}</span>;
+  return <span className={cn("font-bold tabular-nums", className)}>{text}</span>;
 }
 
 /** estimate="hide" shows "warming" instead of a lifetime-rate estimate (used in the screener table). */
@@ -334,7 +334,7 @@ export function RepoLine({ repo, rank }: { repo: RepoLike; rank?: number }) {
       )}
     >
       {rank !== undefined ? (
-        <span className="num w-7 text-lg text-muted-foreground">
+        <span className="num-display w-7 text-lg text-muted-foreground">
           {String(rank).padStart(2, "0")}
         </span>
       ) : (

@@ -342,7 +342,7 @@ export function CommunitySignals({ fullName }: { fullName: string }) {
                 }
                 className={`block h-full w-full p-4 text-left transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:hover:bg-transparent ${on ? "bg-signal/10 text-signal shadow-[inset_0_-2px_0_var(--color-signal)]" : ""}`}
               >
-                <span className="num block text-2xl">{votes}</span>
+                <span className="num-display block text-2xl">{votes}</span>
                 <span className="label-mono text-muted-foreground">{label}</span>
                 <span
                   className={`label-mono mt-1 block ${on ? "text-signal" : "text-muted-foreground/70"}`}

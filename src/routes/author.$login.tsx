@@ -189,14 +189,14 @@ function AuthorPage() {
         <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div className="panel p-4">
             <dt className="label-mono text-muted-foreground">{tr("Follows on Omnivarus")}</dt>
-            <dd className="num mt-1 text-2xl">{author.follows}</dd>
+            <dd className="num-display mt-1 text-2xl">{author.follows}</dd>
             <dd className="mt-1 text-xs text-muted-foreground">
               {tr("Signed-in Omnivarus members following this builder. Totals only.")}
             </dd>
           </div>
           <div className="panel p-4">
             <dt className="label-mono text-muted-foreground">{tr("GitHub followers")}</dt>
-            <dd className="num mt-1 text-2xl">
+            <dd className="num-display mt-1 text-2xl">
               {author.followers !== null ? <Count n={author.followers} /> : "—"}
             </dd>
             <dd className="mt-1 text-xs text-muted-foreground">

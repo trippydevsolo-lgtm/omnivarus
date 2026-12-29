@@ -243,7 +243,7 @@ function SectorTable({ heat, sort, asc }: { heat: SectorHeat[]; sort: TableSort;
                   <Link
                     to="/sector/$name"
                     params={{ name: s.sector }}
-                    className="hue-text inline-flex min-h-9 items-center font-display text-sm font-bold uppercase hover:underline"
+                    className="hue-text inline-flex min-h-9 items-center font-sans text-sm font-bold uppercase hover:underline"
                   >
                     {s.sector}
                   </Link>
