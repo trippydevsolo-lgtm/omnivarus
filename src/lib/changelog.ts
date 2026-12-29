@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("The author's own English on dossiers"),
+    body: msg(
+      "Many descriptions mix Chinese, Japanese, Korean, Russian or another script with an English sentence the author wrote. A dossier now shows that English part on its own, word for word as typed, instead of leaving it to a machine translation that can get it wrong. In English the description then no longer translates itself; the Translate button still works for the whole text. Nothing is translated, saved or sent for this. No number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("Enrich waits an hour on discovery days"),
     body: msg(
       "Once a day the discovery sweep for new repos runs in the same scheduled tick as enrich, which gathers outside evidence for the most promising repos. On 29 Dec 2026 the two together ran past the tick's time and enrich was cut off part way. Now, on the hour discovery runs, enrich waits for the next hourly tick instead. Nothing waits longer than an hour. No score, label, flag or Call changes.",
