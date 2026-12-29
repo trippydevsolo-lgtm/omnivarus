@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("One open and close mark for fold-out rows"),
+    body: msg(
+      "Every row that folds open now uses the same mark: a small filled box on the right with a chevron that turns over when open. The two \"doesn't apply here\" groups on a dossier's People safety panel and the admin cluster list move from a left-side arrow or no mark to this one. The phone menu keeps its own lighter arrows. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("Tables share one style"),
     body: msg(
       "Every table now uses the same look: grey mono headers, solid hairlines between rows instead of dashed ones, no line under the last row and a quiet grey hover. The Sectors table and the admin rate-limit table join the shared style. Display only: no number, score, label, flag or Call changes.",
