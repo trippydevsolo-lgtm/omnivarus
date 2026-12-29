@@ -3884,7 +3884,9 @@
   "A newcomer is a repo created on GitHub in the last {days} days. Stars come from each repo's stored, measured 7-day growth; repos without a reading are left out. Omnivarus only tracks repos that are already getting attention, so this compares newcomers that broke through with older repos, not every new repo on GitHub. When one newcomer holds most of their part, read it as one hit.": "81975d2cae",
   "Are newcomers winning a sector?": "ce27492efe",
   "Each sector page now says whether repos created on GitHub in the last 90 days are winning its week of star growth, punching above their weight, keeping pace, or trailing established repos. It compares their share of measured repos with their share of the week's stars, names the top newcomers with their age, and shows how much of their part came from the single biggest one. It uses only creation dates and measured 7-day readings already stored, and needs at least three measured newcomers for a verdict. No score, label, flag or Call changes.": "c8de111b9d",
-  "Newcomers": "783b146efc"
+  "Newcomers": "783b146efc",
+  "Sector pages use the whole desktop screen": "b56cff9b85",
+  "On desktop, sector pages now keep a list of their sections pinned on the right, with the part you're reading marked, so you can jump around a long page. On wide screens the four short panels, growth spread, alive or stale, builders and newcomers, sit two side by side, so there is less scrolling. Phones and tablets get the row of section links at the top. No score, label, flag or Call changes.": "decaa36032"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -7791,7 +7793,9 @@
   "A newcomer is a repo created on GitHub in the last {days} days. Stars come from each repo's stored, measured 7-day growth; repos without a reading are left out. Omnivarus only tracks repos that are already getting attention, so this compares newcomers that broke through with older repos, not every new repo on GitHub. When one newcomer holds most of their part, read it as one hit.": "81975d2cae",
   "Are newcomers winning a sector?": "ce27492efe",
   "Each sector page now says whether repos created on GitHub in the last 90 days are winning its week of star growth, punching above their weight, keeping pace, or trailing established repos. It compares their share of measured repos with their share of the week's stars, names the top newcomers with their age, and shows how much of their part came from the single biggest one. It uses only creation dates and measured 7-day readings already stored, and needs at least three measured newcomers for a verdict. No score, label, flag or Call changes.": "c8de111b9d",
-  "Newcomers": "783b146efc"
+  "Newcomers": "783b146efc",
+  "Sector pages use the whole desktop screen": "b56cff9b85",
+  "On desktop, sector pages now keep a list of their sections pinned on the right, with the part you're reading marked, so you can jump around a long page. On wide screens the four short panels, growth spread, alive or stale, builders and newcomers, sit two side by side, so there is less scrolling. Phones and tablets get the row of section links at the top. No score, label, flag or Call changes.": "decaa36032"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -11698,7 +11702,9 @@
   "A newcomer is a repo created on GitHub in the last {days} days. Stars come from each repo's stored, measured 7-day growth; repos without a reading are left out. Omnivarus only tracks repos that are already getting attention, so this compares newcomers that broke through with older repos, not every new repo on GitHub. When one newcomer holds most of their part, read it as one hit.": "81975d2cae",
   "Are newcomers winning a sector?": "ce27492efe",
   "Each sector page now says whether repos created on GitHub in the last 90 days are winning its week of star growth, punching above their weight, keeping pace, or trailing established repos. It compares their share of measured repos with their share of the week's stars, names the top newcomers with their age, and shows how much of their part came from the single biggest one. It uses only creation dates and measured 7-day readings already stored, and needs at least three measured newcomers for a verdict. No score, label, flag or Call changes.": "c8de111b9d",
-  "Newcomers": "783b146efc"
+  "Newcomers": "783b146efc",
+  "Sector pages use the whole desktop screen": "b56cff9b85",
+  "On desktop, sector pages now keep a list of their sections pinned on the right, with the part you're reading marked, so you can jump around a long page. On wide screens the four short panels, growth spread, alive or stale, builders and newcomers, sit two side by side, so there is less scrolling. Phones and tablets get the row of section links at the top. No score, label, flag or Call changes.": "decaa36032"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -15605,7 +15611,9 @@
   "A newcomer is a repo created on GitHub in the last {days} days. Stars come from each repo's stored, measured 7-day growth; repos without a reading are left out. Omnivarus only tracks repos that are already getting attention, so this compares newcomers that broke through with older repos, not every new repo on GitHub. When one newcomer holds most of their part, read it as one hit.": "81975d2cae",
   "Are newcomers winning a sector?": "ce27492efe",
   "Each sector page now says whether repos created on GitHub in the last 90 days are winning its week of star growth, punching above their weight, keeping pace, or trailing established repos. It compares their share of measured repos with their share of the week's stars, names the top newcomers with their age, and shows how much of their part came from the single biggest one. It uses only creation dates and measured 7-day readings already stored, and needs at least three measured newcomers for a verdict. No score, label, flag or Call changes.": "c8de111b9d",
-  "Newcomers": "783b146efc"
+  "Newcomers": "783b146efc",
+  "Sector pages use the whole desktop screen": "b56cff9b85",
+  "On desktop, sector pages now keep a list of their sections pinned on the right, with the part you're reading marked, so you can jump around a long page. On wide screens the four short panels, growth spread, alive or stale, builders and newcomers, sit two side by side, so there is less scrolling. Phones and tablets get the row of section links at the top. No score, label, flag or Call changes.": "decaa36032"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -19512,7 +19520,9 @@
   "A newcomer is a repo created on GitHub in the last {days} days. Stars come from each repo's stored, measured 7-day growth; repos without a reading are left out. Omnivarus only tracks repos that are already getting attention, so this compares newcomers that broke through with older repos, not every new repo on GitHub. When one newcomer holds most of their part, read it as one hit.": "81975d2cae",
   "Are newcomers winning a sector?": "ce27492efe",
   "Each sector page now says whether repos created on GitHub in the last 90 days are winning its week of star growth, punching above their weight, keeping pace, or trailing established repos. It compares their share of measured repos with their share of the week's stars, names the top newcomers with their age, and shows how much of their part came from the single biggest one. It uses only creation dates and measured 7-day readings already stored, and needs at least three measured newcomers for a verdict. No score, label, flag or Call changes.": "c8de111b9d",
-  "Newcomers": "783b146efc"
+  "Newcomers": "783b146efc",
+  "Sector pages use the whole desktop screen": "b56cff9b85",
+  "On desktop, sector pages now keep a list of their sections pinned on the right, with the part you're reading marked, so you can jump around a long page. On wide screens the four short panels, growth spread, alive or stale, builders and newcomers, sit two side by side, so there is less scrolling. Phones and tablets get the row of section links at the top. No score, label, flag or Call changes.": "decaa36032"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -23422,7 +23432,9 @@
   "A newcomer is a repo created on GitHub in the last {days} days. Stars come from each repo's stored, measured 7-day growth; repos without a reading are left out. Omnivarus only tracks repos that are already getting attention, so this compares newcomers that broke through with older repos, not every new repo on GitHub. When one newcomer holds most of their part, read it as one hit.": "81975d2cae",
   "Are newcomers winning a sector?": "ce27492efe",
   "Each sector page now says whether repos created on GitHub in the last 90 days are winning its week of star growth, punching above their weight, keeping pace, or trailing established repos. It compares their share of measured repos with their share of the week's stars, names the top newcomers with their age, and shows how much of their part came from the single biggest one. It uses only creation dates and measured 7-day readings already stored, and needs at least three measured newcomers for a verdict. No score, label, flag or Call changes.": "c8de111b9d",
-  "Newcomers": "783b146efc"
+  "Newcomers": "783b146efc",
+  "Sector pages use the whole desktop screen": "b56cff9b85",
+  "On desktop, sector pages now keep a list of their sections pinned on the right, with the part you're reading marked, so you can jump around a long page. On wide screens the four short panels, growth spread, alive or stale, builders and newcomers, sit two side by side, so there is less scrolling. Phones and tablets get the row of section links at the top. No score, label, flag or Call changes.": "decaa36032"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -27309,7 +27321,9 @@
   "A newcomer is a repo created on GitHub in the last {days} days. Stars come from each repo's stored, measured 7-day growth; repos without a reading are left out. Omnivarus only tracks repos that are already getting attention, so this compares newcomers that broke through with older repos, not every new repo on GitHub. When one newcomer holds most of their part, read it as one hit.": "81975d2cae",
   "Are newcomers winning a sector?": "ce27492efe",
   "Each sector page now says whether repos created on GitHub in the last 90 days are winning its week of star growth, punching above their weight, keeping pace, or trailing established repos. It compares their share of measured repos with their share of the week's stars, names the top newcomers with their age, and shows how much of their part came from the single biggest one. It uses only creation dates and measured 7-day readings already stored, and needs at least three measured newcomers for a verdict. No score, label, flag or Call changes.": "c8de111b9d",
-  "Newcomers": "783b146efc"
+  "Newcomers": "783b146efc",
+  "Sector pages use the whole desktop screen": "b56cff9b85",
+  "On desktop, sector pages now keep a list of their sections pinned on the right, with the part you're reading marked, so you can jump around a long page. On wide screens the four short panels, growth spread, alive or stale, builders and newcomers, sit two side by side, so there is less scrolling. Phones and tablets get the row of section links at the top. No score, label, flag or Call changes.": "decaa36032"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -31196,7 +31210,9 @@
   "A newcomer is a repo created on GitHub in the last {days} days. Stars come from each repo's stored, measured 7-day growth; repos without a reading are left out. Omnivarus only tracks repos that are already getting attention, so this compares newcomers that broke through with older repos, not every new repo on GitHub. When one newcomer holds most of their part, read it as one hit.": "81975d2cae",
   "Are newcomers winning a sector?": "ce27492efe",
   "Each sector page now says whether repos created on GitHub in the last 90 days are winning its week of star growth, punching above their weight, keeping pace, or trailing established repos. It compares their share of measured repos with their share of the week's stars, names the top newcomers with their age, and shows how much of their part came from the single biggest one. It uses only creation dates and measured 7-day readings already stored, and needs at least three measured newcomers for a verdict. No score, label, flag or Call changes.": "c8de111b9d",
-  "Newcomers": "783b146efc"
+  "Newcomers": "783b146efc",
+  "Sector pages use the whole desktop screen": "b56cff9b85",
+  "On desktop, sector pages now keep a list of their sections pinned on the right, with the part you're reading marked, so you can jump around a long page. On wide screens the four short panels, growth spread, alive or stale, builders and newcomers, sit two side by side, so there is less scrolling. Phones and tablets get the row of section links at the top. No score, label, flag or Call changes.": "decaa36032"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -35083,7 +35099,9 @@
   "A newcomer is a repo created on GitHub in the last {days} days. Stars come from each repo's stored, measured 7-day growth; repos without a reading are left out. Omnivarus only tracks repos that are already getting attention, so this compares newcomers that broke through with older repos, not every new repo on GitHub. When one newcomer holds most of their part, read it as one hit.": "81975d2cae",
   "Are newcomers winning a sector?": "ce27492efe",
   "Each sector page now says whether repos created on GitHub in the last 90 days are winning its week of star growth, punching above their weight, keeping pace, or trailing established repos. It compares their share of measured repos with their share of the week's stars, names the top newcomers with their age, and shows how much of their part came from the single biggest one. It uses only creation dates and measured 7-day readings already stored, and needs at least three measured newcomers for a verdict. No score, label, flag or Call changes.": "c8de111b9d",
-  "Newcomers": "783b146efc"
+  "Newcomers": "783b146efc",
+  "Sector pages use the whole desktop screen": "b56cff9b85",
+  "On desktop, sector pages now keep a list of their sections pinned on the right, with the part you're reading marked, so you can jump around a long page. On wide screens the four short panels, growth spread, alive or stale, builders and newcomers, sit two side by side, so there is less scrolling. Phones and tablets get the row of section links at the top. No score, label, flag or Call changes.": "decaa36032"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -38993,7 +39011,9 @@
   "A newcomer is a repo created on GitHub in the last {days} days. Stars come from each repo's stored, measured 7-day growth; repos without a reading are left out. Omnivarus only tracks repos that are already getting attention, so this compares newcomers that broke through with older repos, not every new repo on GitHub. When one newcomer holds most of their part, read it as one hit.": "81975d2cae",
   "Are newcomers winning a sector?": "ce27492efe",
   "Each sector page now says whether repos created on GitHub in the last 90 days are winning its week of star growth, punching above their weight, keeping pace, or trailing established repos. It compares their share of measured repos with their share of the week's stars, names the top newcomers with their age, and shows how much of their part came from the single biggest one. It uses only creation dates and measured 7-day readings already stored, and needs at least three measured newcomers for a verdict. No score, label, flag or Call changes.": "c8de111b9d",
-  "Newcomers": "783b146efc"
+  "Newcomers": "783b146efc",
+  "Sector pages use the whole desktop screen": "b56cff9b85",
+  "On desktop, sector pages now keep a list of their sections pinned on the right, with the part you're reading marked, so you can jump around a long page. On wide screens the four short panels, growth spread, alive or stale, builders and newcomers, sit two side by side, so there is less scrolling. Phones and tablets get the row of section links at the top. No score, label, flag or Call changes.": "decaa36032"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -42901,6 +42921,8 @@
   "A newcomer is a repo created on GitHub in the last {days} days. Stars come from each repo's stored, measured 7-day growth; repos without a reading are left out. Omnivarus only tracks repos that are already getting attention, so this compares newcomers that broke through with older repos, not every new repo on GitHub. When one newcomer holds most of their part, read it as one hit.": "81975d2cae",
   "Are newcomers winning a sector?": "ce27492efe",
   "Each sector page now says whether repos created on GitHub in the last 90 days are winning its week of star growth, punching above their weight, keeping pace, or trailing established repos. It compares their share of measured repos with their share of the week's stars, names the top newcomers with their age, and shows how much of their part came from the single biggest one. It uses only creation dates and measured 7-day readings already stored, and needs at least three measured newcomers for a verdict. No score, label, flag or Call changes.": "c8de111b9d",
-  "Newcomers": "783b146efc"
+  "Newcomers": "783b146efc",
+  "Sector pages use the whole desktop screen": "b56cff9b85",
+  "On desktop, sector pages now keep a list of their sections pinned on the right, with the part you're reading marked, so you can jump around a long page. On wide screens the four short panels, growth spread, alive or stale, builders and newcomers, sit two side by side, so there is less scrolling. Phones and tablets get the row of section links at the top. No score, label, flag or Call changes.": "decaa36032"
  }
 }

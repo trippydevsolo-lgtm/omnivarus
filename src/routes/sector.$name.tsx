@@ -4,6 +4,7 @@ import { previewText, shareImage } from "@/lib/feeds";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import { Discussion, sectorRoom } from "@/components/community";
 import { SectorActivity } from "@/components/sector-activity";
@@ -69,7 +70,7 @@ export const Route = createFileRoute("/sector/$name")({
   },
 });
 
-/** Section jump links for phones, where the page is one long column. */
+/** Section jump links: a chip row on phones and tablets, a pinned rail on the right on desktop. */
 const JUMPS = [
   { id: "breadth", label: msg("Growth spread") },
   { id: "alive", label: msg("Alive or stale") },
@@ -155,7 +156,7 @@ function SectorPage() {
         <Tile label={tr("Launched < 30 days")} value={num(b.fresh)} />
       </TileGrid>
 
-      <nav aria-label={tr("On this page")} className="mt-8 md:hidden">
+      <nav aria-label={tr("On this page")} className="mt-8 lg:hidden">
         <ul className="flex flex-wrap gap-1.5">
           {JUMPS.map((j) => (
             <li key={j.id}>
@@ -167,93 +168,152 @@ function SectorPage() {
         </ul>
       </nav>
 
-      <section id="breadth" className="mt-12 max-w-4xl scroll-mt-32">
-        <SectorBreadth breadth={data.breadth} />
-      </section>
-
-      <section id="alive" className="mt-12 max-w-4xl scroll-mt-32">
-        <SectorActivity activity={data.activity} />
-      </section>
-
-      <section id="builders" className="mt-12 max-w-4xl scroll-mt-32">
-        <SectorBuilders builders={data.builders} />
-      </section>
-      <section id="newcomers" className="mt-12 max-w-4xl scroll-mt-32">
-        <SectorNewcomers newcomers={data.newcomers} />
-      </section>
-
-      <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <section id="loudest" className="scroll-mt-32">
-          <SectionLabel>{tr("Loudest signals in {name}", { name })}</SectionLabel>
-          <div className="panel mt-4">
-            {top.length === 0 ? (
-              <StateBox className="border-0">{tr("No repos in this band yet.")}</StateBox>
-            ) : (
-              top.map((r, i) => <RepoLine key={r.id} repo={r} rank={i + 1} />)
-            )}
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_12rem] lg:gap-10 xl:gap-12">
+        <div className="min-w-0">
+          {/* Short panels pair up on wide screens; below that they stack at a readable width. */}
+          <div className="min-[90rem]:grid min-[90rem]:grid-cols-2 min-[90rem]:gap-x-10">
+            <section id="breadth" className="mt-12 max-w-4xl scroll-mt-32 lg:max-w-none">
+              <SectorBreadth breadth={data.breadth} />
+            </section>
+            <section id="alive" className="mt-12 max-w-4xl scroll-mt-32 lg:max-w-none">
+              <SectorActivity activity={data.activity} />
+            </section>
+            <section id="builders" className="mt-12 max-w-4xl scroll-mt-32 lg:max-w-none">
+              <SectorBuilders builders={data.builders} />
+            </section>
+            <section id="newcomers" className="mt-12 max-w-4xl scroll-mt-32 lg:max-w-none">
+              <SectorNewcomers newcomers={data.newcomers} />
+            </section>
           </div>
-        </section>
 
-        <div className="space-y-12">
-          <section id="mix" className="scroll-mt-32">
-            <SectionLabel>{tr("Signal mix")}</SectionLabel>
-            <div
-              className="track mt-4 flex h-4 overflow-hidden"
-              role="img"
-              aria-label={`${b.breakouts} breakout, ${b.climbing} climbing, ${steady} steady`}
-            >
-              <span className="bg-hot" style={{ flexGrow: b.breakouts }} />
-              <span className="bg-signal" style={{ flexGrow: b.climbing }} />
-              <span className="bg-muted" style={{ flexGrow: steady }} />
+          <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+            <section id="loudest" className="scroll-mt-32">
+              <SectionLabel>{tr("Loudest signals in {name}", { name })}</SectionLabel>
+              <div className="panel mt-4">
+                {top.length === 0 ? (
+                  <StateBox className="border-0">{tr("No repos in this band yet.")}</StateBox>
+                ) : (
+                  top.map((r, i) => <RepoLine key={r.id} repo={r} rank={i + 1} />)
+                )}
+              </div>
+            </section>
+
+            <div className="space-y-12">
+              <section id="mix" className="scroll-mt-32">
+                <SectionLabel>{tr("Signal mix")}</SectionLabel>
+                <div
+                  className="track mt-4 flex h-4 overflow-hidden"
+                  role="img"
+                  aria-label={`${b.breakouts} breakout, ${b.climbing} climbing, ${steady} steady`}
+                >
+                  <span className="bg-hot" style={{ flexGrow: b.breakouts }} />
+                  <span className="bg-signal" style={{ flexGrow: b.climbing }} />
+                  <span className="bg-muted" style={{ flexGrow: steady }} />
+                </div>
+                <p className="label-mono mt-2 flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground">
+                  <span className="text-hot">
+                    {tr("{breakouts} breakout", { breakouts: b.breakouts })}
+                  </span>
+                  <span className="text-signal">
+                    {tr("{climbing} climbing", { climbing: b.climbing })}
+                  </span>
+                  <span>{tr("{steady} steady", { steady })}</span>
+                </p>
+              </section>
+              <section id="languages" className="scroll-mt-32">
+                <SectionLabel>{tr("Languages")}</SectionLabel>
+                <div className="mt-4">
+                  <Bars
+                    hue
+                    rows={b.languages.map((l) => ({ label: l.language, count: l.count }))}
+                  />
+                </div>
+              </section>
+              <section id="licenses" className="scroll-mt-32">
+                <SectionLabel>{tr("License tiers")}</SectionLabel>
+                <div className="mt-4">
+                  <Bars hue rows={tiers} />
+                </div>
+                <p className="mt-3 text-xs text-muted-foreground">
+                  {tr("First-pass grouping of declared licenses, not legal advice.")}
+                </p>
+              </section>
+              <section id="topics" className="scroll-mt-32">
+                <SectionLabel>{tr("Common topics")}</SectionLabel>
+                <ul className="mt-4 flex flex-wrap gap-1">
+                  {b.topics.map((t) => (
+                    <li key={t.topic}>
+                      <Link to="/screener" search={{ q: t.topic }} className="chip">
+                        #{t.topic} <span className="text-foreground">{t.count}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
             </div>
-            <p className="label-mono mt-2 flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground">
-              <span className="text-hot">
-                {tr("{breakouts} breakout", { breakouts: b.breakouts })}
-              </span>
-              <span className="text-signal">
-                {tr("{climbing} climbing", { climbing: b.climbing })}
-              </span>
-              <span>{tr("{steady} steady", { steady })}</span>
-            </p>
-          </section>
-          <section id="languages" className="scroll-mt-32">
-            <SectionLabel>{tr("Languages")}</SectionLabel>
-            <div className="mt-4">
-              <Bars hue rows={b.languages.map((l) => ({ label: l.language, count: l.count }))} />
-            </div>
-          </section>
-          <section id="licenses" className="scroll-mt-32">
-            <SectionLabel>{tr("License tiers")}</SectionLabel>
-            <div className="mt-4">
-              <Bars hue rows={tiers} />
-            </div>
-            <p className="mt-3 text-xs text-muted-foreground">
-              {tr("First-pass grouping of declared licenses, not legal advice.")}
-            </p>
-          </section>
-          <section id="topics" className="scroll-mt-32">
-            <SectionLabel>{tr("Common topics")}</SectionLabel>
-            <ul className="mt-4 flex flex-wrap gap-1">
-              {b.topics.map((t) => (
-                <li key={t.topic}>
-                  <Link to="/screener" search={{ q: t.topic }} className="chip">
-                    #{t.topic} <span className="text-foreground">{t.count}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
+          </div>
+          <div id="room" className="mt-16 max-w-3xl scroll-mt-32">
+            <Discussion
+              room={sectorRoom(name)}
+              title={`${name} room`}
+              intro={tr(
+                "Talk about what is moving in {name}: launches, breakouts, things to watch.",
+                {
+                  name,
+                },
+              )}
+            />
+          </div>
         </div>
-      </div>
-      <div id="room" className="mt-16 max-w-3xl scroll-mt-32">
-        <Discussion
-          room={sectorRoom(name)}
-          title={`${name} room`}
-          intro={tr("Talk about what is moving in {name}: launches, breakouts, things to watch.", {
-            name,
-          })}
-        />
+        <SectorRail />
       </div>
     </div>
+  );
+}
+
+/** Desktop rail: pinned section links that mark the part of the page in view. */
+function SectorRail() {
+  const tr = useT();
+  const [active, setActive] = useState<string>(JUMPS[0].id);
+  useEffect(() => {
+    if (typeof window === "undefined" || !("IntersectionObserver" in window)) return;
+    const els = JUMPS.map((j) => document.getElementById(j.id)).filter(
+      (e): e is HTMLElement => e !== null,
+    );
+    const io = new IntersectionObserver(
+      (entries) => {
+        const seen = entries.filter((e) => e.isIntersecting);
+        if (seen.length === 0) return;
+        seen.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        setActive(seen[0]?.target.id ?? JUMPS[0].id);
+      },
+      { rootMargin: "-20% 0px -60% 0px" },
+    );
+    els.forEach((e) => io.observe(e));
+    return () => io.disconnect();
+  }, []);
+  return (
+    <nav aria-label={tr("On this page")} className="hidden lg:block">
+      <div className="sticky top-28 mt-12">
+        <p className="label-mono text-muted-foreground">{tr("On this page")}</p>
+        <ul className="mt-3 border-l border-border">
+          {JUMPS.map((j) => (
+            <li key={j.id}>
+              <a
+                href={`#${j.id}`}
+                aria-current={active === j.id ? "location" : undefined}
+                className={`-ml-px flex min-h-9 items-center border-l-2 pl-3 text-sm transition-colors hover:text-foreground ${
+                  active === j.id
+                    ? "border-signal text-foreground"
+                    : "border-transparent text-muted-foreground"
+                }`}
+              >
+                {tr(j.label)}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
   );
 }
