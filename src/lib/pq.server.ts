@@ -30,7 +30,37 @@ export type ScanOutcome =
       scannedAt: string;
       fullName: string;
     }
+  | {
+      // Some code searches failed, so the complete earlier report was kept and not re-dated.
+      status: "kept";
+      score: number | null;
+      result: ScanResult;
+      scannedAt: string;
+      fullName: string;
+      failedSearches: number;
+    }
   | { status: "busy" | "not_found" | "limited" };
+
+/** Code searches in flight at once: fast enough to finish well inside a scheduled run, gentle enough for GitHub's burst limits. */
+export const SEARCH_CONCURRENCY = 3;
+
+/** Runs `work` over `items` with at most `limit` in flight, keeping results in input order. */
+export async function mapLimited<T, R>(
+  items: readonly T[],
+  limit: number,
+  work: (item: T) => Promise<R>,
+): Promise<R[]> {
+  const out = new Array<R>(items.length);
+  let next = 0;
+  const lane = async () => {
+    while (next < items.length) {
+      const i = next++;
+      out[i] = await work(items[i]!);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.max(1, Math.min(limit, items.length)) }, lane));
+  return out;
+}
 
 export async function readScan(owner: string, name: string) {
   const db = publicDb();
@@ -95,31 +125,27 @@ export async function runScan(
   const searchTerm = (term: string) =>
     gh<CodeSearch>(`/search/code?q=${encodeURIComponent(`${term} repo:${full}`)}&per_page=1`);
   // A family's hit count is its best single term, so a file matching two terms is not counted twice.
-  // Code search allows 10 requests a minute for the whole app, so terms and families run one after another.
-  const search = async (f: {
-    id: string;
-    label: string;
-    terms: readonly string[];
-  }): Promise<CodeSignal | null> => {
-    const results: (CodeSearch | null)[] = [];
-    for (const term of f.terms) results.push(await searchTerm(term));
-    if (results.some((r) => r === null)) return null;
-    const ok = results.filter((r): r is CodeSearch => r !== null);
+  // Code search allows 10 requests a minute for the whole app; one scan makes nine, and the shared
+  // scan gap keeps scans a minute apart. Up to three run at once so a scan ends in seconds, not tens.
+  const families = [...VULNERABLE_FAMILIES, ...PQC_FAMILIES];
+  const terms = families.flatMap((f) => f.terms.map((term) => ({ id: f.id, term })));
+  const [sbom, advisories, answers] = await Promise.all([
+    gh<Sbom>(`/repos/${full}/dependency-graph/sbom`),
+    gh<Advisory[]>(`/repos/${full}/security-advisories?per_page=20`),
+    mapLimited(terms, SEARCH_CONCURRENCY, (t) => searchTerm(t.term)),
+  ]);
+  const failedSearches = answers.filter((a) => a === null).length;
+  const signal = (f: (typeof families)[number]): CodeSignal | null => {
+    const mine = answers.filter((_, i) => terms[i]!.id === f.id);
+    if (mine.some((r) => r === null)) return null;
     return {
       id: f.id,
       label: f.label,
-      hits: Math.max(0, ...ok.map((r) => r.total_count)),
+      hits: Math.max(0, ...mine.map((r) => r!.total_count)),
     };
   };
-
-  const [sbom, advisories] = await Promise.all([
-    gh<Sbom>(`/repos/${full}/dependency-graph/sbom`),
-    gh<Advisory[]>(`/repos/${full}/security-advisories?per_page=20`),
-  ]);
-  const vulnerable: (CodeSignal | null)[] = [];
-  for (const f of VULNERABLE_FAMILIES) vulnerable.push(await search(f));
-  const pqc: (CodeSignal | null)[] = [];
-  for (const f of PQC_FAMILIES) pqc.push(await search(f));
+  const vulnerable = VULNERABLE_FAMILIES.map(signal);
+  const pqc = PQC_FAMILIES.map(signal);
 
   const purls = (sbom?.sbom.packages ?? [])
     .flatMap((p) => p.externalRefs ?? [])
@@ -185,7 +211,7 @@ export async function runScan(
   const scannedAt = new Date().toISOString();
   // Keep a complete earlier report rather than replacing it with a partial search.
   if (!result.codeSearched && existing?.result.codeSearched) {
-    return { status: "cached", ...existing };
+    return { status: "kept", ...existing, failedSearches };
   }
   const { error } = await supabaseAdmin.from("pq_scans").upsert({
     repo_id: repo.id,

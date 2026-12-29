@@ -1263,8 +1263,14 @@ export async function runJob(job: string, part: number) {
   for (const step of stepsFor(job, part)) {
     try {
       if (step === "readings") result.readings = await refreshReadings(part);
-      else if (step === "qday") result.qday = await runQday();
-      else if (step === "discovery") result.discovered = await discover();
+      else if (step === "qday") {
+        // Start and finish markers, so a scan cut off mid-run is reported on the next tick.
+        await warnIfUnfinished("qday");
+        await claim("qday", 0);
+        const startedMs = Date.now();
+        result.qday = await runQday();
+        await finished("qday", startedMs);
+      } else if (step === "discovery") result.discovered = await discover();
       else if (step === "sweep") result.sweep = await runSweep();
       else if (step === "enrich") result.enriched = await enrich();
       else if (step === "guard") {

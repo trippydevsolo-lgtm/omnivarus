@@ -4,6 +4,26 @@ import { runScan } from "./pq.server";
 import { curveWatch, pqcEvidence } from "./evidence";
 import { QDAY_LIBRARIES, nextToScan, rankBoard } from "./qday";
 import { publicDb } from "./radar.server";
+import { reportError } from "./sentry";
+
+const TICK_URL = "https://omnivarus.dev/api/public/jobs/tick";
+/** The scheduler hangs up after 5 s; a scan slower than this is reported, since it is close to being cut off. */
+export const QDAY_SLOW_MS = 4_000;
+
+/** What a scheduled scan outcome should say in Sentry, or null when it went as expected. */
+export function qdayProblem(
+  repo: string,
+  outcome: { status: string; failedSearches?: number },
+  tookMs: number,
+): string | null {
+  if (outcome.status === "not_found") return `Q-Day scan: ${repo} not found on GitHub`;
+  if (outcome.status === "kept")
+    return `Q-Day scan: ${repo} kept its earlier report, ${outcome.failedSearches ?? "some"} of 9 code searches failed`;
+  if (outcome.status === "cached")
+    return `Q-Day scan: ${repo} was due on the list but its stored report is still fresh`;
+  if (tookMs > QDAY_SLOW_MS) return `Q-Day scan: ${repo} took ${Math.round(tookMs / 1000)} s`;
+  return null;
+}
 
 /** Scans one library from the list per call. `runScan` holds the shared scan gap, so GitHub's code-search limit is respected. */
 export async function runQday() {
@@ -15,9 +35,16 @@ export async function runQday() {
   const repo = nextToScan(scannedAt, now, Math.floor(now / 600_000));
   if (!repo) return { repo: null, status: "all fresh" };
   const [owner = "", name = ""] = repo.split("/");
+  const startedMs = Date.now();
   const outcome = await runScan(owner, name);
-  if (outcome.status === "not_found") console.error(`Q-Day scan: ${repo} not found on GitHub`);
-  return { repo, status: outcome.status };
+  const tookMs = Date.now() - startedMs;
+  console.log(`[qday] ${repo} ${outcome.status} in ${tookMs}ms`);
+  const problem = qdayProblem(repo, outcome, tookMs);
+  if (problem) {
+    console.error(problem);
+    reportError(new Error(problem), { runtime: "server", url: TICK_URL, where: "job:qday" });
+  }
+  return { repo, status: outcome.status, tookMs };
 }
 
 type PqcSignal = { id: string; hits: number };
