@@ -3914,7 +3914,6 @@
   "Slower": "较慢",
   "Breakouts": "Breakouts",
   "Too few or not yet": "太少或尚无",
-  "Tile size is how many repos a sector tracks. Colour is the median measured growth of its repos over {window}; fewer than 3 measured repos is hatched instead of coloured. {shown} of {total} sectors have a {window} reading. Read {when}.": "方块大小是该板块追踪的仓库数。颜色是其仓库在 {window} 内已测量增长的中位数；已测量仓库少于 3 个时用斜线表示而不上色。{total} 个板块中有 {shown} 个有 {window} 数据。读取于 {when}。",
   "The Heat view is now a heatmap: each sector is a tile sized by how many repos it tracks and coloured by the median measured growth of its repos over 1 hour, 24 hours or 7 days, so it shows where growth is happening rather than repeating the Table. A sector with fewer than 3 measured repos for that window is hatched and says Too few or Not yet instead of taking a colour. On phones and tablets the Table now shows each sector as a card with its figures in full and a Sort by menu, instead of a wide table you had to scroll sideways. Sector readings now load with the page. No score, label, flag or Call changes.": "热度视图现在是热力图：每个板块是一个方块，大小为其追踪的仓库数，颜色为其仓库在 1 小时、24 小时或 7 天内已测量增长的中位数，从而显示增长发生在哪里，而不是重复表格。该时间窗内已测量仓库少于 3 个的板块用斜线表示，并显示“太少”或“尚无”，而不上色。在手机和平板上，表格现在把每个板块显示为一张卡片，包含全部数字和“排序方式”菜单，不再是需要横向滚动的宽表格。板块数据现在随页面一起加载。评分、标签、标记和 Calls 均无变化。",
   "Too small to label here": "太小，此处无法标注",
   "No watches yet": "还没有人关注",
@@ -3955,5 +3954,16 @@
   "Phone and desktop fixes from a device review": "设备检查后的手机与桌面修正",
   "A check of 36 pages at six screen sizes, from a 360px phone to a 1920px desktop, found one real break and four rough edges, now fixed. On phones, the Results sort menu no longer makes the page wider than the screen, and the tab strips on Calls, Docs, dossiers and other pages start on a whole tab instead of half a word. Small ticks and links, such as Compare in the Sectors Table and Show as numbers, now have a tap area of at least 44px. On desktop the Watchlist and the Status summary reach the same right edge as the rest of the page. Status now says why Q-Day scans are quiet while sector history fills in, and how many libraries are waiting for their weekly rescan. No score, label, flag or Call changes.": "我们在从 360px 手机到 1920px 桌面的六种屏幕尺寸上检查了 36 个页面，发现一处真正的错位和四处小瑕疵，现已修正。在手机上，结果页的排序菜单不再让页面比屏幕更宽；Calls、Docs、档案等页面的标签栏从完整的标签开始，而不是半个词。小的勾选框和链接，例如板块表格中的“比较”和“以数字显示”，现在至少有 44px 的点按区域。在桌面上，关注列表和状态摘要与页面其他部分对齐到同一右边缘。状态页现在会说明在补全板块历史期间 Q-Day 扫描为何暂停，以及有多少个库在等待每周重新扫描。评分、标签、标记和 Call 均无变化。",
   "Waiting while sector history fills in: {days} days left, one every 10 minutes. Then {n} libraries due for their weekly rescan go one every 10 minutes, about {hours} h.": "正在等待板块历史补全：还剩 {days} 天，每 10 分钟一天。之后 {n} 个需要每周重新扫描的库每 10 分钟扫描一个，约 {hours} 小时。",
-  "{n} libraries due for their weekly rescan, one every 10 minutes: about {hours} h.": "{n} 个库需要每周重新扫描，每 10 分钟一个：约 {hours} 小时。"
+  "{n} libraries due for their weekly rescan, one every 10 minutes: about {hours} h.": "{n} 个库需要每周重新扫描，每 10 分钟一个：约 {hours} 小时。",
+  "About 0%": "约 0%",
+  "Growing": "增长",
+  "up to {g}": "最高 {g}",
+  "Shrinking": "下降",
+  "down to {g}": "最低 {g}",
+  "Numbered tiles, too small to label": "编号方块，太小无法显示名称",
+  "On this page": "本页内容",
+  "Tile size is how many repos a sector tracks. Colour is the median measured growth of its repos over {window}: the strongest colour is the fastest sector in this window, so shades compare sectors with each other, not with a fixed target. Under 0.05% either way stays plain; fewer than 3 measured repos is hatched instead of coloured. {shown} of {total} sectors have a {window} reading. Read {when}.": "方块大小表示一个板块追踪的仓库数量。颜色表示其仓库在 {window} 内测得增长的中位数：颜色最深的是这个时段增长最快的板块，因此深浅是板块之间的相互比较，而不是对照固定目标。任一方向低于 0.05% 时不着色；测得的仓库少于 3 个时显示斜线而不着色。{total} 个板块中有 {shown} 个有 {window} 读数。读取于 {when}。",
+  "The momentum score of the middle repo in this sector: half its tracked repos score higher and half lower. One runaway repo can't lift it the way it lifts an average, so it shows whether the sector as a whole is heating up. It is the same figure the Sectors page shows.": "这个板块中位于中间的仓库的动量分数：一半追踪的仓库高于它，一半低于它。单个暴涨的仓库无法像拉高平均值那样拉高它，所以它能反映整个板块是否在升温。它与板块页面显示的数字相同。",
+  "Clearer sector pages and heatmap": "更清晰的板块页面和热力图",
+  "A sector page now shows median momentum instead of the average, the same figure as the Sectors page, so one runaway repo can't make a whole sector look hot. On phones, a row of links at the top jumps straight to each part of a sector page. The heatmap key now shows real numbers: how fast the fastest growing sector is, and how far the fastest shrinking one fell, with stronger colours that are easier to tell apart. On phones, tiles too small for a name carry a number that matches the list under the map. No score, label, flag or Call changes.": "板块页面现在显示动量中位数而不是平均值，与板块页面的数字相同，这样单个暴涨的仓库不会让整个板块看起来很热。在手机上，顶部的一排链接可直接跳到板块页面的各个部分。热力图图例现在显示真实数字：增长最快的板块有多快，下降最快的板块跌了多少，颜色也更深、更容易区分。在手机上，太小无法显示名称的方块带有编号，与地图下方的列表对应。分数、标签、标记和 Calls 均未改变。"
 }

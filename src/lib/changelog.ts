@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("Clearer sector pages and heatmap"),
+    body: msg(
+      "A sector page now shows median momentum instead of the average, the same figure as the Sectors page, so one runaway repo can't make a whole sector look hot. On phones, a row of links at the top jumps straight to each part of a sector page. The heatmap key now shows real numbers: how fast the fastest growing sector is, and how far the fastest shrinking one fell, with stronger colours that are easier to tell apart. On phones, tiles too small for a name carry a number that matches the list under the map. No score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("Phone and desktop fixes from a device review"),
     body: msg(
       "A check of 36 pages at six screen sizes, from a 360px phone to a 1920px desktop, found one real break and four rough edges, now fixed. On phones, the Results sort menu no longer makes the page wider than the screen, and the tab strips on Calls, Docs, dossiers and other pages start on a whole tab instead of half a word. Small ticks and links, such as Compare in the Sectors Table and Show as numbers, now have a tap area of at least 44px. On desktop the Watchlist and the Status summary reach the same right edge as the rest of the page. Status now says why Q-Day scans are quiet while sector history fills in, and how many libraries are waiting for their weekly rescan. No score, label, flag or Call changes.",

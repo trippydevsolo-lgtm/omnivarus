@@ -107,9 +107,9 @@ export const GLOSSARY = {
     anchor: "post-quantum",
   },
   avgMomentum: {
-    title: msg("Average momentum"),
+    title: msg("Median momentum"),
     body: msg(
-      "The mean momentum score of every tracked repo in this sector. It shows whether the whole sector is heating up, not just one repo.",
+      "The momentum score of the middle repo in this sector: half its tracked repos score higher and half lower. One runaway repo can't lift it the way it lifts an average, so it shows whether the sector as a whole is heating up. It is the same figure the Sectors page shows.",
     ),
     anchor: "momentum",
   },
