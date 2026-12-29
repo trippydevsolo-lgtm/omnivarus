@@ -37,7 +37,7 @@ export function BuilderCard({
             className="avatar size-10 shrink-0"
           />
         ) : (
-          <span aria-hidden="true" className="size-10 shrink-0 border border-border bg-surface" />
+          <span aria-hidden="true" className="avatar size-10 shrink-0" />
         )}
         <div className="min-w-0 flex-1">
           <p className="num text-xs text-muted-foreground">#{String(rank).padStart(2, "0")}</p>
@@ -125,7 +125,7 @@ export function BuilderRow({ author, rank }: { author: Author; rank: number }) {
           className="avatar size-8"
         />
       ) : (
-        <span aria-hidden="true" className="size-8 border border-border bg-surface" />
+        <span aria-hidden="true" className="avatar size-8" />
       )}
       <span className="min-w-0">
         <Link

@@ -78,9 +78,7 @@ export function DependencySafetyPanel({ owner, name }: { owner: string; name: st
               />
             </TileGrid>
           ) : null}
-          <ul
-            className={`${data.listed !== null ? "mt-4 " : ""}divide-y divide-border border border-border`}
-          >
+          <ul className={`${data.listed !== null ? "mt-4 " : ""}well divide-y divide-border`}>
             {data.checks.map((c) => (
               <Row key={c.id} c={c} />
             ))}

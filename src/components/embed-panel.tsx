@@ -32,7 +32,7 @@ function Toggle<T extends string | boolean>({
 }) {
   const tr = useT();
   return (
-    <div role="group" aria-label={label} className="inline-flex flex-wrap border border-border">
+    <div role="group" aria-label={label} className="well inline-flex flex-wrap gap-0.5 p-0.5">
       {options.map(([v, text]) => (
         <button
           key={String(v)}

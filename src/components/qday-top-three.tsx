@@ -49,7 +49,7 @@ function QdayCard({ row, rank, now }: { row: QdayTopRow; rank: number; now: numb
     >
       {first ? <span className="top3-crown" aria-hidden="true" /> : null}
       <div className="flex items-center justify-between gap-2">
-        <span className="num border border-border bg-foreground/5 px-2 py-0.5 text-sm font-bold">
+        <span className="num well px-2 py-0.5 text-sm font-bold">
           <span className="sr-only">{tr("Rank")} </span>#{rank}
         </span>
         <span className="label-mono text-muted-foreground">

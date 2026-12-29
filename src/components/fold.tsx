@@ -94,7 +94,7 @@ export function Fold({
             </span>
           ) : null}
         </span>
-        <span className="mt-1 inline-flex size-7 shrink-0 items-center justify-center border border-border text-muted-foreground group-hover/fold:border-signal group-hover/fold:text-signal">
+        <span className="mt-1 well inline-flex size-7 shrink-0 items-center justify-center text-muted-foreground transition-colors group-hover/fold:bg-signal/10 group-hover/fold:text-signal">
           <ChevronDown
             className="size-4 transition-transform group-open/fold:rotate-180 motion-reduce:transition-none"
             aria-hidden="true"

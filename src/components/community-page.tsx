@@ -67,7 +67,7 @@ function Avatar({ name, src }: { name: string; src: string | null }) {
   ) : (
     <span
       aria-hidden="true"
-      className="flex size-8 shrink-0 items-center justify-center border border-border font-mono text-xs text-signal"
+      className="avatar flex size-8 shrink-0 items-center justify-center font-mono text-xs text-signal"
     >
       {name.slice(0, 1).toUpperCase()}
     </span>
@@ -190,7 +190,11 @@ export function CommunityPage({ tab }: { tab: CommunityTab }) {
               <h2 id="feed-title" className="label-mono text-muted-foreground">
                 <Rich text={msg("// Latest posts")} parts={[]} />
               </h2>
-              <div role="group" aria-label={tr("Show posts from")} className="flex gap-1">
+              <div
+                role="group"
+                aria-label={tr("Show posts from")}
+                className="well flex gap-0.5 p-0.5"
+              >
                 {FILTERS.map(([key, label]) => (
                   <button
                     key={key}

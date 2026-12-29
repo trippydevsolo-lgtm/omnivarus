@@ -200,7 +200,7 @@ export function Discussion({ room, title, intro }: { room: string; title: string
                 ) : (
                   <span
                     aria-hidden="true"
-                    className="flex size-8 shrink-0 items-center justify-center border border-border font-mono text-xs text-signal"
+                    className="avatar flex size-8 shrink-0 items-center justify-center font-mono text-xs text-signal"
                   >
                     {m.author_name.slice(0, 1).toUpperCase()}
                   </span>
