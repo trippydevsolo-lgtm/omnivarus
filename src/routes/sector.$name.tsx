@@ -7,6 +7,7 @@ import { ArrowUpRight } from "lucide-react";
 
 import { Discussion, sectorRoom } from "@/components/community";
 import { SectorActivity } from "@/components/sector-activity";
+import { SectorNewcomers } from "@/components/sector-newcomers";
 import { SectorBuilders } from "@/components/sector-builders";
 import { SectorBreadth } from "@/components/sector-breadth";
 import { Bars, Breadcrumbs, PageHeader, StateBox, Tile, TileGrid } from "@/components/kit";
@@ -73,6 +74,7 @@ const JUMPS = [
   { id: "breadth", label: msg("Growth spread") },
   { id: "alive", label: msg("Alive or stale") },
   { id: "builders", label: msg("Builders") },
+  { id: "newcomers", label: msg("Newcomers") },
   { id: "loudest", label: msg("Loudest repos") },
   { id: "mix", label: msg("Signal mix") },
   { id: "languages", label: msg("Languages") },
@@ -175,6 +177,9 @@ function SectorPage() {
 
       <section id="builders" className="mt-12 max-w-4xl scroll-mt-32">
         <SectorBuilders builders={data.builders} />
+      </section>
+      <section id="newcomers" className="mt-12 max-w-4xl scroll-mt-32">
+        <SectorNewcomers newcomers={data.newcomers} />
       </section>
 
       <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">

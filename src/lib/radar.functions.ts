@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { sectorActivity, type ActivityInput } from "./sector-activity";
 import { sectorBreadth, type BreadthInput } from "./sector-breadth";
+import { sectorNewcomers, type NewcomerInput } from "./sector-newcomers";
 import { sectorBuilders, type BuilderRow } from "./sector-builders";
 import { CALLS_CACHE_MS, NotCached, pageCache } from "./memo-cache";
 import { mark, timed } from "./server-timing";
@@ -610,7 +611,7 @@ export const getSector = createServerFn({ method: "GET" })
       db
         .from("repos")
         .select(
-          "momentum, full_name, stars, v7d, v7d_measured, pushed_at, archived, commits7d:details->commits->>in7d",
+          "momentum, full_name, stars, v7d, v7d_measured, pushed_at, archived, repo_created_at, commits7d:details->commits->>in7d",
         )
         .eq("sector", data.name)
         .eq("flagged", false)
@@ -641,6 +642,9 @@ export const getSector = createServerFn({ method: "GET" })
       },
       breadth: moms.error ? null : sectorBreadth((moms.data ?? []) as BreadthInput[]),
       activity: moms.error ? null : sectorActivity((moms.data ?? []) as unknown as ActivityInput[]),
+      newcomers: moms.error
+        ? null
+        : sectorNewcomers((moms.data ?? []) as NewcomerInput[], Date.now()),
       builders,
       top: await withSparks(top.data ?? []),
     };

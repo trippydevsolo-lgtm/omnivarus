@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("Are newcomers winning a sector?"),
+    body: msg(
+      "Each sector page now says whether repos created on GitHub in the last 90 days are winning its week of star growth, punching above their weight, keeping pace, or trailing established repos. It compares their share of measured repos with their share of the week's stars, names the top newcomers with their age, and shows how much of their part came from the single biggest one. It uses only creation dates and measured 7-day readings already stored, and needs at least three measured newcomers for a verdict. No score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("Who builds a sector, and which sectors are next door?"),
     body: msg(
       "Each sector page now says whether its repos come from many builders or a few, names the builders with two or more repos there, shows how many also build in other sectors and who holds the most stars. It also lists up to three sectors next door: the ones whose repos share the most topics, with topics found across many sectors counting for less, and how many builders the two share. It uses only owners and topics already stored. No score, label, flag or Call changes.",
