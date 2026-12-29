@@ -1414,9 +1414,7 @@ function DocsResults({ q, onPick }: { q: string; onPick: () => void }) {
                 <span className="label-mono text-muted-foreground">
                   {tr(topicTitle.get(h.id) ?? "")}
                 </span>
-                <span className="mt-1 block font-display text-lg font-bold group-hover:text-signal">
-                  {h.title}
-                </span>
+                <span className="display-sm mt-1 block group-hover:text-signal">{h.title}</span>
                 <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
                   {h.snippet}
                 </span>
@@ -1522,7 +1520,7 @@ export function DocsPage({ topic }: { topic: DocsTopic }) {
                   id={s.id}
                   group="docs"
                   className="border-b border-border"
-                  summary={<h3 className="font-display text-xl font-bold">{tr(s.title)}</h3>}
+                  summary={<h3 className="display-sm">{tr(s.title)}</h3>}
                   hint={teaser(s, tr)}
                 >
                   <Body s={s} />

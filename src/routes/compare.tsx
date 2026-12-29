@@ -434,7 +434,7 @@ function OverlayChart({ items }: { items: Derived[] }) {
     <section aria-labelledby="chart-heading" className="mt-12">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 id="chart-heading" className="font-display text-2xl font-bold uppercase">
+          <h2 id="chart-heading" className="display-md uppercase">
             {tr("Star growth, overlaid")}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -844,7 +844,7 @@ function Compare() {
           </div>
 
           <section aria-labelledby="verdict-heading" className="mt-12">
-            <h2 id="verdict-heading" className="font-display text-2xl font-bold uppercase">
+            <h2 id="verdict-heading" className="display-md uppercase">
               {tr("Verdicts")}
             </h2>
             <ul className="panel mt-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
@@ -853,7 +853,7 @@ function Compare() {
                   <p className="label-mono text-muted-foreground">{title}</p>
                   <p
                     className={cn(
-                      "mt-2 break-words font-display text-lg font-bold",
+                      "display-sm mt-2 break-words",
                       !verdict.winner && "text-muted-foreground",
                     )}
                   >
@@ -872,7 +872,7 @@ function Compare() {
 
           {groups.map((g) => (
             <section key={g.title} className="mt-12" aria-label={tr(g.title)}>
-              <h2 className="font-display text-2xl font-bold uppercase">{tr(g.title)}</h2>
+              <h2 className="display-md uppercase">{tr(g.title)}</h2>
 
               {/* Phone: one card per metric */}
               <ul className="mt-4 grid grid-cols-1 gap-3 md:hidden">

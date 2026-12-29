@@ -74,7 +74,7 @@ export function EarlyPanel({
             <span className="text-xl text-muted-foreground">/100</span>
           </p>
           <div className="min-w-0">
-            <p className="font-display text-lg font-bold uppercase">{view.band}</p>
+            <p className="display-sm uppercase">{view.band}</p>
             <p className="label-mono mt-1 flex items-center gap-1.5 text-foreground/85">
               {d?.icon ? <d.icon className="size-3.5 shrink-0" aria-hidden="true" /> : null}
               {d ? tr(d.text) : null}

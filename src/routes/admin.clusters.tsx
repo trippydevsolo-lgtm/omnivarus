@@ -186,7 +186,7 @@ function GroupCard({ c }: { c: Cluster }) {
   return (
     <li className="panel p-4">
       <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-        <span className="font-display text-lg">
+        <span className="display-sm">
           {c.members.length} repos · {c.listed.length} listed · {c.flagged} hidden
         </span>
         <span className="label-mono text-muted-foreground">

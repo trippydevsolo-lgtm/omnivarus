@@ -142,7 +142,7 @@ function Group({
       className="mt-8 scroll-mt-[calc(var(--header-h)+4rem)] pb-10"
     >
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-1 border-b border-border pb-3">
-        <h2 id={`${id}-h`} className="font-display text-2xl font-bold uppercase sm:text-3xl">
+        <h2 id={`${id}-h`} className="display-md uppercase">
           {title}
         </h2>
         <span className="label-mono text-muted-foreground">{hint}</span>
@@ -406,7 +406,7 @@ export function Dossier({
           <Link to="/screener">{tr("Screener")}</Link>
           <span>{repo.name}</span>
         </Breadcrumbs>
-        <h1 className="min-w-0 break-words font-display text-2xl font-black sm:text-4xl">
+        <h1 className="display-lg min-w-0 break-words">
           <span className="text-muted-foreground">{repo.owner}/</span>
           {repo.name} <AdultTag repo={repo} className="align-middle" />
         </h1>
@@ -445,7 +445,7 @@ export function Dossier({
                 className="avatar size-14 shrink-0"
               />
             ) : null}
-            <h1 className="min-w-0 break-words font-display text-2xl font-black sm:text-4xl">
+            <h1 className="display-lg min-w-0 break-words">
               <span className="text-muted-foreground">{repo.owner}/</span>
               {repo.name}
             </h1>
@@ -999,7 +999,7 @@ export function Dossier({
                 <Link
                   to="/author/$login"
                   params={{ login: repo.owner }}
-                  className="block truncate font-display text-xl font-bold hover:text-signal"
+                  className="display-sm block truncate hover:text-signal"
                 >
                   {repo.owner}
                 </Link>

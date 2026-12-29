@@ -111,7 +111,7 @@ function Contact() {
 
         {result?.ok ? (
           <div role="status" className="mt-8 border border-signal p-5">
-            <p className="font-display text-xl font-bold">{tr("Message sent")}</p>
+            <p className="display-sm">{tr("Message sent")}</p>
             <p className="mt-2 text-sm text-muted-foreground">
               {tr("Thanks. We'll reply to the email address you gave.")}
             </p>

@@ -94,8 +94,8 @@ export const Route = createFileRoute("/")({
 });
 
 const WRAP = "mx-auto max-w-[100rem] px-4 sm:px-6";
-const H2 = "mt-2 font-display text-4xl font-black uppercase leading-[0.95] sm:text-6xl";
-const H2_SPLIT = "mt-2 font-display text-3xl font-black uppercase leading-[0.95] sm:text-4xl";
+const H2 = "display-xl mt-2 uppercase";
+const H2_SPLIT = "display-lg mt-2 uppercase";
 const PAD = "py-8 sm:py-12";
 const LEAD = "mt-4 max-w-2xl text-muted-foreground";
 
@@ -441,7 +441,7 @@ function Index() {
           {OFFERS.map((o, i) => (
             <li key={o.title} className="fx-spot flex flex-col border-t border-signal/40 pt-4">
               <p className="num text-sm text-signal">{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="mt-2 font-display text-lg font-bold">{tr(o.title)}</h3>
+              <h3 className="display-sm mt-2">{tr(o.title)}</h3>
               <p className="mt-2 flex-1 text-sm text-muted-foreground">{tr(o.text)}</p>
               <Link
                 to={o.to}
@@ -686,7 +686,7 @@ function Index() {
         <div className={`fx-scan-body relative ${WRAP} ${PAD}`}>
           <ChapterHead id="qday" />
           <SectionLabel>{tr("Post-quantum scanner · free")}</SectionLabel>
-          <h2 className="mt-2 max-w-4xl font-display text-4xl font-black uppercase leading-none sm:text-7xl">
+          <h2 className="display-xl mt-2 max-w-4xl uppercase">
             {tr("Will your stack survive")} <span className="text-hot">{tr("Q-day?")}</span>
           </h2>
           <p className={LEAD}>
@@ -700,7 +700,7 @@ function Index() {
                 <p className="font-display text-4xl font-black text-outline">
                   {String(i + 1).padStart(2, "0")}
                 </p>
-                <h3 className="mt-4 font-display text-lg font-bold">{tr(title)}</h3>
+                <h3 className="display-sm mt-4">{tr(title)}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{tr(text)}</p>
               </li>
             ))}
@@ -822,9 +822,7 @@ function Index() {
       {/* CTA */}
       <section data-reveal="rise" className={WRAP}>
         <div className="border border-signal bg-signal p-8 text-primary-foreground sm:p-14">
-          <h2 className="font-display text-4xl font-black uppercase leading-none sm:text-7xl">
-            {tr("Catch it while it's a blip.")}
-          </h2>
+          <h2 className="display-xl uppercase">{tr("Catch it while it's a blip.")}</h2>
           <p className="mt-4 max-w-xl text-base font-medium">
             {tr("Measured signals, honest history, no hype.")}
           </p>

@@ -123,7 +123,7 @@ function Analytics() {
         <div className="mt-10 space-y-10">
           {SECTIONS.map((s) => (
             <section key={s.heading}>
-              <h2 className="font-display text-xl font-bold">{s.heading}</h2>
+              <h2 className="display-sm">{s.heading}</h2>
               <div className="mt-3 space-y-3 text-sm leading-relaxed text-muted-foreground">
                 {s.body.map((p, i) => (
                   <p key={i}>{p}</p>

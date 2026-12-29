@@ -303,7 +303,7 @@ function Changes({
 
       <div className="min-w-0">
         <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-border pb-3">
-          <h2 className="font-display text-2xl font-bold">{heading}</h2>
+          <h2 className="display-md">{heading}</h2>
           <p className="label-mono text-muted-foreground" aria-live="polite">
             {shown.length === 0
               ? tr("No changes match")

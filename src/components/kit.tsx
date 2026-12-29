@@ -70,9 +70,7 @@ export function PageHeader({
       <p className="label-mono text-muted-foreground">
         <span className="text-signal">//</span> {label}
       </p>
-      <h1 className="mt-2 break-words font-display text-4xl font-black uppercase leading-none sm:text-6xl">
-        {title}
-      </h1>
+      <h1 className="display-xl mt-2 break-words uppercase">{title}</h1>
       {intro ? <p className="mt-4 max-w-2xl text-muted-foreground">{intro}</p> : null}
       {children}
     </header>
@@ -175,9 +173,7 @@ export function Tile({
             aria-hidden="true"
           />
           {tr("Warming up")}
-          <DocsLink to="warming" className="text-[0.65rem]">
-            {tr("Why?")}
-          </DocsLink>
+          <DocsLink to="warming">{tr("Why?")}</DocsLink>
         </dd>
       ) : (
         <dd

@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("One heading scale"),
+    body: msg(
+      "Headings now use four set sizes instead of many slightly different ones, so pages line up and read the same everywhere. The smallest labels, such as the New badge and the watchlist count, are now 11px instead of 10px. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("Descriptions in other languages translate by themselves"),
     body: msg(
       "On a dossier, a description or What it is summary written in another language, such as Chinese, now shows its translation into the site language as soon as the page opens, in browsers that translate on the device and already have the language pack (recent Chrome and Edge on desktop). Nothing is downloaded or sent anywhere for it, and Hide translation puts it away. Other browsers keep the Translate button. Display only: no number, score, label, flag or Call changes.",

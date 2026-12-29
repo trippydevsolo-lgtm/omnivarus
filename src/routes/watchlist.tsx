@@ -96,7 +96,7 @@ function Watchlist() {
           </StateBox>
         ) : sorted.length === 0 ? (
           <div className="panel mt-10 p-10 text-center">
-            <p className="font-display text-xl font-bold">{tr("Nothing on watch yet")}</p>
+            <p className="display-sm">{tr("Nothing on watch yet")}</p>
             <p className="mt-2 text-sm text-muted-foreground">
               {tr("Tap the bookmark on any repository to track it here.")}
             </p>

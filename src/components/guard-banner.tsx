@@ -21,10 +21,7 @@ export function GuardBanner({ flags }: { flags: GuardFlag[] }) {
         aria-labelledby="guard-title"
         className="mb-8 border border-warn/60 p-4 sm:p-5"
       >
-        <h2
-          id="guard-title"
-          className="flex items-center gap-2 font-display text-lg font-black uppercase text-warn"
-        >
+        <h2 id="guard-title" className="display-sm flex items-center gap-2 uppercase text-warn">
           <ShieldAlert className="size-5 shrink-0" aria-hidden="true" /> {tr("Needs review")}
           <InfoTip term="needsReview" />
         </h2>
@@ -56,10 +53,7 @@ export function GuardBanner({ flags }: { flags: GuardFlag[] }) {
       aria-labelledby="guard-title"
       className="mb-8 border-2 border-warn bg-warn/10 p-4 sm:p-5"
     >
-      <h2
-        id="guard-title"
-        className="flex items-center gap-2 font-display text-lg font-black uppercase text-warn"
-      >
+      <h2 id="guard-title" className="display-sm flex items-center gap-2 uppercase text-warn">
         <ShieldAlert className="size-5 shrink-0" aria-hidden="true" />{" "}
         {tr("Flagged by the malware guard")}
       </h2>

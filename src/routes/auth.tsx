@@ -86,7 +86,7 @@ function AuthPage() {
   return (
     <div className="mx-auto max-w-md px-4 py-20 sm:px-6">
       <BrandMark className="size-12 text-signal" />
-      <h1 className="mt-6 font-display text-3xl font-black uppercase">{tr("Sign in")}</h1>
+      <h1 className="display-lg mt-6 uppercase">{tr("Sign in")}</h1>
       <p className="mt-3 text-muted-foreground">
         <Rich
           text={msg(

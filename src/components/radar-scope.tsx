@@ -254,7 +254,7 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
         {crowd.length > 0 ? (
           <DialogContent className="max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-md gap-0 overflow-y-auto p-0">
             <div className="p-5 pr-12">
-              <DialogTitle className="font-display text-lg font-bold">
+              <DialogTitle className="display-sm">
                 {tr("{length} repos in this hotspot", { length: crowd.length })}
               </DialogTitle>
               <DialogDescription className="mt-1 text-sm text-muted-foreground">

@@ -96,10 +96,7 @@ function CalledPage() {
         <p className="label-mono text-muted-foreground">
           <span className="text-signal">//</span> {tr("Every call so far")}
         </p>
-        <h2
-          id="called-heading"
-          className="mt-1 font-display text-2xl font-bold uppercase sm:text-3xl"
-        >
+        <h2 id="called-heading" className="display-md mt-1 uppercase">
           {tr("Already called")}
         </h2>
         <p className="mt-3 max-w-3xl text-muted-foreground">

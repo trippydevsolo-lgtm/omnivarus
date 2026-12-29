@@ -137,7 +137,7 @@ export function HelpHelper() {
         className={`flex flex-col gap-0 border-signal p-0 ${phone ? "max-h-[85dvh]" : "w-full sm:max-w-md"}`}
       >
         <SheetHeader className="border-b border-border p-5 text-left">
-          <SheetTitle className="font-display text-xl">{tr("Quick answers")}</SheetTitle>
+          <SheetTitle className="display-sm">{tr("Quick answers")}</SheetTitle>
           <SheetDescription>
             {tr(
               "Ask in your own words. Answers come from the Method page. No AI reads your question and nothing you type leaves this browser.",

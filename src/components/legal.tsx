@@ -72,7 +72,7 @@ export function LegalPage({
         <div className="mt-10 space-y-10">
           {sections.map((s) => (
             <section key={s.heading}>
-              <h2 className="font-display text-xl font-bold">{tr(s.heading)}</h2>
+              <h2 className="display-sm">{tr(s.heading)}</h2>
               <div className="mt-3 space-y-3 text-sm leading-relaxed text-muted-foreground">
                 {s.body.map((p, i) => (
                   <p key={i}>{typeof p === "string" ? tr(p) : p}</p>
@@ -81,7 +81,7 @@ export function LegalPage({
             </section>
           ))}
           <section>
-            <h2 className="font-display text-xl font-bold">{tr("Contact")}</h2>
+            <h2 className="display-sm">{tr("Contact")}</h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               {tr("Omnivarus is run by {operator}, in {country}.", {
                 operator: LEGAL_OPERATOR,

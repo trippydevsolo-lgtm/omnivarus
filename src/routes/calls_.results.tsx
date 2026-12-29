@@ -139,10 +139,7 @@ function ResultsPage() {
     <CallsShell data={data} tab="results">
       <section aria-labelledby="results-heading">
         <p className="label-mono text-muted-foreground">// {tr("Every grade, side by side")}</p>
-        <h2
-          id="results-heading"
-          className="mt-1 font-display text-2xl font-bold uppercase sm:text-3xl"
-        >
+        <h2 id="results-heading" className="display-md mt-1 uppercase">
           {tr("Results")}
         </h2>
         <p className="mt-3 max-w-3xl text-muted-foreground">

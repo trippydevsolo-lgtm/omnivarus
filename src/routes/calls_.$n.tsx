@@ -175,7 +175,7 @@ function NoCall() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-24">
       <p className="label-mono text-hot">{tr("No such call")}</p>
-      <h1 className="mt-2 font-display text-3xl font-bold">{tr("This call doesn't exist yet")}</h1>
+      <h1 className="display-lg mt-2">{tr("This call doesn't exist yet")}</h1>
       <p className="mt-4 text-muted-foreground">
         {tr("Calls are numbered in the order they were made. This number hasn't been reached.")}
       </p>

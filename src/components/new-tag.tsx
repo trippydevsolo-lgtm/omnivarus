@@ -21,7 +21,7 @@ export function NewTag({
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center border border-current px-1 font-mono text-[0.625rem] font-bold uppercase leading-4 tracking-wider",
+        "inline-flex shrink-0 items-center border border-current px-1 font-mono text-[0.6875rem] font-bold uppercase leading-4 tracking-wider",
         className,
       )}
     >

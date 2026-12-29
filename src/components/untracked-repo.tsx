@@ -52,7 +52,7 @@ export function UntrackedRepo({ owner, name }: { owner: string; name: string }) 
   return (
     <div className="mx-auto max-w-3xl px-6 py-24">
       <p className="label-mono text-hot">{tr("Not tracked yet")}</p>
-      <h1 className="mt-2 break-words font-display text-3xl font-bold">
+      <h1 className="display-lg mt-2 break-words">
         {owner}/{name}
       </h1>
       <p className="mt-4 text-muted-foreground">

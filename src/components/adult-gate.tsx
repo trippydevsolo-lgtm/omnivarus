@@ -109,7 +109,7 @@ export function AdultDossierGate({ repo, children }: { repo: AdultLike; children
       className="mt-8 max-w-2xl border border-warn/50 bg-surface p-6"
     >
       <p className="label-mono text-warn">18+ · {tr("Adult content")}</p>
-      <h2 id="adult-gate-heading" className="mt-2 font-display text-2xl font-bold uppercase">
+      <h2 id="adult-gate-heading" className="display-md mt-2 uppercase">
         {tr("Are you 18 or older?")}
       </h2>
       <p className="mt-3 text-muted-foreground">

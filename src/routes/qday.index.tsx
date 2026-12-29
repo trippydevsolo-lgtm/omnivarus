@@ -120,7 +120,7 @@ function QDayClock() {
         >
           <div>
             <p className="label-mono text-warn">{tr("December 2026 · a second clock")}</p>
-            <h2 id="second-clock" className="mt-2 font-display text-2xl font-bold">
+            <h2 id="second-clock" className="display-md mt-2">
               {tr("256-bit elliptic curves are now under watch")}
             </h2>
             <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
@@ -215,7 +215,7 @@ function QDayClock() {
           <div className="panel mt-4 grid grid-cols-1 md:grid-cols-2">
             {STANDARDS.map((s) => (
               <div key={s.name} className="p-6 shadow-[-1px_-1px_0_0_var(--border)]">
-                <p className="font-display text-3xl font-bold text-signal">{s.name}</p>
+                <p className="display-lg text-signal">{s.name}</p>
                 <p className="label-mono mt-1 text-muted-foreground">
                   {tr("{fips} · formerly {was}", { fips: s.fips, was: s.was })}
                 </p>
@@ -259,7 +259,7 @@ function QDayClock() {
             ].map(([n, title, text]) => (
               <li key={n} className="p-6 shadow-[-1px_-1px_0_0_var(--border)]">
                 <p className="font-display text-4xl font-black text-outline">{n}</p>
-                <p className="mt-3 font-display text-lg font-bold">{title}</p>
+                <p className="display-sm mt-3">{title}</p>
                 <p className="mt-2 text-sm text-muted-foreground">{text}</p>
               </li>
             ))}
