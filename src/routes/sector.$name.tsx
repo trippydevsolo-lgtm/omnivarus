@@ -6,6 +6,7 @@ import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-route
 import { ArrowUpRight } from "lucide-react";
 
 import { Discussion, sectorRoom } from "@/components/community";
+import { SectorActivity } from "@/components/sector-activity";
 import { SectorBreadth } from "@/components/sector-breadth";
 import { Bars, Breadcrumbs, PageHeader, StateBox, Tile, TileGrid } from "@/components/kit";
 import { hueStyle, RepoLine, SectionLabel } from "@/components/repo-bits";
@@ -69,6 +70,7 @@ export const Route = createFileRoute("/sector/$name")({
 /** Section jump links for phones, where the page is one long column. */
 const JUMPS = [
   { id: "breadth", label: msg("Growth spread") },
+  { id: "alive", label: msg("Alive or stale") },
   { id: "loudest", label: msg("Loudest repos") },
   { id: "mix", label: msg("Signal mix") },
   { id: "languages", label: msg("Languages") },
@@ -163,6 +165,10 @@ function SectorPage() {
 
       <section id="breadth" className="mt-12 max-w-4xl scroll-mt-32">
         <SectorBreadth breadth={data.breadth} />
+      </section>
+
+      <section id="alive" className="mt-12 max-w-4xl scroll-mt-32">
+        <SectorActivity activity={data.activity} />
       </section>
 
       <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
