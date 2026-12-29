@@ -19,6 +19,7 @@ import {
 } from "./builders";
 import { LIST_COLS, SEED_STEPS, loadRepo, publicDb, runSweep, withSparks } from "./radar.server";
 import { ADULT_FILTER } from "./adult";
+import { effectiveAsc, type VoteActivity } from "./sort-availability";
 import { SECTOR_NAMES } from "./sectors";
 import { sectorHeat, unsortedCount, type HeatInput, type SectorHeatData } from "./sector-heat";
 import { sectorIntel, type IntelInput, type SectorIntelData } from "./sector-intel";
@@ -149,6 +150,46 @@ const SIGNAL_SORTS: Record<string, "boost" | "prod" | "docs"> = {
   sig_docs: "docs",
 };
 
+/**
+ * The top watch and vote totals across all shown repos, so the Screener can switch off a vote sort
+ * nobody has voted on yet. Totals only; who voted never leaves the database. Cached like a page.
+ */
+export const getVoteActivity = createServerFn({ method: "GET" }).handler(
+  async (): Promise<VoteActivity> => {
+    try {
+      return await pageCache.get("vote-activity", async () => {
+        const db = publicDb();
+        const args = {
+          p_like: "",
+          p_sector: "",
+          p_lang: "",
+          p_flagged: false,
+          p_adult: false,
+          p_asc: false,
+          p_limit: 1,
+          p_offset: 0,
+        };
+        const [watched, boost, prod, docs] = await Promise.all([
+          db.rpc("screener_most_watched", args),
+          db.rpc("screener_signal_sort", { ...args, p_kind: "boost" }),
+          db.rpc("screener_signal_sort", { ...args, p_kind: "prod" }),
+          db.rpc("screener_signal_sort", { ...args, p_kind: "docs" }),
+        ]);
+        const err = watched.error ?? boost.error ?? prod.error ?? docs.error;
+        if (err) throw new NotCached(err.message);
+        return {
+          watched: Number(watched.data?.[0]?.watchers ?? 0),
+          sig_boost: Number(boost.data?.[0]?.votes ?? 0),
+          sig_prod: Number(prod.data?.[0]?.votes ?? 0),
+          sig_docs: Number(docs.data?.[0]?.votes ?? 0),
+        };
+      });
+    } catch {
+      return null;
+    }
+  },
+);
+
 const listInput = z.object({
   q: z.string().max(80).default(""),
   sector: z.string().max(40).default(""),
@@ -198,7 +239,7 @@ async function loadList(data: z.infer<typeof listInput>) {
         p_lang: data.lang,
         p_flagged: data.flagged,
         p_adult: data.adult,
-        p_asc: data.asc,
+        p_asc: effectiveAsc(data.sort, data.asc),
         p_limit: size,
         p_offset: (page - 1) * size,
       };

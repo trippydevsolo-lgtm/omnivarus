@@ -296,6 +296,9 @@ const SECTIONS: {
         "On the Screener, every row and card shows Watched by N, up to two signal chips (the signals with the most votes in the last 7 days; signals with no votes are left out) and a Vote button that opens the five signals with their totals. Voting needs a sign-in; reading the totals does not. The Most watched sort orders the list by the watch count, then by momentum, and works with every filter. It is only a sort order: it does not move a repo in any other list. What it leaves out: a low or zero count does not mean nobody is watching, because signed-out watchlists are never counted, and a few votes can put a chip on a repo, so read the number beside it.",
       ),
       msg(
+        "Sorts that can't change the order yet are switched off and say why. Most watched shows No watches yet, and Most boosted, Most used in prod and Best docs show No votes yet, until at least one shown repo has a watch or a vote in that kind; they switch on by themselves once one does. These four only run highest first, because lowest first would put the thousands of repos with nothing on top, which is the Momentum order again. When two repos tie on a sort, the Screener breaks the tie by momentum, then stars. On Results, a sort needs at least 2 graded Calls with the number it sorts on (2 day-30 grades for the 30-day gain) before it can be picked.",
+      ),
+      msg(
         "The Community page shows a live pulse: posts, people posting and active rooms in the last 24 hours, the busiest rooms and when each sector room last had a post. These are counted in your browser from the latest 200 posts, so on a busy day they can undercount. A post can be up to 1,000 characters, and deleting your own post asks you to confirm first.",
       ),
     ],

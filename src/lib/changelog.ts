@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("Sorts that can't change the order are switched off"),
+    body: msg(
+      "Some sort options gave the same order as another, because there was nothing yet to sort on. On the Screener, Most watched, Most boosted, Most used in prod and Best docs now show No watches yet or No votes yet and can't be picked until a shown repo has a watch or a vote, and they run highest first only. On Results, the sorts wait for 2 graded Calls (2 day-30 grades for the 30-day gain). They switch on by themselves when the data is there. Ties on any Screener sort are broken by momentum, then stars. No score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("Sectors Heatmap, and the Table fits a phone"),
     body: msg(
       "The Heat view is now a heatmap: each sector is a tile sized by how many repos it tracks and coloured by the median measured growth of its repos over 1 hour, 24 hours or 7 days, so it shows where growth is happening rather than repeating the Table. A sector with fewer than 3 measured repos for that window is hatched and says Too few or Not yet instead of taking a colour. On phones and tablets the Table now shows each sector as a card with its figures in full and a Sort by menu, instead of a wide table you had to scroll sideways. Sector readings now load with the page. No score, label, flag or Call changes.",
