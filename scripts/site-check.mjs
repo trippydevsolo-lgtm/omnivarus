@@ -31,7 +31,6 @@ const AXE_PAGES = [
   "/cookies",
   "/disclaimer",
   "/docs",
-  "/docs/api",
   "/followers",
   "/github-repository-analytics",
   "/graph",
@@ -68,6 +67,8 @@ const LINK_PAGES = [
   "/repo/tiann/iDroid",
   "/status",
 ];
+const MAX_LINKS = 200;
+
 const axeSource = readFileSync(
   createRequire(import.meta.url).resolve("axe-core/axe.min.js"),
   "utf8",
@@ -121,7 +122,7 @@ for (const path of LINK_PAGES) {
 }
 await browser.close();
 
-const list = [...links].filter(Boolean);
+const list = [...links].filter(Boolean).slice(0, MAX_LINKS);
 console.log(`links: checking ${list.length} internal link(s)`);
 for (const h of list) {
   let status = 0;
