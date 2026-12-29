@@ -149,7 +149,7 @@ function FitBlock({
             <Link
               to="/scanner"
               search={{ repo: full }}
-              className="flex min-h-11 items-center justify-between gap-3 border border-border bg-surface p-3 text-sm hover:border-signal"
+              className="flex min-h-11 items-center justify-between gap-3 bg-foreground/[0.035] p-3 text-sm transition-colors hover:bg-signal/10 hover:text-signal"
             >
               <span className="min-w-0">
                 {cryptoLibs === 1
@@ -266,7 +266,7 @@ function SectorCoverageBlock({
                       {title(p)}
                     </a>
                   ) : (
-                    <span className="inline-flex min-h-11 items-center border border-border px-2 text-xs text-muted-foreground">
+                    <span className="well inline-flex min-h-11 items-center px-2 text-xs text-muted-foreground">
                       {state(p) === "none"
                         ? tr("{panel}: doesn't apply to this repo", { panel: title(p) })
                         : title(p)}

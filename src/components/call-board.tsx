@@ -146,10 +146,10 @@ export function CallBoard({
               aria-pressed={search.view === v}
               onClick={() => onSearch({ view: v, page: 1 })}
               className={cn(
-                "label-mono inline-flex min-h-11 items-center border px-3 md:min-h-9",
+                "label-mono inline-flex min-h-11 items-center px-3 transition-colors md:min-h-9",
                 search.view === v
-                  ? "border-signal bg-signal text-background"
-                  : "border-border text-muted-foreground hover:border-signal hover:text-signal",
+                  ? "bg-signal text-background"
+                  : "bg-foreground/[0.05] text-muted-foreground hover:bg-signal/10 hover:text-signal",
               )}
             >
               {label}

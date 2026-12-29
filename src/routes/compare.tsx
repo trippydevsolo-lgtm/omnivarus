@@ -801,7 +801,7 @@ function Compare() {
                         [next[i - 1], next[i]] = [next[i] ?? "", next[i - 1] ?? ""];
                         go(next);
                       }}
-                      className="inline-flex size-9 items-center justify-center border border-border text-muted-foreground hover:border-signal hover:text-signal"
+                      className="inline-flex size-9 items-center justify-center bg-foreground/[0.06] text-muted-foreground transition-colors hover:bg-signal/10 hover:text-signal"
                     >
                       <ArrowLeft className="size-4" aria-hidden="true" />
                     </button>
@@ -810,7 +810,7 @@ function Compare() {
                     type="button"
                     aria-label={tr("Remove {fullName}", { fullName: repo.full_name })}
                     onClick={() => go(current.filter((_, j) => j !== i))}
-                    className="inline-flex size-9 items-center justify-center border border-border text-muted-foreground hover:border-signal hover:text-signal"
+                    className="inline-flex size-9 items-center justify-center bg-foreground/[0.06] text-muted-foreground transition-colors hover:bg-signal/10 hover:text-signal"
                   >
                     <X className="size-4" aria-hidden="true" />
                   </button>

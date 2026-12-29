@@ -5,6 +5,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
+    date: "2026-12-29",
+    title: msg("Small boxes in the new look"),
+    body: msg(
+      "Avatar placeholders, initials tiles, rank numbers in the Top 3, the show-more icons, Compare's icon buttons, People safety rows, the dependency list and the view switches on the Call board, Community and the embed settings now use soft filled tiles instead of thin grey outlines. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
     date: "2026-12-28",
     title: msg("Language picker and Call board search show their icons again"),
     body: msg(

@@ -114,7 +114,7 @@ function Profile() {
                   />
                 ) : (
                   <span
-                    className="flex size-16 items-center justify-center border border-border font-display text-2xl text-signal"
+                    className="avatar flex size-16 items-center justify-center font-display text-2xl text-signal"
                     aria-hidden="true"
                   >
                     {(account?.name ?? user.email ?? "?").slice(0, 1).toUpperCase()}

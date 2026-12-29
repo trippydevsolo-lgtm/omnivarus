@@ -34,7 +34,7 @@ function TopCard({ repo, rank }: { repo: RepoLike; rank: number }) {
     >
       {first ? <span className="top3-crown" aria-hidden="true" /> : null}
       <div className="flex items-center justify-between gap-2">
-        <span className="num border border-border bg-foreground/5 px-2 py-0.5 text-sm font-bold">
+        <span className="num well px-2 py-0.5 text-sm font-bold">
           <span className="sr-only">{tr("Rank")} </span>#{rank}
         </span>
         <span className="text-sm" aria-label={tr("24 hour stars")}>
@@ -53,7 +53,7 @@ function TopCard({ repo, rank }: { repo: RepoLike; rank: number }) {
           className="avatar mx-auto mt-3 size-14"
         />
       ) : (
-        <span className="mx-auto mt-3 block size-14 border border-border" aria-hidden="true" />
+        <span className="avatar mx-auto mt-3 block size-14" aria-hidden="true" />
       )}
 
       <h3 id={id} className="mt-3 min-w-0 font-mono text-lg lg:text-base xl:text-lg">
