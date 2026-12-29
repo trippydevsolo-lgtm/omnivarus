@@ -138,8 +138,26 @@ export function sparkPoints(points: number[], w: number, h: number): string {
 
 export type Theme = "dark" | "light";
 const THEMES = {
-  dark: { bg: "#0a0a0a", fg: "#f4f4f5", muted: "#8a8f98", line: "#27272a", accent: "#3df58a" },
-  light: { bg: "#ffffff", fg: "#111111", muted: "#5b616b", line: "#e4e4e7", accent: "#0f8a4a" },
+  // v3 look (29 Dec 2026): a filled tile with the site's cut top-right corner and no rounded
+  // outline; green is kept for a Call stamp, the sparkline and focus, not the whole frame.
+  dark: {
+    bg: "#000000",
+    top: "#0e0e0e",
+    bottom: "#060606",
+    fg: "#f4f4f5",
+    muted: "#8a8f98",
+    line: "#27272a",
+    accent: "#3df58a",
+  },
+  light: {
+    bg: "#ffffff",
+    top: "#f6f6f7",
+    bottom: "#efeff1",
+    fg: "#111111",
+    muted: "#5b616b",
+    line: "#e4e4e7",
+    accent: "#0f8a4a",
+  },
 };
 
 /** The facts a card or widget shows, in order. Hidden or untracked repos get none. */
@@ -178,7 +196,7 @@ export function repoCardEmbedSvg(fullName: string, repo: EmbedRepo | null, theme
         `<text x="${16 + i * 116}" y="104" fill="${c.muted}" font-size="10" letter-spacing="1">${esc(k.toUpperCase())}</text><text x="${16 + i * 116}" y="124" fill="${c.fg}" font-size="14" font-weight="700">${esc(v)}</text>`,
     )
     .join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="140" viewBox="0 0 480 140" role="img" aria-label="Omnivarus card for ${esc(fullName)}"><title>${esc(fullName)} on Omnivarus</title><clipPath id="ov-r"><rect width="480" height="140" rx="6"/></clipPath><rect x="0.5" y="0.5" width="479" height="139" rx="6" fill="${c.bg}" stroke="${c.line}"/><rect width="480" height="3" fill="${c.accent}" clip-path="url(#ov-r)"/><g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"><text x="16" y="26" fill="${c.accent}" font-size="10" letter-spacing="1.5">${esc(signature(repo))}</text><text x="16" y="50" fill="${c.fg}" font-size="16" font-weight="700">${esc(clip(fullName, 40))}</text><text x="16" y="70" fill="${c.muted}" font-size="11">${esc(desc)}</text>${spark ? `<polyline transform="translate(354 14)" points="${spark}" fill="none" stroke="${c.accent}" stroke-width="1.5"/>` : ""}${cells}</g></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="140" viewBox="0 0 480 140" role="img" aria-label="Omnivarus card for ${esc(fullName)}"><title>${esc(fullName)} on Omnivarus</title><defs><linearGradient id="ov-t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.top}"/><stop offset="1" stop-color="${c.bottom}"/></linearGradient></defs><path d="M0 0H468L480 12V140H0Z" fill="url(#ov-t)"/><path d="M0 0.5H468" stroke="${theme === "dark" ? "#ffffff" : "#000000"}" stroke-opacity="0.07"/><g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"><text x="16" y="26" fill="${repo?.call && !repo.flagged ? c.accent : c.muted}" font-size="10" letter-spacing="1.5">${esc(signature(repo))}</text><text x="16" y="50" fill="${c.fg}" font-size="16" font-weight="700">${esc(clip(fullName, 40))}</text><text x="16" y="70" fill="${c.muted}" font-size="11">${esc(desc)}</text>${spark ? `<polyline transform="translate(354 14)" points="${spark}" fill="none" stroke="${c.accent}" stroke-width="1.5"/>` : ""}${cells}</g></svg>`;
 }
 
 /** The widget page an iframe loads: no script, no cookies, one link out to the dossier. */
@@ -197,9 +215,9 @@ export function widgetHtml(
   const spark = repo && !repo.flagged ? sparkPoints(repo.spark, 120, 32) : "";
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${esc(fullName)} on Omnivarus</title><style>
 *{box-sizing:border-box}html,body{margin:0;background:${c.bg};color:${c.fg};font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-a.card{display:block;padding:14px 16px;border:1px solid ${c.line};border-top:3px solid ${c.accent};border-radius:6px;color:inherit;text-decoration:none;min-height:100vh}
+a.card{display:block;padding:14px 16px;background:linear-gradient(180deg,${c.top},${c.bottom});box-shadow:inset 0 1px 0 ${theme === "dark" ? "rgba(255,255,255,.07)" : "rgba(0,0,0,.05)"};clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%);color:inherit;text-decoration:none;min-height:100vh}
 a.card:hover .name,a.card:focus-visible .name{color:${c.accent}}a.card:focus-visible{outline:2px solid ${c.accent};outline-offset:-2px}
-.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.label{color:${c.accent};font-size:10px;letter-spacing:.15em}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.label{color:${repo?.call && !repo.flagged ? c.accent : c.muted};font-size:10px;letter-spacing:.15em}
 .name{font-weight:700;font-size:15px;margin-top:4px;overflow-wrap:anywhere}.desc{color:${c.muted};margin-top:2px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:12px 0 0}dt{color:${c.muted};font-size:10px;letter-spacing:.1em;text-transform:uppercase}dd{margin:2px 0 0;font-weight:700;font-size:13px;white-space:nowrap}
 .foot{color:${c.muted};font-size:10px;margin-top:10px}svg{flex:none}

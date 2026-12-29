@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("Embed card and offline page in the new look"),
+    body: msg(
+      "The repo card you can embed on other sites and the page shown when you are offline now use the site's dark filled tile with a cut corner instead of a rounded green-edged box. The embed label turns green only for a called repo, and the offline page has a quiet amber dot and a grey Try again button. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("Share pictures in the new look"),
     body: msg(
       "Link previews for repos, Calls, Builders, sectors, Movers, Compare and the home page now use the same dark filled tiles with a cut corner as the site, with grey labels and less green. A Call's picture now says Signal at call, so it is clear the number is the score when the call was made. Display only: no number, score, label, flag or Call changes.",

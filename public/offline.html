@@ -1,24 +1,85 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#000000">
-<title>Offline · Omnivarus</title>
-<style>
-  body { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: #000; color: #e8e8e8; font-family: ui-monospace, "JetBrains Mono", monospace; }
-  main { max-width: 28rem; padding: 2rem; }
-  p.k { color: #3df58a; letter-spacing: .12em; text-transform: uppercase; font-size: .75rem; }
-  h1 { font-size: 1.6rem; margin: .5rem 0 1rem; }
-  a { display: inline-block; margin-top: 1.5rem; padding: .7rem 1.1rem; border: 1px solid #3df58a; color: #3df58a; text-decoration: none; }
-</style>
-</head>
-<body>
-<main>
-  <p class="k">No signal</p>
-  <h1>You're offline</h1>
-  <p>Omnivarus shows live numbers only, so nothing is saved for offline use. Reconnect and try again.</p>
-  <a href="/">Try again</a>
-</main>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <title>Offline · Omnivarus</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        background: #000;
+        color: #e8e8e8;
+        font-family: ui-monospace, "JetBrains Mono", monospace;
+      }
+      main {
+        max-width: 28rem;
+        padding: 2rem;
+      }
+      main {
+        background: linear-gradient(180deg, #0e0e0e, #060606);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+        clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+        margin: 1rem;
+      }
+      p.k {
+        color: #8a8f98;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-size: 0.6875rem;
+      }
+      p.k::before {
+        content: "";
+        display: inline-block;
+        width: 0.45rem;
+        height: 0.45rem;
+        margin-right: 0.5rem;
+        border-radius: 50%;
+        background: #f5c33d;
+        vertical-align: 0.05rem;
+      }
+      h1 {
+        font-size: 1.6rem;
+        margin: 0.5rem 0 1rem;
+      }
+      p {
+        color: #b9bdc4;
+        line-height: 1.5;
+      }
+      a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        margin-top: 1rem;
+        padding: 0 1rem;
+        border: 1px solid #3a3a3a;
+        color: #e8e8e8;
+        text-decoration: none;
+        font-size: 0.6875rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      a:hover,
+      a:focus-visible {
+        border-color: #3df58a;
+        color: #3df58a;
+        box-shadow: inset 0 -2px 0 #3df58a;
+        outline: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="k">No signal</p>
+      <h1>You're offline</h1>
+      <p>
+        Omnivarus shows live numbers only, so nothing is saved for offline use. Reconnect and try
+        again.
+      </p>
+      <a href="/">Try again</a>
+    </main>
+  </body>
 </html>
