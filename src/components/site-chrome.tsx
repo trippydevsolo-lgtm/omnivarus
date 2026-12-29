@@ -122,7 +122,7 @@ function StatusStrip() {
 
   if (!hydrated || !overview || now === 0) {
     return (
-      <p className="label-mono whitespace-nowrap text-muted-foreground">{t("status.tagline")}</p>
+      <p className="label-mono text-muted-foreground">{t("status.tagline")}</p>
     );
   }
   const seeding = overview.state.step < overview.seedSteps;
@@ -134,10 +134,13 @@ function StatusStrip() {
   const fresh = live.lastUpdate !== null && now - live.lastUpdate < 15_000;
   return (
     <p
-      className="label-mono flex items-center gap-x-4 overflow-hidden whitespace-nowrap text-muted-foreground"
-      aria-live="polite"
+      className="label-mono flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 text-muted-foreground"
     >
-      <span className={cn("inline-flex items-center gap-2", old ? "text-warn" : "text-signal")}>
+      <span
+        className={cn("inline-flex items-center gap-2", old ? "text-warn" : "text-signal")}
+        aria-live="polite"
+        aria-atomic="true"
+      >
         <span
           className={cn(
             "size-1.5 rounded-full",
@@ -145,6 +148,7 @@ function StatusStrip() {
             socket && !old && "live-dot",
             fresh && "live-dot-flash",
           )}
+          aria-hidden="true"
         />
         {sweeping
           ? t("status.refreshing")
