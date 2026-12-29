@@ -1,7 +1,7 @@
 // The shared building blocks every page uses: tiles, panels, tables, states, breadcrumbs.
 import { Link } from "@tanstack/react-router";
 import { docsTo } from "@/lib/docs-topics";
-import { ChevronRight, CircleHelp } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { Children, type ReactNode } from "react";
 
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -19,11 +19,18 @@ export function InfoTip({ term, className }: { term: GlossaryKey; className?: st
       <PopoverTrigger
         aria-label={tr("What is {title}?", { title: tr(g.title) })}
         className={cn(
-          "relative inline-flex size-6 shrink-0 items-center justify-center rounded-full align-middle text-muted-foreground transition-colors after:absolute after:-inset-1.5 hover:text-signal data-[state=open]:text-signal",
+          // A small filled square with the site's cut corner (v3 part 5), not a round icon. The
+          // tile is an inner span because clip-path would also clip the button's 36px tap area.
+          "relative inline-flex size-6 shrink-0 items-center justify-center align-middle text-muted-foreground transition-colors after:absolute after:-inset-1.5 hover:text-signal data-[state=open]:text-signal",
           className,
         )}
       >
-        <CircleHelp className="size-3.5" aria-hidden="true" />
+        <span
+          aria-hidden="true"
+          className="well inline-flex size-[1.125rem] items-center justify-center font-mono text-[0.625rem] leading-none font-medium"
+        >
+          ?
+        </span>
       </PopoverTrigger>
       <PopoverContent
         align="start"

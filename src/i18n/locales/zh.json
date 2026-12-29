@@ -3819,5 +3819,7 @@
   "Embed card and offline page in the new look": "嵌入卡片和离线页面换上新外观",
   "The repo card you can embed on other sites and the page shown when you are offline now use the site's dark filled tile with a cut corner instead of a rounded green-edged box. The embed label turns green only for a called repo, and the offline page has a quiet amber dot and a grey Try again button. Display only: no number, score, label, flag or Call changes.": "可嵌入其他网站的仓库卡片，以及离线时显示的页面，现在使用与网站相同的切角深色填充方块，而不是带绿边的圆角框。嵌入卡片的标签只在有 Call 的仓库上变绿，离线页面有一个低调的琥珀色圆点和灰色的重试按钮。仅为显示调整：数字、分数、标签、标记和 Call 均未改变。",
   "Unused code removed": "移除未使用的代码",
-  "35 interface parts the site never showed and 26 libraries only they used are gone, so there is less code to keep patched and less to check for security fixes. Nothing you see changes: no number, score, label, flag or Call changes.": "删除了网站从未显示过的 35 个界面组件，以及只被它们使用的 26 个库，需要保持更新和检查安全修复的代码更少了。你看到的内容没有变化：数字、分数、标签、标记和 Call 均未改变。"
+  "35 interface parts the site never showed and 26 libraries only they used are gone, so there is less code to keep patched and less to check for security fixes. Nothing you see changes: no number, score, label, flag or Call changes.": "删除了网站从未显示过的 35 个界面组件，以及只被它们使用的 26 个库，需要保持更新和检查安全修复的代码更少了。你看到的内容没有变化：数字、分数、标签、标记和 Call 均未改变。",
+  "Square help buttons": "方形帮助按钮",
+  "The small ? buttons that explain a term now sit in a filled square with the site's cut corner instead of a round icon, so they match the other small controls. They still open the same explanation, keep the same tap area and show a focus ring for keyboard users. Display only: no number, score, label, flag or Call changes.": "解释术语的小 ? 按钮现在放在带网站切角的填充方块里，而不是圆形图标，与其他小控件保持一致。它们仍打开同样的说明，点按区域不变，键盘用户可看到焦点框。仅为显示调整：数字、分数、标签、标记和 Call 均未改变。"
 }
