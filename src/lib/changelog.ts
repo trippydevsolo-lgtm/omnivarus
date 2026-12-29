@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("Enrich waits an hour on discovery days"),
+    body: msg(
+      "Once a day the discovery sweep for new repos runs in the same scheduled tick as enrich, which gathers outside evidence for the most promising repos. On 29 Dec 2026 the two together ran past the tick's time and enrich was cut off part way. Now, on the hour discovery runs, enrich waits for the next hourly tick instead. Nothing waits longer than an hour. No score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("Q-Day scans run again"),
     body: msg(
       "The scheduled Q-Day scan of the listed crypto libraries had not saved a new report since 23 Dec 2026. The scheduler stops waiting after 5 seconds, and a scan's nine GitHub code searches ran one after another and took longer, so runs ended before saving. The searches now run three at a time, so a scan finishes in a few seconds, and a scan that is cut off, runs slow or keeps its earlier report because some searches failed is reported instead of failing quietly. Earlier reports stay until a fresh scan replaces them. No score, label, flag or Call changes.",

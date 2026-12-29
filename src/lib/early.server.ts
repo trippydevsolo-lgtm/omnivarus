@@ -47,7 +47,7 @@ import {
 } from "./lure-precheck";
 import { flagKey, saveFlags } from "./radar.server";
 import { READING_PARTS_COUNT } from "./job-constants";
-import { budgeted, readingsCap, staleFirst, stepsFor, unfinished } from "./job-plan";
+import { budgeted, deferEnrich, readingsCap, staleFirst, stepsFor, unfinished } from "./job-plan";
 
 const TICK_URL = "https://omnivarus.dev/api/public/jobs/tick";
 
@@ -218,13 +218,17 @@ export async function refreshReadings(part: number, minGapSeconds = 50 * 60): Pr
   return data ?? 0;
 }
 
-/** Daily: newly created repos already picking up stars, whether or not any sector sweep would find them. */
-export async function discover(): Promise<number> {
+/**
+ * Daily: newly created repos already picking up stars, whether or not any sector sweep would find them.
+ * Returns how many new repos it saved, or null when it did no work this tick (not due, or another
+ * tick holds the lease), so the tick knows whether discovery used up its time.
+ */
+export async function discover(): Promise<number | null> {
   // The daily gap counts from the last run that finished. An attempt only holds a short lease,
   // so a run cut off part-way (the scheduler stops waiting after a few seconds) retries within the hour.
-  if (!discoveryDue(await lastDone("discovery:done"), Date.now())) return 0;
+  if (!discoveryDue(await lastDone("discovery:done"), Date.now())) return null;
   await warnIfUnfinished("discovery");
-  if (!(await claim("discovery", DISCOVERY_RETRY_SECONDS))) return 0;
+  if (!(await claim("discovery", DISCOVERY_RETRY_SECONDS))) return null;
   const queries = [
     `created:>${daysAgo(7)} stars:>40`,
     `created:>${daysAgo(30)} stars:>200 pushed:>${daysAgo(3)}`,
@@ -1226,7 +1230,7 @@ export async function recompute(): Promise<{ updated: number; calls: number } | 
 /** Everything after a sector sweep. Each step holds its own lease, so calling this often is safe. */
 export async function runSignals() {
   // The steps that write whole batches of repos run one after another, never side by side.
-  const discovered = await discover();
+  const discovered = (await discover()) ?? 0;
   let readings = 0;
   for (let part = 0; part < READING_PARTS; part += 1) {
     if (stepsFor("readings", part).includes("readings"))
@@ -1250,6 +1254,7 @@ export async function runJob(job: string, part: number) {
     discovered?: number;
     sweep?: unknown;
     enriched?: number;
+    enrichDeferred?: boolean;
     guarded?: number | null;
     scored?: { updated: number; calls: number } | null;
     discord?: unknown;
@@ -1260,6 +1265,7 @@ export async function runJob(job: string, part: number) {
   } = {};
   const tickStartedMs = Date.now();
   let shrinkGuard = false;
+  let discoveryRan = false;
   for (const step of stepsFor(job, part)) {
     try {
       if (step === "readings") result.readings = await refreshReadings(part);
@@ -1270,10 +1276,17 @@ export async function runJob(job: string, part: number) {
         const startedMs = Date.now();
         result.qday = await runQday();
         await finished("qday", startedMs);
-      } else if (step === "discovery") result.discovered = await discover();
-      else if (step === "sweep") result.sweep = await runSweep();
-      else if (step === "enrich") result.enriched = await enrich();
-      else if (step === "guard") {
+      } else if (step === "discovery") {
+        const discovered = await discover();
+        result.discovered = discovered ?? 0;
+        discoveryRan = discovered !== null;
+      } else if (step === "sweep") result.sweep = await runSweep();
+      else if (step === "enrich") {
+        // Discovery and enrich don't fit in one tick: on 29 Dec 10:25 enrich started after the
+        // daily discovery run and was cut off. Enrich runs every hour, so it waits for the next one.
+        if (deferEnrich(discoveryRan)) result.enrichDeferred = true;
+        else result.enriched = await enrich();
+      } else if (step === "guard") {
         const budgetMs = shrinkGuard
           ? guardBudgetAfterPublish(Date.now() - tickStartedMs)
           : GUARD_BUDGET_MS;
