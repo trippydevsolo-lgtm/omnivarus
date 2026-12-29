@@ -270,6 +270,14 @@ export const SECTOR_COVERAGE: Record<string, SectorCoverage> = {
       "Whether the app you download is built from this code: signed or notarized builds, how updates are fetched, and what the app can reach on your computer. Nothing is downloaded, installed or run.",
     ),
   },
+  "Networking & VPN": {
+    level: "basic",
+    panels: [],
+    adds: "",
+    notChecked: msg(
+      "What a VPN, proxy or tunnel does with the traffic it carries: whether its encryption is set up safely, whether it logs or leaks, and whether servers or node lists it points to can be trusted. Nothing is connected to or run.",
+    ),
+  },
 };
 
 export function sectorCoverage(sector: string | null | undefined): SectorCoverage | null {

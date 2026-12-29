@@ -50,7 +50,14 @@ const GROUPS: { label: string; sectors: string[] | null }[] = [
   },
   {
     label: msg("Infra"),
-    sectors: ["Cloud & Infra", "DevOps", "Observability", "Databases", "Self-hosted"],
+    sectors: [
+      "Cloud & Infra",
+      "DevOps",
+      "Observability",
+      "Databases",
+      "Self-hosted",
+      "Networking & VPN",
+    ],
   },
   {
     label: msg("Security"),

@@ -5,8 +5,8 @@ import { sectorCoverage } from "@/lib/sector-coverage";
 import { SECTOR_NAMES, guessSector, sweepSector, topicSector } from "@/lib/sectors";
 
 describe("Desktop Apps sector", () => {
-  it("is the last sector, with two topic sweeps", () => {
-    expect(SECTOR_NAMES.at(-1)).toBe("Desktop Apps");
+  it("comes after the older sectors, with two topic sweeps", () => {
+    expect(SECTOR_NAMES.at(-2)).toBe("Desktop Apps");
     expect(sweepSector({ sector: "Desktop Apps", query: "topic:macos-app" }, ["macos-app"])).toBe(
       "Desktop Apps",
     );
