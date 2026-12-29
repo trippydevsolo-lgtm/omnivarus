@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { sectorActivity, type ActivityInput } from "./sector-activity";
 import { sectorBreadth, type BreadthInput } from "./sector-breadth";
 import { CALLS_CACHE_MS, NotCached, pageCache } from "./memo-cache";
 import { mark, timed } from "./server-timing";
@@ -580,7 +581,9 @@ export const getSector = createServerFn({ method: "GET" })
         .limit(10),
       db
         .from("repos")
-        .select("momentum, full_name, stars, v7d, v7d_measured")
+        .select(
+          "momentum, full_name, stars, v7d, v7d_measured, pushed_at, archived, commits7d:details->commits->>in7d",
+        )
         .eq("sector", data.name)
         .eq("flagged", false)
         .not("full_name", "imatch", ADULT_FILTER.name)
@@ -598,6 +601,7 @@ export const getSector = createServerFn({ method: "GET" })
         median_momentum: momentum,
       },
       breadth: moms.error ? null : sectorBreadth((moms.data ?? []) as BreadthInput[]),
+      activity: moms.error ? null : sectorActivity((moms.data ?? []) as unknown as ActivityInput[]),
       top: await withSparks(top.data ?? []),
     };
   });

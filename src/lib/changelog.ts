@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("Is a sector alive, or going stale?"),
+    body: msg(
+      "Each sector page now says whether its repos are still being worked on. It sorts them by commits on their main branch in the past week: busy with 10 or more, some with 1 to 9, quiet this week, no push in 30 days, or archived, and shows what share of the week's stars went to repos with no commits, with the top few named. It uses only commit counts already stored when each repo's details were read; repos never read are left out, and the page says how many were checked. No score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("Is a sector's growth broad, or one hit?"),
     body: msg(
       "Each sector page now says whether its week of star growth is spread across many repos, led by a few, or carried by one hit. It shows how much of the week's stars came from the top repo and the next two, how many measured repos grew, and how few repos brought half the gain. It uses only measured 7-day readings already stored; repos without one are left out, and the page says how many were measured. No score, label, flag or Call changes.",
