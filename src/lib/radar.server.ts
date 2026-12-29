@@ -7,7 +7,7 @@ import { storedScore } from "./pq";
 import { BARE_ROOT, guardFlags, isHidden, redirectPage, textHits, type GuardFlag } from "./guard";
 import { isPublicRepo } from "./visibility";
 import { ADULT_FILTER } from "./adult";
-import { SWEEP_TARGETS, sweepSector } from "./sectors";
+import { SWEEP_TARGETS, memberAddSector, sweepSector } from "./sectors";
 import { withoutStarlessEstimates } from "./signals";
 import { fromHeaders } from "./rate-limit";
 import { forgetRepoCaches } from "./memo-cache";
@@ -620,7 +620,9 @@ export async function loadRepo(owner: string, name: string, opts: { addUnknown?:
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     // A renamed repo we already track is not a new add, so its source stays as it was.
     const known = await db.from("repos").select("id").eq("id", fresh.id).maybeSingle();
-    await supabaseAdmin.rpc("ingest_repos", { payload: [toRow(fresh, null)] as unknown as Json });
+    await supabaseAdmin.rpc("ingest_repos", {
+      payload: [toRow(fresh, memberAddSector(fresh))] as unknown as Json,
+    });
     // GitHub answers with the current name, which differs when the repo was renamed.
     ({ data: repo } = await find(fresh.full_name));
     if (!repo) return null;

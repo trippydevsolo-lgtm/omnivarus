@@ -403,3 +403,20 @@ export function matchSectorName(raw: string): string | null {
   const hits = SECTOR_NAMES.filter((n) => sectorKey(n) === key);
   return hits.length === 1 ? hits[0]! : null;
 }
+
+/**
+ * Sector for a repo a signed-in member adds by name (Add repo, the Q-Day scanner): the same
+ * best fit as repos found any other way outside the sweeps. Null leaves it Uncatalogued, and the
+ * database keeps any sector already on file, so a renamed repo we track keeps its place.
+ */
+export function memberAddSector(r: {
+  topics?: readonly string[] | null;
+  language: string | null;
+  name?: string | null;
+  description?: string | null;
+}): string | null {
+  return guessSector(r.topics ?? [], r.language, {
+    name: r.name ?? null,
+    description: r.description ?? null,
+  });
+}
