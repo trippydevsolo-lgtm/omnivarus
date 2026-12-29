@@ -35,11 +35,12 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { listQuery, overviewQuery } from "@/lib/radar.queries";
+import { listQuery, overviewQuery, voteActivityQuery } from "@/lib/radar.queries";
 import { SECTOR_NAMES } from "@/lib/sectors";
 import { parseRepoRef } from "@/lib/repo-ref";
 import { classifySignal } from "@/lib/signals";
 import { cn } from "@/lib/utils";
+import { effectiveAsc, isVoteSort, voteSortReady } from "@/lib/sort-availability";
 
 import { msg, useT, useTimeAgo, useNum } from "@/i18n";
 /** Rows per layout in the server HTML; the rest appear once the page is running. */
@@ -86,9 +87,10 @@ export const Route = createFileRoute("/screener")({
     adult: search.adult,
   }),
   loader: async ({ context, deps }) => {
-    const [list, overview] = await Promise.all([
+    const [list, overview, votes] = await Promise.all([
       context.queryClient.ensureQueryData(listQuery(deps)),
       context.queryClient.ensureQueryData(overviewQuery),
+      context.queryClient.ensureQueryData(voteActivityQuery),
     ]);
     // A page past the end (or below 1) goes to the nearest real page, as Movers does,
     // instead of showing "0 matches · page 400 of 1".
@@ -106,7 +108,7 @@ export const Route = createFileRoute("/screener")({
         statusCode: 307,
       });
     }
-    return { list, overview };
+    return { list, overview, votes };
   },
   head: () => ({
     meta: [
@@ -189,6 +191,25 @@ function Screener() {
   const grid = view === "grid";
   const ago = useTimeAgo();
   const extraCol = EXTRA_SORT_COLUMN[search.sort];
+  const { data: votes } = useSuspenseQuery({ ...voteActivityQuery, initialData: loaded.votes });
+  /** A vote sort nobody has voted on yet would give the momentum order again: off, with the reason. */
+  const sortOff = (key: string): string | null =>
+    isVoteSort(key) && !voteSortReady(votes, key)
+      ? key === "watched"
+        ? tr("No watches yet")
+        : tr("No votes yet")
+      : null;
+  const sortOption = (key: string, label: string) => {
+    const off = sortOff(key);
+    return (
+      <option key={key} value={key} disabled={off !== null && search.sort !== key}>
+        {off ? `${tr(label)} · ${off}` : tr(label)}
+      </option>
+    );
+  };
+  // Vote sorts run highest first only; lowest first would put every repo with no votes on top.
+  const order = effectiveAsc(search.sort, !!search.asc);
+  const ascLocked = isVoteSort(search.sort);
   // The sorted column is never hidden on narrower tables, and its cells get a light tint.
   const cell = (key: string, hidden: string) =>
     search.sort === key ? SORTED_CELL : colHidden(key, hidden);
@@ -415,66 +436,83 @@ function Screener() {
                 <fieldset className="mt-5">
                   <legend className="label-mono mb-2 text-muted-foreground">{tr("Sort by")}</legend>
                   <div className="flex flex-wrap gap-1">
-                    {Object.entries(SORT_LABELS).map(([key, label]) => (
-                      <button
-                        key={key}
-                        type="button"
-                        aria-pressed={search.sort === key}
-                        onClick={() =>
-                          void navigate({
-                            search: (prev) => ({ ...prev, sort: key, asc: false, page: 1 }),
-                          })
-                        }
-                        className={cn(
-                          "label-mono min-h-10 border px-2.5 py-1.5 transition-colors",
-                          search.sort === key
-                            ? "border-signal bg-signal text-primary-foreground"
-                            : "border-border text-foreground/80 hover:border-signal hover:text-signal",
-                        )}
-                      >
-                        {tr(label)}
-                      </button>
-                    ))}
+                    {Object.entries(SORT_LABELS).map(([key, label]) => {
+                      const off = search.sort === key ? null : sortOff(key);
+                      return (
+                        <button
+                          key={key}
+                          type="button"
+                          aria-pressed={search.sort === key}
+                          disabled={off !== null}
+                          onClick={() =>
+                            void navigate({
+                              search: (prev) => ({ ...prev, sort: key, asc: false, page: 1 }),
+                            })
+                          }
+                          className={cn(
+                            "label-mono min-h-10 border px-2.5 py-1.5 transition-colors",
+                            search.sort === key
+                              ? "border-signal bg-signal text-primary-foreground"
+                              : off
+                                ? "cursor-not-allowed border-border/60 text-muted-foreground"
+                                : "border-border text-foreground/80 hover:border-signal hover:text-signal",
+                          )}
+                        >
+                          {tr(label)}
+                          {off ? <span className="block text-muted-foreground">{off}</span> : null}
+                        </button>
+                      );
+                    })}
                   </div>
                   <p className="label-mono mb-2 mt-4 text-muted-foreground">
                     {tr("Community signals")}
                   </p>
                   <div className="flex flex-wrap gap-1">
-                    {Object.entries(COMMUNITY_SORT_LABELS).map(([key, label]) => (
-                      <button
-                        key={key}
-                        type="button"
-                        aria-pressed={search.sort === key}
-                        onClick={() =>
-                          void navigate({
-                            search: (prev) => ({ ...prev, sort: key, asc: false, page: 1 }),
-                          })
-                        }
-                        className={cn(
-                          "label-mono min-h-10 border px-2.5 py-1.5 transition-colors",
-                          search.sort === key
-                            ? "border-signal bg-signal text-primary-foreground"
-                            : "border-border text-foreground/80 hover:border-signal hover:text-signal",
-                        )}
-                      >
-                        {tr(label)}
-                      </button>
-                    ))}
+                    {Object.entries(COMMUNITY_SORT_LABELS).map(([key, label]) => {
+                      const off = search.sort === key ? null : sortOff(key);
+                      return (
+                        <button
+                          key={key}
+                          type="button"
+                          aria-pressed={search.sort === key}
+                          disabled={off !== null}
+                          onClick={() =>
+                            void navigate({
+                              search: (prev) => ({ ...prev, sort: key, asc: false, page: 1 }),
+                            })
+                          }
+                          className={cn(
+                            "label-mono min-h-10 border px-2.5 py-1.5 transition-colors",
+                            search.sort === key
+                              ? "border-signal bg-signal text-primary-foreground"
+                              : off
+                                ? "cursor-not-allowed border-border/60 text-muted-foreground"
+                                : "border-border text-foreground/80 hover:border-signal hover:text-signal",
+                          )}
+                        >
+                          {tr(label)}
+                          {off ? <span className="block text-muted-foreground">{off}</span> : null}
+                        </button>
+                      );
+                    })}
                   </div>
                   <div className="mt-2 inline-flex" role="group" aria-label={tr("Order")}>
                     {([false, true] as const).map((asc) => (
                       <button
                         key={String(asc)}
                         type="button"
-                        aria-pressed={!!search.asc === asc}
+                        aria-pressed={order === asc}
+                        disabled={ascLocked && asc}
                         onClick={() =>
                           void navigate({ search: (prev) => ({ ...prev, asc, page: 1 }) })
                         }
                         className={cn(
                           "label-mono inline-flex min-h-10 items-center gap-1.5 border px-3 transition-colors",
-                          !!search.asc === asc
+                          order === asc
                             ? "border-signal text-signal"
-                            : "border-border/60 text-muted-foreground hover:text-foreground",
+                            : ascLocked && asc
+                              ? "cursor-not-allowed border-border/40 text-muted-foreground/60"
+                              : "border-border/60 text-muted-foreground hover:text-foreground",
                         )}
                       >
                         {asc ? (
@@ -574,22 +612,16 @@ function Screener() {
             }
             className="field label-mono h-11 w-full truncate px-3 text-foreground"
           >
-            {Object.entries(SORT_LABELS).map(([key, label]) => (
-              <option key={key} value={key}>
-                {tr(label)}
-              </option>
-            ))}
+            {Object.entries(SORT_LABELS).map(([key, label]) => sortOption(key, label))}
             <optgroup label={tr("Community signals")}>
-              {Object.entries(COMMUNITY_SORT_LABELS).map(([key, label]) => (
-                <option key={key} value={key}>
-                  {tr(label)}
-                </option>
-              ))}
+              {Object.entries(COMMUNITY_SORT_LABELS).map(([key, label]) => sortOption(key, label))}
             </optgroup>
           </select>
         </label>
         <button
           type="button"
+          disabled={ascLocked}
+          title={ascLocked ? tr("Vote sorts run highest first") : undefined}
           onClick={() =>
             void navigate({ search: (prev) => ({ ...prev, asc: !prev.asc, page: 1 }) })
           }
@@ -600,12 +632,12 @@ function Screener() {
           }
           className="btn-ghost gap-1.5 md:hidden"
         >
-          {search.asc ? (
+          {order ? (
             <ArrowUp className="size-4" aria-hidden="true" />
           ) : (
             <ArrowDown className="size-4" aria-hidden="true" />
           )}
-          {search.asc ? tr("Low") : tr("High")}
+          {order ? tr("Low") : tr("High")}
         </button>
         <div className="hidden min-w-0 flex-wrap gap-1 md:flex">
           {search.sector ? (
@@ -671,7 +703,7 @@ function Screener() {
           sector: search.sector,
           lang: search.lang,
           sort: search.sort,
-          asc: !!search.asc,
+          asc: order,
           flagged: !!search.flagged,
           adult: !!search.adult,
         }}
@@ -703,22 +735,18 @@ function Screener() {
               }
               className="field label-mono h-9 px-2 text-foreground"
             >
-              {Object.entries(SORT_LABELS).map(([key, label]) => (
-                <option key={key} value={key}>
-                  {tr(label)}
-                </option>
-              ))}
+              {Object.entries(SORT_LABELS).map(([key, label]) => sortOption(key, label))}
               <optgroup label={tr("Community signals")}>
-                {Object.entries(COMMUNITY_SORT_LABELS).map(([key, label]) => (
-                  <option key={key} value={key}>
-                    {tr(label)}
-                  </option>
-                ))}
+                {Object.entries(COMMUNITY_SORT_LABELS).map(([key, label]) =>
+                  sortOption(key, label),
+                )}
               </optgroup>
             </select>
           </label>
           <button
             type="button"
+            disabled={ascLocked}
+            title={ascLocked ? tr("Vote sorts run highest first") : undefined}
             onClick={() =>
               void navigate({ search: (prev) => ({ ...prev, asc: !prev.asc, page: 1 }) })
             }
@@ -729,12 +757,12 @@ function Screener() {
             }
             className="btn-ghost btn-sm gap-1.5 text-muted-foreground"
           >
-            {search.asc ? (
+            {order ? (
               <ArrowUp className="size-3.5" aria-hidden="true" />
             ) : (
               <ArrowDown className="size-3.5" aria-hidden="true" />
             )}
-            {search.asc ? tr("Lowest first") : tr("Highest first")}
+            {order ? tr("Lowest first") : tr("Highest first")}
           </button>
           <div role="group" aria-label={tr("Layout")} className="inline-flex items-center">
             {(
@@ -823,12 +851,12 @@ function Screener() {
                     {extraCol ? (
                       <th
                         scope="col"
-                        aria-sort={search.asc ? "ascending" : "descending"}
+                        aria-sort={order ? "ascending" : "descending"}
                         className="px-3 py-3 text-right"
                       >
                         <span className="label-mono inline-flex items-center gap-1 text-signal">
                           {tr(extraCol)}
-                          {search.asc ? (
+                          {order ? (
                             <ArrowUp className="size-3" />
                           ) : (
                             <ArrowDown className="size-3" />
@@ -842,7 +870,7 @@ function Screener() {
                         <th
                           key={c.key}
                           scope="col"
-                          aria-sort={active ? (search.asc ? "ascending" : "descending") : "none"}
+                          aria-sort={active ? (order ? "ascending" : "descending") : "none"}
                           className={cn(
                             "px-3 py-3 text-right",
                             !active && colHidden(c.key, c.className),
@@ -866,7 +894,7 @@ function Screener() {
                           >
                             {tr(c.label)}
                             {active ? (
-                              search.asc ? (
+                              order ? (
                                 <ArrowUp className="size-3" />
                               ) : (
                                 <ArrowDown className="size-3" />

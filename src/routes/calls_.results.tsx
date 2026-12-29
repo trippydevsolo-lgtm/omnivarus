@@ -29,6 +29,7 @@ import { HIT_30D, HIT_7D, MIN_RATE_CALLS, rateText } from "@/lib/early";
 import { shareImage, previewText } from "@/lib/feeds";
 import { callsQuery } from "@/lib/radar.queries";
 import { cn } from "@/lib/utils";
+import { resultSortReady } from "@/lib/sort-availability";
 
 import { msg, useT, useNum } from "@/i18n";
 
@@ -96,12 +97,16 @@ function ResultsPage() {
   const { data } = useSuspenseQuery({ ...callsQuery, initialData: Route.useLoaderData() });
   const calls = data.calls as CallRow[];
   const search = Route.useSearch();
-  const sort: ResultSort = search.sort ?? "newest";
+  const picked: ResultSort = search.sort ?? "newest";
   const show: ResultShow = search.show ?? "all";
   const navigate = useNavigate({ from: Route.fullPath });
   const all = useMemo(() => resultRows(calls), [calls]);
   const sum = useMemo(() => summarize(all), [all]);
-  const rows = useMemo(() => sortResults(showRows(all, show), sort), [all, show, sort]);
+  const shown = useMemo(() => showRows(all, show), [all, show]);
+  // A sort needs 2 graded Calls with its number; until then it can't change the order.
+  const ready = (k: ResultSort) => resultSortReady(shown, k);
+  const sort: ResultSort = ready(picked) ? picked : "newest";
+  const rows = useMemo(() => sortResults(shown, sort), [shown, sort]);
   const view = pageOf(rows, search.page ?? 1);
   const go = (page: number) => {
     void navigate({
@@ -255,8 +260,10 @@ function ResultsPage() {
                     className="field label-mono h-11 px-3 text-foreground md:h-9"
                   >
                     {RESULT_SORTS.map((k) => (
-                      <option key={k} value={k}>
-                        {tr(SORT_LABELS[k])}
+                      <option key={k} value={k} disabled={k !== sort && !ready(k)}>
+                        {k === sort || ready(k)
+                          ? tr(SORT_LABELS[k])
+                          : `${tr(SORT_LABELS[k])} · ${k === "pct30" ? tr("Needs 2 day-30 grades") : tr("Needs 2 graded Calls")}`}
                       </option>
                     ))}
                   </select>

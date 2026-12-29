@@ -18,7 +18,15 @@ import {
   getSignalCounts,
   getSectorHeat,
   getSectorIntel,
+  getVoteActivity,
 } from "./radar.functions";
+
+/** Top watch and vote totals: which Screener vote sorts can change the order yet. */
+export const voteActivityQuery = queryOptions({
+  queryKey: ["radar", "vote-activity"],
+  queryFn: () => getVoteActivity(),
+  staleTime: 120_000,
+});
 
 export const overviewQuery = queryOptions({
   queryKey: ["radar", "overview"],
