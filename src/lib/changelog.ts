@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("Q-Day scans get a time limit"),
+    body: msg(
+      "Three scheduled Q-Day scans on 29 Dec 2026 still stopped part way and saved nothing, most likely because a GitHub or OSV request with no time limit kept the run waiting until it was ended. Every request in a scan now shares a 15-second limit. A scan that runs out of time keeps the library's complete earlier report and is reported, instead of stopping quietly. No score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("The author's own English on dossiers"),
     body: msg(
       "Many descriptions mix Chinese, Japanese, Korean, Russian or another script with an English sentence the author wrote. A dossier now shows that English part on its own, word for word as typed, instead of leaving it to a machine translation that can get it wrong. In English the description then no longer translates itself; the Translate button still works for the whole text. Nothing is translated, saved or sent for this. No number, score, label, flag or Call changes.",
