@@ -4,14 +4,15 @@
 import { READING_PARTS_COUNT } from "./job-constants";
 
 export type Step =
-  "readings" | "guard" | "early" | "discovery" | "sweep" | "enrich" | "qday" | "ledger";
+  "readings" | "guard" | "early" | "discovery" | "sweep" | "enrich" | "qday" | "ledger" | "history";
 
 /** The readings tick that runs only the malware guard, and the one that also scores Early Signal. */
 export const GUARD_PART = READING_PARTS_COUNT - 2;
 export const EARLY_PART = READING_PARTS_COUNT - 1;
 
 export function stepsFor(job: string, part: number): Step[] {
-  if (job === "qday") return ["qday"];
+  // Sector history after the scan: a cheap check, and one closed day at most when a day is missing.
+  if (job === "qday") return ["qday", "history"];
   if (job === "readings") {
     // Cheap fingerprint check first; publish only when today is missing, then the guard.
     if (part === GUARD_PART) return ["ledger", "guard"];
@@ -83,3 +84,7 @@ export async function budgeted<T, R>(
   await Promise.all(Array.from({ length: Math.min(width, items.length) }, worker));
   return out;
 }
+
+/** Sector history starts only if this much of the tick is left, and writes only before its end. */
+export const HISTORY_START_BY_MS = 5000;
+export const HISTORY_DEADLINE_MS = 8500;

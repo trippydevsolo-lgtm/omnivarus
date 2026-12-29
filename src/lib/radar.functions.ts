@@ -23,6 +23,7 @@ import { effectiveAsc, type VoteActivity } from "./sort-availability";
 import { SECTOR_NAMES } from "./sectors";
 import { sectorHeat, unsortedCount, type HeatInput, type SectorHeatData } from "./sector-heat";
 import { sectorIntel, type IntelInput, type SectorIntelData } from "./sector-intel";
+import { HISTORY_DAYS, utcDay, type SectorDayRow } from "./sector-history";
 
 export type Overview = {
   repos: number;
@@ -628,28 +629,71 @@ export const getSectorHeat = createServerFn({ method: "GET" }).handler(
  * Sector Intelligence for the Sectors page: one read of the catalogue, kept for two minutes and
  * shared by the Heatmap, Table and Charts views. Flagged and adult repos are never read.
  */
+/**
+ * Every unflagged, non-adult catalogue row with what Sector Intelligence reads, plus its id.
+ * Shared by the Sectors page and the daily sector history, so both count the same repos.
+ */
+export async function readIntelRows(): Promise<(IntelInput & { id: number })[]> {
+  const db = publicDb();
+  const rows: (IntelInput & { id: number })[] = [];
+  for (let page = 0; page < HEAT_MAX_PAGES; page++) {
+    const { data, error } = await db
+      .from("repos")
+      .select(
+        "id, sector, owner, name, stars, momentum, v1h, v24h, v7d, v1h_measured, v24h_measured, v7d_measured, gain_24h, repo_created_at",
+      )
+      .eq("flagged", false)
+      .not("full_name", "imatch", ADULT_FILTER.name)
+      .or(ADULT_FILTER.description)
+      .not("topics", "ov", ADULT_FILTER.topics)
+      .order("id", { ascending: true })
+      .range(page * HEAT_PAGE, page * HEAT_PAGE + HEAT_PAGE - 1);
+    if (error) throw new NotCached(error.message);
+    rows.push(...((data ?? []) as (IntelInput & { id: number })[]));
+    if (!data || data.length < HEAT_PAGE) break;
+  }
+  return rows;
+}
+
+/**
+ * Sector history for the Chart: up to HISTORY_DAYS days of `sector_daily`, oldest first. Public
+ * rows, read once per page-cache period.
+ */
+export const getSectorHistory = createServerFn({ method: "GET" }).handler(
+  async (): Promise<{ rows: SectorDayRow[]; readAt: string }> => {
+    try {
+      return await pageCache.get("sector-history:v1", async () => {
+        const db = publicDb();
+        const from = utcDay(Date.now() - HISTORY_DAYS * 86_400_000);
+        const rows: SectorDayRow[] = [];
+        for (let page = 0; page < 10; page++) {
+          const { data, error } = await db
+            .from("sector_daily")
+            .select(
+              "day, sector, repos, stars_measured, stars_gained, median_growth, median_momentum, breakout, climbing, steady, cooling, source",
+            )
+            .gte("day", from)
+            .order("day", { ascending: true })
+            .order("sector", { ascending: true })
+            .range(page * 1000, page * 1000 + 999);
+          if (error) throw new NotCached(error.message);
+          rows.push(...((data ?? []) as SectorDayRow[]));
+          if (!data || data.length < 1000) break;
+        }
+        return { rows, readAt: new Date().toISOString() };
+      });
+    } catch (e) {
+      console.error(e);
+      throw new Error("Sector history could not load.");
+    }
+  },
+);
+
 export const getSectorIntel = createServerFn({ method: "GET" }).handler(
   async (): Promise<SectorIntelData> => {
     try {
       return await pageCache.get("sector-intel:v1", async () => {
-        const db = publicDb();
-        const rows: IntelInput[] = [];
-        for (let page = 0; page < HEAT_MAX_PAGES; page++) {
-          const { data, error } = await db
-            .from("repos")
-            .select(
-              "sector, owner, name, stars, momentum, v1h, v24h, v7d, v1h_measured, v24h_measured, v7d_measured, gain_24h, repo_created_at",
-            )
-            .eq("flagged", false)
-            .not("full_name", "imatch", ADULT_FILTER.name)
-            .or(ADULT_FILTER.description)
-            .not("topics", "ov", ADULT_FILTER.topics)
-            .order("id", { ascending: true })
-            .range(page * HEAT_PAGE, page * HEAT_PAGE + HEAT_PAGE - 1);
-          if (error) throw new NotCached(error.message);
-          rows.push(...((data ?? []) as IntelInput[]));
-          if (!data || data.length < HEAT_PAGE) break;
-        }
+        const rows = await readIntelRows();
         const now = Date.now();
         const sectors = sectorIntel(rows, SECTOR_NAMES, now);
         if (sectors.length === 0) throw new NotCached("no sector readings");
