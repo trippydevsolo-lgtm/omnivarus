@@ -134,6 +134,12 @@ function Review() {
         >
           Look-alike groups
         </Link>
+        <Link
+          to="/admin/sectors"
+          className="label-mono ml-2 text-signal underline underline-offset-4"
+        >
+          Staged sectors
+        </Link>
       </div>
 
       <Panel
