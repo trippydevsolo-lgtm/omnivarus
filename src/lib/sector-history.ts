@@ -68,6 +68,22 @@ export function nextDayToRecord(
   return null;
 }
 
+/** How many closed days the history still lacks: what the Q-Day scans wait behind on Status. */
+export function daysToRecord(
+  recorded: ReadonlySet<string>,
+  firstReadingDay: string | null,
+  now: number,
+): number {
+  if (!firstReadingDay) return 0;
+  const yesterday = utcDay(now - DAY_MS);
+  const start = addDays(firstReadingDay, 1);
+  const bound = fillFrom(now);
+  let n = 0;
+  for (let d = start < bound ? bound : start; d <= yesterday; d = addDays(d, 1))
+    if (!recorded.has(d)) n++;
+  return n;
+}
+
 /** Whether the catalogue read now still stands for `day`'s close. */
 export function isCloseOf(day: string, now: number): boolean {
   const end = Date.parse(`${day}T00:00:00Z`) + DAY_MS;

@@ -1,5 +1,6 @@
 import { publicDb } from "./radar.server";
 import { mark } from "./server-timing";
+import { daysToRecord, fillFrom, utcDay } from "./sector-history";
 import { snapshotGet } from "./page-snapshots.server";
 import { readGithubRateLimit } from "./rate-limit.server";
 import {
@@ -12,6 +13,7 @@ import {
   UPTIME_WINDOWS,
   errorsByDay,
   freshness,
+  scansDue,
   newestScan,
   githubHeadroom,
   offlineView,
@@ -61,10 +63,30 @@ async function dayStats(token: string, now: Date): Promise<unknown> {
   }
 }
 
+type Rows<T> = PromiseSettledResult<{ data: T[] | null; error: unknown }>;
+
+/** Closed days sector history still has to record, or undefined when either read failed. */
+function historyLeft(
+  days: Rows<{ day: string }>,
+  first: Rows<{ taken_at: string }>,
+  now: Date,
+): number | undefined {
+  if (days.status !== "fulfilled" || days.value.error) return undefined;
+  if (first.status !== "fulfilled" || first.value.error) return undefined;
+  const firstAt = first.value.data?.[0]?.taken_at;
+  return daysToRecord(
+    new Set((days.value.data ?? []).map((r) => r.day)),
+    firstAt ? utcDay(Date.parse(firstAt)) : null,
+    now.getTime(),
+  );
+}
+
+const withHistory = (n: number | undefined) => (n === undefined ? {} : { historyDays: n });
+
 /** Last run of each of our own jobs, from tables anyone can already read. Never throws. */
 async function ownParts(now: Date): Promise<Component[]> {
   const db = publicDb();
-  const [state, scan, ledger, rate] = await Promise.allSettled([
+  const [state, scan, ledger, rate, days, first] = await Promise.allSettled([
     db.from("radar_state").select("refreshed_at").eq("id", 1).maybeSingle(),
     db.from("pq_scans").select("full_name, scanned_at").limit(2000),
     db
@@ -74,6 +96,9 @@ async function ownParts(now: Date): Promise<Component[]> {
       .limit(1)
       .maybeSingle(),
     readGithubRateLimit(),
+    // Q-Day scans wait while sector history records a day, so Status can say why they're quiet.
+    db.from("sector_daily").select("day").gte("day", fillFrom(now.getTime())).range(0, 999),
+    db.from("repo_snapshots").select("taken_at").order("taken_at", { ascending: true }).limit(1),
   ]);
   const time = (
     r: PromiseSettledResult<{ data: Record<string, unknown> | null; error: unknown }>,
@@ -90,7 +115,13 @@ async function ownParts(now: Date): Promise<Component[]> {
   const gh = githubHeadroom(rate.status === "fulfilled" ? rate.value.buckets : []);
   return [
     { id: "data", health: freshness(dataAt, "data", now), at: dataAt },
-    { id: "scans", health: scans ? scanQueueHealth(scans, now) : "unknown", at: scanAt },
+    {
+      id: "scans",
+      health: scans ? scanQueueHealth(scans, now) : "unknown",
+      at: scanAt,
+      ...(scans ? { due: scansDue(scans, now) } : {}),
+      ...withHistory(historyLeft(days, first, now)),
+    },
     { id: "record", health: freshness(recordAt, "record", now), at: recordAt },
     {
       id: "github",

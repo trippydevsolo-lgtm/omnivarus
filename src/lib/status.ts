@@ -30,6 +30,10 @@ export type Component = {
   health: Health;
   /** When this part last did its work, if it has a time. */
   at: string | null;
+  /** Q-Day only: libraries due for their weekly rescan (or never scanned). */
+  due?: number;
+  /** Q-Day only: closed days sector history still has to record; scans wait while it does. */
+  historyDays?: number;
   /** GitHub only: share of the hourly allowance left, 0 to 100, summed across the limits we watch. */
   headroom?: number | null;
 };
@@ -212,6 +216,15 @@ export function scanQueueHealth(
   if (worst > down) return "down";
   if (worst > slow || missing) return "slow";
   return "ok";
+}
+
+/** Libraries with no reading or one over RESCAN_DAYS old: the scans still owed, one per tick. */
+export function scansDue(rows: { full_name: string; scanned_at: string }[], now: Date): number {
+  const at = new Map(rows.map((r) => [r.full_name.toLowerCase(), Date.parse(r.scanned_at)]));
+  return QDAY_LIBRARIES.filter((l) => {
+    const t = at.get(l.repo.toLowerCase());
+    return t === undefined || Number.isNaN(t) || now.getTime() - t > RESCAN_DAYS * 86_400_000;
+  }).length;
 }
 
 /** How old a part's last run may be before it shows Slow, then Down. In hours. */
