@@ -130,7 +130,10 @@ function FitBlock({
                   </a>
                   <ul className="mt-1 flex flex-wrap gap-1.5 pl-6">
                     {r.evidence.map((e, i) => (
-                      <li key={i} className="tag border-border text-muted-foreground">
+                      <li
+                        key={i}
+                        className="tag max-w-full whitespace-normal break-words border-border text-muted-foreground"
+                      >
                         {tr(e.text, e.vars)}
                       </li>
                     ))}
