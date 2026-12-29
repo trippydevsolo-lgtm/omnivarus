@@ -164,7 +164,7 @@ export function Board({ view }: { view: StatusView }) {
               {UPTIME_WINDOWS.map((w) => (
                 <li key={w} className="panel p-4">
                   <p className="label-mono text-muted-foreground">{tr(WINDOW_LABEL[w])}</p>
-                  <p className="display-lg mt-1">
+                  <p className="display-lg mt-1 tabular-nums">
                     {view.uptime[w] === null ? "—" : `${view.uptime[w]}%`}
                   </p>
                   <Measured days={view.days} window={w} />
@@ -348,15 +348,15 @@ function Answer({ response }: { response: ResponseTimes | null }) {
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <li className="panel p-4">
           <p className="label-mono text-muted-foreground">{tr("Typical")}</p>
-          <p className="display-lg mt-1">{sec(response.p50)}</p>
+          <p className="display-lg mt-1 tabular-nums">{sec(response.p50)}</p>
         </li>
         <li className="panel p-4">
           <p className="label-mono text-muted-foreground">{tr("Slowest 5%")}</p>
-          <p className="display-lg mt-1">{sec(response.p95)}</p>
+          <p className="display-lg mt-1 tabular-nums">{sec(response.p95)}</p>
         </li>
         <li className="panel p-4">
           <p className="label-mono text-muted-foreground">{tr("Checks counted")}</p>
-          <p className="display-lg mt-1">{response.checks}</p>
+          <p className="display-lg mt-1 tabular-nums">{response.checks}</p>
         </li>
       </ul>
       <ol className="mt-4 flex h-16 items-end gap-px" aria-label={tr("Latest answer times")}>

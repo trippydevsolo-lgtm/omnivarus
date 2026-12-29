@@ -3833,5 +3833,7 @@
   "One heading scale": "统一的标题字号",
   "Headings now use four set sizes instead of many slightly different ones, so pages line up and read the same everywhere. The smallest labels, such as the New badge and the watchlist count, are now 11px instead of 10px. Display only: no number, score, label, flag or Call changes.": "标题现在使用四种固定字号，而不是许多略有差别的字号，因此各页面对齐一致、读起来一样。最小的标签，例如“新”徽章和关注列表计数，从 10px 改为 11px。仅显示变化：数字、分数、标签、标记和 Call 都不变。",
   "Display font only at 18px and up": "展示字体仅用于 18px 及以上",
-  "The bold display font (Unbounded) now appears only at 18px and up: big headings, scoreboards and large figures. Smaller headings, row numbers, table figures and the main buttons use the body font in bold, which reads more clearly at small sizes. Display only: no number, score, label, flag or Call changes.": "粗体展示字体（Unbounded）现在只用于 18px 及以上：大标题、记分板和大数字。较小的标题、排名序号、表格数字和主要按钮改用正文字体的粗体，在小字号下更清晰易读。仅显示变化：不改变任何数字、分数、标签、标记或 Call。"
+  "The bold display font (Unbounded) now appears only at 18px and up: big headings, scoreboards and large figures. Smaller headings, row numbers, table figures and the main buttons use the body font in bold, which reads more clearly at small sizes. Display only: no number, score, label, flag or Call changes.": "粗体展示字体（Unbounded）现在只用于 18px 及以上：大标题、记分板和大数字。较小的标题、排名序号、表格数字和主要按钮改用正文字体的粗体，在小字号下更清晰易读。仅显示变化：不改变任何数字、分数、标签、标记或 Call。",
+  "Big figures line up": "大数字对齐",
+  "The large outlined rank numbers and the Status page figures now use even-width digits, like every other number on the site, so columns of figures line up instead of shifting with each digit. Display only: no number, score, label, flag or Call changes.": "大号描边排名数字和状态页的数字现在与网站上其他数字一样使用等宽数字，数字列不再随每一位数字移动，而是整齐对齐。仅显示变化：不改变任何数字、分数、标签、标记或 Call。"
 }
