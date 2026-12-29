@@ -1,7 +1,6 @@
-import { useSuspenseQuery } from "@tanstack/react-query";
 import { previewText, shareImage } from "@/lib/feeds";
+import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDown, ArrowUp } from "lucide-react";
 import { z } from "zod";
 
 import { Breadcrumbs, DocsLink, PageHeader, StateBox, T } from "@/components/kit";
@@ -16,8 +15,10 @@ import {
   type SectorMetric,
 } from "@/components/sector-bars";
 import { SectorHeatGrid } from "@/components/sector-heat";
+import { SectorIntelTable } from "@/components/sector-intel-table";
 import { msg, useT, useNum } from "@/i18n";
-import { sectorHeatQuery } from "@/lib/radar.queries";
+import { sectorHeatQuery, sectorIntelQuery } from "@/lib/radar.queries";
+import { INTEL_FILTERS, INTEL_SORTS, MAX_COMPARE } from "@/lib/sector-intel";
 import type { SectorHeat } from "@/lib/sector-heat";
 import { SECTOR_NAMES } from "@/lib/sectors";
 import { cn } from "@/lib/utils";
@@ -26,14 +27,26 @@ const DESCRIPTION = `All ${SECTOR_NAMES.length} sectors Omnivarus tracks on GitH
 
 const VIEWS = ["heat", "table", "chart"] as const;
 type View = (typeof VIEWS)[number];
-const TABLE_SORTS = ["median", "count", "rising", "name"] as const;
-type TableSort = (typeof TABLE_SORTS)[number];
+const SECTOR_SET = new Set<string>(SECTOR_NAMES);
+
+/** Sectors picked to compare, shared by every view: known names only, at most four, no repeats. */
+const selSchema = z
+  .union([z.string(), z.array(z.string())])
+  .transform((v) => {
+    const list = (Array.isArray(v) ? v : v.split(",")).map((s) => s.trim());
+    return [...new Set(list.filter((s) => SECTOR_SET.has(s)))].slice(0, MAX_COMPARE);
+  })
+  .optional()
+  .catch(undefined);
 
 const searchSchema = z.object({
   view: z.enum(VIEWS).optional().catch(undefined),
-  sort: z.enum(TABLE_SORTS).optional().catch(undefined),
+  sort: z.enum(INTEL_SORTS).optional().catch(undefined),
   asc: z.boolean().optional().catch(undefined),
   metric: z.enum(SECTOR_METRICS).optional().catch(undefined),
+  q: z.string().max(60).optional().catch(undefined),
+  has: z.enum(INTEL_FILTERS).optional().catch(undefined),
+  sel: selSchema,
 });
 
 export const Route = createFileRoute("/sectors")({
@@ -41,7 +54,7 @@ export const Route = createFileRoute("/sectors")({
   loader: ({ context }) => context.queryClient.ensureQueryData(sectorHeatQuery),
   head: ({ match }) => {
     const s = match.search as z.infer<typeof searchSchema>;
-    const variant = !!s.view || !!s.sort || !!s.asc || !!s.metric;
+    const variant = !!s.view || !!s.sort || !!s.asc || !!s.metric || !!s.q || !!s.has || !!s.sel;
     const title = "Sectors: where open source is moving — Omnivarus";
     return {
       meta: [
@@ -66,25 +79,6 @@ const METRIC_LABELS: Record<SectorMetric, string> = {
   rising: "Share up in 24h",
   count: "Repos tracked",
 };
-
-function sortRows(heat: SectorHeat[], sort: TableSort, asc: boolean): SectorHeat[] {
-  const key = (s: SectorHeat): number | string =>
-    sort === "count"
-      ? s.count
-      : sort === "rising"
-        ? risingShare(s)
-        : sort === "name"
-          ? s.sector
-          : s.median;
-  const rows = [...heat].sort((a, b) => {
-    const x = key(a);
-    const y = key(b);
-    const d = typeof x === "string" ? x.localeCompare(y as string) : (y as number) - x;
-    return d || a.sector.localeCompare(b.sector);
-  });
-  // Names read A to Z by default; numbers high to low. "asc" flips either.
-  return asc ? rows.reverse() : rows;
-}
 
 function SectorsPage() {
   const num = useNum();
@@ -161,7 +155,7 @@ function SectorsPage() {
           )}
         </StateBox>
       ) : view === "table" ? (
-        <SectorTable heat={heat} sort={search.sort ?? "median"} asc={!!search.asc} />
+        <IntelTableView search={search} />
       ) : view === "chart" ? (
         <SectorChart heat={heat} metric={search.metric ?? "median"} />
       ) : (
@@ -175,115 +169,6 @@ function SectorsPage() {
             : tr("{n} sectors have no tracked repos yet, so they aren't ranked.", { n: missing })}
         </p>
       ) : null}
-    </div>
-  );
-}
-
-function SectorTable({ heat, sort, asc }: { heat: SectorHeat[]; sort: TableSort; asc: boolean }) {
-  const tr = useT();
-  const num = useNum();
-  const rows = sortRows(heat, sort, asc);
-  const rankOf = new Map(heat.map((s, i) => [s.sector, i + 1]));
-  const head = (id: TableSort, label: string, right = false) => {
-    const on = sort === id;
-    const nextAsc = on ? !asc : false;
-    const Icon = (id === "name" ? !asc : asc) ? ArrowUp : ArrowDown;
-    return (
-      <th
-        scope="col"
-        aria-sort={on ? ((id === "name" ? !asc : asc) ? "ascending" : "descending") : "none"}
-        className={cn("px-3 py-2 font-normal", right && "text-right")}
-      >
-        <Link
-          to="/sectors"
-          search={{
-            view: "table",
-            sort: id === "median" ? undefined : id,
-            asc: nextAsc ? true : undefined,
-          }}
-          replace
-          resetScroll={false}
-          className={cn(
-            "label-mono inline-flex min-h-9 items-center gap-1 hover:text-signal",
-            on ? "text-signal" : "text-muted-foreground",
-          )}
-        >
-          {label}
-          {on ? <Icon className="size-3" aria-hidden="true" /> : null}
-        </Link>
-      </th>
-    );
-  };
-  return (
-    <div className="panel mt-8 overflow-x-auto">
-      <table className="w-full min-w-[40rem] text-sm">
-        <caption className="sr-only">
-          {tr("Sectors with their tracked repos, median momentum and 24-hour readings")}
-        </caption>
-        <thead className="text-left">
-          <tr className={T.headRow}>
-            <th scope="col" className="label-mono px-3 py-2 font-normal text-muted-foreground">
-              #
-            </th>
-            {head("name", tr("Sector"))}
-            {head("count", tr("Repos"), true)}
-            {head("median", tr("Median momentum"), true)}
-            {head("rising", tr("Up in 24h"), true)}
-            <th scope="col" className="label-mono px-3 py-2 font-normal text-muted-foreground">
-              {tr("Loudest")}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((s) => (
-            <tr key={s.sector} style={hueStyle(s.sector)} className={T.row}>
-              <td className="label-mono px-3 py-2 text-muted-foreground">{rankOf.get(s.sector)}</td>
-              <td className="px-3 py-2">
-                <span className="flex items-center gap-2">
-                  <Link
-                    to="/sector/$name"
-                    params={{ name: s.sector }}
-                    className="hue-text inline-flex min-h-9 items-center font-sans text-sm font-bold uppercase hover:underline"
-                  >
-                    {s.sector}
-                  </Link>
-                  <NewTag sector={s.sector} className="text-signal" />
-                </span>
-              </td>
-              <td className="num px-3 py-2 text-right">{num(s.count)}</td>
-              <td className="num px-3 py-2 text-right">{s.median.toFixed(1)}</td>
-              <td className="px-3 py-2 text-right">
-                {s.measured > 0 ? (
-                  <>
-                    <span className="num">{risingShare(s)}%</span>
-                    <span className="label-mono block text-muted-foreground">
-                      {tr("{rising} of {measured}", {
-                        rising: num(s.rising),
-                        measured: num(s.measured),
-                      })}
-                    </span>
-                  </>
-                ) : (
-                  <span className="text-muted-foreground">—</span>
-                )}
-              </td>
-              <td className="max-w-[14rem] px-3 py-2">
-                {s.loudest ? (
-                  <Link
-                    to="/repo/$owner/$name"
-                    params={{ owner: s.loudest.owner, name: s.loudest.name }}
-                    className="block truncate font-mono text-sm hover:text-signal"
-                  >
-                    {s.loudest.owner}/{s.loudest.name}
-                  </Link>
-                ) : (
-                  <span className="text-muted-foreground">—</span>
-                )}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
     </div>
   );
 }
@@ -326,4 +211,29 @@ function SectorChart({ heat, metric }: { heat: SectorHeat[]; metric: SectorMetri
       </p>
     </div>
   );
+}
+
+/** The Table reads Sector Intelligence on its own, so the Heat view never pays for it. */
+function IntelTableView({ search }: { search: z.infer<typeof searchSchema> }) {
+  const tr = useT();
+  const q = useQuery(sectorIntelQuery);
+  if (q.isPending)
+    return (
+      <StateBox kind="loading" className="mt-8">
+        {tr("Reading every sector…")}
+      </StateBox>
+    );
+  if (q.isError)
+    return (
+      <StateBox kind="error" className="mt-8" onRetry={() => void q.refetch()}>
+        {tr("Sector readings could not load.")}
+      </StateBox>
+    );
+  if (q.data.sectors.length === 0)
+    return (
+      <StateBox kind="warming" className="mt-8">
+        {tr("Sector readings aren't ready yet. They refresh every few minutes; try again shortly.")}
+      </StateBox>
+    );
+  return <SectorIntelTable data={q.data.sectors} readAt={q.data.readAt} search={search} />;
 }
