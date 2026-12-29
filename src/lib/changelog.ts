@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("Q-Day scans run again"),
+    body: msg(
+      "The scheduled Q-Day scan of the listed crypto libraries had not saved a new report since 23 Dec 2026. The scheduler stops waiting after 5 seconds, and a scan's nine GitHub code searches ran one after another and took longer, so runs ended before saving. The searches now run three at a time, so a scan finishes in a few seconds, and a scan that is cut off, runs slow or keeps its earlier report because some searches failed is reported instead of failing quietly. Earlier reports stay until a fresh scan replaces them. No score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("Download-button lures and Windows desktop apps"),
     body: msg(
       "The malware guard now catches a fake tool repo that holds only a README and a license while its README links straight to a program, script or archive to download, with no code in the repo. When the owner account is under 30 days old the repo is hidden; from an older account it stays listed and is marked for review, because real closed-source apps ship this way too. Fresh fast-rising repos get this check within hours, without waiting for someone to open their dossier. Separately, new repos tagged for Windows or desktop app toolkits (WPF, WinForms, WinUI, Avalonia) or simply desktop now land in Desktop Apps instead of Uncatalogued. Repos already in a sector stay where they are. No score or Call changes.",
