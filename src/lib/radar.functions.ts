@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { sectorBreadth, type BreadthInput } from "./sector-breadth";
 import { CALLS_CACHE_MS, NotCached, pageCache } from "./memo-cache";
 import { mark, timed } from "./server-timing";
 import { snapshotGet } from "./page-snapshots.server";
@@ -579,7 +580,7 @@ export const getSector = createServerFn({ method: "GET" })
         .limit(10),
       db
         .from("repos")
-        .select("momentum")
+        .select("momentum, full_name, stars, v7d, v7d_measured")
         .eq("sector", data.name)
         .eq("flagged", false)
         .not("full_name", "imatch", ADULT_FILTER.name)
@@ -596,6 +597,7 @@ export const getSector = createServerFn({ method: "GET" })
         ...(breakdown.data as unknown as SectorBreakdown),
         median_momentum: momentum,
       },
+      breadth: moms.error ? null : sectorBreadth((moms.data ?? []) as BreadthInput[]),
       top: await withSparks(top.data ?? []),
     };
   });
