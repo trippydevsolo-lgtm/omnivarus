@@ -9,7 +9,17 @@ export const OG_H = 630;
 const GREEN = "#3df58a";
 const INK = "#000000";
 const MUTED = "#8a8f98";
-const LINE = "#1f2a24";
+// v3 look (29 Dec 2026): neutral near-black tiles and grid, so green only marks what matters
+// (the wordmark, a Call stamp, the lead figure) instead of tinting every box.
+const LINE = "#151515";
+const TILE_TOP = "#0e0e0e";
+const TILE_BOTTOM = "#060606";
+
+/** A filled tile with the site's cut top-right corner and a faint top highlight. */
+function tile(w: number, h: number, notch = 12) {
+  return `<path d="M0 0H${w - notch}L${w} ${notch}V${h}H0Z" fill="url(#tile)"/>
+  <path d="M0 0.5H${w - notch}" stroke="#ffffff" stroke-opacity="0.07"/>`;
+}
 
 const esc = (s: string) =>
   s.replace(
@@ -80,16 +90,17 @@ function stampSvg(c: CallStamp) {
   const text = `CALLED #${c.n} · ${drawable(c.calledAt).toUpperCase()}`;
   const w = Math.round(width(text, 20, "mono")) + 40;
   return `<g transform="translate(${OG_W - 64 - w} 58)">
-  <rect width="${w}" height="46" rx="4" fill="#07110b" stroke="${GREEN}" stroke-width="2"/>
+  <path d="M1 1H${w - 11}L${w - 1} 11V45H1Z" fill="${TILE_TOP}" stroke="${GREEN}" stroke-width="2"/>
   <text x="${w / 2}" y="30" text-anchor="middle" font-family="JetBrains Mono Medium" font-size="20" fill="${GREEN}" letter-spacing="1">${esc(text)}</text>
 </g>`;
 }
 
 function frame(inner: string, label: string | CallStamp) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${OG_W}" height="${OG_H}" viewBox="0 0 ${OG_W} ${OG_H}">
+<defs><linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${TILE_TOP}"/><stop offset="1" stop-color="${TILE_BOTTOM}"/></linearGradient></defs>
 <rect width="${OG_W}" height="${OG_H}" fill="${INK}"/>
 <g stroke="${LINE}" stroke-width="1">${Array.from({ length: 11 }, (_, i) => `<line x1="${i * 120}" y1="0" x2="${i * 120}" y2="${OG_H}"/>`).join("")}${Array.from({ length: 6 }, (_, i) => `<line x1="0" y1="${i * 126}" x2="${OG_W}" y2="${i * 126}"/>`).join("")}</g>
-<rect x="0" y="0" width="${OG_W}" height="6" fill="${GREEN}"/>
+<rect x="0" y="0" width="${OG_W}" height="3" fill="${GREEN}"/>
 <g transform="translate(64 64)">
   <rect width="36" height="36" rx="7" fill="#000000"/>
   <circle cx="18" cy="18" r="6.75" fill="${GREEN}" opacity="0.85"/>
@@ -106,7 +117,7 @@ ${inner}
 function stat(x: number, y: number, label: string, value: string, accent = false) {
   const fit = fitLine(value, 42, 206, 28, "stat");
   return `<g transform="translate(${x} ${y})">
-  <rect width="250" height="112" fill="#07110b" stroke="${LINE}"/>
+  ${tile(250, 112)}
   <text x="22" y="38" font-family="JetBrains Mono Medium" font-size="17" fill="${MUTED}" letter-spacing="2">${esc(label.toUpperCase())}</text>
   <text x="22" y="88" font-family="Space Grotesk" font-weight="700" font-size="${fit.size}" fill="${accent ? GREEN : "#ffffff"}">${esc(fit.text)}</text>
 </g>`;
@@ -135,7 +146,7 @@ export function repoCardSvg(r: RepoCard): string {
     .map(([l, v], i) => stat(64 + i * 272, 420, l, drawable(v), i === 0))
     .join("");
   const inner = `
-<text x="64" y="${top}" font-family="JetBrains Mono Medium" font-size="26" fill="${GREEN}">${esc(owner)} /</text>
+<text x="64" y="${top}" font-family="JetBrains Mono Medium" font-size="26" fill="${MUTED}">${esc(owner)} /</text>
 <text x="64" y="${titleY}" font-family="Unbounded ExtraBold" font-size="${title.size}" fill="#ffffff">${esc(title.text)}</text>
 ${desc.map((l, i) => `<text x="64" y="${descY + i * 40}" font-family="Space Grotesk Medium" font-size="30" fill="#c9ccd1">${esc(l)}</text>`).join("")}
 ${
@@ -203,10 +214,10 @@ export function callCardSvg(c: CallCard): string {
   const top = 176;
   const titleY = top + 26 + title.size;
   const inner = `
-<text x="64" y="${top}" font-family="JetBrains Mono Medium" font-size="26" fill="${GREEN}">${esc(owner)} /</text>
+<text x="64" y="${top}" font-family="JetBrains Mono Medium" font-size="26" fill="${MUTED}">${esc(owner)} /</text>
 <text x="64" y="${titleY}" font-family="Unbounded ExtraBold" font-size="${title.size}" fill="#ffffff">${esc(title.text)}</text>
 <text x="64" y="${titleY + 56}" font-family="Space Grotesk Medium" font-size="30" fill="#c9ccd1">Called ${esc(drawable(c.calledAt))}. Graded 7 and 30 days later, hit or miss.</text>
-${stat(64, 420, "Early Signal", String(c.score), true)}
+${stat(64, 420, "Signal at call", String(c.score), true)}
 ${stat(336, 420, "Stars at call", drawable(c.starsAtCall))}
 ${stat(608, 420, "Stars now", c.starsNow ? drawable(c.starsNow) : "—")}
 ${stat(880, 420, "7-day result", drawable(c.result7))}`;
@@ -237,8 +248,8 @@ export function compareCardSvg(c: CompareCard): string {
       const name = fitLine(drawable(r.fullName).split("/")[1] ?? "", 30, w - 44, 18, "body");
       const who = fitLine(`${owner} /`, 18, w - 44, 14, "body");
       return `<g transform="translate(${x} 330)">
-  <rect width="${w}" height="200" fill="#07110b" stroke="${LINE}"/>
-  <text x="22" y="40" font-family="JetBrains Mono Medium" font-size="${who.size}" fill="${GREEN}">${esc(who.text)}</text>
+  ${tile(w, 200)}
+  <text x="22" y="40" font-family="JetBrains Mono Medium" font-size="${who.size}" fill="${MUTED}">${esc(who.text)}</text>
   <text x="22" y="78" font-family="Space Grotesk" font-weight="700" font-size="${name.size}" fill="#ffffff">${esc(name.text)}</text>
   <text x="22" y="128" font-family="JetBrains Mono Medium" font-size="17" fill="${MUTED}" letter-spacing="2">STARS · 7-DAY</text>
   <text x="22" y="170" font-family="Space Grotesk" font-weight="700" font-size="28" fill="#ffffff">${esc(drawable(r.stars))} <tspan fill="${MUTED}" font-size="22">· ${esc(drawable(r.growth7))}</tspan></text>

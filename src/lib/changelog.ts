@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("Share pictures in the new look"),
+    body: msg(
+      "Link previews for repos, Calls, Builders, sectors, Movers, Compare and the home page now use the same dark filled tiles with a cut corner as the site, with grey labels and less green. A Call's picture now says Signal at call, so it is clear the number is the score when the call was made. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("Thin dark scrollbars and filled close buttons"),
     body: msg(
       "Every box that scrolls sideways or up and down now shows a thin grey scrollbar with no track, instead of the browser's wide light one. The close button on the search box, the phone menu, Help, the Screener filters and the radar's detail windows is now a small filled square that turns green on hover, so it is easier to see and to tap. The translation note's close button gets the same hover. Display only: no number, score, label, flag or Call changes.",
