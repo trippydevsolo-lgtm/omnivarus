@@ -458,7 +458,7 @@ export function Dossier({
             </p>
           ) : null}
           {tab === "signal" && repo.description ? (
-            <TranslateControl text={repo.description} what={tr("the description")} />
+            <TranslateControl text={repo.description} what={tr("the description")} auto />
           ) : null}
           {tab === "signal" ? (
             <p data-testid="dossier-summary" className="mt-3 max-w-3xl text-sm text-foreground/90">
@@ -774,7 +774,7 @@ export function Dossier({
                     </span>
                     {about}
                   </p>
-                  <TranslateControl text={about} what={tr("the What it is summary")} />
+                  <TranslateControl text={about} what={tr("the What it is summary")} auto />
                 </div>
               ) : null}
               {why.length === 0 ? (

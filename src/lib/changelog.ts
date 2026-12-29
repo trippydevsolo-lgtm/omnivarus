@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("Descriptions in other languages translate by themselves"),
+    body: msg(
+      "On a dossier, a description or What it is summary written in another language, such as Chinese, now shows its translation into the site language as soon as the page opens, in browsers that translate on the device and already have the language pack (recent Chrome and Edge on desktop). Nothing is downloaded or sent anywhere for it, and Hide translation puts it away. Other browsers keep the Translate button. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("Exact star counts where they are evidence"),
     body: msg(
       "Dossiers, Calls, receipts, Results, Compare and share images now show the exact star count, such as 1,555, instead of a rounded 1.6K. Short counts stay only in tight spots such as lists and tables. They are always rounded down, so they never show more than the real number, and give the exact count on hover and to screen readers. Each Call's Stars now also says when it was read. Display only: the stored counts are the same, and no score, label, flag or Call changes.",
