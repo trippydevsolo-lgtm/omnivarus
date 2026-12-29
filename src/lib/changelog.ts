@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("Phone and desktop fixes from a device review"),
+    body: msg(
+      "A check of 36 pages at six screen sizes, from a 360px phone to a 1920px desktop, found one real break and four rough edges, now fixed. On phones, the Results sort menu no longer makes the page wider than the screen, and the tab strips on Calls, Docs, dossiers and other pages start on a whole tab instead of half a word. Small ticks and links, such as Compare in the Sectors Table and Show as numbers, now have a tap area of at least 44px. On desktop the Watchlist and the Status summary reach the same right edge as the rest of the page. Status now says why Q-Day scans are quiet while sector history fills in, and how many libraries are waiting for their weekly rescan. No score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("Sector history on the Chart"),
     body: msg(
       "The Sectors Chart now shows each sector over time: stars gained per day, median daily growth, median momentum and the share of repos climbing or breaking out, for up to 4 sectors side by side, with every day also as numbers. Star history goes back to 15 Dec 2026 and is measured from stored star readings, grouped by the sector each repo is in today. Momentum and signals were never saved before, so their history starts from the first day recorded at its close and is never made up. A new day is added each night after midnight UTC. No score, label, flag or Call changes.",

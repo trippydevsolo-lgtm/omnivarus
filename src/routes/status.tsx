@@ -253,6 +253,26 @@ function ago(iso: string, now: number, tr: ReturnType<typeof useT>): string {
   return tr("{n} days ago", { n: Math.round(hours / 24) });
 }
 
+/**
+ * Why Q-Day scans are quiet, in numbers: sector history goes first in their tick, and each scan
+ * covers one library per ten-minute tick. Says nothing when no library is due.
+ */
+function ScanQueueNote({ part }: { part: Component }) {
+  const tr = useT();
+  if (part.id !== "scans" || !part.due) return null;
+  const hours = Math.max(1, Math.ceil(part.due / 6));
+  const text = part.historyDays
+    ? tr(
+        "Waiting while sector history fills in: {days} days left, one every 10 minutes. Then {n} libraries due for their weekly rescan go one every 10 minutes, about {hours} h.",
+        { days: part.historyDays, n: part.due, hours },
+      )
+    : tr("{n} libraries due for their weekly rescan, one every 10 minutes: about {hours} h.", {
+        n: part.due,
+        hours,
+      });
+  return <p className="mt-1 text-sm text-foreground/85">{text}</p>;
+}
+
 /** `now` is when the status was read, the same on server and browser, so the page hydrates cleanly. */
 function PartRow({ part, now }: { part: Component; now: number }) {
   const { t: tr, tag } = useI18n();
@@ -271,6 +291,7 @@ function PartRow({ part, now }: { part: Component; now: number }) {
       <div className="min-w-0">
         <p className="font-semibold">{tr(PART_NAME[part.id])}</p>
         <p className="text-sm text-muted-foreground">{tr(PART_WHAT[part.id])}</p>
+        <ScanQueueNote part={part} />
       </div>
       <p className="label-mono flex shrink-0 items-center gap-2 sm:text-right">
         <span
