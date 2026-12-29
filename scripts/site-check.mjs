@@ -1,7 +1,7 @@
-// Live-site guard rail (v3 part 5, 29 Dec 2026): loads the main pages of the published site
-// in a headless browser, runs axe for WCAG 2 A/AA problems, then follows every internal link
-// found on the hub pages and fails on any that does not answer 200. Read-only: GET requests
-// only, no sign-in, no forms. Run by .github/workflows/site-checks.yml; locally:
+// Live-site guard rail (v3 part 5, 29 Dec 2026): loads public pages at three viewport widths
+// in a headless browser, runs axe for WCAG 2 A/AA problems, checks horizontal overflow, then
+// follows every internal link found on the hub pages and fails on any that does not answer 200.
+// Read-only: GET requests only, no sign-in, no forms. Run by .github/workflows/site-checks.yml; locally:
 //   npm i --no-save playwright@1.65.2 axe-core@4.14.1 && npx playwright install chromium
 //   SITE=https://omnivarus.dev node scripts/site-check.mjs
 import { readFileSync } from "node:fs";
@@ -11,17 +11,52 @@ import { chromium } from "playwright";
 const SITE = (process.env.SITE ?? "https://omnivarus.dev").replace(/\/$/, "");
 const AXE_PAGES = [
   "/",
-  "/calls",
-  "/calls/results",
-  "/screener",
-  "/sectors",
-  "/movers",
+  "/auth",
   "/authors",
-  "/compare",
-  "/status",
-  "/docs",
+  "/badge",
+  "/builders",
+  "/calls",
+  "/calls/board",
+  "/calls/called",
+  "/calls/finds",
+  "/calls/method",
+  "/calls/record",
+  "/calls/results",
   "/changelog",
+  "/changelog/method",
+  "/community",
+  "/community/rooms",
+  "/compare",
+  "/contact",
+  "/cookies",
+  "/disclaimer",
+  "/docs",
+  "/followers",
+  "/github-repository-analytics",
+  "/graph",
+  "/movers",
+  "/privacy",
+  "/profile",
+  "/qday",
+  "/qday/leaderboard",
+  "/repo/tiann/iDroid/trust",
   "/repo/tiann/iDroid",
+  "/roadmap",
+  "/roadmap/ideas",
+  "/roadmap/requests",
+  "/scanner",
+  "/screener",
+  "/sector/rust",
+  "/sectors",
+  "/status",
+  "/takedown",
+  "/terms",
+  "/watchlist",
+];
+const VIEWPORTS = [
+  { name: "narrow phone", width: 320, height: 800 },
+  { name: "phone", width: 393, height: 850 },
+  { name: "desktop", width: 1280, height: 900 },
 ];
 const LINK_PAGES = [
   "/",
@@ -50,24 +85,31 @@ const open = async (path) => {
   return res?.status() ?? 0;
 };
 
-for (const path of AXE_PAGES) {
-  const status = await open(path);
-  if (status !== 200) {
-    problems.push(`${path}: page answered ${status}`);
-    continue;
-  }
-  await page.addScriptTag({ content: axeSource });
-  const found = await page.evaluate(() =>
-    axe
-      .run(document, { runOnly: ["wcag2a", "wcag2aa"] })
-      .then((r) =>
-        r.violations.map(
-          (v) => `${v.id} (${v.impact}, ${v.nodes.length}x) ${v.nodes[0]?.target.join(" ")}`,
+for (const viewport of VIEWPORTS) {
+  await page.setViewportSize({ width: viewport.width, height: viewport.height });
+  for (const path of AXE_PAGES) {
+    const status = await open(path);
+    if (status !== 200) {
+      problems.push(`${path} (${viewport.name}): page answered ${status}`);
+      continue;
+    }
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+    if (overflow) problems.push(`${path} (${viewport.name}): page scrolls horizontally`);
+    await page.addScriptTag({ content: axeSource });
+    const found = await page.evaluate(() =>
+      axe
+        .run(document, { runOnly: ["wcag2a", "wcag2aa"] })
+        .then((r) =>
+          r.violations.map(
+            (v) => `${v.id} (${v.impact}, ${v.nodes.length}x) ${v.nodes[0]?.target.join(" ")}`,
+          ),
         ),
-      ),
-  );
-  console.log(`axe ${path}: ${found.length} issue(s)`);
-  for (const f of found) problems.push(`${path}: ${f}`);
+    );
+    console.log(`axe ${path} (${viewport.name}): ${found.length} issue(s)`);
+    for (const f of found) problems.push(`${path} (${viewport.name}): ${f}`);
+  }
 }
 
 const links = new Set();

@@ -1,8 +1,9 @@
 name: Site checks
 
-# Read-only checks of the published site: accessibility (axe, WCAG 2 A/AA) on the main pages
-# and every internal link on the hub pages. Runs daily and on demand, not on pull requests,
-# because a pull request isn't live yet. A failure emails the repo owner.
+# Read-only checks of the published site: accessibility (axe, WCAG 2 A/AA) across public page
+# routes at narrow-phone, phone and desktop sizes, plus every internal link on the hub pages.
+# Runs daily and on demand, not on pull requests, because a pull request isn't live yet.
+# A failure emails the repo owner.
 on:
   schedule:
     - cron: "17 6 * * *"
@@ -18,7 +19,7 @@ concurrency:
 jobs:
   live:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
