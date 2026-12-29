@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("Unused code removed"),
+    body: msg(
+      "35 interface parts the site never showed and 26 libraries only they used are gone, so there is less code to keep patched and less to check for security fixes. Nothing you see changes: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("Embed card and offline page in the new look"),
     body: msg(
       "The repo card you can embed on other sites and the page shown when you are offline now use the site's dark filled tile with a cut corner instead of a rounded green-edged box. The embed label turns green only for a called repo, and the offline page has a quiet amber dot and a grey Try again button. Display only: no number, score, label, flag or Call changes.",
