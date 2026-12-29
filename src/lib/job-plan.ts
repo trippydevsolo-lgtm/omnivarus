@@ -20,8 +20,10 @@ export function stepsFor(job: string, part: number): Step[] {
     if (part === EARLY_PART) return ["early", "readings"];
     return ["readings"];
   }
-  // Enrich first: on discovery hours it used to run last and get almost no time.
-  return ["enrich", "discovery", "sweep"];
+  // Discovery first: it returns after one read unless its daily run is due, and from 28 Dec it was
+  // cut off every hour after enrich and never finished. On the one hour a day it runs, enrich
+  // gets a little less time and picks up the rest next hour.
+  return ["discovery", "enrich", "sweep"];
 }
 
 /** Today's star-reading slice size: at most one eighth of the catalogue, never more than before. */

@@ -35,9 +35,9 @@ const HOST_BACKGROUND_MS = 10_000;
 const BACKGROUND_MARGIN_MS = 3_000;
 
 describe("hourly job steps run in separate ticks", () => {
-  it("runs enrich first on the main tick, then discovery and the sweep", () => {
+  it("runs discovery first on the main tick, then enrich and the sweep", () => {
     const main = stepsFor("signals", 0);
-    expect(main).toEqual(["enrich", "discovery", "sweep"]);
+    expect(main).toEqual(["discovery", "enrich", "sweep"]);
     expect(main).not.toContain("guard");
     expect(main).not.toContain("early");
   });
