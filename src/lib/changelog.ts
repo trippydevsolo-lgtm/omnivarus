@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("Daily discovery runs again"),
+    body: msg(
+      "The once-a-day search for newly created repositories already picking up stars had not finished since 28 Dec 2026, so no new repos came in that way. It now runs first in its hourly slot, and a run that stalls or gets no answer from GitHub is reported instead of failing quietly. Repos it missed are picked up on its next run if they still match. No number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("Added repos get a sector"),
     body: msg(
       "A repo you add with Add to Omnivarus or the Q-Day scanner is now placed in its best-fit sector from its topics and language, the same way as repos found outside the sector sweeps, instead of always landing in Uncatalogued. When nothing fits it stays Uncatalogued, and a repo already on file keeps its sector. No number, score, label, flag or Call changes.",

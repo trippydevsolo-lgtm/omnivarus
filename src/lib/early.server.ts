@@ -222,6 +222,7 @@ export async function discover(): Promise<number> {
   // The daily gap counts from the last run that finished. An attempt only holds a short lease,
   // so a run cut off part-way (the scheduler stops waiting after a few seconds) retries within the hour.
   if (!discoveryDue(await lastDone("discovery:done"), Date.now())) return 0;
+  await warnIfUnfinished("discovery");
   if (!(await claim("discovery", DISCOVERY_RETRY_SECONDS))) return 0;
   const queries = [
     `created:>${daysAgo(7)} stars:>40`,
@@ -245,7 +246,11 @@ export async function discover(): Promise<number> {
   ];
   // An empty answer means GitHub search failed (it always returns new repos): retry next hour.
   if (rows.length === 0) {
-    console.error("Discovery sweep got no results from GitHub search");
+    reportError(new Error("Discovery sweep got no results from GitHub search"), {
+      runtime: "server",
+      url: TICK_URL,
+      where: "discovery",
+    });
     return 0;
   }
   const db = await admin();
