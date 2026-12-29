@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("Square help buttons"),
+    body: msg(
+      "The small ? buttons that explain a term now sit in a filled square with the site's cut corner instead of a round icon, so they match the other small controls. They still open the same explanation, keep the same tap area and show a focus ring for keyboard users. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("Unused code removed"),
     body: msg(
       "35 interface parts the site never showed and 26 libraries only they used are gone, so there is less code to keep patched and less to check for security fixes. Nothing you see changes: no number, score, label, flag or Call changes.",
