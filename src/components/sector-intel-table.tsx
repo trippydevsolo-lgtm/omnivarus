@@ -301,16 +301,19 @@ export function SectorIntelTable({
                   style={hueStyle(s.sector)}
                   className="panel grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 p-3"
                 >
-                  <div className="flex items-start gap-3">
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      disabled={full}
-                      onChange={() => toggle(s.sector)}
-                      aria-label={tr("Compare {sector}", { sector: s.sector })}
-                      title={full ? tr("Up to 4 sectors at once") : undefined}
-                      className="mt-2 size-5 shrink-0 accent-(--color-signal)"
-                    />
+                  <div className="flex items-start gap-1">
+                    {/* The tick is 20px; its label is the 44px tap area around it. */}
+                    <label className="-mt-1 -ml-3 grid size-11 shrink-0 cursor-pointer place-items-center">
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        disabled={full}
+                        onChange={() => toggle(s.sector)}
+                        aria-label={tr("Compare {sector}", { sector: s.sector })}
+                        title={full ? tr("Up to 4 sectors at once") : undefined}
+                        className="size-5 accent-(--color-signal)"
+                      />
+                    </label>
                     <div className="min-w-0 flex-1">
                       <span className="flex flex-wrap items-center gap-x-2">
                         <span className="label-mono text-muted-foreground">
@@ -444,16 +447,18 @@ export function SectorIntelTable({
                   return (
                     <Fragment key={s.sector}>
                       <tr style={hueStyle(s.sector)} className={T.row}>
-                        <td className="px-3 py-2">
-                          <input
-                            type="checkbox"
-                            checked={checked}
-                            disabled={full}
-                            onChange={() => toggle(s.sector)}
-                            aria-label={tr("Compare {sector}", { sector: s.sector })}
-                            title={full ? tr("Up to 4 sectors at once") : undefined}
-                            className="size-5 accent-(--color-signal)"
-                          />
+                        <td className="px-1 py-0">
+                          <label className="grid size-11 cursor-pointer place-items-center">
+                            <input
+                              type="checkbox"
+                              checked={checked}
+                              disabled={full}
+                              onChange={() => toggle(s.sector)}
+                              aria-label={tr("Compare {sector}", { sector: s.sector })}
+                              title={full ? tr("Up to 4 sectors at once") : undefined}
+                              className="size-5 accent-(--color-signal)"
+                            />
+                          </label>
                         </td>
                         <td className="label-mono px-3 py-2 text-muted-foreground">
                           {ranks.get(s.sector)}

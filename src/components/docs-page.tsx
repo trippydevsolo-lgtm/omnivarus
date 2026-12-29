@@ -1300,11 +1300,11 @@ function Contents({ topic }: { topic: DocsTopic }) {
         <div key={g.slug}>
           <Link
             {...docsTopicTo(g.slug)}
-            className={`label-mono hover:text-signal ${g.slug === topic ? "text-signal" : "text-muted-foreground"}`}
+            className={`label-mono inline-flex min-h-11 items-center hover:text-signal lg:min-h-0 ${g.slug === topic ? "text-signal" : "text-muted-foreground"}`}
           >
             {tr(g.title)}
           </Link>
-          <ul className="mt-2 space-y-1">
+          <ul className="space-y-1 lg:mt-2">
             {g.sections.map((s) => (
               <li key={s.id}>
                 <Link

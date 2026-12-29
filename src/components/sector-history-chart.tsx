@@ -369,8 +369,8 @@ export function SectorHistoryChart({
       ) : null}
 
       {hasData ? (
-        <details className="mt-4">
-          <summary className="label-mono cursor-pointer text-muted-foreground hover:text-foreground">
+        <details className="mt-1">
+          <summary className="label-mono cursor-pointer py-3.5 text-muted-foreground hover:text-foreground">
             {tr("Show as numbers")}
           </summary>
           <div className="mt-2 overflow-x-auto">

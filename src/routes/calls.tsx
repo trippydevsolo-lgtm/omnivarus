@@ -196,7 +196,7 @@ function WarmingCalls({ since, nearest = [] }: { since?: string | null; nearest?
         <Link
           to="/calls/board"
           search={{ view: "near" }}
-          className="label-mono mt-4 inline-flex items-center gap-1.5 text-foreground underline underline-offset-4 hover:text-signal"
+          className="label-mono mt-2 inline-flex min-h-11 items-center gap-1.5 text-foreground underline underline-offset-4 hover:text-signal"
         >
           {tr("See the repos closest to a call")}{" "}
           <ArrowRight className="size-3.5" aria-hidden="true" />
