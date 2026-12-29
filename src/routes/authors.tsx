@@ -331,7 +331,7 @@ function Authors() {
                       })
                     }
                   />
-                  <label className="label-mono inline-flex min-h-11 items-center gap-2 text-muted-foreground md:min-h-9">
+                  <label className="label-mono inline-flex min-h-11 cursor-pointer items-center gap-2 text-muted-foreground md:min-h-9">
                     <input
                       type="checkbox"
                       checked={!adult}
@@ -345,7 +345,7 @@ function Authors() {
                           resetScroll: false,
                         })
                       }
-                      className="size-4 accent-(--color-signal)"
+                      className="size-5 accent-(--color-signal)"
                     />
                     {tr("Hide adult content")}
                   </label>

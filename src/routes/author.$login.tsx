@@ -305,7 +305,7 @@ function AuthorPage() {
             )}
             <Link
               to="/graph"
-              className="label-mono mt-4 inline-block text-signal underline underline-offset-4"
+              className="label-mono mt-2 inline-flex min-h-11 items-center text-signal underline underline-offset-4"
             >
               {tr("See the builder graph")}
             </Link>
