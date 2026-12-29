@@ -4,7 +4,15 @@ import { createClient } from "@supabase/supabase-js";
 import type { Database, Json } from "@/integrations/supabase/types";
 import { readmeExcerpt } from "./early";
 import { storedScore } from "./pq";
-import { BARE_ROOT, guardFlags, isHidden, redirectPage, textHits, type GuardFlag } from "./guard";
+import {
+  BARE_ROOT,
+  guardFlags,
+  isHidden,
+  readmeDownload,
+  redirectPage,
+  textHits,
+  type GuardFlag,
+} from "./guard";
 import { isPublicRepo } from "./visibility";
 import { ADULT_FILTER } from "./adult";
 import { SWEEP_TARGETS, memberAddSector, sweepSector } from "./sectors";
@@ -341,6 +349,8 @@ export type RepoDetails = {
   readmeHits?: string[];
   /** True when a near-empty repo's top-level page is an off-site download redirect (see redirectPage). */
   redirectPage?: boolean;
+  /** True when a documents-only repo's README links straight to a program, script or archive (see readmeDownload). */
+  readmeDownload?: boolean;
 };
 
 type GhCommit = {
@@ -413,6 +423,7 @@ async function fetchDetails(fullName: string, owner: string): Promise<RepoDetail
   const gitHubDir = (dotGithub ?? []).map((e) => e.name.toLowerCase());
   let excerpt: string | null = null;
   let readmeHits: string[] = [];
+  let readmeText: string | null = null;
   if (readme?.encoding === "base64") {
     try {
       const bytes = Uint8Array.from(atob(readme.content.replace(/\s/g, "")), (c) =>
@@ -421,6 +432,7 @@ async function fetchDetails(fullName: string, owner: string): Promise<RepoDetail
       const text = new TextDecoder().decode(bytes.slice(0, 20_000));
       excerpt = readmeExcerpt(text);
       readmeHits = textHits(text);
+      readmeText = text;
     } catch {
       excerpt = null;
     }
@@ -453,6 +465,7 @@ async function fetchDetails(fullName: string, owner: string): Promise<RepoDetail
     owner: user ? { type: user.type, since: user.created_at } : null,
     readmeHits,
     ...(redirectPage(pageText) ? { redirectPage: true } : {}),
+    ...(readmeDownload(readmeText, root) ? { readmeDownload: true } : {}),
   };
 }
 
@@ -530,6 +543,7 @@ export function flagsFor(
     fullName: repo.full_name ?? null,
     maliciousDeps,
     redirectPage: details?.redirectPage,
+    readmeDownload: details?.readmeDownload,
   });
 }
 

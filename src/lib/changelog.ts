@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("Download-button lures and Windows desktop apps"),
+    body: msg(
+      "The malware guard now catches a fake tool repo that holds only a README and a license while its README links straight to a program, script or archive to download, with no code in the repo. When the owner account is under 30 days old the repo is hidden; from an older account it stays listed and is marked for review, because real closed-source apps ship this way too. Fresh fast-rising repos get this check within hours, without waiting for someone to open their dossier. Separately, new repos tagged for Windows or desktop app toolkits (WPF, WinForms, WinUI, Avalonia) or simply desktop now land in Desktop Apps instead of Uncatalogued. Repos already in a sector stay where they are. No score or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("Daily discovery runs again"),
     body: msg(
       "The once-a-day search for newly created repositories already picking up stars had not finished since 28 Dec 2026, so no new repos came in that way. It now runs first in its hourly slot, and a run that stalls or gets no answer from GitHub is reported instead of failing quietly. Repos it missed are picked up on its next run if they still match. No number, score, label, flag or Call changes.",
