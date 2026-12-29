@@ -428,7 +428,7 @@ function Headline({
     <section
       role="status"
       className={cn(
-        "mt-8 max-w-3xl border-2 p-5",
+        "mt-8 border-2 p-5",
         behind
           ? "border-warn"
           : overall === "up"
