@@ -94,7 +94,7 @@ export function CommandPalette() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="overflow-hidden p-0">
+      <DialogContent className="overflow-hidden p-0 [&>button:last-child]:right-1 [&>button:last-child]:top-1">
         <DialogTitle className="sr-only">{tr("Search repositories")}</DialogTitle>
         <DialogDescription className="sr-only">
           {tr(

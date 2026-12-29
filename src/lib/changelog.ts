@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("Thin dark scrollbars and filled close buttons"),
+    body: msg(
+      "Every box that scrolls sideways or up and down now shows a thin grey scrollbar with no track, instead of the browser's wide light one. The close button on the search box, the phone menu, Help, the Screener filters and the radar's detail windows is now a small filled square that turns green on hover, so it is easier to see and to tap. The translation note's close button gets the same hover. Display only: no number, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("One open and close mark for fold-out rows"),
     body: msg(
       "Every row that folds open now uses the same mark: a small filled box on the right with a chevron that turns over when open. The two \"doesn't apply here\" groups on a dossier's People safety panel and the admin cluster list move from a left-side arrow or no mark to this one. The phone menu keeps its own lighter arrows. Display only: no number, score, label, flag or Call changes.",
