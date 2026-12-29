@@ -418,6 +418,9 @@ const SECTIONS: {
         "On a dossier, the description and the What it is summary translate by themselves when the page opens, if the browser reads them as another language and already has the language pack. Nothing is downloaded or sent for this; Hide translation puts it away. In other browsers, or when a pack would have to be downloaded first, they wait for the Translate button.",
       ),
       msg(
+        "When a description mixes another script, such as Chinese, Japanese, Korean or Russian, with an English sentence the author wrote, the dossier shows that English part on its own, word for word as the author typed it. It is not a translation and nothing is sent anywhere. Product names, version numbers and lists on their own do not count as English. While the site is in English, the description then does not translate itself; the Translate button still translates the whole text.",
+      ),
+      msg(
         "In every other browser, or for a language pair the browser cannot handle, the button shows a link to Google Translate instead. Opening that link sends the text to Google, under Google's own terms; nothing is sent unless you open it. Text over 1,500 characters is cut for the link.",
       ),
       msg(

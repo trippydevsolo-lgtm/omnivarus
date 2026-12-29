@@ -50,6 +50,7 @@ import { hashId } from "@/lib/fold";
 import { PeopleSafetyPanels } from "@/components/people-safety";
 import { basicChecks } from "@/lib/basic-checks";
 import { TranslateControl } from "@/components/translate-control";
+import { authorEnglish } from "@/lib/author-english";
 import { repoQuery, type RepoFull } from "@/lib/radar.queries";
 import {
   anomalies,
@@ -74,7 +75,7 @@ import {
 } from "@/lib/signals";
 import { SITE_ORIGIN } from "@/lib/feeds";
 
-import { msg, useT, useNum } from "@/i18n";
+import { msg, useI18n, useT, useNum } from "@/i18n";
 function Flag({ ok, label, value }: { ok: boolean; label: string; value: string }) {
   return (
     <li className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 p-3">
@@ -211,10 +212,14 @@ export function Dossier({
 }) {
   const num = useNum();
   const tr = useT();
+  const { locale } = useI18n();
   const adultOk = useAdultOk();
   useForwardOldAnchors(owner, name, tab);
   const { data } = useSuspenseQuery({ ...repoQuery(owner, name), initialData: initial });
   const repo = data ?? initial;
+  // English the author already wrote beside another script: shown as typed, and in English the
+  // page then skips the automatic machine translation (the button stays).
+  const ownEnglish = authorEnglish(repo.description);
   // "Now" is the last reading, so the page renders the same on the server and in the browser.
   const now = new Date(repo.fetched_at).getTime();
   // The real clock, read after hydration so the server and browser render the same first frame.
@@ -457,8 +462,25 @@ export function Dossier({
               {repo.description ?? tr("No description provided.")}
             </p>
           ) : null}
+          {tab === "signal" && ownEnglish ? (
+            <div
+              data-testid="author-english"
+              className="mt-2 max-w-3xl border-l-2 border-border pl-3"
+            >
+              <p className="label-mono text-muted-foreground">
+                {tr("The author's own English, as written")}
+              </p>
+              <p lang="en" dir="ltr" className="mt-1 break-words text-sm text-foreground">
+                {ownEnglish}
+              </p>
+            </div>
+          ) : null}
           {tab === "signal" && repo.description ? (
-            <TranslateControl text={repo.description} what={tr("the description")} auto />
+            <TranslateControl
+              text={repo.description}
+              what={tr("the description")}
+              auto={!(ownEnglish && locale === "en")}
+            />
           ) : null}
           {tab === "signal" ? (
             <p data-testid="dossier-summary" className="mt-3 max-w-3xl text-sm text-foreground/90">
