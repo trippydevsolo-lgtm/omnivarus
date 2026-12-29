@@ -18,6 +18,7 @@ import {
   getSignalCounts,
   getSectorHeat,
   getSectorIntel,
+  getSectorHistory,
   getVoteActivity,
 } from "./radar.functions";
 
@@ -166,6 +167,12 @@ export const sectorIntelQuery = queryOptions({
   queryKey: ["radar", "sector-intel"],
   queryFn: () => getSectorIntel(),
   staleTime: 120_000,
+});
+
+export const sectorHistoryQuery = queryOptions({
+  queryKey: ["radar", "sector-history"],
+  queryFn: () => getSectorHistory(),
+  staleTime: 600_000,
 });
 
 export const moversQuery = (o: {

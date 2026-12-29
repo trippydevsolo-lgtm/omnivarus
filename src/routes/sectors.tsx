@@ -17,8 +17,10 @@ import {
 import { SectorTreemap } from "@/components/sector-treemap";
 import { SectorIntelTable } from "@/components/sector-intel-table";
 import { msg, useT, useNum } from "@/i18n";
-import { sectorHeatQuery, sectorIntelQuery } from "@/lib/radar.queries";
+import { sectorHeatQuery, sectorHistoryQuery, sectorIntelQuery } from "@/lib/radar.queries";
 import { INTEL_FILTERS, INTEL_SORTS, MAX_COMPARE, WINDOWS } from "@/lib/sector-intel";
+import { HISTORY_METRICS } from "@/lib/sector-history";
+import { SectorHistoryChart } from "@/components/sector-history-chart";
 import type { SectorHeat } from "@/lib/sector-heat";
 import { SECTOR_NAMES } from "@/lib/sectors";
 import { cn } from "@/lib/utils";
@@ -48,6 +50,7 @@ const searchSchema = z.object({
   has: z.enum(INTEL_FILTERS).optional().catch(undefined),
   sel: selSchema,
   w: z.enum(WINDOWS).optional().catch(undefined),
+  hm: z.enum(HISTORY_METRICS).optional().catch(undefined),
 });
 
 export const Route = createFileRoute("/sectors")({
@@ -56,18 +59,29 @@ export const Route = createFileRoute("/sectors")({
   loader: async ({ context, deps }) => {
     // Heatmap and Table read the sector intelligence too: fetch it with the page, not after it,
     // and never let it fail the page (each view shows its own error).
-    const [heat, intel] = await Promise.all([
+    const [heat, intel, history] = await Promise.all([
       context.queryClient.ensureQueryData(sectorHeatQuery),
       deps.view === "chart"
         ? undefined
         : context.queryClient.ensureQueryData(sectorIntelQuery).catch(() => undefined),
+      deps.view === "chart"
+        ? context.queryClient.ensureQueryData(sectorHistoryQuery).catch(() => undefined)
+        : undefined,
     ]);
-    return { heat, intel };
+    return { heat, intel, history };
   },
   head: ({ match }) => {
     const s = match.search as z.infer<typeof searchSchema>;
     const variant =
-      !!s.view || !!s.sort || !!s.asc || !!s.metric || !!s.q || !!s.has || !!s.sel || !!s.w;
+      !!s.view ||
+      !!s.sort ||
+      !!s.asc ||
+      !!s.metric ||
+      !!s.q ||
+      !!s.has ||
+      !!s.sel ||
+      !!s.w ||
+      !!s.hm;
     const title = "Sectors: where open source is moving — Omnivarus";
     return {
       meta: [
@@ -173,7 +187,10 @@ function SectorsPage() {
       ) : view === "table" ? (
         <IntelTableView search={search} />
       ) : view === "chart" ? (
-        <SectorChart heat={heat} metric={search.metric ?? "median"} />
+        <>
+          <HistoryView search={search} />
+          <SectorChart heat={heat} metric={search.metric ?? "median"} />
+        </>
       ) : (
         <HeatmapView search={search} />
       )}
@@ -189,17 +206,52 @@ function SectorsPage() {
   );
 }
 
+function HistoryView({ search }: { search: z.infer<typeof searchSchema> }) {
+  const tr = useT();
+  const history = Route.useLoaderData().history;
+  const q = useQuery({ ...sectorHistoryQuery, ...(history ? { initialData: history } : {}) });
+  if (q.isPending)
+    return (
+      <StateBox kind="loading" className="mt-8">
+        {tr("Reading sector history…")}
+      </StateBox>
+    );
+  if (q.isError)
+    return (
+      <StateBox kind="error" className="mt-8" onRetry={() => void q.refetch()}>
+        {tr("Sector history could not load.")}
+      </StateBox>
+    );
+  if (q.data.rows.length === 0)
+    return (
+      <StateBox kind="warming" className="mt-8">
+        {tr(
+          "Sector history is being filled in from stored star readings, one day every ten minutes. Check back shortly.",
+        )}
+      </StateBox>
+    );
+  return (
+    <SectorHistoryChart
+      rows={q.data.rows}
+      metric={search.hm ?? "gained"}
+      selected={search.sel ?? []}
+    />
+  );
+}
+
 function SectorChart({ heat, metric }: { heat: SectorHeat[]; metric: SectorMetric }) {
   const tr = useT();
+  const cur = Route.useSearch();
   return (
-    <div className="mt-8">
-      <nav aria-label={tr("Chart reading")}>
+    <div className="mt-10">
+      <h2 className="font-sans text-base font-bold uppercase">{tr("Today, by sector")}</h2>
+      <nav aria-label={tr("Chart reading")} className="mt-3">
         <ul className="flex flex-wrap gap-1.5">
           {SECTOR_METRICS.map((m) => (
             <li key={m}>
               <Link
                 to="/sectors"
-                search={{ view: "chart", metric: m === "median" ? undefined : m }}
+                search={{ ...cur, view: "chart", metric: m === "median" ? undefined : m }}
                 replace
                 resetScroll={false}
                 aria-current={metric === m ? "true" : undefined}

@@ -47,7 +47,16 @@ import {
 } from "./lure-precheck";
 import { flagKey, saveFlags } from "./radar.server";
 import { READING_PARTS_COUNT } from "./job-constants";
-import { budgeted, deferEnrich, readingsCap, staleFirst, stepsFor, unfinished } from "./job-plan";
+import {
+  budgeted,
+  deferEnrich,
+  HISTORY_DEADLINE_MS,
+  HISTORY_START_BY_MS,
+  readingsCap,
+  staleFirst,
+  stepsFor,
+  unfinished,
+} from "./job-plan";
 
 const TICK_URL = "https://omnivarus.dev/api/public/jobs/tick";
 
@@ -1251,6 +1260,7 @@ export async function runJob(job: string, part: number) {
   const result: {
     readings?: number;
     qday?: unknown;
+    history?: unknown;
     discovered?: number;
     sweep?: unknown;
     enriched?: number;
@@ -1276,6 +1286,14 @@ export async function runJob(job: string, part: number) {
         const startedMs = Date.now();
         result.qday = await runQday();
         await finished("qday", startedMs);
+      } else if (step === "history") {
+        // A slow scan leaves no room: the missing day waits for the next tick, ten minutes on.
+        if (Date.now() - tickStartedMs > HISTORY_START_BY_MS)
+          result.history = { status: "skipped" };
+        else {
+          const { recordSectorDay } = await import("./sector-history.server");
+          result.history = await recordSectorDay(tickStartedMs + HISTORY_DEADLINE_MS);
+        }
       } else if (step === "discovery") {
         const discovered = await discover();
         result.discovered = discovered ?? 0;

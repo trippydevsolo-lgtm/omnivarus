@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-29",
+    title: msg("Sector history on the Chart"),
+    body: msg(
+      "The Sectors Chart now shows each sector over time: stars gained per day, median daily growth, median momentum and the share of repos climbing or breaking out, for up to 4 sectors side by side, with every day also as numbers. Star history goes back to 15 Dec 2026 and is measured from stored star readings, grouped by the sector each repo is in today. Momentum and signals were never saved before, so their history starts from the first day recorded at its close and is never made up. A new day is added each night after midnight UTC. No score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-29",
     title: msg("Sorts that can't change the order are switched off"),
     body: msg(
       "Some sort options gave the same order as another, because there was nothing yet to sort on. On the Screener, Most watched, Most boosted, Most used in prod and Best docs now show No watches yet or No votes yet and can't be picked until a shown repo has a watch or a vote, and they run highest first only. On Results, the sorts wait for 2 graded Calls (2 day-30 grades for the 30-day gain). They switch on by themselves when the data is there. Ties on any Screener sort are broken by momentum, then stars. No score, label, flag or Call changes.",

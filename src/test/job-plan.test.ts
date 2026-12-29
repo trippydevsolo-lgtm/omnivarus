@@ -54,6 +54,9 @@ describe("hourly job steps run in separate ticks", () => {
     expect(stepsFor("readings", 0)).toEqual(["readings"]);
     expect(stepsFor("readings", 5)).toEqual(["readings"]);
   });
+  it("records sector history after the Q-Day scan, never before it", () => {
+    expect(stepsFor("qday", 0)).toEqual(["qday", "history"]);
+  });
   it("runs every step somewhere in the hour", () => {
     const all = new Set(
       [
@@ -71,6 +74,7 @@ describe("hourly job steps run in separate ticks", () => {
       "enrich",
       "qday",
       "ledger",
+      "history",
     ])
       expect(all.has(s as never)).toBe(true);
   });
