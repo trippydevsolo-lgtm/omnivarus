@@ -1,6 +1,7 @@
 // The tab strip shared by pages split into sub-pages (Called it, Docs, the dossier, Builders,
 // Changelog, Roadmap, Community). Each tab is its own address, so each part gets the whole
 // screen, a shared link opens the same part, and Back works between them.
+import { revealTab, STRIP_SNAP } from "@/lib/tab-strip";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, type ReactNode } from "react";
 
@@ -39,8 +40,7 @@ export function PageTabs({
     // Select by our own marker: the router also marks parent links as active.
     const on = ul?.querySelector<HTMLElement>("[data-open-tab]");
     if (!ul || !on) return;
-    const left = on.offsetLeft - (ul.clientWidth - on.offsetWidth) / 2;
-    ul.scrollLeft = Math.max(0, left);
+    revealTab(ul, on);
   }, [current]);
   const edges = useScrollEdges(strip, current);
   const fade = fadeClass(edges);
@@ -55,10 +55,14 @@ export function PageTabs({
       <div className="relative">
         <ul
           ref={strip}
-          className={cn("relative flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]", fade)}
+          className={cn(
+            "relative flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]",
+            STRIP_SNAP,
+            fade,
+          )}
         >
           {tabs.map((t) => (
-            <li key={t.id} className="shrink-0">
+            <li key={t.id} className="shrink-0 snap-start">
               <Link
                 to={t.to as never}
                 params={t.params as never}
@@ -95,7 +99,7 @@ export function EdgeArrows({ edges }: { edges: { start: boolean; end: boolean } 
         <span
           aria-hidden="true"
           data-testid="tabs-less"
-          className="pointer-events-none absolute inset-y-0 left-0 flex items-center bg-background px-1.5 font-mono text-lg text-signal"
+          className="pointer-events-none absolute inset-y-0 left-0 flex w-7 items-center justify-center bg-background font-mono text-lg text-signal"
         >
           ‹
         </span>
@@ -104,7 +108,7 @@ export function EdgeArrows({ edges }: { edges: { start: boolean; end: boolean } 
         <span
           aria-hidden="true"
           data-testid="tabs-more"
-          className="pointer-events-none absolute inset-y-0 right-0 flex items-center bg-background px-1.5 font-mono text-lg text-signal"
+          className="pointer-events-none absolute inset-y-0 right-0 flex w-7 items-center justify-center bg-background font-mono text-lg text-signal"
         >
           ›
         </span>
