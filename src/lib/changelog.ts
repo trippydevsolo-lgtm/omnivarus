@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("Builder profiles show stars gained per day"),
+    body: msg(
+      "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("Builder profiles show which Calls landed"),
     body: msg(
       "Builder profiles used to show only a Call hit rate. Now a Calls on their repos list shows each Call on the builder's tracked repos with its number, date and latest grade, or before grading whether it is above or behind its target, and links to its receipt. A repo gone at its grade mark now counts as a miss in a builder's hit rate, the same as on Results. Display only: no database, score, grade, label, flag or Call changes.",

@@ -4166,5 +4166,14 @@
   "Calls on their repos": "このビルダーのリポジトリへの Call",
   "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "Omnivarus がこのビルダーの追跡中リポジトリに出したすべての Call（新しい順）。開くとレシートが見られます。",
   "7-day grade due {date}": "7日判定は {date}",
-  "30-day grade due {date}": "30日判定は {date}"
+  "30-day grade due {date}": "30日判定は {date}",
+  "Last 7 days across this builder's tracked repos, from each repo's last saved reading of the day against the day before. Today runs to the latest reading.": "このビルダーの追跡中リポジトリの直近7日間。各リポジトリのその日最後に保存された記録を前日と比べています。今日は最新の記録までです。",
+  "Stars gained over 7 days. Repos counted: {n}": "7日間で獲得したスター。集計したリポジトリ: {n}",
+  "Stars gained on the {d} of 7 days with readings. Repos counted: {n}": "記録のある7日中{d}日に獲得したスター。集計したリポジトリ: {n}",
+  "Today": "今日",
+  "{day}: no reading": "{day}: 記録なし",
+  "{day}, stars gained: {n}": "{day}、獲得スター: {n}",
+  "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "セクターのグラフと同じ方法で数えています。破線の日は比較できる記録がありませんでした。リポジトリは記録の2日目から数えるため、新しく追跡を始めたリポジトリの既存のスターが増加として表示されることはなく、減ったスターが増加を打ち消すこともありません。このページの他の7日間の数値は、現在とおよそ7日前の1回の記録を比べているため、少し異なる場合があります。",
+  "Builder profiles show stars gained per day": "ビルダーのプロフィールに1日ごとの獲得スターを表示",
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "ビルダーのプロフィールに、追跡中のリポジトリが直近7日間の各日に獲得したスターを表示するようになりました。保存された記録をもとに、セクターのグラフと同じ方法で数えています。リポジトリは記録の2日目から数えるため、新しく追跡を始めたリポジトリの既存のスターが増加として表示されることはありません。記録のある日が3日以上になるまでパネルは表示されません。表示のみ: データベース、スコア、ラベル、フラグ、Call の変更はありません。"
 }

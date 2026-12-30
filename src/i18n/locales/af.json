@@ -4166,5 +4166,14 @@
   "Calls on their repos": "Calls op hul repos",
   "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "Elke Call wat Omnivarus op hierdie bouer se gevolgde repos gemaak het, nuutste eerste. Maak een oop vir sy kwitansie.",
   "7-day grade due {date}": "7-dag-gradering op {date}",
-  "30-day grade due {date}": "30-dag-gradering op {date}"
+  "30-day grade due {date}": "30-dag-gradering op {date}",
+  "Last 7 days across this builder's tracked repos, from each repo's last saved reading of the day against the day before. Today runs to the latest reading.": "Laaste 7 dae oor hierdie bouer se gevolgde repos, uit elke repo se laaste gestoorde lesing van die dag teenoor die dag tevore. Vandag loop tot by die jongste lesing.",
+  "Stars gained over 7 days. Repos counted: {n}": "Sterre bygekry oor 7 dae. Repos getel: {n}",
+  "Stars gained on the {d} of 7 days with readings. Repos counted: {n}": "Sterre bygekry op die {d} van 7 dae met lesings. Repos getel: {n}",
+  "Today": "Vandag",
+  "{day}: no reading": "{day}: geen lesing nie",
+  "{day}, stars gained: {n}": "{day}, sterre bygekry: {n}",
+  "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "Op dieselfde manier getel as die sektorgrafieke. 'n Gestippelde dag het geen lesings gehad om te vergelyk nie. 'n Repo tel vanaf sy tweede dag met lesings, so nuut gevolgde repos wys nooit hul bestaande sterre as 'n wins nie, en verlore sterre kanselleer nie winste nie. Dit kan effens verskil van 7-dag-syfers elders op hierdie bladsy, wat nou vergelyk met een lesing van omtrent 7 dae gelede.",
+  "Builder profiles show stars gained per day": "Bouerprofiele wys sterre bygekry per dag",
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "Bouerprofiele wys nou die sterre wat 'n bouer se gevolgde repos op elk van die laaste 7 dae bygekry het, uit gestoorde lesings, op dieselfde manier getel as die sektorgrafieke. 'n Repo tel vanaf sy tweede dag met lesings, so nuut gevolgde repos wys nooit hul bestaande sterre as 'n wins nie. Die paneel bly versteek totdat ten minste 3 dae lesings het. Net vertoning: geen databasis-, telling-, etiket-, vlag- of Call-veranderinge nie."
 }

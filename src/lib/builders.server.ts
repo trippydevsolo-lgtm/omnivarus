@@ -9,6 +9,7 @@ import {
   type FollowTotal,
 } from "./builders";
 import { builderCalls, type BuilderCallInput } from "./builder-calls";
+import { builderGrowth, growthFromDay, type StarReading } from "./builder-growth";
 import { loadAuthor } from "./radar.server";
 
 const admin = async () => (await import("@/integrations/supabase/client.server")).supabaseAdmin;
@@ -44,7 +45,11 @@ export async function loadBuilder(login: string) {
     calls: [],
   };
   if (!author && p.contributes.length === 0) return null;
-  const calls = await loadBuilderCalls(author?.repos ?? []);
+  const now = Date.now();
+  const [calls, readings] = await Promise.all([
+    loadBuilderCalls(author?.repos ?? []),
+    loadBuilderReadings(author?.repos ?? [], now),
+  ]);
   return {
     owner: author?.owner ?? login,
     avatar_url: author?.avatar_url ?? `https://github.com/${login}.png?v=4`,
@@ -67,7 +72,44 @@ export async function loadBuilder(login: string) {
         )
       : hitRate(p.calls),
     calls: calls?.list ?? [],
+    // Null when the readings could not be read: the profile then leaves the daily growth out.
+    growth: readings ? builderGrowth(readings, now) : null,
   };
+}
+
+/** Most repos whose readings a profile reads; the largest builder tracks 17 today. */
+const GROWTH_MAX_REPOS = 40;
+const READINGS_PAGE = 1000;
+const READINGS_MAX_PAGES = 8;
+
+/** Saved star readings of the builder's tracked repos since the day before the first bar. Null when a read fails. */
+async function loadBuilderReadings(
+  repos: { id: number }[],
+  now: number,
+): Promise<StarReading[] | null> {
+  if (repos.length === 0) return [];
+  const db = await admin();
+  const ids = repos.slice(0, GROWTH_MAX_REPOS).map((r) => r.id);
+  const from = `${growthFromDay(now)}T00:00:00Z`;
+  const out: StarReading[] = [];
+  for (let page = 0; page < READINGS_MAX_PAGES; page++) {
+    const { data, error } = await db
+      .from("repo_snapshots")
+      .select("repo_id, taken_at, stars")
+      .in("repo_id", ids)
+      .gte("taken_at", from)
+      .order("repo_id", { ascending: true })
+      .order("taken_at", { ascending: true })
+      .range(page * READINGS_PAGE, page * READINGS_PAGE + READINGS_PAGE - 1);
+    if (error) {
+      console.error("Builder readings failed", error.message);
+      return null;
+    }
+    out.push(...((data ?? []) as StarReading[]));
+    if (!data || data.length < READINGS_PAGE) return out;
+  }
+  // Too many readings to read in full: a partial week would undercount, so show none.
+  return null;
 }
 
 /** Calls on the builder's tracked repos, numbered the same way as /calls/<n>. Null when a read fails. */

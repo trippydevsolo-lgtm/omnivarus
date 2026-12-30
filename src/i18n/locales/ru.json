@@ -4166,5 +4166,14 @@
   "Calls on their repos": "Calls по их репозиториям",
   "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "Все Calls, которые Omnivarus сделал по отслеживаемым репозиториям этого билдера, сначала новые. Откройте любой, чтобы увидеть квитанцию.",
   "7-day grade due {date}": "Оценка за 7 дней: {date}",
-  "30-day grade due {date}": "Оценка за 30 дней: {date}"
+  "30-day grade due {date}": "Оценка за 30 дней: {date}",
+  "Last 7 days across this builder's tracked repos, from each repo's last saved reading of the day against the day before. Today runs to the latest reading.": "Последние 7 дней по отслеживаемым репозиториям этого автора: последнее сохранённое измерение каждого репозитория за день против предыдущего дня. Сегодняшний день — до последнего измерения.",
+  "Stars gained over 7 days. Repos counted: {n}": "Звёзды за 7 дней. Учтено репозиториев: {n}",
+  "Stars gained on the {d} of 7 days with readings. Repos counted: {n}": "Звёзды за дни с измерениями ({d} из 7). Учтено репозиториев: {n}",
+  "Today": "Сегодня",
+  "{day}: no reading": "{day}: нет измерения",
+  "{day}, stars gained: {n}": "{day}, получено звёзд: {n}",
+  "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "Считается так же, как на графиках секторов. У дня с пунктиром не было измерений для сравнения. Репозиторий учитывается со второго дня измерений, поэтому уже имеющиеся звёзды новых отслеживаемых репозиториев никогда не показываются как прирост, а потерянные звёзды не отменяют прирост. Число может немного отличаться от 7-дневных показателей в других местах страницы: они сравнивают текущее значение с одним измерением примерно 7 дней назад.",
+  "Builder profiles show stars gained per day": "Профили авторов показывают звёзды за каждый день",
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "Профили авторов теперь показывают, сколько звёзд получили их отслеживаемые репозитории в каждый из последних 7 дней, по сохранённым измерениям и тем же способом, что и графики секторов. Репозиторий учитывается со второго дня измерений, поэтому уже имеющиеся звёзды новых отслеживаемых репозиториев никогда не показываются как прирост. Блок скрыт, пока измерения не наберутся хотя бы за 3 дня. Только отображение: без изменений базы данных, оценок, меток, флагов или Calls."
 }

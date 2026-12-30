@@ -4166,5 +4166,14 @@
   "Calls on their repos": "उनके रिपो पर Calls",
   "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "इस बिल्डर के ट्रैक किए गए रिपो पर Omnivarus का हर Call, नया पहले। रसीद देखने के लिए कोई एक खोलें।",
   "7-day grade due {date}": "7-दिन का ग्रेड {date} को",
-  "30-day grade due {date}": "30-दिन का ग्रेड {date} को"
+  "30-day grade due {date}": "30-दिन का ग्रेड {date} को",
+  "Last 7 days across this builder's tracked repos, from each repo's last saved reading of the day against the day before. Today runs to the latest reading.": "इस बिल्डर की ट्रैक की गई रिपॉज़िटरी में पिछले 7 दिन, हर रिपॉज़िटरी की दिन की आख़िरी सहेजी गई रीडिंग की तुलना पिछले दिन से। आज का दिन नवीनतम रीडिंग तक है।",
+  "Stars gained over 7 days. Repos counted: {n}": "7 दिनों में मिले स्टार। गिनी गई रिपॉज़िटरी: {n}",
+  "Stars gained on the {d} of 7 days with readings. Repos counted: {n}": "रीडिंग वाले 7 में से {d} दिनों में मिले स्टार। गिनी गई रिपॉज़िटरी: {n}",
+  "Today": "आज",
+  "{day}: no reading": "{day}: कोई रीडिंग नहीं",
+  "{day}, stars gained: {n}": "{day}, मिले स्टार: {n}",
+  "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "सेक्टर चार्ट की तरह ही गिना गया। धराशायी रेखा वाले दिन तुलना के लिए कोई रीडिंग नहीं थी। कोई रिपॉज़िटरी अपनी रीडिंग के दूसरे दिन से गिनी जाती है, इसलिए नई ट्रैक की गई रिपॉज़िटरी के मौजूदा स्टार कभी बढ़त के रूप में नहीं दिखते, और खोए स्टार बढ़त को रद्द नहीं करते। यह इस पेज पर कहीं और दिए 7-दिन के आँकड़ों से थोड़ा अलग हो सकता है, जो अभी की तुलना लगभग 7 दिन पहले की एक रीडिंग से करते हैं।",
+  "Builder profiles show stars gained per day": "बिल्डर प्रोफ़ाइल अब प्रति दिन मिले स्टार दिखाती हैं",
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "बिल्डर प्रोफ़ाइल अब दिखाती हैं कि बिल्डर की ट्रैक की गई रिपॉज़िटरी को पिछले 7 दिनों में हर दिन कितने स्टार मिले, सहेजी गई रीडिंग से और सेक्टर चार्ट की तरह ही गिने गए। कोई रिपॉज़िटरी अपनी रीडिंग के दूसरे दिन से गिनी जाती है, इसलिए नई ट्रैक की गई रिपॉज़िटरी के मौजूदा स्टार कभी बढ़त के रूप में नहीं दिखते। जब तक कम से कम 3 दिनों की रीडिंग न हो, पैनल छिपा रहता है। केवल प्रदर्शन: डेटाबेस, स्कोर, लेबल, फ़्लैग या Call में कोई बदलाव नहीं।"
 }
