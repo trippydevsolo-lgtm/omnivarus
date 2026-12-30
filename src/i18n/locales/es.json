@@ -4192,5 +4192,16 @@
   "Builder profiles show upkeep": "Los perfiles de builders muestran el mantenimiento",
   "Builder profiles now have an Upkeep panel: how many tracked repos had code pushed in the last 30 and 90 days, how many are archived, and when each one was last pushed, as GitHub reported it at our latest reading. A push to any branch counts, bots included, so it shows a repo is not abandoned rather than that it is well maintained. Display only: no database, score, label, flag or Call changes.": "Los perfiles de builders tienen ahora un panel de Mantenimiento: cuántos repos seguidos recibieron código en los últimos 30 y 90 días, cuántos están archivados y cuándo recibió cada uno su último push, según GitHub en nuestra última lectura. Cuenta un push a cualquier rama, bots incluidos, así que muestra que un repo no está abandonado, no que esté bien mantenido. Solo visualización: sin cambios en la base de datos, puntuaciones, etiquetas, marcas ni Calls.",
   "{n} more repos, pushed longer ago, are in Repositories on the radar.": "Otros {n} repos, con un push más antiguo, están en Repositorios en el radar.",
-  "1 more repo, pushed longer ago, is in Repositories on the radar.": "Otro repo, con un push más antiguo, está en Repositorios en el radar."
+  "1 more repo, pushed longer ago, is in Repositories on the radar.": "Otro repo, con un push más antiguo, está en Repositorios en el radar.",
+  "Started": "Iniciado",
+  "Joined": "Se unió",
+  "Seen in the last 30 days": "Vistos en los últimos 30 días",
+  "Recent moves": "Movimientos recientes",
+  "A move is a builder with 1,000 or more followers starting a repo under 30 days old, or making their first commits to an older repo within 14 days. Omnivarus reads a few repos' commits every hour, so the date is when we first saw the move, which can be days after it happened.": "Un movimiento es cuando un builder con 1000 o más seguidores inicia un repo de menos de 30 días, o hace sus primeros commits en un repo más antiguo en un plazo de 14 días. Omnivarus lee los commits de unos pocos repos cada hora, así que la fecha es cuando vimos el movimiento por primera vez, que puede ser días después de que ocurriera.",
+  "Seen {seen} · first commit {first}": "Visto {seen} · primer commit {first}",
+  "Seen {seen}": "Visto {seen}",
+  "1 older move not listed.": "1 movimiento más antiguo no listado.",
+  "{n} older moves not listed.": "{n} movimientos más antiguos no listados.",
+  "Builder profiles show recent moves": "Los perfiles de builders muestran movimientos recientes",
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "Los perfiles de builders tienen ahora un panel de Movimientos recientes: cada vez que Omnivarus vio al builder iniciar un repo nuevo o hacer sus primeros commits en uno existente, con la fecha en que lo vimos por primera vez. Los movimientos solo se registran para builders con 1000 o más seguidores, y la fecha puede ir días por detrás del movimiento real, porque cada hora se leen los commits de unos pocos repos. Solo visualización: sin cambios en base de datos, puntuaciones, etiquetas, marcas ni Calls."
 }

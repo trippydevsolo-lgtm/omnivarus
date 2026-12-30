@@ -1,5 +1,6 @@
 // Server-only: reads for builder profiles, rising builders, builder moves and the builder graph.
 // `repo_builders` is not readable from the browser, so these go through the admin client and return plain rows.
+import { builderMoves, type MoveRowIn } from "@/lib/builder-moves";
 import { builderUpkeep } from "@/lib/builder-upkeep";
 import {
   graphPositions,
@@ -47,9 +48,10 @@ export async function loadBuilder(login: string) {
   };
   if (!author && p.contributes.length === 0) return null;
   const now = Date.now();
-  const [calls, readings] = await Promise.all([
+  const [calls, readings, moves] = await Promise.all([
     loadBuilderCalls(author?.repos ?? []),
     loadBuilderReadings(author?.repos ?? [], now),
+    loadBuilderMoves(login),
   ]);
   return {
     owner: author?.owner ?? login,
@@ -76,7 +78,55 @@ export async function loadBuilder(login: string) {
     // Null when the readings could not be read: the profile then leaves the daily growth out.
     growth: readings ? builderGrowth(readings, now) : null,
     upkeep: builderUpkeep(author?.repos ?? [], now),
+    // Null when none are recorded or the read fails: the profile then leaves Recent moves out.
+    moves: moves ? builderMoves(moves, now) : null,
   };
+}
+
+/** Most moves one profile reads; the busiest account has about 20 today. */
+const MOVES_MAX = 60;
+
+/** This builder's recorded moves on listed repos (no flagged or adult-content repos). Null when the read fails. */
+async function loadBuilderMoves(login: string): Promise<MoveRowIn[] | null> {
+  const db = await admin();
+  // LOGIN_RE allows no wildcard characters, so ilike is a case-insensitive exact match.
+  const { data, error } = await db
+    .from("repo_builders")
+    .select(
+      "move, moved_at, first_commit_at, repos(full_name, owner, name, sector, flagged, description, topics)",
+    )
+    .ilike("login", login)
+    .not("move", "is", null)
+    .not("moved_at", "is", null)
+    .order("moved_at", { ascending: false })
+    .limit(MOVES_MAX);
+  if (error) {
+    console.error("Builder moves failed", error.message);
+    return null;
+  }
+  type Row = {
+    move: "started" | "joined";
+    moved_at: string;
+    first_commit_at: string | null;
+    repos: (Omit<RepoRef, "stars"> & HiddenFields) | null;
+  };
+  return ((data ?? []) as unknown as Row[]).flatMap((r) =>
+    r.repos && isListedRepo(r.repos)
+      ? [
+          {
+            move: r.move,
+            moved_at: r.moved_at,
+            first_commit_at: r.first_commit_at,
+            repo: {
+              full_name: r.repos.full_name,
+              owner: r.repos.owner,
+              name: r.repos.name,
+              sector: r.repos.sector,
+            },
+          },
+        ]
+      : [],
+  );
 }
 
 /** Most repos whose readings a profile reads; the largest builder tracks 17 today. */

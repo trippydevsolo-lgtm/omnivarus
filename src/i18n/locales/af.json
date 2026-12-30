@@ -4192,5 +4192,16 @@
   "Builder profiles show upkeep": "Bouerprofiele wys onderhoud",
   "Builder profiles now have an Upkeep panel: how many tracked repos had code pushed in the last 30 and 90 days, how many are archived, and when each one was last pushed, as GitHub reported it at our latest reading. A push to any branch counts, bots included, so it shows a repo is not abandoned rather than that it is well maintained. Display only: no database, score, label, flag or Call changes.": "Bouerprofiele het nou 'n Onderhoud-paneel: hoeveel gevolgde repos in die afgelope 30 en 90 dae kode gepush het, hoeveel geargiveer is, en wanneer elkeen laas gepush is, soos GitHub dit by ons jongste lesing gerapporteer het. 'n Push na enige tak tel, bots ingesluit, so dit wys dat 'n repo nie verlaat is nie eerder as dat dit goed onderhou word. Slegs vertoning: geen veranderinge aan databasis, tellings, etikette, vlae of Calls nie.",
   "{n} more repos, pushed longer ago, are in Repositories on the radar.": "Nog {n} repos, langer gelede gepush, is in Repo's op die radar.",
-  "1 more repo, pushed longer ago, is in Repositories on the radar.": "Nog 1 repo, langer gelede gepush, is in Repo's op die radar."
+  "1 more repo, pushed longer ago, is in Repositories on the radar.": "Nog 1 repo, langer gelede gepush, is in Repo's op die radar.",
+  "Started": "Begin",
+  "Joined": "Aangesluit",
+  "Seen in the last 30 days": "Gesien in die afgelope 30 dae",
+  "Recent moves": "Onlangse skuiwe",
+  "A move is a builder with 1,000 or more followers starting a repo under 30 days old, or making their first commits to an older repo within 14 days. Omnivarus reads a few repos' commits every hour, so the date is when we first saw the move, which can be days after it happened.": "'n Skuif is wanneer 'n bouer met 1 000 of meer volgers 'n repo begin wat jonger as 30 dae is, of binne 14 dae hul eerste commits na 'n ouer repo maak. Omnivarus lees elke uur 'n paar repos se commits, dus is die datum wanneer ons die skuif eerste gesien het, wat dae ná die tyd kan wees.",
+  "Seen {seen} · first commit {first}": "Gesien {seen} · eerste commit {first}",
+  "Seen {seen}": "Gesien {seen}",
+  "1 older move not listed.": "1 ouer skuif word nie gewys nie.",
+  "{n} older moves not listed.": "{n} ouer skuiwe word nie gewys nie.",
+  "Builder profiles show recent moves": "Bouerprofiele wys onlangse skuiwe",
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "Bouerprofiele het nou 'n paneel Onlangse skuiwe: elke keer wat Omnivarus gesien het dat die bouer 'n nuwe repo begin of hul eerste commits na 'n bestaande een maak, met die datum waarop ons dit eerste gesien het. Skuiwe word net aangeteken vir bouers met 1 000 of meer volgers, en die datum kan dae ná die werklike skuif wees, want elke uur word 'n paar repos se commits gelees. Slegs vertoning: geen databasis-, telling-, etiket-, vlag- of Call-veranderinge nie."
 }

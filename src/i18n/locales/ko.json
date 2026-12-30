@@ -4192,5 +4192,16 @@
   "Builder profiles show upkeep": "빌더 프로필에 유지 관리 표시",
   "Builder profiles now have an Upkeep panel: how many tracked repos had code pushed in the last 30 and 90 days, how many are archived, and when each one was last pushed, as GitHub reported it at our latest reading. A push to any branch counts, bots included, so it shows a repo is not abandoned rather than that it is well maintained. Display only: no database, score, label, flag or Call changes.": "빌더 프로필에 유지 관리 패널이 생겼습니다. 최근 30일과 90일 동안 코드가 푸시된 추적 저장소 수, 보관된 저장소 수, 각 저장소의 마지막 푸시 시점을 최근 읽기에서 GitHub가 알려 준 대로 보여 줍니다. 모든 브랜치로의 푸시와 봇의 푸시도 포함하므로 잘 관리된다는 뜻이 아니라 방치되지 않았다는 뜻입니다. 표시 전용: 데이터베이스, 점수, 라벨, 플래그, Calls 변경 없음.",
   "{n} more repos, pushed longer ago, are in Repositories on the radar.": "더 오래전에 푸시된 저장소 {n}개는 레이더에 등록된 저장소에 있습니다.",
-  "1 more repo, pushed longer ago, is in Repositories on the radar.": "더 오래전에 푸시된 저장소 1개는 레이더에 등록된 저장소에 있습니다."
+  "1 more repo, pushed longer ago, is in Repositories on the radar.": "더 오래전에 푸시된 저장소 1개는 레이더에 등록된 저장소에 있습니다.",
+  "Started": "시작",
+  "Joined": "합류",
+  "Seen in the last 30 days": "최근 30일 내 확인",
+  "Recent moves": "최근 움직임",
+  "A move is a builder with 1,000 or more followers starting a repo under 30 days old, or making their first commits to an older repo within 14 days. Omnivarus reads a few repos' commits every hour, so the date is when we first saw the move, which can be days after it happened.": "움직임은 팔로워 1,000명 이상인 빌더가 생성 30일 미만의 저장소를 시작하거나, 오래된 저장소에 14일 이내에 첫 커밋을 하는 것입니다. Omnivarus는 매시간 몇몇 저장소의 커밋을 읽으므로, 날짜는 저희가 그 움직임을 처음 본 날이며 실제보다 며칠 늦을 수 있습니다.",
+  "Seen {seen} · first commit {first}": "확인 {seen} · 첫 커밋 {first}",
+  "Seen {seen}": "확인 {seen}",
+  "1 older move not listed.": "오래된 움직임 1개는 표시하지 않았습니다.",
+  "{n} older moves not listed.": "오래된 움직임 {n}개는 표시하지 않았습니다.",
+  "Builder profiles show recent moves": "빌더 프로필에 최근 움직임 표시",
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "빌더 프로필에 최근 움직임 패널이 생겼습니다. Omnivarus가 빌더가 새 저장소를 시작하거나 기존 저장소에 첫 커밋을 하는 것을 볼 때마다, 처음 본 날짜와 함께 보여 줍니다. 움직임은 팔로워 1,000명 이상인 빌더에게만 기록되며, 매시간 몇몇 저장소의 커밋만 읽기 때문에 날짜가 실제보다 며칠 늦을 수 있습니다. 표시 전용: 데이터베이스, 점수, 라벨, 플래그, Call 변경 없음."
 }

@@ -4192,5 +4192,16 @@
   "Builder profiles show upkeep": "构建者主页显示维护情况",
   "Builder profiles now have an Upkeep panel: how many tracked repos had code pushed in the last 30 and 90 days, how many are archived, and when each one was last pushed, as GitHub reported it at our latest reading. A push to any branch counts, bots included, so it shows a repo is not abandoned rather than that it is well maintained. Display only: no database, score, label, flag or Call changes.": "构建者主页新增维护情况面板：过去 30 天和 90 天内有代码推送的追踪仓库数量、已归档的数量，以及每个仓库最后一次推送的时间，以 GitHub 在我们最近一次读取时报告的为准。推送到任何分支都算，包括机器人，因此它说明仓库没有被弃置，而不是维护良好。仅显示：不更改数据库、分数、标签、标记或 Calls。",
   "{n} more repos, pushed longer ago, are in Repositories on the radar.": "另有 {n} 个推送更早的仓库在“雷达上的仓库”中。",
-  "1 more repo, pushed longer ago, is in Repositories on the radar.": "另有 1 个推送更早的仓库在“雷达上的仓库”中。"
+  "1 more repo, pushed longer ago, is in Repositories on the radar.": "另有 1 个推送更早的仓库在“雷达上的仓库”中。",
+  "Started": "新建",
+  "Joined": "加入",
+  "Seen in the last 30 days": "近 30 天发现",
+  "Recent moves": "近期动向",
+  "A move is a builder with 1,000 or more followers starting a repo under 30 days old, or making their first commits to an older repo within 14 days. Omnivarus reads a few repos' commits every hour, so the date is when we first saw the move, which can be days after it happened.": "动向指拥有 1,000 名以上关注者的开发者新建一个不满 30 天的仓库，或在 14 天内首次向较早的仓库提交代码。Omnivarus 每小时读取少量仓库的提交，因此日期是我们首次发现该动向的时间，可能比实际晚几天。",
+  "Seen {seen} · first commit {first}": "发现于 {seen} · 首次提交 {first}",
+  "Seen {seen}": "发现于 {seen}",
+  "1 older move not listed.": "另有 1 条较早动向未列出。",
+  "{n} older moves not listed.": "另有 {n} 条较早动向未列出。",
+  "Builder profiles show recent moves": "开发者主页显示近期动向",
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "开发者主页新增“近期动向”面板：每当 Omnivarus 发现该开发者新建仓库或首次向已有仓库提交代码时，都会列出，并附上我们首次发现的日期。动向只记录拥有 1,000 名以上关注者的开发者；由于每小时只读取少量仓库的提交，日期可能比实际晚几天。仅显示：数据库、评分、标签、标记或 Call 均无变化。"
 }

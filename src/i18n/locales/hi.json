@@ -4192,5 +4192,16 @@
   "Builder profiles show upkeep": "बिल्डर प्रोफ़ाइल में अब रखरखाव दिखता है",
   "Builder profiles now have an Upkeep panel: how many tracked repos had code pushed in the last 30 and 90 days, how many are archived, and when each one was last pushed, as GitHub reported it at our latest reading. A push to any branch counts, bots included, so it shows a repo is not abandoned rather than that it is well maintained. Display only: no database, score, label, flag or Call changes.": "बिल्डर प्रोफ़ाइल में अब रखरखाव पैनल है: पिछले 30 और 90 दिनों में कितने ट्रैक किए गए रिपो में कोड पुश हुआ, कितने आर्काइव हैं, और हर एक में आख़िरी पुश कब हुआ, जैसा GitHub ने हमारी पिछली रीडिंग पर बताया। किसी भी ब्रांच पर पुश गिना जाता है, बॉट समेत, इसलिए यह बताता है कि रिपो छोड़ा नहीं गया है, न कि उसका रखरखाव अच्छा है। केवल प्रदर्शन: डेटाबेस, स्कोर, लेबल, फ़्लैग या Calls में कोई बदलाव नहीं।",
   "{n} more repos, pushed longer ago, are in Repositories on the radar.": "{n} और रिपो, जिनमें पहले पुश हुआ था, रडार पर रिपॉजिटरी में हैं।",
-  "1 more repo, pushed longer ago, is in Repositories on the radar.": "1 और रिपो, जिसमें पहले पुश हुआ था, रडार पर रिपॉजिटरी में है।"
+  "1 more repo, pushed longer ago, is in Repositories on the radar.": "1 और रिपो, जिसमें पहले पुश हुआ था, रडार पर रिपॉजिटरी में है।",
+  "Started": "शुरू किया",
+  "Joined": "जुड़े",
+  "Seen in the last 30 days": "पिछले 30 दिनों में दिखे",
+  "Recent moves": "हाल की चालें",
+  "A move is a builder with 1,000 or more followers starting a repo under 30 days old, or making their first commits to an older repo within 14 days. Omnivarus reads a few repos' commits every hour, so the date is when we first saw the move, which can be days after it happened.": "मूव का मतलब है 1,000 या उससे ज़्यादा फ़ॉलोअर वाला बिल्डर 30 दिन से कम पुरानी रिपो शुरू करे, या किसी पुरानी रिपो में 14 दिनों के भीतर अपने पहले कमिट करे। Omnivarus हर घंटे कुछ रिपो के कमिट पढ़ता है, इसलिए तारीख वह है जब हमने मूव पहली बार देखा, जो असल मूव के कई दिन बाद हो सकती है।",
+  "Seen {seen} · first commit {first}": "देखा {seen} · पहला कमिट {first}",
+  "Seen {seen}": "देखा {seen}",
+  "1 older move not listed.": "1 पुरानी चाल सूची में नहीं है।",
+  "{n} older moves not listed.": "{n} पुरानी चालें सूची में नहीं हैं।",
+  "Builder profiles show recent moves": "बिल्डर प्रोफ़ाइल अब हाल की चालें दिखाते हैं",
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "बिल्डर प्रोफ़ाइल में अब हाल की चालें पैनल है: हर बार जब Omnivarus ने बिल्डर को नई रिपो शुरू करते या किसी मौजूदा रिपो में पहले कमिट करते देखा, उस तारीख के साथ जब हमने इसे पहली बार देखा। चालें केवल 1,000 या उससे ज़्यादा फ़ॉलोअर वाले बिल्डरों के लिए दर्ज होती हैं, और तारीख असल चाल से कई दिन पीछे हो सकती है, क्योंकि हर घंटे कुछ ही रिपो के कमिट पढ़े जाते हैं। केवल प्रदर्शन: डेटाबेस, स्कोर, लेबल, फ़्लैग या Call में कोई बदलाव नहीं।"
 }
