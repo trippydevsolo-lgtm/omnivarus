@@ -2,6 +2,7 @@
 // `repo_builders` is not readable from the browser, so these go through the admin client and return plain rows.
 import { builderCommitters, type CommitterRowIn } from "@/lib/builder-committers";
 import { builderLicences } from "@/lib/builder-licences";
+import { builderSectorRank, mainSector, type RankRepoIn } from "@/lib/builder-sector-rank";
 import { builderFollowers, type FollowerReading } from "@/lib/builder-followers";
 import { builderMoves, type MoveRowIn } from "@/lib/builder-moves";
 import { builderUpkeep } from "@/lib/builder-upkeep";
@@ -51,12 +52,14 @@ export async function loadBuilder(login: string) {
   };
   if (!author && p.contributes.length === 0) return null;
   const now = Date.now();
-  const [calls, readings, moves, followerDays, committerRows] = await Promise.all([
+  const main = author ? mainSector(author.repos) : null;
+  const [calls, readings, moves, followerDays, committerRows, sectorRows] = await Promise.all([
     loadBuilderCalls(author?.repos ?? []),
     loadBuilderReadings(author?.repos ?? [], now),
     loadBuilderMoves(login),
     loadFollowerReadings(login),
     loadCommitters(author?.repos ?? []),
+    main ? loadSectorRepos(main) : Promise.resolve(null),
   ]);
   return {
     owner: author?.owner ?? login,
@@ -90,7 +93,31 @@ export async function loadBuilder(login: string) {
     followerHistory: followerDays ? builderFollowers(followerDays) : null,
     // Null when no person was seen committing or the read fails: the profile leaves the panel out.
     committers: committerRows && author ? builderCommitters(committerRows, author.owner) : null,
+    // Null without a main sector or when the read fails: the profile leaves the panel out.
+    sectorRank:
+      main && sectorRows && author ? builderSectorRank(author.owner, main, sectorRows) : null,
   };
+}
+
+/** Most repos one sector read takes; the largest sector has about 190 today. */
+const SECTOR_REPOS_MAX = 2000;
+
+/** Every listed repo in one sector, for ranking builders there. Null when the read fails. */
+async function loadSectorRepos(sector: string): Promise<RankRepoIn[] | null> {
+  const db = await admin();
+  const { data, error } = await db
+    .from("repos")
+    .select("owner, sector, stars, v7d, v7d_measured, full_name, description, topics, flagged")
+    .eq("sector", sector)
+    .eq("flagged", false)
+    .limit(SECTOR_REPOS_MAX);
+  if (error) {
+    console.error("Builder sector rank failed", error.message);
+    return null;
+  }
+  return ((data ?? []) as (RankRepoIn & HiddenFields & { full_name: string })[]).filter(
+    isListedRepo,
+  );
 }
 
 /** Most committer rows one profile reads; the busiest owner has about 100 today. */
