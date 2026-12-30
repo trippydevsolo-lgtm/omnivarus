@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("Hover previews and expanded sectors fixed"),
+    body: msg(
+      "Repo hover previews in lists such as the Screener now sit on top of the rows around them instead of letting rows show through. On the Sectors Table, opening one sector no longer stretches the sector next to it into a blank card. The Sectors link at the top of a sector page now takes you back to all sectors. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("Sectors tab notes read as normal sentences"),
     body: msg(
       "The notes under the Sectors Table, Heat and Chart tabs, such as what tile size and colour mean or how the bars are scaled, are now normal sentences instead of small spaced-out capitals, so they are easier to read on a phone. Same wording as before. Display only: no database, score, label, flag or Call changes.",

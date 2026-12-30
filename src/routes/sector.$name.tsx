@@ -122,7 +122,7 @@ function SectorPage() {
         crumbs={
           <Breadcrumbs>
             <Link to="/">{tr("Radar")}</Link>
-            <span>{tr("Sectors")}</span>
+            <Link to="/sectors">{tr("Sectors")}</Link>
             <span>{name}</span>
           </Breadcrumbs>
         }
