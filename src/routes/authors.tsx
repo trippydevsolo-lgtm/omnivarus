@@ -40,6 +40,40 @@ type BuildersTab = (typeof TABS)[number][0];
 const tabOf = (t: string | undefined): BuildersTab =>
   TABS.some(([id]) => id === t) ? (t as BuildersTab) : "ranked";
 
+/** Each tab's own page title, search description and intro line, so a shared tab link says what it shows. */
+const TAB_META: Record<BuildersTab, { title: string; description: string; intro: string }> = {
+  ranked: {
+    title: "Builders — Omnivarus",
+    description: "Builders ranked by the momentum of their best 3 tracked repositories.",
+    intro: msg(
+      "People and organisations ranked by the momentum of their best 3 tracked repositories. One runaway repo can put an author on top; up to three strong ones can too.",
+    ),
+  },
+  rising: {
+    title: "Rising builders — Omnivarus",
+    description:
+      "Builders whose newest repo is gaining stars much faster than their older tracked repos usually do.",
+    intro: msg(
+      "Builders whose newest repo is gaining stars much faster than their older tracked repos usually do. It spots a fast start, not who is biggest.",
+    ),
+  },
+  moves: {
+    title: "Builder moves — Omnivarus",
+    description:
+      "Builders with 1,000+ GitHub followers starting a new repo or making their first commits to an existing one.",
+    intro: msg(
+      "Builders with 1,000+ GitHub followers starting a new repo or making their first commits to an existing one. Bots and AI co-author tags are left out.",
+    ),
+  },
+  followers: {
+    title: "Followers trending — Omnivarus",
+    description: "Builders ranked by how many Omnivarus members follow them.",
+    intro: msg(
+      "Builders ranked by how many Omnivarus members follow them. Only follows made while signed in are counted, and only the totals are shown, never who follows whom. GitHub follower counts are a separate number, shown on each builder's page.",
+    ),
+  },
+};
+
 // What a tab shows when its data is not needed: each tab reads only its own data.
 type Ranking = Awaited<ReturnType<typeof getAuthorsPage>>;
 type BuildersData = Awaited<ReturnType<typeof getBuilders>>;
@@ -91,23 +125,19 @@ export const Route = createFileRoute("/authors")({
     ]);
     return { authors, builders, follows };
   },
-  head: () => ({
-    meta: [
-      { title: "Builders — Omnivarus" },
-      {
-        name: "description",
-        content:
-          "The people and organisations whose open-source repositories carry the most momentum right now.",
-      },
-      { property: "og:title", content: previewText("Builders — Omnivarus") },
-      {
-        property: "og:description",
-        content: previewText("Builders ranked by the momentum of their best 3 repositories."),
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: ({ match }) => {
+    const m = TAB_META[tabOf((match.search as { tab?: string }).tab)];
+    return {
+      meta: [
+        { title: m.title },
+        { name: "description", content: m.description },
+        { property: "og:title", content: previewText(m.title) },
+        { property: "og:description", content: previewText(m.description) },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+    };
+  },
   component: Authors,
   errorComponent: ({ reset }) => (
     <RouteError reset={reset}>{msg("Authors could not load. Try again shortly.")}</RouteError>
@@ -207,9 +237,7 @@ function Authors() {
         }
         label={tr("The builders behind the code")}
         title={tr("Builders")}
-        intro={tr(
-          "People and organisations ranked by the momentum of their best 3 tracked repositories. One runaway repo can put an author on top; up to three strong ones can too.",
-        )}
+        intro={tr(TAB_META[tab].intro)}
       >
         <Link to="/graph" className="btn-line mt-6">
           {tr("Open the builder graph")}

@@ -4092,7 +4092,11 @@
   "Builder moves leave out the same accounts as the builder graph: AI co-author tags, GitHub's web-commit account and bots. They never start or join a repo, and never count toward its Early Signal.": "888740c3d0",
   "Builder moves check GitHub history before saying joined": "798d218c8b",
   "A builder was marked as joining a repo when their first commit in the sample Omnivarus reads, the latest 100 commits from the last 90 days, was under 14 days old. On busy repos that sample can cover only a few days, so long-time maintainers looked new: 34 of 49 saved joined moves had earlier commits on GitHub. Omnivarus now asks GitHub for any commit by that builder before the 14-day window and keeps joined only when there is none; no answer means no move. renovate-bot is now left out as a bot too. New moves follow this from the next time each repo's commits are read. Moves saved before stay until they are cleared separately. Calls already made keep their recorded score.": "f01fb06fe3",
-  "Before a move counts as joined, Omnivarus asks GitHub whether that builder committed to the repo before the 14-day window. Any earlier commit, or no answer from GitHub, means no move.": "8c7739c9b9"
+  "Before a move counts as joined, Omnivarus asks GitHub whether that builder committed to the repo before the 14-day window. Any earlier commit, or no answer from GitHub, means no move.": "8c7739c9b9",
+  "Builders whose newest repo is gaining stars much faster than their older tracked repos usually do. It spots a fast start, not who is biggest.": "9eb5ca9527",
+  "Builders with 1,000+ GitHub followers starting a new repo or making their first commits to an existing one. Bots and AI co-author tags are left out.": "ba25618a46",
+  "Each Builders tab has its own intro and page title": "a2fc5a4946",
+  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -8207,7 +8211,11 @@
   "Builder moves leave out the same accounts as the builder graph: AI co-author tags, GitHub's web-commit account and bots. They never start or join a repo, and never count toward its Early Signal.": "888740c3d0",
   "Builder moves check GitHub history before saying joined": "798d218c8b",
   "A builder was marked as joining a repo when their first commit in the sample Omnivarus reads, the latest 100 commits from the last 90 days, was under 14 days old. On busy repos that sample can cover only a few days, so long-time maintainers looked new: 34 of 49 saved joined moves had earlier commits on GitHub. Omnivarus now asks GitHub for any commit by that builder before the 14-day window and keeps joined only when there is none; no answer means no move. renovate-bot is now left out as a bot too. New moves follow this from the next time each repo's commits are read. Moves saved before stay until they are cleared separately. Calls already made keep their recorded score.": "f01fb06fe3",
-  "Before a move counts as joined, Omnivarus asks GitHub whether that builder committed to the repo before the 14-day window. Any earlier commit, or no answer from GitHub, means no move.": "8c7739c9b9"
+  "Before a move counts as joined, Omnivarus asks GitHub whether that builder committed to the repo before the 14-day window. Any earlier commit, or no answer from GitHub, means no move.": "8c7739c9b9",
+  "Builders whose newest repo is gaining stars much faster than their older tracked repos usually do. It spots a fast start, not who is biggest.": "9eb5ca9527",
+  "Builders with 1,000+ GitHub followers starting a new repo or making their first commits to an existing one. Bots and AI co-author tags are left out.": "ba25618a46",
+  "Each Builders tab has its own intro and page title": "a2fc5a4946",
+  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -12322,7 +12330,11 @@
   "Builder moves leave out the same accounts as the builder graph: AI co-author tags, GitHub's web-commit account and bots. They never start or join a repo, and never count toward its Early Signal.": "888740c3d0",
   "Builder moves check GitHub history before saying joined": "798d218c8b",
   "A builder was marked as joining a repo when their first commit in the sample Omnivarus reads, the latest 100 commits from the last 90 days, was under 14 days old. On busy repos that sample can cover only a few days, so long-time maintainers looked new: 34 of 49 saved joined moves had earlier commits on GitHub. Omnivarus now asks GitHub for any commit by that builder before the 14-day window and keeps joined only when there is none; no answer means no move. renovate-bot is now left out as a bot too. New moves follow this from the next time each repo's commits are read. Moves saved before stay until they are cleared separately. Calls already made keep their recorded score.": "f01fb06fe3",
-  "Before a move counts as joined, Omnivarus asks GitHub whether that builder committed to the repo before the 14-day window. Any earlier commit, or no answer from GitHub, means no move.": "8c7739c9b9"
+  "Before a move counts as joined, Omnivarus asks GitHub whether that builder committed to the repo before the 14-day window. Any earlier commit, or no answer from GitHub, means no move.": "8c7739c9b9",
+  "Builders whose newest repo is gaining stars much faster than their older tracked repos usually do. It spots a fast start, not who is biggest.": "9eb5ca9527",
+  "Builders with 1,000+ GitHub followers starting a new repo or making their first commits to an existing one. Bots and AI co-author tags are left out.": "ba25618a46",
+  "Each Builders tab has its own intro and page title": "a2fc5a4946",
+  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -16437,7 +16449,11 @@
   "Builder moves leave out the same accounts as the builder graph: AI co-author tags, GitHub's web-commit account and bots. They never start or join a repo, and never count toward its Early Signal.": "888740c3d0",
   "Builder moves check GitHub history before saying joined": "798d218c8b",
   "A builder was marked as joining a repo when their first commit in the sample Omnivarus reads, the latest 100 commits from the last 90 days, was under 14 days old. On busy repos that sample can cover only a few days, so long-time maintainers looked new: 34 of 49 saved joined moves had earlier commits on GitHub. Omnivarus now asks GitHub for any commit by that builder before the 14-day window and keeps joined only when there is none; no answer means no move. renovate-bot is now left out as a bot too. New moves follow this from the next time each repo's commits are read. Moves saved before stay until they are cleared separately. Calls already made keep their recorded score.": "f01fb06fe3",
-  "Before a move counts as joined, Omnivarus asks GitHub whether that builder committed to the repo before the 14-day window. Any earlier commit, or no answer from GitHub, means no move.": "8c7739c9b9"
+  "Before a move counts as joined, Omnivarus asks GitHub whether that builder committed to the repo before the 14-day window. Any earlier commit, or no answer from GitHub, means no move.": "8c7739c9b9",
+  "Builders whose newest repo is gaining stars much faster than their older tracked repos usually do. It spots a fast start, not who is biggest.": "9eb5ca9527",
+  "Builders with 1,000+ GitHub followers starting a new repo or making their first commits to an existing one. Bots and AI co-author tags are left out.": "ba25618a46",
+  "Each Builders tab has its own intro and page title": "a2fc5a4946",
+  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -20552,7 +20568,11 @@
   "Builder moves leave out the same accounts as the builder graph: AI co-author tags, GitHub's web-commit account and bots. They never start or join a repo, and never count toward its Early Signal.": "888740c3d0",
   "Builder moves check GitHub history before saying joined": "798d218c8b",
   "A builder was marked as joining a repo when their first commit in the sample Omnivarus reads, the latest 100 commits from the last 90 days, was under 14 days old. On busy repos that sample can cover only a few days, so long-time maintainers looked new: 34 of 49 saved joined moves had earlier commits on GitHub. Omnivarus now asks GitHub for any commit by that builder before the 14-day window and keeps joined only when there is none; no answer means no move. renovate-bot is now left out as a bot too. New moves follow this from the next time each repo's commits are read. Moves saved before stay until they are cleared separately. Calls already made keep their recorded score.": "f01fb06fe3",
-  "Before a move counts as joined, Omnivarus asks GitHub whether that builder committed to the repo before the 14-day window. Any earlier commit, or no answer from GitHub, means no move.": "8c7739c9b9"
+  "Before a move counts as joined, Omnivarus asks GitHub whether that builder committed to the repo before the 14-day window. Any earlier commit, or no answer from GitHub, means no move.": "8c7739c9b9",
+  "Builders whose newest repo is gaining stars much faster than their older tracked repos usually do. It spots a fast start, not who is biggest.": "9eb5ca9527",
+  "Builders with 1,000+ GitHub followers starting a new repo or making their first commits to an existing one. Bots and AI co-author tags are left out.": "ba25618a46",
+  "Each Builders tab has its own intro and page title": "a2fc5a4946",
+  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -24670,7 +24690,11 @@
   "Builder moves leave out the same accounts as the builder graph: AI co-author tags, GitHub's web-commit account and bots. They never start or join a repo, and never count toward its Early Signal.": "888740c3d0",
   "Builder moves check GitHub history before saying joined": "798d218c8b",
   "A builder was marked as joining a repo when their first commit in the sample Omnivarus reads, the latest 100 commits from the last 90 days, was under 14 days old. On busy repos that sample can cover only a few days, so long-time maintainers looked new: 34 of 49 saved joined moves had earlier commits on GitHub. Omnivarus now asks GitHub for any commit by that builder before the 14-day window and keeps joined only when there is none; no answer means no move. renovate-bot is now left out as a bot too. New moves follow this from the next time each repo's commits are read. Moves saved before stay until they are cleared separately. Calls already made keep their recorded score.": "f01fb06fe3",
-  "Before a move counts as joined, Omnivarus asks GitHub whether that builder committed to the repo before the 14-day window. Any earlier commit, or no answer from GitHub, means no move.": "8c7739c9b9"
+  "Before a move counts as joined, Omnivarus asks GitHub whether that builder committed to the repo before the 14-day window. Any earlier commit, or no answer from GitHub, means no move.": "8c7739c9b9",
+  "Builders whose newest repo is gaining stars much faster than their older tracked repos usually do. It spots a fast start, not who is biggest.": "9eb5ca9527",
+  "Builders with 1,000+ GitHub followers starting a new repo or making their first commits to an existing one. Bots and AI co-author tags are left out.": "ba25618a46",
+  "Each Builders tab has its own intro and page title": "a2fc5a4946",
+  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -28765,7 +28789,11 @@
   "Builder moves leave out the same accounts as the builder graph: AI co-author tags, GitHub's web-commit account and bots. They never start or join a repo, and never count toward its Early Signal.": "888740c3d0",
   "Builder moves check GitHub history before saying joined": "798d218c8b",
   "A builder was marked as joining a repo when their first commit in the sample Omnivarus reads, the latest 100 commits from the last 90 days, was under 14 days old. On busy repos that sample can cover only a few days, so long-time maintainers looked new: 34 of 49 saved joined moves had earlier commits on GitHub. Omnivarus now asks GitHub for any commit by that builder before the 14-day window and keeps joined only when there is none; no answer means no move. renovate-bot is now left out as a bot too. New moves follow this from the next time each repo's commits are read. Moves saved before stay until they are cleared separately. Calls already made keep their recorded score.": "f01fb06fe3",
-  "Before a move counts as joined, Omnivarus asks GitHub whether that builder committed to the repo before the 14-day window. Any earlier commit, or no answer from GitHub, means no move.": "8c7739c9b9"
+  "Before a move counts as joined, Omnivarus asks GitHub whether that builder committed to the repo before the 14-day window. Any earlier commit, or no answer from GitHub, means no move.": "8c7739c9b9",
+  "Builders whose newest repo is gaining stars much faster than their older tracked repos usually do. It spots a fast start, not who is biggest.": "9eb5ca9527",
+  "Builders with 1,000+ GitHub followers starting a new repo or making their first commits to an existing one. Bots and AI co-author tags are left out.": "ba25618a46",
+  "Each Builders tab has its own intro and page title": "a2fc5a4946",
+  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -32860,7 +32888,11 @@
   "Builder moves leave out the same accounts as the builder graph: AI co-author tags, GitHub's web-commit account and bots. They never start or join a repo, and never count toward its Early Signal.": "888740c3d0",
   "Builder moves check GitHub history before saying joined": "798d218c8b",
   "A builder was marked as joining a repo when their first commit in the sample Omnivarus reads, the latest 100 commits from the last 90 days, was under 14 days old. On busy repos that sample can cover only a few days, so long-time maintainers looked new: 34 of 49 saved joined moves had earlier commits on GitHub. Omnivarus now asks GitHub for any commit by that builder before the 14-day window and keeps joined only when there is none; no answer means no move. renovate-bot is now left out as a bot too. New moves follow this from the next time each repo's commits are read. Moves saved before stay until they are cleared separately. Calls already made keep their recorded score.": "f01fb06fe3",
-  "Before a move counts as joined, Omnivarus asks GitHub whether that builder committed to the repo before the 14-day window. Any earlier commit, or no answer from GitHub, means no move.": "8c7739c9b9"
+  "Before a move counts as joined, Omnivarus asks GitHub whether that builder committed to the repo before the 14-day window. Any earlier commit, or no answer from GitHub, means no move.": "8c7739c9b9",
+  "Builders whose newest repo is gaining stars much faster than their older tracked repos usually do. It spots a fast start, not who is biggest.": "9eb5ca9527",
+  "Builders with 1,000+ GitHub followers starting a new repo or making their first commits to an existing one. Bots and AI co-author tags are left out.": "ba25618a46",
+  "Each Builders tab has its own intro and page title": "a2fc5a4946",
+  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -36955,7 +36987,11 @@
   "Builder moves leave out the same accounts as the builder graph: AI co-author tags, GitHub's web-commit account and bots. They never start or join a repo, and never count toward its Early Signal.": "888740c3d0",
   "Builder moves check GitHub history before saying joined": "798d218c8b",
   "A builder was marked as joining a repo when their first commit in the sample Omnivarus reads, the latest 100 commits from the last 90 days, was under 14 days old. On busy repos that sample can cover only a few days, so long-time maintainers looked new: 34 of 49 saved joined moves had earlier commits on GitHub. Omnivarus now asks GitHub for any commit by that builder before the 14-day window and keeps joined only when there is none; no answer means no move. renovate-bot is now left out as a bot too. New moves follow this from the next time each repo's commits are read. Moves saved before stay until they are cleared separately. Calls already made keep their recorded score.": "f01fb06fe3",
-  "Before a move counts as joined, Omnivarus asks GitHub whether that builder committed to the repo before the 14-day window. Any earlier commit, or no answer from GitHub, means no move.": "8c7739c9b9"
+  "Before a move counts as joined, Omnivarus asks GitHub whether that builder committed to the repo before the 14-day window. Any earlier commit, or no answer from GitHub, means no move.": "8c7739c9b9",
+  "Builders whose newest repo is gaining stars much faster than their older tracked repos usually do. It spots a fast start, not who is biggest.": "9eb5ca9527",
+  "Builders with 1,000+ GitHub followers starting a new repo or making their first commits to an existing one. Bots and AI co-author tags are left out.": "ba25618a46",
+  "Each Builders tab has its own intro and page title": "a2fc5a4946",
+  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -41073,7 +41109,11 @@
   "Builder moves leave out the same accounts as the builder graph: AI co-author tags, GitHub's web-commit account and bots. They never start or join a repo, and never count toward its Early Signal.": "888740c3d0",
   "Builder moves check GitHub history before saying joined": "798d218c8b",
   "A builder was marked as joining a repo when their first commit in the sample Omnivarus reads, the latest 100 commits from the last 90 days, was under 14 days old. On busy repos that sample can cover only a few days, so long-time maintainers looked new: 34 of 49 saved joined moves had earlier commits on GitHub. Omnivarus now asks GitHub for any commit by that builder before the 14-day window and keeps joined only when there is none; no answer means no move. renovate-bot is now left out as a bot too. New moves follow this from the next time each repo's commits are read. Moves saved before stay until they are cleared separately. Calls already made keep their recorded score.": "f01fb06fe3",
-  "Before a move counts as joined, Omnivarus asks GitHub whether that builder committed to the repo before the 14-day window. Any earlier commit, or no answer from GitHub, means no move.": "8c7739c9b9"
+  "Before a move counts as joined, Omnivarus asks GitHub whether that builder committed to the repo before the 14-day window. Any earlier commit, or no answer from GitHub, means no move.": "8c7739c9b9",
+  "Builders whose newest repo is gaining stars much faster than their older tracked repos usually do. It spots a fast start, not who is biggest.": "9eb5ca9527",
+  "Builders with 1,000+ GitHub followers starting a new repo or making their first commits to an existing one. Bots and AI co-author tags are left out.": "ba25618a46",
+  "Each Builders tab has its own intro and page title": "a2fc5a4946",
+  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -45189,6 +45229,10 @@
   "Builder moves leave out the same accounts as the builder graph: AI co-author tags, GitHub's web-commit account and bots. They never start or join a repo, and never count toward its Early Signal.": "888740c3d0",
   "Builder moves check GitHub history before saying joined": "798d218c8b",
   "A builder was marked as joining a repo when their first commit in the sample Omnivarus reads, the latest 100 commits from the last 90 days, was under 14 days old. On busy repos that sample can cover only a few days, so long-time maintainers looked new: 34 of 49 saved joined moves had earlier commits on GitHub. Omnivarus now asks GitHub for any commit by that builder before the 14-day window and keeps joined only when there is none; no answer means no move. renovate-bot is now left out as a bot too. New moves follow this from the next time each repo's commits are read. Moves saved before stay until they are cleared separately. Calls already made keep their recorded score.": "f01fb06fe3",
-  "Before a move counts as joined, Omnivarus asks GitHub whether that builder committed to the repo before the 14-day window. Any earlier commit, or no answer from GitHub, means no move.": "8c7739c9b9"
+  "Before a move counts as joined, Omnivarus asks GitHub whether that builder committed to the repo before the 14-day window. Any earlier commit, or no answer from GitHub, means no move.": "8c7739c9b9",
+  "Builders whose newest repo is gaining stars much faster than their older tracked repos usually do. It spots a fast start, not who is biggest.": "9eb5ca9527",
+  "Builders with 1,000+ GitHub followers starting a new repo or making their first commits to an existing one. Bots and AI co-author tags are left out.": "ba25618a46",
+  "Each Builders tab has its own intro and page title": "a2fc5a4946",
+  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d"
  }
 }
