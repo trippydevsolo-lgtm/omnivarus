@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("Sector page notes keep a readable width on desktop"),
+    body: msg(
+      "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("Sector section links fit one row on phones"),
     body: msg(
       "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.",

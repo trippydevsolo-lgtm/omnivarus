@@ -176,7 +176,8 @@ function SectorPage() {
       <SectorJumpRow />
 
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_12rem] lg:gap-10 xl:gap-12">
-        <div className="min-w-0">
+        {/* Notes keep a readable line length on wide screens, where the panels can run past 1,000px. */}
+        <div className="min-w-0 [&_section_p]:max-w-[75ch]">
           {/* Short panels pair up on wide screens; below that they stack at a readable width. */}
           <div className="min-[90rem]:grid min-[90rem]:grid-cols-2 min-[90rem]:gap-x-10">
             <section id="breadth" className="mt-12 max-w-4xl scroll-mt-32 lg:max-w-none">
@@ -263,7 +264,7 @@ function SectorPage() {
               </section>
             </div>
           </div>
-          <div id="room" className="mt-16 max-w-3xl scroll-mt-32">
+          <div id="room" className="mt-16 max-w-3xl scroll-mt-32 lg:max-w-none">
             <Discussion
               room={sectorRoom(name)}
               title={`${name} room`}

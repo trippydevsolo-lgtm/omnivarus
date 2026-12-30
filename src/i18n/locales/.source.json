@@ -3921,7 +3921,9 @@
   "Sector page notes are easier to read": "82cacdf682",
   "The longer notes under the sector history and its chart, such as what a figure counts and which days were filled in later, are now ordinary sentences instead of small spaced-out capitals. Short labels keep their look. No database, score, label, flag or Call changes.": "d41cb4d5e8",
   "Sector section links fit one row on phones": "17068fe089",
-  "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76"
+  "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76",
+  "Sector page notes keep a readable width on desktop": "553999c578",
+  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -7865,7 +7867,9 @@
   "Sector page notes are easier to read": "82cacdf682",
   "The longer notes under the sector history and its chart, such as what a figure counts and which days were filled in later, are now ordinary sentences instead of small spaced-out capitals. Short labels keep their look. No database, score, label, flag or Call changes.": "d41cb4d5e8",
   "Sector section links fit one row on phones": "17068fe089",
-  "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76"
+  "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76",
+  "Sector page notes keep a readable width on desktop": "553999c578",
+  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -11809,7 +11813,9 @@
   "Sector page notes are easier to read": "82cacdf682",
   "The longer notes under the sector history and its chart, such as what a figure counts and which days were filled in later, are now ordinary sentences instead of small spaced-out capitals. Short labels keep their look. No database, score, label, flag or Call changes.": "d41cb4d5e8",
   "Sector section links fit one row on phones": "17068fe089",
-  "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76"
+  "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76",
+  "Sector page notes keep a readable width on desktop": "553999c578",
+  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -15753,7 +15759,9 @@
   "Sector page notes are easier to read": "82cacdf682",
   "The longer notes under the sector history and its chart, such as what a figure counts and which days were filled in later, are now ordinary sentences instead of small spaced-out capitals. Short labels keep their look. No database, score, label, flag or Call changes.": "d41cb4d5e8",
   "Sector section links fit one row on phones": "17068fe089",
-  "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76"
+  "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76",
+  "Sector page notes keep a readable width on desktop": "553999c578",
+  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -19697,7 +19705,9 @@
   "Sector page notes are easier to read": "82cacdf682",
   "The longer notes under the sector history and its chart, such as what a figure counts and which days were filled in later, are now ordinary sentences instead of small spaced-out capitals. Short labels keep their look. No database, score, label, flag or Call changes.": "d41cb4d5e8",
   "Sector section links fit one row on phones": "17068fe089",
-  "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76"
+  "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76",
+  "Sector page notes keep a readable width on desktop": "553999c578",
+  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -23644,7 +23654,9 @@
   "Sector page notes are easier to read": "82cacdf682",
   "The longer notes under the sector history and its chart, such as what a figure counts and which days were filled in later, are now ordinary sentences instead of small spaced-out capitals. Short labels keep their look. No database, score, label, flag or Call changes.": "d41cb4d5e8",
   "Sector section links fit one row on phones": "17068fe089",
-  "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76"
+  "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76",
+  "Sector page notes keep a readable width on desktop": "553999c578",
+  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -27568,7 +27580,9 @@
   "Sector page notes are easier to read": "82cacdf682",
   "The longer notes under the sector history and its chart, such as what a figure counts and which days were filled in later, are now ordinary sentences instead of small spaced-out capitals. Short labels keep their look. No database, score, label, flag or Call changes.": "d41cb4d5e8",
   "Sector section links fit one row on phones": "17068fe089",
-  "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76"
+  "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76",
+  "Sector page notes keep a readable width on desktop": "553999c578",
+  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -31492,7 +31506,9 @@
   "Sector page notes are easier to read": "82cacdf682",
   "The longer notes under the sector history and its chart, such as what a figure counts and which days were filled in later, are now ordinary sentences instead of small spaced-out capitals. Short labels keep their look. No database, score, label, flag or Call changes.": "d41cb4d5e8",
   "Sector section links fit one row on phones": "17068fe089",
-  "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76"
+  "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76",
+  "Sector page notes keep a readable width on desktop": "553999c578",
+  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -35416,7 +35432,9 @@
   "Sector page notes are easier to read": "82cacdf682",
   "The longer notes under the sector history and its chart, such as what a figure counts and which days were filled in later, are now ordinary sentences instead of small spaced-out capitals. Short labels keep their look. No database, score, label, flag or Call changes.": "d41cb4d5e8",
   "Sector section links fit one row on phones": "17068fe089",
-  "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76"
+  "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76",
+  "Sector page notes keep a readable width on desktop": "553999c578",
+  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -39363,7 +39381,9 @@
   "Sector page notes are easier to read": "82cacdf682",
   "The longer notes under the sector history and its chart, such as what a figure counts and which days were filled in later, are now ordinary sentences instead of small spaced-out capitals. Short labels keep their look. No database, score, label, flag or Call changes.": "d41cb4d5e8",
   "Sector section links fit one row on phones": "17068fe089",
-  "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76"
+  "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76",
+  "Sector page notes keep a readable width on desktop": "553999c578",
+  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -43308,6 +43328,8 @@
   "Sector page notes are easier to read": "82cacdf682",
   "The longer notes under the sector history and its chart, such as what a figure counts and which days were filled in later, are now ordinary sentences instead of small spaced-out capitals. Short labels keep their look. No database, score, label, flag or Call changes.": "d41cb4d5e8",
   "Sector section links fit one row on phones": "17068fe089",
-  "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76"
+  "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76",
+  "Sector page notes keep a readable width on desktop": "553999c578",
+  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669"
  }
 }
