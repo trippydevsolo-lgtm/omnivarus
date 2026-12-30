@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("No first-day scores in Sweep finds"),
+    body: msg(
+      "Sweep finds showed an Early Signal number for repos tracked for only a day, often 100 from a single part of the formula. It now follows the same rule as every other page: warming up until there are 7 days of readings, and a dash while the evidence is still thin. Closest to qualifying on the Calls page also leaves out repos whose score rests on less than half the formula. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("Builder profile fixes: sector rank and search"),
     body: msg(
       "The Rank in their main sector panel added up 7-day percentages and showed them as stars, so its 7-day rank and star count were wrong. It now counts the stars each repo gained, the same way as the rest of the site. The Find a builder box now explains logins with the wrong characters or more than 39 characters instead of running off the screen, and Enter opens the top match. Repo names next to a New repo tag no longer get cut off on phones, and links in the builder panels are easier to tap. Display only: no database, score, label, flag or Call changes.",
