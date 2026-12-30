@@ -435,7 +435,14 @@ function TopCalls({ calls }: { calls: CallRow[] }) {
                   })}
                 >
                   <span
-                    className={cn("block h-full", p >= 1 ? "bg-signal" : "bg-foreground/60")}
+                    className={cn(
+                      "block h-full",
+                      p >= 1 && !graded
+                        ? "bg-signal bar-tip"
+                        : p >= 1
+                          ? "bg-signal"
+                          : "bg-foreground/60",
+                    )}
                     style={{ width: `${Math.max(2, bar)}%` }}
                   />
                 </span>
@@ -451,7 +458,9 @@ function TopCalls({ calls }: { calls: CallRow[] }) {
                   <span
                     className={cn(
                       "tag max-w-full whitespace-normal",
-                      p >= 1 ? "border-signal/60 text-signal" : "border-foreground text-foreground",
+                      p >= 1
+                        ? "tip-dot border-signal/60 text-signal"
+                        : "border-foreground text-foreground",
                     )}
                     title={
                       p >= 1
@@ -462,7 +471,7 @@ function TopCalls({ calls }: { calls: CallRow[] }) {
                     }
                   >
                     {p >= 1
-                      ? tr("Target reached early · not graded yet")
+                      ? tr("Above target · not graded yet")
                       : tr("Behind target · not graded yet")}
                   </span>
                 )}

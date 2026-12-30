@@ -117,10 +117,10 @@ export function TargetTag({ reached }: { reached: boolean }) {
     <span
       className={cn(
         "tag max-w-full whitespace-normal",
-        reached ? "border-signal text-signal" : "border-foreground text-foreground",
+        reached ? "tip-dot border-signal text-signal" : "border-foreground text-foreground",
       )}
     >
-      {reached ? tr("Target reached early") : tr("Behind target")}
+      {reached ? tr("Above target · not graded yet") : tr("Behind target")}
     </span>
   );
 }
@@ -257,9 +257,9 @@ export function Receipt({
             <span
               className={cn(
                 "block h-full",
-                progress.toTarget >= 1 ? "bg-signal" : "bg-foreground/60",
+                progress.toTarget >= 1 ? "bg-signal bar-tip" : "bg-foreground/60",
               )}
-              style={{ width: `${Math.max(2, progress.toTarget * 100)}%` }}
+              style={{ width: `${Math.min(100, Math.max(2, progress.toTarget * 100))}%` }}
             />
           </span>
           <div className="mt-2 flex flex-wrap items-start gap-2">

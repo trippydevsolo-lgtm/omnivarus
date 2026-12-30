@@ -67,9 +67,9 @@ describe("Receipt", () => {
     expect(screen.getByText("80%")).toBeInTheDocument();
   });
 
-  it("says Target reached early past +25%, still not a hit for day 30", () => {
+  it("says Above target past +25%, still not a hit for day 30", () => {
     render(<Receipt c={graded7(1150, 1300)} n={1} />);
-    expect(screen.getAllByText("Target reached early").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("Above target · not graded yet").length).toBeGreaterThan(0);
     expect(screen.getByText(/This is progress, not a hit/)).toBeInTheDocument();
     expect(screen.getByText(/Due/)).toBeInTheDocument(); // day 30 still due
   });

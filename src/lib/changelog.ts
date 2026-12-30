@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("Calls above target pulse at the tip"),
+    body: msg(
+      "When a Call passes its target before grade day, its progress bar stays green and now pulses slowly at the tip, and its tag reads Above target · not graded yet with a small blinking dot. It is still progress, not a hit: only the grade-day reading counts. The pulse and dot stand still if you ask your device for less motion. Display only: no grade, score, label or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("Results show growth since the grade reading"),
     body: msg(
       "Each graded Call on Results now shows how much its stars have grown since the reading its latest grade used: the 7-day reading, or the 30-day reading once that grade is in. It sits under Since the grade, which still compares today's stars with the same target. Display only: no grade, label, score or Call changes.",
