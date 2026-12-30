@@ -43,6 +43,7 @@ const ANCHORS = [
   "your-data",
   "badges",
   "api",
+  "backups",
 ];
 
 describe("quick answers", () => {

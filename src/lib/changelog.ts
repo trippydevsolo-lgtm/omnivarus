@@ -1901,6 +1901,13 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 export const METHOD_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("Weekly backup of the long-term history"),
+    body: msg(
+      "Once a week, on Sunday shortly after 03:00 UTC, the long-term history is now copied to a private Google Drive folder: daily star counts, daily Early Signal history, the last 44 days of Early Signal scores, Calls and sector history, as compressed CSV files. Hourly readings are left out. Each copy holds finished UTC days only and is checked row for row against the database before it counts. The 8 newest copies and the first copy of each month are kept. The files hold public repository figures only, and no page or public address can start the backup or read them. See Docs, Backups.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("Daily star counts are now kept long term"),
     body: msg(
       "Omnivarus now keeps one reading per repo per day for good: the last star and fork count of each UTC day, starting from 14 December 2026. Hourly readings are still deleted after 30 days, and the first of those deletes is due around 13 January 2027. Each new hourly reading updates its day's row. The daily readings are stored on the server only and no page, chart, score, label, flag or Call reads them yet. See Docs, Snapshots.",

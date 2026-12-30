@@ -8,6 +8,9 @@ describe("Discord test alert", () => {
   beforeEach(() => {
     resetTestAlertCooldown();
     vi.stubEnv("DISCORD_ALERTS_WEBHOOK_URL", HOOK);
+    // Start every test from "only the older webhook is set", whatever secrets the machine has.
+    vi.stubEnv("DISCORD_CALLS_WEBHOOK_URL", "");
+    vi.stubEnv("DISCORD_BREAKOUTS_WEBHOOK_URL", "");
   });
   afterEach(() => {
     vi.unstubAllEnvs();

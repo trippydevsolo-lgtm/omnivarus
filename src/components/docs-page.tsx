@@ -107,6 +107,21 @@ const SECTIONS: {
     ],
   },
   {
+    id: "backups",
+    title: msg("Backups"),
+    body: [
+      msg(
+        "Once a week, on Sunday shortly after 03:00 UTC, our server saves a copy of the long-term history to a private Google Drive folder that belongs to the owner: the daily star counts, the daily Early Signal history, the last 44 days of Early Signal scores, every Call and its grades, and the sector history. Hourly star readings are left out. Each table is one compressed CSV file, split into several once it passes 50,000 rows, in a dated folder with a list of the files, sizes and row counts.",
+      ),
+      msg(
+        "A copy holds finished UTC days only, because the current day is still changing; that day goes in the next copy. Before a copy counts as finished, the rows in the files are checked against the database, and a copy that differs stops the run. The 8 newest copies are kept, and the first copy of each month is kept for good; older ones are moved to the Drive bin, which Google empties after 30 days. Only folders the backup made are ever touched.",
+      ),
+      msg(
+        "What it is not: it is not a live mirror, so up to a week of history can be missing from the newest copy, and nothing restores from it automatically. The copies hold public repository figures only: no account, email, watchlist, vote or message data. No page or public address can start the backup or read the files.",
+      ),
+    ],
+  },
+  {
     id: "movers",
     title: msg("Weekly movers"),
     body: [

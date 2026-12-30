@@ -116,6 +116,9 @@ function Privacy() {
               "Discord: our server posts Calls and Call grades to the #call-alerts channel and new Breakouts to the #breakouts-alerts channel of the Omnivarus Discord. These posts hold public repository data only, never anything about visitors. Joining or reading our Discord happens on Discord, under its own policy.",
             ),
             msg(
+              "Google Drive: once a week our server saves a backup of the long-term history (daily star counts, Early Signal history, Calls and sector history) to a private Google Drive folder that belongs to the owner. These files hold public repository figures only: no account, email, watchlist, vote or message data.",
+            ),
+            msg(
               "Repository data, Hacker News mentions and vulnerability lookups are fetched by our servers, not by your browser.",
             ),
             msg(

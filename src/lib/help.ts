@@ -15,6 +15,14 @@ export type HelpEntry = {
 
 export const FAQ: HelpEntry[] = [
   {
+    q: msg("Is the history backed up?"),
+    a: msg(
+      "Yes. Once a week the long-term history (daily star counts, Early Signal history, Calls and sector history) is copied to a private Google Drive folder and checked against the database. Hourly readings are not included, and the newest copy can be up to a week old.",
+    ),
+    anchor: "backups",
+    pages: ["/status"],
+  },
+  {
     q: msg("Is Omnivarus down, or is it just me?"),
     a: msg(
       "The Status page shows live uptime from a check every five minutes and how many errors the site caught each day. Counts only, no error details.",

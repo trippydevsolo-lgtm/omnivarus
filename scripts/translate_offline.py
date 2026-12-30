@@ -4,7 +4,8 @@ Free, offline machine translation for src/i18n/locales/<code>.json. No AI usage,
 open-source models run on this machine (Argos Translate models through CTranslate2 for 10 languages,
 Helsinki-NLP OPUS-MT for Afrikaans).
 
-Only missing strings, or strings whose English changed, are translated. Existing translations with no
+Only missing strings, or strings whose English changed, are translated; new ones are added at the end
+and nothing already in a file is removed or reordered. Existing translations with no
 recorded hash are treated as hand-written and kept; scripts/translation-fixes/<code>.json always wins. A translation that loses a
 {placeholder}, a <0>tag</0> or a protected name is discarded, so English shows for it.
 
@@ -134,7 +135,6 @@ def main():
         f = os.path.join(LOC, f"{code}.json")
         cur = json.load(open(f)) if os.path.exists(f) else {}
         seen = sources.setdefault(code, {})
-        for k in [k for k in cur if k in en and CODE_RE.search(en[k])]: cur.pop(k); seen.pop(k, None)
         # A translation already in the file with no recorded source hash was written by hand (or by an
         # older run): it is kept and its hash recorded, never replaced. Only missing strings, and strings
         # whose English changed since their recorded hash, are translated.
@@ -152,13 +152,13 @@ def main():
         for k, t in zip(todo, res):
             if t is None: skipped.add(k); continue
             cur[k] = t; seen[k] = h(en[k]); ok += 1
-        for k in list(cur):
-            if k not in en: cur.pop(k); seen.pop(k, None)
+        # Nothing already in the file is removed or moved: the code scan misses plain string constants that are
+        # later passed to tr(), so a key it does not list can still be in use (46 were, on 30 Dec 2026).
         fx = fixes(code)
         for k, v in en.items():
             if v in fx: cur[k] = fx[v]; seen[k] = h(v)
         with open(f, "w") as fh:
-            fh.write(json.dumps({k: cur[k] for k in en if k in cur}, ensure_ascii=False, indent=2) + "\n")
+            fh.write(json.dumps(cur, ensure_ascii=False, indent=2) + "\n")
         if skip_file:
             json.dump(sorted(skipped), open(skip_file, "w"))
         print(f"{code}: {ok}/{len(todo)} translated, {sum(1 for k in en if k in cur)}/{len(en)} keys", flush=True)
