@@ -1,5 +1,6 @@
 // Server-only: reads for builder profiles, rising builders, builder moves and the builder graph.
 // `repo_builders` is not readable from the browser, so these go through the admin client and return plain rows.
+import { builderLicences } from "@/lib/builder-licences";
 import { builderFollowers, type FollowerReading } from "@/lib/builder-followers";
 import { builderMoves, type MoveRowIn } from "@/lib/builder-moves";
 import { builderUpkeep } from "@/lib/builder-upkeep";
@@ -80,6 +81,7 @@ export async function loadBuilder(login: string) {
     // Null when the readings could not be read: the profile then leaves the daily growth out.
     growth: readings ? builderGrowth(readings, now) : null,
     upkeep: builderUpkeep(author?.repos ?? [], now),
+    licences: builderLicences(author?.repos ?? []),
     // Null when none are recorded or the read fails: the profile then leaves Recent moves out.
     moves: moves ? builderMoves(moves, now) : null,
     // Null when there are too few readings or the read fails: the profile then leaves the panel out.
