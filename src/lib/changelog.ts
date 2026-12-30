@@ -1900,6 +1900,13 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 
 export const METHOD_CHANGES: ChangeEntry[] = [
   {
+    date: "2026-12-30",
+    title: msg("Daily star counts are now kept long term"),
+    body: msg(
+      "Omnivarus now keeps one reading per repo per day for good: the last star and fork count of each UTC day, starting from 14 December 2026. Hourly readings are still deleted after 30 days, and the first of those deletes is due around 13 January 2027. Each new hourly reading updates its day's row. The daily readings are stored on the server only and no page, chart, score, label, flag or Call reads them yet. See Docs, Snapshots.",
+    ),
+  },
+  {
     date: "2026-12-28",
     title: msg("Malware guard: lures caught after their star burst"),
     body: msg(

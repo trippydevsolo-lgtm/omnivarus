@@ -90,7 +90,7 @@ const SECTIONS: {
     title: msg("Snapshots"),
     body: [
       msg(
-        "GitHub only reports a repository's current star count, not when each star happened. Omnivarus therefore records its own snapshot of stars and forks every time a repository is refreshed, at most once per 10 minutes, and keeps 30 days of history.",
+        "GitHub only reports a repository's current star count, not when each star happened. Omnivarus therefore records its own snapshot of stars and forks every time a repository is refreshed, at most once per 10 minutes. Hourly readings are kept for 30 days. One reading per repo per day, the last one of each UTC day, is kept long term; the site doesn't show those older daily readings yet.",
       ),
       msg(
         "The star chart on each dossier draws only these stored snapshots. Hover, tap or use the arrow keys to read one: its time, star count, change since the window began and change since the previous reading. Ranges longer than the readings so far are marked with a dot and the untracked stretch is hatched, never filled in.",
@@ -539,7 +539,7 @@ const SECTIONS: {
         "Repo analytics: open a repo's dossier at omnivarus.dev/repo/owner/name for stars, forks, 1-hour, 24-hour and 7-day growth, Early Signal, licence, safety checks and the Q-Day grade. Compare: /compare puts up to four repos side by side. Trending: the Screener, the homepage and the Call board rank by measured growth. Collections: each of our sectors has its own page at /sector/<name>. Developer analytics: Builders at /authors. README widgets: badges, repo cards and iframe widgets, all at omnivarus.dev/badge. API: the free public API at /api/public/v1, with no key.",
       ),
       msg(
-        "What we don't have: star history from before we started tracking a repo (our figures start at our first reading, and we keep 30 days of readings), pull request, issue and commit history, contributor locations and companies, the plain-English Data Explorer, and GitHub events back to 2011. Old OSS Insight links and widget URLs don't forward to us; swap them for ours by hand. For deep history, OSS Insight's own dataset (GitHub events up to 30 November 2026) is free to download.",
+        "What we don't have: star history from before we started tracking a repo (our figures start at our first reading; hourly readings are kept 30 days and one reading per repo per day is kept long term), pull request, issue and commit history, contributor locations and companies, the plain-English Data Explorer, and GitHub events back to 2011. Old OSS Insight links and widget URLs don't forward to us; swap them for ours by hand. For deep history, OSS Insight's own dataset (GitHub events up to 30 November 2026) is free to download.",
       ),
     ],
     sources: [

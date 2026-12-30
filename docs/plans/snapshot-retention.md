@@ -1,11 +1,11 @@
 # Snapshot retention plan
 
-Status: plan only. Nothing here is applied. Any database change below needs its own approval and runs as a guarded migration.
+Status: steps 1 and 3 are applied; step 2 is still a plan. Any further database change below needs its own approval and runs as a guarded migration.
 
 ## What happens today
 
 - Every hourly reading writes one row per repo to `repo_snapshots` (repo_id, taken_at, stars, forks).
-- `ingest_repos` ends with `DELETE FROM public.repo_snapshots WHERE taken_at < now() - interval '30 days'`. The public Docs already say Omnivarus keeps 30 days of history.
+- `ingest_repos` ends with `DELETE FROM public.repo_snapshots WHERE taken_at < now() - interval '30 days'`. The public Docs say hourly readings are kept 30 days and one reading per repo per day is kept long term.
 - Measured on 28 Dec 2026 (read-only): 710,453 rows, 66 MB with indexes (about 93 bytes a row), 2,638 repos with readings, 48,144 new rows in 24 hours, oldest row 14 Dec 2026 10:13 UTC. Whole database: 106 MB.
 
 ## What needs which readings
@@ -28,7 +28,7 @@ At today's write rate the table plateaus once the first deletes start (from abou
 
 1. **Before the first deletes: the `taken_at` index.** Done: applied 28 Dec 2026 as `0050_add_repo_snapshots_taken_at_index.sql` (`repo_snapshots_taken_at_idx`), so the hourly `taken_at < …` delete won't scan the whole table.
 2. **Downsample only when needed.** Trigger: snapshots past 250 MB, or tracked repos past about 5,000. Then thin readings older than 8 days to one per repo per 6 hours (keep the last reading of each 6-hour block), still excluding repos with an ungraded Call. That cuts the plateau by about 60% while momentum, Movers and Calls keep every reading they use; the 30-day dossier chart gets 4 points a day instead of 24.
-3. **Longer history (optional, a product decision):** keep one reading per repo per UTC day beyond 30 days. About 2,600 rows a day today (≈ 90 MB a year). Only worth it if dossiers get a 90-day or 1-year chart; the Docs line "keeps 30 days of history" changes with it.
+3. **Longer history: daily closes kept long term.** Done: applied 30 Dec 2026 as `0055_keep_repo_daily_closes.sql`. Table `repo_daily` (repo_id, day, stars, forks, taken_at; primary key (repo_id, day); no foreign key, so history survives a removed repo; RLS on, no policies, server-only) holds the last reading of each repo's UTC day. The `repo_snapshots_record_daily` trigger (after insert on `repo_snapshots`, security definer `record_repo_daily()`) upserts each new reading's day and replaces the stored row only when the new `taken_at` is the same or later. Backfilled from every reading on file: 37,858 rows for 2,831 repos, 14 to 30 Dec 2026, equal to the distinct (repo, UTC day) pairs in `repo_snapshots`; 3.4 MB with its index. About 2,800 rows a day, roughly 95 MB a year at today's repo count. The 30-day delete in `ingest_repos` and `repo_day_close()` are unchanged, and no page, score, label, flag or Call reads `repo_daily` yet: a 90-day or 1-year dossier chart would be a separate change.
 
 ## Draft SQL (not a migration, not applied)
 

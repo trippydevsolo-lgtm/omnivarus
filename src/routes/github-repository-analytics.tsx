@@ -31,7 +31,7 @@ const SECTIONS: { heading: string; body: ReactNode[] }[] = [
   {
     heading: "What gets measured",
     body: [
-      "Omnivarus reads public repositories through the official GitHub API. GitHub reports only a repository's current star count, not when each star arrived, so Omnivarus records its own reading of stars and forks every time a repository is refreshed, at most once every 10 minutes, and keeps 30 days of history.",
+      "Omnivarus reads public repositories through the official GitHub API. GitHub reports only a repository's current star count, not when each star arrived, so Omnivarus records its own reading of stars and forks every time a repository is refreshed, at most once every 10 minutes. Hourly readings are kept for 30 days, and one reading per repo per day is kept long term.",
       <Rich
         text={msg(
           "Every number about growth comes from those stored readings. The star chart on a dossier draws only readings that were actually taken; a stretch with no readings is hatched, never filled in. See <0>Snapshots</0> in the Method.",

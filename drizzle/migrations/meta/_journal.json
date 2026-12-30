@@ -386,6 +386,13 @@
       "when": 1798649155508,
       "tag": "0054_note_early_daily_server_only",
       "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1798650018771,
+      "tag": "0055_keep_repo_daily_closes",
+      "breakpoints": true
     }
   ]
 }

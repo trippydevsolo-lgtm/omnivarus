@@ -553,6 +553,31 @@ export type Database = {
           },
         ]
       }
+      repo_daily: {
+        Row: {
+          day: string
+          forks: number
+          repo_id: number
+          stars: number
+          taken_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          day: string
+          forks: number
+          repo_id: number
+          stars: number
+          taken_at: string
+        }
+        Update: {
+          day?: string
+          forks?: number
+          repo_id?: number
+          stars?: number
+          taken_at?: string
+        }
+        Relationships: []
+      }
       repo_reports: {
         Row: {
           admin_note: string | null
