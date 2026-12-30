@@ -4216,5 +4216,15 @@
   "+{n} more": "+{n}개 더",
   "The license GitHub reports for each tracked repo, grouped by tier. Custom means GitHub found a license file it can't match to a standard license; a repo's dossier reads that file. Not legal advice.": "추적 중인 각 저장소에 대해 GitHub가 보고한 라이선스를 등급별로 묶었습니다. Custom은 GitHub가 표준 라이선스와 맞출 수 없는 라이선스 파일을 찾았다는 뜻이며, 저장소 도시에에서 그 파일을 읽습니다. 법률 자문이 아닙니다.",
   "Builder profiles show licenses": "빌더 프로필에 라이선스 표시",
-  "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.": "추적 중인 저장소가 2개 이상인 빌더 프로필에 라이선스 패널이 생겼습니다. 각 라이선스 등급에 속한 저장소 수, GitHub가 보고한 라이선스 ID, 해당 저장소를 보여 줍니다. GitHub가 보고한 라이선스를 사용하고 라이선스 파일은 읽지 않으므로 GitHub가 맞추지 못한 저장소는 Custom으로 셉니다. 법률 자문이 아닙니다. 표시 전용: 데이터베이스, 점수, 라벨, 플래그, Call 변경 없음."
+  "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.": "추적 중인 저장소가 2개 이상인 빌더 프로필에 라이선스 패널이 생겼습니다. 각 라이선스 등급에 속한 저장소 수, GitHub가 보고한 라이선스 ID, 해당 저장소를 보여 줍니다. GitHub가 보고한 라이선스를 사용하고 라이선스 파일은 읽지 않으므로 GitHub가 맞추지 못한 저장소는 Custom으로 셉니다. 법률 자문이 아닙니다. 표시 전용: 데이터베이스, 점수, 라벨, 플래그, Call 변경 없음.",
+  "People committing": "커밋한 사람",
+  "Commits read": "읽은 커밋",
+  "By the owner": "소유자 비율",
+  "Who commits to their repos": "이 빌더의 저장소에 커밋하는 사람",
+  "Owner": "소유자",
+  "{n} more people not listed.": "{n}명은 더 표시하지 않았습니다.",
+  "Bots and AI co-author tags left out: {n}": "제외한 봇과 AI 공동 작성자 태그: {n}",
+  "From the commits Omnivarus read on this builder's tracked repos: up to the latest 100 per repo from the last 90 days. A dash for the owner means they don't commit under this account, as with most organizations.": "Omnivarus가 이 빌더의 추적 저장소에서 읽은 커밋 기준입니다. 저장소마다 최근 90일 중 최신 100개까지입니다. 소유자 칸의 대시는 대부분의 조직처럼 이 계정으로 커밋하지 않는다는 뜻입니다.",
+  "Builder profiles show who commits to their repos": "빌더 프로필에 저장소 커밋 참여자 표시",
+  "Builder profiles now have a Who commits to their repos panel: how many people Omnivarus saw committing to the builder's own tracked repos, how many of those commits were the owner's, and the busiest committers with links to their profiles. It counts the commits Omnivarus read, up to the latest 100 per repo from the last 90 days, and leaves out bots and AI co-author tags. Display only: no database, score, label, flag or Call changes.": "빌더 프로필에 '이 빌더의 저장소에 커밋하는 사람' 패널이 생겼습니다. Omnivarus가 빌더 자신의 추적 저장소에서 본 커밋 참여자 수, 그중 소유자 커밋 비율, 가장 활발한 커밋 참여자(프로필 링크 포함)를 보여 줍니다. Omnivarus가 읽은 커밋(저장소마다 최근 90일 중 최신 100개까지)을 세며 봇과 AI 공동 작성자 태그는 제외합니다. 표시 전용: 데이터베이스, 점수, 라벨, 플래그, Call 변경 없음."
 }

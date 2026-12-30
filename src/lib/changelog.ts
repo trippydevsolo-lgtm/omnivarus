@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("Builder profiles show who commits to their repos"),
+    body: msg(
+      "Builder profiles now have a Who commits to their repos panel: how many people Omnivarus saw committing to the builder's own tracked repos, how many of those commits were the owner's, and the busiest committers with links to their profiles. It counts the commits Omnivarus read, up to the latest 100 per repo from the last 90 days, and leaves out bots and AI co-author tags. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("Builder profiles show licenses"),
     body: msg(
       "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.",

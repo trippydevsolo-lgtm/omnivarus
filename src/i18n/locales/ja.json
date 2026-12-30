@@ -4216,5 +4216,15 @@
   "+{n} more": "他 {n} 件",
   "The license GitHub reports for each tracked repo, grouped by tier. Custom means GitHub found a license file it can't match to a standard license; a repo's dossier reads that file. Not legal advice.": "追跡中の各リポジトリについて GitHub が報告するライセンスを区分ごとにまとめたものです。Custom は、GitHub が標準ライセンスに照合できないライセンスファイルを見つけたことを意味します。リポジトリのドシエではそのファイルを読みます。法的助言ではありません。",
   "Builder profiles show licenses": "ビルダープロフィールにライセンスを表示",
-  "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.": "追跡中のリポジトリが2件以上あるビルダープロフィールに「ライセンス」パネルを追加しました。各ライセンス区分に入るリポジトリ数、GitHub が報告するライセンス ID、該当リポジトリを表示します。GitHub が報告するライセンスを使い、ライセンスファイルは読まないため、GitHub が照合できないリポジトリは Custom として数えます。法的助言ではありません。表示のみ：データベース、スコア、ラベル、フラグ、Call の変更はありません。"
+  "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.": "追跡中のリポジトリが2件以上あるビルダープロフィールに「ライセンス」パネルを追加しました。各ライセンス区分に入るリポジトリ数、GitHub が報告するライセンス ID、該当リポジトリを表示します。GitHub が報告するライセンスを使い、ライセンスファイルは読まないため、GitHub が照合できないリポジトリは Custom として数えます。法的助言ではありません。表示のみ：データベース、スコア、ラベル、フラグ、Call の変更はありません。",
+  "People committing": "コミットした人",
+  "Commits read": "読んだコミット",
+  "By the owner": "オーナーによる",
+  "Who commits to their repos": "このビルダーのリポジトリにコミットしている人",
+  "Owner": "オーナー",
+  "{n} more people not listed.": "他 {n} 人は表示していません。",
+  "Bots and AI co-author tags left out: {n}": "除外したボットと AI 共著タグ: {n}",
+  "From the commits Omnivarus read on this builder's tracked repos: up to the latest 100 per repo from the last 90 days. A dash for the owner means they don't commit under this account, as with most organizations.": "このビルダーの追跡中リポジトリで Omnivarus が読んだコミット（各リポジトリで直近90日の最新100件まで）に基づきます。オーナー欄のダッシュは、多くの組織と同様、このアカウントではコミットしていないことを示します。",
+  "Builder profiles show who commits to their repos": "ビルダープロフィールにリポジトリへのコミット者を表示",
+  "Builder profiles now have a Who commits to their repos panel: how many people Omnivarus saw committing to the builder's own tracked repos, how many of those commits were the owner's, and the busiest committers with links to their profiles. It counts the commits Omnivarus read, up to the latest 100 per repo from the last 90 days, and leaves out bots and AI co-author tags. Display only: no database, score, label, flag or Call changes.": "ビルダープロフィールに「リポジトリへのコミット者」パネルを追加しました。ビルダー自身の追跡中リポジトリで Omnivarus が確認したコミット者の人数、そのうちオーナーによるコミットの割合、主なコミット者（プロフィールへのリンク付き）を表示します。Omnivarus が読んだコミット（各リポジトリで直近90日の最新100件まで）を数え、ボットと AI 共著タグは除外します。表示のみ：データベース、スコア、ラベル、フラグ、Call の変更はありません。"
 }

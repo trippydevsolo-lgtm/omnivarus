@@ -11,6 +11,7 @@ import { BuilderCalls } from "@/components/builder-calls";
 import { BuilderGrowth } from "@/components/builder-growth";
 import { ConcentrationTile, SectorFootprint } from "@/components/builder-portfolio";
 import { BuilderRepoList, isNewRepo } from "@/components/builder-repos";
+import { BuilderCommitters } from "@/components/builder-committers";
 import { BuilderFollowers } from "@/components/builder-followers";
 import { BuilderLicences } from "@/components/builder-licences";
 import { BuilderMoves } from "@/components/builder-moves";
@@ -222,6 +223,7 @@ function AuthorPage() {
             <BuilderMoves moves={author.moves} />
             <BuilderFollowers history={author.followerHistory} />
             <BuilderLicences licences={author.licences} />
+            <BuilderCommitters committers={author.committers} />
           </div>
 
           <div className="mt-12 xl:col-start-1 xl:row-span-2 xl:row-start-1">

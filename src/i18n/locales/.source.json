@@ -4034,7 +4034,17 @@
   "+{n} more": "8510421949",
   "The license GitHub reports for each tracked repo, grouped by tier. Custom means GitHub found a license file it can't match to a standard license; a repo's dossier reads that file. Not legal advice.": "65833cdde3",
   "Builder profiles show licenses": "bf062e63f5",
-  "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.": "8afcabcc8d"
+  "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.": "8afcabcc8d",
+  "People committing": "5d5925b08d",
+  "Commits read": "2b37210040",
+  "By the owner": "496903bc46",
+  "Who commits to their repos": "6726d987f3",
+  "Owner": "89ff31225c",
+  "{n} more people not listed.": "6364218cde",
+  "Bots and AI co-author tags left out: {n}": "d4568ae8a0",
+  "From the commits Omnivarus read on this builder's tracked repos: up to the latest 100 per repo from the last 90 days. A dash for the owner means they don't commit under this account, as with most organizations.": "2bd34e7641",
+  "Builder profiles show who commits to their repos": "d34bcff567",
+  "Builder profiles now have a Who commits to their repos panel: how many people Omnivarus saw committing to the builder's own tracked repos, how many of those commits were the owner's, and the busiest committers with links to their profiles. It counts the commits Omnivarus read, up to the latest 100 per repo from the last 90 days, and leaves out bots and AI co-author tags. Display only: no database, score, label, flag or Call changes.": "1fcd84eb7f"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -8091,7 +8101,17 @@
   "+{n} more": "8510421949",
   "The license GitHub reports for each tracked repo, grouped by tier. Custom means GitHub found a license file it can't match to a standard license; a repo's dossier reads that file. Not legal advice.": "65833cdde3",
   "Builder profiles show licenses": "bf062e63f5",
-  "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.": "8afcabcc8d"
+  "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.": "8afcabcc8d",
+  "People committing": "5d5925b08d",
+  "Commits read": "2b37210040",
+  "By the owner": "496903bc46",
+  "Who commits to their repos": "6726d987f3",
+  "Owner": "89ff31225c",
+  "{n} more people not listed.": "6364218cde",
+  "Bots and AI co-author tags left out: {n}": "d4568ae8a0",
+  "From the commits Omnivarus read on this builder's tracked repos: up to the latest 100 per repo from the last 90 days. A dash for the owner means they don't commit under this account, as with most organizations.": "2bd34e7641",
+  "Builder profiles show who commits to their repos": "d34bcff567",
+  "Builder profiles now have a Who commits to their repos panel: how many people Omnivarus saw committing to the builder's own tracked repos, how many of those commits were the owner's, and the busiest committers with links to their profiles. It counts the commits Omnivarus read, up to the latest 100 per repo from the last 90 days, and leaves out bots and AI co-author tags. Display only: no database, score, label, flag or Call changes.": "1fcd84eb7f"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -12148,7 +12168,17 @@
   "+{n} more": "8510421949",
   "The license GitHub reports for each tracked repo, grouped by tier. Custom means GitHub found a license file it can't match to a standard license; a repo's dossier reads that file. Not legal advice.": "65833cdde3",
   "Builder profiles show licenses": "bf062e63f5",
-  "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.": "8afcabcc8d"
+  "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.": "8afcabcc8d",
+  "People committing": "5d5925b08d",
+  "Commits read": "2b37210040",
+  "By the owner": "496903bc46",
+  "Who commits to their repos": "6726d987f3",
+  "Owner": "89ff31225c",
+  "{n} more people not listed.": "6364218cde",
+  "Bots and AI co-author tags left out: {n}": "d4568ae8a0",
+  "From the commits Omnivarus read on this builder's tracked repos: up to the latest 100 per repo from the last 90 days. A dash for the owner means they don't commit under this account, as with most organizations.": "2bd34e7641",
+  "Builder profiles show who commits to their repos": "d34bcff567",
+  "Builder profiles now have a Who commits to their repos panel: how many people Omnivarus saw committing to the builder's own tracked repos, how many of those commits were the owner's, and the busiest committers with links to their profiles. It counts the commits Omnivarus read, up to the latest 100 per repo from the last 90 days, and leaves out bots and AI co-author tags. Display only: no database, score, label, flag or Call changes.": "1fcd84eb7f"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -16205,7 +16235,17 @@
   "+{n} more": "8510421949",
   "The license GitHub reports for each tracked repo, grouped by tier. Custom means GitHub found a license file it can't match to a standard license; a repo's dossier reads that file. Not legal advice.": "65833cdde3",
   "Builder profiles show licenses": "bf062e63f5",
-  "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.": "8afcabcc8d"
+  "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.": "8afcabcc8d",
+  "People committing": "5d5925b08d",
+  "Commits read": "2b37210040",
+  "By the owner": "496903bc46",
+  "Who commits to their repos": "6726d987f3",
+  "Owner": "89ff31225c",
+  "{n} more people not listed.": "6364218cde",
+  "Bots and AI co-author tags left out: {n}": "d4568ae8a0",
+  "From the commits Omnivarus read on this builder's tracked repos: up to the latest 100 per repo from the last 90 days. A dash for the owner means they don't commit under this account, as with most organizations.": "2bd34e7641",
+  "Builder profiles show who commits to their repos": "d34bcff567",
+  "Builder profiles now have a Who commits to their repos panel: how many people Omnivarus saw committing to the builder's own tracked repos, how many of those commits were the owner's, and the busiest committers with links to their profiles. It counts the commits Omnivarus read, up to the latest 100 per repo from the last 90 days, and leaves out bots and AI co-author tags. Display only: no database, score, label, flag or Call changes.": "1fcd84eb7f"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -20262,7 +20302,17 @@
   "+{n} more": "8510421949",
   "The license GitHub reports for each tracked repo, grouped by tier. Custom means GitHub found a license file it can't match to a standard license; a repo's dossier reads that file. Not legal advice.": "65833cdde3",
   "Builder profiles show licenses": "bf062e63f5",
-  "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.": "8afcabcc8d"
+  "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.": "8afcabcc8d",
+  "People committing": "5d5925b08d",
+  "Commits read": "2b37210040",
+  "By the owner": "496903bc46",
+  "Who commits to their repos": "6726d987f3",
+  "Owner": "89ff31225c",
+  "{n} more people not listed.": "6364218cde",
+  "Bots and AI co-author tags left out: {n}": "d4568ae8a0",
+  "From the commits Omnivarus read on this builder's tracked repos: up to the latest 100 per repo from the last 90 days. A dash for the owner means they don't commit under this account, as with most organizations.": "2bd34e7641",
+  "Builder profiles show who commits to their repos": "d34bcff567",
+  "Builder profiles now have a Who commits to their repos panel: how many people Omnivarus saw committing to the builder's own tracked repos, how many of those commits were the owner's, and the busiest committers with links to their profiles. It counts the commits Omnivarus read, up to the latest 100 per repo from the last 90 days, and leaves out bots and AI co-author tags. Display only: no database, score, label, flag or Call changes.": "1fcd84eb7f"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -24322,7 +24372,17 @@
   "+{n} more": "8510421949",
   "The license GitHub reports for each tracked repo, grouped by tier. Custom means GitHub found a license file it can't match to a standard license; a repo's dossier reads that file. Not legal advice.": "65833cdde3",
   "Builder profiles show licenses": "bf062e63f5",
-  "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.": "8afcabcc8d"
+  "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.": "8afcabcc8d",
+  "People committing": "5d5925b08d",
+  "Commits read": "2b37210040",
+  "By the owner": "496903bc46",
+  "Who commits to their repos": "6726d987f3",
+  "Owner": "89ff31225c",
+  "{n} more people not listed.": "6364218cde",
+  "Bots and AI co-author tags left out: {n}": "d4568ae8a0",
+  "From the commits Omnivarus read on this builder's tracked repos: up to the latest 100 per repo from the last 90 days. A dash for the owner means they don't commit under this account, as with most organizations.": "2bd34e7641",
+  "Builder profiles show who commits to their repos": "d34bcff567",
+  "Builder profiles now have a Who commits to their repos panel: how many people Omnivarus saw committing to the builder's own tracked repos, how many of those commits were the owner's, and the busiest committers with links to their profiles. It counts the commits Omnivarus read, up to the latest 100 per repo from the last 90 days, and leaves out bots and AI co-author tags. Display only: no database, score, label, flag or Call changes.": "1fcd84eb7f"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -28359,7 +28419,17 @@
   "+{n} more": "8510421949",
   "The license GitHub reports for each tracked repo, grouped by tier. Custom means GitHub found a license file it can't match to a standard license; a repo's dossier reads that file. Not legal advice.": "65833cdde3",
   "Builder profiles show licenses": "bf062e63f5",
-  "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.": "8afcabcc8d"
+  "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.": "8afcabcc8d",
+  "People committing": "5d5925b08d",
+  "Commits read": "2b37210040",
+  "By the owner": "496903bc46",
+  "Who commits to their repos": "6726d987f3",
+  "Owner": "89ff31225c",
+  "{n} more people not listed.": "6364218cde",
+  "Bots and AI co-author tags left out: {n}": "d4568ae8a0",
+  "From the commits Omnivarus read on this builder's tracked repos: up to the latest 100 per repo from the last 90 days. A dash for the owner means they don't commit under this account, as with most organizations.": "2bd34e7641",
+  "Builder profiles show who commits to their repos": "d34bcff567",
+  "Builder profiles now have a Who commits to their repos panel: how many people Omnivarus saw committing to the builder's own tracked repos, how many of those commits were the owner's, and the busiest committers with links to their profiles. It counts the commits Omnivarus read, up to the latest 100 per repo from the last 90 days, and leaves out bots and AI co-author tags. Display only: no database, score, label, flag or Call changes.": "1fcd84eb7f"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -32396,7 +32466,17 @@
   "+{n} more": "8510421949",
   "The license GitHub reports for each tracked repo, grouped by tier. Custom means GitHub found a license file it can't match to a standard license; a repo's dossier reads that file. Not legal advice.": "65833cdde3",
   "Builder profiles show licenses": "bf062e63f5",
-  "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.": "8afcabcc8d"
+  "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.": "8afcabcc8d",
+  "People committing": "5d5925b08d",
+  "Commits read": "2b37210040",
+  "By the owner": "496903bc46",
+  "Who commits to their repos": "6726d987f3",
+  "Owner": "89ff31225c",
+  "{n} more people not listed.": "6364218cde",
+  "Bots and AI co-author tags left out: {n}": "d4568ae8a0",
+  "From the commits Omnivarus read on this builder's tracked repos: up to the latest 100 per repo from the last 90 days. A dash for the owner means they don't commit under this account, as with most organizations.": "2bd34e7641",
+  "Builder profiles show who commits to their repos": "d34bcff567",
+  "Builder profiles now have a Who commits to their repos panel: how many people Omnivarus saw committing to the builder's own tracked repos, how many of those commits were the owner's, and the busiest committers with links to their profiles. It counts the commits Omnivarus read, up to the latest 100 per repo from the last 90 days, and leaves out bots and AI co-author tags. Display only: no database, score, label, flag or Call changes.": "1fcd84eb7f"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -36433,7 +36513,17 @@
   "+{n} more": "8510421949",
   "The license GitHub reports for each tracked repo, grouped by tier. Custom means GitHub found a license file it can't match to a standard license; a repo's dossier reads that file. Not legal advice.": "65833cdde3",
   "Builder profiles show licenses": "bf062e63f5",
-  "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.": "8afcabcc8d"
+  "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.": "8afcabcc8d",
+  "People committing": "5d5925b08d",
+  "Commits read": "2b37210040",
+  "By the owner": "496903bc46",
+  "Who commits to their repos": "6726d987f3",
+  "Owner": "89ff31225c",
+  "{n} more people not listed.": "6364218cde",
+  "Bots and AI co-author tags left out: {n}": "d4568ae8a0",
+  "From the commits Omnivarus read on this builder's tracked repos: up to the latest 100 per repo from the last 90 days. A dash for the owner means they don't commit under this account, as with most organizations.": "2bd34e7641",
+  "Builder profiles show who commits to their repos": "d34bcff567",
+  "Builder profiles now have a Who commits to their repos panel: how many people Omnivarus saw committing to the builder's own tracked repos, how many of those commits were the owner's, and the busiest committers with links to their profiles. It counts the commits Omnivarus read, up to the latest 100 per repo from the last 90 days, and leaves out bots and AI co-author tags. Display only: no database, score, label, flag or Call changes.": "1fcd84eb7f"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -40493,7 +40583,17 @@
   "+{n} more": "8510421949",
   "The license GitHub reports for each tracked repo, grouped by tier. Custom means GitHub found a license file it can't match to a standard license; a repo's dossier reads that file. Not legal advice.": "65833cdde3",
   "Builder profiles show licenses": "bf062e63f5",
-  "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.": "8afcabcc8d"
+  "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.": "8afcabcc8d",
+  "People committing": "5d5925b08d",
+  "Commits read": "2b37210040",
+  "By the owner": "496903bc46",
+  "Who commits to their repos": "6726d987f3",
+  "Owner": "89ff31225c",
+  "{n} more people not listed.": "6364218cde",
+  "Bots and AI co-author tags left out: {n}": "d4568ae8a0",
+  "From the commits Omnivarus read on this builder's tracked repos: up to the latest 100 per repo from the last 90 days. A dash for the owner means they don't commit under this account, as with most organizations.": "2bd34e7641",
+  "Builder profiles show who commits to their repos": "d34bcff567",
+  "Builder profiles now have a Who commits to their repos panel: how many people Omnivarus saw committing to the builder's own tracked repos, how many of those commits were the owner's, and the busiest committers with links to their profiles. It counts the commits Omnivarus read, up to the latest 100 per repo from the last 90 days, and leaves out bots and AI co-author tags. Display only: no database, score, label, flag or Call changes.": "1fcd84eb7f"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -44551,6 +44651,16 @@
   "+{n} more": "8510421949",
   "The license GitHub reports for each tracked repo, grouped by tier. Custom means GitHub found a license file it can't match to a standard license; a repo's dossier reads that file. Not legal advice.": "65833cdde3",
   "Builder profiles show licenses": "bf062e63f5",
-  "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.": "8afcabcc8d"
+  "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.": "8afcabcc8d",
+  "People committing": "5d5925b08d",
+  "Commits read": "2b37210040",
+  "By the owner": "496903bc46",
+  "Who commits to their repos": "6726d987f3",
+  "Owner": "89ff31225c",
+  "{n} more people not listed.": "6364218cde",
+  "Bots and AI co-author tags left out: {n}": "d4568ae8a0",
+  "From the commits Omnivarus read on this builder's tracked repos: up to the latest 100 per repo from the last 90 days. A dash for the owner means they don't commit under this account, as with most organizations.": "2bd34e7641",
+  "Builder profiles show who commits to their repos": "d34bcff567",
+  "Builder profiles now have a Who commits to their repos panel: how many people Omnivarus saw committing to the builder's own tracked repos, how many of those commits were the owner's, and the busiest committers with links to their profiles. It counts the commits Omnivarus read, up to the latest 100 per repo from the last 90 days, and leaves out bots and AI co-author tags. Display only: no database, score, label, flag or Call changes.": "1fcd84eb7f"
  }
 }
