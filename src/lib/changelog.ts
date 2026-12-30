@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("Builder profile fixes: sector rank and search"),
+    body: msg(
+      "The Rank in their main sector panel added up 7-day percentages and showed them as stars, so its 7-day rank and star count were wrong. It now counts the stars each repo gained, the same way as the rest of the site. The Find a builder box now explains logins with the wrong characters or more than 39 characters instead of running off the screen, and Enter opens the top match. Repo names next to a New repo tag no longer get cut off on phones, and links in the builder panels are easier to tap. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("Search on the Builders page"),
     body: msg(
       "The Builders page has a Find a builder search box. Type a GitHub login and matching tracked builders show with their repo count and stars, each linking to their profile. It says so when nobody matches. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.",

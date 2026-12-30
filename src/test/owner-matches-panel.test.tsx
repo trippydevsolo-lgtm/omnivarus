@@ -35,4 +35,12 @@ describe("OwnerMatches on the Builders page", () => {
     wrap(<OwnerMatches q="a" sayNone />);
     expect(screen.getByRole("status").textContent).toContain("at least 2 letters");
   });
+  it("says which characters a login can have", () => {
+    wrap(<OwnerMatches q="<b>x</b>" sayNone />);
+    expect(screen.getByRole("status").textContent).toContain("letters, numbers and hyphens");
+  });
+  it("says a login is at most 39 characters", () => {
+    wrap(<OwnerMatches q={"x".repeat(80)} sayNone />);
+    expect(screen.getByRole("status").textContent).toContain("at most 39");
+  });
 });

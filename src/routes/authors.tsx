@@ -3,7 +3,7 @@ import { Count } from "@/components/count";
 import { previewText } from "@/lib/feeds";
 import { RouteError } from "@/components/route-states";
 import { useQuery } from "@tanstack/react-query";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 
 import { LayoutGrid, List, Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -22,7 +22,8 @@ import { SectorChip } from "@/components/repo-bits";
 import { RISING_RATIO } from "@/lib/builders";
 import type { getBuilders } from "@/lib/builders.functions";
 import type { getAuthorsPage } from "@/lib/radar.functions";
-import { authorsQuery, buildersQuery, followersQuery } from "@/lib/radar.queries";
+import { ownerQuery } from "@/lib/owner-search";
+import { authorsQuery, buildersQuery, followersQuery, ownerSearchQuery } from "@/lib/radar.queries";
 import { fixed1 } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
@@ -117,14 +118,25 @@ export const Route = createFileRoute("/authors")({
 /** Finds a builder by login and links to their profile. Local to the page; the URL doesn't change. */
 function BuilderSearch() {
   const tr = useT();
+  const go = useNavigate();
   const [text, setText] = useState("");
   const [q, setQ] = useState("");
   useEffect(() => {
     const t = setTimeout(() => setQ(text.trim()), 250);
     return () => clearTimeout(t);
   }, [text]);
+  // Same query as the match list below, so Enter opens the top match the list already shows.
+  const owner = ownerQuery(q);
+  const { data: matches } = useQuery({ ...ownerSearchQuery(owner), enabled: !!owner });
+  const onSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const top = matches?.[0];
+    if (top && ownerQuery(text) === owner) {
+      void go({ to: "/author/$login", params: { login: top.login } });
+    }
+  };
   return (
-    <form role="search" className="mt-8 max-w-2xl" onSubmit={(e) => e.preventDefault()}>
+    <form role="search" className="mt-8 max-w-2xl" onSubmit={onSubmit}>
       <label className="block">
         <span className="label-mono mb-1 block text-muted-foreground">{tr("Find a builder")}</span>
         <span className="flex min-h-11 items-center gap-3 border border-border bg-background px-3 focus-within:border-signal">

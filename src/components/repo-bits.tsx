@@ -355,7 +355,8 @@ export function RepoLine({
           params={{ owner: repo.owner, name: repo.name }}
           className="group min-w-0"
         >
-          <span className="flex min-w-0 items-center gap-2">
+          {/* Wraps so a tag drops below a short name on phones instead of cutting it to "dar…". */}
+          <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
             {repo.avatar_url ? (
               <img
                 src={`${repo.avatar_url}&s=48`}
