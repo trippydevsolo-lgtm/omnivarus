@@ -73,5 +73,11 @@
     "few": "Репозиторий {fullName}, {stars} звезды",
     "many": "Репозиторий {fullName}, {stars} звёзд",
     "other": "Репозиторий {fullName}, {stars} звезды"
+  },
+  "{count} commits": {
+    "one": "{count} коммит",
+    "few": "{count} коммита",
+    "many": "{count} коммитов",
+    "other": "{count} коммита"
   }
 }

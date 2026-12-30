@@ -2734,7 +2734,6 @@
   "{hits} of {resolved} calls hit": "{hits} {resolved} Call被击中",
   "Signed-in Omnivarus members following this builder. Totals only.": "已登录并关注该开发者的 Omnivarus 成员。仅统计总数。",
   "Read from GitHub. Not counted in Followers trending.": "读取自 GitHub。不计入“关注者趋势”。",
-  "Not read from GitHub yet.": "尚未从 GitHub 读取。",
   "How follower counts work / why the two numbers differ": "关注者统计方式 / 为何两个数字不同",
   "Recent launches": "近期发布",
   "Repositories created in the last 90 days.": "过去 90 天内创建的仓库。",
@@ -4175,5 +4174,10 @@
   "{day}, stars gained: {n}": "{day}，新增星标：{n}",
   "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "计算方式与板块图表相同。虚线日表示没有可对比的读数。仓库从有读数的第二天起才计入，因此新跟踪仓库已有的星标不会被算作增长，减少的星标也不会抵消增长。它可能与本页其他 7 天数据略有差异，那些数据是用现在与约 7 天前的一次读数对比。",
   "Builder profiles show stars gained per day": "构建者主页显示每日新增星标",
-  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "构建者主页现在会显示其跟踪仓库在最近 7 天每一天新增的星标，数据来自已保存的读数，计算方式与板块图表相同。仓库从有读数的第二天起才计入，因此新跟踪仓库已有的星标不会被算作增长。至少 3 天有读数之前，该面板保持隐藏。仅为显示：数据库、评分、标签、标记或 Call 均无变化。"
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "构建者主页现在会显示其跟踪仓库在最近 7 天每一天新增的星标，数据来自已保存的读数，计算方式与板块图表相同。仓库从有读数的第二天起才计入，因此新跟踪仓库已有的星标不会被算作增长。至少 3 天有读数之前，该面板保持隐藏。仅为显示：数据库、评分、标签、标记或 Call 均无变化。",
+  "1 commit": "1 次提交",
+  "{count} commits": "{count} 次提交",
+  "Not read yet. Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "尚未读取。Omnivarus 从它读取过提交的人那里读取关注者数，因此组织和尚未读取到提交的开发者不显示。",
+  "Builder pages: commit counts in your language, and why some follower counts are missing": "开发者页面：提交数以你的语言显示，并说明部分关注者数为何缺失",
+  "The Also commits to list on a builder's page now writes its commit counts in the page language. When a builder shows no GitHub follower count, the page now says why: Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "开发者页面上的“也贡献代码至”列表现在以页面语言显示提交数。当开发者没有 GitHub 关注者数时，页面会说明原因：Omnivarus 从它读取过提交的人那里读取关注者数，因此组织和尚未读取到提交的开发者不显示。"
 }
