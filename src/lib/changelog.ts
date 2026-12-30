@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("Shorter Sectors Table rows on phones"),
+    body: msg(
+      "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("Sectors opens on the Table"),
     body: msg(
       "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.",

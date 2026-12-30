@@ -4105,5 +4105,8 @@
   "Bigger tap targets on sector pages": "板块页面的点按区域更大",
   "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "在板块页面的增长分布、活跃还是停滞、构建者和新来者中，仓库、构建者和相邻板块的链接现在至少 24px 高，在手机上更容易点按，并达到 WCAG 2.2 的最小目标尺寸。仅显示调整：没有数据库、评分、标签、标记或 Call 的变更。",
   "Sectors opens on the Table": "板块页面默认打开表格",
-  "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "omnivarus.dev/sectors 现在默认打开表格，标签栏中表格排在第一，其后是热力图和图表。热力图有自己的链接（?view=heat）。指定了视图的旧链接（如 ?view=table）仍会打开同一视图。仅显示调整：没有数据库、评分、标签、标记或 Call 的变更。"
+  "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "omnivarus.dev/sectors 现在默认打开表格，标签栏中表格排在第一，其后是热力图和图表。热力图有自己的链接（?view=heat）。指定了视图的旧链接（如 ?view=table）仍会打开同一视图。仅显示调整：没有数据库、评分、标签、标记或 Call 的变更。",
+  "Shorter Sectors Table rows on phones": "手机上的板块表格行更短",
+  "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.": "在手机和平板上，表格中的每个板块现在是一行简短信息：名称、动量中位数、24 小时变化和 24 小时星标数。点按该行即可展开其余内容：仓库数、已测量数量、新发布、信号、各时间窗口的增长以及最受关注的仓库。仅为显示调整：不改动数据库、评分、标签、标记或 Call。",
+  "24h stars": "24 小时星标"
 }
