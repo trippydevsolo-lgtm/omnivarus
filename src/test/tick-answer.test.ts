@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { answerTickQuickly } from "@/lib/tick-answer";
+import { answerTickQuickly, findWaitUntil } from "@/lib/tick-answer";
 
 const later = (ms: number, r: Response) =>
   new Promise<Response>((ok) => setTimeout(() => ok(r), ms));
@@ -27,5 +27,35 @@ describe("tick job answers the scheduler before its 5s limit", () => {
   it("waits for the run where the host cannot keep it going", async () => {
     const res = await answerTickQuickly(later(30, Response.json({ ok: true })), undefined, 5);
     expect(res.status).toBe(200);
+  });
+});
+
+describe("findWaitUntil", () => {
+  it("uses the worker context when the entry gets one", () => {
+    const calls: unknown[] = [];
+    const ctx = { waitUntil: (p: Promise<unknown>) => void calls.push(p) };
+    const w = findWaitUntil(new Request("https://x.test/"), ctx);
+    w?.(Promise.resolve(1));
+    expect(calls).toHaveLength(1);
+  });
+  it("falls back to request.waitUntil, which is how the host passes it", () => {
+    const calls: unknown[] = [];
+    const req = Object.assign(new Request("https://x.test/"), {
+      waitUntil: (p: Promise<unknown>) => void calls.push(p),
+    });
+    findWaitUntil(req, undefined)?.(Promise.resolve(1));
+    expect(calls).toHaveLength(1);
+  });
+  it("falls back to request.runtime.cloudflare.context", () => {
+    const calls: unknown[] = [];
+    const context = { waitUntil: (p: Promise<unknown>) => void calls.push(p) };
+    const req = Object.assign(new Request("https://x.test/"), {
+      runtime: { cloudflare: { context } },
+    });
+    findWaitUntil(req, undefined)?.(Promise.resolve(1));
+    expect(calls).toHaveLength(1);
+  });
+  it("returns undefined when the host offers nothing", () => {
+    expect(findWaitUntil(new Request("https://x.test/"), undefined)).toBeUndefined();
   });
 });

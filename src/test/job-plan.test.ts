@@ -190,7 +190,7 @@ describe("time-budgeted work", () => {
 
 describe("step budgets fit the host window", () => {
   it("keeps enrich, guard and readings budgets well under 10 s of background work", () => {
-    expect(TICK_ANSWER_MS).toBe(3000);
+    expect(TICK_ANSWER_MS).toBe(1500);
     expect(ENRICH_BUDGET_MS).toBeLessThanOrEqual(HOST_BACKGROUND_MS - BACKGROUND_MARGIN_MS);
     expect(GUARD_BUDGET_MS).toBeLessThanOrEqual(HOST_BACKGROUND_MS - BACKGROUND_MARGIN_MS);
     expect(GUARD_TICK_BUDGET_MS).toBeLessThanOrEqual(HOST_BACKGROUND_MS - 2_000);
