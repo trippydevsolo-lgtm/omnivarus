@@ -4160,5 +4160,11 @@
   "7-day stars": "7 天星标",
   "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "“7 天星标”只计入有 7 天测量读数的仓库。短横表示该领域还没有仓库有读数。领域是 Omnivarus 的分类，不是构建者自己选的标签。",
   "Builder profiles use the full width on desktop": "构建者主页在桌面端使用全部宽度",
-  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "在宽屏上，构建者页面以前只到约 1,000px，右侧留空。现在统计数据横跨整个页面；从 1,280px 起，仓库列表位于主栏，领域分布、也贡献代码至和合作开发者在旁边一栏。手机和平板的顺序不变。仅为显示变化：数据库、分数、标签、标记和 Calls 均未改变。"
+  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "在宽屏上，构建者页面以前只到约 1,000px，右侧留空。现在统计数据横跨整个页面；从 1,280px 起，仓库列表位于主栏，领域分布、也贡献代码至和合作开发者在旁边一栏。手机和平板的顺序不变。仅为显示变化：数据库、分数、标签、标记和 Calls 均未改变。",
+  "Builder profiles show which Calls landed": "构建者资料显示哪些 Call 命中",
+  "Builder profiles used to show only a Call hit rate. Now a Calls on their repos list shows each Call on the builder's tracked repos with its number, date and latest grade, or before grading whether it is above or behind its target, and links to its receipt. A repo gone at its grade mark now counts as a miss in a builder's hit rate, the same as on Results. Display only: no database, score, grade, label, flag or Call changes.": "构建者资料以前只显示 Call 命中率。现在“其仓库上的 Call”列表会列出该构建者被追踪仓库上的每个 Call，附编号、日期和最新评级；评级前则显示高于还是低于目标，并链接到其凭证。在评级时已消失的仓库现在会在构建者命中率中计为未命中，与“结果”页一致。仅显示：不更改数据库、分数、评级、标签、标记或 Call。",
+  "Calls on their repos": "其仓库上的 Call",
+  "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "Omnivarus 在该构建者被追踪仓库上发出的每个 Call，最新的在前。打开任一项查看其凭证。",
+  "7-day grade due {date}": "7 天评级日期 {date}",
+  "30-day grade due {date}": "30 天评级日期 {date}"
 }

@@ -3889,7 +3889,7 @@
   "Stop comparing {sector}": "Hou op om {sector} te vergelyk",
   "Too few": "Te min",
   "Up": "Op",
-  "Up to 4 sectors at once": "Op",
+  "Up to 4 sectors at once": "Tot 4 sektore op 'n slag",
   "{a} in 7 days · {b} in 30 days": "{a} in 7 dae · {b} in 30 dae",
   "{n} measured": "{n} gemeet",
   "{n} of {m} repos have all three windows measured": "{n} van {m} repo's het al drie vensters gemeet",
@@ -4160,5 +4160,11 @@
   "7-day stars": "7-dag-sterre",
   "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "7-dag-sterre tel net repos met 'n gemete 7-dag-lesing. 'n Strepie beteken nog geen repo in daardie sektor het een nie. Sektore is hoe Omnivarus die repos sorteer, nie 'n etiket wat die bouer gekies het nie.",
   "Builder profiles use the full width on desktop": "Bouerprofiele gebruik die volle breedte op rekenaar",
-  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "Op wye skerms het 'n bouer se bladsy by omtrent 1 000 px gestop en die regterkant leeg gelaat. Nou strek die syfers oor die hele bladsy, en vanaf 1 280 px staan die repo-lys in die hoofkolom met Sektorvoetspoor, Maak ook commits aan en Bou saam met in 'n kolom langsaan. Fone en tablette hou dieselfde volgorde as voorheen. Net vertoning: geen databasis-, telling-, etiket-, vlag- of Call-veranderinge nie."
+  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "Op wye skerms het 'n bouer se bladsy by omtrent 1 000 px gestop en die regterkant leeg gelaat. Nou strek die syfers oor die hele bladsy, en vanaf 1 280 px staan die repo-lys in die hoofkolom met Sektorvoetspoor, Maak ook commits aan en Bou saam met in 'n kolom langsaan. Fone en tablette hou dieselfde volgorde as voorheen. Net vertoning: geen databasis-, telling-, etiket-, vlag- of Call-veranderinge nie.",
+  "Builder profiles show which Calls landed": "Bouerprofiele wys watter Calls raak was",
+  "Builder profiles used to show only a Call hit rate. Now a Calls on their repos list shows each Call on the builder's tracked repos with its number, date and latest grade, or before grading whether it is above or behind its target, and links to its receipt. A repo gone at its grade mark now counts as a miss in a builder's hit rate, the same as on Results. Display only: no database, score, grade, label, flag or Call changes.": "Bouerprofiele het voorheen net 'n Call-trefsyfer gewys. Nou wys 'n lys Calls op hul repos elke Call op die bouer se gevolgde repos met sy nommer, datum en jongste gradering, of voor gradering of dit bo of onder sy teiken is, en skakel na sy kwitansie. 'n Repo wat by sy graderingsmerk weg was, tel nou as 'n mis in 'n bouer se trefsyfer, net soos op Resultate. Net vertoning: geen veranderinge aan databasis, tellings, graderings, etikette, vlae of Calls nie.",
+  "Calls on their repos": "Calls op hul repos",
+  "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "Elke Call wat Omnivarus op hierdie bouer se gevolgde repos gemaak het, nuutste eerste. Maak een oop vir sy kwitansie.",
+  "7-day grade due {date}": "7-dag-gradering op {date}",
+  "30-day grade due {date}": "30-dag-gradering op {date}"
 }

@@ -46,7 +46,16 @@ export function builderMove(i: MoveInput): "started" | "joined" | null {
 }
 
 /** A builder's track record over the calls made on their repos. A call is a hit when either window hit. */
-export function hitRate(calls: { s: number; s7: number | null; s30: number | null }[]): {
+export function hitRate(
+  calls: {
+    s: number;
+    s7: number | null;
+    s30: number | null;
+    /** When each grade was recorded: graded with no reading means the repo was gone at the mark, a miss. */
+    c7?: string | null;
+    c30?: string | null;
+  }[],
+): {
   calls: number;
   resolved: number;
   hits: number;
@@ -55,8 +64,8 @@ export function hitRate(calls: { s: number; s7: number | null; s30: number | nul
   let resolved = 0;
   let hits = 0;
   for (const c of calls) {
-    const week = callOutcome(c.s, c.s7, HIT_7D);
-    const month = callOutcome(c.s, c.s30, HIT_30D);
+    const week = callOutcome(c.s, c.s7, HIT_7D, c.c7 ?? null);
+    const month = callOutcome(c.s, c.s30, HIT_30D, c.c30 ?? null);
     if (week === "pending" && month === "pending") continue;
     resolved += 1;
     if (week === "hit" || month === "hit") hits += 1;
