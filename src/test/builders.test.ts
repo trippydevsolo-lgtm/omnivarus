@@ -5,6 +5,7 @@ import {
   builderMove,
   builderShareText,
   hitRate,
+  joinedConfirmed,
   layoutGraph,
   momentumShare,
   momentumYardstick,
@@ -204,5 +205,15 @@ describe("authorsPage", () => {
     expect(authorsPage(ranked, 99, false, 25)).toMatchObject({ page: 3, offset: 50 });
     expect(authorsPage(ranked, 3, false, 25).rows).toHaveLength(10);
     expect(authorsPage([], 4, false, 25)).toMatchObject({ total: 0, page: 1, pages: 1, rows: [] });
+  });
+});
+
+describe("joined history check", () => {
+  it("keeps joined only when GitHub found no earlier commit by that builder", () => {
+    expect(joinedConfirmed([])).toBe(true);
+    expect(joinedConfirmed([{ sha: "abc" }])).toBe(false);
+  });
+  it("drops joined when the check failed or timed out", () => {
+    expect(joinedConfirmed(null)).toBe(false);
   });
 });
