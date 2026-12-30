@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("A fresh star reading just before each Call's mark"),
+    body: msg(
+      "Stars are read stalest repo first, so a Call's last reading before its mark could be over an hour old: Call #2's was taken at 04:14 UTC for a 05:25 mark. In the 15 minutes before a Call's 7- or 30-day mark, the grading check now reads that repo's stars itself, so the grade uses a reading from minutes before the mark. If that read fails, the grade uses the last ordinary reading, as before. No change to scores, labels or flags.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("Calls graded within minutes of the mark"),
     body: msg(
       "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.",

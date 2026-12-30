@@ -3939,7 +3939,9 @@
   "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
   "Top {value}": "6e8bd1b3ca",
   "Calls graded within minutes of the mark": "b73bb096c7",
-  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31"
+  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31",
+  "A fresh star reading just before each Call's mark": "d855a73233",
+  "Stars are read stalest repo first, so a Call's last reading before its mark could be over an hour old: Call #2's was taken at 04:14 UTC for a 05:25 mark. In the 15 minutes before a Call's 7- or 30-day mark, the grading check now reads that repo's stars itself, so the grade uses a reading from minutes before the mark. If that read fails, the grade uses the last ordinary reading, as before. No change to scores, labels or flags.": "e678dbaa3c"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -7901,7 +7903,9 @@
   "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
   "Top {value}": "6e8bd1b3ca",
   "Calls graded within minutes of the mark": "b73bb096c7",
-  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31"
+  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31",
+  "A fresh star reading just before each Call's mark": "d855a73233",
+  "Stars are read stalest repo first, so a Call's last reading before its mark could be over an hour old: Call #2's was taken at 04:14 UTC for a 05:25 mark. In the 15 minutes before a Call's 7- or 30-day mark, the grading check now reads that repo's stars itself, so the grade uses a reading from minutes before the mark. If that read fails, the grade uses the last ordinary reading, as before. No change to scores, labels or flags.": "e678dbaa3c"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -11863,7 +11867,9 @@
   "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
   "Top {value}": "6e8bd1b3ca",
   "Calls graded within minutes of the mark": "b73bb096c7",
-  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31"
+  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31",
+  "A fresh star reading just before each Call's mark": "d855a73233",
+  "Stars are read stalest repo first, so a Call's last reading before its mark could be over an hour old: Call #2's was taken at 04:14 UTC for a 05:25 mark. In the 15 minutes before a Call's 7- or 30-day mark, the grading check now reads that repo's stars itself, so the grade uses a reading from minutes before the mark. If that read fails, the grade uses the last ordinary reading, as before. No change to scores, labels or flags.": "e678dbaa3c"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -15825,7 +15831,9 @@
   "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
   "Top {value}": "6e8bd1b3ca",
   "Calls graded within minutes of the mark": "b73bb096c7",
-  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31"
+  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31",
+  "A fresh star reading just before each Call's mark": "d855a73233",
+  "Stars are read stalest repo first, so a Call's last reading before its mark could be over an hour old: Call #2's was taken at 04:14 UTC for a 05:25 mark. In the 15 minutes before a Call's 7- or 30-day mark, the grading check now reads that repo's stars itself, so the grade uses a reading from minutes before the mark. If that read fails, the grade uses the last ordinary reading, as before. No change to scores, labels or flags.": "e678dbaa3c"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -19787,7 +19795,9 @@
   "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
   "Top {value}": "6e8bd1b3ca",
   "Calls graded within minutes of the mark": "b73bb096c7",
-  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31"
+  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31",
+  "A fresh star reading just before each Call's mark": "d855a73233",
+  "Stars are read stalest repo first, so a Call's last reading before its mark could be over an hour old: Call #2's was taken at 04:14 UTC for a 05:25 mark. In the 15 minutes before a Call's 7- or 30-day mark, the grading check now reads that repo's stars itself, so the grade uses a reading from minutes before the mark. If that read fails, the grade uses the last ordinary reading, as before. No change to scores, labels or flags.": "e678dbaa3c"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -23752,7 +23762,9 @@
   "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
   "Top {value}": "6e8bd1b3ca",
   "Calls graded within minutes of the mark": "b73bb096c7",
-  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31"
+  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31",
+  "A fresh star reading just before each Call's mark": "d855a73233",
+  "Stars are read stalest repo first, so a Call's last reading before its mark could be over an hour old: Call #2's was taken at 04:14 UTC for a 05:25 mark. In the 15 minutes before a Call's 7- or 30-day mark, the grading check now reads that repo's stars itself, so the grade uses a reading from minutes before the mark. If that read fails, the grade uses the last ordinary reading, as before. No change to scores, labels or flags.": "e678dbaa3c"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -27694,7 +27706,9 @@
   "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
   "Top {value}": "6e8bd1b3ca",
   "Calls graded within minutes of the mark": "b73bb096c7",
-  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31"
+  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31",
+  "A fresh star reading just before each Call's mark": "d855a73233",
+  "Stars are read stalest repo first, so a Call's last reading before its mark could be over an hour old: Call #2's was taken at 04:14 UTC for a 05:25 mark. In the 15 minutes before a Call's 7- or 30-day mark, the grading check now reads that repo's stars itself, so the grade uses a reading from minutes before the mark. If that read fails, the grade uses the last ordinary reading, as before. No change to scores, labels or flags.": "e678dbaa3c"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -31636,7 +31650,9 @@
   "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
   "Top {value}": "6e8bd1b3ca",
   "Calls graded within minutes of the mark": "b73bb096c7",
-  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31"
+  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31",
+  "A fresh star reading just before each Call's mark": "d855a73233",
+  "Stars are read stalest repo first, so a Call's last reading before its mark could be over an hour old: Call #2's was taken at 04:14 UTC for a 05:25 mark. In the 15 minutes before a Call's 7- or 30-day mark, the grading check now reads that repo's stars itself, so the grade uses a reading from minutes before the mark. If that read fails, the grade uses the last ordinary reading, as before. No change to scores, labels or flags.": "e678dbaa3c"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -35578,7 +35594,9 @@
   "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
   "Top {value}": "6e8bd1b3ca",
   "Calls graded within minutes of the mark": "b73bb096c7",
-  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31"
+  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31",
+  "A fresh star reading just before each Call's mark": "d855a73233",
+  "Stars are read stalest repo first, so a Call's last reading before its mark could be over an hour old: Call #2's was taken at 04:14 UTC for a 05:25 mark. In the 15 minutes before a Call's 7- or 30-day mark, the grading check now reads that repo's stars itself, so the grade uses a reading from minutes before the mark. If that read fails, the grade uses the last ordinary reading, as before. No change to scores, labels or flags.": "e678dbaa3c"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -39543,7 +39561,9 @@
   "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
   "Top {value}": "6e8bd1b3ca",
   "Calls graded within minutes of the mark": "b73bb096c7",
-  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31"
+  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31",
+  "A fresh star reading just before each Call's mark": "d855a73233",
+  "Stars are read stalest repo first, so a Call's last reading before its mark could be over an hour old: Call #2's was taken at 04:14 UTC for a 05:25 mark. In the 15 minutes before a Call's 7- or 30-day mark, the grading check now reads that repo's stars itself, so the grade uses a reading from minutes before the mark. If that read fails, the grade uses the last ordinary reading, as before. No change to scores, labels or flags.": "e678dbaa3c"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -43506,6 +43526,8 @@
   "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
   "Top {value}": "6e8bd1b3ca",
   "Calls graded within minutes of the mark": "b73bb096c7",
-  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31"
+  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31",
+  "A fresh star reading just before each Call's mark": "d855a73233",
+  "Stars are read stalest repo first, so a Call's last reading before its mark could be over an hour old: Call #2's was taken at 04:14 UTC for a 05:25 mark. In the 15 minutes before a Call's 7- or 30-day mark, the grading check now reads that repo's stars itself, so the grade uses a reading from minutes before the mark. If that read fails, the grade uses the last ordinary reading, as before. No change to scores, labels or flags.": "e678dbaa3c"
  }
 }
