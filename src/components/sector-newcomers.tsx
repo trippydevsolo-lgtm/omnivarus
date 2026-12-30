@@ -69,9 +69,9 @@ export function SectorNewcomers({ newcomers: n }: { newcomers: Newcomers | null 
   const showBars =
     n.gained > 0 && n.repoShare !== null && n.verdict !== "insufficient" && n.verdict !== "fewNew";
   return (
-    <div>
+    <div className="flex h-full flex-col">
       <SectionLabel>{tr("Are newcomers winning?")}</SectionLabel>
-      <div className="panel mt-4 space-y-4 p-4">
+      <div className="panel mt-4 flex-1 space-y-4 p-4">
         <div>
           <p className={`font-display text-base ${v.tone}`}>{tr(v.title)}</p>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -101,27 +101,27 @@ export function SectorNewcomers({ newcomers: n }: { newcomers: Newcomers | null 
           </div>
         ) : null}
         <dl className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
-          <div>
+          <div className="flex flex-col">
             <dt className="label-mono text-muted-foreground">
               {tr("Newcomers, under {days} days", { days: NEWCOMER_DAYS })}
             </dt>
-            <dd className="num mt-1 text-lg">
+            <dd className="num mt-auto pt-1 text-lg">
               {tr("{n} of {total}", { n: num(n.newTracked), total: num(n.tracked) })}
             </dd>
           </div>
-          <div>
+          <div className="flex flex-col">
             <dt className="label-mono text-muted-foreground">{tr("Newcomers measured")}</dt>
-            <dd className="num mt-1 text-lg">{num(n.newMeasured)}</dd>
+            <dd className="num mt-auto pt-1 text-lg">{num(n.newMeasured)}</dd>
           </div>
-          <div>
+          <div className="flex flex-col">
             <dt className="label-mono text-muted-foreground">{tr("Their stars, 7d")}</dt>
-            <dd className="num mt-1 text-lg">
+            <dd className="num mt-auto pt-1 text-lg">
               {tr("{n} of {total}", { n: num(n.newGained), total: num(n.gained) })}
             </dd>
           </div>
-          <div>
+          <div className="flex flex-col">
             <dt className="label-mono text-muted-foreground">{tr("Top newcomer's part")}</dt>
-            <dd className="num mt-1 text-lg">{pct(n.topNewShare)}</dd>
+            <dd className="num mt-auto pt-1 text-lg">{pct(n.topNewShare)}</dd>
           </div>
         </dl>
         {n.top.length > 0 ? (

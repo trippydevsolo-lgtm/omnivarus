@@ -153,7 +153,9 @@ function SectorPage() {
         </Link>
       </div>
 
-      <TileGrid className="mt-10 grid-cols-2 md:grid-cols-5">
+      {/* Labels wrap to different line counts, so each figure sits at the bottom of its tile and a row
+          of figures reads on one line. */}
+      <TileGrid className="mt-10 grid-cols-2 md:grid-cols-5 [&>div]:flex [&>div]:flex-col [&>div>dt]:mb-auto">
         <Tile label={tr("Repos tracked")} value={num(b.repos)} />
         <Tile label={tr("Total stars")} value={<Count n={b.stars} />} />
         <Tile label={tr("Total forks")} value={<Count n={b.forks} />} />

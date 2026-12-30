@@ -118,7 +118,7 @@ export function SectorHistory({
   return (
     <div>
       {head}
-      <div className="panel mt-4 space-y-4 p-4">
+      <div className="panel mt-4 flex-1 space-y-4 p-4">
         <div>
           <p className={`font-display text-base ${v.tone}`}>{tr(v.title)}</p>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -126,31 +126,33 @@ export function SectorHistory({
           </p>
         </div>
         <dl className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
-          <div>
+          <div className="flex flex-col">
             <dt className="label-mono text-muted-foreground">{tr("Typical repo, last 7 days")}</dt>
-            <dd className="num mt-1 text-lg">
+            <dd className="num mt-auto pt-1 text-lg">
               {t.last?.growth != null ? tr("{n} a day", { n: pct(t.last.growth) }) : "—"}
             </dd>
           </div>
-          <div>
+          <div className="flex flex-col">
             <dt className="label-mono text-muted-foreground">{tr("The 7 days before")}</dt>
-            <dd className="num mt-1 text-lg">
+            <dd className="num mt-auto pt-1 text-lg">
               {t.prev?.growth != null ? tr("{n} a day", { n: pct(t.prev.growth) }) : "—"}
             </dd>
           </div>
-          <div>
+          <div className="flex flex-col">
             <dt className="label-mono text-muted-foreground">
               {t.last
                 ? tr("Stars gained, recorded days {range}", { range: range(t.last, tag) })
                 : tr("Stars gained, last 7 days")}
             </dt>
-            <dd className="num mt-1 text-lg">{t.last ? num(t.last.gained) : "—"}</dd>
+            <dd className="num mt-auto pt-1 text-lg">{t.last ? num(t.last.gained) : "—"}</dd>
           </div>
-          <div>
+          <div className="flex flex-col">
             <dt className="label-mono text-muted-foreground">
               {tr("Share of all sectors' stars")}
             </dt>
-            <dd className="num mt-1 text-lg">{t.share === null ? "—" : sharePct(t.share)}</dd>
+            <dd className="num mt-auto pt-1 text-lg">
+              {t.share === null ? "—" : sharePct(t.share)}
+            </dd>
           </div>
         </dl>
         {t.last && t.prev ? (

@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("Sector page panels line up"),
+    body: msg(
+      "On sector pages, the figures in each panel now sit on one line even when their labels wrap to two or three lines, and the paired panels on wide screens end at the same height. No database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("Small numbers on sector pages read right"),
     body: msg(
       "Sector pages no longer round a small daily growth down to +0.00% or a small share down to 0.0%: they keep enough digits to show it, or print <0.1%. The two stars-gained figures now say what they count, each repo's latest 7-day reading in Growth spread and whole recorded days in the history, and the page explains why the two can differ. No database, score, label, flag or Call changes.",

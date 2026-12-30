@@ -46,9 +46,9 @@ export function SectorBuilders({ builders: b }: { builders: Builders | null }) {
   const v = VERDICT[b.verdict];
   const pct = (x: number | null) => (x === null ? "—" : `${Math.round(x * 100)}%`);
   return (
-    <div>
+    <div className="flex h-full flex-col">
       <SectionLabel>{tr("Who builds it, and what's next door?")}</SectionLabel>
-      <div className="panel mt-4 space-y-4 p-4">
+      <div className="panel mt-4 flex-1 space-y-4 p-4">
         <div>
           <p className={`font-display text-base ${v.tone}`}>{tr(v.title)}</p>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -56,21 +56,21 @@ export function SectorBuilders({ builders: b }: { builders: Builders | null }) {
           </p>
         </div>
         <dl className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
-          <div>
+          <div className="flex flex-col">
             <dt className="label-mono text-muted-foreground">{tr("Builders")}</dt>
-            <dd className="num mt-1 text-lg">{num(b.builders)}</dd>
+            <dd className="num mt-auto pt-1 text-lg">{num(b.builders)}</dd>
           </div>
-          <div>
+          <div className="flex flex-col">
             <dt className="label-mono text-muted-foreground">{tr("With one repo here")}</dt>
-            <dd className="num mt-1 text-lg">{num(b.oneRepo)}</dd>
+            <dd className="num mt-auto pt-1 text-lg">{num(b.oneRepo)}</dd>
           </div>
-          <div>
+          <div className="flex flex-col">
             <dt className="label-mono text-muted-foreground">{tr("Also build elsewhere")}</dt>
-            <dd className="num mt-1 text-lg">{num(b.alsoElsewhere)}</dd>
+            <dd className="num mt-auto pt-1 text-lg">{num(b.alsoElsewhere)}</dd>
           </div>
-          <div>
+          <div className="flex flex-col">
             <dt className="label-mono text-muted-foreground">{tr("Top builder's star share")}</dt>
-            <dd className="num mt-1 text-lg">{pct(b.topStarShare)}</dd>
+            <dd className="num mt-auto pt-1 text-lg">{pct(b.topStarShare)}</dd>
           </div>
         </dl>
         {b.topStarOwner && b.topStarShare !== null ? (

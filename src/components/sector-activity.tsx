@@ -60,9 +60,9 @@ export function SectorActivity({ activity: a }: { activity: Activity | null }) {
   const shown = BANDS.filter((b) => a.bands[b.key] > 0);
   const quietPct = a.gained > 0 ? Math.round((a.gainedQuiet / a.gained) * 100) : null;
   return (
-    <div>
+    <div className="flex h-full flex-col">
       <SectionLabel>{tr("Is it alive or stale?")}</SectionLabel>
-      <div className="panel mt-4 space-y-4 p-4">
+      <div className="panel mt-4 flex-1 space-y-4 p-4">
         <div>
           <p className={`font-display text-base ${v.tone}`}>{tr(v.title)}</p>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -90,21 +90,21 @@ export function SectorActivity({ activity: a }: { activity: Activity | null }) {
           </>
         ) : null}
         <dl className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3">
-          <div>
+          <div className="flex flex-col">
             <dt className="label-mono text-muted-foreground">{tr("Had commits this week")}</dt>
-            <dd className="num mt-1 text-lg">
+            <dd className="num mt-auto pt-1 text-lg">
               {a.activeShare === null ? "—" : `${Math.round(a.activeShare * 100)}%`}
             </dd>
           </div>
-          <div>
+          <div className="flex flex-col">
             <dt className="label-mono text-muted-foreground">
               {tr("Stars to repos with no commits")}
             </dt>
-            <dd className="num mt-1 text-lg">{quietPct === null ? "—" : `${quietPct}%`}</dd>
+            <dd className="num mt-auto pt-1 text-lg">{quietPct === null ? "—" : `${quietPct}%`}</dd>
           </div>
-          <div>
+          <div className="flex flex-col">
             <dt className="label-mono text-muted-foreground">{tr("Repos checked")}</dt>
-            <dd className="num mt-1 text-lg">
+            <dd className="num mt-auto pt-1 text-lg">
               {tr("{measured} of {tracked}", { measured: a.known, tracked: a.tracked })}
             </dd>
           </div>
