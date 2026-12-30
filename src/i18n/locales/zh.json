@@ -4099,5 +4099,7 @@
   "Sector page notes are easier to read": "板块页面的说明更易读",
   "The longer notes under the sector history and its chart, such as what a figure counts and which days were filled in later, are now ordinary sentences instead of small spaced-out capitals. Short labels keep their look. No database, score, label, flag or Call changes.": "板块历史及其图表下方较长的说明（例如某个数字统计的是什么、哪些日期是之后补填的）现在以普通句子显示，不再是字距很宽的小号大写字母。简短标签保持原样。数据库、评分、标签、标记和 Call 均无改动。",
   "Sector section links fit one row on phones": "手机上板块的分区链接排成一行",
-  "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "在手机和平板上，板块页面各部分的链接现在排成一行，可左右滑动，边缘渐隐和箭头提示还有更多，而不是在第一个分区上方折成四行。桌面版保留固定的侧边列表。没有数据库、评分、标签、标记或 Call 的变更。"
+  "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "在手机和平板上，板块页面各部分的链接现在排成一行，可左右滑动，边缘渐隐和箭头提示还有更多，而不是在第一个分区上方折成四行。桌面版保留固定的侧边列表。没有数据库、评分、标签、标记或 Call 的变更。",
+  "Sector page notes keep a readable width on desktop": "桌面端板块页面的说明保持易读宽度",
+  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "在宽屏上，板块页面面板里的说明现在会在舒适的行宽处换行，而不是铺满整个面板宽度；板块的讨论框也与上方面板同宽。手机端不变。没有数据库、评分、标签、标记或 Call 的变更。"
 }
