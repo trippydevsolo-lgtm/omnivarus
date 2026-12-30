@@ -1,8 +1,6 @@
 // Server-only: the weekly Google Drive backup of the long-term tables. Runs only from the
 // drive-backup Workflow; no page, server function or public route reaches it.
 // Rules live in drive-backup.ts; Docs anchor `backups`.
-import { gzipSync } from "node:zlib";
-
 import {
   BACKUP_FOLDER,
   BACKUP_MARK,
@@ -145,6 +143,12 @@ async function upload(
   );
 }
 
+/** Gzip with the web-standard stream, which the server runtime and the workflow build both have. */
+async function gzip(text: string): Promise<Uint8Array> {
+  const stream = new Blob([text]).stream().pipeThrough(new CompressionStream("gzip"));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
 async function admin() {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   return supabaseAdmin;
@@ -243,8 +247,7 @@ export async function exportPart(
     for (const p of pages) rows.push(...p);
     if (pages.some((p) => p.length < PAGE_ROWS)) break;
   }
-  const gz = gzipSync(Buffer.from(toCsv(t.columns, rows), "utf8"));
-  const bytes = new Uint8Array(gz.buffer, gz.byteOffset, gz.byteLength);
+  const bytes = await gzip(toCsv(t.columns, rows));
   await upload(
     copyId,
     part.file,
