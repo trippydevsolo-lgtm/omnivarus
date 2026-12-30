@@ -5,14 +5,15 @@ import { RouteError } from "@/components/route-states";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import { LayoutGrid, List } from "lucide-react";
-import { useRef } from "react";
+import { LayoutGrid, List, Search } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { z } from "zod";
 
 import { BuilderCard, BuilderRow } from "@/components/builder-card";
 
 import { FollowButton } from "@/components/follow-button";
 import { FollowersBoard } from "@/components/followers-board";
+import { OwnerMatches } from "@/components/owner-matches";
 import { Breadcrumbs, DocsLink, PageHeader, Panel, StateBox, T } from "@/components/kit";
 import { PageTabs } from "@/components/page-tabs";
 import { OrderToggle } from "@/components/order-toggle";
@@ -113,6 +114,38 @@ export const Route = createFileRoute("/authors")({
   notFoundComponent: () => null,
 });
 
+/** Finds a builder by login and links to their profile. Local to the page; the URL doesn't change. */
+function BuilderSearch() {
+  const tr = useT();
+  const [text, setText] = useState("");
+  const [q, setQ] = useState("");
+  useEffect(() => {
+    const t = setTimeout(() => setQ(text.trim()), 250);
+    return () => clearTimeout(t);
+  }, [text]);
+  return (
+    <form role="search" className="mt-8 max-w-2xl" onSubmit={(e) => e.preventDefault()}>
+      <label className="block">
+        <span className="label-mono mb-1 block text-muted-foreground">{tr("Find a builder")}</span>
+        <span className="flex min-h-11 items-center gap-3 border border-border bg-background px-3 focus-within:border-signal">
+          <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+          <input
+            type="search"
+            name="builder-q"
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            placeholder={tr("GitHub login, e.g. anomalyco")}
+            autoComplete="off"
+            spellCheck={false}
+            className="h-11 min-w-0 flex-1 bg-transparent font-mono text-sm outline-hidden placeholder:text-muted-foreground"
+          />
+        </span>
+      </label>
+      <OwnerMatches q={q} sayNone />
+    </form>
+  );
+}
+
 function Authors() {
   const num = useNum();
   const tr = useT();
@@ -170,6 +203,8 @@ function Authors() {
           {tr("Open the builder graph")}
         </Link>
       </PageHeader>
+
+      <BuilderSearch />
 
       <PageTabs
         label={tr("Builders pages")}

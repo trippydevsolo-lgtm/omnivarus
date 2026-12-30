@@ -29,3 +29,10 @@ describe("OwnerMatches", () => {
     expect(container.innerHTML).toBe("");
   });
 });
+
+describe("OwnerMatches on the Builders page", () => {
+  it("asks for more letters when the text can't be a login", () => {
+    wrap(<OwnerMatches q="a" sayNone />);
+    expect(screen.getByRole("status").textContent).toContain("at least 2 letters");
+  });
+});

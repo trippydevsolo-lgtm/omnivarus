@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("Search on the Builders page"),
+    body: msg(
+      "The Builders page has a Find a builder search box. Type a GitHub login and matching tracked builders show with their repo count and stars, each linking to their profile. It says so when nobody matches. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("Search finds builders, not just repos"),
     body: msg(
       "Search now finds builders too. Type a login (or the owner part of owner/name) in quick search or the home page search, and matching builders show with their tracked repo count, linking straight to their profile. The Screener lists them above its repo results. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.",

@@ -7,12 +7,23 @@ import { ownerSearchQuery } from "@/lib/radar.queries";
 import { useT } from "@/i18n";
 
 /** Builders whose login matches the search text, each linking to their profile. Hidden when none. */
-export function OwnerMatches({ q }: { q: string }) {
+export function OwnerMatches({ q, sayNone = false }: { q: string; sayNone?: boolean }) {
   const tr = useT();
   const owner = ownerQuery(q);
-  const { data } = useQuery({ ...ownerSearchQuery(owner), enabled: !!owner });
+  const { data, isFetching } = useQuery({ ...ownerSearchQuery(owner), enabled: !!owner });
   const rows = owner ? (data ?? []) : [];
-  if (rows.length === 0) return null;
+  if (rows.length === 0) {
+    if (!sayNone || !q.trim()) return null;
+    return (
+      <p className="mt-3 text-sm text-muted-foreground" role="status" data-testid="owner-matches">
+        {!owner
+          ? tr("Type at least 2 letters of a GitHub login.")
+          : isFetching
+            ? tr("Scanning…")
+            : tr("No tracked builder matches “{q}”.", { q: owner })}
+      </p>
+    );
+  }
   return (
     <section aria-label={tr("Matching builders")} className="mt-4" data-testid="owner-matches">
       <h2 className="label-mono text-muted-foreground">{tr("Matching builders")}</h2>
