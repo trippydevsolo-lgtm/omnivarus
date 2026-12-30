@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("Sectors Table signals in plain words"),
+    body: msg(
+      "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("Shorter Sectors Table rows on phones"),
     body: msg(
       "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.",

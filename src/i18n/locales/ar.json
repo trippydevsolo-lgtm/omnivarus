@@ -3870,7 +3870,6 @@
   "Estimated: fewer than half these repos have all three windows measured": "تقدير: أقل من نصف هذه المستودعات لديها قياس للنوافذ الثلاث",
   "Figure": "القيمة",
   "Find a sector": "ابحث عن قطاع",
-  "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals: B Breakout, Cl Climbing, S Steady, Co Cooling, the same rules as every repo badge.": "النمو هو الوسيط بين المستودعات التي لديها قراءة محفوظة لتلك النافذة؛ إذا كانت أقل من 3 يظهر «قليل جدًا». تشير ≈ إلى زخم وسيط يعتمد على تقديرات. الإشارات: B ‏Breakout، Cl صاعد، S ثابت، Co يبرد، بنفس قواعد شارة كل مستودع.",
   "Has a Breakout": "فيه Breakout",
   "Has a Cooling repo": "فيه مستودع يبرد",
   "Launched 30d": "أُطلق 30 ي",
@@ -4108,5 +4107,8 @@
   "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "تفتح omnivarus.dev/sectors الآن على الجدول، ويأتي الجدول أولاً في شريط التبويبات، يليه الحرارة ثم الرسم البياني. للخريطة الحرارية رابطها الخاص (?view=heat). الروابط الأقدم التي تحدد عرضاً، مثل ?view=table، ما زالت تفتح العرض نفسه. عرض فقط: لا تغييرات في قاعدة البيانات أو الدرجات أو التسميات أو العلامات أو الـ Calls.",
   "Shorter Sectors Table rows on phones": "صفوف أقصر في جدول القطاعات على الهواتف",
   "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.": "على الهواتف والأجهزة اللوحية أصبح كل قطاع في الجدول صفًا قصيرًا: اسمه، والزخم الوسيط، وحركة 24 ساعة، والنجوم خلال 24 ساعة. اضغط على الصف لفتح الباقي: عدد المستودعات، وعدد ما تم قياسه، والإطلاقات، والإشارات، والنمو حسب النافذة، وأعلى المستودعات صوتًا. عرض فقط: لا تغييرات على قاعدة البيانات أو الدرجات أو التصنيفات أو العلامات أو Calls.",
-  "24h stars": "نجوم 24 ساعة"
+  "24h stars": "نجوم 24 ساعة",
+  "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals count how many repos in the sector carry each badge, using the same rules as every repo badge.": "النمو هو الوسيط بين المستودعات التي لديها قراءة محفوظة لتلك النافذة؛ إذا كانت أقل من 3 يظهر «قليل جدًا». تشير ≈ إلى زخم وسيط يعتمد على تقديرات. تعدّ الإشارات كم مستودعًا في القطاع يحمل كل شارة، بنفس قواعد شارة كل مستودع.",
+  "Sectors Table signals in plain words": "إشارات جدول القطاعات بكلمات واضحة",
+  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "يذكر عمود الإشارات في جدول القطاعات الآن كل شارة مع عددها، مثل 3 ‏Breakout و12 صاعد، بدلًا من رموز الحروف. على سطح المكتب يبقى صف عناوين الجدول ظاهرًا أثناء التمرير، فتعرف دائمًا أي عمود هو أي. عرض فقط: لا تغييرات في قاعدة البيانات أو الدرجات أو التسميات أو العلامات أو Calls."
 }

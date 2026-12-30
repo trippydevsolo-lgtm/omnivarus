@@ -3930,7 +3930,10 @@
   "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5",
   "Shorter Sectors Table rows on phones": "3ceb184337",
   "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.": "05ea5d1afb",
-  "24h stars": "efd9004a35"
+  "24h stars": "efd9004a35",
+  "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals count how many repos in the sector carry each badge, using the same rules as every repo badge.": "c15bc54635",
+  "Sectors Table signals in plain words": "52727f73a3",
+  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -7883,7 +7886,10 @@
   "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5",
   "Shorter Sectors Table rows on phones": "3ceb184337",
   "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.": "05ea5d1afb",
-  "24h stars": "efd9004a35"
+  "24h stars": "efd9004a35",
+  "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals count how many repos in the sector carry each badge, using the same rules as every repo badge.": "c15bc54635",
+  "Sectors Table signals in plain words": "52727f73a3",
+  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -11836,7 +11842,10 @@
   "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5",
   "Shorter Sectors Table rows on phones": "3ceb184337",
   "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.": "05ea5d1afb",
-  "24h stars": "efd9004a35"
+  "24h stars": "efd9004a35",
+  "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals count how many repos in the sector carry each badge, using the same rules as every repo badge.": "c15bc54635",
+  "Sectors Table signals in plain words": "52727f73a3",
+  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -15789,7 +15798,10 @@
   "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5",
   "Shorter Sectors Table rows on phones": "3ceb184337",
   "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.": "05ea5d1afb",
-  "24h stars": "efd9004a35"
+  "24h stars": "efd9004a35",
+  "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals count how many repos in the sector carry each badge, using the same rules as every repo badge.": "c15bc54635",
+  "Sectors Table signals in plain words": "52727f73a3",
+  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -19742,7 +19754,10 @@
   "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5",
   "Shorter Sectors Table rows on phones": "3ceb184337",
   "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.": "05ea5d1afb",
-  "24h stars": "efd9004a35"
+  "24h stars": "efd9004a35",
+  "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals count how many repos in the sector carry each badge, using the same rules as every repo badge.": "c15bc54635",
+  "Sectors Table signals in plain words": "52727f73a3",
+  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -23698,7 +23713,10 @@
   "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5",
   "Shorter Sectors Table rows on phones": "3ceb184337",
   "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.": "05ea5d1afb",
-  "24h stars": "efd9004a35"
+  "24h stars": "efd9004a35",
+  "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals count how many repos in the sector carry each badge, using the same rules as every repo badge.": "c15bc54635",
+  "Sectors Table signals in plain words": "52727f73a3",
+  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -27631,7 +27649,10 @@
   "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5",
   "Shorter Sectors Table rows on phones": "3ceb184337",
   "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.": "05ea5d1afb",
-  "24h stars": "efd9004a35"
+  "24h stars": "efd9004a35",
+  "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals count how many repos in the sector carry each badge, using the same rules as every repo badge.": "c15bc54635",
+  "Sectors Table signals in plain words": "52727f73a3",
+  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -31564,7 +31585,10 @@
   "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5",
   "Shorter Sectors Table rows on phones": "3ceb184337",
   "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.": "05ea5d1afb",
-  "24h stars": "efd9004a35"
+  "24h stars": "efd9004a35",
+  "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals count how many repos in the sector carry each badge, using the same rules as every repo badge.": "c15bc54635",
+  "Sectors Table signals in plain words": "52727f73a3",
+  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -35497,7 +35521,10 @@
   "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5",
   "Shorter Sectors Table rows on phones": "3ceb184337",
   "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.": "05ea5d1afb",
-  "24h stars": "efd9004a35"
+  "24h stars": "efd9004a35",
+  "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals count how many repos in the sector carry each badge, using the same rules as every repo badge.": "c15bc54635",
+  "Sectors Table signals in plain words": "52727f73a3",
+  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -39453,7 +39480,10 @@
   "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5",
   "Shorter Sectors Table rows on phones": "3ceb184337",
   "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.": "05ea5d1afb",
-  "24h stars": "efd9004a35"
+  "24h stars": "efd9004a35",
+  "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals count how many repos in the sector carry each badge, using the same rules as every repo badge.": "c15bc54635",
+  "Sectors Table signals in plain words": "52727f73a3",
+  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -43407,6 +43437,9 @@
   "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5",
   "Shorter Sectors Table rows on phones": "3ceb184337",
   "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.": "05ea5d1afb",
-  "24h stars": "efd9004a35"
+  "24h stars": "efd9004a35",
+  "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals count how many repos in the sector carry each badge, using the same rules as every repo badge.": "c15bc54635",
+  "Sectors Table signals in plain words": "52727f73a3",
+  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4"
  }
 }

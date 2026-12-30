@@ -3870,7 +3870,6 @@
   "Estimated: fewer than half these repos have all three windows measured": "अनुमानित: इनमें से आधे से कम रिपो की तीनों विंडो मापी गई हैं",
   "Figure": "आँकड़ा",
   "Find a sector": "सेक्टर खोजें",
-  "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals: B Breakout, Cl Climbing, S Steady, Co Cooling, the same rules as every repo badge.": "ग्रोथ उस विंडो की सहेजी गई रीडिंग वाले रिपो का मीडियन है; 3 से कम हों तो बहुत कम दिखता है। ≈ ऐसे मीडियन मोमेंटम को दिखाता है जो अनुमानों पर टिका है। संकेत: B Breakout, Cl चढ़ रहा, S स्थिर, Co ठंडा पड़ रहा, हर रिपो बैज वाले ही नियम।",
   "Has a Breakout": "Breakout वाले",
   "Has a Cooling repo": "ठंडे पड़ते रिपो वाले",
   "Launched 30d": "30 दिन में लॉन्च",
@@ -4108,5 +4107,8 @@
   "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "omnivarus.dev/sectors अब टेबल पर खुलता है, और टैब पट्टी में टेबल सबसे पहले है, उसके बाद हीटमैप और चार्ट। हीटमैप का अपना लिंक है (?view=heat)। पुराने लिंक जिनमें कोई व्यू दिया है, जैसे ?view=table, अब भी वही व्यू खोलते हैं। केवल प्रदर्शन: डेटाबेस, स्कोर, लेबल, फ़्लैग या Call में कोई बदलाव नहीं।",
   "Shorter Sectors Table rows on phones": "फ़ोन पर सेक्टर तालिका की छोटी पंक्तियाँ",
   "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.": "फ़ोन और टैबलेट पर तालिका का हर सेक्टर अब एक छोटी पंक्ति है: उसका नाम, माध्य मोमेंटम, 24 घंटे का बदलाव और 24 घंटे में मिले स्टार। बाकी देखने के लिए पंक्ति पर टैप करें: रिपो की संख्या, कितने मापे गए, लॉन्च, संकेत, हर अवधि में वृद्धि और सबसे चर्चित रिपो। केवल दिखावट: डेटाबेस, स्कोर, लेबल, फ़्लैग या Call में कोई बदलाव नहीं।",
-  "24h stars": "24 घंटे के स्टार"
+  "24h stars": "24 घंटे के स्टार",
+  "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals count how many repos in the sector carry each badge, using the same rules as every repo badge.": "ग्रोथ उस विंडो की सहेजी गई रीडिंग वाले रिपो का मीडियन है; 3 से कम हों तो बहुत कम दिखता है। ≈ ऐसे मीडियन मोमेंटम को दिखाता है जो अनुमानों पर टिका है। संकेत गिनते हैं कि सेक्टर के कितने रिपो पर कौन सा बैज है, हर रिपो बैज वाले ही नियमों से।",
+  "Sectors Table signals in plain words": "सेक्टर टेबल के संकेत सीधे शब्दों में",
+  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "सेक्टर टेबल का संकेत कॉलम अब अक्षर कोड की जगह हर बैज को उसकी गिनती के साथ लिखता है, जैसे 3 Breakout और 12 चढ़ रहा। डेस्कटॉप पर स्क्रॉल करते समय टेबल की हेडर पंक्ति स्क्रीन पर बनी रहती है, ताकि आप हमेशा देख सकें कि कौन सा कॉलम क्या है। सिर्फ़ दिखावट: डेटाबेस, स्कोर, लेबल, फ़्लैग या Calls में कोई बदलाव नहीं।"
 }

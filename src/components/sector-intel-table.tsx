@@ -85,14 +85,15 @@ export function Movement({ w, window }: { w: WindowStat; window: WindowId }) {
 function SignalMix({ s }: { s: SectorIntel }) {
   const tr = useT();
   const num = useNum();
+  // Plain words, not letter codes: each badge with its count, coloured like its part of the bar.
   const parts = [
-    { k: "BREAKOUT", a: "B", n: s.signals.BREAKOUT, c: "bg-hot", label: tr("Breakout") },
-    { k: "CLIMBING", a: "Cl", n: s.signals.CLIMBING, c: "bg-signal", label: tr("Climbing") },
-    { k: "STEADY", a: "S", n: s.signals.STEADY, c: "bg-muted-foreground/40", label: tr("Steady") },
-    { k: "COOLING", a: "Co", n: s.signals.COOLING, c: "bg-ice", label: tr("Cooling") },
+    { k: "BREAKOUT", n: s.signals.BREAKOUT, c: "bg-hot", label: tr("Breakout") },
+    { k: "CLIMBING", n: s.signals.CLIMBING, c: "bg-signal", label: tr("Climbing") },
+    { k: "STEADY", n: s.signals.STEADY, c: "bg-muted-foreground/40", label: tr("Steady") },
+    { k: "COOLING", n: s.signals.COOLING, c: "bg-ice", label: tr("Cooling") },
   ] as const;
   return (
-    <span className="flex min-w-[9rem] flex-col gap-1">
+    <span className="flex min-w-[10.5rem] flex-col gap-1.5">
       <span className="flex h-1.5 w-full overflow-hidden bg-border" aria-hidden="true">
         {parts.map((p) =>
           p.n > 0 ? (
@@ -100,12 +101,18 @@ function SignalMix({ s }: { s: SectorIntel }) {
           ) : null,
         )}
       </span>
-      <span className="label-mono flex gap-2 text-muted-foreground">
+      <span className="grid grid-cols-[auto_auto] justify-start gap-x-3 gap-y-0.5 text-xs">
         {parts.map((p) => (
-          <span key={p.k} title={p.label}>
-            <span className="sr-only">{p.label} </span>
-            <span aria-hidden="true">{p.a}</span>
+          <span
+            key={p.k}
+            className={cn(
+              "inline-flex min-w-0 items-center gap-1.5",
+              p.n > 0 ? "text-foreground" : "text-muted-foreground",
+            )}
+          >
+            <span className={cn("size-2 shrink-0", p.c)} aria-hidden="true" />
             <span className="num">{num(p.n)}</span>
+            <span className="whitespace-nowrap">{p.label}</span>
           </span>
         ))}
       </span>
@@ -407,14 +414,15 @@ export function SectorIntelTable({
               );
             })}
           </ul>
-          <div className="panel overflow-x-auto max-lg:hidden">
-            <table className="w-full min-w-[62rem] text-sm">
+          {/* No sideways scroll box here: it would stop the header row sticking to the page. */}
+          <div className="panel max-lg:hidden">
+            <table className="w-full text-sm">
               <caption className="sr-only">
                 {tr(
                   "Sectors with their tracked repos, median momentum, 24-hour movement, signals and recent launches",
                 )}
               </caption>
-              <thead className="text-left">
+              <thead className="sticky top-[calc(var(--header-h)+3.375rem)] z-20 bg-(--panel-top) text-left shadow-[inset_0_-1px_0_var(--border)]">
                 <tr className={T.headRow}>
                   <th
                     scope="col"
@@ -553,9 +561,9 @@ export function SectorIntelTable({
           </div>
         </>
       )}
-      <p className="label-mono text-muted-foreground">
+      <p className="max-w-[75ch] text-xs text-muted-foreground">
         {tr(
-          "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals: B Breakout, Cl Climbing, S Steady, Co Cooling, the same rules as every repo badge.",
+          "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals count how many repos in the sector carry each badge, using the same rules as every repo badge.",
         )}
       </p>
     </div>

@@ -3870,7 +3870,6 @@
   "Estimated: fewer than half these repos have all three windows measured": "估算：这些仓库中不到一半三个时间窗都有实测",
   "Figure": "指标",
   "Find a sector": "查找领域",
-  "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals: B Breakout, Cl Climbing, S Steady, Co Cooling, the same rules as every repo badge.": "增长是该时间窗有已存读数的仓库的中位数；少于 3 个时显示“太少”。≈ 表示中位动量依赖估算。信号：B Breakout，Cl 上升，S 平稳，Co 降温，与每个仓库徽章规则相同。",
   "Has a Breakout": "有 Breakout",
   "Has a Cooling repo": "有降温仓库",
   "Launched 30d": "30 天内发布",
@@ -4108,5 +4107,8 @@
   "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "omnivarus.dev/sectors 现在默认打开表格，标签栏中表格排在第一，其后是热力图和图表。热力图有自己的链接（?view=heat）。指定了视图的旧链接（如 ?view=table）仍会打开同一视图。仅显示调整：没有数据库、评分、标签、标记或 Call 的变更。",
   "Shorter Sectors Table rows on phones": "手机上的板块表格行更短",
   "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.": "在手机和平板上，表格中的每个板块现在是一行简短信息：名称、动量中位数、24 小时变化和 24 小时星标数。点按该行即可展开其余内容：仓库数、已测量数量、新发布、信号、各时间窗口的增长以及最受关注的仓库。仅为显示调整：不改动数据库、评分、标签、标记或 Call。",
-  "24h stars": "24 小时星标"
+  "24h stars": "24 小时星标",
+  "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals count how many repos in the sector carry each badge, using the same rules as every repo badge.": "增长是该时间窗有已存读数的仓库的中位数；少于 3 个时显示“太少”。≈ 表示中位动量依赖估算。信号统计该领域中带有各个徽章的仓库数量，与每个仓库徽章规则相同。",
+  "Sectors Table signals in plain words": "领域表格信号改用直白文字",
+  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "领域表格的信号列现在会写出每个徽章及其数量，例如 3 Breakout、12 上升，而不是字母代码。在桌面端滚动时，表格的表头行会一直留在屏幕上，方便随时看清每一列。仅显示变化：数据库、评分、标签、标记和 Calls 均未改变。"
 }
