@@ -1908,6 +1908,13 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 export const METHOD_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("Bots and AI co-author tags no longer count as builder moves"),
+    body: msg(
+      "A Co-authored-by line names an AI tool as a commit author, so accounts such as claude, codex and cursoragent were being saved as builder moves: 27 of 136. Builder moves now leave out the same accounts the builder graph does: AI co-author tags, GitHub's web-commit account and bots. They are gone from the Moves tab and builder profiles now, and stop counting toward a repo's Early Signal the next time Omnivarus reads its commits, so 27 repos can lose a little from the notable-builders part. Calls already made keep their recorded score.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("Weekly backup of the long-term history"),
     body: msg(
       "Once a week, on Sunday shortly after 03:00 UTC, the long-term history is now copied to a private Google Drive folder: daily star counts, daily Early Signal history, the last 44 days of Early Signal scores, Calls and sector history, as compressed CSV files. Hourly readings are left out. Each copy holds finished UTC days only and is checked row for row against the database before it counts. The 8 newest copies and the first copy of each month are kept. The files hold public repository figures only, and no page or public address can start the backup or read them. See Docs, Backups.",
