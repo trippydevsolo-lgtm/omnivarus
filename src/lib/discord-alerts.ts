@@ -123,13 +123,63 @@ export function eventText(e: AlertEvent): string {
   return `${result === "hit" ? "✅ Hit" : "❌ Miss"} at ${seven ? 7 : 30} days: ${esc(c.full_name)} · ${signed(pct(later, c.stars_at_call))} stars since the call (a hit needs ${need})\n<${SITE_ORIGIN}/calls>`;
 }
 
-/** The messages for one run: up to MAX_POSTS_PER_RUN, then one summary line for the rest. */
-export function runMessages(events: AlertEvent[]): string[] {
+/** Which channel an event goes to: Calls and their grades, or Breakouts. */
+export type AlertChannel = "calls" | "breakouts";
+export const channelOf = (e: AlertEvent): AlertChannel =>
+  e.kind === "breakout" ? "breakouts" : "calls";
+
+const SEE_ALL: Record<AlertChannel | "all", string> = {
+  calls: `See every Call at <${SITE_ORIGIN}/calls>.`,
+  breakouts: `See every Breakout at <${SITE_ORIGIN}/screener>.`,
+  all: `See everything at <${SITE_ORIGIN}/screener> and <${SITE_ORIGIN}/calls>.`,
+};
+
+/** The messages for one run in one channel: up to MAX_POSTS_PER_RUN, then one summary line for the rest. */
+export function runMessages(events: AlertEvent[], channel: AlertChannel | "all" = "all"): string[] {
   const msgs = events.slice(0, MAX_POSTS_PER_RUN).map(eventText);
   const rest = events.length - MAX_POSTS_PER_RUN;
-  if (rest > 0)
-    msgs.push(
-      `…and ${rest} more this hour. See everything at <${SITE_ORIGIN}/screener> and <${SITE_ORIGIN}/calls>.`,
-    );
+  if (rest > 0) msgs.push(`…and ${rest} more this hour. ${SEE_ALL[channel]}`);
   return msgs;
+}
+
+export type AlertEnv = Record<string, string | undefined>;
+
+/**
+ * The webhook for each channel. DISCORD_CALLS_WEBHOOK_URL and DISCORD_BREAKOUTS_WEBHOOK_URL each
+ * win for their own channel; the older DISCORD_ALERTS_WEBHOOK_URL covers whichever is not set,
+ * so nothing goes quiet while the new channels are being set up.
+ */
+export function alertHooks(env: AlertEnv): Record<AlertChannel, string | null> {
+  const pick = (k: string) => {
+    const v = env[k]?.trim();
+    return validWebhook(v) ? v : null;
+  };
+  const shared = pick("DISCORD_ALERTS_WEBHOOK_URL");
+  return {
+    calls: pick("DISCORD_CALLS_WEBHOOK_URL") ?? shared,
+    breakouts: pick("DISCORD_BREAKOUTS_WEBHOOK_URL") ?? shared,
+  };
+}
+
+/**
+ * What to post where. Channels sharing one webhook get one combined list (Calls first, one cap);
+ * separate channels each get their own cap, so Breakouts can never push Calls out.
+ * Events for a channel with no webhook are dropped.
+ */
+export function plan(
+  events: AlertEvent[],
+  hooks: Record<AlertChannel, string | null>,
+): { url: string; messages: string[] }[] {
+  const calls = events.filter((e) => channelOf(e) === "calls");
+  const breakouts = events.filter((e) => channelOf(e) === "breakouts");
+  if (hooks.calls && hooks.calls === hooks.breakouts) {
+    const all = [...calls, ...breakouts];
+    return all.length ? [{ url: hooks.calls, messages: runMessages(all, "all") }] : [];
+  }
+  const out: { url: string; messages: string[] }[] = [];
+  if (hooks.calls && calls.length)
+    out.push({ url: hooks.calls, messages: runMessages(calls, "calls") });
+  if (hooks.breakouts && breakouts.length)
+    out.push({ url: hooks.breakouts, messages: runMessages(breakouts, "breakouts") });
+  return out;
 }

@@ -113,7 +113,7 @@ function Privacy() {
               "Resend: when you use the Contact form, your name, email address, topic and message are sent by email through Resend (Resend, Inc., United States) to our inbox, so we can reply. We do not store the message on our servers; it stays in that inbox until we delete it. Mail you send to an @omnivarus.dev address (such as privacy@, legal@ or security@) is received by Resend and a copy is forwarded to that same inbox; Resend keeps the received message until we delete it. Ask us any time to delete a message you sent. When you report a repo or appeal a flag, the report is stored with your account so an admin can review it, and Resend emails our inbox the repo name and your reason only, without your name or email.",
             ),
             msg(
-              "Discord: our server posts Calls, Call grades and new Breakouts to the #call-alerts channel of the Omnivarus Discord. These posts hold public repository data only, never anything about visitors. Joining or reading our Discord happens on Discord, under its own policy.",
+              "Discord: our server posts Calls and Call grades to the #call-alerts channel and new Breakouts to the #breakout-alerts channel of the Omnivarus Discord. These posts hold public repository data only, never anything about visitors. Joining or reading our Discord happens on Discord, under its own policy.",
             ),
             msg(
               "Repository data, Hacker News mentions and vulnerability lookups are fetched by our servers, not by your browser.",

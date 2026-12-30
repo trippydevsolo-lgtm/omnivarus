@@ -38,7 +38,7 @@ function AdminSite() {
           }
           label="Admin"
           title="Site controls"
-          intro="Switch the site-wide maintenance banner on or off, see how much of GitHub's hourly allowance is left, and send a test line to the Discord alerts channel. The banner is only a notice: every page keeps working while it shows."
+          intro="Switch the site-wide maintenance banner on or off, see how much of GitHub's hourly allowance is left, and send a test line to each Discord alerts channel. The banner is only a notice: every page keeps working while it shows."
         />
         <>
           <Maintenance />
@@ -265,43 +265,69 @@ function GithubRateLimit() {
 }
 
 const TEST_RESULT: Record<string, string> = {
-  sent: "Sent. Check the alerts channel in Discord for a line starting with TEST.",
-  "no webhook": "No Discord webhook is set on the server, so nothing was sent.",
+  "no webhook": "No webhook is set on the server for this channel, so nothing was sent.",
   "discord refused":
     "Discord did not accept the message. The webhook may have been deleted or rate limited.",
 };
 
+const TEST_CHANNELS = [
+  { id: "calls", label: "Calls", channel: "#call-alerts" },
+  { id: "breakouts", label: "Breakouts", channel: "#breakout-alerts" },
+] as const;
+
 function DiscordTest() {
-  const send = useMutation({ mutationFn: () => sendDiscordTestAlert() });
-  const r = send.data;
   return (
     <Panel
       className="mt-8 max-w-3xl"
       level={2}
       title="Discord alerts"
-      note="Sends one line marked TEST to the alerts channel, to check Calls and Breakouts will reach it. No pings, and at most one test a minute."
+      note="Calls and their grades post to #call-alerts, Breakouts to #breakout-alerts. Each button sends one line marked TEST to that channel. No pings, and at most one test a minute per channel."
     >
-      <div className="grid gap-3">
-        <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            className="btn-ghost"
-            onClick={() => send.mutate()}
-            disabled={send.isPending}
-          >
-            {send.isPending ? "Sending" : "Send test alert"}
-          </button>
-        </div>
-        <p className="text-sm text-muted-foreground" role="status" aria-live="polite">
-          {send.isError
-            ? "The test could not be sent. Try again in a minute."
-            : !r
-              ? ""
-              : r.result === "too soon"
-                ? `One test a minute. Try again in ${r.retryInSeconds} s.`
-                : TEST_RESULT[r.result]}
-        </p>
+      <div className="grid gap-4">
+        {TEST_CHANNELS.map((c) => (
+          <DiscordTestRow key={c.id} {...c} />
+        ))}
       </div>
     </Panel>
+  );
+}
+
+function DiscordTestRow({
+  id,
+  label,
+  channel,
+}: {
+  id: "calls" | "breakouts";
+  label: string;
+  channel: string;
+}) {
+  const send = useMutation({ mutationFn: () => sendDiscordTestAlert({ data: { channel: id } }) });
+  const r = send.data;
+  return (
+    <div className="grid gap-2">
+      <div className="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          className="btn-ghost"
+          onClick={() => send.mutate()}
+          disabled={send.isPending}
+        >
+          {send.isPending ? "Sending" : `Test ${label} alert`}
+        </button>
+      </div>
+      <p className="text-sm text-muted-foreground" role="status" aria-live="polite">
+        {send.isError
+          ? "The test could not be sent. Try again in a minute."
+          : !r
+            ? ""
+            : r.result === "too soon"
+              ? `One test a minute. Try again in ${r.retryInSeconds} s.`
+              : r.result === "sent"
+                ? r.shared
+                  ? `Sent. Calls and Breakouts still share one channel, so look there for a line starting with TEST. Add the ${label} webhook to give it ${channel}.`
+                  : `Sent. Check ${channel} in Discord for a line starting with TEST.`
+                : TEST_RESULT[r.result]}
+      </p>
+    </div>
   );
 }
