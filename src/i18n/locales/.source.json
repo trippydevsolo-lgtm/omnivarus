@@ -4067,7 +4067,11 @@
   "Type at least 2 letters of a GitHub login.": "eccc31e5a8",
   "No tracked builder matches “{q}”.": "90f33baf3a",
   "Search on the Builders page": "412c19f842",
-  "The Builders page has a Find a builder search box. Type a GitHub login and matching tracked builders show with their repo count and stars, each linking to their profile. It says so when nobody matches. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "f8d2bdb682"
+  "The Builders page has a Find a builder search box. Type a GitHub login and matching tracked builders show with their repo count and stars, each linking to their profile. It says so when nobody matches. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "f8d2bdb682",
+  "GitHub logins use only letters, numbers and hyphens.": "a04e173841",
+  "GitHub logins are at most 39 characters.": "93ae323db0",
+  "Builder profile fixes: sector rank and search": "527cba7e03",
+  "The Rank in their main sector panel added up 7-day percentages and showed them as stars, so its 7-day rank and star count were wrong. It now counts the stars each repo gained, the same way as the rest of the site. The Find a builder box now explains logins with the wrong characters or more than 39 characters instead of running off the screen, and Enter opens the top match. Repo names next to a New repo tag no longer get cut off on phones, and links in the builder panels are easier to tap. Display only: no database, score, label, flag or Call changes.": "03722af2e0"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -8157,7 +8161,11 @@
   "Type at least 2 letters of a GitHub login.": "eccc31e5a8",
   "No tracked builder matches “{q}”.": "90f33baf3a",
   "Search on the Builders page": "412c19f842",
-  "The Builders page has a Find a builder search box. Type a GitHub login and matching tracked builders show with their repo count and stars, each linking to their profile. It says so when nobody matches. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "f8d2bdb682"
+  "The Builders page has a Find a builder search box. Type a GitHub login and matching tracked builders show with their repo count and stars, each linking to their profile. It says so when nobody matches. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "f8d2bdb682",
+  "GitHub logins use only letters, numbers and hyphens.": "a04e173841",
+  "GitHub logins are at most 39 characters.": "93ae323db0",
+  "Builder profile fixes: sector rank and search": "527cba7e03",
+  "The Rank in their main sector panel added up 7-day percentages and showed them as stars, so its 7-day rank and star count were wrong. It now counts the stars each repo gained, the same way as the rest of the site. The Find a builder box now explains logins with the wrong characters or more than 39 characters instead of running off the screen, and Enter opens the top match. Repo names next to a New repo tag no longer get cut off on phones, and links in the builder panels are easier to tap. Display only: no database, score, label, flag or Call changes.": "03722af2e0"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -12247,7 +12255,11 @@
   "Type at least 2 letters of a GitHub login.": "eccc31e5a8",
   "No tracked builder matches “{q}”.": "90f33baf3a",
   "Search on the Builders page": "412c19f842",
-  "The Builders page has a Find a builder search box. Type a GitHub login and matching tracked builders show with their repo count and stars, each linking to their profile. It says so when nobody matches. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "f8d2bdb682"
+  "The Builders page has a Find a builder search box. Type a GitHub login and matching tracked builders show with their repo count and stars, each linking to their profile. It says so when nobody matches. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "f8d2bdb682",
+  "GitHub logins use only letters, numbers and hyphens.": "a04e173841",
+  "GitHub logins are at most 39 characters.": "93ae323db0",
+  "Builder profile fixes: sector rank and search": "527cba7e03",
+  "The Rank in their main sector panel added up 7-day percentages and showed them as stars, so its 7-day rank and star count were wrong. It now counts the stars each repo gained, the same way as the rest of the site. The Find a builder box now explains logins with the wrong characters or more than 39 characters instead of running off the screen, and Enter opens the top match. Repo names next to a New repo tag no longer get cut off on phones, and links in the builder panels are easier to tap. Display only: no database, score, label, flag or Call changes.": "03722af2e0"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -16337,7 +16349,11 @@
   "Type at least 2 letters of a GitHub login.": "eccc31e5a8",
   "No tracked builder matches “{q}”.": "90f33baf3a",
   "Search on the Builders page": "412c19f842",
-  "The Builders page has a Find a builder search box. Type a GitHub login and matching tracked builders show with their repo count and stars, each linking to their profile. It says so when nobody matches. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "f8d2bdb682"
+  "The Builders page has a Find a builder search box. Type a GitHub login and matching tracked builders show with their repo count and stars, each linking to their profile. It says so when nobody matches. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "f8d2bdb682",
+  "GitHub logins use only letters, numbers and hyphens.": "a04e173841",
+  "GitHub logins are at most 39 characters.": "93ae323db0",
+  "Builder profile fixes: sector rank and search": "527cba7e03",
+  "The Rank in their main sector panel added up 7-day percentages and showed them as stars, so its 7-day rank and star count were wrong. It now counts the stars each repo gained, the same way as the rest of the site. The Find a builder box now explains logins with the wrong characters or more than 39 characters instead of running off the screen, and Enter opens the top match. Repo names next to a New repo tag no longer get cut off on phones, and links in the builder panels are easier to tap. Display only: no database, score, label, flag or Call changes.": "03722af2e0"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -20427,7 +20443,11 @@
   "Type at least 2 letters of a GitHub login.": "eccc31e5a8",
   "No tracked builder matches “{q}”.": "90f33baf3a",
   "Search on the Builders page": "412c19f842",
-  "The Builders page has a Find a builder search box. Type a GitHub login and matching tracked builders show with their repo count and stars, each linking to their profile. It says so when nobody matches. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "f8d2bdb682"
+  "The Builders page has a Find a builder search box. Type a GitHub login and matching tracked builders show with their repo count and stars, each linking to their profile. It says so when nobody matches. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "f8d2bdb682",
+  "GitHub logins use only letters, numbers and hyphens.": "a04e173841",
+  "GitHub logins are at most 39 characters.": "93ae323db0",
+  "Builder profile fixes: sector rank and search": "527cba7e03",
+  "The Rank in their main sector panel added up 7-day percentages and showed them as stars, so its 7-day rank and star count were wrong. It now counts the stars each repo gained, the same way as the rest of the site. The Find a builder box now explains logins with the wrong characters or more than 39 characters instead of running off the screen, and Enter opens the top match. Repo names next to a New repo tag no longer get cut off on phones, and links in the builder panels are easier to tap. Display only: no database, score, label, flag or Call changes.": "03722af2e0"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -24520,7 +24540,11 @@
   "Type at least 2 letters of a GitHub login.": "eccc31e5a8",
   "No tracked builder matches “{q}”.": "90f33baf3a",
   "Search on the Builders page": "412c19f842",
-  "The Builders page has a Find a builder search box. Type a GitHub login and matching tracked builders show with their repo count and stars, each linking to their profile. It says so when nobody matches. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "f8d2bdb682"
+  "The Builders page has a Find a builder search box. Type a GitHub login and matching tracked builders show with their repo count and stars, each linking to their profile. It says so when nobody matches. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "f8d2bdb682",
+  "GitHub logins use only letters, numbers and hyphens.": "a04e173841",
+  "GitHub logins are at most 39 characters.": "93ae323db0",
+  "Builder profile fixes: sector rank and search": "527cba7e03",
+  "The Rank in their main sector panel added up 7-day percentages and showed them as stars, so its 7-day rank and star count were wrong. It now counts the stars each repo gained, the same way as the rest of the site. The Find a builder box now explains logins with the wrong characters or more than 39 characters instead of running off the screen, and Enter opens the top match. Repo names next to a New repo tag no longer get cut off on phones, and links in the builder panels are easier to tap. Display only: no database, score, label, flag or Call changes.": "03722af2e0"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -28590,7 +28614,11 @@
   "Type at least 2 letters of a GitHub login.": "eccc31e5a8",
   "No tracked builder matches “{q}”.": "90f33baf3a",
   "Search on the Builders page": "412c19f842",
-  "The Builders page has a Find a builder search box. Type a GitHub login and matching tracked builders show with their repo count and stars, each linking to their profile. It says so when nobody matches. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "f8d2bdb682"
+  "The Builders page has a Find a builder search box. Type a GitHub login and matching tracked builders show with their repo count and stars, each linking to their profile. It says so when nobody matches. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "f8d2bdb682",
+  "GitHub logins use only letters, numbers and hyphens.": "a04e173841",
+  "GitHub logins are at most 39 characters.": "93ae323db0",
+  "Builder profile fixes: sector rank and search": "527cba7e03",
+  "The Rank in their main sector panel added up 7-day percentages and showed them as stars, so its 7-day rank and star count were wrong. It now counts the stars each repo gained, the same way as the rest of the site. The Find a builder box now explains logins with the wrong characters or more than 39 characters instead of running off the screen, and Enter opens the top match. Repo names next to a New repo tag no longer get cut off on phones, and links in the builder panels are easier to tap. Display only: no database, score, label, flag or Call changes.": "03722af2e0"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -32660,7 +32688,11 @@
   "Type at least 2 letters of a GitHub login.": "eccc31e5a8",
   "No tracked builder matches “{q}”.": "90f33baf3a",
   "Search on the Builders page": "412c19f842",
-  "The Builders page has a Find a builder search box. Type a GitHub login and matching tracked builders show with their repo count and stars, each linking to their profile. It says so when nobody matches. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "f8d2bdb682"
+  "The Builders page has a Find a builder search box. Type a GitHub login and matching tracked builders show with their repo count and stars, each linking to their profile. It says so when nobody matches. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "f8d2bdb682",
+  "GitHub logins use only letters, numbers and hyphens.": "a04e173841",
+  "GitHub logins are at most 39 characters.": "93ae323db0",
+  "Builder profile fixes: sector rank and search": "527cba7e03",
+  "The Rank in their main sector panel added up 7-day percentages and showed them as stars, so its 7-day rank and star count were wrong. It now counts the stars each repo gained, the same way as the rest of the site. The Find a builder box now explains logins with the wrong characters or more than 39 characters instead of running off the screen, and Enter opens the top match. Repo names next to a New repo tag no longer get cut off on phones, and links in the builder panels are easier to tap. Display only: no database, score, label, flag or Call changes.": "03722af2e0"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -36730,7 +36762,11 @@
   "Type at least 2 letters of a GitHub login.": "eccc31e5a8",
   "No tracked builder matches “{q}”.": "90f33baf3a",
   "Search on the Builders page": "412c19f842",
-  "The Builders page has a Find a builder search box. Type a GitHub login and matching tracked builders show with their repo count and stars, each linking to their profile. It says so when nobody matches. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "f8d2bdb682"
+  "The Builders page has a Find a builder search box. Type a GitHub login and matching tracked builders show with their repo count and stars, each linking to their profile. It says so when nobody matches. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "f8d2bdb682",
+  "GitHub logins use only letters, numbers and hyphens.": "a04e173841",
+  "GitHub logins are at most 39 characters.": "93ae323db0",
+  "Builder profile fixes: sector rank and search": "527cba7e03",
+  "The Rank in their main sector panel added up 7-day percentages and showed them as stars, so its 7-day rank and star count were wrong. It now counts the stars each repo gained, the same way as the rest of the site. The Find a builder box now explains logins with the wrong characters or more than 39 characters instead of running off the screen, and Enter opens the top match. Repo names next to a New repo tag no longer get cut off on phones, and links in the builder panels are easier to tap. Display only: no database, score, label, flag or Call changes.": "03722af2e0"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -40823,7 +40859,11 @@
   "Type at least 2 letters of a GitHub login.": "eccc31e5a8",
   "No tracked builder matches “{q}”.": "90f33baf3a",
   "Search on the Builders page": "412c19f842",
-  "The Builders page has a Find a builder search box. Type a GitHub login and matching tracked builders show with their repo count and stars, each linking to their profile. It says so when nobody matches. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "f8d2bdb682"
+  "The Builders page has a Find a builder search box. Type a GitHub login and matching tracked builders show with their repo count and stars, each linking to their profile. It says so when nobody matches. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "f8d2bdb682",
+  "GitHub logins use only letters, numbers and hyphens.": "a04e173841",
+  "GitHub logins are at most 39 characters.": "93ae323db0",
+  "Builder profile fixes: sector rank and search": "527cba7e03",
+  "The Rank in their main sector panel added up 7-day percentages and showed them as stars, so its 7-day rank and star count were wrong. It now counts the stars each repo gained, the same way as the rest of the site. The Find a builder box now explains logins with the wrong characters or more than 39 characters instead of running off the screen, and Enter opens the top match. Repo names next to a New repo tag no longer get cut off on phones, and links in the builder panels are easier to tap. Display only: no database, score, label, flag or Call changes.": "03722af2e0"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -44914,6 +44954,10 @@
   "Type at least 2 letters of a GitHub login.": "eccc31e5a8",
   "No tracked builder matches “{q}”.": "90f33baf3a",
   "Search on the Builders page": "412c19f842",
-  "The Builders page has a Find a builder search box. Type a GitHub login and matching tracked builders show with their repo count and stars, each linking to their profile. It says so when nobody matches. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "f8d2bdb682"
+  "The Builders page has a Find a builder search box. Type a GitHub login and matching tracked builders show with their repo count and stars, each linking to their profile. It says so when nobody matches. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "f8d2bdb682",
+  "GitHub logins use only letters, numbers and hyphens.": "a04e173841",
+  "GitHub logins are at most 39 characters.": "93ae323db0",
+  "Builder profile fixes: sector rank and search": "527cba7e03",
+  "The Rank in their main sector panel added up 7-day percentages and showed them as stars, so its 7-day rank and star count were wrong. It now counts the stars each repo gained, the same way as the rest of the site. The Find a builder box now explains logins with the wrong characters or more than 39 characters instead of running off the screen, and Enter opens the top match. Repo names next to a New repo tag no longer get cut off on phones, and links in the builder panels are easier to tap. Display only: no database, score, label, flag or Call changes.": "03722af2e0"
  }
 }

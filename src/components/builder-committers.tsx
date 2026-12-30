@@ -43,7 +43,7 @@ export function BuilderCommitters({ committers }: { committers: Committers | nul
               <Link
                 to="/author/$login"
                 params={{ login: c.login }}
-                className="min-w-0 break-all font-mono underline underline-offset-4 hover:text-signal"
+                className="inline-flex min-h-11 min-w-0 items-center break-all font-mono underline underline-offset-4 hover:text-signal md:min-h-0"
               >
                 {c.login}
               </Link>

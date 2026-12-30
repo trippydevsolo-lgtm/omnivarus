@@ -41,7 +41,7 @@ export function BuilderCalls({ calls }: { calls: BuilderCall[] }) {
               <Link
                 to="/repo/$owner/$name"
                 params={{ owner, name }}
-                className="truncate font-mono text-sm text-muted-foreground hover:text-signal"
+                className="block max-w-full truncate py-3 font-mono text-sm text-muted-foreground hover:text-signal md:py-0"
               >
                 {name}
               </Link>

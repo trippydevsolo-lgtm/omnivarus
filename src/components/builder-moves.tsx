@@ -60,7 +60,7 @@ export function BuilderMoves({ moves }: { moves: Moves | null }) {
               <Link
                 to="/repo/$owner/$name"
                 params={{ owner: m.repo.owner, name: m.repo.name }}
-                className="min-w-0 break-all font-mono underline underline-offset-4 hover:text-signal"
+                className="inline-flex min-h-11 min-w-0 items-center break-all font-mono underline underline-offset-4 hover:text-signal md:min-h-0"
               >
                 {m.repo.full_name}
               </Link>

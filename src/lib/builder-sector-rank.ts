@@ -1,11 +1,13 @@
 // Builder profile: where this builder ranks among everyone with tracked repos in their main sector,
-// by total stars and by measured stars gained over 7 days. The main sector is the one holding most of
+// by total stars and by measured stars gained over 7 days (worked out from each repo's 7-day % change, as
+// elsewhere on the site). The main sector is the one holding most of
 // their repos (ties go to more stars); Uncatalogued never counts. Pure.
 
 export type RankRepoIn = {
   owner: string;
   sector: string;
   stars: number;
+  /** 7-day star change in percent, as stored on the repo; not a star count. */
   v7d: number | null;
   v7d_measured: boolean | null;
 };
@@ -19,6 +21,8 @@ export type SectorRank = {
   /** Null when none of this builder's repos in the sector has a measured 7-day reading. */
   gain: { rank: number; of: number; value: number } | null;
 };
+
+import { starsGained } from "@/lib/signals";
 
 const UNSORTED = "Uncatalogued";
 
@@ -58,7 +62,7 @@ export function builderSectorRank(
     const o = r.owner.toLowerCase();
     stars.set(o, (stars.get(o) ?? 0) + r.stars);
     if (r.v7d_measured && r.v7d !== null && Number.isFinite(r.v7d)) {
-      gain.set(o, (gain.get(o) ?? 0) + Math.max(0, r.v7d));
+      gain.set(o, (gain.get(o) ?? 0) + starsGained(r.stars, Number(r.v7d)));
     }
     if (o === me) repos += 1;
   }

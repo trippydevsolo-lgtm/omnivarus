@@ -48,7 +48,7 @@ export function BuilderLicences({ licences }: { licences: Licences | null }) {
                       key={full}
                       to="/repo/$owner/$name"
                       params={{ owner, name }}
-                      className="min-w-0 break-all font-mono underline underline-offset-4 hover:text-signal"
+                      className="inline-flex min-h-6 min-w-0 items-center break-all font-mono underline underline-offset-4 hover:text-signal"
                     >
                       {name}
                     </Link>

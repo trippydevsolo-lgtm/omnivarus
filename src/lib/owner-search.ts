@@ -4,6 +4,8 @@ export type OwnerMatch = { login: string; repos: number; stars: number };
 
 /** Shortest text that searches owners: one or two letters match too many logins to help. */
 export const OWNER_QUERY_MIN = 2;
+/** GitHub logins are at most 39 characters. */
+export const OWNER_LOGIN_MAX = 39;
 /** Most owners one search box lists. */
 export const OWNER_MATCHES_MAX = 5;
 
@@ -11,7 +13,21 @@ export const OWNER_MATCHES_MAX = 5;
 export function ownerQuery(text: string): string {
   const q = text.trim().replace(/^@/, "");
   const head = q.includes("/") ? (q.split("/")[0] ?? "") : q;
-  return /^[A-Za-z0-9-]+$/.test(head) && head.length >= OWNER_QUERY_MIN ? head : "";
+  return /^[A-Za-z0-9-]+$/.test(head) &&
+    head.length >= OWNER_QUERY_MIN &&
+    head.length <= OWNER_LOGIN_MAX
+    ? head
+    : "";
+}
+
+/** Why typed text can't be searched as a login, for a box that explains itself; null when it can. */
+export function loginProblem(text: string): "short" | "chars" | "long" | null {
+  const q = text.trim().replace(/^@/, "");
+  const head = q.includes("/") ? (q.split("/")[0] ?? "") : q;
+  if (head && !/^[A-Za-z0-9-]+$/.test(head)) return "chars";
+  if (head.length > OWNER_LOGIN_MAX) return "long";
+  if (head.length < OWNER_QUERY_MIN) return "short";
+  return null;
 }
 
 /**

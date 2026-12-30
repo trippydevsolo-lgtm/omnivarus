@@ -4249,5 +4249,9 @@
   "Type at least 2 letters of a GitHub login.": "请输入 GitHub 登录名的至少 2 个字符。",
   "No tracked builder matches “{q}”.": "没有与“{q}”匹配的跟踪开发者。",
   "Search on the Builders page": "开发者页面新增搜索",
-  "The Builders page has a Find a builder search box. Type a GitHub login and matching tracked builders show with their repo count and stars, each linking to their profile. It says so when nobody matches. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "开发者页面新增“查找开发者”搜索框。输入 GitHub 登录名，匹配的跟踪开发者会连同仓库数和星标数一起显示，并各自链接到其主页。没有匹配时会明确提示。仅统计已列出的仓库：已标记和成人仓库不计入。仅显示：数据库、评分、标签、标记或 Call 均无变化。"
+  "The Builders page has a Find a builder search box. Type a GitHub login and matching tracked builders show with their repo count and stars, each linking to their profile. It says so when nobody matches. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "开发者页面新增“查找开发者”搜索框。输入 GitHub 登录名，匹配的跟踪开发者会连同仓库数和星标数一起显示，并各自链接到其主页。没有匹配时会明确提示。仅统计已列出的仓库：已标记和成人仓库不计入。仅显示：数据库、评分、标签、标记或 Call 均无变化。",
+  "GitHub logins use only letters, numbers and hyphens.": "GitHub 登录名只能包含字母、数字和连字符。",
+  "GitHub logins are at most 39 characters.": "GitHub 登录名最多 39 个字符。",
+  "Builder profile fixes: sector rank and search": "开发者主页修复：板块排名与搜索",
+  "The Rank in their main sector panel added up 7-day percentages and showed them as stars, so its 7-day rank and star count were wrong. It now counts the stars each repo gained, the same way as the rest of the site. The Find a builder box now explains logins with the wrong characters or more than 39 characters instead of running off the screen, and Enter opens the top match. Repo names next to a New repo tag no longer get cut off on phones, and links in the builder panels are easier to tap. Display only: no database, score, label, flag or Call changes.": "“主要板块排名”面板把 7 天百分比相加后当作星标显示，因此 7 天排名和星标数都是错的。现在它按每个仓库实际获得的星标计算，与网站其他部分一致。“查找开发者”搜索框现在会说明含有无效字符或超过 39 个字符的登录名，不再超出屏幕，按 Enter 会打开第一个结果。手机上“新仓库”标签旁的仓库名不再被截断，开发者面板中的链接也更容易点按。仅限显示：数据库、分数、标签、标记和 Call 均无变化。"
 }

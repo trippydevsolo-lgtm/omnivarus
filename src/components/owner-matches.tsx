@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 
 import { Count } from "@/components/count";
-import { ownerQuery } from "@/lib/owner-search";
+import { loginProblem, ownerQuery } from "@/lib/owner-search";
 import { ownerSearchQuery } from "@/lib/radar.queries";
 import { useT } from "@/i18n";
 
@@ -14,13 +14,22 @@ export function OwnerMatches({ q, sayNone = false }: { q: string; sayNone?: bool
   const rows = owner ? (data ?? []) : [];
   if (rows.length === 0) {
     if (!sayNone || !q.trim()) return null;
+    const problem = owner ? null : loginProblem(q);
     return (
-      <p className="mt-3 text-sm text-muted-foreground" role="status" data-testid="owner-matches">
-        {!owner
-          ? tr("Type at least 2 letters of a GitHub login.")
-          : isFetching
-            ? tr("Scanning…")
-            : tr("No tracked builder matches “{q}”.", { q: owner })}
+      <p
+        className="mt-3 text-sm text-muted-foreground [overflow-wrap:anywhere]"
+        role="status"
+        data-testid="owner-matches"
+      >
+        {problem === "chars"
+          ? tr("GitHub logins use only letters, numbers and hyphens.")
+          : problem === "long"
+            ? tr("GitHub logins are at most 39 characters.")
+            : !owner
+              ? tr("Type at least 2 letters of a GitHub login.")
+              : isFetching
+                ? tr("Scanning…")
+                : tr("No tracked builder matches “{q}”.", { q: owner })}
       </p>
     );
   }
