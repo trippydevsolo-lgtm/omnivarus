@@ -124,9 +124,9 @@ export function CalledRow({ c, n, now }: { c: CallRow; n: number; now: number })
                   <span
                     className={cn(
                       "block h-full",
-                      p30.toTarget >= 1 ? "bg-signal" : "bg-foreground/60",
+                      p30.toTarget >= 1 ? "bg-signal bar-tip" : "bg-foreground/60",
                     )}
-                    style={{ width: `${Math.max(2, pct30)}%` }}
+                    style={{ width: `${Math.min(100, Math.max(2, pct30))}%` }}
                   />
                 </span>
                 <span className="flex flex-wrap items-center gap-2">
@@ -151,9 +151,9 @@ export function CalledRow({ c, n, now }: { c: CallRow; n: number; now: number })
               <span
                 className={cn(
                   "block h-full",
-                  progress.toTarget >= 1 ? "bg-signal" : "bg-foreground/60",
+                  progress.toTarget >= 1 ? "bg-signal bar-tip" : "bg-foreground/60",
                 )}
-                style={{ width: `${Math.max(2, pct)}%` }}
+                style={{ width: `${Math.min(100, Math.max(2, pct))}%` }}
               />
             </span>
             <div className="mt-1.5 flex flex-wrap items-center gap-2">

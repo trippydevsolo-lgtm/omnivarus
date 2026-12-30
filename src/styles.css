@@ -1225,3 +1225,51 @@ main section[data-chapter] {
     background-position: -50% 0;
   }
 }
+
+/* A Call past its target before grade day: a slow pulse at the bar's tip and the square in its
+   tag blinks. Green only (pink stays Breakout). Transform and opacity only; still for reduced motion. */
+@utility bar-tip {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-top: -0.25rem;
+    background: var(--signal);
+    pointer-events: none;
+    animation: tip-pulse 2.4s ease-out infinite;
+  }
+}
+@utility tip-dot {
+  &::before {
+    animation: tip-blink 2.4s ease-in-out infinite;
+  }
+}
+@keyframes tip-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@keyframes tip-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar-tip::after,
+  .tip-dot::before {
+    animation: none;
+  }
+}
