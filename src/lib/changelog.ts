@@ -8,7 +8,7 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
     date: "2026-12-30",
     title: msg("Calls and Breakouts get their own Discord channels"),
     body: msg(
-      "Discord alerts now go to two channels: new Calls and their 7- and 30-day grades to #call-alerts, and new Breakouts to #breakout-alerts. Each channel has its own limit of five posts an hour, so a busy Breakout hour can no longer bury a Call. Until the second channel is set up, both keep posting to #call-alerts as before. Site admins can test each channel on its own. No change to what is posted, or to scores, labels, flags or Calls.",
+      "Discord alerts now go to two channels: new Calls and their 7- and 30-day grades to #call-alerts, and new Breakouts to #breakouts-alerts. Each channel has its own limit of five posts an hour, so a busy Breakout hour can no longer bury a Call. Until the second channel is set up, both keep posting to #call-alerts as before. Site admins can test each channel on its own. No change to what is posted, or to scores, labels, flags or Calls.",
     ),
   },
   {

@@ -272,7 +272,7 @@ const TEST_RESULT: Record<string, string> = {
 
 const TEST_CHANNELS = [
   { id: "calls", label: "Calls", channel: "#call-alerts" },
-  { id: "breakouts", label: "Breakouts", channel: "#breakout-alerts" },
+  { id: "breakouts", label: "Breakouts", channel: "#breakouts-alerts" },
 ] as const;
 
 function DiscordTest() {
@@ -281,7 +281,7 @@ function DiscordTest() {
       className="mt-8 max-w-3xl"
       level={2}
       title="Discord alerts"
-      note="Calls and their grades post to #call-alerts, Breakouts to #breakout-alerts. Each button sends one line marked TEST to that channel. No pings, and at most one test a minute per channel."
+      note="Calls and their grades post to #call-alerts, Breakouts to #breakouts-alerts. Each button sends one line marked TEST to that channel. No pings, and at most one test a minute per channel."
     >
       <div className="grid gap-4">
         {TEST_CHANNELS.map((c) => (

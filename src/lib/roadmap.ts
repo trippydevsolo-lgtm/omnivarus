@@ -70,7 +70,7 @@ export const PHASES: Phase[] = [
         id: "discord-alerts",
         title: msg("Discord alerts"),
         text: msg(
-          "New Calls and their 7-day and 30-day grades post to #call-alerts in the Omnivarus Discord, and new Breakouts to #breakout-alerts. Built 20 Dec 2026, split into two channels 30 Dec 2026. Alerts for your own watchlist show inside the site.",
+          "New Calls and their 7-day and 30-day grades post to #call-alerts in the Omnivarus Discord, and new Breakouts to #breakouts-alerts. Built 20 Dec 2026, split into two channels 30 Dec 2026. Alerts for your own watchlist show inside the site.",
         ),
         match: [
           "discord alerts",

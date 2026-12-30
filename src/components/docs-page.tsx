@@ -606,7 +606,7 @@ const SECTIONS: {
     title: msg("Discord alerts"),
     body: [
       msg(
-        "The Omnivarus Discord has two alert channels. #call-alerts gets a short post when a new Call is made and when a Call is graded at 7 or 30 days (hit or miss, with the star change since the call). #breakout-alerts gets a post when a repo newly reaches Breakout. Breakout here means the same as on the site: measured growth only, never an estimate. Each post links to the repo's dossier or to Called it.",
+        "The Omnivarus Discord has two alert channels. #call-alerts gets a short post when a new Call is made and when a Call is graded at 7 or 30 days (hit or miss, with the star change since the call). #breakouts-alerts gets a post when a repo newly reaches Breakout. Breakout here means the same as on the site: measured growth only, never an estimate. Each post links to the repo's dossier or to Called it.",
       ),
       msg(
         "Posts go out after the hourly scoring run, at most five an hour in each channel plus one line for the rest, so Breakouts never push Calls out. Each Call and grade is posted once. A repo that stays in Breakout is posted once, and again only if it drops out for a week and comes back. Malware-flagged and adult repos are never posted, and posts never ping anyone. The posts carry only public repo data, nothing about visitors. Alerts are best effort: if Discord is down, that hour's posts are skipped, and the site's own pages stay the record. Alerts for your own watchlist show inside the site instead (see Watchlist alerts); they are not posted to Discord. Site admins can send one line marked TEST to each channel from site controls, at most once a minute per channel, to check posts still arrive.",
