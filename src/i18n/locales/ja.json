@@ -4158,5 +4158,7 @@
   "Tracked repos sit in {n} sectors. Most of the last 7 days' measured star gain came from one repo.": "追跡リポジトリは {n} セクターにあります。過去 7 日間に計測されたスター増加の大半は 1 つのリポジトリからです。",
   "Tracked repos sit in {n} sectors.": "追跡リポジトリは {n} セクターにあります。",
   "7-day stars": "7 日間スター",
-  "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "「7 日間スター」は 7 日間の計測があるリポジトリのみを数えます。ダッシュはそのセクターにまだ計測がないことを示します。セクターは Omnivarus による分類で、ビルダーが選んだラベルではありません。"
+  "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "「7 日間スター」は 7 日間の計測があるリポジトリのみを数えます。ダッシュはそのセクターにまだ計測がないことを示します。セクターは Omnivarus による分類で、ビルダーが選んだラベルではありません。",
+  "Builder profiles use the full width on desktop": "ビルダーのプロフィールがデスクトップで画面幅いっぱいに",
+  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "ワイド画面では、ビルダーのページが約1,000pxで止まり、右側が空いていました。いまは統計がページ全体に広がり、1,280px以上ではリポジトリ一覧がメイン列に、セクター分布・他のコミット先・共同開発者がその横の列に並びます。スマートフォンとタブレットの並び順は変わりません。表示のみの変更で、データベース、スコア、ラベル、フラグ、Callsは変わりません。"
 }
