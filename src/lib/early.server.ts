@@ -53,6 +53,8 @@ import {
   HISTORY_DEADLINE_MS,
   deferQday,
   gradeDue,
+  markSoon,
+  PRE_MARK_WINDOW_MS,
   readingsCap,
   staleFirst,
   stepsFor,
@@ -1109,20 +1111,27 @@ export async function guardSweep(budgetMs = GUARD_BUDGET_MS): Promise<number | n
 }
 
 /**
- * Writes any grade that is due, without rescoring: store_early with no scores only runs its grading
- * part, which takes the last reading at or before each mark. One small read when nothing is due.
- * Discord alerts stay with the hourly scoring run, so they still go out at most once an hour.
+ * Takes a star reading for each Call whose mark is minutes away, so its grade uses a reading from
+ * just before the mark. Then writes any grade that is due, without rescoring: store_early with no
+ * scores only runs its grading part, which takes the last reading at or before each mark. One small
+ * read when nothing is near. Discord alerts stay with the hourly scoring run.
  */
-export async function gradeCalls(now = Date.now()): Promise<{ graded: boolean }> {
+export async function gradeCalls(
+  now = Date.now(),
+): Promise<{ graded: boolean; preMarkReads: number }> {
   const db = await admin();
   const { data, error } = await db
     .from("calls")
-    .select("called_at, stars_7d, checked_7d_at, stars_30d, checked_30d_at")
+    .select("repo_id, called_at, stars_7d, checked_7d_at, stars_30d, checked_30d_at")
     .or("checked_7d_at.is.null,checked_30d_at.is.null")
-    .lte("called_at", new Date(now - 7 * 86_400_000).toISOString())
+    .lte("called_at", new Date(now - 7 * 86_400_000 + PRE_MARK_WINDOW_MS).toISOString())
     .limit(500);
   if (error) throw new Error(`Grade check failed: ${error.message}`);
-  if (!gradeDue(data ?? [], now)) return { graded: false };
+  const rows = data ?? [];
+  const preMarkReads = await readBeforeMark(
+    rows.filter((c) => markSoon(c, now)).map((c) => c.repo_id),
+  );
+  if (!gradeDue(rows, now)) return { graded: false, preMarkReads };
   const stored = await db.rpc("store_early", {
     payload: [] as unknown as Json,
     threshold: CALL_THRESHOLD,
@@ -1130,7 +1139,51 @@ export async function gradeCalls(now = Date.now()): Promise<{ graded: boolean }>
   });
   if (stored.error) throw new Error(`Grading failed: ${stored.error.message}`);
   console.log("[job] grade: due marks graded");
-  return { graded: true };
+  return { graded: true, preMarkReads };
+}
+
+/**
+ * One GitHub request for the stars of the given repos, saved like any hourly reading (ingest_counts
+ * keeps at most one snapshot per repo per 10 minutes). A failed read is logged, never fatal: the
+ * grade then falls back to the last ordinary reading before the mark, as before.
+ */
+async function readBeforeMark(repoIds: number[]): Promise<number> {
+  const ids = [...new Set(repoIds)].slice(0, 100);
+  if (ids.length === 0) return 0;
+  try {
+    const db = await admin();
+    const { data: repos } = await db.from("repos").select("id, owner, name").in("id", ids);
+    if (!repos || repos.length === 0) return 0;
+    const query = `{ ${repos
+      .map(
+        (r, i) =>
+          `r${i}: repository(owner: ${JSON.stringify(r.owner)}, name: ${JSON.stringify(r.name)}) { databaseId stargazerCount forkCount pushedAt isArchived }`,
+      )
+      .join(" ")} }`;
+    const res = await gh<{ data: Record<string, GqlRepo | null> | null }>("/graphql", { query });
+    const counts = repos.flatMap((r, i) => {
+      const g = res?.data?.[`r${i}`];
+      return g && g.databaseId === r.id
+        ? [
+            {
+              id: r.id,
+              stars: g.stargazerCount,
+              forks: g.forkCount,
+              pushed_at: g.pushedAt,
+              archived: g.isArchived,
+            },
+          ]
+        : [];
+    });
+    if (counts.length === 0) return 0;
+    const { error } = await db.rpc("ingest_counts", { payload: counts as unknown as Json });
+    if (error) throw new Error(error.message);
+    console.log(`[job] grade: read ${counts.length} Call repo(s) before the mark`);
+    return counts.length;
+  } catch (e) {
+    console.error("Pre-mark reading failed", e instanceof Error ? e.message : e);
+    return 0;
+  }
 }
 
 /** Scores saved per store_early call. */
@@ -1299,14 +1352,18 @@ export async function runJob(job: string, part: number) {
     guardBudgetMs?: number;
     failed?: string[];
     graded?: boolean;
+    preMarkReads?: number;
   } = {};
   const tickStartedMs = Date.now();
   let shrinkGuard = false;
   let discoveryRan = false;
   for (const step of stepsFor(job, part)) {
     try {
-      if (step === "grade") result.graded = (await gradeCalls()).graded;
-      else if (step === "readings") result.readings = await refreshReadings(part);
+      if (step === "grade") {
+        const g = await gradeCalls();
+        result.graded = g.graded;
+        result.preMarkReads = g.preMarkReads;
+      } else if (step === "readings") result.readings = await refreshReadings(part);
       else if (step === "qday") {
         if (deferQday(result.history)) {
           result.qday = { status: "deferred" };

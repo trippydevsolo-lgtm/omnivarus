@@ -125,6 +125,28 @@ export type GradeRow = {
 const MARK_DAYS_MS = (days: number) => days * 86_400_000;
 
 /** Whether any Call has passed a mark it has no grade for, so the grading pass is worth running. */
+/** How far ahead of a mark the grade step takes its own star reading for that Call. */
+export const PRE_MARK_WINDOW_MS = 15 * 60_000;
+
+/**
+ * Whether a Call has an ungraded 7- or 30-day mark coming within `windowMs`, so the grade step reads
+ * its stars now. The Q-Day tick runs every 10 minutes, so a 15-minute window gives every mark a
+ * reading from shortly before it, instead of whenever the stalest-first readings reached the repo
+ * (Call #2's last reading before its 05:25 mark was at 04:14).
+ */
+export function markSoon(c: GradeRow, now: number, windowMs = PRE_MARK_WINDOW_MS): boolean {
+  const at = Date.parse(c.called_at);
+  if (!Number.isFinite(at)) return false;
+  const soon = (days: number) => {
+    const mark = at + MARK_DAYS_MS(days);
+    return now < mark && mark - now <= windowMs;
+  };
+  return (
+    (c.stars_7d === null && c.checked_7d_at === null && soon(7)) ||
+    (c.stars_30d === null && c.checked_30d_at === null && soon(30))
+  );
+}
+
 export function gradeDue(rows: GradeRow[], now: number): boolean {
   return rows.some((c) => {
     const at = Date.parse(c.called_at);

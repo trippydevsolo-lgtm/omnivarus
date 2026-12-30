@@ -1,3 +1,4 @@
+import type { GradeRow } from "@/lib/job-plan";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -6,6 +7,7 @@ import {
   deferQday,
   EARLY_PART,
   gradeDue,
+  markSoon,
   GUARD_PART,
   readingsCap,
   staleFirst,
@@ -293,5 +295,33 @@ describe("gradeDue", () => {
   });
   it("ignores a bad date", () => {
     expect(gradeDue([row({ called_at: "nope" })], mark + 40 * 86_400_000)).toBe(false);
+  });
+});
+
+describe("markSoon", () => {
+  const called = Date.parse("2026-12-23T05:25:03Z");
+  const mark7 = called + 7 * 86_400_000;
+  const row = (over: Partial<GradeRow> = {}): GradeRow => ({
+    called_at: "2026-12-23T05:25:03Z",
+    stars_7d: null,
+    checked_7d_at: null,
+    stars_30d: null,
+    checked_30d_at: null,
+    ...over,
+  });
+  it("reads within 15 minutes before the mark, not earlier and not after", () => {
+    expect(markSoon(row(), mark7 - 16 * 60_000)).toBe(false);
+    expect(markSoon(row(), mark7 - 14 * 60_000)).toBe(true);
+    expect(markSoon(row(), mark7 - 1000)).toBe(true);
+    expect(markSoon(row(), mark7)).toBe(false);
+    expect(markSoon(row(), mark7 + 60_000)).toBe(false);
+  });
+  it("skips a graded 7-day mark but reads before the 30-day one", () => {
+    const graded = row({ stars_7d: 3689, checked_7d_at: "2026-12-30T04:14:09Z" });
+    expect(markSoon(graded, mark7 - 60_000)).toBe(false);
+    expect(markSoon(graded, called + 30 * 86_400_000 - 60_000)).toBe(true);
+  });
+  it("ignores a bad date", () => {
+    expect(markSoon(row({ called_at: "nope" }), mark7 - 60_000)).toBe(false);
   });
 });
