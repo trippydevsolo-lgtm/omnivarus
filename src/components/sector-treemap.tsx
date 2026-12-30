@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 
 /** The layout is worked out for these boxes, in px, so labels know how much room a tile has. */
 const LAYOUTS = [
-  { id: "phone", w: 361, h: 620, className: "sm:hidden", box: "h-[620px]" },
+  { id: "phone", w: 361, h: 700, className: "sm:hidden", box: "h-[700px]" },
   { id: "wide", w: 1232, h: 640, className: "max-sm:hidden", box: "h-[640px]" },
 ] as const;
 
@@ -37,6 +37,44 @@ export function tileTone(median: number | null, maxUp: number, maxDown: number) 
 }
 
 type Tile = { s: SectorIntel; r: TreemapRect };
+
+/** Rough width of one bold capital at 1px font size, and the tile's side padding, in px. */
+const CAP_WIDTH = 0.7;
+const TILE_PAD = 18;
+
+/** Where long words in sector names may break with a hyphen when a tile is too narrow. */
+const SOFT_BREAKS: Record<string, string> = {
+  Cybersecurity: "Cyber\u00adsecurity",
+  Observability: "Observ\u00adability",
+  Frameworks: "Frame\u00adworks",
+  Networking: "Network\u00ading",
+  TypeScript: "Type\u00adScript",
+  Analytics: "Analyt\u00adics",
+  Databases: "Data\u00adbases",
+  Notebook: "Note\u00adbook",
+};
+
+/** The name with soft hyphens in its long words: they only show when the word has to break. */
+export function softBreaks(name: string) {
+  return name
+    .split(" ")
+    .map((w) => SOFT_BREAKS[w] ?? w)
+    .join(" ");
+}
+
+/** Font size in px for a tile's name: the layout's size, down to its floor when the longest word needs it. */
+export function tileNameSize(name: string, tileWidth: number, base = 11, floor = 9) {
+  const longest = Math.max(...name.split(/\s+/).map((w) => w.length));
+  const fit = (tileWidth - TILE_PAD) / (longest * CAP_WIDTH);
+  return Math.max(floor, Math.min(base, Math.floor(fit * 2) / 2));
+}
+
+/** Font size for a phone tile's name: 11px, down to 9px. */
+export const phoneNameSize = (name: string, tileWidth: number) => tileNameSize(name, tileWidth);
+
+/** Whether the whole name fits on one line at this size. */
+export const nameFitsOneLine = (name: string, tileWidth: number, size: number) =>
+  name.length * CAP_WIDTH * size <= tileWidth - TILE_PAD;
 
 /** Room for at least the name and the growth figure. */
 const fits = (r: { w: number; h: number }) => r.w >= 60 && r.h >= 44;
@@ -135,6 +173,16 @@ export function SectorTreemap({
               const px = { w: r.w, h: r.h };
               const full = px.w >= 120 && px.h >= 84;
               const mid = !full && fits(px);
+              // Names wrap onto a second line where the tile is tall enough, instead of being cut.
+              const twoLines = px.h >= 64;
+              // On phones, shrink the name a little when its longest word is wider than the tile,
+              // so a word like CYBERSECURITY stays whole instead of breaking mid-word.
+              const nameSize =
+                l.id === "phone"
+                  ? phoneNameSize(s.sector, px.w)
+                  : tileNameSize(s.sector, px.w, 14, 11);
+              // The repo count only shows where it has room under a name that may take two lines.
+              const showRepos = full && (px.h >= 104 || nameFitsOneLine(s.sector, px.w, nameSize));
               const picked = selected.includes(s.sector);
               return (
                 <li
@@ -160,20 +208,27 @@ export function SectorTreemap({
                   >
                     {full || mid ? (
                       <span aria-hidden="true" className="flex min-w-0 flex-col gap-1">
-                        <span className="flex min-w-0 items-center gap-1.5">
-                          <span className="truncate font-sans text-xs font-bold uppercase sm:text-sm">
-                            {s.sector}
+                        <span
+                          className={cn(
+                            "min-w-0 hyphens-manual break-words font-sans font-bold uppercase leading-tight",
+                            twoLines ? "line-clamp-2" : "line-clamp-1",
+                          )}
+                          style={{ fontSize: `${nameSize}px` }}
+                          lang="en"
+                        >
+                          {softBreaks(s.sector)}
+                        </span>
+                        <span className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1">
+                          <span className="num text-sm sm:text-base">
+                            {w.median !== null
+                              ? pct(w.median)
+                              : w.state === "insufficient"
+                                ? tr("Too few")
+                                : tr("Not yet")}
                           </span>
                           {full ? <NewTag sector={s.sector} className="text-signal" /> : null}
                         </span>
-                        <span className="num text-sm sm:text-base">
-                          {w.median !== null
-                            ? pct(w.median)
-                            : w.state === "insufficient"
-                              ? tr("Too few")
-                              : tr("Not yet")}
-                        </span>
-                        {full ? (
+                        {showRepos ? (
                           <span className="label-mono text-foreground/85">
                             {tr("{n} repos", { n: num(s.count) })}
                           </span>
@@ -203,7 +258,7 @@ export function SectorTreemap({
             <p className="label-mono text-muted-foreground">
               {tr("Numbered tiles, too small to label")}
             </p>
-            <ul className="mt-1 grid grid-cols-2 gap-x-4 gap-y-1">
+            <ul className="mt-1 divide-y divide-border">
               {small.map(({ s }, i) => {
                 const w = s.windows[window];
                 return (
@@ -211,7 +266,7 @@ export function SectorTreemap({
                     <Link
                       to="/sector/$name"
                       params={{ name: s.sector }}
-                      className="flex min-h-9 min-w-0 items-center justify-between gap-2 text-sm hover:text-signal"
+                      className="flex min-h-11 min-w-0 items-center justify-between gap-3 text-sm hover:text-signal"
                     >
                       <span className="flex min-w-0 items-baseline gap-2">
                         <span
@@ -220,7 +275,8 @@ export function SectorTreemap({
                         >
                           {i + 1}
                         </span>
-                        <span className="truncate">{s.sector}</span>
+                        <span className="min-w-0 break-words">{s.sector}</span>
+                        <NewTag sector={s.sector} className="text-signal" />
                       </span>
                       <span className="num shrink-0 text-muted-foreground">
                         {w.median !== null

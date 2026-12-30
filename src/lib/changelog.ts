@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("Full sector names on phone Heat tiles"),
+    body: msg(
+      "On phones the Sectors Heatmap is a little taller, and tiles now wrap a sector's name onto a second line instead of cutting it short. Long words shrink slightly or break at a hyphen, such as Cyber-security. Tiles too small to label are listed below the map one per row with their full names, and every tile and row opens its sector. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("Calls and Breakouts get their own Discord channels"),
     body: msg(
       "Discord alerts now go to two channels: new Calls and their 7- and 30-day grades to #call-alerts, and new Breakouts to #breakouts-alerts. Each channel has its own limit of five posts an hour, so a busy Breakout hour can no longer bury a Call. Until the second channel is set up, both keep posting to #call-alerts as before. Site admins can test each channel on its own. No change to what is posted, or to scores, labels, flags or Calls.",
