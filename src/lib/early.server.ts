@@ -13,7 +13,7 @@ import {
   YOUNG_DAYS,
   type Ext,
 } from "./early";
-import { builderMove } from "./builders";
+import { JOINED_CHECK_LIMIT, JOINED_WITHIN_DAYS, builderMove, joinedConfirmed } from "./builders";
 import { firstReading } from "./found-at";
 import { usableLogin } from "./people";
 import { runQday } from "./qday.server";
@@ -508,6 +508,30 @@ async function evidenceFor(
       }),
     };
   });
+  // "Joined" only from the 90-day sample can be wrong: someone who committed before it and came back
+  // looks new. Ask GitHub once per candidate for any commit by them before the joining window; keep
+  // "joined" only when it answers none. No answer (error, timeout) means no move, never a guess.
+  const joinedCut = new Date(now - JOINED_WITHIN_DAYS * 86_400_000).toISOString();
+  const candidates = builders.filter((b) => b.move === "joined").slice(0, JOINED_CHECK_LIMIT);
+  const earlier = await Promise.all(
+    candidates.map((b) =>
+      timedEvidence(
+        fullName,
+        "joined-check",
+        gh<unknown[]>(
+          `/repos/${fullName}/commits?author=${encodeURIComponent(b.login)}&until=${joinedCut}&per_page=1`,
+          undefined,
+          signal,
+        ),
+      ).catch(() => null),
+    ),
+  );
+  const confirmed = new Set(
+    candidates.filter((_, i) => joinedConfirmed(earlier[i] ?? null)).map((b) => b.login),
+  );
+  for (const b of builders) {
+    if (b.move === "joined" && !confirmed.has(b.login)) b.move = null;
+  }
   const moves = commits && looked ? builders.filter((b) => b.move !== null).length : null;
   return {
     ext: { hn, notable, new_contributors: newContributors, commits_7d: commits7d, moves },

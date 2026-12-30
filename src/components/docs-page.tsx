@@ -657,6 +657,9 @@ const SECTIONS: {
         "Builder moves leave out the same accounts as the builder graph: AI co-author tags, GitHub's web-commit account and bots. They never start or join a repo, and never count toward its Early Signal.",
       ),
       msg(
+        "Before a move counts as joined, Omnivarus asks GitHub whether that builder committed to the repo before the 14-day window. Any earlier commit, or no answer from GitHub, means no move.",
+      ),
+      msg(
         "The builder graph links builders to the repos they committed to in the last 90 days. Omnivarus reads commits for a few repos every hour, so the graph fills in over days.",
       ),
       msg(

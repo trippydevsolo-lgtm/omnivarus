@@ -1908,6 +1908,13 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 export const METHOD_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("Builder moves check GitHub history before saying joined"),
+    body: msg(
+      "A builder was marked as joining a repo when their first commit in the sample Omnivarus reads, the latest 100 commits from the last 90 days, was under 14 days old. On busy repos that sample can cover only a few days, so long-time maintainers looked new: 34 of 49 saved joined moves had earlier commits on GitHub. Omnivarus now asks GitHub for any commit by that builder before the 14-day window and keeps joined only when there is none; no answer means no move. renovate-bot is now left out as a bot too. New moves follow this from the next time each repo's commits are read. Moves saved before stay until they are cleared separately. Calls already made keep their recorded score.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("Bots and AI co-author tags no longer count as builder moves"),
     body: msg(
       "A Co-authored-by line names an AI tool as a commit author, so accounts such as claude, codex and cursoragent were being saved as builder moves: 27 of 136. Builder moves now leave out the same accounts the builder graph does: AI co-author tags, GitHub's web-commit account and bots. They are gone from the Moves tab and builder profiles now, and stop counting toward a repo's Early Signal the next time Omnivarus reads its commits, so 27 repos can lose a little from the notable-builders part. Calls already made keep their recorded score.",

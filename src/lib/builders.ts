@@ -16,7 +16,18 @@ export const STARTED_WITHIN_DAYS = 30;
 /** A notable builder "joined" a repo when their first commit is at most this many days old. */
 export const JOINED_WITHIN_DAYS = 14;
 
+/** At most this many "joined" candidates per repo get the extra history check; the rest are dropped. */
+export const JOINED_CHECK_LIMIT = 3;
+
 const DAY = 86_400_000;
+
+/**
+ * A "joined" move stands only when GitHub answered the history check with no commit by that
+ * builder before the joining window. A failed check (null) or any earlier commit drops it.
+ */
+export function joinedConfirmed(earlierCommits: unknown[] | null): boolean {
+  return Array.isArray(earlierCommits) && earlierCommits.length === 0;
+}
 
 /** How many times faster the newest repo is than the builder's history, or null when they don't qualify as rising. */
 export function risingRatio(rate: number, median: number, older: number): number | null {
@@ -153,6 +164,7 @@ const TOOL_ACCOUNTS = new Set([
   "github-actions",
   "dependabot",
   "renovate",
+  "renovate-bot",
   "cursoragent",
   "cursor-agent",
   "codex",
