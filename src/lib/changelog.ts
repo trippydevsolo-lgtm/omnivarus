@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("Calls are never graded from a reading after the mark"),
+    body: msg(
+      "When no star reading fell in the 3 hours before a Call's mark, the grade used to take the repo's current count, which was read after the mark. Now a grade only ever uses a reading taken at or before the mark, looking back at most 24 hours, and with none the Call stays ungraded instead. Calls #1 and #2 were both graded from readings before their marks, so no grade changes. The Docs now describe this rule. No change to scores, labels or flags.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("A fresh star reading just before each Call's mark"),
     body: msg(
       "Stars are read stalest repo first, so a Call's last reading before its mark could be over an hour old: Call #2's was taken at 04:14 UTC for a 05:25 mark. In the 15 minutes before a Call's 7- or 30-day mark, the grading check now reads that repo's stars itself, so the grade uses a reading from minutes before the mark. If that read fails, the grade uses the last ordinary reading, as before. No change to scores, labels or flags.",

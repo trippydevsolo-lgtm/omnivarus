@@ -461,7 +461,7 @@ const SECTIONS: {
         "A call is a hit when stars grew at least 10% in 7 days or 25% in 30 days. Calls are never edited or removed, so misses stay visible next to hits.",
       ),
       msg(
-        "Grading uses Omnivarus's own hourly readings: the 7-day grade takes the last reading at or before the moment the call turns 7 days old, and the 30-day grade the same at 30 days, looking back at most 3 hours. If no reading falls in that window, the current stored count is used instead. If GitHub no longer serves the repo when a grade is due (deleted, made private or blocked), the Call is graded a miss and marked Repo gone; no star count is made up for it.",
+        "Grading uses Omnivarus's own readings: the 7-day grade takes the last reading at or before the moment the call turns 7 days old, and the 30-day grade the same at 30 days. In the 15 minutes before each mark the Call's repo gets its own reading, so that reading is normally minutes old; the grade looks back at most 24 hours and never uses a reading from after the mark. With no reading in that window the Call stays ungraded rather than guessing. If GitHub no longer serves the repo when a grade is due (deleted, made private or blocked), the Call is graded a miss and marked Repo gone; no star count is made up for it.",
       ),
       msg(
         "Each call shows as a receipt: the stars stored at the call, the stars now, and how far it has come toward the 7-day target. That progress is live and is not a grade; only the 7-day and 30-day readings grade a call.",
