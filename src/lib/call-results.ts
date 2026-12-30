@@ -40,6 +40,11 @@ export type ResultRow<C extends ResultCall = ResultCall> = {
   pct7: number | null;
   pct30: number | null;
   pctNow: number | null;
+  /**
+   * Change from the latest grade's own reading (the day-7 or day-30 stars) to today, as a
+   * fraction. Display only: it never changes a grade or "since". Null with no grade or no reading.
+   */
+  pctSince: number | null;
 };
 
 const pct = (at: number, later: number | null) =>
@@ -67,6 +72,8 @@ export function resultRow<C extends ResultCall>(c: C, n: number): ResultRow<C> {
     pct7: pct(c.stars_at_call, c.stars_7d),
     pct30: pct(c.stars_at_call, c.stars_30d),
     pctNow: pct(c.stars_at_call, c.stars_now),
+    pctSince:
+      latest === null ? null : pct((latest === 30 ? c.stars_30d : c.stars_7d) ?? 0, c.stars_now),
   };
 }
 
