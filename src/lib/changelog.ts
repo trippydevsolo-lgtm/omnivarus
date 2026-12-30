@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("Calls graded within minutes of the mark"),
+    body: msg(
+      "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("Sectors Chart scales you can read"),
     body: msg(
       "On the Sectors Chart, the rising share is now drawn on a fixed 0 to 100% scale and the repo count from 0 to a round number above the largest sector, with the scale written above the bars. Momentum bars stay scaled to the top sector, because typical momentum is low everywhere, but the chart now says so and gives the top sector's value out of 100, so a full bar no longer reads as a full score. Display only: no database, score, label, flag or Call changes.",

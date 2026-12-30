@@ -5,6 +5,7 @@ import {
   deferEnrich,
   deferQday,
   EARLY_PART,
+  gradeDue,
   GUARD_PART,
   readingsCap,
   staleFirst,
@@ -52,11 +53,11 @@ describe("hourly job steps run in separate ticks", () => {
   it("leaves Early Signal first on its tick, then that tick's readings", () => {
     expect(stepsFor("readings", EARLY_PART)).toEqual(["early", "readings"]);
     expect(EARLY_PART).toBeLessThan(READING_PARTS);
-    expect(stepsFor("readings", 0)).toEqual(["readings"]);
-    expect(stepsFor("readings", 5)).toEqual(["readings"]);
+    expect(stepsFor("readings", 0)).toEqual(["grade", "readings"]);
+    expect(stepsFor("readings", 5)).toEqual(["grade", "readings"]);
   });
   it("records sector history after the Q-Day scan, never before it", () => {
-    expect(stepsFor("qday", 0)).toEqual(["history", "qday"]);
+    expect(stepsFor("qday", 0)).toEqual(["grade", "history", "qday"]);
   });
   it("runs every step somewhere in the hour", () => {
     const all = new Set(
@@ -67,6 +68,7 @@ describe("hourly job steps run in separate ticks", () => {
       ].flat(),
     );
     for (const s of [
+      "grade",
       "readings",
       "guard",
       "early",
@@ -263,5 +265,33 @@ describe("deferQday", () => {
   it("scans when history is up to date or failed", () => {
     expect(deferQday({ status: "up-to-date" })).toBe(false);
     expect(deferQday(undefined)).toBe(false);
+  });
+});
+
+describe("gradeDue", () => {
+  const mark = Date.parse("2026-12-23T05:25:03Z");
+  const row = (over = {}) => ({
+    called_at: "2026-12-23T05:25:03Z",
+    stars_7d: null,
+    checked_7d_at: null,
+    stars_30d: null,
+    checked_30d_at: null,
+    ...over,
+  });
+  it("waits until the 7-day mark has passed", () => {
+    expect(gradeDue([row()], mark + 7 * 86_400_000 - 1000)).toBe(false);
+    expect(gradeDue([row()], mark + 7 * 86_400_000 + 1000)).toBe(true);
+  });
+  it("skips a Call already graded at 7 days until its 30-day mark", () => {
+    const graded = row({ stars_7d: 3689, checked_7d_at: "2026-12-30T04:14:09Z" });
+    expect(gradeDue([graded], mark + 8 * 86_400_000)).toBe(false);
+    expect(gradeDue([graded], mark + 30 * 86_400_000 + 1000)).toBe(true);
+  });
+  it("counts a Call graded 'repo gone' (time set, no stars) as graded", () => {
+    const gone = row({ checked_7d_at: "2026-12-30T05:25:03Z" });
+    expect(gradeDue([gone], mark + 8 * 86_400_000)).toBe(false);
+  });
+  it("ignores a bad date", () => {
+    expect(gradeDue([row({ called_at: "nope" })], mark + 40 * 86_400_000)).toBe(false);
   });
 });

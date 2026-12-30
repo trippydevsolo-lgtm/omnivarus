@@ -4114,5 +4114,7 @@
   "Sectors Chart scales you can read": "板块图表刻度更易读",
   "On the Sectors Chart, the rising share is now drawn on a fixed 0 to 100% scale and the repo count from 0 to a round number above the largest sector, with the scale written above the bars. Momentum bars stay scaled to the top sector, because typical momentum is low everywhere, but the chart now says so and gives the top sector's value out of 100, so a full bar no longer reads as a full score. Display only: no database, score, label, flag or Call changes.": "在板块图表中，上涨占比现在使用 0 到 100% 的固定刻度，仓库数量使用从 0 到略高于最大板块的整数刻度，刻度标在柱条上方。由于各板块的典型动量都很低，动量柱条仍以领先板块为基准，但图表现在会注明这一点，并给出领先板块的百分制数值，满格柱条不再像满分。仅显示调整：数据库、评分、标签、标记和 Call 均无变化。",
   "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "板块典型仓库的动量（满分 100）。柱条以领先板块为基准（{top}/100），满格表示领先者，而非满分。",
-  "Top {value}": "最高 {value}"
+  "Top {value}": "最高 {value}",
+  "Calls graded within minutes of the mark": "Call 到期后几分钟内即评分",
+  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "过去，Call 的 7 天和 30 天评分要等每小时一次的评分任务，所以 12 月 30 日 05:25 UTC 到期的 Call #2 大约一小时后才显示评分。现在每次定时任务都会检查是否有到期的 Call，并立即写入评分，所用读数与以前相同：到期时或到期前的最后一次读数。Discord 评分提醒仍随每小时任务发出。Call 的评分方式以及分数、标签和标记均不变。"
 }

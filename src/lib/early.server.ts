@@ -52,6 +52,7 @@ import {
   deferEnrich,
   HISTORY_DEADLINE_MS,
   deferQday,
+  gradeDue,
   readingsCap,
   staleFirst,
   stepsFor,
@@ -1107,6 +1108,31 @@ export async function guardSweep(budgetMs = GUARD_BUDGET_MS): Promise<number | n
   return done.reduce((n, c) => n + c, 0) + prechecked;
 }
 
+/**
+ * Writes any grade that is due, without rescoring: store_early with no scores only runs its grading
+ * part, which takes the last reading at or before each mark. One small read when nothing is due.
+ * Discord alerts stay with the hourly scoring run, so they still go out at most once an hour.
+ */
+export async function gradeCalls(now = Date.now()): Promise<{ graded: boolean }> {
+  const db = await admin();
+  const { data, error } = await db
+    .from("calls")
+    .select("called_at, stars_7d, checked_7d_at, stars_30d, checked_30d_at")
+    .or("checked_7d_at.is.null,checked_30d_at.is.null")
+    .lte("called_at", new Date(now - 7 * 86_400_000).toISOString())
+    .limit(500);
+  if (error) throw new Error(`Grade check failed: ${error.message}`);
+  if (!gradeDue(data ?? [], now)) return { graded: false };
+  const stored = await db.rpc("store_early", {
+    payload: [] as unknown as Json,
+    threshold: CALL_THRESHOLD,
+    min_conf: CALL_MIN_CONFIDENCE,
+  });
+  if (stored.error) throw new Error(`Grading failed: ${stored.error.message}`);
+  console.log("[job] grade: due marks graded");
+  return { graded: true };
+}
+
 /** Scores saved per store_early call. */
 export const EARLY_BATCH = 250;
 /** No new batch starts after this, counted from the step's start, so it ends inside the host's limit. */
@@ -1272,13 +1298,15 @@ export async function runJob(job: string, part: number) {
     ledger?: unknown;
     guardBudgetMs?: number;
     failed?: string[];
+    graded?: boolean;
   } = {};
   const tickStartedMs = Date.now();
   let shrinkGuard = false;
   let discoveryRan = false;
   for (const step of stepsFor(job, part)) {
     try {
-      if (step === "readings") result.readings = await refreshReadings(part);
+      if (step === "grade") result.graded = (await gradeCalls()).graded;
+      else if (step === "readings") result.readings = await refreshReadings(part);
       else if (step === "qday") {
         if (deferQday(result.history)) {
           result.qday = { status: "deferred" };

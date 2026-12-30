@@ -3937,7 +3937,9 @@
   "Sectors Chart scales you can read": "8cfbf7cc00",
   "On the Sectors Chart, the rising share is now drawn on a fixed 0 to 100% scale and the repo count from 0 to a round number above the largest sector, with the scale written above the bars. Momentum bars stay scaled to the top sector, because typical momentum is low everywhere, but the chart now says so and gives the top sector's value out of 100, so a full bar no longer reads as a full score. Display only: no database, score, label, flag or Call changes.": "86126b0de3",
   "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
-  "Top {value}": "6e8bd1b3ca"
+  "Top {value}": "6e8bd1b3ca",
+  "Calls graded within minutes of the mark": "b73bb096c7",
+  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -7897,7 +7899,9 @@
   "Sectors Chart scales you can read": "8cfbf7cc00",
   "On the Sectors Chart, the rising share is now drawn on a fixed 0 to 100% scale and the repo count from 0 to a round number above the largest sector, with the scale written above the bars. Momentum bars stay scaled to the top sector, because typical momentum is low everywhere, but the chart now says so and gives the top sector's value out of 100, so a full bar no longer reads as a full score. Display only: no database, score, label, flag or Call changes.": "86126b0de3",
   "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
-  "Top {value}": "6e8bd1b3ca"
+  "Top {value}": "6e8bd1b3ca",
+  "Calls graded within minutes of the mark": "b73bb096c7",
+  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -11857,7 +11861,9 @@
   "Sectors Chart scales you can read": "8cfbf7cc00",
   "On the Sectors Chart, the rising share is now drawn on a fixed 0 to 100% scale and the repo count from 0 to a round number above the largest sector, with the scale written above the bars. Momentum bars stay scaled to the top sector, because typical momentum is low everywhere, but the chart now says so and gives the top sector's value out of 100, so a full bar no longer reads as a full score. Display only: no database, score, label, flag or Call changes.": "86126b0de3",
   "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
-  "Top {value}": "6e8bd1b3ca"
+  "Top {value}": "6e8bd1b3ca",
+  "Calls graded within minutes of the mark": "b73bb096c7",
+  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -15817,7 +15823,9 @@
   "Sectors Chart scales you can read": "8cfbf7cc00",
   "On the Sectors Chart, the rising share is now drawn on a fixed 0 to 100% scale and the repo count from 0 to a round number above the largest sector, with the scale written above the bars. Momentum bars stay scaled to the top sector, because typical momentum is low everywhere, but the chart now says so and gives the top sector's value out of 100, so a full bar no longer reads as a full score. Display only: no database, score, label, flag or Call changes.": "86126b0de3",
   "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
-  "Top {value}": "6e8bd1b3ca"
+  "Top {value}": "6e8bd1b3ca",
+  "Calls graded within minutes of the mark": "b73bb096c7",
+  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -19777,7 +19785,9 @@
   "Sectors Chart scales you can read": "8cfbf7cc00",
   "On the Sectors Chart, the rising share is now drawn on a fixed 0 to 100% scale and the repo count from 0 to a round number above the largest sector, with the scale written above the bars. Momentum bars stay scaled to the top sector, because typical momentum is low everywhere, but the chart now says so and gives the top sector's value out of 100, so a full bar no longer reads as a full score. Display only: no database, score, label, flag or Call changes.": "86126b0de3",
   "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
-  "Top {value}": "6e8bd1b3ca"
+  "Top {value}": "6e8bd1b3ca",
+  "Calls graded within minutes of the mark": "b73bb096c7",
+  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -23740,7 +23750,9 @@
   "Sectors Chart scales you can read": "8cfbf7cc00",
   "On the Sectors Chart, the rising share is now drawn on a fixed 0 to 100% scale and the repo count from 0 to a round number above the largest sector, with the scale written above the bars. Momentum bars stay scaled to the top sector, because typical momentum is low everywhere, but the chart now says so and gives the top sector's value out of 100, so a full bar no longer reads as a full score. Display only: no database, score, label, flag or Call changes.": "86126b0de3",
   "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
-  "Top {value}": "6e8bd1b3ca"
+  "Top {value}": "6e8bd1b3ca",
+  "Calls graded within minutes of the mark": "b73bb096c7",
+  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -27680,7 +27692,9 @@
   "Sectors Chart scales you can read": "8cfbf7cc00",
   "On the Sectors Chart, the rising share is now drawn on a fixed 0 to 100% scale and the repo count from 0 to a round number above the largest sector, with the scale written above the bars. Momentum bars stay scaled to the top sector, because typical momentum is low everywhere, but the chart now says so and gives the top sector's value out of 100, so a full bar no longer reads as a full score. Display only: no database, score, label, flag or Call changes.": "86126b0de3",
   "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
-  "Top {value}": "6e8bd1b3ca"
+  "Top {value}": "6e8bd1b3ca",
+  "Calls graded within minutes of the mark": "b73bb096c7",
+  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -31620,7 +31634,9 @@
   "Sectors Chart scales you can read": "8cfbf7cc00",
   "On the Sectors Chart, the rising share is now drawn on a fixed 0 to 100% scale and the repo count from 0 to a round number above the largest sector, with the scale written above the bars. Momentum bars stay scaled to the top sector, because typical momentum is low everywhere, but the chart now says so and gives the top sector's value out of 100, so a full bar no longer reads as a full score. Display only: no database, score, label, flag or Call changes.": "86126b0de3",
   "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
-  "Top {value}": "6e8bd1b3ca"
+  "Top {value}": "6e8bd1b3ca",
+  "Calls graded within minutes of the mark": "b73bb096c7",
+  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -35560,7 +35576,9 @@
   "Sectors Chart scales you can read": "8cfbf7cc00",
   "On the Sectors Chart, the rising share is now drawn on a fixed 0 to 100% scale and the repo count from 0 to a round number above the largest sector, with the scale written above the bars. Momentum bars stay scaled to the top sector, because typical momentum is low everywhere, but the chart now says so and gives the top sector's value out of 100, so a full bar no longer reads as a full score. Display only: no database, score, label, flag or Call changes.": "86126b0de3",
   "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
-  "Top {value}": "6e8bd1b3ca"
+  "Top {value}": "6e8bd1b3ca",
+  "Calls graded within minutes of the mark": "b73bb096c7",
+  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -39523,7 +39541,9 @@
   "Sectors Chart scales you can read": "8cfbf7cc00",
   "On the Sectors Chart, the rising share is now drawn on a fixed 0 to 100% scale and the repo count from 0 to a round number above the largest sector, with the scale written above the bars. Momentum bars stay scaled to the top sector, because typical momentum is low everywhere, but the chart now says so and gives the top sector's value out of 100, so a full bar no longer reads as a full score. Display only: no database, score, label, flag or Call changes.": "86126b0de3",
   "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
-  "Top {value}": "6e8bd1b3ca"
+  "Top {value}": "6e8bd1b3ca",
+  "Calls graded within minutes of the mark": "b73bb096c7",
+  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -43484,6 +43504,8 @@
   "Sectors Chart scales you can read": "8cfbf7cc00",
   "On the Sectors Chart, the rising share is now drawn on a fixed 0 to 100% scale and the repo count from 0 to a round number above the largest sector, with the scale written above the bars. Momentum bars stay scaled to the top sector, because typical momentum is low everywhere, but the chart now says so and gives the top sector's value out of 100, so a full bar no longer reads as a full score. Display only: no database, score, label, flag or Call changes.": "86126b0de3",
   "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
-  "Top {value}": "6e8bd1b3ca"
+  "Top {value}": "6e8bd1b3ca",
+  "Calls graded within minutes of the mark": "b73bb096c7",
+  "A Call's 7- and 30-day grades used to wait for the hourly scoring run, so Call #2, which marked at 05:25 UTC on 30 Dec, only showed its grade about an hour later. Every scheduled tick now checks for a passed mark and writes the grade straight away, from the same reading as before: the last one taken at or before the mark. Discord grade alerts still go out with the hourly run. No change to how a Call is graded, or to scores, labels or flags.": "51e359ad31"
  }
 }
