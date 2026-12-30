@@ -7,6 +7,8 @@ import {
   NO_REPEAT_DAYS,
   NOTABLE_FOLLOWERS,
   computeEarly,
+  coverageOf,
+  MIN_COVERAGE,
   type EarlyInput,
   YOUNG_DAYS,
   type Ext,
@@ -1513,7 +1515,11 @@ export async function loadCalls() {
     since: first.data?.[0]?.taken_at ?? null,
     scored: scored.count ?? 0,
     evidence: withEvidence,
-    nearest: nearest.data ?? [],
+    // Only repos whose score already rests on at least half the formula: a day-one score built
+    // on one part (often 100) is not "close" to anything.
+    nearest: (nearest.data ?? []).filter(
+      (r) => coverageOf(r.early_conf ?? 0, r.early_days ?? 0) >= MIN_COVERAGE - 0.015,
+    ),
     ledger,
   };
 }

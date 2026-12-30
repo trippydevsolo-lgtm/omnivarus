@@ -7,6 +7,7 @@ import { StateBox, T } from "@/components/kit";
 import { OrderToggle } from "@/components/order-toggle";
 import { Pager } from "@/components/pager";
 import { SectorChip } from "@/components/repo-bits";
+import { earlyView } from "@/lib/early";
 import { sweepFindsQuery } from "@/lib/radar.queries";
 import { cn } from "@/lib/utils";
 
@@ -184,11 +185,15 @@ export function SweepFinds({
                     {num(r.stars)}
                   </td>
                   <td className={cn(T.tdNum, "hidden sm:table-cell")}>
-                    {r.early_score === null ? (
-                      <span className="text-muted-foreground">{tr("warming up")}</span>
-                    ) : (
-                      r.early_score
-                    )}
+                    {(() => {
+                      // Same rule as every other page: no number until 7 days of readings
+                      // and enough evidence. A first-day score rests on one or two parts.
+                      const view = earlyView(r);
+                      if (view.state === "ready") return view.score;
+                      if (view.state === "thin")
+                        return <span className="text-muted-foreground">—</span>;
+                      return <span className="text-muted-foreground">{tr("warming up")}</span>;
+                    })()}
                   </td>
                 </tr>
               ))}
