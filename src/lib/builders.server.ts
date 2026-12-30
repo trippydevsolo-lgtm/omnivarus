@@ -8,6 +8,7 @@ import {
   risingRatio,
   type FollowTotal,
 } from "./builders";
+import { builderCalls, type BuilderCallInput } from "./builder-calls";
 import { loadAuthor } from "./radar.server";
 
 const admin = async () => (await import("@/integrations/supabase/client.server")).supabaseAdmin;
@@ -43,6 +44,7 @@ export async function loadBuilder(login: string) {
     calls: [],
   };
   if (!author && p.contributes.length === 0) return null;
+  const calls = await loadBuilderCalls(author?.repos ?? []);
   return {
     owner: author?.owner ?? login,
     avatar_url: author?.avatar_url ?? `https://github.com/${login}.png?v=4`,
@@ -51,8 +53,46 @@ export async function loadBuilder(login: string) {
     follows: follows.count ?? 0,
     contributes: p.contributes,
     collaborators: p.collaborators,
-    record: hitRate(p.calls),
+    // One source for the list and the rate, so the two always agree. If the Calls read fails, the
+    // rate falls back to the profile's own call rows and the list is left out.
+    record: calls
+      ? hitRate(
+          calls.rows.map((c) => ({
+            s: c.stars_at_call,
+            s7: c.stars_7d,
+            s30: c.stars_30d,
+            c7: c.checked_7d_at,
+            c30: c.checked_30d_at,
+          })),
+        )
+      : hitRate(p.calls),
+    calls: calls?.list ?? [],
   };
+}
+
+/** Calls on the builder's tracked repos, numbered the same way as /calls/<n>. Null when a read fails. */
+async function loadBuilderCalls(repos: { id: number; stars: number }[]) {
+  if (repos.length === 0) return { rows: [], list: [] };
+  const db = await admin();
+  const ids = repos.slice(0, 500).map((r) => r.id);
+  const [mine, order] = await Promise.all([
+    db
+      .from("calls")
+      .select(
+        "id, repo_id, full_name, called_at, stars_at_call, stars_7d, checked_7d_at, stars_30d, checked_30d_at",
+      )
+      .in("repo_id", ids)
+      .limit(200),
+    // Every Call's id and time, only to number them; one row a day, so this stays small.
+    db.from("calls").select("id, called_at").limit(10_000),
+  ]);
+  if (mine.error || order.error) {
+    console.error("Builder calls failed", mine.error?.message ?? order.error?.message);
+    return null;
+  }
+  const rows = (mine.data ?? []) as BuilderCallInput[];
+  const starsNow = new Map(repos.map((r) => [r.id, r.stars]));
+  return { rows, list: builderCalls(order.data ?? [], rows, starsNow) };
 }
 
 type RisingRow = {

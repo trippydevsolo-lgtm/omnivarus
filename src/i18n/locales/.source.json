@@ -3977,7 +3977,13 @@
   "7-day stars": "480732a4f7",
   "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a",
   "Builder profiles use the full width on desktop": "a56a77ce28",
-  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b"
+  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b",
+  "Builder profiles show which Calls landed": "2a9c7a5708",
+  "Builder profiles used to show only a Call hit rate. Now a Calls on their repos list shows each Call on the builder's tracked repos with its number, date and latest grade, or before grading whether it is above or behind its target, and links to its receipt. A repo gone at its grade mark now counts as a miss in a builder's hit rate, the same as on Results. Display only: no database, score, grade, label, flag or Call changes.": "3375f0fef2",
+  "Calls on their repos": "5b0b6489cc",
+  "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "d156acb4fa",
+  "7-day grade due {date}": "79a6674b2b",
+  "30-day grade due {date}": "0aed434bcc"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -7977,7 +7983,13 @@
   "7-day stars": "480732a4f7",
   "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a",
   "Builder profiles use the full width on desktop": "a56a77ce28",
-  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b"
+  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b",
+  "Builder profiles show which Calls landed": "2a9c7a5708",
+  "Builder profiles used to show only a Call hit rate. Now a Calls on their repos list shows each Call on the builder's tracked repos with its number, date and latest grade, or before grading whether it is above or behind its target, and links to its receipt. A repo gone at its grade mark now counts as a miss in a builder's hit rate, the same as on Results. Display only: no database, score, grade, label, flag or Call changes.": "3375f0fef2",
+  "Calls on their repos": "5b0b6489cc",
+  "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "d156acb4fa",
+  "7-day grade due {date}": "79a6674b2b",
+  "30-day grade due {date}": "0aed434bcc"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -11977,7 +11989,13 @@
   "7-day stars": "480732a4f7",
   "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a",
   "Builder profiles use the full width on desktop": "a56a77ce28",
-  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b"
+  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b",
+  "Builder profiles show which Calls landed": "2a9c7a5708",
+  "Builder profiles used to show only a Call hit rate. Now a Calls on their repos list shows each Call on the builder's tracked repos with its number, date and latest grade, or before grading whether it is above or behind its target, and links to its receipt. A repo gone at its grade mark now counts as a miss in a builder's hit rate, the same as on Results. Display only: no database, score, grade, label, flag or Call changes.": "3375f0fef2",
+  "Calls on their repos": "5b0b6489cc",
+  "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "d156acb4fa",
+  "7-day grade due {date}": "79a6674b2b",
+  "30-day grade due {date}": "0aed434bcc"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -15977,7 +15995,13 @@
   "7-day stars": "480732a4f7",
   "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a",
   "Builder profiles use the full width on desktop": "a56a77ce28",
-  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b"
+  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b",
+  "Builder profiles show which Calls landed": "2a9c7a5708",
+  "Builder profiles used to show only a Call hit rate. Now a Calls on their repos list shows each Call on the builder's tracked repos with its number, date and latest grade, or before grading whether it is above or behind its target, and links to its receipt. A repo gone at its grade mark now counts as a miss in a builder's hit rate, the same as on Results. Display only: no database, score, grade, label, flag or Call changes.": "3375f0fef2",
+  "Calls on their repos": "5b0b6489cc",
+  "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "d156acb4fa",
+  "7-day grade due {date}": "79a6674b2b",
+  "30-day grade due {date}": "0aed434bcc"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -19977,7 +20001,13 @@
   "7-day stars": "480732a4f7",
   "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a",
   "Builder profiles use the full width on desktop": "a56a77ce28",
-  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b"
+  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b",
+  "Builder profiles show which Calls landed": "2a9c7a5708",
+  "Builder profiles used to show only a Call hit rate. Now a Calls on their repos list shows each Call on the builder's tracked repos with its number, date and latest grade, or before grading whether it is above or behind its target, and links to its receipt. A repo gone at its grade mark now counts as a miss in a builder's hit rate, the same as on Results. Display only: no database, score, grade, label, flag or Call changes.": "3375f0fef2",
+  "Calls on their repos": "5b0b6489cc",
+  "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "d156acb4fa",
+  "7-day grade due {date}": "79a6674b2b",
+  "30-day grade due {date}": "0aed434bcc"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -23980,7 +24010,13 @@
   "7-day stars": "480732a4f7",
   "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a",
   "Builder profiles use the full width on desktop": "a56a77ce28",
-  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b"
+  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b",
+  "Builder profiles show which Calls landed": "2a9c7a5708",
+  "Builder profiles used to show only a Call hit rate. Now a Calls on their repos list shows each Call on the builder's tracked repos with its number, date and latest grade, or before grading whether it is above or behind its target, and links to its receipt. A repo gone at its grade mark now counts as a miss in a builder's hit rate, the same as on Results. Display only: no database, score, grade, label, flag or Call changes.": "3375f0fef2",
+  "Calls on their repos": "5b0b6489cc",
+  "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "d156acb4fa",
+  "7-day grade due {date}": "79a6674b2b",
+  "30-day grade due {date}": "0aed434bcc"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -27960,7 +27996,13 @@
   "7-day stars": "480732a4f7",
   "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a",
   "Builder profiles use the full width on desktop": "a56a77ce28",
-  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b"
+  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b",
+  "Builder profiles show which Calls landed": "2a9c7a5708",
+  "Builder profiles used to show only a Call hit rate. Now a Calls on their repos list shows each Call on the builder's tracked repos with its number, date and latest grade, or before grading whether it is above or behind its target, and links to its receipt. A repo gone at its grade mark now counts as a miss in a builder's hit rate, the same as on Results. Display only: no database, score, grade, label, flag or Call changes.": "3375f0fef2",
+  "Calls on their repos": "5b0b6489cc",
+  "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "d156acb4fa",
+  "7-day grade due {date}": "79a6674b2b",
+  "30-day grade due {date}": "0aed434bcc"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -31940,7 +31982,13 @@
   "7-day stars": "480732a4f7",
   "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a",
   "Builder profiles use the full width on desktop": "a56a77ce28",
-  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b"
+  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b",
+  "Builder profiles show which Calls landed": "2a9c7a5708",
+  "Builder profiles used to show only a Call hit rate. Now a Calls on their repos list shows each Call on the builder's tracked repos with its number, date and latest grade, or before grading whether it is above or behind its target, and links to its receipt. A repo gone at its grade mark now counts as a miss in a builder's hit rate, the same as on Results. Display only: no database, score, grade, label, flag or Call changes.": "3375f0fef2",
+  "Calls on their repos": "5b0b6489cc",
+  "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "d156acb4fa",
+  "7-day grade due {date}": "79a6674b2b",
+  "30-day grade due {date}": "0aed434bcc"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -35920,7 +35968,13 @@
   "7-day stars": "480732a4f7",
   "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a",
   "Builder profiles use the full width on desktop": "a56a77ce28",
-  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b"
+  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b",
+  "Builder profiles show which Calls landed": "2a9c7a5708",
+  "Builder profiles used to show only a Call hit rate. Now a Calls on their repos list shows each Call on the builder's tracked repos with its number, date and latest grade, or before grading whether it is above or behind its target, and links to its receipt. A repo gone at its grade mark now counts as a miss in a builder's hit rate, the same as on Results. Display only: no database, score, grade, label, flag or Call changes.": "3375f0fef2",
+  "Calls on their repos": "5b0b6489cc",
+  "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "d156acb4fa",
+  "7-day grade due {date}": "79a6674b2b",
+  "30-day grade due {date}": "0aed434bcc"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -39923,7 +39977,13 @@
   "7-day stars": "480732a4f7",
   "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a",
   "Builder profiles use the full width on desktop": "a56a77ce28",
-  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b"
+  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b",
+  "Builder profiles show which Calls landed": "2a9c7a5708",
+  "Builder profiles used to show only a Call hit rate. Now a Calls on their repos list shows each Call on the builder's tracked repos with its number, date and latest grade, or before grading whether it is above or behind its target, and links to its receipt. A repo gone at its grade mark now counts as a miss in a builder's hit rate, the same as on Results. Display only: no database, score, grade, label, flag or Call changes.": "3375f0fef2",
+  "Calls on their repos": "5b0b6489cc",
+  "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "d156acb4fa",
+  "7-day grade due {date}": "79a6674b2b",
+  "30-day grade due {date}": "0aed434bcc"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -43924,6 +43984,12 @@
   "7-day stars": "480732a4f7",
   "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a",
   "Builder profiles use the full width on desktop": "a56a77ce28",
-  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b"
+  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b",
+  "Builder profiles show which Calls landed": "2a9c7a5708",
+  "Builder profiles used to show only a Call hit rate. Now a Calls on their repos list shows each Call on the builder's tracked repos with its number, date and latest grade, or before grading whether it is above or behind its target, and links to its receipt. A repo gone at its grade mark now counts as a miss in a builder's hit rate, the same as on Results. Display only: no database, score, grade, label, flag or Call changes.": "3375f0fef2",
+  "Calls on their repos": "5b0b6489cc",
+  "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "d156acb4fa",
+  "7-day grade due {date}": "79a6674b2b",
+  "30-day grade due {date}": "0aed434bcc"
  }
 }
