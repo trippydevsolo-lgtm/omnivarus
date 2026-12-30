@@ -28,6 +28,7 @@ describe("rising builders", () => {
 
 describe("builder moves", () => {
   const base = {
+    login: "octocat",
     followers: 5000,
     isOwner: false,
     commits: 4,
@@ -55,6 +56,14 @@ describe("builder moves", () => {
     expect(builderMove({ ...base, firstCommitAt: now - 60 * DAY })).toBeNull();
     expect(builderMove({ ...base, reachesBack: false })).toBeNull();
     expect(builderMove({ ...base, followers: null })).toBeNull();
+  });
+  it("never counts AI co-author tags, GitHub's web-commit account or bots as a move", () => {
+    const fresh = { ...base, isOwner: true, commits: 3, repoCreatedAt: now - 5 * DAY };
+    for (const login of ["claude", "Copilot", "web-flow", "renovate[bot]", "cursoragent"]) {
+      expect(builderMove({ ...base, login })).toBeNull();
+      expect(builderMove({ ...fresh, login })).toBeNull();
+    }
+    expect(builderMove({ ...fresh, login: "claudette" })).toBe("started");
   });
   it("feeds the Early Signal's notable-builders part", () => {
     const input = {

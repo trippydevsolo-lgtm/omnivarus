@@ -654,6 +654,9 @@ const SECTIONS: {
         "A builder move is flagged when someone with 1,000+ followers starts a repo under 30 days old, or makes their first commits to an existing repo within the last 14 days. Moves count toward that repo's Early Signal, in the notable-builders part.",
       ),
       msg(
+        "Builder moves leave out the same accounts as the builder graph: AI co-author tags, GitHub's web-commit account and bots. They never start or join a repo, and never count toward its Early Signal.",
+      ),
+      msg(
         "The builder graph links builders to the repos they committed to in the last 90 days. Omnivarus reads commits for a few repos every hour, so the graph fills in over days.",
       ),
       msg(

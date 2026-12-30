@@ -26,6 +26,8 @@ export function risingRatio(rate: number, median: number, older: number): number
 }
 
 export type MoveInput = {
+  /** GitHub login: AI co-author tags, GitHub's web-commit account and bots never make a move. */
+  login: string;
   followers: number | null;
   isOwner: boolean;
   commits: number;
@@ -38,6 +40,7 @@ export type MoveInput = {
 
 /** A notable builder starting a new repo, or making their first commits to an existing one. */
 export function builderMove(i: MoveInput): "started" | "joined" | null {
+  if (isToolAccount(i.login)) return null;
   if (i.followers === null || i.followers < NOTABLE_FOLLOWERS) return null;
   const repoAgeDays = (i.now - i.repoCreatedAt) / DAY;
   if (repoAgeDays <= STARTED_WITHIN_DAYS) return i.isOwner || i.commits > 0 ? "started" : null;
@@ -170,7 +173,7 @@ const TOOL_ACCOUNTS = new Set([
   "bolt-new",
 ]);
 
-/** True for an AI co-author tag, GitHub's web-commit account or a bot, which the builder graph leaves out. */
+/** True for an AI co-author tag, GitHub's web-commit account or a bot, which the builder graph and builder moves leave out. */
 export function isToolAccount(login: string): boolean {
   const l = login.toLowerCase();
   return TOOL_ACCOUNTS.has(l) || l.endsWith("[bot]") || l.endsWith("-bot[bot]");

@@ -10,6 +10,7 @@ import {
   graphPositions,
   hitRate,
   isListedRepo,
+  isToolAccount,
   peopleOnly,
   risingRatio,
   type FollowTotal,
@@ -168,6 +169,8 @@ const MOVES_MAX = 60;
 
 /** This builder's recorded moves on listed repos (no flagged or adult-content repos). Null when the read fails. */
 async function loadBuilderMoves(login: string): Promise<MoveRowIn[] | null> {
+  // AI co-author tags and bots make no moves; older saved rows for them are not shown.
+  if (isToolAccount(login)) return [];
   const db = await admin();
   // LOGIN_RE allows no wildcard characters, so ilike is a case-insensitive exact match.
   const { data, error } = await db
@@ -312,10 +315,11 @@ export async function loadBuilders(report?: { failed: boolean }) {
         return ratio === null ? [] : [{ ...r, ratio }];
       })
       .slice(0, 12),
-    // Same exclusion as the Screener: no flagged or adult-content repos in builder moves.
+    // Same exclusion as the Screener: no flagged or adult-content repos in builder moves. Rows saved
+    // before tool accounts stopped making moves (30 Dec 2026) are left out here too.
     moves: ((moves.data as unknown as MoveRow[] | null) ?? [])
       .flatMap((m) =>
-        m.repos && isListedRepo(m.repos)
+        m.repos && isListedRepo(m.repos) && !isToolAccount(m.login)
           ? [
               {
                 login: m.login,
