@@ -105,6 +105,7 @@ export function SectorTreemap({
               <Link
                 to="/sectors"
                 search={{
+                  view: "heat",
                   w: w === "24h" ? undefined : w,
                   sel: selected.length > 0 ? selected : undefined,
                 }}
