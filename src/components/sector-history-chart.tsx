@@ -383,9 +383,9 @@ export function SectorHistoryChart({
         </div>
       )}
 
-      <p className="label-mono mt-3 text-muted-foreground">{tr(NOTES[metric])}</p>
+      <p className="mt-3 text-xs text-muted-foreground">{tr(NOTES[metric])}</p>
       {backfillTo && !CLOSE_ONLY.has(metric) ? (
-        <p className="label-mono mt-1 text-muted-foreground">
+        <p className="mt-1 text-xs text-muted-foreground">
           {tr(
             "Days up to {day} were filled in later from stored star readings, with repos grouped by the sector they're in today.",
             { day: dayLabel(backfillTo, tag) },
@@ -393,7 +393,7 @@ export function SectorHistoryChart({
         </p>
       ) : null}
       {closeFrom && CLOSE_ONLY.has(metric) ? (
-        <p className="label-mono mt-1 text-muted-foreground">
+        <p className="mt-1 text-xs text-muted-foreground">
           {tr("Recorded from {day}. Earlier days were never saved, so they stay empty.", {
             day: dayLabel(closeFrom, tag),
           })}

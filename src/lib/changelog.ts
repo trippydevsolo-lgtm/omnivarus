@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("Sector page notes are easier to read"),
+    body: msg(
+      "The longer notes under the sector history and its chart, such as what a figure counts and which days were filled in later, are now ordinary sentences instead of small spaced-out capitals. Short labels keep their look. No database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("Sector page panels line up"),
     body: msg(
       "On sector pages, the figures in each panel now sit on one line even when their labels wrap to two or three lines, and the paired panels on wide screens end at the same height. No database, score, label, flag or Call changes.",

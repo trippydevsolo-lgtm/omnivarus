@@ -156,7 +156,7 @@ export function SectorHistory({
           </div>
         </dl>
         {t.last && t.prev ? (
-          <p className="label-mono text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             {tr("Last 7 days {last}: {gained} stars from up to {measured} measured repos.", {
               last: range(t.last, tag),
               gained: num(t.last.gained),

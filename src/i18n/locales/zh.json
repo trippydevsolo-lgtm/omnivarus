@@ -4095,5 +4095,7 @@
   "Small numbers on sector pages read right": "板块页面上的小数字显示正确",
   "Sector pages no longer round a small daily growth down to +0.00% or a small share down to 0.0%: they keep enough digits to show it, or print <0.1%. The two stars-gained figures now say what they count, each repo's latest 7-day reading in Growth spread and whole recorded days in the history, and the page explains why the two can differ. No database, score, label, flag or Call changes.": "板块页面不再把很小的日增长四舍五入为 +0.00%，也不再把很小的占比显示为 0.0%：它们保留足够的位数来显示，或写成 <0.1%。两个获得星标的数字现在说明了各自统计的内容：增长分布用每个仓库最新的 7 天读数，历史用完整的已记录天数，页面也说明了两者为何可能不同。没有数据库、评分、标签、标记或 Call 的变更。",
   "Sector page panels line up": "行业页面的面板已对齐",
-  "On sector pages, the figures in each panel now sit on one line even when their labels wrap to two or three lines, and the paired panels on wide screens end at the same height. No database, score, label, flag or Call changes.": "在行业页面上，即使标签折成两三行，每个面板中的数字现在也排在同一条线上，宽屏上成对的面板也在同一高度结束。数据库、评分、标签、标记和 Calls 均无变化。"
+  "On sector pages, the figures in each panel now sit on one line even when their labels wrap to two or three lines, and the paired panels on wide screens end at the same height. No database, score, label, flag or Call changes.": "在行业页面上，即使标签折成两三行，每个面板中的数字现在也排在同一条线上，宽屏上成对的面板也在同一高度结束。数据库、评分、标签、标记和 Calls 均无变化。",
+  "Sector page notes are easier to read": "板块页面的说明更易读",
+  "The longer notes under the sector history and its chart, such as what a figure counts and which days were filled in later, are now ordinary sentences instead of small spaced-out capitals. Short labels keep their look. No database, score, label, flag or Call changes.": "板块历史及其图表下方较长的说明（例如某个数字统计的是什么、哪些日期是之后补填的）现在以普通句子显示，不再是字距很宽的小号大写字母。简短标签保持原样。数据库、评分、标签、标记和 Call 均无改动。"
 }
