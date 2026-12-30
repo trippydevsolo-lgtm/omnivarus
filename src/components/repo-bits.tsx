@@ -324,7 +324,16 @@ export function OursTag({ owner, name }: { owner: string; name: string }) {
   );
 }
 
-export function RepoLine({ repo, rank }: { repo: RepoLike; rank?: number }) {
+export function RepoLine({
+  repo,
+  rank,
+  tag,
+}: {
+  repo: RepoLike;
+  rank?: number;
+  /** A small mark after the name, such as a builder profile's New repo tag. */
+  tag?: React.ReactNode;
+}) {
   const hot = classifySignal(repo) === "BREAKOUT";
   return (
     <div
@@ -363,6 +372,7 @@ export function RepoLine({ repo, rank }: { repo: RepoLike; rank?: number }) {
             </span>
             <OursTag owner={repo.owner} name={repo.name} />
             <AdultTag repo={repo} />
+            {tag}
           </span>
           <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
             <SectorChip sector={repo.sector} />

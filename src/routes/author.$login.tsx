@@ -7,6 +7,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
 import { ShareProfile } from "@/components/builder-card";
+import { BuilderRepoList, isNewRepo } from "@/components/builder-repos";
 import { FollowButton } from "@/components/follow-button";
 import {
   DocsLink,
@@ -101,10 +102,6 @@ function AuthorPage() {
   const stars = author.repos.reduce((sum, r) => sum + r.stars, 0);
   const momentum = author.repos.reduce((sum, r) => sum + r.momentum, 0);
   const sectors = [...new Set(author.repos.map((r) => r.sector))];
-  const launchCutoff = Date.now() - 90 * 86_400_000;
-  const launches = author.repos
-    .filter((r) => new Date(r.repo_created_at).getTime() >= launchCutoff)
-    .sort((a, b) => b.repo_created_at.localeCompare(a.repo_created_at));
   const record = author.record;
   return (
     <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
@@ -210,20 +207,6 @@ function AuthorPage() {
           {tr("How follower counts work / why the two numbers differ")}
         </DocsLink>
 
-        {launches.length > 0 ? (
-          <div className="mt-12">
-            <SectionLabel>{tr("Recent launches")}</SectionLabel>
-            <div className="panel mt-4">
-              {launches.map((r, i) => (
-                <RepoLine key={r.id} repo={r} rank={i + 1} />
-              ))}
-            </div>
-            <p className="mt-3 text-xs text-muted-foreground">
-              {tr("Repositories created in the last 90 days.")}
-            </p>
-          </div>
-        ) : null}
-
         <div className="mt-12">
           <SectionLabel>{tr("Repositories on the radar")}</SectionLabel>
           {author.repos.length === 0 ? (
@@ -233,16 +216,16 @@ function AuthorPage() {
               )}
             </StateBox>
           ) : (
-            <div className="panel mt-4">
-              {author.repos.map((r, i) => (
-                <RepoLine key={r.id} repo={r} rank={i + 1} />
-              ))}
-            </div>
+            <BuilderRepoList repos={author.repos} />
           )}
           <p className="mt-3 text-xs text-muted-foreground">
-            {tr(
-              "Only repositories Omnivarus tracks are listed, not the builder's full GitHub profile.",
-            )}
+            {author.repos.some((r) => isNewRepo(r.repo_created_at))
+              ? tr(
+                  "Only repositories Omnivarus tracks are listed, not the builder's full GitHub profile. New repo means created on GitHub in the last 90 days.",
+                )
+              : tr(
+                  "Only repositories Omnivarus tracks are listed, not the builder's full GitHub profile.",
+                )}
           </p>
         </div>
 

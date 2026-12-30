@@ -4140,5 +4140,12 @@
   "Results show growth since the grade reading": "結果に評価時の計測からの伸びを表示",
   "Each graded Call on Results now shows how much its stars have grown since the reading its latest grade used: the 7-day reading, or the 30-day reading once that grade is in. It sits under Since the grade, which still compares today's stars with the same target. Display only: no grade, label, score or Call changes.": "結果の各評価済み Call に、最新の評価が使った計測からスターがどれだけ伸びたかを表示するようになりました。7日目の計測、または30日目の評価が出た後は30日目の計測が基準です。「評価以降」の下に表示され、そちらは引き続き今日のスターを同じ目標と比べます。表示のみ: 評価、ラベル、スコア、Call は変わりません。",
   "Calls above target pulse at the tip": "目標を超えた Call はバーの先端が脈打つように",
-  "When a Call passes its target before grade day, its progress bar stays green and now pulses slowly at the tip, and its tag reads Above target · not graded yet with a small blinking dot. It is still progress, not a hit: only the grade-day reading counts. The pulse and dot stand still if you ask your device for less motion. Display only: no grade, score, label or Call changes.": "判定日より前に目標を超えた Call は、進捗バーが緑のまま先端がゆっくり脈打ち、タグは小さく点滅する点つきで「目標超え・まだ判定前」と表示します。これは進捗であってヒットではありません。数えるのは判定日の読み取りだけです。端末で動きを減らす設定にしていると、脈動と点は止まったままです。表示のみ：判定、スコア、ラベル、Call は変わりません。"
+  "When a Call passes its target before grade day, its progress bar stays green and now pulses slowly at the tip, and its tag reads Above target · not graded yet with a small blinking dot. It is still progress, not a hit: only the grade-day reading counts. The pulse and dot stand still if you ask your device for less motion. Display only: no grade, score, label or Call changes.": "判定日より前に目標を超えた Call は、進捗バーが緑のまま先端がゆっくり脈打ち、タグは小さく点滅する点つきで「目標超え・まだ判定前」と表示します。これは進捗であってヒットではありません。数えるのは判定日の読み取りだけです。端末で動きを減らす設定にしていると、脈動と点は止まったままです。表示のみ：判定、スコア、ラベル、Call は変わりません。",
+  "All · {n}": "すべて · {n}",
+  "New in the last 90 days · {n}": "過去 90 日の新規 · {n}",
+  "Created on GitHub {date}": "{date} に GitHub で作成",
+  "New repo": "新しいリポジトリ",
+  "Only repositories Omnivarus tracks are listed, not the builder's full GitHub profile. New repo means created on GitHub in the last 90 days.": "一覧は Omnivarus が追跡しているリポジトリだけで、ビルダーの GitHub プロフィール全体ではありません。新しいリポジトリは、過去 90 日以内に GitHub で作成されたものです。",
+  "Builder profiles list each repo once": "ビルダーのプロフィールで各リポジトリは一度だけ表示",
+  "A builder's repos created in the last 90 days used to show twice: under Recent launches and again under Repositories on the radar. Now there is one list, where those repos carry a New repo tag, and a filter shows only them when the builder also has older repos. Display only: no database, score, label, flag or Call changes.": "過去 90 日以内に作成されたビルダーのリポジトリは、「最近のローンチ」と「レーダー上のリポジトリ」の両方に表示されていました。今は一覧が一つになり、該当リポジトリに「新しいリポジトリ」のタグが付きます。古いリポジトリもあるビルダーでは、フィルターでそれだけを表示できます。表示のみの変更で、データベース、スコア、ラベル、フラグ、Call は変わりません。"
 }
