@@ -81,7 +81,9 @@ export function SectorBreadth({ breadth: b }: { breadth: Breadth | null }) {
         ) : null}
         <dl className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
           <div>
-            <dt className="label-mono text-muted-foreground">{tr("Stars gained, 7d")}</dt>
+            <dt className="label-mono text-muted-foreground">
+              {tr("Stars gained, latest 7-day reading")}
+            </dt>
             <dd className="num mt-1 text-lg">{num(b.gained)}</dd>
           </div>
           <div>
@@ -128,6 +130,9 @@ export function SectorBreadth({ breadth: b }: { breadth: Breadth | null }) {
         <p className="text-xs text-muted-foreground">
           {tr(
             "Stars gained are worked out from each repo's stored, measured 7-day growth. Repos without a measured reading are left out, and lost stars don't cancel gains. One hit means one repo brought half or more; led by a few means the top three brought 60% or more. Small sectors lean towards a few by nature.",
+          )}{" "}
+          {tr(
+            "Each repo's latest 7-day reading can end at a different time, so this total can differ from the day-by-day figures further down, which add up whole recorded days.",
           )}
         </p>
       </div>
