@@ -603,7 +603,7 @@ function RowDetail({ s, stacked = false }: { s: SectorIntel; stacked?: boolean }
         <p className="mt-2 text-sm">
           {tr("{a} in 7 days · {b} in 30 days", { a: num(s.launches7d), b: num(s.launches30d) })}
         </p>
-        <p className="label-mono mt-1 text-muted-foreground">
+        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
           {tr("{n} of {m} repos have all three windows measured", {
             n: num(s.fullyMeasured),
             m: num(s.count),
@@ -628,7 +628,9 @@ function RowDetail({ s, stacked = false }: { s: SectorIntel; stacked?: boolean }
             ))}
           </ol>
         ) : (
-          <p className="label-mono mt-2 text-muted-foreground">{tr("No growth evidence yet")}</p>
+          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+            {tr("No growth evidence yet")}
+          </p>
         )}
         <Link
           to="/sector/$name"

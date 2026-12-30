@@ -197,7 +197,7 @@ function SectorsPage() {
       )}
 
       {heat.length > 0 && missing > 0 ? (
-        <p className="label-mono mt-6 text-muted-foreground">
+        <p className="mt-6 max-w-prose text-xs leading-relaxed text-muted-foreground">
           {missing === 1
             ? tr("1 sector has no tracked repos yet, so it isn't ranked.")
             : tr("{n} sectors have no tracked repos yet, so they aren't ranked.", { n: missing })}
@@ -271,7 +271,7 @@ function SectorChart({ heat, metric }: { heat: SectorHeat[]; metric: SectorMetri
           label={tr("{metric} by sector", { metric: tr(METRIC_LABELS[metric]) })}
         />
       </div>
-      <p className="label-mono mt-3 text-muted-foreground">
+      <p className="mt-3 max-w-prose text-xs leading-relaxed text-muted-foreground">
         {metric === "rising"
           ? tr("Share of repos with a measured 24-hour reading that gained stars.")
           : metric === "count"
