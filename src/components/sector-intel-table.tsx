@@ -295,7 +295,10 @@ export function SectorIntelTable({
               </button>
             </div>
           </div>
-          <ul aria-label={tr("Sectors")} className="grid gap-2 md:grid-cols-2 lg:hidden">
+          <ul
+            aria-label={tr("Sectors")}
+            className="grid items-start gap-2 md:grid-cols-2 lg:hidden"
+          >
             {rows.map((s) => {
               const isOpen = open === s.sector;
               const checked = sel.includes(s.sector);
