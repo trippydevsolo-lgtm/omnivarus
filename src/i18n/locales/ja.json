@@ -3870,7 +3870,6 @@
   "Estimated: fewer than half these repos have all three windows measured": "推定：3つの期間すべてが実測のリポジトリは半数未満です",
   "Figure": "指標",
   "Find a sector": "セクターを探す",
-  "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals: B Breakout, Cl Climbing, S Steady, Co Cooling, the same rules as every repo badge.": "成長率は、その期間の保存済み読み取りがあるリポジトリの中央値です。3件未満なら「少なすぎ」と表示します。≈ は推定に頼る中央値モメンタムを示します。シグナル：B Breakout、Cl 上昇中、S 安定、Co 減速。各リポジトリのバッジと同じルールです。",
   "Has a Breakout": "Breakoutあり",
   "Has a Cooling repo": "減速中のリポジトリあり",
   "Launched 30d": "30日以内に公開",
@@ -4108,5 +4107,8 @@
   "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "omnivarus.dev/sectors はテーブル表示で開くようになり、タブの並びもテーブルが先頭、続いてヒート、チャートになりました。ヒートマップには専用のリンク（?view=heat）があります。?view=table のように表示を指定した以前のリンクは、これまでどおり同じ表示を開きます。表示のみの変更で、データベース、スコア、ラベル、フラグ、Callの変更はありません。",
   "Shorter Sectors Table rows on phones": "スマホでセクターの表の行を短く",
   "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.": "スマホとタブレットでは、表の各セクターが短い1行になりました：名前、中央値モメンタム、24時間の変化、24時間のスター数。行をタップすると残りが開きます：リポジトリ数、計測済みの数、新規公開、シグナル、期間別の成長、最も注目のリポジトリ。表示のみ：データベース、スコア、ラベル、フラグ、Callの変更はありません。",
-  "24h stars": "24時間のスター"
+  "24h stars": "24時間のスター",
+  "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals count how many repos in the sector carry each badge, using the same rules as every repo badge.": "成長率は、その期間の保存済み読み取りがあるリポジトリの中央値です。3件未満なら「少なすぎ」と表示します。≈ は推定に頼る中央値モメンタムを示します。シグナルは、セクター内で各バッジが付いたリポジトリの数です。各リポジトリのバッジと同じルールです。",
+  "Sectors Table signals in plain words": "セクター表のシグナルをわかりやすい言葉で",
+  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "セクター表のシグナル列は、文字コードではなく、3 Breakout、12 上昇中のように各バッジ名と件数を表示するようになりました。デスクトップでは、スクロールしても表の見出し行が画面に残るので、どの列が何かいつでもわかります。表示のみの変更で、データベース、スコア、ラベル、フラグ、Callsは変わりません。"
 }

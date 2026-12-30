@@ -3870,7 +3870,6 @@
   "Estimated: fewer than half these repos have all three windows measured": "추정: 이 저장소 중 세 기간이 모두 측정된 것은 절반 미만입니다",
   "Figure": "항목",
   "Find a sector": "섹터 찾기",
-  "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals: B Breakout, Cl Climbing, S Steady, Co Cooling, the same rules as every repo badge.": "성장률은 해당 기간에 저장된 측정값이 있는 저장소의 중앙값입니다. 3개 미만이면 너무 적음으로 표시합니다. ≈는 추정에 기대는 중앙값 모멘텀을 뜻합니다. 신호: B Breakout, Cl 상승 중, S 안정, Co 냉각, 모든 저장소 배지와 같은 규칙입니다.",
   "Has a Breakout": "Breakout 있음",
   "Has a Cooling repo": "냉각 중인 저장소 있음",
   "Launched 30d": "30일 내 출시",
@@ -4108,5 +4107,8 @@
   "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "omnivarus.dev/sectors가 이제 표로 열리며, 탭 줄에서도 표가 맨 앞에 오고 그다음 히트맵, 차트 순입니다. 히트맵은 전용 링크(?view=heat)가 있습니다. ?view=table처럼 보기를 지정한 예전 링크는 계속 같은 보기를 엽니다. 표시만 바뀌며 데이터베이스, 점수, 라벨, 플래그, Call 변경은 없습니다.",
   "Shorter Sectors Table rows on phones": "휴대폰에서 섹터 표 행을 더 짧게",
   "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.": "휴대폰과 태블릿에서 표의 각 섹터가 이제 짧은 한 줄입니다: 이름, 중앙값 모멘텀, 24시간 변동, 24시간 스타 수. 행을 탭하면 나머지가 열립니다: 저장소 수, 측정된 수, 신규 출시, 신호, 기간별 성장, 가장 주목받는 저장소. 표시만 변경: 데이터베이스, 점수, 라벨, 플래그, Call 변경 없음.",
-  "24h stars": "24시간 스타"
+  "24h stars": "24시간 스타",
+  "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals count how many repos in the sector carry each badge, using the same rules as every repo badge.": "성장률은 해당 기간에 저장된 측정값이 있는 저장소의 중앙값입니다. 3개 미만이면 너무 적음으로 표시합니다. ≈는 추정에 기대는 중앙값 모멘텀을 뜻합니다. 신호는 섹터에서 각 배지를 단 저장소 수를 셉니다. 모든 저장소 배지와 같은 규칙입니다.",
+  "Sectors Table signals in plain words": "섹터 표 신호를 쉬운 말로",
+  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "섹터 표의 신호 열은 이제 글자 코드 대신 3 Breakout, 12 상승 중처럼 각 배지 이름과 개수를 보여 줍니다. 데스크톱에서는 스크롤해도 표의 머리글 행이 화면에 남아 어느 열이 무엇인지 늘 알 수 있습니다. 표시만 바뀌며 데이터베이스, 점수, 라벨, 플래그, Calls는 바뀌지 않습니다."
 }
