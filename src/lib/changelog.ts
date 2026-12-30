@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("Builder profiles show upkeep"),
+    body: msg(
+      "Builder profiles now have an Upkeep panel: how many tracked repos had code pushed in the last 30 and 90 days, how many are archived, and when each one was last pushed, as GitHub reported it at our latest reading. A push to any branch counts, bots included, so it shows a repo is not abandoned rather than that it is well maintained. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg(
       "Builder pages: commit counts in your language, and why some follower counts are missing",
     ),

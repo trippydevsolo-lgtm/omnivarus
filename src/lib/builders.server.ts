@@ -1,5 +1,6 @@
 // Server-only: reads for builder profiles, rising builders, builder moves and the builder graph.
 // `repo_builders` is not readable from the browser, so these go through the admin client and return plain rows.
+import { builderUpkeep } from "@/lib/builder-upkeep";
 import {
   graphPositions,
   hitRate,
@@ -74,6 +75,7 @@ export async function loadBuilder(login: string) {
     calls: calls?.list ?? [],
     // Null when the readings could not be read: the profile then leaves the daily growth out.
     growth: readings ? builderGrowth(readings, now) : null,
+    upkeep: builderUpkeep(author?.repos ?? [], now),
   };
 }
 

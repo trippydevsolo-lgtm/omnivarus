@@ -807,7 +807,7 @@ export async function loadAuthor(login: string) {
   if (!NAME_RE.test(login)) return null;
   const { data } = await publicDb()
     .from("repos")
-    .select(LIST_COLS)
+    .select(`${LIST_COLS}, archived`)
     .ilike("owner", escapeLike(login))
     .eq("flagged", false)
     .not("full_name", "imatch", ADULT_FILTER.name)

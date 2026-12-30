@@ -4179,5 +4179,18 @@
   "{count} commits": "{count} 件のコミット",
   "Not read yet. Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "まだ読み取っていません。Omnivarus はコミットを読み取った人からフォロワー数を読むため、組織やコミットがまだ読み取られていないビルダーには表示されません。",
   "Builder pages: commit counts in your language, and why some follower counts are missing": "ビルダーページ：コミット数を表示言語で、フォロワー数が出ない理由も",
-  "The Also commits to list on a builder's page now writes its commit counts in the page language. When a builder shows no GitHub follower count, the page now says why: Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "ビルダーページの「他のコミット先」リストは、コミット数をページの言語で表示するようになりました。GitHub のフォロワー数が表示されないビルダーには、その理由が表示されます。Omnivarus はコミットを読み取った人からフォロワー数を読むため、組織やコミットがまだ読み取られていないビルダーには表示されません。"
+  "The Also commits to list on a builder's page now writes its commit counts in the page language. When a builder shows no GitHub follower count, the page now says why: Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "ビルダーページの「他のコミット先」リストは、コミット数をページの言語で表示するようになりました。GitHub のフォロワー数が表示されないビルダーには、その理由が表示されます。Omnivarus はコミットを読み取った人からフォロワー数を読むため、組織やコミットがまだ読み取られていないビルダーには表示されません。",
+  "Upkeep": "メンテナンス",
+  "Pushed in the last 30 days": "過去30日以内にプッシュ",
+  "Pushed in the last 90 days": "過去90日以内にプッシュ",
+  "{a} of {b}": "{b} 件中 {a} 件",
+  "No push date": "プッシュ日なし",
+  "Pushed today": "今日プッシュ",
+  "1 day ago · {date}": "1日前 · {date}",
+  "{count} days ago · {date}": "{count}日前 · {date}",
+  "When each tracked repo last had code pushed, as GitHub reported it at our latest reading. A push to any branch counts, including pushes by bots, so a recent push shows the repo is not abandoned, not that it is well maintained.": "追跡中の各リポジトリに最後にコードがプッシュされた日。最新の読み取り時に GitHub が報告した内容です。どのブランチへのプッシュも、ボットによるものも数えるため、最近のプッシュはリポジトリが放置されていないことを示すだけで、よく保守されていることを示すわけではありません。",
+  "Builder profiles show upkeep": "ビルダープロフィールにメンテナンス状況を表示",
+  "Builder profiles now have an Upkeep panel: how many tracked repos had code pushed in the last 30 and 90 days, how many are archived, and when each one was last pushed, as GitHub reported it at our latest reading. A push to any branch counts, bots included, so it shows a repo is not abandoned rather than that it is well maintained. Display only: no database, score, label, flag or Call changes.": "ビルダープロフィールにメンテナンスパネルを追加しました。過去30日と90日にコードがプッシュされた追跡リポジトリの数、アーカイブ済みの数、各リポジトリの最終プッシュ日を、最新の読み取り時に GitHub が報告した内容で表示します。どのブランチへのプッシュもボットを含めて数えるため、よく保守されていることではなく、放置されていないことを示します。表示のみ：データベース、スコア、ラベル、フラグ、Calls の変更はありません。",
+  "{n} more repos, pushed longer ago, are in Repositories on the radar.": "さらに古いプッシュのリポジトリ {n} 件は「Radar上のリポジトリ」にあります。",
+  "1 more repo, pushed longer ago, is in Repositories on the radar.": "さらに古いプッシュのリポジトリ 1 件は「Radar上のリポジトリ」にあります。"
 }

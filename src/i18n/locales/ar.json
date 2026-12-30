@@ -4179,5 +4179,18 @@
   "{count} commits": "{count} إيداعات",
   "Not read yet. Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "لم يُقرأ بعد. يقرأ Omnivarus أعداد المتابعين من الأشخاص الذين يقرأ إيداعاتهم، لذلك لا تظهر أعداد للمؤسسات ولا للمطورين الذين لم تُقرأ لهم إيداعات بعد.",
   "Builder pages: commit counts in your language, and why some follower counts are missing": "صفحات المطورين: أعداد الإيداعات بلغتك، وسبب غياب بعض أعداد المتابعين",
-  "The Also commits to list on a builder's page now writes its commit counts in the page language. When a builder shows no GitHub follower count, the page now says why: Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "تكتب قائمة «يساهم أيضاً في» في صفحة المطور الآن أعداد الإيداعات بلغة الصفحة. وعندما لا يظهر للمطور عدد متابعين على GitHub، توضح الصفحة السبب: يقرأ Omnivarus أعداد المتابعين من الأشخاص الذين يقرأ إيداعاتهم، لذلك لا تظهر أعداد للمؤسسات ولا للمطورين الذين لم تُقرأ لهم إيداعات بعد."
+  "The Also commits to list on a builder's page now writes its commit counts in the page language. When a builder shows no GitHub follower count, the page now says why: Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "تكتب قائمة «يساهم أيضاً في» في صفحة المطور الآن أعداد الإيداعات بلغة الصفحة. وعندما لا يظهر للمطور عدد متابعين على GitHub، توضح الصفحة السبب: يقرأ Omnivarus أعداد المتابعين من الأشخاص الذين يقرأ إيداعاتهم، لذلك لا تظهر أعداد للمؤسسات ولا للمطورين الذين لم تُقرأ لهم إيداعات بعد.",
+  "Upkeep": "الصيانة",
+  "Pushed in the last 30 days": "دفع خلال آخر 30 يومًا",
+  "Pushed in the last 90 days": "دفع خلال آخر 90 يومًا",
+  "{a} of {b}": "{a} من {b}",
+  "No push date": "لا يوجد تاريخ دفع",
+  "Pushed today": "دُفع اليوم",
+  "1 day ago · {date}": "قبل يوم واحد · {date}",
+  "{count} days ago · {date}": "قبل {count} يوم · {date}",
+  "When each tracked repo last had code pushed, as GitHub reported it at our latest reading. A push to any branch counts, including pushes by bots, so a recent push shows the repo is not abandoned, not that it is well maintained.": "متى دُفعت آخر شيفرة إلى كل مستودع متتبَّع، كما أفاد GitHub في آخر قراءة لنا. يُحتسب الدفع إلى أي فرع، بما في ذلك ما تدفعه الروبوتات، لذا يدل الدفع الحديث على أن المستودع غير مهجور، لا على أنه يُصان جيدًا.",
+  "Builder profiles show upkeep": "ملفات المطوّرين تعرض الصيانة",
+  "Builder profiles now have an Upkeep panel: how many tracked repos had code pushed in the last 30 and 90 days, how many are archived, and when each one was last pushed, as GitHub reported it at our latest reading. A push to any branch counts, bots included, so it shows a repo is not abandoned rather than that it is well maintained. Display only: no database, score, label, flag or Call changes.": "أصبحت ملفات المطوّرين تتضمن لوحة الصيانة: كم مستودعًا متتبَّعًا دُفعت إليه شيفرة خلال آخر 30 و90 يومًا، وكم منها مؤرشف، ومتى دُفع كل منها آخر مرة، كما أفاد GitHub في آخر قراءة لنا. يُحتسب الدفع إلى أي فرع، بما في ذلك الروبوتات، لذا يدل على أن المستودع غير مهجور لا على أنه يُصان جيدًا. عرض فقط: لا تغييرات على قاعدة البيانات أو الدرجات أو التسميات أو العلامات أو Calls.",
+  "{n} more repos, pushed longer ago, are in Repositories on the radar.": "{n} مستودع آخر، دُفع قبل ذلك، موجود في المستودعات على الرادار.",
+  "1 more repo, pushed longer ago, is in Repositories on the radar.": "مستودع آخر، دُفع قبل ذلك، موجود في المستودعات على الرادار."
 }

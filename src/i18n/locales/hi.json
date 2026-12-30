@@ -4179,5 +4179,18 @@
   "{count} commits": "{count} कमिट",
   "Not read yet. Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "अभी पढ़ा नहीं गया। Omnivarus फ़ॉलोअर संख्या उन लोगों से पढ़ता है जिनके कमिट वह पढ़ता है, इसलिए संगठनों और उन बिल्डरों की संख्या नहीं दिखती जिनके कमिट अभी पढ़े नहीं गए।",
   "Builder pages: commit counts in your language, and why some follower counts are missing": "बिल्डर पेज: आपकी भाषा में कमिट संख्या, और कुछ फ़ॉलोअर संख्याएँ क्यों नहीं दिखतीं",
-  "The Also commits to list on a builder's page now writes its commit counts in the page language. When a builder shows no GitHub follower count, the page now says why: Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "बिल्डर पेज की इसमें भी कमिट करते हैं सूची अब कमिट संख्या पेज की भाषा में लिखती है। जब किसी बिल्डर की GitHub फ़ॉलोअर संख्या नहीं दिखती, तो पेज अब वजह बताता है: Omnivarus फ़ॉलोअर संख्या उन लोगों से पढ़ता है जिनके कमिट वह पढ़ता है, इसलिए संगठनों और उन बिल्डरों की संख्या नहीं दिखती जिनके कमिट अभी पढ़े नहीं गए।"
+  "The Also commits to list on a builder's page now writes its commit counts in the page language. When a builder shows no GitHub follower count, the page now says why: Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "बिल्डर पेज की इसमें भी कमिट करते हैं सूची अब कमिट संख्या पेज की भाषा में लिखती है। जब किसी बिल्डर की GitHub फ़ॉलोअर संख्या नहीं दिखती, तो पेज अब वजह बताता है: Omnivarus फ़ॉलोअर संख्या उन लोगों से पढ़ता है जिनके कमिट वह पढ़ता है, इसलिए संगठनों और उन बिल्डरों की संख्या नहीं दिखती जिनके कमिट अभी पढ़े नहीं गए।",
+  "Upkeep": "रखरखाव",
+  "Pushed in the last 30 days": "पिछले 30 दिनों में पुश हुए",
+  "Pushed in the last 90 days": "पिछले 90 दिनों में पुश हुए",
+  "{a} of {b}": "{b} में से {a}",
+  "No push date": "पुश की तारीख नहीं",
+  "Pushed today": "आज पुश हुआ",
+  "1 day ago · {date}": "1 दिन पहले · {date}",
+  "{count} days ago · {date}": "{count} दिन पहले · {date}",
+  "When each tracked repo last had code pushed, as GitHub reported it at our latest reading. A push to any branch counts, including pushes by bots, so a recent push shows the repo is not abandoned, not that it is well maintained.": "हर ट्रैक किए गए रिपो में आख़िरी बार कोड कब पुश हुआ, जैसा GitHub ने हमारी पिछली रीडिंग पर बताया। किसी भी ब्रांच पर पुश गिना जाता है, बॉट के पुश भी, इसलिए हाल का पुश बताता है कि रिपो छोड़ा नहीं गया है, यह नहीं कि उसका रखरखाव अच्छा है।",
+  "Builder profiles show upkeep": "बिल्डर प्रोफ़ाइल में अब रखरखाव दिखता है",
+  "Builder profiles now have an Upkeep panel: how many tracked repos had code pushed in the last 30 and 90 days, how many are archived, and when each one was last pushed, as GitHub reported it at our latest reading. A push to any branch counts, bots included, so it shows a repo is not abandoned rather than that it is well maintained. Display only: no database, score, label, flag or Call changes.": "बिल्डर प्रोफ़ाइल में अब रखरखाव पैनल है: पिछले 30 और 90 दिनों में कितने ट्रैक किए गए रिपो में कोड पुश हुआ, कितने आर्काइव हैं, और हर एक में आख़िरी पुश कब हुआ, जैसा GitHub ने हमारी पिछली रीडिंग पर बताया। किसी भी ब्रांच पर पुश गिना जाता है, बॉट समेत, इसलिए यह बताता है कि रिपो छोड़ा नहीं गया है, न कि उसका रखरखाव अच्छा है। केवल प्रदर्शन: डेटाबेस, स्कोर, लेबल, फ़्लैग या Calls में कोई बदलाव नहीं।",
+  "{n} more repos, pushed longer ago, are in Repositories on the radar.": "{n} और रिपो, जिनमें पहले पुश हुआ था, रडार पर रिपॉजिटरी में हैं।",
+  "1 more repo, pushed longer ago, is in Repositories on the radar.": "1 और रिपो, जिसमें पहले पुश हुआ था, रडार पर रिपॉजिटरी में है।"
 }
