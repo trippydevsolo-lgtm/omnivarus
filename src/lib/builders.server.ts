@@ -1,5 +1,6 @@
 // Server-only: reads for builder profiles, rising builders, builder moves and the builder graph.
 // `repo_builders` is not readable from the browser, so these go through the admin client and return plain rows.
+import { builderCommitters, type CommitterRowIn } from "@/lib/builder-committers";
 import { builderLicences } from "@/lib/builder-licences";
 import { builderFollowers, type FollowerReading } from "@/lib/builder-followers";
 import { builderMoves, type MoveRowIn } from "@/lib/builder-moves";
@@ -50,11 +51,12 @@ export async function loadBuilder(login: string) {
   };
   if (!author && p.contributes.length === 0) return null;
   const now = Date.now();
-  const [calls, readings, moves, followerDays] = await Promise.all([
+  const [calls, readings, moves, followerDays, committerRows] = await Promise.all([
     loadBuilderCalls(author?.repos ?? []),
     loadBuilderReadings(author?.repos ?? [], now),
     loadBuilderMoves(login),
     loadFollowerReadings(login),
+    loadCommitters(author?.repos ?? []),
   ]);
   return {
     owner: author?.owner ?? login,
@@ -86,7 +88,32 @@ export async function loadBuilder(login: string) {
     moves: moves ? builderMoves(moves, now) : null,
     // Null when there are too few readings or the read fails: the profile then leaves the panel out.
     followerHistory: followerDays ? builderFollowers(followerDays) : null,
+    // Null when no person was seen committing or the read fails: the profile leaves the panel out.
+    committers: committerRows && author ? builderCommitters(committerRows, author.owner) : null,
   };
+}
+
+/** Most committer rows one profile reads; the busiest owner has about 100 today. */
+const COMMITTER_ROWS_MAX = 3000;
+
+/** Sampled commit counts per person on the builder's own tracked repos. Null when the read fails. */
+async function loadCommitters(repos: { id: number }[]): Promise<CommitterRowIn[] | null> {
+  if (repos.length === 0) return [];
+  const db = await admin();
+  const { data, error } = await db
+    .from("repo_builders")
+    .select("repo_id, login, commits")
+    .in(
+      "repo_id",
+      repos.map((r) => r.id),
+    )
+    .gt("commits", 0)
+    .limit(COMMITTER_ROWS_MAX);
+  if (error) {
+    console.error("Builder committers failed", error.message);
+    return null;
+  }
+  return (data ?? []) as CommitterRowIn[];
 }
 
 /** Most daily follower readings one profile reads; Omnivarus has saved them since 14 Dec 2026. */

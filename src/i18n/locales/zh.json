@@ -4216,5 +4216,15 @@
   "+{n} more": "另 {n} 个",
   "The license GitHub reports for each tracked repo, grouped by tier. Custom means GitHub found a license file it can't match to a standard license; a repo's dossier reads that file. Not legal advice.": "GitHub 为每个跟踪仓库报告的许可证，按类别分组。Custom 表示 GitHub 找到了无法匹配标准许可证的许可证文件；仓库档案会读取该文件。非法律建议。",
   "Builder profiles show licenses": "开发者主页显示许可证",
-  "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.": "拥有两个或以上跟踪仓库的开发者主页新增“许可证”面板：显示开发者有多少仓库属于各许可证类别、GitHub 报告的许可证 ID，以及具体是哪些仓库。它使用 GitHub 报告的许可证，不读取许可证文件，因此 GitHub 无法匹配的仓库计为 Custom。非法律建议。仅显示：数据库、评分、标签、标记或 Call 均无变化。"
+  "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.": "拥有两个或以上跟踪仓库的开发者主页新增“许可证”面板：显示开发者有多少仓库属于各许可证类别、GitHub 报告的许可证 ID，以及具体是哪些仓库。它使用 GitHub 报告的许可证，不读取许可证文件，因此 GitHub 无法匹配的仓库计为 Custom。非法律建议。仅显示：数据库、评分、标签、标记或 Call 均无变化。",
+  "People committing": "提交者人数",
+  "Commits read": "已读取提交",
+  "By the owner": "所有者占比",
+  "Who commits to their repos": "谁在向其仓库提交",
+  "Owner": "所有者",
+  "{n} more people not listed.": "另有 {n} 人未列出。",
+  "Bots and AI co-author tags left out: {n}": "已排除的机器人和 AI 合著标记：{n}",
+  "From the commits Omnivarus read on this builder's tracked repos: up to the latest 100 per repo from the last 90 days. A dash for the owner means they don't commit under this account, as with most organizations.": "基于 Omnivarus 在该开发者跟踪仓库中读取的提交：每个仓库最近 90 天内最多最新 100 条。所有者一栏显示短横表示其不使用该账号提交，大多数组织都是如此。",
+  "Builder profiles show who commits to their repos": "开发者主页显示谁在向其仓库提交",
+  "Builder profiles now have a Who commits to their repos panel: how many people Omnivarus saw committing to the builder's own tracked repos, how many of those commits were the owner's, and the busiest committers with links to their profiles. It counts the commits Omnivarus read, up to the latest 100 per repo from the last 90 days, and leaves out bots and AI co-author tags. Display only: no database, score, label, flag or Call changes.": "开发者主页新增“谁在向其仓库提交”面板：显示 Omnivarus 在该开发者自己的跟踪仓库中看到的提交者人数、其中所有者提交的占比，以及最活跃的提交者及其主页链接。统计 Omnivarus 读取的提交（每个仓库最近 90 天内最多最新 100 条），不含机器人和 AI 合著标记。仅显示：数据库、评分、标签、标记或 Call 均无变化。"
 }
