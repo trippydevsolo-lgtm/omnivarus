@@ -3399,8 +3399,8 @@
   "See the {n} repos not sorted into a sector yet": "Показать {n} репозиториев, ещё не отнесённых к сектору",
   "How sectors are sorted / what they don't tell you": "Как сортируются секторы / что они не говорят вам",
   "Sector views": "Мнения секторов",
-  "Heat": "Тепло",
-  "Table": "Столик",
+  "Heat": "Тепловая карта",
+  "Table": "Таблица",
   "Chart": "График",
   "Sector readings aren't ready yet. They refresh every few minutes; try again shortly.": "Пока еще не готовы показания секторов. Они обновляются каждые несколько минут; попробуйте еще раз в ближайшее время.",
   "{n} sectors have no tracked repos yet, so they aren't ranked.": "{n} секторы пока не имеют отслеживаемых репозиториев, поэтому они не ранжируются.",
@@ -4103,5 +4103,7 @@
   "Sector page notes keep a readable width on desktop": "Заметки на страницах секторов сохраняют удобную ширину на компьютере",
   "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "На широких экранах заметки внутри панелей страницы сектора теперь обрываются на удобной длине строки, а не тянутся на всю ширину панели, а блок обсуждения сектора стал такой же ширины, как панели над ним. На телефонах ничего не меняется. Без изменений базы данных, оценок, меток, флагов и Calls.",
   "Bigger tap targets on sector pages": "Крупнее зоны нажатия на страницах секторов",
-  "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "На страницах секторов ссылки на репозитории, авторов и соседние секторы в разделах «Распределение роста», «Живой или заброшенный», «Авторы» и «Новички» теперь не ниже 24px, поэтому на них проще нажимать с телефона и они соответствуют минимальному размеру цели WCAG 2.2. Только отображение: без изменений базы данных, оценок, меток, флагов и Calls."
+  "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "На страницах секторов ссылки на репозитории, авторов и соседние секторы в разделах «Распределение роста», «Живой или заброшенный», «Авторы» и «Новички» теперь не ниже 24px, поэтому на них проще нажимать с телефона и они соответствуют минимальному размеру цели WCAG 2.2. Только отображение: без изменений базы данных, оценок, меток, флагов и Calls.",
+  "Sectors opens on the Table": "Секторы открываются на таблице",
+  "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "omnivarus.dev/sectors теперь открывается на таблице, и «Таблица» стоит первой в ряду вкладок, затем «Тепловая карта» и «График». У тепловой карты своя ссылка (?view=heat). Старые ссылки с указанием вида, например ?view=table, по-прежнему открывают тот же вид. Только отображение: без изменений базы данных, оценок, меток, флагов и Calls."
 }

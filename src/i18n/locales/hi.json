@@ -3399,7 +3399,7 @@
   "See the {n} repos not sorted into a sector yet": "अभी किसी सेक्टर में न छाँटी {n} रिपॉज़िटरी देखें",
   "How sectors are sorted / what they don't tell you": "कैसे क्षेत्रों को सॉर्ट किया जाता है / वे आपको क्या नहीं बताते",
   "Sector views": "सेक्टर दृष्टिकोण",
-  "Heat": "गर्मी",
+  "Heat": "हीटमैप",
   "Table": "टेबल",
   "Chart": "चार्ट",
   "Sector readings aren't ready yet. They refresh every few minutes; try again shortly.": "अभी तक सेक्टर रीडिंग तैयार नहीं हैं। वे हर कुछ मिनट में ताज़ा करते हैं; शीघ्र ही कोशिश करते हैं।",
@@ -4103,5 +4103,7 @@
   "Sector page notes keep a readable width on desktop": "डेस्कटॉप पर सेक्टर पेज के नोट्स पढ़ने लायक चौड़ाई में",
   "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "चौड़ी स्क्रीन पर, सेक्टर पेज के पैनलों के अंदर के नोट्स अब पैनल की पूरी चौड़ाई में फैलने के बजाय आरामदायक लाइन लंबाई पर रुकते हैं, और सेक्टर का चर्चा बॉक्स ऊपर के पैनलों जितना चौड़ा है। फ़ोन पर कोई बदलाव नहीं। डेटाबेस, स्कोर, लेबल, फ़्लैग या Call में कोई बदलाव नहीं।",
   "Bigger tap targets on sector pages": "सेक्टर पेजों पर बड़े टैप लक्ष्य",
-  "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "सेक्टर पेजों पर, वृद्धि का फैलाव, सक्रिय या ठहरा, बिल्डर और नए आने वाले में रिपो, बिल्डर और पड़ोसी सेक्टर के लिंक अब कम से कम 24px ऊँचे हैं, ताकि फ़ोन पर उन्हें टैप करना आसान हो और वे WCAG 2.2 के न्यूनतम लक्ष्य आकार को पूरा करें। केवल प्रदर्शन: डेटाबेस, स्कोर, लेबल, फ़्लैग या Call में कोई बदलाव नहीं।"
+  "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "सेक्टर पेजों पर, वृद्धि का फैलाव, सक्रिय या ठहरा, बिल्डर और नए आने वाले में रिपो, बिल्डर और पड़ोसी सेक्टर के लिंक अब कम से कम 24px ऊँचे हैं, ताकि फ़ोन पर उन्हें टैप करना आसान हो और वे WCAG 2.2 के न्यूनतम लक्ष्य आकार को पूरा करें। केवल प्रदर्शन: डेटाबेस, स्कोर, लेबल, फ़्लैग या Call में कोई बदलाव नहीं।",
+  "Sectors opens on the Table": "सेक्टर अब टेबल पर खुलता है",
+  "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "omnivarus.dev/sectors अब टेबल पर खुलता है, और टैब पट्टी में टेबल सबसे पहले है, उसके बाद हीटमैप और चार्ट। हीटमैप का अपना लिंक है (?view=heat)। पुराने लिंक जिनमें कोई व्यू दिया है, जैसे ?view=table, अब भी वही व्यू खोलते हैं। केवल प्रदर्शन: डेटाबेस, स्कोर, लेबल, फ़्लैग या Call में कोई बदलाव नहीं।"
 }

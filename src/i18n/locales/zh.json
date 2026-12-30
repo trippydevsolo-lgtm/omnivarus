@@ -3399,8 +3399,8 @@
   "See the {n} repos not sorted into a sector yet": "查看尚未归入板块的 {n} 个仓库",
   "How sectors are sorted / what they don't tell you": "分区如何排序 / 他们不告诉你的",
   "Sector views": "部门视图",
-  "Heat": "热量",
-  "Table": "图表",
+  "Heat": "热力图",
+  "Table": "表格",
   "Chart": "图表",
   "Sector readings aren't ready yet. They refresh every few minutes; try again shortly.": "区读数还没有准备好,每几分钟刷新一次,很快再试一次",
   "{n} sectors have no tracked repos yet, so they aren't ranked.": "{n} 区段还没有履带重置,所以没有排名.",
@@ -4103,5 +4103,7 @@
   "Sector page notes keep a readable width on desktop": "桌面端板块页面的说明保持易读宽度",
   "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "在宽屏上，板块页面面板里的说明现在会在舒适的行宽处换行，而不是铺满整个面板宽度；板块的讨论框也与上方面板同宽。手机端不变。没有数据库、评分、标签、标记或 Call 的变更。",
   "Bigger tap targets on sector pages": "板块页面的点按区域更大",
-  "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "在板块页面的增长分布、活跃还是停滞、构建者和新来者中，仓库、构建者和相邻板块的链接现在至少 24px 高，在手机上更容易点按，并达到 WCAG 2.2 的最小目标尺寸。仅显示调整：没有数据库、评分、标签、标记或 Call 的变更。"
+  "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "在板块页面的增长分布、活跃还是停滞、构建者和新来者中，仓库、构建者和相邻板块的链接现在至少 24px 高，在手机上更容易点按，并达到 WCAG 2.2 的最小目标尺寸。仅显示调整：没有数据库、评分、标签、标记或 Call 的变更。",
+  "Sectors opens on the Table": "板块页面默认打开表格",
+  "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "omnivarus.dev/sectors 现在默认打开表格，标签栏中表格排在第一，其后是热力图和图表。热力图有自己的链接（?view=heat）。指定了视图的旧链接（如 ?view=table）仍会打开同一视图。仅显示调整：没有数据库、评分、标签、标记或 Call 的变更。"
 }

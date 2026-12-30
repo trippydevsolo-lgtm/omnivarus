@@ -25,9 +25,10 @@ import type { SectorHeat } from "@/lib/sector-heat";
 import { SECTOR_NAMES } from "@/lib/sectors";
 import { cn } from "@/lib/utils";
 
-const DESCRIPTION = `All ${SECTOR_NAMES.length} sectors Omnivarus tracks on GitHub, ranked by the momentum of their typical repo: as heat tiles, a sortable table or a chart. Flagged and adult repos left out.`;
+const DESCRIPTION = `All ${SECTOR_NAMES.length} sectors Omnivarus tracks on GitHub, ranked by the momentum of their typical repo: as a sortable table, heat tiles or a chart. Flagged and adult repos left out.`;
 
-const VIEWS = ["heat", "table", "chart"] as const;
+/** Table first: it opens when no view is named. `?view=table` from older links still works. */
+const VIEWS = ["table", "heat", "chart"] as const;
 type View = (typeof VIEWS)[number];
 const SECTOR_SET = new Set<string>(SECTOR_NAMES);
 
@@ -73,7 +74,7 @@ export const Route = createFileRoute("/sectors")({
   head: ({ match }) => {
     const s = match.search as z.infer<typeof searchSchema>;
     const variant =
-      !!s.view ||
+      (!!s.view && s.view !== "table") ||
       !!s.sort ||
       !!s.asc ||
       !!s.metric ||
@@ -111,7 +112,7 @@ function SectorsPage() {
   const num = useNum();
   const tr = useT();
   const search = Route.useSearch();
-  const view: View = search.view ?? "heat";
+  const view: View = search.view ?? "table";
   const { data } = useSuspenseQuery({
     ...sectorHeatQuery,
     initialData: Route.useLoaderData().heat,
@@ -172,8 +173,8 @@ function SectorsPage() {
         label={tr("Sector views")}
         current={view}
         tabs={[
-          { id: "heat", label: tr("Heat"), to: "/sectors", search: {} },
-          { id: "table", label: tr("Table"), to: "/sectors", search: { view: "table" } },
+          { id: "table", label: tr("Table"), to: "/sectors", search: {} },
+          { id: "heat", label: tr("Heat"), to: "/sectors", search: { view: "heat" } },
           { id: "chart", label: tr("Chart"), to: "/sectors", search: { view: "chart" } },
         ]}
       />
@@ -184,15 +185,15 @@ function SectorsPage() {
             "Sector readings aren't ready yet. They refresh every few minutes; try again shortly.",
           )}
         </StateBox>
-      ) : view === "table" ? (
-        <IntelTableView search={search} />
+      ) : view === "heat" ? (
+        <HeatmapView search={search} />
       ) : view === "chart" ? (
         <>
           <HistoryView search={search} />
           <SectorChart heat={heat} metric={search.metric ?? "median"} />
         </>
       ) : (
-        <HeatmapView search={search} />
+        <IntelTableView search={search} />
       )}
 
       {heat.length > 0 && missing > 0 ? (
