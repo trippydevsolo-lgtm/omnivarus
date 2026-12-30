@@ -4021,7 +4021,15 @@
   "1 older move not listed.": "31e8a43170",
   "{n} older moves not listed.": "7666d12690",
   "Builder profiles show recent moves": "5d915f77c3",
-  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b"
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b",
+  "Followers over time": "7557e53703",
+  "GitHub follower counts Omnivarus saved on different days. A count is saved when we read commits on one of this builder's repos, so readings are uneven and some days have none. Followers can also drop, for example when accounts are deleted.": "c5d6448b67",
+  "From {a} on {first} to {b} on {latest}, over {d} days.": "7dae65695c",
+  "First reading": "cbc56cb7d3",
+  "1 older reading not listed.": "8444fd81fb",
+  "{n} older readings not listed.": "4be4ecf7a7",
+  "Builder profiles show followers over time": "1827e9f565",
+  "Builder profiles now have a Followers over time panel: the GitHub follower counts Omnivarus saved on different days, and the change from the first saved count to the latest. A count is saved when we read commits on one of the builder's repos, so readings are uneven. The panel shows only with at least 3 readings spanning 7 days or more. Display only: no database, score, label, flag or Call changes.": "fccd15b982"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -8065,7 +8073,15 @@
   "1 older move not listed.": "31e8a43170",
   "{n} older moves not listed.": "7666d12690",
   "Builder profiles show recent moves": "5d915f77c3",
-  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b"
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b",
+  "Followers over time": "7557e53703",
+  "GitHub follower counts Omnivarus saved on different days. A count is saved when we read commits on one of this builder's repos, so readings are uneven and some days have none. Followers can also drop, for example when accounts are deleted.": "c5d6448b67",
+  "From {a} on {first} to {b} on {latest}, over {d} days.": "7dae65695c",
+  "First reading": "cbc56cb7d3",
+  "1 older reading not listed.": "8444fd81fb",
+  "{n} older readings not listed.": "4be4ecf7a7",
+  "Builder profiles show followers over time": "1827e9f565",
+  "Builder profiles now have a Followers over time panel: the GitHub follower counts Omnivarus saved on different days, and the change from the first saved count to the latest. A count is saved when we read commits on one of the builder's repos, so readings are uneven. The panel shows only with at least 3 readings spanning 7 days or more. Display only: no database, score, label, flag or Call changes.": "fccd15b982"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -12109,7 +12125,15 @@
   "1 older move not listed.": "31e8a43170",
   "{n} older moves not listed.": "7666d12690",
   "Builder profiles show recent moves": "5d915f77c3",
-  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b"
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b",
+  "Followers over time": "7557e53703",
+  "GitHub follower counts Omnivarus saved on different days. A count is saved when we read commits on one of this builder's repos, so readings are uneven and some days have none. Followers can also drop, for example when accounts are deleted.": "c5d6448b67",
+  "From {a} on {first} to {b} on {latest}, over {d} days.": "7dae65695c",
+  "First reading": "cbc56cb7d3",
+  "1 older reading not listed.": "8444fd81fb",
+  "{n} older readings not listed.": "4be4ecf7a7",
+  "Builder profiles show followers over time": "1827e9f565",
+  "Builder profiles now have a Followers over time panel: the GitHub follower counts Omnivarus saved on different days, and the change from the first saved count to the latest. A count is saved when we read commits on one of the builder's repos, so readings are uneven. The panel shows only with at least 3 readings spanning 7 days or more. Display only: no database, score, label, flag or Call changes.": "fccd15b982"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -16153,7 +16177,15 @@
   "1 older move not listed.": "31e8a43170",
   "{n} older moves not listed.": "7666d12690",
   "Builder profiles show recent moves": "5d915f77c3",
-  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b"
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b",
+  "Followers over time": "7557e53703",
+  "GitHub follower counts Omnivarus saved on different days. A count is saved when we read commits on one of this builder's repos, so readings are uneven and some days have none. Followers can also drop, for example when accounts are deleted.": "c5d6448b67",
+  "From {a} on {first} to {b} on {latest}, over {d} days.": "7dae65695c",
+  "First reading": "cbc56cb7d3",
+  "1 older reading not listed.": "8444fd81fb",
+  "{n} older readings not listed.": "4be4ecf7a7",
+  "Builder profiles show followers over time": "1827e9f565",
+  "Builder profiles now have a Followers over time panel: the GitHub follower counts Omnivarus saved on different days, and the change from the first saved count to the latest. A count is saved when we read commits on one of the builder's repos, so readings are uneven. The panel shows only with at least 3 readings spanning 7 days or more. Display only: no database, score, label, flag or Call changes.": "fccd15b982"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -20197,7 +20229,15 @@
   "1 older move not listed.": "31e8a43170",
   "{n} older moves not listed.": "7666d12690",
   "Builder profiles show recent moves": "5d915f77c3",
-  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b"
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b",
+  "Followers over time": "7557e53703",
+  "GitHub follower counts Omnivarus saved on different days. A count is saved when we read commits on one of this builder's repos, so readings are uneven and some days have none. Followers can also drop, for example when accounts are deleted.": "c5d6448b67",
+  "From {a} on {first} to {b} on {latest}, over {d} days.": "7dae65695c",
+  "First reading": "cbc56cb7d3",
+  "1 older reading not listed.": "8444fd81fb",
+  "{n} older readings not listed.": "4be4ecf7a7",
+  "Builder profiles show followers over time": "1827e9f565",
+  "Builder profiles now have a Followers over time panel: the GitHub follower counts Omnivarus saved on different days, and the change from the first saved count to the latest. A count is saved when we read commits on one of the builder's repos, so readings are uneven. The panel shows only with at least 3 readings spanning 7 days or more. Display only: no database, score, label, flag or Call changes.": "fccd15b982"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -24244,7 +24284,15 @@
   "1 older move not listed.": "31e8a43170",
   "{n} older moves not listed.": "7666d12690",
   "Builder profiles show recent moves": "5d915f77c3",
-  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b"
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b",
+  "Followers over time": "7557e53703",
+  "GitHub follower counts Omnivarus saved on different days. A count is saved when we read commits on one of this builder's repos, so readings are uneven and some days have none. Followers can also drop, for example when accounts are deleted.": "c5d6448b67",
+  "From {a} on {first} to {b} on {latest}, over {d} days.": "7dae65695c",
+  "First reading": "cbc56cb7d3",
+  "1 older reading not listed.": "8444fd81fb",
+  "{n} older readings not listed.": "4be4ecf7a7",
+  "Builder profiles show followers over time": "1827e9f565",
+  "Builder profiles now have a Followers over time panel: the GitHub follower counts Omnivarus saved on different days, and the change from the first saved count to the latest. A count is saved when we read commits on one of the builder's repos, so readings are uneven. The panel shows only with at least 3 readings spanning 7 days or more. Display only: no database, score, label, flag or Call changes.": "fccd15b982"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -28268,7 +28316,15 @@
   "1 older move not listed.": "31e8a43170",
   "{n} older moves not listed.": "7666d12690",
   "Builder profiles show recent moves": "5d915f77c3",
-  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b"
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b",
+  "Followers over time": "7557e53703",
+  "GitHub follower counts Omnivarus saved on different days. A count is saved when we read commits on one of this builder's repos, so readings are uneven and some days have none. Followers can also drop, for example when accounts are deleted.": "c5d6448b67",
+  "From {a} on {first} to {b} on {latest}, over {d} days.": "7dae65695c",
+  "First reading": "cbc56cb7d3",
+  "1 older reading not listed.": "8444fd81fb",
+  "{n} older readings not listed.": "4be4ecf7a7",
+  "Builder profiles show followers over time": "1827e9f565",
+  "Builder profiles now have a Followers over time panel: the GitHub follower counts Omnivarus saved on different days, and the change from the first saved count to the latest. A count is saved when we read commits on one of the builder's repos, so readings are uneven. The panel shows only with at least 3 readings spanning 7 days or more. Display only: no database, score, label, flag or Call changes.": "fccd15b982"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -32292,7 +32348,15 @@
   "1 older move not listed.": "31e8a43170",
   "{n} older moves not listed.": "7666d12690",
   "Builder profiles show recent moves": "5d915f77c3",
-  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b"
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b",
+  "Followers over time": "7557e53703",
+  "GitHub follower counts Omnivarus saved on different days. A count is saved when we read commits on one of this builder's repos, so readings are uneven and some days have none. Followers can also drop, for example when accounts are deleted.": "c5d6448b67",
+  "From {a} on {first} to {b} on {latest}, over {d} days.": "7dae65695c",
+  "First reading": "cbc56cb7d3",
+  "1 older reading not listed.": "8444fd81fb",
+  "{n} older readings not listed.": "4be4ecf7a7",
+  "Builder profiles show followers over time": "1827e9f565",
+  "Builder profiles now have a Followers over time panel: the GitHub follower counts Omnivarus saved on different days, and the change from the first saved count to the latest. A count is saved when we read commits on one of the builder's repos, so readings are uneven. The panel shows only with at least 3 readings spanning 7 days or more. Display only: no database, score, label, flag or Call changes.": "fccd15b982"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -36316,7 +36380,15 @@
   "1 older move not listed.": "31e8a43170",
   "{n} older moves not listed.": "7666d12690",
   "Builder profiles show recent moves": "5d915f77c3",
-  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b"
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b",
+  "Followers over time": "7557e53703",
+  "GitHub follower counts Omnivarus saved on different days. A count is saved when we read commits on one of this builder's repos, so readings are uneven and some days have none. Followers can also drop, for example when accounts are deleted.": "c5d6448b67",
+  "From {a} on {first} to {b} on {latest}, over {d} days.": "7dae65695c",
+  "First reading": "cbc56cb7d3",
+  "1 older reading not listed.": "8444fd81fb",
+  "{n} older readings not listed.": "4be4ecf7a7",
+  "Builder profiles show followers over time": "1827e9f565",
+  "Builder profiles now have a Followers over time panel: the GitHub follower counts Omnivarus saved on different days, and the change from the first saved count to the latest. A count is saved when we read commits on one of the builder's repos, so readings are uneven. The panel shows only with at least 3 readings spanning 7 days or more. Display only: no database, score, label, flag or Call changes.": "fccd15b982"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -40363,7 +40435,15 @@
   "1 older move not listed.": "31e8a43170",
   "{n} older moves not listed.": "7666d12690",
   "Builder profiles show recent moves": "5d915f77c3",
-  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b"
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b",
+  "Followers over time": "7557e53703",
+  "GitHub follower counts Omnivarus saved on different days. A count is saved when we read commits on one of this builder's repos, so readings are uneven and some days have none. Followers can also drop, for example when accounts are deleted.": "c5d6448b67",
+  "From {a} on {first} to {b} on {latest}, over {d} days.": "7dae65695c",
+  "First reading": "cbc56cb7d3",
+  "1 older reading not listed.": "8444fd81fb",
+  "{n} older readings not listed.": "4be4ecf7a7",
+  "Builder profiles show followers over time": "1827e9f565",
+  "Builder profiles now have a Followers over time panel: the GitHub follower counts Omnivarus saved on different days, and the change from the first saved count to the latest. A count is saved when we read commits on one of the builder's repos, so readings are uneven. The panel shows only with at least 3 readings spanning 7 days or more. Display only: no database, score, label, flag or Call changes.": "fccd15b982"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -44408,6 +44488,14 @@
   "1 older move not listed.": "31e8a43170",
   "{n} older moves not listed.": "7666d12690",
   "Builder profiles show recent moves": "5d915f77c3",
-  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b"
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b",
+  "Followers over time": "7557e53703",
+  "GitHub follower counts Omnivarus saved on different days. A count is saved when we read commits on one of this builder's repos, so readings are uneven and some days have none. Followers can also drop, for example when accounts are deleted.": "c5d6448b67",
+  "From {a} on {first} to {b} on {latest}, over {d} days.": "7dae65695c",
+  "First reading": "cbc56cb7d3",
+  "1 older reading not listed.": "8444fd81fb",
+  "{n} older readings not listed.": "4be4ecf7a7",
+  "Builder profiles show followers over time": "1827e9f565",
+  "Builder profiles now have a Followers over time panel: the GitHub follower counts Omnivarus saved on different days, and the change from the first saved count to the latest. A count is saved when we read commits on one of the builder's repos, so readings are uneven. The panel shows only with at least 3 readings spanning 7 days or more. Display only: no database, score, label, flag or Call changes.": "fccd15b982"
  }
 }

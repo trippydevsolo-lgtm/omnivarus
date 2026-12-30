@@ -4203,5 +4203,13 @@
   "1 older move not listed.": "古い動き 1 件は表示していません。",
   "{n} older moves not listed.": "古い動き {n} 件は表示していません。",
   "Builder profiles show recent moves": "ビルダープロフィールに最近の動きを表示",
-  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "ビルダープロフィールに「最近の動き」パネルを追加しました。ビルダーが新しいリポジトリを始めた、または既存のリポジトリに初めてコミットしたのを Omnivarus が確認するたびに、最初に確認した日付とともに表示します。動きはフォロワー1,000人以上のビルダーのみ記録され、毎時いくつかのリポジトリのコミットを読むため、日付は実際より数日遅れることがあります。表示のみ：データベース、スコア、ラベル、フラグ、Call の変更はありません。"
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "ビルダープロフィールに「最近の動き」パネルを追加しました。ビルダーが新しいリポジトリを始めた、または既存のリポジトリに初めてコミットしたのを Omnivarus が確認するたびに、最初に確認した日付とともに表示します。動きはフォロワー1,000人以上のビルダーのみ記録され、毎時いくつかのリポジトリのコミットを読むため、日付は実際より数日遅れることがあります。表示のみ：データベース、スコア、ラベル、フラグ、Call の変更はありません。",
+  "Followers over time": "フォロワー数の推移",
+  "GitHub follower counts Omnivarus saved on different days. A count is saved when we read commits on one of this builder's repos, so readings are uneven and some days have none. Followers can also drop, for example when accounts are deleted.": "Omnivarus がさまざまな日に保存した GitHub のフォロワー数です。このビルダーのリポジトリのコミットを読んだときに保存されるため、記録の間隔は不規則で、記録のない日もあります。アカウント削除などでフォロワーが減ることもあります。",
+  "From {a} on {first} to {b} on {latest}, over {d} days.": "{first} の {a} から {latest} の {b} へ（{d} 日間）。",
+  "First reading": "初回の記録",
+  "1 older reading not listed.": "古い記録 1 件は表示していません。",
+  "{n} older readings not listed.": "古い記録 {n} 件は表示していません。",
+  "Builder profiles show followers over time": "ビルダープロフィールにフォロワー数の推移を表示",
+  "Builder profiles now have a Followers over time panel: the GitHub follower counts Omnivarus saved on different days, and the change from the first saved count to the latest. A count is saved when we read commits on one of the builder's repos, so readings are uneven. The panel shows only with at least 3 readings spanning 7 days or more. Display only: no database, score, label, flag or Call changes.": "ビルダープロフィールに「フォロワー数の推移」パネルを追加しました。Omnivarus がさまざまな日に保存した GitHub のフォロワー数と、最初の記録から最新までの変化を表示します。ビルダーのリポジトリのコミットを読んだときに保存されるため、記録の間隔は不規則です。7日以上にわたる3件以上の記録がある場合のみ表示します。表示のみ：データベース、スコア、ラベル、フラグ、Call の変更はありません。"
 }

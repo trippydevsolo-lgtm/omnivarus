@@ -4203,5 +4203,13 @@
   "1 older move not listed.": "오래된 움직임 1개는 표시하지 않았습니다.",
   "{n} older moves not listed.": "오래된 움직임 {n}개는 표시하지 않았습니다.",
   "Builder profiles show recent moves": "빌더 프로필에 최근 움직임 표시",
-  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "빌더 프로필에 최근 움직임 패널이 생겼습니다. Omnivarus가 빌더가 새 저장소를 시작하거나 기존 저장소에 첫 커밋을 하는 것을 볼 때마다, 처음 본 날짜와 함께 보여 줍니다. 움직임은 팔로워 1,000명 이상인 빌더에게만 기록되며, 매시간 몇몇 저장소의 커밋만 읽기 때문에 날짜가 실제보다 며칠 늦을 수 있습니다. 표시 전용: 데이터베이스, 점수, 라벨, 플래그, Call 변경 없음."
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "빌더 프로필에 최근 움직임 패널이 생겼습니다. Omnivarus가 빌더가 새 저장소를 시작하거나 기존 저장소에 첫 커밋을 하는 것을 볼 때마다, 처음 본 날짜와 함께 보여 줍니다. 움직임은 팔로워 1,000명 이상인 빌더에게만 기록되며, 매시간 몇몇 저장소의 커밋만 읽기 때문에 날짜가 실제보다 며칠 늦을 수 있습니다. 표시 전용: 데이터베이스, 점수, 라벨, 플래그, Call 변경 없음.",
+  "Followers over time": "시간에 따른 팔로워",
+  "GitHub follower counts Omnivarus saved on different days. A count is saved when we read commits on one of this builder's repos, so readings are uneven and some days have none. Followers can also drop, for example when accounts are deleted.": "Omnivarus가 여러 날에 저장한 GitHub 팔로워 수입니다. 이 빌더의 저장소 커밋을 읽을 때 저장되므로 기록 간격이 고르지 않고 기록이 없는 날도 있습니다. 계정 삭제 등으로 팔로워가 줄어들 수도 있습니다.",
+  "From {a} on {first} to {b} on {latest}, over {d} days.": "{first} {a}명에서 {latest} {b}명으로, {d}일 동안.",
+  "First reading": "첫 기록",
+  "1 older reading not listed.": "오래된 기록 1개는 표시하지 않았습니다.",
+  "{n} older readings not listed.": "오래된 기록 {n}개는 표시하지 않았습니다.",
+  "Builder profiles show followers over time": "빌더 프로필에 시간에 따른 팔로워 표시",
+  "Builder profiles now have a Followers over time panel: the GitHub follower counts Omnivarus saved on different days, and the change from the first saved count to the latest. A count is saved when we read commits on one of the builder's repos, so readings are uneven. The panel shows only with at least 3 readings spanning 7 days or more. Display only: no database, score, label, flag or Call changes.": "빌더 프로필에 시간에 따른 팔로워 패널이 생겼습니다. Omnivarus가 여러 날에 저장한 GitHub 팔로워 수와 첫 기록부터 최신 기록까지의 변화를 보여 줍니다. 빌더의 저장소 커밋을 읽을 때 저장되므로 기록 간격이 고르지 않습니다. 7일 이상에 걸친 기록이 3개 이상일 때만 표시됩니다. 표시 전용: 데이터베이스, 점수, 라벨, 플래그, Call 변경 없음."
 }

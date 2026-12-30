@@ -11,6 +11,7 @@ import { BuilderCalls } from "@/components/builder-calls";
 import { BuilderGrowth } from "@/components/builder-growth";
 import { ConcentrationTile, SectorFootprint } from "@/components/builder-portfolio";
 import { BuilderRepoList, isNewRepo } from "@/components/builder-repos";
+import { BuilderFollowers } from "@/components/builder-followers";
 import { BuilderMoves } from "@/components/builder-moves";
 import { BuilderUpkeep } from "@/components/builder-upkeep";
 import { FollowButton } from "@/components/follow-button";
@@ -218,6 +219,7 @@ function AuthorPage() {
             <SectorFootprint repos={author.repos} />
             <BuilderUpkeep upkeep={author.upkeep} />
             <BuilderMoves moves={author.moves} />
+            <BuilderFollowers history={author.followerHistory} />
           </div>
 
           <div className="mt-12 xl:col-start-1 xl:row-span-2 xl:row-start-1">
