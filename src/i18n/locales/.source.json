@@ -3957,7 +3957,14 @@
   "Results show growth since the grade reading": "d97cca9266",
   "Each graded Call on Results now shows how much its stars have grown since the reading its latest grade used: the 7-day reading, or the 30-day reading once that grade is in. It sits under Since the grade, which still compares today's stars with the same target. Display only: no grade, label, score or Call changes.": "413836fa15",
   "Calls above target pulse at the tip": "209f2ce60f",
-  "When a Call passes its target before grade day, its progress bar stays green and now pulses slowly at the tip, and its tag reads Above target · not graded yet with a small blinking dot. It is still progress, not a hit: only the grade-day reading counts. The pulse and dot stand still if you ask your device for less motion. Display only: no grade, score, label or Call changes.": "459efd091a"
+  "When a Call passes its target before grade day, its progress bar stays green and now pulses slowly at the tip, and its tag reads Above target · not graded yet with a small blinking dot. It is still progress, not a hit: only the grade-day reading counts. The pulse and dot stand still if you ask your device for less motion. Display only: no grade, score, label or Call changes.": "459efd091a",
+  "All · {n}": "f945566756",
+  "New in the last 90 days · {n}": "d5d220bb03",
+  "Created on GitHub {date}": "c618f59c52",
+  "New repo": "433a5742b8",
+  "Only repositories Omnivarus tracks are listed, not the builder's full GitHub profile. New repo means created on GitHub in the last 90 days.": "53d71b6595",
+  "Builder profiles list each repo once": "9346a17fc2",
+  "A builder's repos created in the last 90 days used to show twice: under Recent launches and again under Repositories on the radar. Now there is one list, where those repos carry a New repo tag, and a filter shows only them when the builder also has older repos. Display only: no database, score, label, flag or Call changes.": "8151d6d538"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -7937,7 +7944,14 @@
   "Results show growth since the grade reading": "d97cca9266",
   "Each graded Call on Results now shows how much its stars have grown since the reading its latest grade used: the 7-day reading, or the 30-day reading once that grade is in. It sits under Since the grade, which still compares today's stars with the same target. Display only: no grade, label, score or Call changes.": "413836fa15",
   "Calls above target pulse at the tip": "209f2ce60f",
-  "When a Call passes its target before grade day, its progress bar stays green and now pulses slowly at the tip, and its tag reads Above target · not graded yet with a small blinking dot. It is still progress, not a hit: only the grade-day reading counts. The pulse and dot stand still if you ask your device for less motion. Display only: no grade, score, label or Call changes.": "459efd091a"
+  "When a Call passes its target before grade day, its progress bar stays green and now pulses slowly at the tip, and its tag reads Above target · not graded yet with a small blinking dot. It is still progress, not a hit: only the grade-day reading counts. The pulse and dot stand still if you ask your device for less motion. Display only: no grade, score, label or Call changes.": "459efd091a",
+  "All · {n}": "f945566756",
+  "New in the last 90 days · {n}": "d5d220bb03",
+  "Created on GitHub {date}": "c618f59c52",
+  "New repo": "433a5742b8",
+  "Only repositories Omnivarus tracks are listed, not the builder's full GitHub profile. New repo means created on GitHub in the last 90 days.": "53d71b6595",
+  "Builder profiles list each repo once": "9346a17fc2",
+  "A builder's repos created in the last 90 days used to show twice: under Recent launches and again under Repositories on the radar. Now there is one list, where those repos carry a New repo tag, and a filter shows only them when the builder also has older repos. Display only: no database, score, label, flag or Call changes.": "8151d6d538"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -11917,7 +11931,14 @@
   "Results show growth since the grade reading": "d97cca9266",
   "Each graded Call on Results now shows how much its stars have grown since the reading its latest grade used: the 7-day reading, or the 30-day reading once that grade is in. It sits under Since the grade, which still compares today's stars with the same target. Display only: no grade, label, score or Call changes.": "413836fa15",
   "Calls above target pulse at the tip": "209f2ce60f",
-  "When a Call passes its target before grade day, its progress bar stays green and now pulses slowly at the tip, and its tag reads Above target · not graded yet with a small blinking dot. It is still progress, not a hit: only the grade-day reading counts. The pulse and dot stand still if you ask your device for less motion. Display only: no grade, score, label or Call changes.": "459efd091a"
+  "When a Call passes its target before grade day, its progress bar stays green and now pulses slowly at the tip, and its tag reads Above target · not graded yet with a small blinking dot. It is still progress, not a hit: only the grade-day reading counts. The pulse and dot stand still if you ask your device for less motion. Display only: no grade, score, label or Call changes.": "459efd091a",
+  "All · {n}": "f945566756",
+  "New in the last 90 days · {n}": "d5d220bb03",
+  "Created on GitHub {date}": "c618f59c52",
+  "New repo": "433a5742b8",
+  "Only repositories Omnivarus tracks are listed, not the builder's full GitHub profile. New repo means created on GitHub in the last 90 days.": "53d71b6595",
+  "Builder profiles list each repo once": "9346a17fc2",
+  "A builder's repos created in the last 90 days used to show twice: under Recent launches and again under Repositories on the radar. Now there is one list, where those repos carry a New repo tag, and a filter shows only them when the builder also has older repos. Display only: no database, score, label, flag or Call changes.": "8151d6d538"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -15897,7 +15918,14 @@
   "Results show growth since the grade reading": "d97cca9266",
   "Each graded Call on Results now shows how much its stars have grown since the reading its latest grade used: the 7-day reading, or the 30-day reading once that grade is in. It sits under Since the grade, which still compares today's stars with the same target. Display only: no grade, label, score or Call changes.": "413836fa15",
   "Calls above target pulse at the tip": "209f2ce60f",
-  "When a Call passes its target before grade day, its progress bar stays green and now pulses slowly at the tip, and its tag reads Above target · not graded yet with a small blinking dot. It is still progress, not a hit: only the grade-day reading counts. The pulse and dot stand still if you ask your device for less motion. Display only: no grade, score, label or Call changes.": "459efd091a"
+  "When a Call passes its target before grade day, its progress bar stays green and now pulses slowly at the tip, and its tag reads Above target · not graded yet with a small blinking dot. It is still progress, not a hit: only the grade-day reading counts. The pulse and dot stand still if you ask your device for less motion. Display only: no grade, score, label or Call changes.": "459efd091a",
+  "All · {n}": "f945566756",
+  "New in the last 90 days · {n}": "d5d220bb03",
+  "Created on GitHub {date}": "c618f59c52",
+  "New repo": "433a5742b8",
+  "Only repositories Omnivarus tracks are listed, not the builder's full GitHub profile. New repo means created on GitHub in the last 90 days.": "53d71b6595",
+  "Builder profiles list each repo once": "9346a17fc2",
+  "A builder's repos created in the last 90 days used to show twice: under Recent launches and again under Repositories on the radar. Now there is one list, where those repos carry a New repo tag, and a filter shows only them when the builder also has older repos. Display only: no database, score, label, flag or Call changes.": "8151d6d538"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -19877,7 +19905,14 @@
   "Results show growth since the grade reading": "d97cca9266",
   "Each graded Call on Results now shows how much its stars have grown since the reading its latest grade used: the 7-day reading, or the 30-day reading once that grade is in. It sits under Since the grade, which still compares today's stars with the same target. Display only: no grade, label, score or Call changes.": "413836fa15",
   "Calls above target pulse at the tip": "209f2ce60f",
-  "When a Call passes its target before grade day, its progress bar stays green and now pulses slowly at the tip, and its tag reads Above target · not graded yet with a small blinking dot. It is still progress, not a hit: only the grade-day reading counts. The pulse and dot stand still if you ask your device for less motion. Display only: no grade, score, label or Call changes.": "459efd091a"
+  "When a Call passes its target before grade day, its progress bar stays green and now pulses slowly at the tip, and its tag reads Above target · not graded yet with a small blinking dot. It is still progress, not a hit: only the grade-day reading counts. The pulse and dot stand still if you ask your device for less motion. Display only: no grade, score, label or Call changes.": "459efd091a",
+  "All · {n}": "f945566756",
+  "New in the last 90 days · {n}": "d5d220bb03",
+  "Created on GitHub {date}": "c618f59c52",
+  "New repo": "433a5742b8",
+  "Only repositories Omnivarus tracks are listed, not the builder's full GitHub profile. New repo means created on GitHub in the last 90 days.": "53d71b6595",
+  "Builder profiles list each repo once": "9346a17fc2",
+  "A builder's repos created in the last 90 days used to show twice: under Recent launches and again under Repositories on the radar. Now there is one list, where those repos carry a New repo tag, and a filter shows only them when the builder also has older repos. Display only: no database, score, label, flag or Call changes.": "8151d6d538"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -23860,7 +23895,14 @@
   "Results show growth since the grade reading": "d97cca9266",
   "Each graded Call on Results now shows how much its stars have grown since the reading its latest grade used: the 7-day reading, or the 30-day reading once that grade is in. It sits under Since the grade, which still compares today's stars with the same target. Display only: no grade, label, score or Call changes.": "413836fa15",
   "Calls above target pulse at the tip": "209f2ce60f",
-  "When a Call passes its target before grade day, its progress bar stays green and now pulses slowly at the tip, and its tag reads Above target · not graded yet with a small blinking dot. It is still progress, not a hit: only the grade-day reading counts. The pulse and dot stand still if you ask your device for less motion. Display only: no grade, score, label or Call changes.": "459efd091a"
+  "When a Call passes its target before grade day, its progress bar stays green and now pulses slowly at the tip, and its tag reads Above target · not graded yet with a small blinking dot. It is still progress, not a hit: only the grade-day reading counts. The pulse and dot stand still if you ask your device for less motion. Display only: no grade, score, label or Call changes.": "459efd091a",
+  "All · {n}": "f945566756",
+  "New in the last 90 days · {n}": "d5d220bb03",
+  "Created on GitHub {date}": "c618f59c52",
+  "New repo": "433a5742b8",
+  "Only repositories Omnivarus tracks are listed, not the builder's full GitHub profile. New repo means created on GitHub in the last 90 days.": "53d71b6595",
+  "Builder profiles list each repo once": "9346a17fc2",
+  "A builder's repos created in the last 90 days used to show twice: under Recent launches and again under Repositories on the radar. Now there is one list, where those repos carry a New repo tag, and a filter shows only them when the builder also has older repos. Display only: no database, score, label, flag or Call changes.": "8151d6d538"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -27820,7 +27862,14 @@
   "Results show growth since the grade reading": "d97cca9266",
   "Each graded Call on Results now shows how much its stars have grown since the reading its latest grade used: the 7-day reading, or the 30-day reading once that grade is in. It sits under Since the grade, which still compares today's stars with the same target. Display only: no grade, label, score or Call changes.": "413836fa15",
   "Calls above target pulse at the tip": "209f2ce60f",
-  "When a Call passes its target before grade day, its progress bar stays green and now pulses slowly at the tip, and its tag reads Above target · not graded yet with a small blinking dot. It is still progress, not a hit: only the grade-day reading counts. The pulse and dot stand still if you ask your device for less motion. Display only: no grade, score, label or Call changes.": "459efd091a"
+  "When a Call passes its target before grade day, its progress bar stays green and now pulses slowly at the tip, and its tag reads Above target · not graded yet with a small blinking dot. It is still progress, not a hit: only the grade-day reading counts. The pulse and dot stand still if you ask your device for less motion. Display only: no grade, score, label or Call changes.": "459efd091a",
+  "All · {n}": "f945566756",
+  "New in the last 90 days · {n}": "d5d220bb03",
+  "Created on GitHub {date}": "c618f59c52",
+  "New repo": "433a5742b8",
+  "Only repositories Omnivarus tracks are listed, not the builder's full GitHub profile. New repo means created on GitHub in the last 90 days.": "53d71b6595",
+  "Builder profiles list each repo once": "9346a17fc2",
+  "A builder's repos created in the last 90 days used to show twice: under Recent launches and again under Repositories on the radar. Now there is one list, where those repos carry a New repo tag, and a filter shows only them when the builder also has older repos. Display only: no database, score, label, flag or Call changes.": "8151d6d538"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -31780,7 +31829,14 @@
   "Results show growth since the grade reading": "d97cca9266",
   "Each graded Call on Results now shows how much its stars have grown since the reading its latest grade used: the 7-day reading, or the 30-day reading once that grade is in. It sits under Since the grade, which still compares today's stars with the same target. Display only: no grade, label, score or Call changes.": "413836fa15",
   "Calls above target pulse at the tip": "209f2ce60f",
-  "When a Call passes its target before grade day, its progress bar stays green and now pulses slowly at the tip, and its tag reads Above target · not graded yet with a small blinking dot. It is still progress, not a hit: only the grade-day reading counts. The pulse and dot stand still if you ask your device for less motion. Display only: no grade, score, label or Call changes.": "459efd091a"
+  "When a Call passes its target before grade day, its progress bar stays green and now pulses slowly at the tip, and its tag reads Above target · not graded yet with a small blinking dot. It is still progress, not a hit: only the grade-day reading counts. The pulse and dot stand still if you ask your device for less motion. Display only: no grade, score, label or Call changes.": "459efd091a",
+  "All · {n}": "f945566756",
+  "New in the last 90 days · {n}": "d5d220bb03",
+  "Created on GitHub {date}": "c618f59c52",
+  "New repo": "433a5742b8",
+  "Only repositories Omnivarus tracks are listed, not the builder's full GitHub profile. New repo means created on GitHub in the last 90 days.": "53d71b6595",
+  "Builder profiles list each repo once": "9346a17fc2",
+  "A builder's repos created in the last 90 days used to show twice: under Recent launches and again under Repositories on the radar. Now there is one list, where those repos carry a New repo tag, and a filter shows only them when the builder also has older repos. Display only: no database, score, label, flag or Call changes.": "8151d6d538"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -35740,7 +35796,14 @@
   "Results show growth since the grade reading": "d97cca9266",
   "Each graded Call on Results now shows how much its stars have grown since the reading its latest grade used: the 7-day reading, or the 30-day reading once that grade is in. It sits under Since the grade, which still compares today's stars with the same target. Display only: no grade, label, score or Call changes.": "413836fa15",
   "Calls above target pulse at the tip": "209f2ce60f",
-  "When a Call passes its target before grade day, its progress bar stays green and now pulses slowly at the tip, and its tag reads Above target · not graded yet with a small blinking dot. It is still progress, not a hit: only the grade-day reading counts. The pulse and dot stand still if you ask your device for less motion. Display only: no grade, score, label or Call changes.": "459efd091a"
+  "When a Call passes its target before grade day, its progress bar stays green and now pulses slowly at the tip, and its tag reads Above target · not graded yet with a small blinking dot. It is still progress, not a hit: only the grade-day reading counts. The pulse and dot stand still if you ask your device for less motion. Display only: no grade, score, label or Call changes.": "459efd091a",
+  "All · {n}": "f945566756",
+  "New in the last 90 days · {n}": "d5d220bb03",
+  "Created on GitHub {date}": "c618f59c52",
+  "New repo": "433a5742b8",
+  "Only repositories Omnivarus tracks are listed, not the builder's full GitHub profile. New repo means created on GitHub in the last 90 days.": "53d71b6595",
+  "Builder profiles list each repo once": "9346a17fc2",
+  "A builder's repos created in the last 90 days used to show twice: under Recent launches and again under Repositories on the radar. Now there is one list, where those repos carry a New repo tag, and a filter shows only them when the builder also has older repos. Display only: no database, score, label, flag or Call changes.": "8151d6d538"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -39723,7 +39786,14 @@
   "Results show growth since the grade reading": "d97cca9266",
   "Each graded Call on Results now shows how much its stars have grown since the reading its latest grade used: the 7-day reading, or the 30-day reading once that grade is in. It sits under Since the grade, which still compares today's stars with the same target. Display only: no grade, label, score or Call changes.": "413836fa15",
   "Calls above target pulse at the tip": "209f2ce60f",
-  "When a Call passes its target before grade day, its progress bar stays green and now pulses slowly at the tip, and its tag reads Above target · not graded yet with a small blinking dot. It is still progress, not a hit: only the grade-day reading counts. The pulse and dot stand still if you ask your device for less motion. Display only: no grade, score, label or Call changes.": "459efd091a"
+  "When a Call passes its target before grade day, its progress bar stays green and now pulses slowly at the tip, and its tag reads Above target · not graded yet with a small blinking dot. It is still progress, not a hit: only the grade-day reading counts. The pulse and dot stand still if you ask your device for less motion. Display only: no grade, score, label or Call changes.": "459efd091a",
+  "All · {n}": "f945566756",
+  "New in the last 90 days · {n}": "d5d220bb03",
+  "Created on GitHub {date}": "c618f59c52",
+  "New repo": "433a5742b8",
+  "Only repositories Omnivarus tracks are listed, not the builder's full GitHub profile. New repo means created on GitHub in the last 90 days.": "53d71b6595",
+  "Builder profiles list each repo once": "9346a17fc2",
+  "A builder's repos created in the last 90 days used to show twice: under Recent launches and again under Repositories on the radar. Now there is one list, where those repos carry a New repo tag, and a filter shows only them when the builder also has older repos. Display only: no database, score, label, flag or Call changes.": "8151d6d538"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -43704,6 +43774,13 @@
   "Results show growth since the grade reading": "d97cca9266",
   "Each graded Call on Results now shows how much its stars have grown since the reading its latest grade used: the 7-day reading, or the 30-day reading once that grade is in. It sits under Since the grade, which still compares today's stars with the same target. Display only: no grade, label, score or Call changes.": "413836fa15",
   "Calls above target pulse at the tip": "209f2ce60f",
-  "When a Call passes its target before grade day, its progress bar stays green and now pulses slowly at the tip, and its tag reads Above target · not graded yet with a small blinking dot. It is still progress, not a hit: only the grade-day reading counts. The pulse and dot stand still if you ask your device for less motion. Display only: no grade, score, label or Call changes.": "459efd091a"
+  "When a Call passes its target before grade day, its progress bar stays green and now pulses slowly at the tip, and its tag reads Above target · not graded yet with a small blinking dot. It is still progress, not a hit: only the grade-day reading counts. The pulse and dot stand still if you ask your device for less motion. Display only: no grade, score, label or Call changes.": "459efd091a",
+  "All · {n}": "f945566756",
+  "New in the last 90 days · {n}": "d5d220bb03",
+  "Created on GitHub {date}": "c618f59c52",
+  "New repo": "433a5742b8",
+  "Only repositories Omnivarus tracks are listed, not the builder's full GitHub profile. New repo means created on GitHub in the last 90 days.": "53d71b6595",
+  "Builder profiles list each repo once": "9346a17fc2",
+  "A builder's repos created in the last 90 days used to show twice: under Recent launches and again under Repositories on the radar. Now there is one list, where those repos carry a New repo tag, and a filter shows only them when the builder also has older repos. Display only: no database, score, label, flag or Call changes.": "8151d6d538"
  }
 }

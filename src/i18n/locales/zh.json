@@ -4140,5 +4140,12 @@
   "Results show growth since the grade reading": "结果显示自评分读数以来的增长",
   "Each graded Call on Results now shows how much its stars have grown since the reading its latest grade used: the 7-day reading, or the 30-day reading once that grade is in. It sits under Since the grade, which still compares today's stars with the same target. Display only: no grade, label, score or Call changes.": "结果页中每个已评分的 Call 现在会显示：自其最新评分所用的读数以来，星标增长了多少。基准是第 7 天读数，30 天评分出来后改为第 30 天读数。它显示在“自评分以来”下方，后者仍将今天的星标与同一目标比较。仅为显示：评分、标签、分数和 Call 都不会改变。",
   "Calls above target pulse at the tip": "高于目标的 Call 进度条末端会脉动",
-  "When a Call passes its target before grade day, its progress bar stays green and now pulses slowly at the tip, and its tag reads Above target · not graded yet with a small blinking dot. It is still progress, not a hit: only the grade-day reading counts. The pulse and dot stand still if you ask your device for less motion. Display only: no grade, score, label or Call changes.": "当一个 Call 在评定日前超过目标时，它的进度条仍为绿色，现在末端会缓慢脉动，标签显示为 高于目标 · 尚未评定，并带一个小闪点。这仍只是进展，不算命中：只有评定日的读数才算数。如果你在设备上选择减少动态效果，脉动和闪点会保持静止。仅显示变化：评定、分数、标签和 Call 均不变。"
+  "When a Call passes its target before grade day, its progress bar stays green and now pulses slowly at the tip, and its tag reads Above target · not graded yet with a small blinking dot. It is still progress, not a hit: only the grade-day reading counts. The pulse and dot stand still if you ask your device for less motion. Display only: no grade, score, label or Call changes.": "当一个 Call 在评定日前超过目标时，它的进度条仍为绿色，现在末端会缓慢脉动，标签显示为 高于目标 · 尚未评定，并带一个小闪点。这仍只是进展，不算命中：只有评定日的读数才算数。如果你在设备上选择减少动态效果，脉动和闪点会保持静止。仅显示变化：评定、分数、标签和 Call 均不变。",
+  "All · {n}": "全部 · {n}",
+  "New in the last 90 days · {n}": "最近 90 天新建 · {n}",
+  "Created on GitHub {date}": "于 {date} 在 GitHub 创建",
+  "New repo": "新仓库",
+  "Only repositories Omnivarus tracks are listed, not the builder's full GitHub profile. New repo means created on GitHub in the last 90 days.": "这里只列出 Omnivarus 跟踪的仓库，而不是该构建者完整的 GitHub 主页。新仓库指最近 90 天内在 GitHub 上创建的仓库。",
+  "Builder profiles list each repo once": "构建者主页中每个仓库只列一次",
+  "A builder's repos created in the last 90 days used to show twice: under Recent launches and again under Repositories on the radar. Now there is one list, where those repos carry a New repo tag, and a filter shows only them when the builder also has older repos. Display only: no database, score, label, flag or Call changes.": "构建者最近 90 天内创建的仓库过去会显示两次：在“最近发布”下和“雷达上的仓库”下。现在只有一个列表，这些仓库带有“新仓库”标签；当构建者也有较早的仓库时，可用筛选只看它们。仅显示调整：数据库、分数、标签、标记和 Call 均不变。"
 }
