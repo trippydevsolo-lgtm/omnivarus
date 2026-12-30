@@ -379,6 +379,13 @@
       "when": 1798648913348,
       "tag": "0053_record_early_signal_daily",
       "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1798649155508,
+      "tag": "0054_note_early_daily_server_only",
+      "breakpoints": true
     }
   ]
 }

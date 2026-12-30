@@ -116,6 +116,52 @@ export type Database = {
         }
         Relationships: []
       }
+      early_daily: {
+        Row: {
+          conf: number | null
+          day: string
+          days: number | null
+          flagged: boolean
+          parts: Json | null
+          prev: number | null
+          recorded_at: string
+          repo_id: number
+          score: number | null
+          scored_at: string | null
+          sector: string | null
+          stars: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          conf?: number | null
+          day: string
+          days?: number | null
+          flagged?: boolean
+          parts?: Json | null
+          prev?: number | null
+          recorded_at?: string
+          repo_id: number
+          score?: number | null
+          scored_at?: string | null
+          sector?: string | null
+          stars?: number | null
+        }
+        Update: {
+          conf?: number | null
+          day?: string
+          days?: number | null
+          flagged?: boolean
+          parts?: Json | null
+          prev?: number | null
+          recorded_at?: string
+          repo_id?: number
+          score?: number | null
+          scored_at?: string | null
+          sector?: string | null
+          stars?: number | null
+        }
+        Relationships: []
+      }
       early_history: {
         Row: {
           day: string

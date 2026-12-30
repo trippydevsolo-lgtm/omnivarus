@@ -1,0 +1,1 @@
+comment on table public.early_daily is 'Daily Early Signal history for backtests. Server-only, write-only: no score, label, flag or Call reads it.';
