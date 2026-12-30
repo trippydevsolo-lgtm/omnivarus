@@ -460,7 +460,6 @@
   "Signed-in Omnivarus members following this builder. Totals only.": "f159b9fc9c",
   "GitHub followers": "4a8fadd478",
   "Read from GitHub. Not counted in Followers trending.": "ddd250cbb5",
-  "Not read from GitHub yet.": "a71374f937",
   "How follower counts work / why the two numbers differ": "339de27e75",
   "Recent launches": "2c12769e1d",
   "Repositories created in the last 90 days.": "7c9b98fbcf",
@@ -3993,7 +3992,12 @@
   "{day}, stars gained: {n}": "4a7026f44e",
   "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "212f8f1af4",
   "Builder profiles show stars gained per day": "7287f5bff6",
-  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60"
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60",
+  "1 commit": "2e1d9152e7",
+  "{count} commits": "bff3946de4",
+  "Not read yet. Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "205682a192",
+  "Builder pages: commit counts in your language, and why some follower counts are missing": "aa882cce1c",
+  "The Also commits to list on a builder's page now writes its commit counts in the page language. When a builder shows no GitHub follower count, the page now says why: Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "e95894c2f8"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -4456,7 +4460,6 @@
   "Signed-in Omnivarus members following this builder. Totals only.": "f159b9fc9c",
   "GitHub followers": "4a8fadd478",
   "Read from GitHub. Not counted in Followers trending.": "ddd250cbb5",
-  "Not read from GitHub yet.": "a71374f937",
   "How follower counts work / why the two numbers differ": "339de27e75",
   "Recent launches": "2c12769e1d",
   "Repositories created in the last 90 days.": "7c9b98fbcf",
@@ -8009,7 +8012,12 @@
   "{day}, stars gained: {n}": "4a7026f44e",
   "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "212f8f1af4",
   "Builder profiles show stars gained per day": "7287f5bff6",
-  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60"
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60",
+  "1 commit": "2e1d9152e7",
+  "{count} commits": "bff3946de4",
+  "Not read yet. Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "205682a192",
+  "Builder pages: commit counts in your language, and why some follower counts are missing": "aa882cce1c",
+  "The Also commits to list on a builder's page now writes its commit counts in the page language. When a builder shows no GitHub follower count, the page now says why: Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "e95894c2f8"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -8472,7 +8480,6 @@
   "Signed-in Omnivarus members following this builder. Totals only.": "f159b9fc9c",
   "GitHub followers": "4a8fadd478",
   "Read from GitHub. Not counted in Followers trending.": "ddd250cbb5",
-  "Not read from GitHub yet.": "a71374f937",
   "How follower counts work / why the two numbers differ": "339de27e75",
   "Recent launches": "2c12769e1d",
   "Repositories created in the last 90 days.": "7c9b98fbcf",
@@ -12025,7 +12032,12 @@
   "{day}, stars gained: {n}": "4a7026f44e",
   "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "212f8f1af4",
   "Builder profiles show stars gained per day": "7287f5bff6",
-  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60"
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60",
+  "1 commit": "2e1d9152e7",
+  "{count} commits": "bff3946de4",
+  "Not read yet. Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "205682a192",
+  "Builder pages: commit counts in your language, and why some follower counts are missing": "aa882cce1c",
+  "The Also commits to list on a builder's page now writes its commit counts in the page language. When a builder shows no GitHub follower count, the page now says why: Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "e95894c2f8"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -12488,7 +12500,6 @@
   "Signed-in Omnivarus members following this builder. Totals only.": "f159b9fc9c",
   "GitHub followers": "4a8fadd478",
   "Read from GitHub. Not counted in Followers trending.": "ddd250cbb5",
-  "Not read from GitHub yet.": "a71374f937",
   "How follower counts work / why the two numbers differ": "339de27e75",
   "Recent launches": "2c12769e1d",
   "Repositories created in the last 90 days.": "7c9b98fbcf",
@@ -16041,7 +16052,12 @@
   "{day}, stars gained: {n}": "4a7026f44e",
   "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "212f8f1af4",
   "Builder profiles show stars gained per day": "7287f5bff6",
-  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60"
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60",
+  "1 commit": "2e1d9152e7",
+  "{count} commits": "bff3946de4",
+  "Not read yet. Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "205682a192",
+  "Builder pages: commit counts in your language, and why some follower counts are missing": "aa882cce1c",
+  "The Also commits to list on a builder's page now writes its commit counts in the page language. When a builder shows no GitHub follower count, the page now says why: Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "e95894c2f8"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -16504,7 +16520,6 @@
   "Signed-in Omnivarus members following this builder. Totals only.": "f159b9fc9c",
   "GitHub followers": "4a8fadd478",
   "Read from GitHub. Not counted in Followers trending.": "ddd250cbb5",
-  "Not read from GitHub yet.": "a71374f937",
   "How follower counts work / why the two numbers differ": "339de27e75",
   "Recent launches": "2c12769e1d",
   "Repositories created in the last 90 days.": "7c9b98fbcf",
@@ -20057,7 +20072,12 @@
   "{day}, stars gained: {n}": "4a7026f44e",
   "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "212f8f1af4",
   "Builder profiles show stars gained per day": "7287f5bff6",
-  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60"
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60",
+  "1 commit": "2e1d9152e7",
+  "{count} commits": "bff3946de4",
+  "Not read yet. Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "205682a192",
+  "Builder pages: commit counts in your language, and why some follower counts are missing": "aa882cce1c",
+  "The Also commits to list on a builder's page now writes its commit counts in the page language. When a builder shows no GitHub follower count, the page now says why: Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "e95894c2f8"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -20520,7 +20540,6 @@
   "Signed-in Omnivarus members following this builder. Totals only.": "f159b9fc9c",
   "GitHub followers": "4a8fadd478",
   "Read from GitHub. Not counted in Followers trending.": "ddd250cbb5",
-  "Not read from GitHub yet.": "a71374f937",
   "How follower counts work / why the two numbers differ": "339de27e75",
   "Recent launches": "2c12769e1d",
   "Repositories created in the last 90 days.": "7c9b98fbcf",
@@ -24076,7 +24095,12 @@
   "{day}, stars gained: {n}": "4a7026f44e",
   "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "212f8f1af4",
   "Builder profiles show stars gained per day": "7287f5bff6",
-  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60"
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60",
+  "1 commit": "2e1d9152e7",
+  "{count} commits": "bff3946de4",
+  "Not read yet. Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "205682a192",
+  "Builder pages: commit counts in your language, and why some follower counts are missing": "aa882cce1c",
+  "The Also commits to list on a builder's page now writes its commit counts in the page language. When a builder shows no GitHub follower count, the page now says why: Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "e95894c2f8"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -24537,7 +24561,6 @@
   "Signed-in Omnivarus members following this builder. Totals only.": "f159b9fc9c",
   "GitHub followers": "4a8fadd478",
   "Read from GitHub. Not counted in Followers trending.": "ddd250cbb5",
-  "Not read from GitHub yet.": "a71374f937",
   "How follower counts work / why the two numbers differ": "339de27e75",
   "Recent launches": "2c12769e1d",
   "Repositories created in the last 90 days.": "7c9b98fbcf",
@@ -28072,7 +28095,12 @@
   "{day}, stars gained: {n}": "4a7026f44e",
   "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "212f8f1af4",
   "Builder profiles show stars gained per day": "7287f5bff6",
-  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60"
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60",
+  "1 commit": "2e1d9152e7",
+  "{count} commits": "bff3946de4",
+  "Not read yet. Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "205682a192",
+  "Builder pages: commit counts in your language, and why some follower counts are missing": "aa882cce1c",
+  "The Also commits to list on a builder's page now writes its commit counts in the page language. When a builder shows no GitHub follower count, the page now says why: Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "e95894c2f8"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -28535,7 +28563,6 @@
   "Signed-in Omnivarus members following this builder. Totals only.": "f159b9fc9c",
   "GitHub followers": "4a8fadd478",
   "Read from GitHub. Not counted in Followers trending.": "ddd250cbb5",
-  "Not read from GitHub yet.": "a71374f937",
   "How follower counts work / why the two numbers differ": "339de27e75",
   "Recent launches": "2c12769e1d",
   "Repositories created in the last 90 days.": "7c9b98fbcf",
@@ -32068,7 +32095,12 @@
   "{day}, stars gained: {n}": "4a7026f44e",
   "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "212f8f1af4",
   "Builder profiles show stars gained per day": "7287f5bff6",
-  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60"
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60",
+  "1 commit": "2e1d9152e7",
+  "{count} commits": "bff3946de4",
+  "Not read yet. Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "205682a192",
+  "Builder pages: commit counts in your language, and why some follower counts are missing": "aa882cce1c",
+  "The Also commits to list on a builder's page now writes its commit counts in the page language. When a builder shows no GitHub follower count, the page now says why: Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "e95894c2f8"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -32529,7 +32561,6 @@
   "Signed-in Omnivarus members following this builder. Totals only.": "f159b9fc9c",
   "GitHub followers": "4a8fadd478",
   "Read from GitHub. Not counted in Followers trending.": "ddd250cbb5",
-  "Not read from GitHub yet.": "a71374f937",
   "How follower counts work / why the two numbers differ": "339de27e75",
   "Recent launches": "2c12769e1d",
   "Repositories created in the last 90 days.": "7c9b98fbcf",
@@ -36064,7 +36095,12 @@
   "{day}, stars gained: {n}": "4a7026f44e",
   "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "212f8f1af4",
   "Builder profiles show stars gained per day": "7287f5bff6",
-  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60"
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60",
+  "1 commit": "2e1d9152e7",
+  "{count} commits": "bff3946de4",
+  "Not read yet. Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "205682a192",
+  "Builder pages: commit counts in your language, and why some follower counts are missing": "aa882cce1c",
+  "The Also commits to list on a builder's page now writes its commit counts in the page language. When a builder shows no GitHub follower count, the page now says why: Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "e95894c2f8"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -36527,7 +36563,6 @@
   "Signed-in Omnivarus members following this builder. Totals only.": "f159b9fc9c",
   "GitHub followers": "4a8fadd478",
   "Read from GitHub. Not counted in Followers trending.": "ddd250cbb5",
-  "Not read from GitHub yet.": "a71374f937",
   "How follower counts work / why the two numbers differ": "339de27e75",
   "Recent launches": "2c12769e1d",
   "Repositories created in the last 90 days.": "7c9b98fbcf",
@@ -40083,7 +40118,12 @@
   "{day}, stars gained: {n}": "4a7026f44e",
   "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "212f8f1af4",
   "Builder profiles show stars gained per day": "7287f5bff6",
-  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60"
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60",
+  "1 commit": "2e1d9152e7",
+  "{count} commits": "bff3946de4",
+  "Not read yet. Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "205682a192",
+  "Builder pages: commit counts in your language, and why some follower counts are missing": "aa882cce1c",
+  "The Also commits to list on a builder's page now writes its commit counts in the page language. When a builder shows no GitHub follower count, the page now says why: Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "e95894c2f8"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -40546,7 +40586,6 @@
   "Signed-in Omnivarus members following this builder. Totals only.": "f159b9fc9c",
   "GitHub followers": "4a8fadd478",
   "Read from GitHub. Not counted in Followers trending.": "ddd250cbb5",
-  "Not read from GitHub yet.": "a71374f937",
   "How follower counts work / why the two numbers differ": "339de27e75",
   "Recent launches": "2c12769e1d",
   "Repositories created in the last 90 days.": "7c9b98fbcf",
@@ -44100,6 +44139,11 @@
   "{day}, stars gained: {n}": "4a7026f44e",
   "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "212f8f1af4",
   "Builder profiles show stars gained per day": "7287f5bff6",
-  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60"
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60",
+  "1 commit": "2e1d9152e7",
+  "{count} commits": "bff3946de4",
+  "Not read yet. Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "205682a192",
+  "Builder pages: commit counts in your language, and why some follower counts are missing": "aa882cce1c",
+  "The Also commits to list on a builder's page now writes its commit counts in the page language. When a builder shows no GitHub follower count, the page now says why: Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "e95894c2f8"
  }
 }

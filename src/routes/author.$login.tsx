@@ -197,7 +197,9 @@ function AuthorPage() {
             <dd className="mt-1 text-xs text-muted-foreground">
               {author.followers !== null
                 ? tr("Read from GitHub. Not counted in Followers trending.")
-                : tr("Not read from GitHub yet.")}
+                : tr(
+                    "Not read yet. Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.",
+                  )}
             </dd>
           </div>
         </dl>
@@ -261,7 +263,9 @@ function AuthorPage() {
                         {c.full_name}
                       </Link>
                       <span className="label-mono text-muted-foreground">
-                        {c.commits} {c.commits === 1 ? "commit" : "commits"}
+                        {c.commits === 1
+                          ? tr("1 commit")
+                          : tr("{count} commits", { count: c.commits })}
                       </span>
                     </li>
                   ))}
