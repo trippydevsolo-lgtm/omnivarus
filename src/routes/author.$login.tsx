@@ -7,6 +7,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
 import { ShareProfile } from "@/components/builder-card";
+import { ConcentrationTile, SectorFootprint } from "@/components/builder-portfolio";
 import { BuilderRepoList, isNewRepo } from "@/components/builder-repos";
 import { FollowButton } from "@/components/follow-button";
 import {
@@ -20,7 +21,6 @@ import {
 } from "@/components/kit";
 import { RepoLine, SectionLabel, SectorChip } from "@/components/repo-bits";
 import { authorQuery } from "@/lib/radar.queries";
-import { fixed1 } from "@/lib/signals";
 
 import { msg, useT } from "@/i18n";
 export const Route = createFileRoute("/author/$login")({
@@ -100,7 +100,6 @@ function AuthorPage() {
   const author = data;
   if (!author) return null;
   const stars = author.repos.reduce((sum, r) => sum + r.stars, 0);
-  const momentum = author.repos.reduce((sum, r) => sum + r.momentum, 0);
   const sectors = [...new Set(author.repos.map((r) => r.sector))];
   const record = author.record;
   return (
@@ -160,12 +159,7 @@ function AuthorPage() {
         <TileGrid className="mt-8 grid-cols-2 md:grid-cols-4">
           <Tile label={tr("Tracked repos")} value={author.repos.length} />
           <Tile label={tr("Tracked stars")} value={<Count n={stars} />} />
-          <Tile
-            label={tr("Combined momentum")}
-            info="momentum"
-            value={fixed1(momentum)}
-            tone="signal"
-          />
+          <ConcentrationTile repos={author.repos} />
           <Tile
             label={tr("Call hit rate")}
             info="hitRate"
@@ -206,6 +200,8 @@ function AuthorPage() {
         <DocsLink to="builders" className="mt-2">
           {tr("How follower counts work / why the two numbers differ")}
         </DocsLink>
+
+        <SectorFootprint repos={author.repos} />
 
         <div className="mt-12">
           <SectionLabel>{tr("Repositories on the radar")}</SectionLabel>

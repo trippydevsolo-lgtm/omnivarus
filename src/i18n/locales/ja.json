@@ -4147,5 +4147,16 @@
   "New repo": "新しいリポジトリ",
   "Only repositories Omnivarus tracks are listed, not the builder's full GitHub profile. New repo means created on GitHub in the last 90 days.": "一覧は Omnivarus が追跡しているリポジトリだけで、ビルダーの GitHub プロフィール全体ではありません。新しいリポジトリは、過去 90 日以内に GitHub で作成されたものです。",
   "Builder profiles list each repo once": "ビルダーのプロフィールで各リポジトリは一度だけ表示",
-  "A builder's repos created in the last 90 days used to show twice: under Recent launches and again under Repositories on the radar. Now there is one list, where those repos carry a New repo tag, and a filter shows only them when the builder also has older repos. Display only: no database, score, label, flag or Call changes.": "過去 90 日以内に作成されたビルダーのリポジトリは、「最近のローンチ」と「レーダー上のリポジトリ」の両方に表示されていました。今は一覧が一つになり、該当リポジトリに「新しいリポジトリ」のタグが付きます。古いリポジトリもあるビルダーでは、フィルターでそれだけを表示できます。表示のみの変更で、データベース、スコア、ラベル、フラグ、Call は変わりません。"
+  "A builder's repos created in the last 90 days used to show twice: under Recent launches and again under Repositories on the radar. Now there is one list, where those repos carry a New repo tag, and a filter shows only them when the builder also has older repos. Display only: no database, score, label, flag or Call changes.": "過去 90 日以内に作成されたビルダーのリポジトリは、「最近のローンチ」と「レーダー上のリポジトリ」の両方に表示されていました。今は一覧が一つになり、該当リポジトリに「新しいリポジトリ」のタグが付きます。古いリポジトリもあるビルダーでは、フィルターでそれだけを表示できます。表示のみの変更で、データベース、スコア、ラベル、フラグ、Call は変わりません。",
+  "Builder profiles show where growth comes from": "ビルダーのプロフィールで成長の出どころが分かるように",
+  "Combined momentum added up momentum scores across a builder's repos, which made builders with many repos look stronger. It is replaced by Growth from top repo: the share of the last 7 days' measured star gain that came from the builder's top repo, shown once 3 or more repos have a measured reading. Builders with repos in two or more sectors also get a Sector footprint table with repos, stars and measured 7-day stars per sector. Display only: no database, score, label, flag or Call changes.": "「合計モメンタム」はビルダーの全リポジトリのモメンタムを足し合わせていたため、リポジトリが多いほど強く見えていました。代わりに「トップリポジトリからの成長」を表示します。過去 7 日間に計測されたスター増加のうちトップリポジトリが占める割合で、計測済みのリポジトリが 3 つ以上あるときに表示されます。2 つ以上のセクターにリポジトリがあるビルダーには、セクターごとのリポジトリ数・スター・計測済み 7 日間スターを示す「セクター分布」表も表示されます。表示のみの変更で、データベース、スコア、ラベル、フラグ、Call は変わりません。",
+  "Growth from top repo": "トップリポジトリからの成長",
+  "Needs 3 or more tracked repos with a measured 7-day reading": "7 日間の計測がある追跡リポジトリが 3 つ以上必要です",
+  "No measured star gain in the last 7 days": "過去 7 日間に計測されたスター増加はありません",
+  "{repo}: {gained} of {total} stars gained in 7 days": "{repo}: 7 日間に増えた {total} スターのうち {gained}",
+  "Sector footprint": "セクター分布",
+  "Tracked repos sit in {n} sectors. Most of the last 7 days' measured star gain came from one repo.": "追跡リポジトリは {n} セクターにあります。過去 7 日間に計測されたスター増加の大半は 1 つのリポジトリからです。",
+  "Tracked repos sit in {n} sectors.": "追跡リポジトリは {n} セクターにあります。",
+  "7-day stars": "7 日間スター",
+  "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "「7 日間スター」は 7 日間の計測があるリポジトリのみを数えます。ダッシュはそのセクターにまだ計測がないことを示します。セクターは Omnivarus による分類で、ビルダーが選んだラベルではありません。"
 }
