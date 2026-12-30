@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("Sectors Chart scales you can read"),
+    body: msg(
+      "On the Sectors Chart, the rising share is now drawn on a fixed 0 to 100% scale and the repo count from 0 to a round number above the largest sector, with the scale written above the bars. Momentum bars stay scaled to the top sector, because typical momentum is low everywhere, but the chart now says so and gives the top sector's value out of 100, so a full bar no longer reads as a full score. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("Sectors Table signals in plain words"),
     body: msg(
       "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.",

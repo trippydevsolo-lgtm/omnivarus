@@ -3933,7 +3933,11 @@
   "24h stars": "efd9004a35",
   "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals count how many repos in the sector carry each badge, using the same rules as every repo badge.": "c15bc54635",
   "Sectors Table signals in plain words": "52727f73a3",
-  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4"
+  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4",
+  "Sectors Chart scales you can read": "8cfbf7cc00",
+  "On the Sectors Chart, the rising share is now drawn on a fixed 0 to 100% scale and the repo count from 0 to a round number above the largest sector, with the scale written above the bars. Momentum bars stay scaled to the top sector, because typical momentum is low everywhere, but the chart now says so and gives the top sector's value out of 100, so a full bar no longer reads as a full score. Display only: no database, score, label, flag or Call changes.": "86126b0de3",
+  "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
+  "Top {value}": "6e8bd1b3ca"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -7889,7 +7893,11 @@
   "24h stars": "efd9004a35",
   "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals count how many repos in the sector carry each badge, using the same rules as every repo badge.": "c15bc54635",
   "Sectors Table signals in plain words": "52727f73a3",
-  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4"
+  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4",
+  "Sectors Chart scales you can read": "8cfbf7cc00",
+  "On the Sectors Chart, the rising share is now drawn on a fixed 0 to 100% scale and the repo count from 0 to a round number above the largest sector, with the scale written above the bars. Momentum bars stay scaled to the top sector, because typical momentum is low everywhere, but the chart now says so and gives the top sector's value out of 100, so a full bar no longer reads as a full score. Display only: no database, score, label, flag or Call changes.": "86126b0de3",
+  "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
+  "Top {value}": "6e8bd1b3ca"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -11845,7 +11853,11 @@
   "24h stars": "efd9004a35",
   "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals count how many repos in the sector carry each badge, using the same rules as every repo badge.": "c15bc54635",
   "Sectors Table signals in plain words": "52727f73a3",
-  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4"
+  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4",
+  "Sectors Chart scales you can read": "8cfbf7cc00",
+  "On the Sectors Chart, the rising share is now drawn on a fixed 0 to 100% scale and the repo count from 0 to a round number above the largest sector, with the scale written above the bars. Momentum bars stay scaled to the top sector, because typical momentum is low everywhere, but the chart now says so and gives the top sector's value out of 100, so a full bar no longer reads as a full score. Display only: no database, score, label, flag or Call changes.": "86126b0de3",
+  "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
+  "Top {value}": "6e8bd1b3ca"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -15801,7 +15813,11 @@
   "24h stars": "efd9004a35",
   "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals count how many repos in the sector carry each badge, using the same rules as every repo badge.": "c15bc54635",
   "Sectors Table signals in plain words": "52727f73a3",
-  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4"
+  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4",
+  "Sectors Chart scales you can read": "8cfbf7cc00",
+  "On the Sectors Chart, the rising share is now drawn on a fixed 0 to 100% scale and the repo count from 0 to a round number above the largest sector, with the scale written above the bars. Momentum bars stay scaled to the top sector, because typical momentum is low everywhere, but the chart now says so and gives the top sector's value out of 100, so a full bar no longer reads as a full score. Display only: no database, score, label, flag or Call changes.": "86126b0de3",
+  "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
+  "Top {value}": "6e8bd1b3ca"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -19757,7 +19773,11 @@
   "24h stars": "efd9004a35",
   "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals count how many repos in the sector carry each badge, using the same rules as every repo badge.": "c15bc54635",
   "Sectors Table signals in plain words": "52727f73a3",
-  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4"
+  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4",
+  "Sectors Chart scales you can read": "8cfbf7cc00",
+  "On the Sectors Chart, the rising share is now drawn on a fixed 0 to 100% scale and the repo count from 0 to a round number above the largest sector, with the scale written above the bars. Momentum bars stay scaled to the top sector, because typical momentum is low everywhere, but the chart now says so and gives the top sector's value out of 100, so a full bar no longer reads as a full score. Display only: no database, score, label, flag or Call changes.": "86126b0de3",
+  "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
+  "Top {value}": "6e8bd1b3ca"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -23716,7 +23736,11 @@
   "24h stars": "efd9004a35",
   "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals count how many repos in the sector carry each badge, using the same rules as every repo badge.": "c15bc54635",
   "Sectors Table signals in plain words": "52727f73a3",
-  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4"
+  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4",
+  "Sectors Chart scales you can read": "8cfbf7cc00",
+  "On the Sectors Chart, the rising share is now drawn on a fixed 0 to 100% scale and the repo count from 0 to a round number above the largest sector, with the scale written above the bars. Momentum bars stay scaled to the top sector, because typical momentum is low everywhere, but the chart now says so and gives the top sector's value out of 100, so a full bar no longer reads as a full score. Display only: no database, score, label, flag or Call changes.": "86126b0de3",
+  "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
+  "Top {value}": "6e8bd1b3ca"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -27652,7 +27676,11 @@
   "24h stars": "efd9004a35",
   "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals count how many repos in the sector carry each badge, using the same rules as every repo badge.": "c15bc54635",
   "Sectors Table signals in plain words": "52727f73a3",
-  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4"
+  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4",
+  "Sectors Chart scales you can read": "8cfbf7cc00",
+  "On the Sectors Chart, the rising share is now drawn on a fixed 0 to 100% scale and the repo count from 0 to a round number above the largest sector, with the scale written above the bars. Momentum bars stay scaled to the top sector, because typical momentum is low everywhere, but the chart now says so and gives the top sector's value out of 100, so a full bar no longer reads as a full score. Display only: no database, score, label, flag or Call changes.": "86126b0de3",
+  "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
+  "Top {value}": "6e8bd1b3ca"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -31588,7 +31616,11 @@
   "24h stars": "efd9004a35",
   "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals count how many repos in the sector carry each badge, using the same rules as every repo badge.": "c15bc54635",
   "Sectors Table signals in plain words": "52727f73a3",
-  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4"
+  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4",
+  "Sectors Chart scales you can read": "8cfbf7cc00",
+  "On the Sectors Chart, the rising share is now drawn on a fixed 0 to 100% scale and the repo count from 0 to a round number above the largest sector, with the scale written above the bars. Momentum bars stay scaled to the top sector, because typical momentum is low everywhere, but the chart now says so and gives the top sector's value out of 100, so a full bar no longer reads as a full score. Display only: no database, score, label, flag or Call changes.": "86126b0de3",
+  "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
+  "Top {value}": "6e8bd1b3ca"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -35524,7 +35556,11 @@
   "24h stars": "efd9004a35",
   "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals count how many repos in the sector carry each badge, using the same rules as every repo badge.": "c15bc54635",
   "Sectors Table signals in plain words": "52727f73a3",
-  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4"
+  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4",
+  "Sectors Chart scales you can read": "8cfbf7cc00",
+  "On the Sectors Chart, the rising share is now drawn on a fixed 0 to 100% scale and the repo count from 0 to a round number above the largest sector, with the scale written above the bars. Momentum bars stay scaled to the top sector, because typical momentum is low everywhere, but the chart now says so and gives the top sector's value out of 100, so a full bar no longer reads as a full score. Display only: no database, score, label, flag or Call changes.": "86126b0de3",
+  "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
+  "Top {value}": "6e8bd1b3ca"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -39483,7 +39519,11 @@
   "24h stars": "efd9004a35",
   "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals count how many repos in the sector carry each badge, using the same rules as every repo badge.": "c15bc54635",
   "Sectors Table signals in plain words": "52727f73a3",
-  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4"
+  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4",
+  "Sectors Chart scales you can read": "8cfbf7cc00",
+  "On the Sectors Chart, the rising share is now drawn on a fixed 0 to 100% scale and the repo count from 0 to a round number above the largest sector, with the scale written above the bars. Momentum bars stay scaled to the top sector, because typical momentum is low everywhere, but the chart now says so and gives the top sector's value out of 100, so a full bar no longer reads as a full score. Display only: no database, score, label, flag or Call changes.": "86126b0de3",
+  "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
+  "Top {value}": "6e8bd1b3ca"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -43440,6 +43480,10 @@
   "24h stars": "efd9004a35",
   "Growth is the median across repos with a stored reading for that window; fewer than 3 shows Too few. ≈ marks a median momentum that leans on estimates. Signals count how many repos in the sector carry each badge, using the same rules as every repo badge.": "c15bc54635",
   "Sectors Table signals in plain words": "52727f73a3",
-  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4"
+  "The Signals column in the Sectors Table now names each badge with its count, such as 3 Breakout and 12 Climbing, instead of letter codes. On desktop the Table's header row stays on screen as you scroll, so you can always see which column is which. Display only: no database, score, label, flag or Call changes.": "829f66ebe4",
+  "Sectors Chart scales you can read": "8cfbf7cc00",
+  "On the Sectors Chart, the rising share is now drawn on a fixed 0 to 100% scale and the repo count from 0 to a round number above the largest sector, with the scale written above the bars. Momentum bars stay scaled to the top sector, because typical momentum is low everywhere, but the chart now says so and gives the top sector's value out of 100, so a full bar no longer reads as a full score. Display only: no database, score, label, flag or Call changes.": "86126b0de3",
+  "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.": "2efa206472",
+  "Top {value}": "6e8bd1b3ca"
  }
 }
