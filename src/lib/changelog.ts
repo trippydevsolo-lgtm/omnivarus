@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("Sector section links fit one row on phones"),
+    body: msg(
+      "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("Sector page notes are easier to read"),
     body: msg(
       "The longer notes under the sector history and its chart, such as what a figure counts and which days were filled in later, are now ordinary sentences instead of small spaced-out capitals. Short labels keep their look. No database, score, label, flag or Call changes.",

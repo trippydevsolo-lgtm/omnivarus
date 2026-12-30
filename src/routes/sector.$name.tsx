@@ -4,7 +4,11 @@ import { previewText, shareImage } from "@/lib/feeds";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
+import { EdgeArrows } from "@/components/page-tabs";
+import { STRIP_SNAP } from "@/lib/tab-strip";
+import { fadeClass, useScrollEdges } from "@/lib/use-edge-fade";
 
 import { Discussion, sectorRoom } from "@/components/community";
 import { SectorActivity } from "@/components/sector-activity";
@@ -19,6 +23,7 @@ import { matchSectorName, SECTOR_NAMES } from "@/lib/sectors";
 import { LICENSE_TIERS, licenseTier, fixed1 } from "@/lib/signals";
 
 import { msg, useT, useNum } from "@/i18n";
+import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/sector/$name")({
   loader: async ({ context, params }) => {
     if (!SECTOR_NAMES.includes(params.name)) {
@@ -168,17 +173,7 @@ function SectorPage() {
         <Tile label={tr("Launched < 30 days")} value={num(b.fresh)} />
       </TileGrid>
 
-      <nav aria-label={tr("On this page")} className="mt-8 lg:hidden">
-        <ul className="flex flex-wrap gap-1.5">
-          {JUMPS.map((j) => (
-            <li key={j.id}>
-              <a href={`#${j.id}`} className="chip min-h-11">
-                {tr(j.label)}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <SectorJumpRow />
 
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_12rem] lg:gap-10 xl:gap-12">
         <div className="min-w-0">
@@ -284,6 +279,39 @@ function SectorPage() {
         <SectorRail />
       </div>
     </div>
+  );
+}
+
+/**
+ * Phone and tablet section links: one row you swipe sideways, instead of four wrapped rows of
+ * chips pushing the first section off the screen. Faded edges and arrows show there is more.
+ */
+function SectorJumpRow() {
+  const tr = useT();
+  const strip = useRef<HTMLUListElement>(null);
+  const edges = useScrollEdges(strip, null);
+  return (
+    <nav aria-label={tr("On this page")} className="-mx-4 mt-8 sm:-mx-6 lg:hidden">
+      <div className="relative">
+        <ul
+          ref={strip}
+          className={cn(
+            "flex gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:px-6",
+            STRIP_SNAP,
+            fadeClass(edges),
+          )}
+        >
+          {JUMPS.map((j) => (
+            <li key={j.id} className="shrink-0 snap-start">
+              <a href={`#${j.id}`} className="chip min-h-11 whitespace-nowrap">
+                {tr(j.label)}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <EdgeArrows edges={edges} />
+      </div>
+    </nav>
   );
 }
 
