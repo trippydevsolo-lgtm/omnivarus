@@ -4179,5 +4179,18 @@
   "{count} commits": "{count} коммитов",
   "Not read yet. Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "Ещё не прочитано. Omnivarus берёт число подписчиков у людей, чьи коммиты он читает, поэтому у организаций и авторов без прочитанных коммитов его нет.",
   "Builder pages: commit counts in your language, and why some follower counts are missing": "Страницы авторов: число коммитов на вашем языке и почему нет некоторых подписчиков",
-  "The Also commits to list on a builder's page now writes its commit counts in the page language. When a builder shows no GitHub follower count, the page now says why: Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "Список «Также коммитит в» на странице автора теперь пишет число коммитов на языке страницы. Если у автора нет числа подписчиков GitHub, страница объясняет почему: Omnivarus берёт число подписчиков у людей, чьи коммиты он читает, поэтому у организаций и авторов без прочитанных коммитов его нет."
+  "The Also commits to list on a builder's page now writes its commit counts in the page language. When a builder shows no GitHub follower count, the page now says why: Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "Список «Также коммитит в» на странице автора теперь пишет число коммитов на языке страницы. Если у автора нет числа подписчиков GitHub, страница объясняет почему: Omnivarus берёт число подписчиков у людей, чьи коммиты он читает, поэтому у организаций и авторов без прочитанных коммитов его нет.",
+  "Upkeep": "Поддержка",
+  "Pushed in the last 30 days": "Пуш за последние 30 дней",
+  "Pushed in the last 90 days": "Пуш за последние 90 дней",
+  "{a} of {b}": "{a} из {b}",
+  "No push date": "Нет даты пуша",
+  "Pushed today": "Пуш сегодня",
+  "1 day ago · {date}": "1 день назад · {date}",
+  "{count} days ago · {date}": "{count} дня назад · {date}",
+  "When each tracked repo last had code pushed, as GitHub reported it at our latest reading. A push to any branch counts, including pushes by bots, so a recent push shows the repo is not abandoned, not that it is well maintained.": "Когда в каждый отслеживаемый репозиторий последний раз пушили код — по данным GitHub на момент нашего последнего чтения. Считается пуш в любую ветку, включая пуши ботов, поэтому недавний пуш показывает, что репозиторий не заброшен, а не что он хорошо поддерживается.",
+  "Builder profiles show upkeep": "Профили билдеров показывают поддержку",
+  "Builder profiles now have an Upkeep panel: how many tracked repos had code pushed in the last 30 and 90 days, how many are archived, and when each one was last pushed, as GitHub reported it at our latest reading. A push to any branch counts, bots included, so it shows a repo is not abandoned rather than that it is well maintained. Display only: no database, score, label, flag or Call changes.": "В профилях билдеров появилась панель «Поддержка»: сколько отслеживаемых репозиториев получали пуши кода за последние 30 и 90 дней, сколько из них в архиве и когда в каждый пушили последний раз — по данным GitHub на момент нашего последнего чтения. Считается пуш в любую ветку, включая ботов, поэтому панель показывает, что репозиторий не заброшен, а не что он хорошо поддерживается. Только отображение: без изменений базы данных, оценок, меток, флагов и Calls.",
+  "{n} more repos, pushed longer ago, are in Repositories on the radar.": "Ещё {n} репозитория с более давним пушем есть в разделе «Репозитории на радаре».",
+  "1 more repo, pushed longer ago, is in Repositories on the radar.": "Ещё 1 репозиторий с более давним пушем есть в разделе «Репозитории на радаре»."
 }

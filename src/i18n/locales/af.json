@@ -4179,5 +4179,18 @@
   "{count} commits": "{count} commits",
   "Not read yet. Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "Nog nie gelees nie. Omnivarus lees volgertellings van die mense wie se commits dit lees, dus wys organisasies en bouers wie se commits nog nie gelees is nie, geen.",
   "Builder pages: commit counts in your language, and why some follower counts are missing": "Bouerbladsye: commit-tellings in jou taal, en hoekom sommige volgertellings ontbreek",
-  "The Also commits to list on a builder's page now writes its commit counts in the page language. When a builder shows no GitHub follower count, the page now says why: Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "Die lys Maak ook commits aan op 'n bouer se bladsy skryf nou sy commit-tellings in die bladsy se taal. Wanneer 'n bouer geen GitHub-volgertelling het nie, sê die bladsy nou hoekom: Omnivarus lees volgertellings van die mense wie se commits dit lees, dus wys organisasies en bouers wie se commits nog nie gelees is nie, geen."
+  "The Also commits to list on a builder's page now writes its commit counts in the page language. When a builder shows no GitHub follower count, the page now says why: Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "Die lys Maak ook commits aan op 'n bouer se bladsy skryf nou sy commit-tellings in die bladsy se taal. Wanneer 'n bouer geen GitHub-volgertelling het nie, sê die bladsy nou hoekom: Omnivarus lees volgertellings van die mense wie se commits dit lees, dus wys organisasies en bouers wie se commits nog nie gelees is nie, geen.",
+  "Upkeep": "Onderhoud",
+  "Pushed in the last 30 days": "Gepush in die afgelope 30 dae",
+  "Pushed in the last 90 days": "Gepush in die afgelope 90 dae",
+  "{a} of {b}": "{a} van {b}",
+  "No push date": "Geen pushdatum nie",
+  "Pushed today": "Vandag gepush",
+  "1 day ago · {date}": "1 dag gelede · {date}",
+  "{count} days ago · {date}": "{count} dae gelede · {date}",
+  "When each tracked repo last had code pushed, as GitHub reported it at our latest reading. A push to any branch counts, including pushes by bots, so a recent push shows the repo is not abandoned, not that it is well maintained.": "Wanneer elke gevolgde repo laas kode gepush het, soos GitHub dit by ons jongste lesing gerapporteer het. 'n Push na enige tak tel, ook pushes deur bots, so 'n onlangse push wys dat die repo nie verlaat is nie, nie dat dit goed onderhou word nie.",
+  "Builder profiles show upkeep": "Bouerprofiele wys onderhoud",
+  "Builder profiles now have an Upkeep panel: how many tracked repos had code pushed in the last 30 and 90 days, how many are archived, and when each one was last pushed, as GitHub reported it at our latest reading. A push to any branch counts, bots included, so it shows a repo is not abandoned rather than that it is well maintained. Display only: no database, score, label, flag or Call changes.": "Bouerprofiele het nou 'n Onderhoud-paneel: hoeveel gevolgde repos in die afgelope 30 en 90 dae kode gepush het, hoeveel geargiveer is, en wanneer elkeen laas gepush is, soos GitHub dit by ons jongste lesing gerapporteer het. 'n Push na enige tak tel, bots ingesluit, so dit wys dat 'n repo nie verlaat is nie eerder as dat dit goed onderhou word. Slegs vertoning: geen veranderinge aan databasis, tellings, etikette, vlae of Calls nie.",
+  "{n} more repos, pushed longer ago, are in Repositories on the radar.": "Nog {n} repos, langer gelede gepush, is in Repo's op die radar.",
+  "1 more repo, pushed longer ago, is in Repositories on the radar.": "Nog 1 repo, langer gelede gepush, is in Repo's op die radar."
 }

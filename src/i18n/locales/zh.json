@@ -4179,5 +4179,18 @@
   "{count} commits": "{count} 次提交",
   "Not read yet. Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "尚未读取。Omnivarus 从它读取过提交的人那里读取关注者数，因此组织和尚未读取到提交的开发者不显示。",
   "Builder pages: commit counts in your language, and why some follower counts are missing": "开发者页面：提交数以你的语言显示，并说明部分关注者数为何缺失",
-  "The Also commits to list on a builder's page now writes its commit counts in the page language. When a builder shows no GitHub follower count, the page now says why: Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "开发者页面上的“也贡献代码至”列表现在以页面语言显示提交数。当开发者没有 GitHub 关注者数时，页面会说明原因：Omnivarus 从它读取过提交的人那里读取关注者数，因此组织和尚未读取到提交的开发者不显示。"
+  "The Also commits to list on a builder's page now writes its commit counts in the page language. When a builder shows no GitHub follower count, the page now says why: Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "开发者页面上的“也贡献代码至”列表现在以页面语言显示提交数。当开发者没有 GitHub 关注者数时，页面会说明原因：Omnivarus 从它读取过提交的人那里读取关注者数，因此组织和尚未读取到提交的开发者不显示。",
+  "Upkeep": "维护情况",
+  "Pushed in the last 30 days": "过去 30 天内有推送",
+  "Pushed in the last 90 days": "过去 90 天内有推送",
+  "{a} of {b}": "{b} 个中的 {a} 个",
+  "No push date": "无推送日期",
+  "Pushed today": "今天推送",
+  "1 day ago · {date}": "1 天前 · {date}",
+  "{count} days ago · {date}": "{count} 天前 · {date}",
+  "When each tracked repo last had code pushed, as GitHub reported it at our latest reading. A push to any branch counts, including pushes by bots, so a recent push shows the repo is not abandoned, not that it is well maintained.": "每个追踪仓库最后一次推送代码的时间，以 GitHub 在我们最近一次读取时报告的为准。推送到任何分支都算，包括机器人推送，因此近期有推送只说明仓库没有被弃置，并不说明维护良好。",
+  "Builder profiles show upkeep": "构建者主页显示维护情况",
+  "Builder profiles now have an Upkeep panel: how many tracked repos had code pushed in the last 30 and 90 days, how many are archived, and when each one was last pushed, as GitHub reported it at our latest reading. A push to any branch counts, bots included, so it shows a repo is not abandoned rather than that it is well maintained. Display only: no database, score, label, flag or Call changes.": "构建者主页新增维护情况面板：过去 30 天和 90 天内有代码推送的追踪仓库数量、已归档的数量，以及每个仓库最后一次推送的时间，以 GitHub 在我们最近一次读取时报告的为准。推送到任何分支都算，包括机器人，因此它说明仓库没有被弃置，而不是维护良好。仅显示：不更改数据库、分数、标签、标记或 Calls。",
+  "{n} more repos, pushed longer ago, are in Repositories on the radar.": "另有 {n} 个推送更早的仓库在“雷达上的仓库”中。",
+  "1 more repo, pushed longer ago, is in Repositories on the radar.": "另有 1 个推送更早的仓库在“雷达上的仓库”中。"
 }

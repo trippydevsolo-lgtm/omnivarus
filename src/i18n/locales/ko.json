@@ -4179,5 +4179,18 @@
   "{count} commits": "커밋 {count}개",
   "Not read yet. Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "아직 읽지 않았습니다. Omnivarus는 커밋을 읽은 사람에게서 팔로워 수를 읽으므로, 조직이나 아직 커밋을 읽지 않은 빌더는 표시되지 않습니다.",
   "Builder pages: commit counts in your language, and why some follower counts are missing": "빌더 페이지: 커밋 수를 사용 언어로, 일부 팔로워 수가 없는 이유도",
-  "The Also commits to list on a builder's page now writes its commit counts in the page language. When a builder shows no GitHub follower count, the page now says why: Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "빌더 페이지의 다음에 커밋하기도 함 목록이 이제 커밋 수를 페이지 언어로 표시합니다. GitHub 팔로워 수가 없는 빌더는 그 이유가 표시됩니다. Omnivarus는 커밋을 읽은 사람에게서 팔로워 수를 읽으므로, 조직이나 아직 커밋을 읽지 않은 빌더는 표시되지 않습니다."
+  "The Also commits to list on a builder's page now writes its commit counts in the page language. When a builder shows no GitHub follower count, the page now says why: Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "빌더 페이지의 다음에 커밋하기도 함 목록이 이제 커밋 수를 페이지 언어로 표시합니다. GitHub 팔로워 수가 없는 빌더는 그 이유가 표시됩니다. Omnivarus는 커밋을 읽은 사람에게서 팔로워 수를 읽으므로, 조직이나 아직 커밋을 읽지 않은 빌더는 표시되지 않습니다.",
+  "Upkeep": "유지 관리",
+  "Pushed in the last 30 days": "최근 30일 내 푸시",
+  "Pushed in the last 90 days": "최근 90일 내 푸시",
+  "{a} of {b}": "{b}개 중 {a}개",
+  "No push date": "푸시 날짜 없음",
+  "Pushed today": "오늘 푸시",
+  "1 day ago · {date}": "1일 전 · {date}",
+  "{count} days ago · {date}": "{count}일 전 · {date}",
+  "When each tracked repo last had code pushed, as GitHub reported it at our latest reading. A push to any branch counts, including pushes by bots, so a recent push shows the repo is not abandoned, not that it is well maintained.": "추적 중인 각 저장소에 마지막으로 코드가 푸시된 시점으로, 최근 읽기에서 GitHub가 알려 준 값입니다. 모든 브랜치로의 푸시와 봇의 푸시도 포함하므로, 최근 푸시는 저장소가 방치되지 않았다는 뜻일 뿐 잘 관리되고 있다는 뜻은 아닙니다.",
+  "Builder profiles show upkeep": "빌더 프로필에 유지 관리 표시",
+  "Builder profiles now have an Upkeep panel: how many tracked repos had code pushed in the last 30 and 90 days, how many are archived, and when each one was last pushed, as GitHub reported it at our latest reading. A push to any branch counts, bots included, so it shows a repo is not abandoned rather than that it is well maintained. Display only: no database, score, label, flag or Call changes.": "빌더 프로필에 유지 관리 패널이 생겼습니다. 최근 30일과 90일 동안 코드가 푸시된 추적 저장소 수, 보관된 저장소 수, 각 저장소의 마지막 푸시 시점을 최근 읽기에서 GitHub가 알려 준 대로 보여 줍니다. 모든 브랜치로의 푸시와 봇의 푸시도 포함하므로 잘 관리된다는 뜻이 아니라 방치되지 않았다는 뜻입니다. 표시 전용: 데이터베이스, 점수, 라벨, 플래그, Calls 변경 없음.",
+  "{n} more repos, pushed longer ago, are in Repositories on the radar.": "더 오래전에 푸시된 저장소 {n}개는 레이더에 등록된 저장소에 있습니다.",
+  "1 more repo, pushed longer ago, is in Repositories on the radar.": "더 오래전에 푸시된 저장소 1개는 레이더에 등록된 저장소에 있습니다."
 }

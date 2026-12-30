@@ -4179,5 +4179,18 @@
   "{count} commits": "{count} commits",
   "Not read yet. Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "Ainda não lido. O Omnivarus lê o número de seguidores das pessoas cujos commits lê, por isso organizações e criadores sem commits lidos ainda não mostram nenhum.",
   "Builder pages: commit counts in your language, and why some follower counts are missing": "Páginas de criadores: contagem de commits no seu idioma, e por que faltam alguns seguidores",
-  "The Also commits to list on a builder's page now writes its commit counts in the page language. When a builder shows no GitHub follower count, the page now says why: Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "A lista Também faz commits em na página de um criador agora escreve as contagens de commits no idioma da página. Quando um criador não mostra seguidores no GitHub, a página explica por quê: o Omnivarus lê o número de seguidores das pessoas cujos commits lê, por isso organizações e criadores sem commits lidos ainda não mostram nenhum."
+  "The Also commits to list on a builder's page now writes its commit counts in the page language. When a builder shows no GitHub follower count, the page now says why: Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.": "A lista Também faz commits em na página de um criador agora escreve as contagens de commits no idioma da página. Quando um criador não mostra seguidores no GitHub, a página explica por quê: o Omnivarus lê o número de seguidores das pessoas cujos commits lê, por isso organizações e criadores sem commits lidos ainda não mostram nenhum.",
+  "Upkeep": "Manutenção",
+  "Pushed in the last 30 days": "Com push nos últimos 30 dias",
+  "Pushed in the last 90 days": "Com push nos últimos 90 dias",
+  "{a} of {b}": "{a} de {b}",
+  "No push date": "Sem data de push",
+  "Pushed today": "Push hoje",
+  "1 day ago · {date}": "Há 1 dia · {date}",
+  "{count} days ago · {date}": "Há {count} dias · {date}",
+  "When each tracked repo last had code pushed, as GitHub reported it at our latest reading. A push to any branch counts, including pushes by bots, so a recent push shows the repo is not abandoned, not that it is well maintained.": "Quando cada repo acompanhado recebeu código pela última vez, segundo o GitHub na nossa leitura mais recente. Conta um push para qualquer branch, incluindo os de bots, então um push recente mostra que o repo não foi abandonado, não que é bem mantido.",
+  "Builder profiles show upkeep": "Perfis de builders mostram a manutenção",
+  "Builder profiles now have an Upkeep panel: how many tracked repos had code pushed in the last 30 and 90 days, how many are archived, and when each one was last pushed, as GitHub reported it at our latest reading. A push to any branch counts, bots included, so it shows a repo is not abandoned rather than that it is well maintained. Display only: no database, score, label, flag or Call changes.": "Os perfis de builders agora têm um painel de Manutenção: quantos repos acompanhados receberam código nos últimos 30 e 90 dias, quantos estão arquivados e quando cada um recebeu o último push, segundo o GitHub na nossa leitura mais recente. Conta um push para qualquer branch, incluindo bots, então mostra que um repo não foi abandonado, e não que é bem mantido. Apenas exibição: sem mudanças no banco de dados, pontuações, rótulos, sinalizações ou Calls.",
+  "{n} more repos, pushed longer ago, are in Repositories on the radar.": "Mais {n} repos, com push mais antigo, estão em Repositórios no radar.",
+  "1 more repo, pushed longer ago, is in Repositories on the radar.": "Mais 1 repo, com push mais antigo, está em Repositórios no radar."
 }
