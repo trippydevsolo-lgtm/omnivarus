@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("Clearer grade times on Call receipts"),
+    body: msg(
+      "Under each grade, a Call receipt now shows two times: the star reading the grade used and the mark it was graded for. Call #2, for example, shows a day-7 reading at 04:14 UTC and a mark at 05:25 UTC on 30 Dec, so an early reading no longer looks like an early grade. When a countdown reaches zero it now says the mark is reached and the grade follows within a few minutes. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("Calls are never graded from a reading after the mark"),
     body: msg(
       "When no star reading fell in the 3 hours before a Call's mark, the grade used to take the repo's current count, which was read after the mark. Now a grade only ever uses a reading taken at or before the mark, looking back at most 24 hours, and with none the Call stays ungraded instead. Calls #1 and #2 were both graded from readings before their marks, so no grade changes. The Docs now describe this rule. No change to scores, labels or flags.",

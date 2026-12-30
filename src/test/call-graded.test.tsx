@@ -89,4 +89,21 @@ describe("first graded call", () => {
     expect(text).toContain("✅ Hit at 7 days");
     expect(text).toContain("+11.6%");
   });
+  it("labels the reading the grade used and the mark, as two separate times", () => {
+    render(
+      <Outcome
+        at={1_892}
+        later={3_689}
+        needed={HIT_7D}
+        calledAt="2026-12-23T05:25:00Z"
+        afterDays={7}
+        checkedAt="2026-12-30T04:14:00Z"
+        stamp
+      />,
+    );
+    expect(screen.getByTestId("graded-at")).toHaveTextContent(
+      "Day-7 reading 30 Dec 2026, 04:14 UTC",
+    );
+    expect(screen.getByTestId("graded-mark")).toHaveTextContent("Mark 30 Dec 2026, 05:25 UTC");
+  });
 });

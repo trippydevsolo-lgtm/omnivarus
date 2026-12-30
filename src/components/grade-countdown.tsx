@@ -1,7 +1,7 @@
 // A live countdown to a Call's grade. The 7-day cell counts from the call itself; the 30-day cell
 // starts counting once the 7-day mark has passed, so a receipt always has one clock running.
-// Display only: the grade is still written by the hourly job from the stored reading at the mark,
-// so at zero it says so instead of claiming a result. Renders nothing until mounted, so server and
+// Display only: the grade is written by the next scheduled tick (minutes after the mark) from the
+// last stored reading at or before it, so at zero it says so instead of claiming a result. Renders nothing until mounted, so server and
 // browser HTML agree.
 import { useEffect, useState } from "react";
 
@@ -47,7 +47,7 @@ export function GradeCountdown({
   if (left <= 0) {
     return (
       <span className="label-mono block text-signal" data-testid="grade-countdown">
-        {tr("Grading at the next hourly reading")}
+        {tr("Mark reached, grading in a few minutes")}
       </span>
     );
   }

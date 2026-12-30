@@ -48,7 +48,7 @@ export function Outcome({
   calledAt: string;
   afterDays: number;
   checkedAt?: string | null;
-  /** Show when the grade was recorded under it (needs checkedAt). */
+  /** Show the reading the grade used and the mark it was for (needs checkedAt). */
   stamp?: boolean;
 }) {
   const tr = useT();
@@ -96,7 +96,12 @@ export function Outcome({
     <span className="inline-flex flex-col items-end gap-1 text-right">
       {graded}
       <span className="label-mono text-muted-foreground" data-testid="graded-at">
-        {tr("Stars read {when}", { when: dayTime(checkedAt) })}
+        {afterDays > 7
+          ? tr("Day-30 reading {when}", { when: dayTime(checkedAt) })
+          : tr("Day-7 reading {when}", { when: dayTime(checkedAt) })}
+      </span>
+      <span className="label-mono text-muted-foreground" data-testid="graded-mark">
+        {tr("Mark {when}", { when: dayTime(new Date(calledAt).getTime() + afterDays * DAY) })}
       </span>
     </span>
   );
