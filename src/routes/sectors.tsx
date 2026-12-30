@@ -276,7 +276,10 @@ function SectorChart({ heat, metric }: { heat: SectorHeat[]; metric: SectorMetri
           ? tr("Share of repos with a measured 24-hour reading that gained stars.")
           : metric === "count"
             ? tr("Unflagged repos tracked in each sector.")
-            : tr("Momentum of the sector's typical repo, 0 to 100.")}
+            : tr(
+                "Momentum of the sector's typical repo, out of 100. Bars are scaled to the top sector, {top} of 100, so a full bar means the leader, not a full score.",
+                { top: Math.max(0, ...heat.map((s) => s.median)).toFixed(1) },
+              )}
       </p>
     </div>
   );
