@@ -44,7 +44,7 @@ describe("grade countdown", () => {
   it("at zero says the hourly reading grades it, not a result", () => {
     render(<GradeCountdown due={DUE} now={DUE + 1000} />);
     const el = screen.getByTestId("grade-countdown");
-    expect(el).toHaveTextContent("Grading at the next hourly reading");
+    expect(el).toHaveTextContent("Mark reached, grading in a few minutes");
     expect(el).not.toHaveTextContent(/hit|miss/i);
   });
 
