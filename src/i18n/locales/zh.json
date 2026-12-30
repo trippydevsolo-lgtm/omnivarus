@@ -4203,5 +4203,13 @@
   "1 older move not listed.": "另有 1 条较早动向未列出。",
   "{n} older moves not listed.": "另有 {n} 条较早动向未列出。",
   "Builder profiles show recent moves": "开发者主页显示近期动向",
-  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "开发者主页新增“近期动向”面板：每当 Omnivarus 发现该开发者新建仓库或首次向已有仓库提交代码时，都会列出，并附上我们首次发现的日期。动向只记录拥有 1,000 名以上关注者的开发者；由于每小时只读取少量仓库的提交，日期可能比实际晚几天。仅显示：数据库、评分、标签、标记或 Call 均无变化。"
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "开发者主页新增“近期动向”面板：每当 Omnivarus 发现该开发者新建仓库或首次向已有仓库提交代码时，都会列出，并附上我们首次发现的日期。动向只记录拥有 1,000 名以上关注者的开发者；由于每小时只读取少量仓库的提交，日期可能比实际晚几天。仅显示：数据库、评分、标签、标记或 Call 均无变化。",
+  "Followers over time": "关注者变化",
+  "GitHub follower counts Omnivarus saved on different days. A count is saved when we read commits on one of this builder's repos, so readings are uneven and some days have none. Followers can also drop, for example when accounts are deleted.": "Omnivarus 在不同日期保存的 GitHub 关注者数。只有在我们读取该开发者某个仓库的提交时才会保存，因此记录间隔不均，有些日子没有记录。关注者也可能减少，例如账号被删除时。",
+  "From {a} on {first} to {b} on {latest}, over {d} days.": "从 {first} 的 {a} 到 {latest} 的 {b}，共 {d} 天。",
+  "First reading": "首次记录",
+  "1 older reading not listed.": "另有 1 条较早记录未列出。",
+  "{n} older readings not listed.": "另有 {n} 条较早记录未列出。",
+  "Builder profiles show followers over time": "开发者主页显示关注者变化",
+  "Builder profiles now have a Followers over time panel: the GitHub follower counts Omnivarus saved on different days, and the change from the first saved count to the latest. A count is saved when we read commits on one of the builder's repos, so readings are uneven. The panel shows only with at least 3 readings spanning 7 days or more. Display only: no database, score, label, flag or Call changes.": "开发者主页新增“关注者变化”面板：显示 Omnivarus 在不同日期保存的 GitHub 关注者数，以及从首次记录到最新记录的变化。只有在读取该开发者某个仓库的提交时才会保存，因此记录间隔不均。仅当至少 3 条记录且跨度达 7 天或以上时才显示。仅显示：数据库、评分、标签、标记或 Call 均无变化。"
 }

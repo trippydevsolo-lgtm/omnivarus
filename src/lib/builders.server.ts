@@ -1,5 +1,6 @@
 // Server-only: reads for builder profiles, rising builders, builder moves and the builder graph.
 // `repo_builders` is not readable from the browser, so these go through the admin client and return plain rows.
+import { builderFollowers, type FollowerReading } from "@/lib/builder-followers";
 import { builderMoves, type MoveRowIn } from "@/lib/builder-moves";
 import { builderUpkeep } from "@/lib/builder-upkeep";
 import {
@@ -48,10 +49,11 @@ export async function loadBuilder(login: string) {
   };
   if (!author && p.contributes.length === 0) return null;
   const now = Date.now();
-  const [calls, readings, moves] = await Promise.all([
+  const [calls, readings, moves, followerDays] = await Promise.all([
     loadBuilderCalls(author?.repos ?? []),
     loadBuilderReadings(author?.repos ?? [], now),
     loadBuilderMoves(login),
+    loadFollowerReadings(login),
   ]);
   return {
     owner: author?.owner ?? login,
@@ -80,7 +82,29 @@ export async function loadBuilder(login: string) {
     upkeep: builderUpkeep(author?.repos ?? [], now),
     // Null when none are recorded or the read fails: the profile then leaves Recent moves out.
     moves: moves ? builderMoves(moves, now) : null,
+    // Null when there are too few readings or the read fails: the profile then leaves the panel out.
+    followerHistory: followerDays ? builderFollowers(followerDays) : null,
   };
+}
+
+/** Most daily follower readings one profile reads; Omnivarus has saved them since 14 Dec 2026. */
+const FOLLOWER_DAYS_MAX = 120;
+
+/** The builder's saved follower counts, one a day, newest first. Null when the read fails. */
+async function loadFollowerReadings(login: string): Promise<FollowerReading[] | null> {
+  const db = await admin();
+  // LOGIN_RE allows no wildcard characters, so ilike is a case-insensitive exact match.
+  const { data, error } = await db
+    .from("builder_followers")
+    .select("day, followers")
+    .ilike("login", login)
+    .order("day", { ascending: false })
+    .limit(FOLLOWER_DAYS_MAX);
+  if (error) {
+    console.error("Builder follower readings failed", error.message);
+    return null;
+  }
+  return (data ?? []) as FollowerReading[];
 }
 
 /** Most moves one profile reads; the busiest account has about 20 today. */
