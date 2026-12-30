@@ -4226,5 +4226,17 @@
   "Bots and AI co-author tags left out: {n}": "제외한 봇과 AI 공동 작성자 태그: {n}",
   "From the commits Omnivarus read on this builder's tracked repos: up to the latest 100 per repo from the last 90 days. A dash for the owner means they don't commit under this account, as with most organizations.": "Omnivarus가 이 빌더의 추적 저장소에서 읽은 커밋 기준입니다. 저장소마다 최근 90일 중 최신 100개까지입니다. 소유자 칸의 대시는 대부분의 조직처럼 이 계정으로 커밋하지 않는다는 뜻입니다.",
   "Builder profiles show who commits to their repos": "빌더 프로필에 저장소 커밋 참여자 표시",
-  "Builder profiles now have a Who commits to their repos panel: how many people Omnivarus saw committing to the builder's own tracked repos, how many of those commits were the owner's, and the busiest committers with links to their profiles. It counts the commits Omnivarus read, up to the latest 100 per repo from the last 90 days, and leaves out bots and AI co-author tags. Display only: no database, score, label, flag or Call changes.": "빌더 프로필에 '이 빌더의 저장소에 커밋하는 사람' 패널이 생겼습니다. Omnivarus가 빌더 자신의 추적 저장소에서 본 커밋 참여자 수, 그중 소유자 커밋 비율, 가장 활발한 커밋 참여자(프로필 링크 포함)를 보여 줍니다. Omnivarus가 읽은 커밋(저장소마다 최근 90일 중 최신 100개까지)을 세며 봇과 AI 공동 작성자 태그는 제외합니다. 표시 전용: 데이터베이스, 점수, 라벨, 플래그, Call 변경 없음."
+  "Builder profiles now have a Who commits to their repos panel: how many people Omnivarus saw committing to the builder's own tracked repos, how many of those commits were the owner's, and the busiest committers with links to their profiles. It counts the commits Omnivarus read, up to the latest 100 per repo from the last 90 days, and leaves out bots and AI co-author tags. Display only: no database, score, label, flag or Call changes.": "빌더 프로필에 '이 빌더의 저장소에 커밋하는 사람' 패널이 생겼습니다. Omnivarus가 빌더 자신의 추적 저장소에서 본 커밋 참여자 수, 그중 소유자 커밋 비율, 가장 활발한 커밋 참여자(프로필 링크 포함)를 보여 줍니다. Omnivarus가 읽은 커밋(저장소마다 최근 90일 중 최신 100개까지)을 세며 봇과 AI 공동 작성자 태그는 제외합니다. 표시 전용: 데이터베이스, 점수, 라벨, 플래그, Call 변경 없음.",
+  "Rank in their main sector": "주요 섹터 내 순위",
+  "Main sector is where most of this builder's tracked repos are. Ranked against every builder with a tracked repo there, by stars summed across their repos in that sector. Ties share a rank. Only repos Omnivarus tracks count.": "주요 섹터는 이 빌더의 추적 저장소가 가장 많은 섹터입니다. 그 섹터에 추적 저장소가 있는 모든 빌더와 해당 섹터 저장소의 스타 합계로 비교합니다. 동점은 같은 순위입니다. Omnivarus가 추적하는 저장소만 셉니다.",
+  "1 of their repos is here": "이 섹터의 저장소 1개",
+  "{n} of their repos are here": "이 섹터의 저장소 {n}개",
+  "By stars": "스타 기준",
+  "#{rank} of {n}": "{n}명 중 {rank}위",
+  "stars in this sector": "이 섹터의 스타",
+  "By stars gained in 7 days": "7일간 얻은 스타 기준",
+  "+{n} stars, among builders with a measured 7-day reading": "+{n} 스타, 7일 측정값이 있는 빌더 중",
+  "No measured 7-day reading yet for their repos here.": "이 섹터의 저장소에는 아직 7일 측정값이 없습니다.",
+  "Builder profiles show their rank in their main sector": "빌더 프로필에 주요 섹터 내 순위 표시",
+  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "빌더 프로필에 '주요 섹터 내 순위' 패널이 생겼습니다. 빌더의 추적 저장소가 가장 많은 섹터와, 그 섹터에 추적 저장소가 있는 모든 빌더 중 순위를 스타 수와 7일간 측정된 획득 스타로 보여 줍니다. Omnivarus가 추적하는 저장소만 세며 동점은 같은 순위입니다. 표시 전용: 데이터베이스, 점수, 라벨, 플래그, Call 변경 없음."
 }

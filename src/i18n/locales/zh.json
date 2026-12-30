@@ -4226,5 +4226,17 @@
   "Bots and AI co-author tags left out: {n}": "已排除的机器人和 AI 合著标记：{n}",
   "From the commits Omnivarus read on this builder's tracked repos: up to the latest 100 per repo from the last 90 days. A dash for the owner means they don't commit under this account, as with most organizations.": "基于 Omnivarus 在该开发者跟踪仓库中读取的提交：每个仓库最近 90 天内最多最新 100 条。所有者一栏显示短横表示其不使用该账号提交，大多数组织都是如此。",
   "Builder profiles show who commits to their repos": "开发者主页显示谁在向其仓库提交",
-  "Builder profiles now have a Who commits to their repos panel: how many people Omnivarus saw committing to the builder's own tracked repos, how many of those commits were the owner's, and the busiest committers with links to their profiles. It counts the commits Omnivarus read, up to the latest 100 per repo from the last 90 days, and leaves out bots and AI co-author tags. Display only: no database, score, label, flag or Call changes.": "开发者主页新增“谁在向其仓库提交”面板：显示 Omnivarus 在该开发者自己的跟踪仓库中看到的提交者人数、其中所有者提交的占比，以及最活跃的提交者及其主页链接。统计 Omnivarus 读取的提交（每个仓库最近 90 天内最多最新 100 条），不含机器人和 AI 合著标记。仅显示：数据库、评分、标签、标记或 Call 均无变化。"
+  "Builder profiles now have a Who commits to their repos panel: how many people Omnivarus saw committing to the builder's own tracked repos, how many of those commits were the owner's, and the busiest committers with links to their profiles. It counts the commits Omnivarus read, up to the latest 100 per repo from the last 90 days, and leaves out bots and AI co-author tags. Display only: no database, score, label, flag or Call changes.": "开发者主页新增“谁在向其仓库提交”面板：显示 Omnivarus 在该开发者自己的跟踪仓库中看到的提交者人数、其中所有者提交的占比，以及最活跃的提交者及其主页链接。统计 Omnivarus 读取的提交（每个仓库最近 90 天内最多最新 100 条），不含机器人和 AI 合著标记。仅显示：数据库、评分、标签、标记或 Call 均无变化。",
+  "Rank in their main sector": "在主要领域中的排名",
+  "Main sector is where most of this builder's tracked repos are. Ranked against every builder with a tracked repo there, by stars summed across their repos in that sector. Ties share a rank. Only repos Omnivarus tracks count.": "主要领域是该开发者跟踪仓库最多的领域。与该领域中每位拥有跟踪仓库的开发者比较，依据其在该领域仓库的星标总数。并列共享名次。仅统计 Omnivarus 跟踪的仓库。",
+  "1 of their repos is here": "其 1 个仓库在此",
+  "{n} of their repos are here": "其 {n} 个仓库在此",
+  "By stars": "按星标",
+  "#{rank} of {n}": "{n} 中第 {rank}",
+  "stars in this sector": "该领域星标",
+  "By stars gained in 7 days": "按 7 天新增星标",
+  "+{n} stars, among builders with a measured 7-day reading": "+{n} 星标，在有 7 天实测数据的开发者中",
+  "No measured 7-day reading yet for their repos here.": "其在此的仓库尚无 7 天实测数据。",
+  "Builder profiles show their rank in their main sector": "开发者主页显示其在主要领域中的排名",
+  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "开发者主页新增“在主要领域中的排名”面板：显示该开发者跟踪仓库最多的领域，以及其在该领域所有拥有跟踪仓库的开发者中的排名，分别按星标和 7 天实测新增星标计算。仅统计 Omnivarus 跟踪的仓库，并列共享名次。仅显示：数据库、评分、标签、标记或 Call 均无变化。"
 }

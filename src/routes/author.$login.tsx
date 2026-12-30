@@ -14,6 +14,7 @@ import { BuilderRepoList, isNewRepo } from "@/components/builder-repos";
 import { BuilderCommitters } from "@/components/builder-committers";
 import { BuilderFollowers } from "@/components/builder-followers";
 import { BuilderLicences } from "@/components/builder-licences";
+import { BuilderSectorRank } from "@/components/builder-sector-rank";
 import { BuilderMoves } from "@/components/builder-moves";
 import { BuilderUpkeep } from "@/components/builder-upkeep";
 import { FollowButton } from "@/components/follow-button";
@@ -224,6 +225,7 @@ function AuthorPage() {
             <BuilderFollowers history={author.followerHistory} />
             <BuilderLicences licences={author.licences} />
             <BuilderCommitters committers={author.committers} />
+            <BuilderSectorRank rank={author.sectorRank} />
           </div>
 
           <div className="mt-12 xl:col-start-1 xl:row-span-2 xl:row-start-1">

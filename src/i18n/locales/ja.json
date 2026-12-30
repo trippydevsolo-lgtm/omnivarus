@@ -4226,5 +4226,17 @@
   "Bots and AI co-author tags left out: {n}": "除外したボットと AI 共著タグ: {n}",
   "From the commits Omnivarus read on this builder's tracked repos: up to the latest 100 per repo from the last 90 days. A dash for the owner means they don't commit under this account, as with most organizations.": "このビルダーの追跡中リポジトリで Omnivarus が読んだコミット（各リポジトリで直近90日の最新100件まで）に基づきます。オーナー欄のダッシュは、多くの組織と同様、このアカウントではコミットしていないことを示します。",
   "Builder profiles show who commits to their repos": "ビルダープロフィールにリポジトリへのコミット者を表示",
-  "Builder profiles now have a Who commits to their repos panel: how many people Omnivarus saw committing to the builder's own tracked repos, how many of those commits were the owner's, and the busiest committers with links to their profiles. It counts the commits Omnivarus read, up to the latest 100 per repo from the last 90 days, and leaves out bots and AI co-author tags. Display only: no database, score, label, flag or Call changes.": "ビルダープロフィールに「リポジトリへのコミット者」パネルを追加しました。ビルダー自身の追跡中リポジトリで Omnivarus が確認したコミット者の人数、そのうちオーナーによるコミットの割合、主なコミット者（プロフィールへのリンク付き）を表示します。Omnivarus が読んだコミット（各リポジトリで直近90日の最新100件まで）を数え、ボットと AI 共著タグは除外します。表示のみ：データベース、スコア、ラベル、フラグ、Call の変更はありません。"
+  "Builder profiles now have a Who commits to their repos panel: how many people Omnivarus saw committing to the builder's own tracked repos, how many of those commits were the owner's, and the busiest committers with links to their profiles. It counts the commits Omnivarus read, up to the latest 100 per repo from the last 90 days, and leaves out bots and AI co-author tags. Display only: no database, score, label, flag or Call changes.": "ビルダープロフィールに「リポジトリへのコミット者」パネルを追加しました。ビルダー自身の追跡中リポジトリで Omnivarus が確認したコミット者の人数、そのうちオーナーによるコミットの割合、主なコミット者（プロフィールへのリンク付き）を表示します。Omnivarus が読んだコミット（各リポジトリで直近90日の最新100件まで）を数え、ボットと AI 共著タグは除外します。表示のみ：データベース、スコア、ラベル、フラグ、Call の変更はありません。",
+  "Rank in their main sector": "主なセクターでの順位",
+  "Main sector is where most of this builder's tracked repos are. Ranked against every builder with a tracked repo there, by stars summed across their repos in that sector. Ties share a rank. Only repos Omnivarus tracks count.": "主なセクターは、このビルダーの追跡中リポジトリが最も多いセクターです。そのセクターに追跡中リポジトリを持つすべてのビルダーと、そのセクター内リポジトリのスター合計で比べます。同数は同順位です。Omnivarus が追跡するリポジトリのみ数えます。",
+  "1 of their repos is here": "このセクターのリポジトリ: 1 件",
+  "{n} of their repos are here": "このセクターのリポジトリ: {n} 件",
+  "By stars": "スター数",
+  "#{rank} of {n}": "{n} 中 {rank} 位",
+  "stars in this sector": "このセクターのスター",
+  "By stars gained in 7 days": "7日間の獲得スター",
+  "+{n} stars, among builders with a measured 7-day reading": "+{n} スター（7日間の実測値があるビルダー内）",
+  "No measured 7-day reading yet for their repos here.": "このセクターのリポジトリにはまだ7日間の実測値がありません。",
+  "Builder profiles show their rank in their main sector": "ビルダープロフィールに主なセクターでの順位を表示",
+  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "ビルダープロフィールに「主なセクターでの順位」パネルを追加しました。ビルダーの追跡中リポジトリが最も多いセクターと、そのセクターに追跡中リポジトリを持つすべてのビルダーの中での順位を、スター数と7日間の実測獲得スターで表示します。Omnivarus が追跡するリポジトリのみ数え、同数は同順位です。表示のみ：データベース、スコア、ラベル、フラグ、Call の変更はありません。"
 }
