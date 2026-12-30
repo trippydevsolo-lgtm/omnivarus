@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("Builder profiles show licenses"),
+    body: msg(
+      "Builder profiles with two or more tracked repos now have a Licenses panel: how many of the builder's repos fall in each license tier, the license ids GitHub reports, and which repos they are. It uses the license GitHub reports and doesn't read license files, so a repo GitHub can't match counts as Custom. Not legal advice. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("Builder profiles show followers over time"),
     body: msg(
       "Builder profiles now have a Followers over time panel: the GitHub follower counts Omnivarus saved on different days, and the change from the first saved count to the latest. A count is saved when we read commits on one of the builder's repos, so readings are uneven. The panel shows only with at least 3 readings spanning 7 days or more. Display only: no database, score, label, flag or Call changes.",
