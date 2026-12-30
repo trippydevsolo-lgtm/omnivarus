@@ -4166,5 +4166,14 @@
   "Calls on their repos": "Calls على مستودعاتهم",
   "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "كل Call أجراه Omnivarus على المستودعات المتتبَّعة لهذا الباني، الأحدث أولًا. افتح أيًّا منها لرؤية إيصاله.",
   "7-day grade due {date}": "تقييم 7 أيام في {date}",
-  "30-day grade due {date}": "تقييم 30 يومًا في {date}"
+  "30-day grade due {date}": "تقييم 30 يومًا في {date}",
+  "Last 7 days across this builder's tracked repos, from each repo's last saved reading of the day against the day before. Today runs to the latest reading.": "آخر 7 أيام عبر المستودعات المتتبَّعة لهذا المطوّر، من آخر قراءة محفوظة لكل مستودع في اليوم مقارنةً باليوم السابق. يمتد اليوم الحالي حتى أحدث قراءة.",
+  "Stars gained over 7 days. Repos counted: {n}": "النجوم المكتسبة خلال 7 أيام. المستودعات المحتسبة: {n}",
+  "Stars gained on the {d} of 7 days with readings. Repos counted: {n}": "النجوم المكتسبة في {d} من 7 أيام فيها قراءات. المستودعات المحتسبة: {n}",
+  "Today": "اليوم",
+  "{day}: no reading": "{day}: لا توجد قراءة",
+  "{day}, stars gained: {n}": "{day}، النجوم المكتسبة: {n}",
+  "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "تُحسب بالطريقة نفسها المتبعة في مخططات القطاعات. اليوم المتقطّع لم تكن فيه قراءات للمقارنة. يُحتسب المستودع بدءًا من يومه الثاني من القراءات، لذلك لا تظهر نجوم المستودعات المتتبَّعة حديثًا كأنها مكسب، ولا تُلغي النجوم المفقودة المكاسب. قد يختلف الرقم قليلًا عن أرقام الأيام السبعة في أماكن أخرى من هذه الصفحة، التي تقارن الآن بقراءة واحدة قبل نحو 7 أيام.",
+  "Builder profiles show stars gained per day": "ملفات المطوّرين تعرض النجوم المكتسبة يوميًا",
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "تعرض ملفات المطوّرين الآن النجوم التي اكتسبتها مستودعاتهم المتتبَّعة في كل يوم من آخر 7 أيام، من القراءات المحفوظة، محسوبةً بالطريقة نفسها المتبعة في مخططات القطاعات. يُحتسب المستودع بدءًا من يومه الثاني من القراءات، لذلك لا تظهر نجوم المستودعات المتتبَّعة حديثًا كأنها مكسب. تبقى اللوحة مخفية حتى تتوفر قراءات لثلاثة أيام على الأقل. عرض فقط: لا تغييرات على قاعدة البيانات أو الدرجات أو التصنيفات أو العلامات أو الـ Calls."
 }

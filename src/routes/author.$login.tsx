@@ -8,6 +8,7 @@ import { ArrowUpRight } from "lucide-react";
 
 import { ShareProfile } from "@/components/builder-card";
 import { BuilderCalls } from "@/components/builder-calls";
+import { BuilderGrowth } from "@/components/builder-growth";
 import { ConcentrationTile, SectorFootprint } from "@/components/builder-portfolio";
 import { BuilderRepoList, isNewRepo } from "@/components/builder-repos";
 import { FollowButton } from "@/components/follow-button";
@@ -209,6 +210,7 @@ function AuthorPage() {
         <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_26rem] xl:grid-rows-[auto_1fr] xl:items-start xl:gap-x-12 2xl:grid-cols-[minmax(0,1fr)_30rem]">
           <div className="xl:col-start-2 xl:row-start-1">
             <BuilderCalls calls={author.calls} />
+            <BuilderGrowth growth={author.growth} />
             <SectorFootprint repos={author.repos} />
           </div>
 

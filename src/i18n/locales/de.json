@@ -4166,5 +4166,14 @@
   "Calls on their repos": "Calls auf ihren Repos",
   "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "Jeder Call, den Omnivarus auf den erfassten Repos dieses Builders gemacht hat, neueste zuerst. Öffne einen für seinen Beleg.",
   "7-day grade due {date}": "7-Tage-Bewertung fällig am {date}",
-  "30-day grade due {date}": "30-Tage-Bewertung fällig am {date}"
+  "30-day grade due {date}": "30-Tage-Bewertung fällig am {date}",
+  "Last 7 days across this builder's tracked repos, from each repo's last saved reading of the day against the day before. Today runs to the latest reading.": "Die letzten 7 Tage über die verfolgten Repos dieses Builders, aus der letzten gespeicherten Messung jedes Repos am Tag gegenüber dem Vortag. Heute reicht bis zur neuesten Messung.",
+  "Stars gained over 7 days. Repos counted: {n}": "Gewonnene Sterne in 7 Tagen. Gezählte Repos: {n}",
+  "Stars gained on the {d} of 7 days with readings. Repos counted: {n}": "Gewonnene Sterne an den {d} von 7 Tagen mit Messungen. Gezählte Repos: {n}",
+  "Today": "Heute",
+  "{day}: no reading": "{day}: keine Messung",
+  "{day}, stars gained: {n}": "{day}, gewonnene Sterne: {n}",
+  "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "Gezählt wie in den Sektor-Diagrammen. Ein gestrichelter Tag hatte keine Messungen zum Vergleichen. Ein Repo zählt ab seinem zweiten Tag mit Messungen, daher erscheinen die vorhandenen Sterne neu verfolgter Repos nie als Zuwachs, und verlorene Sterne heben Zuwächse nicht auf. Der Wert kann leicht von 7-Tage-Zahlen an anderer Stelle dieser Seite abweichen, die den aktuellen Stand mit einer einzelnen Messung von vor etwa 7 Tagen vergleichen.",
+  "Builder profiles show stars gained per day": "Builder-Profile zeigen gewonnene Sterne pro Tag",
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "Builder-Profile zeigen jetzt die Sterne, die die verfolgten Repos eines Builders an jedem der letzten 7 Tage gewonnen haben, aus gespeicherten Messungen und gezählt wie in den Sektor-Diagrammen. Ein Repo zählt ab seinem zweiten Tag mit Messungen, daher erscheinen die vorhandenen Sterne neu verfolgter Repos nie als Zuwachs. Der Bereich bleibt ausgeblendet, bis mindestens 3 Tage Messungen haben. Nur Anzeige: keine Änderungen an Datenbank, Scores, Labels, Markierungen oder Calls."
 }

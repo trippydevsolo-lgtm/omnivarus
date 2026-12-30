@@ -3983,7 +3983,17 @@
   "Calls on their repos": "5b0b6489cc",
   "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "d156acb4fa",
   "7-day grade due {date}": "79a6674b2b",
-  "30-day grade due {date}": "0aed434bcc"
+  "30-day grade due {date}": "0aed434bcc",
+  "Stars gained per day": "ae096eb338",
+  "Last 7 days across this builder's tracked repos, from each repo's last saved reading of the day against the day before. Today runs to the latest reading.": "1c85f8e105",
+  "Stars gained over 7 days. Repos counted: {n}": "c61da8551b",
+  "Stars gained on the {d} of 7 days with readings. Repos counted: {n}": "a7c86c2b2e",
+  "Today": "24345a1437",
+  "{day}: no reading": "a5d6befd93",
+  "{day}, stars gained: {n}": "4a7026f44e",
+  "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "212f8f1af4",
+  "Builder profiles show stars gained per day": "7287f5bff6",
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -7989,7 +7999,17 @@
   "Calls on their repos": "5b0b6489cc",
   "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "d156acb4fa",
   "7-day grade due {date}": "79a6674b2b",
-  "30-day grade due {date}": "0aed434bcc"
+  "30-day grade due {date}": "0aed434bcc",
+  "Stars gained per day": "ae096eb338",
+  "Last 7 days across this builder's tracked repos, from each repo's last saved reading of the day against the day before. Today runs to the latest reading.": "1c85f8e105",
+  "Stars gained over 7 days. Repos counted: {n}": "c61da8551b",
+  "Stars gained on the {d} of 7 days with readings. Repos counted: {n}": "a7c86c2b2e",
+  "Today": "24345a1437",
+  "{day}: no reading": "a5d6befd93",
+  "{day}, stars gained: {n}": "4a7026f44e",
+  "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "212f8f1af4",
+  "Builder profiles show stars gained per day": "7287f5bff6",
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -11995,7 +12015,17 @@
   "Calls on their repos": "5b0b6489cc",
   "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "d156acb4fa",
   "7-day grade due {date}": "79a6674b2b",
-  "30-day grade due {date}": "0aed434bcc"
+  "30-day grade due {date}": "0aed434bcc",
+  "Stars gained per day": "ae096eb338",
+  "Last 7 days across this builder's tracked repos, from each repo's last saved reading of the day against the day before. Today runs to the latest reading.": "1c85f8e105",
+  "Stars gained over 7 days. Repos counted: {n}": "c61da8551b",
+  "Stars gained on the {d} of 7 days with readings. Repos counted: {n}": "a7c86c2b2e",
+  "Today": "24345a1437",
+  "{day}: no reading": "a5d6befd93",
+  "{day}, stars gained: {n}": "4a7026f44e",
+  "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "212f8f1af4",
+  "Builder profiles show stars gained per day": "7287f5bff6",
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -16001,7 +16031,17 @@
   "Calls on their repos": "5b0b6489cc",
   "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "d156acb4fa",
   "7-day grade due {date}": "79a6674b2b",
-  "30-day grade due {date}": "0aed434bcc"
+  "30-day grade due {date}": "0aed434bcc",
+  "Stars gained per day": "ae096eb338",
+  "Last 7 days across this builder's tracked repos, from each repo's last saved reading of the day against the day before. Today runs to the latest reading.": "1c85f8e105",
+  "Stars gained over 7 days. Repos counted: {n}": "c61da8551b",
+  "Stars gained on the {d} of 7 days with readings. Repos counted: {n}": "a7c86c2b2e",
+  "Today": "24345a1437",
+  "{day}: no reading": "a5d6befd93",
+  "{day}, stars gained: {n}": "4a7026f44e",
+  "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "212f8f1af4",
+  "Builder profiles show stars gained per day": "7287f5bff6",
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -20007,7 +20047,17 @@
   "Calls on their repos": "5b0b6489cc",
   "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "d156acb4fa",
   "7-day grade due {date}": "79a6674b2b",
-  "30-day grade due {date}": "0aed434bcc"
+  "30-day grade due {date}": "0aed434bcc",
+  "Stars gained per day": "ae096eb338",
+  "Last 7 days across this builder's tracked repos, from each repo's last saved reading of the day against the day before. Today runs to the latest reading.": "1c85f8e105",
+  "Stars gained over 7 days. Repos counted: {n}": "c61da8551b",
+  "Stars gained on the {d} of 7 days with readings. Repos counted: {n}": "a7c86c2b2e",
+  "Today": "24345a1437",
+  "{day}: no reading": "a5d6befd93",
+  "{day}, stars gained: {n}": "4a7026f44e",
+  "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "212f8f1af4",
+  "Builder profiles show stars gained per day": "7287f5bff6",
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -24016,7 +24066,17 @@
   "Calls on their repos": "5b0b6489cc",
   "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "d156acb4fa",
   "7-day grade due {date}": "79a6674b2b",
-  "30-day grade due {date}": "0aed434bcc"
+  "30-day grade due {date}": "0aed434bcc",
+  "Stars gained per day": "ae096eb338",
+  "Last 7 days across this builder's tracked repos, from each repo's last saved reading of the day against the day before. Today runs to the latest reading.": "1c85f8e105",
+  "Stars gained over 7 days. Repos counted: {n}": "c61da8551b",
+  "Stars gained on the {d} of 7 days with readings. Repos counted: {n}": "a7c86c2b2e",
+  "Today": "24345a1437",
+  "{day}: no reading": "a5d6befd93",
+  "{day}, stars gained: {n}": "4a7026f44e",
+  "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "212f8f1af4",
+  "Builder profiles show stars gained per day": "7287f5bff6",
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -28002,7 +28062,17 @@
   "Calls on their repos": "5b0b6489cc",
   "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "d156acb4fa",
   "7-day grade due {date}": "79a6674b2b",
-  "30-day grade due {date}": "0aed434bcc"
+  "30-day grade due {date}": "0aed434bcc",
+  "Stars gained per day": "ae096eb338",
+  "Last 7 days across this builder's tracked repos, from each repo's last saved reading of the day against the day before. Today runs to the latest reading.": "1c85f8e105",
+  "Stars gained over 7 days. Repos counted: {n}": "c61da8551b",
+  "Stars gained on the {d} of 7 days with readings. Repos counted: {n}": "a7c86c2b2e",
+  "Today": "24345a1437",
+  "{day}: no reading": "a5d6befd93",
+  "{day}, stars gained: {n}": "4a7026f44e",
+  "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "212f8f1af4",
+  "Builder profiles show stars gained per day": "7287f5bff6",
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -31988,7 +32058,17 @@
   "Calls on their repos": "5b0b6489cc",
   "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "d156acb4fa",
   "7-day grade due {date}": "79a6674b2b",
-  "30-day grade due {date}": "0aed434bcc"
+  "30-day grade due {date}": "0aed434bcc",
+  "Stars gained per day": "ae096eb338",
+  "Last 7 days across this builder's tracked repos, from each repo's last saved reading of the day against the day before. Today runs to the latest reading.": "1c85f8e105",
+  "Stars gained over 7 days. Repos counted: {n}": "c61da8551b",
+  "Stars gained on the {d} of 7 days with readings. Repos counted: {n}": "a7c86c2b2e",
+  "Today": "24345a1437",
+  "{day}: no reading": "a5d6befd93",
+  "{day}, stars gained: {n}": "4a7026f44e",
+  "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "212f8f1af4",
+  "Builder profiles show stars gained per day": "7287f5bff6",
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -35974,7 +36054,17 @@
   "Calls on their repos": "5b0b6489cc",
   "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "d156acb4fa",
   "7-day grade due {date}": "79a6674b2b",
-  "30-day grade due {date}": "0aed434bcc"
+  "30-day grade due {date}": "0aed434bcc",
+  "Stars gained per day": "ae096eb338",
+  "Last 7 days across this builder's tracked repos, from each repo's last saved reading of the day against the day before. Today runs to the latest reading.": "1c85f8e105",
+  "Stars gained over 7 days. Repos counted: {n}": "c61da8551b",
+  "Stars gained on the {d} of 7 days with readings. Repos counted: {n}": "a7c86c2b2e",
+  "Today": "24345a1437",
+  "{day}: no reading": "a5d6befd93",
+  "{day}, stars gained: {n}": "4a7026f44e",
+  "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "212f8f1af4",
+  "Builder profiles show stars gained per day": "7287f5bff6",
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -39983,7 +40073,17 @@
   "Calls on their repos": "5b0b6489cc",
   "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "d156acb4fa",
   "7-day grade due {date}": "79a6674b2b",
-  "30-day grade due {date}": "0aed434bcc"
+  "30-day grade due {date}": "0aed434bcc",
+  "Stars gained per day": "ae096eb338",
+  "Last 7 days across this builder's tracked repos, from each repo's last saved reading of the day against the day before. Today runs to the latest reading.": "1c85f8e105",
+  "Stars gained over 7 days. Repos counted: {n}": "c61da8551b",
+  "Stars gained on the {d} of 7 days with readings. Repos counted: {n}": "a7c86c2b2e",
+  "Today": "24345a1437",
+  "{day}: no reading": "a5d6befd93",
+  "{day}, stars gained: {n}": "4a7026f44e",
+  "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "212f8f1af4",
+  "Builder profiles show stars gained per day": "7287f5bff6",
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -43990,6 +44090,16 @@
   "Calls on their repos": "5b0b6489cc",
   "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "d156acb4fa",
   "7-day grade due {date}": "79a6674b2b",
-  "30-day grade due {date}": "0aed434bcc"
+  "30-day grade due {date}": "0aed434bcc",
+  "Stars gained per day": "ae096eb338",
+  "Last 7 days across this builder's tracked repos, from each repo's last saved reading of the day against the day before. Today runs to the latest reading.": "1c85f8e105",
+  "Stars gained over 7 days. Repos counted: {n}": "c61da8551b",
+  "Stars gained on the {d} of 7 days with readings. Repos counted: {n}": "a7c86c2b2e",
+  "Today": "24345a1437",
+  "{day}: no reading": "a5d6befd93",
+  "{day}, stars gained: {n}": "4a7026f44e",
+  "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "212f8f1af4",
+  "Builder profiles show stars gained per day": "7287f5bff6",
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "f0dd42ab60"
  }
 }

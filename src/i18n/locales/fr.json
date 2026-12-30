@@ -4166,5 +4166,14 @@
   "Calls on their repos": "Calls sur leurs repos",
   "Every Call Omnivarus made on this builder's tracked repos, newest first. Open one for its receipt.": "Chaque Call qu'Omnivarus a fait sur les repos suivis de ce builder, du plus récent au plus ancien. Ouvrez-en un pour voir son reçu.",
   "7-day grade due {date}": "Note à 7 jours le {date}",
-  "30-day grade due {date}": "Note à 30 jours le {date}"
+  "30-day grade due {date}": "Note à 30 jours le {date}",
+  "Last 7 days across this builder's tracked repos, from each repo's last saved reading of the day against the day before. Today runs to the latest reading.": "Les 7 derniers jours sur les dépôts suivis de ce créateur, à partir de la dernière lecture enregistrée de chaque dépôt dans la journée par rapport à la veille. Aujourd'hui va jusqu'à la lecture la plus récente.",
+  "Stars gained over 7 days. Repos counted: {n}": "Étoiles gagnées en 7 jours. Dépôts comptés : {n}",
+  "Stars gained on the {d} of 7 days with readings. Repos counted: {n}": "Étoiles gagnées sur les {d} jours sur 7 avec des lectures. Dépôts comptés : {n}",
+  "Today": "Aujourd'hui",
+  "{day}: no reading": "{day} : aucune lecture",
+  "{day}, stars gained: {n}": "{day}, étoiles gagnées : {n}",
+  "Counted the same way as the sector charts. A dashed day had no readings to compare. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain, and lost stars don't cancel gains. It can differ a little from 7-day figures elsewhere on this page, which compare now against one reading about 7 days ago.": "Compté de la même façon que les graphiques des secteurs. Un jour en pointillés n'avait aucune lecture à comparer. Un dépôt compte à partir de son deuxième jour de lectures : les dépôts nouvellement suivis n'affichent donc jamais leurs étoiles existantes comme un gain, et les étoiles perdues n'annulent pas les gains. Le total peut différer légèrement des chiffres sur 7 jours ailleurs sur cette page, qui comparent maintenant à une seule lecture d'il y a environ 7 jours.",
+  "Builder profiles show stars gained per day": "Les profils de créateurs affichent les étoiles gagnées par jour",
+  "Builder profiles now show the stars a builder's tracked repos gained on each of the last 7 days, from saved readings, counted the same way as the sector charts. A repo counts from its second day of readings, so newly tracked repos never show their existing stars as a gain. The panel stays hidden until at least 3 days have readings. Display only: no database, score, label, flag or Call changes.": "Les profils de créateurs affichent désormais les étoiles gagnées par leurs dépôts suivis chacun des 7 derniers jours, à partir des lectures enregistrées et comptées comme dans les graphiques des secteurs. Un dépôt compte à partir de son deuxième jour de lectures : les dépôts nouvellement suivis n'affichent donc jamais leurs étoiles existantes comme un gain. Le panneau reste masqué tant qu'au moins 3 jours n'ont pas de lectures. Affichage uniquement : aucun changement de base de données, de score, de libellé, de signalement ni de Call."
 }
