@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("Sectors tab notes read as normal sentences"),
+    body: msg(
+      "The notes under the Sectors Table, Heat and Chart tabs, such as what tile size and colour mean or how the bars are scaled, are now normal sentences instead of small spaced-out capitals, so they are easier to read on a phone. Same wording as before. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("Full sector names on phone Heat tiles"),
     body: msg(
       "On phones the Sectors Heatmap is a little taller, and tiles now wrap a sector's name onto a second line instead of cutting it short. Long words shrink slightly or break at a hyphen, such as Cyber-security. Tiles too small to label are listed below the map one per row with their full names, and every tile and row opens its sector. Display only: no database, score, label, flag or Call changes.",

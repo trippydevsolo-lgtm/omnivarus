@@ -340,7 +340,7 @@ export function SectorTreemap({
           <span className="label-mono text-muted-foreground">{tr("Too few or not yet")}</span>
         </span>
       </div>
-      <p className="label-mono mt-3 text-muted-foreground">
+      <p className="mt-3 max-w-prose text-xs leading-relaxed text-muted-foreground">
         {tr(
           "Tile size is how many repos a sector tracks. Colour is the median measured growth of its repos over {window}: the strongest colour is the fastest sector in this window, so shades compare sectors with each other, not with a fixed target. Under 0.05% either way stays plain; fewer than 3 measured repos is hatched instead of coloured. {shown} of {total} sectors have a {window} reading. Read {when}.",
           {
