@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("Builder profiles show where growth comes from"),
+    body: msg(
+      "Combined momentum added up momentum scores across a builder's repos, which made builders with many repos look stronger. It is replaced by Growth from top repo: the share of the last 7 days' measured star gain that came from the builder's top repo, shown once 3 or more repos have a measured reading. Builders with repos in two or more sectors also get a Sector footprint table with repos, stars and measured 7-day stars per sector. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("Builder profiles list each repo once"),
     body: msg(
       "A builder's repos created in the last 90 days used to show twice: under Recent launches and again under Repositories on the radar. Now there is one list, where those repos carry a New repo tag, and a filter shows only them when the builder also has older repos. Display only: no database, score, label, flag or Call changes.",
