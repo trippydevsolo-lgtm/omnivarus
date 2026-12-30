@@ -209,17 +209,10 @@ async function run(code) {
       seen[k] = hash(v);
     }
   }
-  // Drop keys English no longer has.
-  for (const k of Object.keys(current))
-    if (!(k in en)) {
-      delete current[k];
-      delete seen[k];
-    }
-  const sorted = Object.fromEntries(
-    Object.keys(en)
-      .filter((k) => k in current)
-      .map((k) => [k, current[k]]),
-  );
+  // Nothing already in the file is removed or moved; new keys go at the end. The code scan misses
+  // plain string constants that are later passed to tr(), so a key it does not list can still be in
+  // use (46 were, on 30 Dec 2026). Same rule as scripts/translate_offline.py.
+  const sorted = current;
   writeFileSync(file, JSON.stringify(sorted, null, 2) + "\n");
   sources[code] = seen;
   console.log(
