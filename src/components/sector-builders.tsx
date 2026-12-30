@@ -87,7 +87,7 @@ export function SectorBuilders({ builders: b }: { builders: Builders | null }) {
                   <Link
                     to="/author/$login"
                     params={{ login: t.owner }}
-                    className="min-w-0 truncate font-mono hover:underline"
+                    className="block min-w-0 truncate py-0.5 font-mono hover:underline"
                   >
                     {t.owner}
                   </Link>
@@ -109,7 +109,7 @@ export function SectorBuilders({ builders: b }: { builders: Builders | null }) {
                     <Link
                       to="/sector/$name"
                       params={{ name: n.sector }}
-                      className="font-display hover:underline"
+                      className="inline-block py-0.5 font-display hover:underline"
                     >
                       {n.sector}
                     </Link>

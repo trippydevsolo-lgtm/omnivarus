@@ -134,7 +134,7 @@ export function SectorNewcomers({ newcomers: n }: { newcomers: Newcomers | null 
                   <Link
                     to="/repo/$owner/$name"
                     params={{ owner: owner ?? "", name: repo ?? "" }}
-                    className="min-w-0 truncate font-mono hover:underline"
+                    className="block min-w-0 truncate py-0.5 font-mono hover:underline"
                   >
                     {t.full_name}
                   </Link>
