@@ -1,0 +1,142 @@
+{
+  "manifestVersion": 1,
+  "sdkVersion": "1.4.1",
+  "workflowId": "drive-backup",
+  "description": "Copies the long-term history tables to the owner's Google Drive once a week as compressed CSV files, checks the copy against the database, and clears out older copies.",
+  "workflowVersion": "v1",
+  "triggers": [
+    {
+      "id": "drive-backup-weekly",
+      "schedule": {
+        "cadence": {
+          "weekly": {
+            "days": [
+              "WORKFLOW_MANIFEST_WEEKDAY_V1_SUNDAY"
+            ],
+            "hours": [
+              3
+            ]
+          }
+        },
+        "timeZone": "UTC",
+        "enabled": true,
+        "overlapPolicy": "skip",
+        "input": {}
+      }
+    }
+  ],
+  "graph": {
+    "source": "inferred",
+    "scope": "handler",
+    "complete": true,
+    "nodes": [
+      {
+        "id": "node-0",
+        "label": "Count the rows to copy",
+        "step": {
+          "stepId": "plan-copy",
+          "description": "Counts the rows in the five long-term tables and decides how many files each one needs.\n- Covers daily star counts, daily Early Signal history, recent Early Signal scores, Calls and sector history.\n- Leaves out the hourly star readings.\n- Takes finished UTC days only: today's rows are still changing and go in next week's copy.\n- Splits a table into several files once it passes 50,000 rows.",
+          "executionPolicy": {
+            "maxAttempts": 3,
+            "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+            "retryBaseMs": 2000,
+            "hasCustomShouldRetry": false
+          }
+        }
+      },
+      {
+        "id": "node-1",
+        "label": "Open the Drive folder",
+        "connector": {
+          "stepId": "prepare-folder",
+          "description": "Finds the \"Omnivarus backups\" folder in the owner's Google Drive and makes a dated folder inside it for this copy.\n- Makes the \"Omnivarus backups\" folder if it is missing.\n- Reuses today's dated folder if a run already made one today.\n- Touches nothing else in the Drive.",
+          "executionPolicy": {
+            "maxAttempts": 3,
+            "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+            "retryBaseMs": 2000,
+            "hasCustomShouldRetry": false
+          },
+          "connectorId": "google_drive",
+          "connectionId": "std_01mavmdzzvfqt81n7vqxt9zedn"
+        }
+      },
+      {
+        "id": "node-2",
+        "label": "Table files",
+        "loop": {
+          "groupId": "table-files",
+          "connector": {
+            "stepIdTemplate": "export-{part.id}",
+            "description": "Reads one table, or one 50,000-row slice of it, from the database, compresses it as a CSV file and uploads it to this run's dated folder. A retry replaces the file instead of adding a second one.",
+            "executionPolicy": {
+              "maxAttempts": 3,
+              "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+              "retryBaseMs": 5000,
+              "hasCustomShouldRetry": false,
+              "timeoutMs": 300000
+            },
+            "connectorId": "google_drive",
+            "connectionId": "std_01mavmdzzvfqt81n7vqxt9zedn"
+          }
+        }
+      },
+      {
+        "id": "node-3",
+        "label": "Check the copy",
+        "connector": {
+          "stepId": "check-copy",
+          "description": "Compares the files in Drive with the database and marks the copy as finished.\n- Adds up the rows in the uploaded files for each table and counts the database again.\n- Stops the run with an error if any table differs, so a wrong copy is never marked finished and nothing older is cleared.\n- Adds a manifest file listing each table's files, sizes and row counts.",
+          "executionPolicy": {
+            "maxAttempts": 1,
+            "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_EXPONENTIAL",
+            "retryBaseMs": 500,
+            "hasCustomShouldRetry": false
+          },
+          "connectorId": "google_drive",
+          "connectionId": "std_01mavmdzzvfqt81n7vqxt9zedn"
+        }
+      },
+      {
+        "id": "node-4",
+        "label": "Clear older copies",
+        "connector": {
+          "stepId": "clear-old-copies",
+          "description": "Moves older copies to the Drive bin, which Google empties after 30 days.\n- Keeps the 8 newest finished copies.\n- Keeps the first copy of every month for good.\n- Only ever touches dated folders this backup made; nothing else in the Drive.",
+          "executionPolicy": {
+            "maxAttempts": 2,
+            "retryBackoffStrategy": "WORKFLOW_MANIFEST_RETRY_BACKOFF_STRATEGY_V1_FIXED",
+            "retryBaseMs": 3000,
+            "hasCustomShouldRetry": false
+          },
+          "connectorId": "google_drive",
+          "connectionId": "std_01mavmdzzvfqt81n7vqxt9zedn"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "source": "node-0",
+        "target": "node-1",
+        "order": {}
+      },
+      {
+        "source": "node-1",
+        "target": "node-2",
+        "order": {}
+      },
+      {
+        "source": "node-2",
+        "target": "node-3",
+        "order": {}
+      },
+      {
+        "source": "node-3",
+        "target": "node-4",
+        "order": {}
+      }
+    ],
+    "diagnostics": []
+  },
+  "current": true,
+  "routePath": "/api/workflows"
+}
