@@ -4158,5 +4158,7 @@
   "Tracked repos sit in {n} sectors. Most of the last 7 days' measured star gain came from one repo.": "추적 저장소는 {n}개 섹터에 있습니다. 지난 7일간 측정된 스타 증가의 대부분은 한 저장소에서 나왔습니다.",
   "Tracked repos sit in {n} sectors.": "추적 저장소는 {n}개 섹터에 있습니다.",
   "7-day stars": "7일 스타",
-  "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "'7일 스타'는 7일 측정값이 있는 저장소만 셉니다. 대시는 그 섹터에 아직 측정값이 없다는 뜻입니다. 섹터는 Omnivarus의 분류이며 빌더가 고른 라벨이 아닙니다."
+  "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "'7일 스타'는 7일 측정값이 있는 저장소만 셉니다. 대시는 그 섹터에 아직 측정값이 없다는 뜻입니다. 섹터는 Omnivarus의 분류이며 빌더가 고른 라벨이 아닙니다.",
+  "Builder profiles use the full width on desktop": "빌더 프로필이 데스크톱에서 전체 너비를 사용합니다",
+  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "넓은 화면에서 빌더 페이지는 약 1,000px에서 끝나 오른쪽이 비어 있었습니다. 이제 통계가 페이지 전체에 걸쳐 표시되고, 1,280px부터는 저장소 목록이 메인 열에, 섹터 분포·다음에 커밋하기도 함·함께 만드는 사람들은 옆 열에 놓입니다. 휴대폰과 태블릿의 순서는 그대로입니다. 표시만 바뀌며 데이터베이스, 점수, 라벨, 플래그, Calls는 바뀌지 않습니다."
 }

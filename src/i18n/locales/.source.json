@@ -3975,7 +3975,9 @@
   "Tracked repos sit in {n} sectors. Most of the last 7 days' measured star gain came from one repo.": "6b1e0b432a",
   "Tracked repos sit in {n} sectors.": "478fed5d5c",
   "7-day stars": "480732a4f7",
-  "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a"
+  "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a",
+  "Builder profiles use the full width on desktop": "a56a77ce28",
+  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -7973,7 +7975,9 @@
   "Tracked repos sit in {n} sectors. Most of the last 7 days' measured star gain came from one repo.": "6b1e0b432a",
   "Tracked repos sit in {n} sectors.": "478fed5d5c",
   "7-day stars": "480732a4f7",
-  "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a"
+  "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a",
+  "Builder profiles use the full width on desktop": "a56a77ce28",
+  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -11971,7 +11975,9 @@
   "Tracked repos sit in {n} sectors. Most of the last 7 days' measured star gain came from one repo.": "6b1e0b432a",
   "Tracked repos sit in {n} sectors.": "478fed5d5c",
   "7-day stars": "480732a4f7",
-  "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a"
+  "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a",
+  "Builder profiles use the full width on desktop": "a56a77ce28",
+  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -15969,7 +15975,9 @@
   "Tracked repos sit in {n} sectors. Most of the last 7 days' measured star gain came from one repo.": "6b1e0b432a",
   "Tracked repos sit in {n} sectors.": "478fed5d5c",
   "7-day stars": "480732a4f7",
-  "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a"
+  "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a",
+  "Builder profiles use the full width on desktop": "a56a77ce28",
+  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -19967,7 +19975,9 @@
   "Tracked repos sit in {n} sectors. Most of the last 7 days' measured star gain came from one repo.": "6b1e0b432a",
   "Tracked repos sit in {n} sectors.": "478fed5d5c",
   "7-day stars": "480732a4f7",
-  "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a"
+  "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a",
+  "Builder profiles use the full width on desktop": "a56a77ce28",
+  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -23968,7 +23978,9 @@
   "Tracked repos sit in {n} sectors. Most of the last 7 days' measured star gain came from one repo.": "6b1e0b432a",
   "Tracked repos sit in {n} sectors.": "478fed5d5c",
   "7-day stars": "480732a4f7",
-  "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a"
+  "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a",
+  "Builder profiles use the full width on desktop": "a56a77ce28",
+  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -27946,7 +27958,9 @@
   "Tracked repos sit in {n} sectors. Most of the last 7 days' measured star gain came from one repo.": "6b1e0b432a",
   "Tracked repos sit in {n} sectors.": "478fed5d5c",
   "7-day stars": "480732a4f7",
-  "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a"
+  "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a",
+  "Builder profiles use the full width on desktop": "a56a77ce28",
+  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -31924,7 +31938,9 @@
   "Tracked repos sit in {n} sectors. Most of the last 7 days' measured star gain came from one repo.": "6b1e0b432a",
   "Tracked repos sit in {n} sectors.": "478fed5d5c",
   "7-day stars": "480732a4f7",
-  "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a"
+  "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a",
+  "Builder profiles use the full width on desktop": "a56a77ce28",
+  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -35902,7 +35918,9 @@
   "Tracked repos sit in {n} sectors. Most of the last 7 days' measured star gain came from one repo.": "6b1e0b432a",
   "Tracked repos sit in {n} sectors.": "478fed5d5c",
   "7-day stars": "480732a4f7",
-  "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a"
+  "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a",
+  "Builder profiles use the full width on desktop": "a56a77ce28",
+  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -39903,7 +39921,9 @@
   "Tracked repos sit in {n} sectors. Most of the last 7 days' measured star gain came from one repo.": "6b1e0b432a",
   "Tracked repos sit in {n} sectors.": "478fed5d5c",
   "7-day stars": "480732a4f7",
-  "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a"
+  "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a",
+  "Builder profiles use the full width on desktop": "a56a77ce28",
+  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -43902,6 +43922,8 @@
   "Tracked repos sit in {n} sectors. Most of the last 7 days' measured star gain came from one repo.": "6b1e0b432a",
   "Tracked repos sit in {n} sectors.": "478fed5d5c",
   "7-day stars": "480732a4f7",
-  "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a"
+  "7-day stars counts only repos with a measured 7-day reading. A dash means none in that sector has one yet. Sectors are how Omnivarus sorts the repos, not a label the builder chose.": "8832db893a",
+  "Builder profiles use the full width on desktop": "a56a77ce28",
+  "On wide screens a builder's page used to stop at about 1,000px and leave the right side empty. Now the stats run across the page, and from 1,280px the repo list sits in the main column with Sector footprint, Also commits to and Builds with in a column beside it. Phones and tablets keep the same order as before. Display only: no database, score, label, flag or Call changes.": "dfbd3c169b"
  }
 }
