@@ -49,9 +49,9 @@ export function SectorBreadth({ breadth: b }: { breadth: Breadth | null }) {
   const p2 = Math.round((top1 + next2) * 100) - p1;
   const p3 = b.gained > 0 ? 100 - p1 - p2 : 0;
   return (
-    <div>
+    <div className="flex h-full flex-col">
       <SectionLabel>{tr("Is growth broad or one hit?")}</SectionLabel>
-      <div className="panel mt-4 space-y-4 p-4">
+      <div className="panel mt-4 flex-1 space-y-4 p-4">
         <div>
           <p className={`font-display text-base ${v.tone}`}>{tr(v.title)}</p>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -80,27 +80,27 @@ export function SectorBreadth({ breadth: b }: { breadth: Breadth | null }) {
           </>
         ) : null}
         <dl className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
-          <div>
+          <div className="flex flex-col">
             <dt className="label-mono text-muted-foreground">
               {tr("Stars gained, latest 7-day reading")}
             </dt>
-            <dd className="num mt-1 text-lg">{num(b.gained)}</dd>
+            <dd className="num mt-auto pt-1 text-lg">{num(b.gained)}</dd>
           </div>
-          <div>
+          <div className="flex flex-col">
             <dt className="label-mono text-muted-foreground">{tr("Measured repos that grew")}</dt>
-            <dd className="num mt-1 text-lg">
+            <dd className="num mt-auto pt-1 text-lg">
               {tr("{grew} of {measured}", { grew: b.grew, measured: b.measured })}
             </dd>
           </div>
-          <div>
+          <div className="flex flex-col">
             <dt className="label-mono text-muted-foreground">{tr("Half the gain came from")}</dt>
-            <dd className="num mt-1 text-lg">
+            <dd className="num mt-auto pt-1 text-lg">
               {b.halfBy === null ? "—" : tr("{n} repos", { n: b.halfBy })}
             </dd>
           </div>
-          <div>
+          <div className="flex flex-col">
             <dt className="label-mono text-muted-foreground">{tr("Measured")}</dt>
-            <dd className="num mt-1 text-lg">
+            <dd className="num mt-auto pt-1 text-lg">
               {tr("{measured} of {tracked}", { measured: b.measured, tracked: b.tracked })}
             </dd>
           </div>

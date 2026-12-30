@@ -3915,7 +3915,9 @@
   "Stars gained, recorded days {range}": "1482575e36",
   "Each repo's latest 7-day reading can end at a different time, so this total can differ from the day-by-day figures further down, which add up whole recorded days.": "c11dbc0b72",
   "Small numbers on sector pages read right": "5bd7c407ed",
-  "Sector pages no longer round a small daily growth down to +0.00% or a small share down to 0.0%: they keep enough digits to show it, or print <0.1%. The two stars-gained figures now say what they count, each repo's latest 7-day reading in Growth spread and whole recorded days in the history, and the page explains why the two can differ. No database, score, label, flag or Call changes.": "82678f4ff7"
+  "Sector pages no longer round a small daily growth down to +0.00% or a small share down to 0.0%: they keep enough digits to show it, or print <0.1%. The two stars-gained figures now say what they count, each repo's latest 7-day reading in Growth spread and whole recorded days in the history, and the page explains why the two can differ. No database, score, label, flag or Call changes.": "82678f4ff7",
+  "Sector page panels line up": "4c8e615268",
+  "On sector pages, the figures in each panel now sit on one line even when their labels wrap to two or three lines, and the paired panels on wide screens end at the same height. No database, score, label, flag or Call changes.": "3001105ab8"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -7853,7 +7855,9 @@
   "Stars gained, recorded days {range}": "1482575e36",
   "Each repo's latest 7-day reading can end at a different time, so this total can differ from the day-by-day figures further down, which add up whole recorded days.": "c11dbc0b72",
   "Small numbers on sector pages read right": "5bd7c407ed",
-  "Sector pages no longer round a small daily growth down to +0.00% or a small share down to 0.0%: they keep enough digits to show it, or print <0.1%. The two stars-gained figures now say what they count, each repo's latest 7-day reading in Growth spread and whole recorded days in the history, and the page explains why the two can differ. No database, score, label, flag or Call changes.": "82678f4ff7"
+  "Sector pages no longer round a small daily growth down to +0.00% or a small share down to 0.0%: they keep enough digits to show it, or print <0.1%. The two stars-gained figures now say what they count, each repo's latest 7-day reading in Growth spread and whole recorded days in the history, and the page explains why the two can differ. No database, score, label, flag or Call changes.": "82678f4ff7",
+  "Sector page panels line up": "4c8e615268",
+  "On sector pages, the figures in each panel now sit on one line even when their labels wrap to two or three lines, and the paired panels on wide screens end at the same height. No database, score, label, flag or Call changes.": "3001105ab8"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -11791,7 +11795,9 @@
   "Stars gained, recorded days {range}": "1482575e36",
   "Each repo's latest 7-day reading can end at a different time, so this total can differ from the day-by-day figures further down, which add up whole recorded days.": "c11dbc0b72",
   "Small numbers on sector pages read right": "5bd7c407ed",
-  "Sector pages no longer round a small daily growth down to +0.00% or a small share down to 0.0%: they keep enough digits to show it, or print <0.1%. The two stars-gained figures now say what they count, each repo's latest 7-day reading in Growth spread and whole recorded days in the history, and the page explains why the two can differ. No database, score, label, flag or Call changes.": "82678f4ff7"
+  "Sector pages no longer round a small daily growth down to +0.00% or a small share down to 0.0%: they keep enough digits to show it, or print <0.1%. The two stars-gained figures now say what they count, each repo's latest 7-day reading in Growth spread and whole recorded days in the history, and the page explains why the two can differ. No database, score, label, flag or Call changes.": "82678f4ff7",
+  "Sector page panels line up": "4c8e615268",
+  "On sector pages, the figures in each panel now sit on one line even when their labels wrap to two or three lines, and the paired panels on wide screens end at the same height. No database, score, label, flag or Call changes.": "3001105ab8"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -15729,7 +15735,9 @@
   "Stars gained, recorded days {range}": "1482575e36",
   "Each repo's latest 7-day reading can end at a different time, so this total can differ from the day-by-day figures further down, which add up whole recorded days.": "c11dbc0b72",
   "Small numbers on sector pages read right": "5bd7c407ed",
-  "Sector pages no longer round a small daily growth down to +0.00% or a small share down to 0.0%: they keep enough digits to show it, or print <0.1%. The two stars-gained figures now say what they count, each repo's latest 7-day reading in Growth spread and whole recorded days in the history, and the page explains why the two can differ. No database, score, label, flag or Call changes.": "82678f4ff7"
+  "Sector pages no longer round a small daily growth down to +0.00% or a small share down to 0.0%: they keep enough digits to show it, or print <0.1%. The two stars-gained figures now say what they count, each repo's latest 7-day reading in Growth spread and whole recorded days in the history, and the page explains why the two can differ. No database, score, label, flag or Call changes.": "82678f4ff7",
+  "Sector page panels line up": "4c8e615268",
+  "On sector pages, the figures in each panel now sit on one line even when their labels wrap to two or three lines, and the paired panels on wide screens end at the same height. No database, score, label, flag or Call changes.": "3001105ab8"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -19667,7 +19675,9 @@
   "Stars gained, recorded days {range}": "1482575e36",
   "Each repo's latest 7-day reading can end at a different time, so this total can differ from the day-by-day figures further down, which add up whole recorded days.": "c11dbc0b72",
   "Small numbers on sector pages read right": "5bd7c407ed",
-  "Sector pages no longer round a small daily growth down to +0.00% or a small share down to 0.0%: they keep enough digits to show it, or print <0.1%. The two stars-gained figures now say what they count, each repo's latest 7-day reading in Growth spread and whole recorded days in the history, and the page explains why the two can differ. No database, score, label, flag or Call changes.": "82678f4ff7"
+  "Sector pages no longer round a small daily growth down to +0.00% or a small share down to 0.0%: they keep enough digits to show it, or print <0.1%. The two stars-gained figures now say what they count, each repo's latest 7-day reading in Growth spread and whole recorded days in the history, and the page explains why the two can differ. No database, score, label, flag or Call changes.": "82678f4ff7",
+  "Sector page panels line up": "4c8e615268",
+  "On sector pages, the figures in each panel now sit on one line even when their labels wrap to two or three lines, and the paired panels on wide screens end at the same height. No database, score, label, flag or Call changes.": "3001105ab8"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -23608,7 +23618,9 @@
   "Stars gained, recorded days {range}": "1482575e36",
   "Each repo's latest 7-day reading can end at a different time, so this total can differ from the day-by-day figures further down, which add up whole recorded days.": "c11dbc0b72",
   "Small numbers on sector pages read right": "5bd7c407ed",
-  "Sector pages no longer round a small daily growth down to +0.00% or a small share down to 0.0%: they keep enough digits to show it, or print <0.1%. The two stars-gained figures now say what they count, each repo's latest 7-day reading in Growth spread and whole recorded days in the history, and the page explains why the two can differ. No database, score, label, flag or Call changes.": "82678f4ff7"
+  "Sector pages no longer round a small daily growth down to +0.00% or a small share down to 0.0%: they keep enough digits to show it, or print <0.1%. The two stars-gained figures now say what they count, each repo's latest 7-day reading in Growth spread and whole recorded days in the history, and the page explains why the two can differ. No database, score, label, flag or Call changes.": "82678f4ff7",
+  "Sector page panels line up": "4c8e615268",
+  "On sector pages, the figures in each panel now sit on one line even when their labels wrap to two or three lines, and the paired panels on wide screens end at the same height. No database, score, label, flag or Call changes.": "3001105ab8"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -27526,7 +27538,9 @@
   "Stars gained, recorded days {range}": "1482575e36",
   "Each repo's latest 7-day reading can end at a different time, so this total can differ from the day-by-day figures further down, which add up whole recorded days.": "c11dbc0b72",
   "Small numbers on sector pages read right": "5bd7c407ed",
-  "Sector pages no longer round a small daily growth down to +0.00% or a small share down to 0.0%: they keep enough digits to show it, or print <0.1%. The two stars-gained figures now say what they count, each repo's latest 7-day reading in Growth spread and whole recorded days in the history, and the page explains why the two can differ. No database, score, label, flag or Call changes.": "82678f4ff7"
+  "Sector pages no longer round a small daily growth down to +0.00% or a small share down to 0.0%: they keep enough digits to show it, or print <0.1%. The two stars-gained figures now say what they count, each repo's latest 7-day reading in Growth spread and whole recorded days in the history, and the page explains why the two can differ. No database, score, label, flag or Call changes.": "82678f4ff7",
+  "Sector page panels line up": "4c8e615268",
+  "On sector pages, the figures in each panel now sit on one line even when their labels wrap to two or three lines, and the paired panels on wide screens end at the same height. No database, score, label, flag or Call changes.": "3001105ab8"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -31444,7 +31458,9 @@
   "Stars gained, recorded days {range}": "1482575e36",
   "Each repo's latest 7-day reading can end at a different time, so this total can differ from the day-by-day figures further down, which add up whole recorded days.": "c11dbc0b72",
   "Small numbers on sector pages read right": "5bd7c407ed",
-  "Sector pages no longer round a small daily growth down to +0.00% or a small share down to 0.0%: they keep enough digits to show it, or print <0.1%. The two stars-gained figures now say what they count, each repo's latest 7-day reading in Growth spread and whole recorded days in the history, and the page explains why the two can differ. No database, score, label, flag or Call changes.": "82678f4ff7"
+  "Sector pages no longer round a small daily growth down to +0.00% or a small share down to 0.0%: they keep enough digits to show it, or print <0.1%. The two stars-gained figures now say what they count, each repo's latest 7-day reading in Growth spread and whole recorded days in the history, and the page explains why the two can differ. No database, score, label, flag or Call changes.": "82678f4ff7",
+  "Sector page panels line up": "4c8e615268",
+  "On sector pages, the figures in each panel now sit on one line even when their labels wrap to two or three lines, and the paired panels on wide screens end at the same height. No database, score, label, flag or Call changes.": "3001105ab8"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -35362,7 +35378,9 @@
   "Stars gained, recorded days {range}": "1482575e36",
   "Each repo's latest 7-day reading can end at a different time, so this total can differ from the day-by-day figures further down, which add up whole recorded days.": "c11dbc0b72",
   "Small numbers on sector pages read right": "5bd7c407ed",
-  "Sector pages no longer round a small daily growth down to +0.00% or a small share down to 0.0%: they keep enough digits to show it, or print <0.1%. The two stars-gained figures now say what they count, each repo's latest 7-day reading in Growth spread and whole recorded days in the history, and the page explains why the two can differ. No database, score, label, flag or Call changes.": "82678f4ff7"
+  "Sector pages no longer round a small daily growth down to +0.00% or a small share down to 0.0%: they keep enough digits to show it, or print <0.1%. The two stars-gained figures now say what they count, each repo's latest 7-day reading in Growth spread and whole recorded days in the history, and the page explains why the two can differ. No database, score, label, flag or Call changes.": "82678f4ff7",
+  "Sector page panels line up": "4c8e615268",
+  "On sector pages, the figures in each panel now sit on one line even when their labels wrap to two or three lines, and the paired panels on wide screens end at the same height. No database, score, label, flag or Call changes.": "3001105ab8"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -39303,7 +39321,9 @@
   "Stars gained, recorded days {range}": "1482575e36",
   "Each repo's latest 7-day reading can end at a different time, so this total can differ from the day-by-day figures further down, which add up whole recorded days.": "c11dbc0b72",
   "Small numbers on sector pages read right": "5bd7c407ed",
-  "Sector pages no longer round a small daily growth down to +0.00% or a small share down to 0.0%: they keep enough digits to show it, or print <0.1%. The two stars-gained figures now say what they count, each repo's latest 7-day reading in Growth spread and whole recorded days in the history, and the page explains why the two can differ. No database, score, label, flag or Call changes.": "82678f4ff7"
+  "Sector pages no longer round a small daily growth down to +0.00% or a small share down to 0.0%: they keep enough digits to show it, or print <0.1%. The two stars-gained figures now say what they count, each repo's latest 7-day reading in Growth spread and whole recorded days in the history, and the page explains why the two can differ. No database, score, label, flag or Call changes.": "82678f4ff7",
+  "Sector page panels line up": "4c8e615268",
+  "On sector pages, the figures in each panel now sit on one line even when their labels wrap to two or three lines, and the paired panels on wide screens end at the same height. No database, score, label, flag or Call changes.": "3001105ab8"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -43242,6 +43262,8 @@
   "Stars gained, recorded days {range}": "1482575e36",
   "Each repo's latest 7-day reading can end at a different time, so this total can differ from the day-by-day figures further down, which add up whole recorded days.": "c11dbc0b72",
   "Small numbers on sector pages read right": "5bd7c407ed",
-  "Sector pages no longer round a small daily growth down to +0.00% or a small share down to 0.0%: they keep enough digits to show it, or print <0.1%. The two stars-gained figures now say what they count, each repo's latest 7-day reading in Growth spread and whole recorded days in the history, and the page explains why the two can differ. No database, score, label, flag or Call changes.": "82678f4ff7"
+  "Sector pages no longer round a small daily growth down to +0.00% or a small share down to 0.0%: they keep enough digits to show it, or print <0.1%. The two stars-gained figures now say what they count, each repo's latest 7-day reading in Growth spread and whole recorded days in the history, and the page explains why the two can differ. No database, score, label, flag or Call changes.": "82678f4ff7",
+  "Sector page panels line up": "4c8e615268",
+  "On sector pages, the figures in each panel now sit on one line even when their labels wrap to two or three lines, and the paired panels on wide screens end at the same height. No database, score, label, flag or Call changes.": "3001105ab8"
  }
 }
