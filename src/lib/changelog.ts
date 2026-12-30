@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("Calls and Breakouts get their own Discord channels"),
+    body: msg(
+      "Discord alerts now go to two channels: new Calls and their 7- and 30-day grades to #call-alerts, and new Breakouts to #breakout-alerts. Each channel has its own limit of five posts an hour, so a busy Breakout hour can no longer bury a Call. Until the second channel is set up, both keep posting to #call-alerts as before. Site admins can test each channel on its own. No change to what is posted, or to scores, labels, flags or Calls.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("Clearer grade times on Call receipts"),
     body: msg(
       "Under each grade, a Call receipt now shows two times: the star reading the grade used and the mark it was graded for. Call #2, for example, shows a day-7 reading at 04:14 UTC and a mark at 05:25 UTC on 30 Dec, so an early reading no longer looks like an early grade. When a countdown reaches zero it now says the mark is reached and the grade follows within a few minutes. Display only: no database, score, label, flag or Call changes.",

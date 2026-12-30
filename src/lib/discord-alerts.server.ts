@@ -1,12 +1,14 @@
-// Posts Calls, Call grades and new Breakouts to the Omnivarus Discord through a channel webhook.
+// Posts Calls and Call grades, and new Breakouts, to the Omnivarus Discord through channel webhooks
+// (one for Calls, one for Breakouts; the older shared webhook covers whichever is not set).
 // Best effort: no webhook set, a Discord outage or a rate limit skips posting and never fails the job.
 import { isAdult } from "@/lib/adult";
 import {
+  alertHooks,
   breakoutEvents,
   callEvents,
-  runMessages,
-  validWebhook,
+  plan,
   type AlertBreakout,
+  type AlertChannel,
   type AlertCall,
   type AlertState,
 } from "@/lib/discord-alerts";
@@ -36,8 +38,8 @@ export async function post(url: string, content: string): Promise<"ok" | "stop">
 export async function postDiscordAlerts(
   now = Date.now(),
 ): Promise<{ posted: number; skipped?: string }> {
-  const url = process.env["DISCORD_ALERTS_WEBHOOK_URL"]?.trim();
-  if (!validWebhook(url)) return { posted: 0, skipped: "no webhook" };
+  const hooks = alertHooks(process.env);
+  if (!hooks.calls && !hooks.breakouts) return { posted: 0, skipped: "no webhook" };
   try {
     const db = await admin();
     const [stateRow, calls, repos] = await Promise.all([
@@ -87,9 +89,12 @@ export async function postDiscordAlerts(
     // Save first, so a crash mid-post can never post the same event twice.
     await save(db, { cursor: c.cursor, breakouts: b.breakouts });
     let posted = 0;
-    for (const msg of runMessages(events)) {
-      if ((await post(url, msg)) === "stop") break;
-      posted += 1;
+    // Each channel posts on its own: a Discord refusal in one never stops the other.
+    for (const { url, messages } of plan(events, hooks)) {
+      for (const msg of messages) {
+        if ((await post(url, msg)) === "stop") break;
+        posted += 1;
+      }
     }
     return { posted };
   } catch {
@@ -103,28 +108,38 @@ async function save(db: Awaited<ReturnType<typeof admin>>, value: AlertState) {
     .upsert({ key: STATE_KEY, value: value as never, updated_at: new Date().toISOString() });
 }
 
-/** Cool-down for the admin test button, per server instance. */
+/** Cool-down for the admin test buttons, per channel and server instance. */
 export const TEST_ALERT_COOLDOWN_MS = 60_000;
-let lastTestAt = 0;
+const lastTestAt: Record<AlertChannel, number> = { calls: 0, breakouts: 0 };
 
 export type TestAlertResult =
-  | { result: "sent"; at: string }
+  | { result: "sent"; at: string; shared: boolean }
   | { result: "no webhook" }
   | { result: "discord refused" }
   | { result: "too soon"; retryInSeconds: number };
 
-/** Posts one clearly labelled test line, so an admin can see alerts reach the channel. */
-export async function sendTestAlert(now = Date.now()): Promise<TestAlertResult> {
-  const url = process.env["DISCORD_ALERTS_WEBHOOK_URL"]?.trim();
-  if (!validWebhook(url)) return { result: "no webhook" };
-  const wait = lastTestAt + TEST_ALERT_COOLDOWN_MS - now;
+const TEST_NAME: Record<AlertChannel, string> = { calls: "Calls", breakouts: "Breakouts" };
+
+/** Posts one clearly labelled test line to one channel, so an admin can see alerts reach it. */
+export async function sendTestAlert(
+  channel: AlertChannel = "calls",
+  now = Date.now(),
+): Promise<TestAlertResult> {
+  const hooks = alertHooks(process.env);
+  const url = hooks[channel];
+  if (!url) return { result: "no webhook" };
+  const wait = lastTestAt[channel] + TEST_ALERT_COOLDOWN_MS - now;
   if (wait > 0) return { result: "too soon", retryInSeconds: Math.ceil(wait / 1000) };
-  lastTestAt = now;
+  lastTestAt[channel] = now;
   const at = new Date(now).toISOString();
-  const text = `🧪 TEST alert from omnivarus.dev site controls, ${at.slice(0, 16).replace("T", " ")} UTC. Not a Call or a Breakout: nothing to act on.`;
-  return (await post(url, text)) === "ok" ? { result: "sent", at } : { result: "discord refused" };
+  const text = `🧪 TEST ${TEST_NAME[channel]} alert from omnivarus.dev site controls, ${at.slice(0, 16).replace("T", " ")} UTC. Not a real ${channel === "calls" ? "Call" : "Breakout"}: nothing to act on.`;
+  const shared = hooks.calls === hooks.breakouts;
+  return (await post(url, text)) === "ok"
+    ? { result: "sent", at, shared }
+    : { result: "discord refused" };
 }
 
 export function resetTestAlertCooldown(): void {
-  lastTestAt = 0;
+  lastTestAt.calls = 0;
+  lastTestAt.breakouts = 0;
 }
