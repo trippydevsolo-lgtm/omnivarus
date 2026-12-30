@@ -4010,7 +4010,18 @@
   "Builder profiles show upkeep": "7ff4119e6c",
   "Builder profiles now have an Upkeep panel: how many tracked repos had code pushed in the last 30 and 90 days, how many are archived, and when each one was last pushed, as GitHub reported it at our latest reading. A push to any branch counts, bots included, so it shows a repo is not abandoned rather than that it is well maintained. Display only: no database, score, label, flag or Call changes.": "1ca7aedf9b",
   "{n} more repos, pushed longer ago, are in Repositories on the radar.": "b51306e84b",
-  "1 more repo, pushed longer ago, is in Repositories on the radar.": "0b0cc57812"
+  "1 more repo, pushed longer ago, is in Repositories on the radar.": "0b0cc57812",
+  "Started": "faa9e7e7ef",
+  "Joined": "43a1c6266f",
+  "Seen in the last 30 days": "5b031d402b",
+  "Recent moves": "603f45d08b",
+  "A move is a builder with 1,000 or more followers starting a repo under 30 days old, or making their first commits to an older repo within 14 days. Omnivarus reads a few repos' commits every hour, so the date is when we first saw the move, which can be days after it happened.": "595d13ab03",
+  "Seen {seen} · first commit {first}": "6636f31193",
+  "Seen {seen}": "9ab64f9503",
+  "1 older move not listed.": "31e8a43170",
+  "{n} older moves not listed.": "7666d12690",
+  "Builder profiles show recent moves": "5d915f77c3",
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -8043,7 +8054,18 @@
   "Builder profiles show upkeep": "7ff4119e6c",
   "Builder profiles now have an Upkeep panel: how many tracked repos had code pushed in the last 30 and 90 days, how many are archived, and when each one was last pushed, as GitHub reported it at our latest reading. A push to any branch counts, bots included, so it shows a repo is not abandoned rather than that it is well maintained. Display only: no database, score, label, flag or Call changes.": "1ca7aedf9b",
   "{n} more repos, pushed longer ago, are in Repositories on the radar.": "b51306e84b",
-  "1 more repo, pushed longer ago, is in Repositories on the radar.": "0b0cc57812"
+  "1 more repo, pushed longer ago, is in Repositories on the radar.": "0b0cc57812",
+  "Started": "faa9e7e7ef",
+  "Joined": "43a1c6266f",
+  "Seen in the last 30 days": "5b031d402b",
+  "Recent moves": "603f45d08b",
+  "A move is a builder with 1,000 or more followers starting a repo under 30 days old, or making their first commits to an older repo within 14 days. Omnivarus reads a few repos' commits every hour, so the date is when we first saw the move, which can be days after it happened.": "595d13ab03",
+  "Seen {seen} · first commit {first}": "6636f31193",
+  "Seen {seen}": "9ab64f9503",
+  "1 older move not listed.": "31e8a43170",
+  "{n} older moves not listed.": "7666d12690",
+  "Builder profiles show recent moves": "5d915f77c3",
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -12076,7 +12098,18 @@
   "Builder profiles show upkeep": "7ff4119e6c",
   "Builder profiles now have an Upkeep panel: how many tracked repos had code pushed in the last 30 and 90 days, how many are archived, and when each one was last pushed, as GitHub reported it at our latest reading. A push to any branch counts, bots included, so it shows a repo is not abandoned rather than that it is well maintained. Display only: no database, score, label, flag or Call changes.": "1ca7aedf9b",
   "{n} more repos, pushed longer ago, are in Repositories on the radar.": "b51306e84b",
-  "1 more repo, pushed longer ago, is in Repositories on the radar.": "0b0cc57812"
+  "1 more repo, pushed longer ago, is in Repositories on the radar.": "0b0cc57812",
+  "Started": "faa9e7e7ef",
+  "Joined": "43a1c6266f",
+  "Seen in the last 30 days": "5b031d402b",
+  "Recent moves": "603f45d08b",
+  "A move is a builder with 1,000 or more followers starting a repo under 30 days old, or making their first commits to an older repo within 14 days. Omnivarus reads a few repos' commits every hour, so the date is when we first saw the move, which can be days after it happened.": "595d13ab03",
+  "Seen {seen} · first commit {first}": "6636f31193",
+  "Seen {seen}": "9ab64f9503",
+  "1 older move not listed.": "31e8a43170",
+  "{n} older moves not listed.": "7666d12690",
+  "Builder profiles show recent moves": "5d915f77c3",
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -16109,7 +16142,18 @@
   "Builder profiles show upkeep": "7ff4119e6c",
   "Builder profiles now have an Upkeep panel: how many tracked repos had code pushed in the last 30 and 90 days, how many are archived, and when each one was last pushed, as GitHub reported it at our latest reading. A push to any branch counts, bots included, so it shows a repo is not abandoned rather than that it is well maintained. Display only: no database, score, label, flag or Call changes.": "1ca7aedf9b",
   "{n} more repos, pushed longer ago, are in Repositories on the radar.": "b51306e84b",
-  "1 more repo, pushed longer ago, is in Repositories on the radar.": "0b0cc57812"
+  "1 more repo, pushed longer ago, is in Repositories on the radar.": "0b0cc57812",
+  "Started": "faa9e7e7ef",
+  "Joined": "43a1c6266f",
+  "Seen in the last 30 days": "5b031d402b",
+  "Recent moves": "603f45d08b",
+  "A move is a builder with 1,000 or more followers starting a repo under 30 days old, or making their first commits to an older repo within 14 days. Omnivarus reads a few repos' commits every hour, so the date is when we first saw the move, which can be days after it happened.": "595d13ab03",
+  "Seen {seen} · first commit {first}": "6636f31193",
+  "Seen {seen}": "9ab64f9503",
+  "1 older move not listed.": "31e8a43170",
+  "{n} older moves not listed.": "7666d12690",
+  "Builder profiles show recent moves": "5d915f77c3",
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -20142,7 +20186,18 @@
   "Builder profiles show upkeep": "7ff4119e6c",
   "Builder profiles now have an Upkeep panel: how many tracked repos had code pushed in the last 30 and 90 days, how many are archived, and when each one was last pushed, as GitHub reported it at our latest reading. A push to any branch counts, bots included, so it shows a repo is not abandoned rather than that it is well maintained. Display only: no database, score, label, flag or Call changes.": "1ca7aedf9b",
   "{n} more repos, pushed longer ago, are in Repositories on the radar.": "b51306e84b",
-  "1 more repo, pushed longer ago, is in Repositories on the radar.": "0b0cc57812"
+  "1 more repo, pushed longer ago, is in Repositories on the radar.": "0b0cc57812",
+  "Started": "faa9e7e7ef",
+  "Joined": "43a1c6266f",
+  "Seen in the last 30 days": "5b031d402b",
+  "Recent moves": "603f45d08b",
+  "A move is a builder with 1,000 or more followers starting a repo under 30 days old, or making their first commits to an older repo within 14 days. Omnivarus reads a few repos' commits every hour, so the date is when we first saw the move, which can be days after it happened.": "595d13ab03",
+  "Seen {seen} · first commit {first}": "6636f31193",
+  "Seen {seen}": "9ab64f9503",
+  "1 older move not listed.": "31e8a43170",
+  "{n} older moves not listed.": "7666d12690",
+  "Builder profiles show recent moves": "5d915f77c3",
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -24178,7 +24233,18 @@
   "Builder profiles show upkeep": "7ff4119e6c",
   "Builder profiles now have an Upkeep panel: how many tracked repos had code pushed in the last 30 and 90 days, how many are archived, and when each one was last pushed, as GitHub reported it at our latest reading. A push to any branch counts, bots included, so it shows a repo is not abandoned rather than that it is well maintained. Display only: no database, score, label, flag or Call changes.": "1ca7aedf9b",
   "{n} more repos, pushed longer ago, are in Repositories on the radar.": "b51306e84b",
-  "1 more repo, pushed longer ago, is in Repositories on the radar.": "0b0cc57812"
+  "1 more repo, pushed longer ago, is in Repositories on the radar.": "0b0cc57812",
+  "Started": "faa9e7e7ef",
+  "Joined": "43a1c6266f",
+  "Seen in the last 30 days": "5b031d402b",
+  "Recent moves": "603f45d08b",
+  "A move is a builder with 1,000 or more followers starting a repo under 30 days old, or making their first commits to an older repo within 14 days. Omnivarus reads a few repos' commits every hour, so the date is when we first saw the move, which can be days after it happened.": "595d13ab03",
+  "Seen {seen} · first commit {first}": "6636f31193",
+  "Seen {seen}": "9ab64f9503",
+  "1 older move not listed.": "31e8a43170",
+  "{n} older moves not listed.": "7666d12690",
+  "Builder profiles show recent moves": "5d915f77c3",
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -28191,7 +28257,18 @@
   "Builder profiles show upkeep": "7ff4119e6c",
   "Builder profiles now have an Upkeep panel: how many tracked repos had code pushed in the last 30 and 90 days, how many are archived, and when each one was last pushed, as GitHub reported it at our latest reading. A push to any branch counts, bots included, so it shows a repo is not abandoned rather than that it is well maintained. Display only: no database, score, label, flag or Call changes.": "1ca7aedf9b",
   "{n} more repos, pushed longer ago, are in Repositories on the radar.": "b51306e84b",
-  "1 more repo, pushed longer ago, is in Repositories on the radar.": "0b0cc57812"
+  "1 more repo, pushed longer ago, is in Repositories on the radar.": "0b0cc57812",
+  "Started": "faa9e7e7ef",
+  "Joined": "43a1c6266f",
+  "Seen in the last 30 days": "5b031d402b",
+  "Recent moves": "603f45d08b",
+  "A move is a builder with 1,000 or more followers starting a repo under 30 days old, or making their first commits to an older repo within 14 days. Omnivarus reads a few repos' commits every hour, so the date is when we first saw the move, which can be days after it happened.": "595d13ab03",
+  "Seen {seen} · first commit {first}": "6636f31193",
+  "Seen {seen}": "9ab64f9503",
+  "1 older move not listed.": "31e8a43170",
+  "{n} older moves not listed.": "7666d12690",
+  "Builder profiles show recent moves": "5d915f77c3",
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -32204,7 +32281,18 @@
   "Builder profiles show upkeep": "7ff4119e6c",
   "Builder profiles now have an Upkeep panel: how many tracked repos had code pushed in the last 30 and 90 days, how many are archived, and when each one was last pushed, as GitHub reported it at our latest reading. A push to any branch counts, bots included, so it shows a repo is not abandoned rather than that it is well maintained. Display only: no database, score, label, flag or Call changes.": "1ca7aedf9b",
   "{n} more repos, pushed longer ago, are in Repositories on the radar.": "b51306e84b",
-  "1 more repo, pushed longer ago, is in Repositories on the radar.": "0b0cc57812"
+  "1 more repo, pushed longer ago, is in Repositories on the radar.": "0b0cc57812",
+  "Started": "faa9e7e7ef",
+  "Joined": "43a1c6266f",
+  "Seen in the last 30 days": "5b031d402b",
+  "Recent moves": "603f45d08b",
+  "A move is a builder with 1,000 or more followers starting a repo under 30 days old, or making their first commits to an older repo within 14 days. Omnivarus reads a few repos' commits every hour, so the date is when we first saw the move, which can be days after it happened.": "595d13ab03",
+  "Seen {seen} · first commit {first}": "6636f31193",
+  "Seen {seen}": "9ab64f9503",
+  "1 older move not listed.": "31e8a43170",
+  "{n} older moves not listed.": "7666d12690",
+  "Builder profiles show recent moves": "5d915f77c3",
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -36217,7 +36305,18 @@
   "Builder profiles show upkeep": "7ff4119e6c",
   "Builder profiles now have an Upkeep panel: how many tracked repos had code pushed in the last 30 and 90 days, how many are archived, and when each one was last pushed, as GitHub reported it at our latest reading. A push to any branch counts, bots included, so it shows a repo is not abandoned rather than that it is well maintained. Display only: no database, score, label, flag or Call changes.": "1ca7aedf9b",
   "{n} more repos, pushed longer ago, are in Repositories on the radar.": "b51306e84b",
-  "1 more repo, pushed longer ago, is in Repositories on the radar.": "0b0cc57812"
+  "1 more repo, pushed longer ago, is in Repositories on the radar.": "0b0cc57812",
+  "Started": "faa9e7e7ef",
+  "Joined": "43a1c6266f",
+  "Seen in the last 30 days": "5b031d402b",
+  "Recent moves": "603f45d08b",
+  "A move is a builder with 1,000 or more followers starting a repo under 30 days old, or making their first commits to an older repo within 14 days. Omnivarus reads a few repos' commits every hour, so the date is when we first saw the move, which can be days after it happened.": "595d13ab03",
+  "Seen {seen} · first commit {first}": "6636f31193",
+  "Seen {seen}": "9ab64f9503",
+  "1 older move not listed.": "31e8a43170",
+  "{n} older moves not listed.": "7666d12690",
+  "Builder profiles show recent moves": "5d915f77c3",
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -40253,7 +40352,18 @@
   "Builder profiles show upkeep": "7ff4119e6c",
   "Builder profiles now have an Upkeep panel: how many tracked repos had code pushed in the last 30 and 90 days, how many are archived, and when each one was last pushed, as GitHub reported it at our latest reading. A push to any branch counts, bots included, so it shows a repo is not abandoned rather than that it is well maintained. Display only: no database, score, label, flag or Call changes.": "1ca7aedf9b",
   "{n} more repos, pushed longer ago, are in Repositories on the radar.": "b51306e84b",
-  "1 more repo, pushed longer ago, is in Repositories on the radar.": "0b0cc57812"
+  "1 more repo, pushed longer ago, is in Repositories on the radar.": "0b0cc57812",
+  "Started": "faa9e7e7ef",
+  "Joined": "43a1c6266f",
+  "Seen in the last 30 days": "5b031d402b",
+  "Recent moves": "603f45d08b",
+  "A move is a builder with 1,000 or more followers starting a repo under 30 days old, or making their first commits to an older repo within 14 days. Omnivarus reads a few repos' commits every hour, so the date is when we first saw the move, which can be days after it happened.": "595d13ab03",
+  "Seen {seen} · first commit {first}": "6636f31193",
+  "Seen {seen}": "9ab64f9503",
+  "1 older move not listed.": "31e8a43170",
+  "{n} older moves not listed.": "7666d12690",
+  "Builder profiles show recent moves": "5d915f77c3",
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -44287,6 +44397,17 @@
   "Builder profiles show upkeep": "7ff4119e6c",
   "Builder profiles now have an Upkeep panel: how many tracked repos had code pushed in the last 30 and 90 days, how many are archived, and when each one was last pushed, as GitHub reported it at our latest reading. A push to any branch counts, bots included, so it shows a repo is not abandoned rather than that it is well maintained. Display only: no database, score, label, flag or Call changes.": "1ca7aedf9b",
   "{n} more repos, pushed longer ago, are in Repositories on the radar.": "b51306e84b",
-  "1 more repo, pushed longer ago, is in Repositories on the radar.": "0b0cc57812"
+  "1 more repo, pushed longer ago, is in Repositories on the radar.": "0b0cc57812",
+  "Started": "faa9e7e7ef",
+  "Joined": "43a1c6266f",
+  "Seen in the last 30 days": "5b031d402b",
+  "Recent moves": "603f45d08b",
+  "A move is a builder with 1,000 or more followers starting a repo under 30 days old, or making their first commits to an older repo within 14 days. Omnivarus reads a few repos' commits every hour, so the date is when we first saw the move, which can be days after it happened.": "595d13ab03",
+  "Seen {seen} · first commit {first}": "6636f31193",
+  "Seen {seen}": "9ab64f9503",
+  "1 older move not listed.": "31e8a43170",
+  "{n} older moves not listed.": "7666d12690",
+  "Builder profiles show recent moves": "5d915f77c3",
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "d3252cc39b"
  }
 }

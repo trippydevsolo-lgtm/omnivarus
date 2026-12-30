@@ -4192,5 +4192,16 @@
   "Builder profiles show upkeep": "Профили билдеров показывают поддержку",
   "Builder profiles now have an Upkeep panel: how many tracked repos had code pushed in the last 30 and 90 days, how many are archived, and when each one was last pushed, as GitHub reported it at our latest reading. A push to any branch counts, bots included, so it shows a repo is not abandoned rather than that it is well maintained. Display only: no database, score, label, flag or Call changes.": "В профилях билдеров появилась панель «Поддержка»: сколько отслеживаемых репозиториев получали пуши кода за последние 30 и 90 дней, сколько из них в архиве и когда в каждый пушили последний раз — по данным GitHub на момент нашего последнего чтения. Считается пуш в любую ветку, включая ботов, поэтому панель показывает, что репозиторий не заброшен, а не что он хорошо поддерживается. Только отображение: без изменений базы данных, оценок, меток, флагов и Calls.",
   "{n} more repos, pushed longer ago, are in Repositories on the radar.": "Ещё {n} репозитория с более давним пушем есть в разделе «Репозитории на радаре».",
-  "1 more repo, pushed longer ago, is in Repositories on the radar.": "Ещё 1 репозиторий с более давним пушем есть в разделе «Репозитории на радаре»."
+  "1 more repo, pushed longer ago, is in Repositories on the radar.": "Ещё 1 репозиторий с более давним пушем есть в разделе «Репозитории на радаре».",
+  "Started": "Начал",
+  "Joined": "Присоединился",
+  "Seen in the last 30 days": "Замечено за 30 дней",
+  "Recent moves": "Последние шаги",
+  "A move is a builder with 1,000 or more followers starting a repo under 30 days old, or making their first commits to an older repo within 14 days. Omnivarus reads a few repos' commits every hour, so the date is when we first saw the move, which can be days after it happened.": "Шаг — это когда разработчик с 1000 и более подписчиков создаёт репозиторий младше 30 дней или делает первые коммиты в более старый репозиторий в течение 14 дней. Omnivarus читает коммиты нескольких репозиториев каждый час, поэтому дата — это когда мы впервые заметили шаг, и она может отставать на несколько дней.",
+  "Seen {seen} · first commit {first}": "Замечено {seen} · первый коммит {first}",
+  "Seen {seen}": "Замечено {seen}",
+  "1 older move not listed.": "Ещё 1 более ранний шаг не показан.",
+  "{n} older moves not listed.": "Ещё {n} более ранних шага не показаны.",
+  "Builder profiles show recent moves": "Профили разработчиков показывают последние шаги",
+  "Builder profiles now have a Recent moves panel: each time Omnivarus saw the builder start a new repo or make their first commits to an existing one, with the date we first saw it. Moves are only recorded for builders with 1,000 or more followers, and the date can trail the real move by days, because a few repos' commits are read every hour. Display only: no database, score, label, flag or Call changes.": "В профилях разработчиков появилась панель «Последние шаги»: каждый раз, когда Omnivarus видел, что разработчик создал новый репозиторий или сделал первые коммиты в существующий, с датой, когда мы впервые это заметили. Шаги записываются только для разработчиков с 1000 и более подписчиков, а дата может отставать от реального шага на несколько дней, потому что коммиты нескольких репозиториев читаются раз в час. Только отображение: без изменений базы данных, оценок, меток, флагов и Calls."
 }
