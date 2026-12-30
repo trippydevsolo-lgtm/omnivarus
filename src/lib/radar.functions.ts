@@ -23,6 +23,7 @@ import {
 } from "./builders";
 import { LIST_COLS, SEED_STEPS, loadRepo, publicDb, runSweep, withSparks } from "./radar.server";
 import { ADULT_FILTER } from "./adult";
+import { OWNER_QUERY_MIN, ownerMatches, ownerQuery, type OwnerRepoIn } from "./owner-search";
 import { effectiveAsc, type VoteActivity } from "./sort-availability";
 import { SECTOR_NAMES } from "./sectors";
 import { sectorHeat, unsortedCount, type HeatInput, type SectorHeatData } from "./sector-heat";
@@ -834,3 +835,37 @@ export async function loadScreenerExport(
   }
   return { rows: rows.slice(0, maxRows), total };
 }
+
+/** Most repo rows one owner search reads: enough for every owner a short login text matches. */
+const OWNER_SEARCH_ROWS = 600;
+
+/**
+ * Builders whose login contains the search text, from listed repos only (no flagged or adult repos),
+ * so search boxes can offer the profile next to the repo results. Display only.
+ */
+export const searchOwners = createServerFn({ method: "GET" })
+  .inputValidator((d) => z.object({ q: z.string().max(80).default("") }).parse(d))
+  .handler(async ({ data }) => {
+    const q = ownerQuery(data.q);
+    if (q.length < OWNER_QUERY_MIN) return [];
+    try {
+      return await pageCache.get(`owners:${q.toLowerCase()}`, async () => {
+        const like = `%${q.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
+        const { data: rows, error } = await publicDb()
+          .from("repos")
+          .select("owner, stars")
+          .ilike("owner", like)
+          .eq("flagged", false)
+          .not("full_name", "imatch", ADULT_FILTER.name)
+          .or(ADULT_FILTER.description)
+          .not("topics", "ov", ADULT_FILTER.topics)
+          .order("stars", { ascending: false })
+          .limit(OWNER_SEARCH_ROWS);
+        if (error) throw new NotCached(error.message);
+        return ownerMatches(q, (rows ?? []) as OwnerRepoIn[]);
+      });
+    } catch (e) {
+      if (!(e instanceof NotCached)) console.error(e);
+      return [];
+    }
+  });

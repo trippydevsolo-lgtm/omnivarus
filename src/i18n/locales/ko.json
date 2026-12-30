@@ -4238,5 +4238,10 @@
   "+{n} stars, among builders with a measured 7-day reading": "+{n} 스타, 7일 측정값이 있는 빌더 중",
   "No measured 7-day reading yet for their repos here.": "이 섹터의 저장소에는 아직 7일 측정값이 없습니다.",
   "Builder profiles show their rank in their main sector": "빌더 프로필에 주요 섹터 내 순위 표시",
-  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "빌더 프로필에 '주요 섹터 내 순위' 패널이 생겼습니다. 빌더의 추적 저장소가 가장 많은 섹터와, 그 섹터에 추적 저장소가 있는 모든 빌더 중 순위를 스타 수와 7일간 측정된 획득 스타로 보여 줍니다. Omnivarus가 추적하는 저장소만 세며 동점은 같은 순위입니다. 표시 전용: 데이터베이스, 점수, 라벨, 플래그, Call 변경 없음."
+  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "빌더 프로필에 '주요 섹터 내 순위' 패널이 생겼습니다. 빌더의 추적 저장소가 가장 많은 섹터와, 그 섹터에 추적 저장소가 있는 모든 빌더 중 순위를 스타 수와 7일간 측정된 획득 스타로 보여 줍니다. Omnivarus가 추적하는 저장소만 세며 동점은 같은 순위입니다. 표시 전용: 데이터베이스, 점수, 라벨, 플래그, Call 변경 없음.",
+  "1 repo": "저장소 1개",
+  "Matching builders": "일치하는 빌더",
+  "Search repos or builders, or type owner/name…": "저장소나 빌더를 검색하거나 owner/name 입력…",
+  "Search finds builders, not just repos": "검색이 저장소뿐 아니라 빌더도 찾습니다",
+  "Search now finds builders too. Type a login (or the owner part of owner/name) in quick search or the home page search, and matching builders show with their tracked repo count, linking straight to their profile. The Screener lists them above its repo results. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "이제 검색으로 빌더도 찾을 수 있습니다. 빠른 검색이나 홈페이지 검색에 로그인(또는 owner/name의 owner 부분)을 입력하면 일치하는 빌더가 추적 저장소 수와 함께 표시되고 프로필로 바로 연결됩니다. Screener는 저장소 결과 위에 이들을 보여 줍니다. 등재된 저장소만 세며 플래그된 저장소와 성인 저장소는 제외합니다. 표시 전용: 데이터베이스, 점수, 라벨, 플래그, Call 변경 없음."
 }

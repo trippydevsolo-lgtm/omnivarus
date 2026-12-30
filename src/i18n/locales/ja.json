@@ -4238,5 +4238,10 @@
   "+{n} stars, among builders with a measured 7-day reading": "+{n} スター（7日間の実測値があるビルダー内）",
   "No measured 7-day reading yet for their repos here.": "このセクターのリポジトリにはまだ7日間の実測値がありません。",
   "Builder profiles show their rank in their main sector": "ビルダープロフィールに主なセクターでの順位を表示",
-  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "ビルダープロフィールに「主なセクターでの順位」パネルを追加しました。ビルダーの追跡中リポジトリが最も多いセクターと、そのセクターに追跡中リポジトリを持つすべてのビルダーの中での順位を、スター数と7日間の実測獲得スターで表示します。Omnivarus が追跡するリポジトリのみ数え、同数は同順位です。表示のみ：データベース、スコア、ラベル、フラグ、Call の変更はありません。"
+  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "ビルダープロフィールに「主なセクターでの順位」パネルを追加しました。ビルダーの追跡中リポジトリが最も多いセクターと、そのセクターに追跡中リポジトリを持つすべてのビルダーの中での順位を、スター数と7日間の実測獲得スターで表示します。Omnivarus が追跡するリポジトリのみ数え、同数は同順位です。表示のみ：データベース、スコア、ラベル、フラグ、Call の変更はありません。",
+  "1 repo": "1 リポジトリ",
+  "Matching builders": "一致するビルダー",
+  "Search repos or builders, or type owner/name…": "リポジトリやビルダーを検索、または owner/name を入力…",
+  "Search finds builders, not just repos": "検索でリポジトリだけでなくビルダーも見つかります",
+  "Search now finds builders too. Type a login (or the owner part of owner/name) in quick search or the home page search, and matching builders show with their tracked repo count, linking straight to their profile. The Screener lists them above its repo results. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "検索でビルダーも見つかるようになりました。クイック検索やホームページの検索にログイン名（または owner/name の owner 部分）を入力すると、一致するビルダーが追跡中リポジトリ数とともに表示され、プロフィールへ直接移動できます。Screener ではリポジトリ結果の上に表示されます。掲載中のリポジトリのみ数え、フラグ付きと成人向けは除外します。表示のみ：データベース、スコア、ラベル、フラグ、Call の変更はありません。"
 }

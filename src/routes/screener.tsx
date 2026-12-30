@@ -13,6 +13,7 @@ import { z } from "zod";
 import { Pager } from "@/components/pager";
 import { clampPage } from "@/lib/pager";
 import { ScreenerViews } from "@/components/screener-views";
+import { OwnerMatches } from "@/components/owner-matches";
 import { RepoPulse, usePublicCounts } from "@/components/repo-pulse";
 import { DocsLink, InfoTip, PageHeader, StateBox, T } from "@/components/kit";
 import {
@@ -710,6 +711,7 @@ function Screener() {
         total={data.total}
         sortLabel={(k) => tr(ALL_SORT_LABELS[k] ?? msg("Momentum"))}
       />
+      {search.q ? <OwnerMatches q={search.q} /> : null}
       <div
         ref={resultsRef}
         className="mt-2 flex scroll-mt-24 flex-wrap items-center justify-between gap-3"
