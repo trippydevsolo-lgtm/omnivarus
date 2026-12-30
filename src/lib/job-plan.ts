@@ -4,7 +4,16 @@
 import { READING_PARTS_COUNT } from "./job-constants";
 
 export type Step =
-  "readings" | "guard" | "early" | "discovery" | "sweep" | "enrich" | "qday" | "ledger" | "history";
+  | "grade"
+  | "readings"
+  | "guard"
+  | "early"
+  | "discovery"
+  | "sweep"
+  | "enrich"
+  | "qday"
+  | "ledger"
+  | "history";
 
 /** The readings tick that runs only the malware guard, and the one that also scores Early Signal. */
 export const GUARD_PART = READING_PARTS_COUNT - 2;
@@ -13,14 +22,19 @@ export const EARLY_PART = READING_PARTS_COUNT - 1;
 export function stepsFor(job: string, part: number): Step[] {
   // Sector history first: a cheap check, and one closed day at most when a day is missing. It ran
   // after the scan at first and never got its turn: a slow scan used the tick, a cut-off one ended it.
-  if (job === "qday") return ["history", "qday"];
+  // Grading goes first on every tick: one small read when nothing is due. Call #2 marked at 05:25
+  // on 30 Dec and waited for the 06:23 scoring run; the Q-Day tick every 10 minutes and the
+  // readings ticks now grade a Call within minutes of its mark (see gradeDue).
+  if (job === "qday") return ["grade", "history", "qday"];
   if (job === "readings") {
     // Cheap fingerprint check first; publish only when today is missing, then the guard.
+    // No grade step here: this tick's time is budgeted between the ledger publish and the guard.
     if (part === GUARD_PART) return ["ledger", "guard"];
     // Early Signal first: on 25 Dec the run was cut off right after the readings write, before
     // scoring began. Scoring uses the readings already stored, so it needn't wait for this hour's.
+    // Scoring grades too, so this tick needs no separate grade step.
     if (part === EARLY_PART) return ["early", "readings"];
-    return ["readings"];
+    return ["grade", "readings"];
   }
   // Discovery first: it returns after one read unless its daily run is due, and from 28 Dec it was
   // cut off every hour after enrich and never finished. On the one hour a day it runs, enrich
@@ -97,4 +111,26 @@ export const HISTORY_DEADLINE_MS = 7000;
 export function deferQday(history: unknown): boolean {
   const status = (history as { status?: string } | undefined)?.status;
   return status === "recorded" || status === "out-of-time";
+}
+
+/** A Call's 7- or 30-day mark that has passed with no grade written yet. */
+export type GradeRow = {
+  called_at: string;
+  stars_7d: number | null;
+  checked_7d_at: string | null;
+  stars_30d: number | null;
+  checked_30d_at: string | null;
+};
+
+const MARK_DAYS_MS = (days: number) => days * 86_400_000;
+
+/** Whether any Call has passed a mark it has no grade for, so the grading pass is worth running. */
+export function gradeDue(rows: GradeRow[], now: number): boolean {
+  return rows.some((c) => {
+    const at = Date.parse(c.called_at);
+    if (!Number.isFinite(at)) return false;
+    const due7 = c.stars_7d === null && c.checked_7d_at === null && now >= at + MARK_DAYS_MS(7);
+    const due30 = c.stars_30d === null && c.checked_30d_at === null && now >= at + MARK_DAYS_MS(30);
+    return due7 || due30;
+  });
 }
