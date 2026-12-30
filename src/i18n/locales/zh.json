@@ -4238,5 +4238,10 @@
   "+{n} stars, among builders with a measured 7-day reading": "+{n} 星标，在有 7 天实测数据的开发者中",
   "No measured 7-day reading yet for their repos here.": "其在此的仓库尚无 7 天实测数据。",
   "Builder profiles show their rank in their main sector": "开发者主页显示其在主要领域中的排名",
-  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "开发者主页新增“在主要领域中的排名”面板：显示该开发者跟踪仓库最多的领域，以及其在该领域所有拥有跟踪仓库的开发者中的排名，分别按星标和 7 天实测新增星标计算。仅统计 Omnivarus 跟踪的仓库，并列共享名次。仅显示：数据库、评分、标签、标记或 Call 均无变化。"
+  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "开发者主页新增“在主要领域中的排名”面板：显示该开发者跟踪仓库最多的领域，以及其在该领域所有拥有跟踪仓库的开发者中的排名，分别按星标和 7 天实测新增星标计算。仅统计 Omnivarus 跟踪的仓库，并列共享名次。仅显示：数据库、评分、标签、标记或 Call 均无变化。",
+  "1 repo": "1 个仓库",
+  "Matching builders": "匹配的开发者",
+  "Search repos or builders, or type owner/name…": "搜索仓库或开发者，或输入 owner/name…",
+  "Search finds builders, not just repos": "搜索不仅能找到仓库，也能找到开发者",
+  "Search now finds builders too. Type a login (or the owner part of owner/name) in quick search or the home page search, and matching builders show with their tracked repo count, linking straight to their profile. The Screener lists them above its repo results. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "搜索现在也能找到开发者。在快速搜索或首页搜索中输入登录名（或 owner/name 中的 owner 部分），匹配的开发者会连同其跟踪仓库数一起显示，并直接链接到其主页。Screener 会在仓库结果上方列出他们。仅统计已列出的仓库：已标记和成人仓库不计入。仅显示：数据库、评分、标签、标记或 Call 均无变化。"
 }

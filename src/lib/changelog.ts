@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("Search finds builders, not just repos"),
+    body: msg(
+      "Search now finds builders too. Type a login (or the owner part of owner/name) in quick search or the home page search, and matching builders show with their tracked repo count, linking straight to their profile. The Screener lists them above its repo results. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("Builder profiles show their rank in their main sector"),
     body: msg(
       "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.",

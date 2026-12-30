@@ -4056,7 +4056,12 @@
   "+{n} stars, among builders with a measured 7-day reading": "93a2a5655f",
   "No measured 7-day reading yet for their repos here.": "58694c9283",
   "Builder profiles show their rank in their main sector": "56bf031492",
-  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "ffaa3e37f4"
+  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "ffaa3e37f4",
+  "1 repo": "3feae012d1",
+  "Matching builders": "0ab246f9bd",
+  "Search repos or builders, or type owner/name…": "a6e1a9f62d",
+  "Search finds builders, not just repos": "62abf51e0e",
+  "Search now finds builders too. Type a login (or the owner part of owner/name) in quick search or the home page search, and matching builders show with their tracked repo count, linking straight to their profile. The Screener lists them above its repo results. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "3f8b4ef246"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -8135,7 +8140,12 @@
   "+{n} stars, among builders with a measured 7-day reading": "93a2a5655f",
   "No measured 7-day reading yet for their repos here.": "58694c9283",
   "Builder profiles show their rank in their main sector": "56bf031492",
-  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "ffaa3e37f4"
+  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "ffaa3e37f4",
+  "1 repo": "3feae012d1",
+  "Matching builders": "0ab246f9bd",
+  "Search repos or builders, or type owner/name…": "a6e1a9f62d",
+  "Search finds builders, not just repos": "62abf51e0e",
+  "Search now finds builders too. Type a login (or the owner part of owner/name) in quick search or the home page search, and matching builders show with their tracked repo count, linking straight to their profile. The Screener lists them above its repo results. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "3f8b4ef246"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -12214,7 +12224,12 @@
   "+{n} stars, among builders with a measured 7-day reading": "93a2a5655f",
   "No measured 7-day reading yet for their repos here.": "58694c9283",
   "Builder profiles show their rank in their main sector": "56bf031492",
-  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "ffaa3e37f4"
+  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "ffaa3e37f4",
+  "1 repo": "3feae012d1",
+  "Matching builders": "0ab246f9bd",
+  "Search repos or builders, or type owner/name…": "a6e1a9f62d",
+  "Search finds builders, not just repos": "62abf51e0e",
+  "Search now finds builders too. Type a login (or the owner part of owner/name) in quick search or the home page search, and matching builders show with their tracked repo count, linking straight to their profile. The Screener lists them above its repo results. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "3f8b4ef246"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -16293,7 +16308,12 @@
   "+{n} stars, among builders with a measured 7-day reading": "93a2a5655f",
   "No measured 7-day reading yet for their repos here.": "58694c9283",
   "Builder profiles show their rank in their main sector": "56bf031492",
-  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "ffaa3e37f4"
+  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "ffaa3e37f4",
+  "1 repo": "3feae012d1",
+  "Matching builders": "0ab246f9bd",
+  "Search repos or builders, or type owner/name…": "a6e1a9f62d",
+  "Search finds builders, not just repos": "62abf51e0e",
+  "Search now finds builders too. Type a login (or the owner part of owner/name) in quick search or the home page search, and matching builders show with their tracked repo count, linking straight to their profile. The Screener lists them above its repo results. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "3f8b4ef246"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -20372,7 +20392,12 @@
   "+{n} stars, among builders with a measured 7-day reading": "93a2a5655f",
   "No measured 7-day reading yet for their repos here.": "58694c9283",
   "Builder profiles show their rank in their main sector": "56bf031492",
-  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "ffaa3e37f4"
+  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "ffaa3e37f4",
+  "1 repo": "3feae012d1",
+  "Matching builders": "0ab246f9bd",
+  "Search repos or builders, or type owner/name…": "a6e1a9f62d",
+  "Search finds builders, not just repos": "62abf51e0e",
+  "Search now finds builders too. Type a login (or the owner part of owner/name) in quick search or the home page search, and matching builders show with their tracked repo count, linking straight to their profile. The Screener lists them above its repo results. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "3f8b4ef246"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -24454,7 +24479,12 @@
   "+{n} stars, among builders with a measured 7-day reading": "93a2a5655f",
   "No measured 7-day reading yet for their repos here.": "58694c9283",
   "Builder profiles show their rank in their main sector": "56bf031492",
-  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "ffaa3e37f4"
+  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "ffaa3e37f4",
+  "1 repo": "3feae012d1",
+  "Matching builders": "0ab246f9bd",
+  "Search repos or builders, or type owner/name…": "a6e1a9f62d",
+  "Search finds builders, not just repos": "62abf51e0e",
+  "Search now finds builders too. Type a login (or the owner part of owner/name) in quick search or the home page search, and matching builders show with their tracked repo count, linking straight to their profile. The Screener lists them above its repo results. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "3f8b4ef246"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -28513,7 +28543,12 @@
   "+{n} stars, among builders with a measured 7-day reading": "93a2a5655f",
   "No measured 7-day reading yet for their repos here.": "58694c9283",
   "Builder profiles show their rank in their main sector": "56bf031492",
-  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "ffaa3e37f4"
+  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "ffaa3e37f4",
+  "1 repo": "3feae012d1",
+  "Matching builders": "0ab246f9bd",
+  "Search repos or builders, or type owner/name…": "a6e1a9f62d",
+  "Search finds builders, not just repos": "62abf51e0e",
+  "Search now finds builders too. Type a login (or the owner part of owner/name) in quick search or the home page search, and matching builders show with their tracked repo count, linking straight to their profile. The Screener lists them above its repo results. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "3f8b4ef246"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -32572,7 +32607,12 @@
   "+{n} stars, among builders with a measured 7-day reading": "93a2a5655f",
   "No measured 7-day reading yet for their repos here.": "58694c9283",
   "Builder profiles show their rank in their main sector": "56bf031492",
-  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "ffaa3e37f4"
+  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "ffaa3e37f4",
+  "1 repo": "3feae012d1",
+  "Matching builders": "0ab246f9bd",
+  "Search repos or builders, or type owner/name…": "a6e1a9f62d",
+  "Search finds builders, not just repos": "62abf51e0e",
+  "Search now finds builders too. Type a login (or the owner part of owner/name) in quick search or the home page search, and matching builders show with their tracked repo count, linking straight to their profile. The Screener lists them above its repo results. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "3f8b4ef246"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -36631,7 +36671,12 @@
   "+{n} stars, among builders with a measured 7-day reading": "93a2a5655f",
   "No measured 7-day reading yet for their repos here.": "58694c9283",
   "Builder profiles show their rank in their main sector": "56bf031492",
-  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "ffaa3e37f4"
+  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "ffaa3e37f4",
+  "1 repo": "3feae012d1",
+  "Matching builders": "0ab246f9bd",
+  "Search repos or builders, or type owner/name…": "a6e1a9f62d",
+  "Search finds builders, not just repos": "62abf51e0e",
+  "Search now finds builders too. Type a login (or the owner part of owner/name) in quick search or the home page search, and matching builders show with their tracked repo count, linking straight to their profile. The Screener lists them above its repo results. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "3f8b4ef246"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -40713,7 +40758,12 @@
   "+{n} stars, among builders with a measured 7-day reading": "93a2a5655f",
   "No measured 7-day reading yet for their repos here.": "58694c9283",
   "Builder profiles show their rank in their main sector": "56bf031492",
-  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "ffaa3e37f4"
+  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "ffaa3e37f4",
+  "1 repo": "3feae012d1",
+  "Matching builders": "0ab246f9bd",
+  "Search repos or builders, or type owner/name…": "a6e1a9f62d",
+  "Search finds builders, not just repos": "62abf51e0e",
+  "Search now finds builders too. Type a login (or the owner part of owner/name) in quick search or the home page search, and matching builders show with their tracked repo count, linking straight to their profile. The Screener lists them above its repo results. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "3f8b4ef246"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -44793,6 +44843,11 @@
   "+{n} stars, among builders with a measured 7-day reading": "93a2a5655f",
   "No measured 7-day reading yet for their repos here.": "58694c9283",
   "Builder profiles show their rank in their main sector": "56bf031492",
-  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "ffaa3e37f4"
+  "Builder profiles now have a Rank in their main sector panel: the sector holding most of the builder's tracked repos, and where they rank there against every builder with a tracked repo in it, by stars and by measured stars gained over 7 days. Only repos Omnivarus tracks count, and ties share a rank. Display only: no database, score, label, flag or Call changes.": "ffaa3e37f4",
+  "1 repo": "3feae012d1",
+  "Matching builders": "0ab246f9bd",
+  "Search repos or builders, or type owner/name…": "a6e1a9f62d",
+  "Search finds builders, not just repos": "62abf51e0e",
+  "Search now finds builders too. Type a login (or the owner part of owner/name) in quick search or the home page search, and matching builders show with their tracked repo count, linking straight to their profile. The Screener lists them above its repo results. Only listed repos count: flagged and adult repos are left out. Display only: no database, score, label, flag or Call changes.": "3f8b4ef246"
  }
 }

@@ -21,6 +21,7 @@ import {
   getSectorHistory,
   getSectorHistoryFor,
   getVoteActivity,
+  searchOwners,
 } from "./radar.functions";
 
 /** Top watch and vote totals: which Screener vote sorts can change the order yet. */
@@ -195,4 +196,13 @@ export const moversQuery = (o: {
     queryFn: () => getMovers({ data: o }),
     placeholderData: keepPreviousData,
     staleTime: 60_000,
+  });
+
+/** Builders whose login matches a search box's text. */
+export const ownerSearchQuery = (q: string) =>
+  queryOptions({
+    queryKey: ["radar", "owners", q.toLowerCase()],
+    queryFn: () => searchOwners({ data: { q } }),
+    staleTime: 60_000,
+    placeholderData: keepPreviousData,
   });

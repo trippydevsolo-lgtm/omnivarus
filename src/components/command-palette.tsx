@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Count } from "@/components/count";
+import { ownerQuery } from "@/lib/owner-search";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
@@ -15,7 +16,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { openHelp } from "@/components/help-helper";
 import { useRecent } from "@/hooks/use-recent";
 import { searchHelp } from "@/lib/help";
-import { listQuery } from "@/lib/radar.queries";
+import { listQuery, ownerSearchQuery } from "@/lib/radar.queries";
 
 import { msg, useT } from "@/i18n";
 const OPEN_EVENT = "firstblip:palette";
@@ -84,6 +85,8 @@ export function CommandPalette() {
     ...listQuery({ q, sector: "", lang: "", sort: "momentum", asc: false, page: 1, size: 8 }),
     enabled: open,
   });
+  const owner = ownerQuery(q);
+  const { data: owners } = useQuery({ ...ownerSearchQuery(owner), enabled: open && !!owner });
 
   const direct = /^([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)$/.exec(text.trim());
   const go = (fn: () => void) => {
@@ -105,7 +108,7 @@ export function CommandPalette() {
           <CommandInput
             value={text}
             onValueChange={setText}
-            placeholder={tr("Search repos, or type owner/name…")}
+            placeholder={tr("Search repos or builders, or type owner/name…")}
           />
           <CommandList>
             <CommandEmpty>
@@ -126,6 +129,24 @@ export function CommandPalette() {
                 >
                   {tr("Open")} {direct[0]} {tr("(sign in to add if new)")}
                 </CommandItem>
+              </CommandGroup>
+            ) : null}
+            {owner && owners && owners.length > 0 ? (
+              <CommandGroup heading={tr("Builders")}>
+                {owners.map((m) => (
+                  <CommandItem
+                    key={`owner-${m.login}`}
+                    value={`owner-${m.login}`}
+                    onSelect={() =>
+                      go(() => navigate({ to: "/author/$login", params: { login: m.login } }))
+                    }
+                  >
+                    <span className="min-w-0 flex-1 truncate font-mono">@{m.login}</span>
+                    <span className="label-mono shrink-0 text-muted-foreground">
+                      {m.repos === 1 ? tr("1 repo") : tr("{n} repos", { n: m.repos })}
+                    </span>
+                  </CommandItem>
+                ))}
               </CommandGroup>
             ) : null}
             {data && data.rows.length > 0 ? (
