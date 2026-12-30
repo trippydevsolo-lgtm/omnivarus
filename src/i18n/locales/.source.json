@@ -3923,7 +3923,9 @@
   "Sector section links fit one row on phones": "17068fe089",
   "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76",
   "Sector page notes keep a readable width on desktop": "553999c578",
-  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669"
+  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669",
+  "Bigger tap targets on sector pages": "7f3d13c02f",
+  "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "176def2855"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -7869,7 +7871,9 @@
   "Sector section links fit one row on phones": "17068fe089",
   "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76",
   "Sector page notes keep a readable width on desktop": "553999c578",
-  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669"
+  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669",
+  "Bigger tap targets on sector pages": "7f3d13c02f",
+  "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "176def2855"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -11815,7 +11819,9 @@
   "Sector section links fit one row on phones": "17068fe089",
   "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76",
   "Sector page notes keep a readable width on desktop": "553999c578",
-  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669"
+  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669",
+  "Bigger tap targets on sector pages": "7f3d13c02f",
+  "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "176def2855"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -15761,7 +15767,9 @@
   "Sector section links fit one row on phones": "17068fe089",
   "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76",
   "Sector page notes keep a readable width on desktop": "553999c578",
-  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669"
+  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669",
+  "Bigger tap targets on sector pages": "7f3d13c02f",
+  "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "176def2855"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -19707,7 +19715,9 @@
   "Sector section links fit one row on phones": "17068fe089",
   "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76",
   "Sector page notes keep a readable width on desktop": "553999c578",
-  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669"
+  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669",
+  "Bigger tap targets on sector pages": "7f3d13c02f",
+  "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "176def2855"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -23656,7 +23666,9 @@
   "Sector section links fit one row on phones": "17068fe089",
   "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76",
   "Sector page notes keep a readable width on desktop": "553999c578",
-  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669"
+  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669",
+  "Bigger tap targets on sector pages": "7f3d13c02f",
+  "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "176def2855"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -27582,7 +27594,9 @@
   "Sector section links fit one row on phones": "17068fe089",
   "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76",
   "Sector page notes keep a readable width on desktop": "553999c578",
-  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669"
+  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669",
+  "Bigger tap targets on sector pages": "7f3d13c02f",
+  "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "176def2855"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -31508,7 +31522,9 @@
   "Sector section links fit one row on phones": "17068fe089",
   "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76",
   "Sector page notes keep a readable width on desktop": "553999c578",
-  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669"
+  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669",
+  "Bigger tap targets on sector pages": "7f3d13c02f",
+  "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "176def2855"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -35434,7 +35450,9 @@
   "Sector section links fit one row on phones": "17068fe089",
   "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76",
   "Sector page notes keep a readable width on desktop": "553999c578",
-  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669"
+  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669",
+  "Bigger tap targets on sector pages": "7f3d13c02f",
+  "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "176def2855"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -39383,7 +39401,9 @@
   "Sector section links fit one row on phones": "17068fe089",
   "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76",
   "Sector page notes keep a readable width on desktop": "553999c578",
-  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669"
+  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669",
+  "Bigger tap targets on sector pages": "7f3d13c02f",
+  "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "176def2855"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -43330,6 +43350,8 @@
   "Sector section links fit one row on phones": "17068fe089",
   "On phones and tablets, the links to each part of a sector page now sit in one row you swipe sideways, with faded edges and arrows showing there are more, instead of wrapping onto four rows above the first section. Desktop keeps its pinned side list. No database, score, label, flag or Call changes.": "255c051b76",
   "Sector page notes keep a readable width on desktop": "553999c578",
-  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669"
+  "On wide screens, the notes inside sector page panels now stop at a comfortable line length instead of running the full width of the panel, and the sector's discussion box spans the same width as the panels above it. Phones are unchanged. No database, score, label, flag or Call changes.": "375e74c669",
+  "Bigger tap targets on sector pages": "7f3d13c02f",
+  "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "176def2855"
  }
 }
