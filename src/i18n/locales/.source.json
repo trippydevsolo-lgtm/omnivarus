@@ -3927,7 +3927,10 @@
   "Bigger tap targets on sector pages": "7f3d13c02f",
   "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "176def2855",
   "Sectors opens on the Table": "e685b8f608",
-  "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5"
+  "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5",
+  "Shorter Sectors Table rows on phones": "3ceb184337",
+  "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.": "05ea5d1afb",
+  "24h stars": "efd9004a35"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -7877,7 +7880,10 @@
   "Bigger tap targets on sector pages": "7f3d13c02f",
   "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "176def2855",
   "Sectors opens on the Table": "e685b8f608",
-  "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5"
+  "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5",
+  "Shorter Sectors Table rows on phones": "3ceb184337",
+  "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.": "05ea5d1afb",
+  "24h stars": "efd9004a35"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -11827,7 +11833,10 @@
   "Bigger tap targets on sector pages": "7f3d13c02f",
   "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "176def2855",
   "Sectors opens on the Table": "e685b8f608",
-  "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5"
+  "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5",
+  "Shorter Sectors Table rows on phones": "3ceb184337",
+  "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.": "05ea5d1afb",
+  "24h stars": "efd9004a35"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -15777,7 +15786,10 @@
   "Bigger tap targets on sector pages": "7f3d13c02f",
   "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "176def2855",
   "Sectors opens on the Table": "e685b8f608",
-  "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5"
+  "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5",
+  "Shorter Sectors Table rows on phones": "3ceb184337",
+  "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.": "05ea5d1afb",
+  "24h stars": "efd9004a35"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -19727,7 +19739,10 @@
   "Bigger tap targets on sector pages": "7f3d13c02f",
   "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "176def2855",
   "Sectors opens on the Table": "e685b8f608",
-  "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5"
+  "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5",
+  "Shorter Sectors Table rows on phones": "3ceb184337",
+  "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.": "05ea5d1afb",
+  "24h stars": "efd9004a35"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -23680,7 +23695,10 @@
   "Bigger tap targets on sector pages": "7f3d13c02f",
   "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "176def2855",
   "Sectors opens on the Table": "e685b8f608",
-  "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5"
+  "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5",
+  "Shorter Sectors Table rows on phones": "3ceb184337",
+  "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.": "05ea5d1afb",
+  "24h stars": "efd9004a35"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -27610,7 +27628,10 @@
   "Bigger tap targets on sector pages": "7f3d13c02f",
   "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "176def2855",
   "Sectors opens on the Table": "e685b8f608",
-  "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5"
+  "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5",
+  "Shorter Sectors Table rows on phones": "3ceb184337",
+  "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.": "05ea5d1afb",
+  "24h stars": "efd9004a35"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -31540,7 +31561,10 @@
   "Bigger tap targets on sector pages": "7f3d13c02f",
   "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "176def2855",
   "Sectors opens on the Table": "e685b8f608",
-  "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5"
+  "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5",
+  "Shorter Sectors Table rows on phones": "3ceb184337",
+  "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.": "05ea5d1afb",
+  "24h stars": "efd9004a35"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -35470,7 +35494,10 @@
   "Bigger tap targets on sector pages": "7f3d13c02f",
   "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "176def2855",
   "Sectors opens on the Table": "e685b8f608",
-  "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5"
+  "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5",
+  "Shorter Sectors Table rows on phones": "3ceb184337",
+  "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.": "05ea5d1afb",
+  "24h stars": "efd9004a35"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -39423,7 +39450,10 @@
   "Bigger tap targets on sector pages": "7f3d13c02f",
   "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "176def2855",
   "Sectors opens on the Table": "e685b8f608",
-  "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5"
+  "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5",
+  "Shorter Sectors Table rows on phones": "3ceb184337",
+  "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.": "05ea5d1afb",
+  "24h stars": "efd9004a35"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -43374,6 +43404,9 @@
   "Bigger tap targets on sector pages": "7f3d13c02f",
   "On sector pages, the repo, builder and next-door sector links in Growth spread, Alive or stale, Builders and Newcomers are now at least 24px tall, so they are easier to tap on a phone and meet the WCAG 2.2 minimum target size. Display only: no database, score, label, flag or Call changes.": "176def2855",
   "Sectors opens on the Table": "e685b8f608",
-  "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5"
+  "omnivarus.dev/sectors now opens on the Table, and Table comes first in the tab strip, followed by Heat and Chart. The heatmap has its own link (?view=heat). Older links that name a view, such as ?view=table, still open the same view. Display only: no database, score, label, flag or Call changes.": "1244e6efe5",
+  "Shorter Sectors Table rows on phones": "3ceb184337",
+  "On phones and tablets each sector in the Table is now a short row: its name, median momentum, 24h move and stars in 24h. Tap the row to open the rest: repo count, how many were measured, launches, signals, growth by window and the loudest repos. Display only: no database, score, label, flag or Call changes.": "05ea5d1afb",
+  "24h stars": "efd9004a35"
  }
 }

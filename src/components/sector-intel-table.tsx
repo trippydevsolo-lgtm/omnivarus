@@ -288,7 +288,7 @@ export function SectorIntelTable({
               </button>
             </div>
           </div>
-          <ul aria-label={tr("Sectors")} className="grid gap-3 md:grid-cols-2 lg:hidden">
+          <ul aria-label={tr("Sectors")} className="grid gap-2 md:grid-cols-2 lg:hidden">
             {rows.map((s) => {
               const isOpen = open === s.sector;
               const checked = sel.includes(s.sector);
@@ -299,7 +299,7 @@ export function SectorIntelTable({
                 <li
                   key={s.sector}
                   style={hueStyle(s.sector)}
-                  className="panel grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 p-3"
+                  className="panel grid min-w-0 grid-cols-[minmax(0,1fr)] gap-1.5 p-3"
                 >
                   <div className="flex items-start gap-1">
                     {/* The tick is 20px; its label is the 44px tap area around it. */}
@@ -327,76 +327,79 @@ export function SectorIntelTable({
                           <span className="truncate">{s.sector}</span>
                         </Link>
                         <NewTag sector={s.sector} className="text-signal" />
+                        {cov ? (
+                          <span className="label-mono text-muted-foreground">
+                            {tr(LEVEL_LABEL[cov.level])}
+                          </span>
+                        ) : null}
                       </span>
-                      {cov ? (
-                        <span className="label-mono block text-muted-foreground">
-                          {tr(LEVEL_LABEL[cov.level])}
-                        </span>
-                      ) : null}
                     </div>
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      aria-controls={detailId}
-                      onClick={() => setOpen(isOpen ? null : s.sector)}
-                      className="inline-flex size-9 shrink-0 items-center justify-center text-muted-foreground hover:text-signal"
-                    >
-                      <ChevronDown
-                        className={cn(
-                          "size-4 transition-transform motion-reduce:transition-none",
-                          isOpen && "rotate-180",
-                        )}
-                        aria-hidden="true"
-                      />
-                      <span className="sr-only">
-                        {tr("Details for {sector}", { sector: s.sector })}
-                      </span>
-                    </button>
                   </div>
-                  <dl className="grid grid-cols-2 gap-x-4 gap-y-2">
-                    <div>
-                      <dt className="label-mono text-muted-foreground">{tr("Repos")}</dt>
-                      <dd className="num">{num(s.count)}</dd>
-                    </div>
-                    <div>
-                      <dt className="label-mono text-muted-foreground">{tr("Median momentum")}</dt>
-                      <dd className="num">
+                  {/* The three figures people sort by, and the whole row opens the rest. */}
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={detailId}
+                    onClick={() => setOpen(isOpen ? null : s.sector)}
+                    className="-mx-1 grid min-h-11 grid-cols-[repeat(3,minmax(0,1fr))_1.25rem] items-end gap-x-3 px-1 py-1 text-left hover:bg-accent"
+                  >
+                    <span className="sr-only">
+                      {tr("Details for {sector}", { sector: s.sector })}
+                    </span>
+                    <span className="grid min-w-0">
+                      <span className="label-mono text-muted-foreground">
+                        <span className="sr-only">{tr("Median momentum")}</span>
+                        <span aria-hidden="true">{tr("Momentum")}</span>
+                      </span>
+                      <span className="num">
                         {s.medianState === "estimated" ? "≈" : ""}
                         {s.median.toFixed(1)}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="label-mono text-muted-foreground">{tr("24h move")}</dt>
-                      <dd>
-                        <Movement w={s.windows["24h"]} window="24h" />
-                        <span className="label-mono block text-muted-foreground">
-                          {tr("{n} measured", { n: num(s.windows["24h"].measured) })}
-                        </span>
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="label-mono text-muted-foreground">{tr("Stars in 24h")}</dt>
-                      <dd className="num">
+                      </span>
+                    </span>
+                    <span className="grid min-w-0 [&>span:last-child]:justify-start">
+                      <span className="label-mono text-muted-foreground">{tr("24h move")}</span>
+                      <Movement w={s.windows["24h"]} window="24h" />
+                    </span>
+                    <span className="grid min-w-0">
+                      <span className="label-mono text-muted-foreground">{tr("24h stars")}</span>
+                      <span className="num">
                         {s.windows["24h"].measured > 0 ? (
                           `+${num(s.gained24h)}`
                         ) : (
                           <span className="label-mono text-muted-foreground">{tr("Not yet")}</span>
                         )}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="label-mono text-muted-foreground">{tr("Launched 30d")}</dt>
-                      <dd className="num">{num(s.launches30d)}</dd>
-                    </div>
-                    <div className="col-span-2">
-                      <dt className="label-mono mb-1 text-muted-foreground">{tr("Signals")}</dt>
-                      <dd>
-                        <SignalMix s={s} />
-                      </dd>
-                    </div>
-                  </dl>
+                      </span>
+                    </span>
+                    <ChevronDown
+                      className={cn(
+                        "mb-1 size-4 text-muted-foreground transition-transform motion-reduce:transition-none",
+                        isOpen && "rotate-180",
+                      )}
+                      aria-hidden="true"
+                    />
+                  </button>
                   {isOpen ? (
-                    <div id={detailId}>
+                    <div id={detailId} className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3">
+                      <dl className="grid grid-cols-3 gap-x-3 gap-y-2">
+                        <div>
+                          <dt className="label-mono text-muted-foreground">{tr("Repos")}</dt>
+                          <dd className="num">{num(s.count)}</dd>
+                        </div>
+                        <div>
+                          <dt className="label-mono text-muted-foreground">{tr("24h measured")}</dt>
+                          <dd className="num">{num(s.windows["24h"].measured)}</dd>
+                        </div>
+                        <div>
+                          <dt className="label-mono text-muted-foreground">{tr("Launched 30d")}</dt>
+                          <dd className="num">{num(s.launches30d)}</dd>
+                        </div>
+                        <div className="col-span-3">
+                          <dt className="label-mono mb-1 text-muted-foreground">{tr("Signals")}</dt>
+                          <dd>
+                            <SignalMix s={s} />
+                          </dd>
+                        </div>
+                      </dl>
                       <RowDetail s={s} stacked />
                     </div>
                   ) : null}
