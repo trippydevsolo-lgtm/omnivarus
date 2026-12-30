@@ -3950,7 +3950,11 @@
   "New Calls and their 7-day and 30-day grades post to #call-alerts in the Omnivarus Discord, and new Breakouts to #breakouts-alerts. Built 20 Dec 2026, split into two channels 30 Dec 2026. Alerts for your own watchlist show inside the site.": "1f3f0f8cd8",
   "Discord: our server posts Calls and Call grades to the #call-alerts channel and new Breakouts to the #breakouts-alerts channel of the Omnivarus Discord. These posts hold public repository data only, never anything about visitors. Joining or reading our Discord happens on Discord, under its own policy.": "2370cfb03f",
   "Calls and Breakouts get their own Discord channels": "b45a0d113b",
-  "Discord alerts now go to two channels: new Calls and their 7- and 30-day grades to #call-alerts, and new Breakouts to #breakouts-alerts. Each channel has its own limit of five posts an hour, so a busy Breakout hour can no longer bury a Call. Until the second channel is set up, both keep posting to #call-alerts as before. Site admins can test each channel on its own. No change to what is posted, or to scores, labels, flags or Calls.": "dd13b94388"
+  "Discord alerts now go to two channels: new Calls and their 7- and 30-day grades to #call-alerts, and new Breakouts to #breakouts-alerts. Each channel has its own limit of five posts an hour, so a busy Breakout hour can no longer bury a Call. Until the second channel is set up, both keep posting to #call-alerts as before. Site admins can test each channel on its own. No change to what is posted, or to scores, labels, flags or Calls.": "dd13b94388",
+  "{pct} since the 7-day reading": "97f2477ed2",
+  "{pct} since the 30-day reading": "17f4c2c432",
+  "Results show growth since the grade reading": "d97cca9266",
+  "Each graded Call on Results now shows how much its stars have grown since the reading its latest grade used: the 7-day reading, or the 30-day reading once that grade is in. It sits under Since the grade, which still compares today's stars with the same target. Display only: no grade, label, score or Call changes.": "413836fa15"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -7923,7 +7927,11 @@
   "New Calls and their 7-day and 30-day grades post to #call-alerts in the Omnivarus Discord, and new Breakouts to #breakouts-alerts. Built 20 Dec 2026, split into two channels 30 Dec 2026. Alerts for your own watchlist show inside the site.": "1f3f0f8cd8",
   "Discord: our server posts Calls and Call grades to the #call-alerts channel and new Breakouts to the #breakouts-alerts channel of the Omnivarus Discord. These posts hold public repository data only, never anything about visitors. Joining or reading our Discord happens on Discord, under its own policy.": "2370cfb03f",
   "Calls and Breakouts get their own Discord channels": "b45a0d113b",
-  "Discord alerts now go to two channels: new Calls and their 7- and 30-day grades to #call-alerts, and new Breakouts to #breakouts-alerts. Each channel has its own limit of five posts an hour, so a busy Breakout hour can no longer bury a Call. Until the second channel is set up, both keep posting to #call-alerts as before. Site admins can test each channel on its own. No change to what is posted, or to scores, labels, flags or Calls.": "dd13b94388"
+  "Discord alerts now go to two channels: new Calls and their 7- and 30-day grades to #call-alerts, and new Breakouts to #breakouts-alerts. Each channel has its own limit of five posts an hour, so a busy Breakout hour can no longer bury a Call. Until the second channel is set up, both keep posting to #call-alerts as before. Site admins can test each channel on its own. No change to what is posted, or to scores, labels, flags or Calls.": "dd13b94388",
+  "{pct} since the 7-day reading": "97f2477ed2",
+  "{pct} since the 30-day reading": "17f4c2c432",
+  "Results show growth since the grade reading": "d97cca9266",
+  "Each graded Call on Results now shows how much its stars have grown since the reading its latest grade used: the 7-day reading, or the 30-day reading once that grade is in. It sits under Since the grade, which still compares today's stars with the same target. Display only: no grade, label, score or Call changes.": "413836fa15"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -11896,7 +11904,11 @@
   "New Calls and their 7-day and 30-day grades post to #call-alerts in the Omnivarus Discord, and new Breakouts to #breakouts-alerts. Built 20 Dec 2026, split into two channels 30 Dec 2026. Alerts for your own watchlist show inside the site.": "1f3f0f8cd8",
   "Discord: our server posts Calls and Call grades to the #call-alerts channel and new Breakouts to the #breakouts-alerts channel of the Omnivarus Discord. These posts hold public repository data only, never anything about visitors. Joining or reading our Discord happens on Discord, under its own policy.": "2370cfb03f",
   "Calls and Breakouts get their own Discord channels": "b45a0d113b",
-  "Discord alerts now go to two channels: new Calls and their 7- and 30-day grades to #call-alerts, and new Breakouts to #breakouts-alerts. Each channel has its own limit of five posts an hour, so a busy Breakout hour can no longer bury a Call. Until the second channel is set up, both keep posting to #call-alerts as before. Site admins can test each channel on its own. No change to what is posted, or to scores, labels, flags or Calls.": "dd13b94388"
+  "Discord alerts now go to two channels: new Calls and their 7- and 30-day grades to #call-alerts, and new Breakouts to #breakouts-alerts. Each channel has its own limit of five posts an hour, so a busy Breakout hour can no longer bury a Call. Until the second channel is set up, both keep posting to #call-alerts as before. Site admins can test each channel on its own. No change to what is posted, or to scores, labels, flags or Calls.": "dd13b94388",
+  "{pct} since the 7-day reading": "97f2477ed2",
+  "{pct} since the 30-day reading": "17f4c2c432",
+  "Results show growth since the grade reading": "d97cca9266",
+  "Each graded Call on Results now shows how much its stars have grown since the reading its latest grade used: the 7-day reading, or the 30-day reading once that grade is in. It sits under Since the grade, which still compares today's stars with the same target. Display only: no grade, label, score or Call changes.": "413836fa15"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -15869,7 +15881,11 @@
   "New Calls and their 7-day and 30-day grades post to #call-alerts in the Omnivarus Discord, and new Breakouts to #breakouts-alerts. Built 20 Dec 2026, split into two channels 30 Dec 2026. Alerts for your own watchlist show inside the site.": "1f3f0f8cd8",
   "Discord: our server posts Calls and Call grades to the #call-alerts channel and new Breakouts to the #breakouts-alerts channel of the Omnivarus Discord. These posts hold public repository data only, never anything about visitors. Joining or reading our Discord happens on Discord, under its own policy.": "2370cfb03f",
   "Calls and Breakouts get their own Discord channels": "b45a0d113b",
-  "Discord alerts now go to two channels: new Calls and their 7- and 30-day grades to #call-alerts, and new Breakouts to #breakouts-alerts. Each channel has its own limit of five posts an hour, so a busy Breakout hour can no longer bury a Call. Until the second channel is set up, both keep posting to #call-alerts as before. Site admins can test each channel on its own. No change to what is posted, or to scores, labels, flags or Calls.": "dd13b94388"
+  "Discord alerts now go to two channels: new Calls and their 7- and 30-day grades to #call-alerts, and new Breakouts to #breakouts-alerts. Each channel has its own limit of five posts an hour, so a busy Breakout hour can no longer bury a Call. Until the second channel is set up, both keep posting to #call-alerts as before. Site admins can test each channel on its own. No change to what is posted, or to scores, labels, flags or Calls.": "dd13b94388",
+  "{pct} since the 7-day reading": "97f2477ed2",
+  "{pct} since the 30-day reading": "17f4c2c432",
+  "Results show growth since the grade reading": "d97cca9266",
+  "Each graded Call on Results now shows how much its stars have grown since the reading its latest grade used: the 7-day reading, or the 30-day reading once that grade is in. It sits under Since the grade, which still compares today's stars with the same target. Display only: no grade, label, score or Call changes.": "413836fa15"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -19842,7 +19858,11 @@
   "New Calls and their 7-day and 30-day grades post to #call-alerts in the Omnivarus Discord, and new Breakouts to #breakouts-alerts. Built 20 Dec 2026, split into two channels 30 Dec 2026. Alerts for your own watchlist show inside the site.": "1f3f0f8cd8",
   "Discord: our server posts Calls and Call grades to the #call-alerts channel and new Breakouts to the #breakouts-alerts channel of the Omnivarus Discord. These posts hold public repository data only, never anything about visitors. Joining or reading our Discord happens on Discord, under its own policy.": "2370cfb03f",
   "Calls and Breakouts get their own Discord channels": "b45a0d113b",
-  "Discord alerts now go to two channels: new Calls and their 7- and 30-day grades to #call-alerts, and new Breakouts to #breakouts-alerts. Each channel has its own limit of five posts an hour, so a busy Breakout hour can no longer bury a Call. Until the second channel is set up, both keep posting to #call-alerts as before. Site admins can test each channel on its own. No change to what is posted, or to scores, labels, flags or Calls.": "dd13b94388"
+  "Discord alerts now go to two channels: new Calls and their 7- and 30-day grades to #call-alerts, and new Breakouts to #breakouts-alerts. Each channel has its own limit of five posts an hour, so a busy Breakout hour can no longer bury a Call. Until the second channel is set up, both keep posting to #call-alerts as before. Site admins can test each channel on its own. No change to what is posted, or to scores, labels, flags or Calls.": "dd13b94388",
+  "{pct} since the 7-day reading": "97f2477ed2",
+  "{pct} since the 30-day reading": "17f4c2c432",
+  "Results show growth since the grade reading": "d97cca9266",
+  "Each graded Call on Results now shows how much its stars have grown since the reading its latest grade used: the 7-day reading, or the 30-day reading once that grade is in. It sits under Since the grade, which still compares today's stars with the same target. Display only: no grade, label, score or Call changes.": "413836fa15"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -23818,7 +23838,11 @@
   "New Calls and their 7-day and 30-day grades post to #call-alerts in the Omnivarus Discord, and new Breakouts to #breakouts-alerts. Built 20 Dec 2026, split into two channels 30 Dec 2026. Alerts for your own watchlist show inside the site.": "1f3f0f8cd8",
   "Discord: our server posts Calls and Call grades to the #call-alerts channel and new Breakouts to the #breakouts-alerts channel of the Omnivarus Discord. These posts hold public repository data only, never anything about visitors. Joining or reading our Discord happens on Discord, under its own policy.": "2370cfb03f",
   "Calls and Breakouts get their own Discord channels": "b45a0d113b",
-  "Discord alerts now go to two channels: new Calls and their 7- and 30-day grades to #call-alerts, and new Breakouts to #breakouts-alerts. Each channel has its own limit of five posts an hour, so a busy Breakout hour can no longer bury a Call. Until the second channel is set up, both keep posting to #call-alerts as before. Site admins can test each channel on its own. No change to what is posted, or to scores, labels, flags or Calls.": "dd13b94388"
+  "Discord alerts now go to two channels: new Calls and their 7- and 30-day grades to #call-alerts, and new Breakouts to #breakouts-alerts. Each channel has its own limit of five posts an hour, so a busy Breakout hour can no longer bury a Call. Until the second channel is set up, both keep posting to #call-alerts as before. Site admins can test each channel on its own. No change to what is posted, or to scores, labels, flags or Calls.": "dd13b94388",
+  "{pct} since the 7-day reading": "97f2477ed2",
+  "{pct} since the 30-day reading": "17f4c2c432",
+  "Results show growth since the grade reading": "d97cca9266",
+  "Each graded Call on Results now shows how much its stars have grown since the reading its latest grade used: the 7-day reading, or the 30-day reading once that grade is in. It sits under Since the grade, which still compares today's stars with the same target. Display only: no grade, label, score or Call changes.": "413836fa15"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -27771,7 +27795,11 @@
   "New Calls and their 7-day and 30-day grades post to #call-alerts in the Omnivarus Discord, and new Breakouts to #breakouts-alerts. Built 20 Dec 2026, split into two channels 30 Dec 2026. Alerts for your own watchlist show inside the site.": "1f3f0f8cd8",
   "Discord: our server posts Calls and Call grades to the #call-alerts channel and new Breakouts to the #breakouts-alerts channel of the Omnivarus Discord. These posts hold public repository data only, never anything about visitors. Joining or reading our Discord happens on Discord, under its own policy.": "2370cfb03f",
   "Calls and Breakouts get their own Discord channels": "b45a0d113b",
-  "Discord alerts now go to two channels: new Calls and their 7- and 30-day grades to #call-alerts, and new Breakouts to #breakouts-alerts. Each channel has its own limit of five posts an hour, so a busy Breakout hour can no longer bury a Call. Until the second channel is set up, both keep posting to #call-alerts as before. Site admins can test each channel on its own. No change to what is posted, or to scores, labels, flags or Calls.": "dd13b94388"
+  "Discord alerts now go to two channels: new Calls and their 7- and 30-day grades to #call-alerts, and new Breakouts to #breakouts-alerts. Each channel has its own limit of five posts an hour, so a busy Breakout hour can no longer bury a Call. Until the second channel is set up, both keep posting to #call-alerts as before. Site admins can test each channel on its own. No change to what is posted, or to scores, labels, flags or Calls.": "dd13b94388",
+  "{pct} since the 7-day reading": "97f2477ed2",
+  "{pct} since the 30-day reading": "17f4c2c432",
+  "Results show growth since the grade reading": "d97cca9266",
+  "Each graded Call on Results now shows how much its stars have grown since the reading its latest grade used: the 7-day reading, or the 30-day reading once that grade is in. It sits under Since the grade, which still compares today's stars with the same target. Display only: no grade, label, score or Call changes.": "413836fa15"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -31724,7 +31752,11 @@
   "New Calls and their 7-day and 30-day grades post to #call-alerts in the Omnivarus Discord, and new Breakouts to #breakouts-alerts. Built 20 Dec 2026, split into two channels 30 Dec 2026. Alerts for your own watchlist show inside the site.": "1f3f0f8cd8",
   "Discord: our server posts Calls and Call grades to the #call-alerts channel and new Breakouts to the #breakouts-alerts channel of the Omnivarus Discord. These posts hold public repository data only, never anything about visitors. Joining or reading our Discord happens on Discord, under its own policy.": "2370cfb03f",
   "Calls and Breakouts get their own Discord channels": "b45a0d113b",
-  "Discord alerts now go to two channels: new Calls and their 7- and 30-day grades to #call-alerts, and new Breakouts to #breakouts-alerts. Each channel has its own limit of five posts an hour, so a busy Breakout hour can no longer bury a Call. Until the second channel is set up, both keep posting to #call-alerts as before. Site admins can test each channel on its own. No change to what is posted, or to scores, labels, flags or Calls.": "dd13b94388"
+  "Discord alerts now go to two channels: new Calls and their 7- and 30-day grades to #call-alerts, and new Breakouts to #breakouts-alerts. Each channel has its own limit of five posts an hour, so a busy Breakout hour can no longer bury a Call. Until the second channel is set up, both keep posting to #call-alerts as before. Site admins can test each channel on its own. No change to what is posted, or to scores, labels, flags or Calls.": "dd13b94388",
+  "{pct} since the 7-day reading": "97f2477ed2",
+  "{pct} since the 30-day reading": "17f4c2c432",
+  "Results show growth since the grade reading": "d97cca9266",
+  "Each graded Call on Results now shows how much its stars have grown since the reading its latest grade used: the 7-day reading, or the 30-day reading once that grade is in. It sits under Since the grade, which still compares today's stars with the same target. Display only: no grade, label, score or Call changes.": "413836fa15"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -35677,7 +35709,11 @@
   "New Calls and their 7-day and 30-day grades post to #call-alerts in the Omnivarus Discord, and new Breakouts to #breakouts-alerts. Built 20 Dec 2026, split into two channels 30 Dec 2026. Alerts for your own watchlist show inside the site.": "1f3f0f8cd8",
   "Discord: our server posts Calls and Call grades to the #call-alerts channel and new Breakouts to the #breakouts-alerts channel of the Omnivarus Discord. These posts hold public repository data only, never anything about visitors. Joining or reading our Discord happens on Discord, under its own policy.": "2370cfb03f",
   "Calls and Breakouts get their own Discord channels": "b45a0d113b",
-  "Discord alerts now go to two channels: new Calls and their 7- and 30-day grades to #call-alerts, and new Breakouts to #breakouts-alerts. Each channel has its own limit of five posts an hour, so a busy Breakout hour can no longer bury a Call. Until the second channel is set up, both keep posting to #call-alerts as before. Site admins can test each channel on its own. No change to what is posted, or to scores, labels, flags or Calls.": "dd13b94388"
+  "Discord alerts now go to two channels: new Calls and their 7- and 30-day grades to #call-alerts, and new Breakouts to #breakouts-alerts. Each channel has its own limit of five posts an hour, so a busy Breakout hour can no longer bury a Call. Until the second channel is set up, both keep posting to #call-alerts as before. Site admins can test each channel on its own. No change to what is posted, or to scores, labels, flags or Calls.": "dd13b94388",
+  "{pct} since the 7-day reading": "97f2477ed2",
+  "{pct} since the 30-day reading": "17f4c2c432",
+  "Results show growth since the grade reading": "d97cca9266",
+  "Each graded Call on Results now shows how much its stars have grown since the reading its latest grade used: the 7-day reading, or the 30-day reading once that grade is in. It sits under Since the grade, which still compares today's stars with the same target. Display only: no grade, label, score or Call changes.": "413836fa15"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -39653,7 +39689,11 @@
   "New Calls and their 7-day and 30-day grades post to #call-alerts in the Omnivarus Discord, and new Breakouts to #breakouts-alerts. Built 20 Dec 2026, split into two channels 30 Dec 2026. Alerts for your own watchlist show inside the site.": "1f3f0f8cd8",
   "Discord: our server posts Calls and Call grades to the #call-alerts channel and new Breakouts to the #breakouts-alerts channel of the Omnivarus Discord. These posts hold public repository data only, never anything about visitors. Joining or reading our Discord happens on Discord, under its own policy.": "2370cfb03f",
   "Calls and Breakouts get their own Discord channels": "b45a0d113b",
-  "Discord alerts now go to two channels: new Calls and their 7- and 30-day grades to #call-alerts, and new Breakouts to #breakouts-alerts. Each channel has its own limit of five posts an hour, so a busy Breakout hour can no longer bury a Call. Until the second channel is set up, both keep posting to #call-alerts as before. Site admins can test each channel on its own. No change to what is posted, or to scores, labels, flags or Calls.": "dd13b94388"
+  "Discord alerts now go to two channels: new Calls and their 7- and 30-day grades to #call-alerts, and new Breakouts to #breakouts-alerts. Each channel has its own limit of five posts an hour, so a busy Breakout hour can no longer bury a Call. Until the second channel is set up, both keep posting to #call-alerts as before. Site admins can test each channel on its own. No change to what is posted, or to scores, labels, flags or Calls.": "dd13b94388",
+  "{pct} since the 7-day reading": "97f2477ed2",
+  "{pct} since the 30-day reading": "17f4c2c432",
+  "Results show growth since the grade reading": "d97cca9266",
+  "Each graded Call on Results now shows how much its stars have grown since the reading its latest grade used: the 7-day reading, or the 30-day reading once that grade is in. It sits under Since the grade, which still compares today's stars with the same target. Display only: no grade, label, score or Call changes.": "413836fa15"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -43627,6 +43667,10 @@
   "New Calls and their 7-day and 30-day grades post to #call-alerts in the Omnivarus Discord, and new Breakouts to #breakouts-alerts. Built 20 Dec 2026, split into two channels 30 Dec 2026. Alerts for your own watchlist show inside the site.": "1f3f0f8cd8",
   "Discord: our server posts Calls and Call grades to the #call-alerts channel and new Breakouts to the #breakouts-alerts channel of the Omnivarus Discord. These posts hold public repository data only, never anything about visitors. Joining or reading our Discord happens on Discord, under its own policy.": "2370cfb03f",
   "Calls and Breakouts get their own Discord channels": "b45a0d113b",
-  "Discord alerts now go to two channels: new Calls and their 7- and 30-day grades to #call-alerts, and new Breakouts to #breakouts-alerts. Each channel has its own limit of five posts an hour, so a busy Breakout hour can no longer bury a Call. Until the second channel is set up, both keep posting to #call-alerts as before. Site admins can test each channel on its own. No change to what is posted, or to scores, labels, flags or Calls.": "dd13b94388"
+  "Discord alerts now go to two channels: new Calls and their 7- and 30-day grades to #call-alerts, and new Breakouts to #breakouts-alerts. Each channel has its own limit of five posts an hour, so a busy Breakout hour can no longer bury a Call. Until the second channel is set up, both keep posting to #call-alerts as before. Site admins can test each channel on its own. No change to what is posted, or to scores, labels, flags or Calls.": "dd13b94388",
+  "{pct} since the 7-day reading": "97f2477ed2",
+  "{pct} since the 30-day reading": "17f4c2c432",
+  "Results show growth since the grade reading": "d97cca9266",
+  "Each graded Call on Results now shows how much its stars have grown since the reading its latest grade used: the 7-day reading, or the 30-day reading once that grade is in. It sits under Since the grade, which still compares today's stars with the same target. Display only: no grade, label, score or Call changes.": "413836fa15"
  }
 }

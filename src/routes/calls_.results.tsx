@@ -405,6 +405,20 @@ function ResultItem({ r }: { r: ResultRow<CallRow> }) {
             >
               {tr(SINCE_LABELS[r.since])}
             </span>
+            {r.pctSince !== null && c.stars_now !== null ? (
+              <span
+                className="font-mono text-xs tabular-nums text-muted-foreground"
+                data-testid="growth-since-reading"
+              >
+                {r.latest === 30
+                  ? tr("{pct} since the 30-day reading", {
+                      pct: growth(c.stars_30d ?? 0, c.stars_now),
+                    })
+                  : tr("{pct} since the 7-day reading", {
+                      pct: growth(c.stars_7d ?? 0, c.stars_now),
+                    })}
+              </span>
+            ) : null}
           </span>
         ) : (
           <span className="label-mono text-muted-foreground">{tr("Not graded yet")}</span>

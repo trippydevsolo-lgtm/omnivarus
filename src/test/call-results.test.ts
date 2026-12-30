@@ -82,4 +82,24 @@ describe("call results", () => {
     expect(s).toMatchObject({ graded7: 2, hits7: 1, graded30: 0, waiting: 1 });
     expect(s.since).toEqual({ holding: 0, slipped: 1, late: 1, below: 0, gone: 0 });
   });
+
+  it("growth since the reading compares today with the latest grade's own reading", () => {
+    expect(resultRow(call({}), 1).pctSince).toBeNull();
+    expect(resultRow(graded7(1200, 1500), 1).pctSince).toBeCloseTo(0.25);
+    expect(resultRow(graded7(1200, null), 1).pctSince).toBeNull();
+    const at30 = resultRow(
+      call({
+        stars_7d: 1200,
+        checked_7d_at: "2026-12-28T12:25:00Z",
+        stars_30d: 2000,
+        checked_30d_at: "2027-01-20T11:41:00Z",
+        stars_now: 2100,
+      }),
+      1,
+    );
+    expect(at30.latest).toBe(30);
+    expect(at30.pctSince).toBeCloseTo(0.05);
+    // Display only: the grade and "since" are unchanged by it.
+    expect(at30).toMatchObject({ g30: "hit", since: "holding" });
+  });
 });

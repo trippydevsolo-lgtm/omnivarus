@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("Results show growth since the grade reading"),
+    body: msg(
+      "Each graded Call on Results now shows how much its stars have grown since the reading its latest grade used: the 7-day reading, or the 30-day reading once that grade is in. It sits under Since the grade, which still compares today's stars with the same target. Display only: no grade, label, score or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("Hover previews and expanded sectors fixed"),
     body: msg(
       "Repo hover previews in lists such as the Screener now sit on top of the rows around them instead of letting rows show through. On the Sectors Table, opening one sector no longer stretches the sector next to it into a blank card. The Sectors link at the top of a sector page now takes you back to all sectors. Display only: no database, score, label, flag or Call changes.",
