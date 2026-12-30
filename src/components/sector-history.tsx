@@ -18,6 +18,7 @@ import {
   type SectorTrend,
   type TrendHalf,
 } from "@/lib/sector-history";
+import { dailyPct, sharePct } from "@/lib/small-pct";
 
 type Verdict = NonNullable<SectorTrend["verdict"]> | "none";
 
@@ -63,8 +64,7 @@ function range(h: TrendHalf, tag: string) {
   return `${f(h.from)} – ${f(h.to)}`;
 }
 
-const pct = (v: number | null) =>
-  v === null ? "—" : `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(2)}%`;
+const pct = (v: number | null) => (v === null ? "—" : dailyPct(v));
 
 /** `initial` is the loader's read, so the page renders the same on the server and in the browser. */
 export function SectorHistory({
@@ -139,18 +139,18 @@ export function SectorHistory({
             </dd>
           </div>
           <div>
-            <dt className="label-mono text-muted-foreground">{tr("Stars gained, last 7 days")}</dt>
+            <dt className="label-mono text-muted-foreground">
+              {t.last
+                ? tr("Stars gained, recorded days {range}", { range: range(t.last, tag) })
+                : tr("Stars gained, last 7 days")}
+            </dt>
             <dd className="num mt-1 text-lg">{t.last ? num(t.last.gained) : "—"}</dd>
           </div>
           <div>
             <dt className="label-mono text-muted-foreground">
               {tr("Share of all sectors' stars")}
             </dt>
-            <dd className="num mt-1 text-lg">
-              {t.share === null
-                ? "—"
-                : `${t.share < 1 ? t.share.toFixed(1) : Math.round(t.share)}%`}
-            </dd>
+            <dd className="num mt-1 text-lg">{t.share === null ? "—" : sharePct(t.share)}</dd>
           </div>
         </dl>
         {t.last && t.prev ? (

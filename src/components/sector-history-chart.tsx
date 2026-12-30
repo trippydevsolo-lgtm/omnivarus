@@ -29,6 +29,7 @@ import {
 import { MAX_COMPARE } from "@/lib/sector-intel";
 import { SECTOR_NAMES } from "@/lib/sectors";
 import { cn } from "@/lib/utils";
+import { dailyPct } from "@/lib/small-pct";
 
 // Signal green and Breakout pink keep their meaning, so no line uses them.
 const COLORS = ["var(--chart-3)", "var(--chart-4)", "var(--chart-5)", "var(--foreground)"];
@@ -72,7 +73,7 @@ export function valueText(v: number | null, m: HistoryMetric, tag: string): stri
   if (m === "gained") return formatNumber(v, tag);
   if (m === "momentum") return v.toFixed(1);
   if (m === "rising") return `${Math.round(v)}%`;
-  return `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(2)}%`;
+  return dailyPct(v);
 }
 
 export function SectorHistoryChart({
