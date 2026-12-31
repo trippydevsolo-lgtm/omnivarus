@@ -29,5 +29,15 @@
   "Is this investment or financial advice?": "¿Esto es consejo de inversión o consejo financiero?",
   "No. Omnivarus rates public code projects, not tokens or companies. <0>Read the disclaimer</0>.": "No. Omnivarus valora proyectos de código públicos, no tokens ni empresas. <0>Leer el descargo</0>.",
   "Remove": "Quitar",
-  "{n} points to go": "Faltan {n} puntos"
+  "{n} points to go": "Faltan {n} puntos",
+  "1 binary or minified file": "1 archivo binario o minificado",
+  "{n} binary or minified files": "{n} archivos binarios o minificados",
+  "npm install scripts and npm lookalike names in the root package.json, on top of advisories": "Scripts de instalación de npm y nombres que imitan paquetes de npm en el package.json raíz, además de los avisos",
+  "npm install scripts and lookalike names when the root package.json has them.": "Scripts de instalación de npm y nombres imitadores cuando el package.json raíz los tiene.",
+  "Snapshots, velocity, momentum, labels, Early Signal and how calls are graded.": "Instantáneas, velocidad, momentum, etiquetas, Early Signal y cómo se califican los Calls.",
+  "What each dossier panel checks: licences, supply chain, agents, builds, secrets.": "Qué revisa cada panel del dossier: licencias, cadena de suministro, agentes, builds, secretos.",
+  "Post-quantum readiness, the Q-Day scanner, disclosure and the malware guard.": "Preparación poscuántica, el escáner Q-Day, la divulgación y el Malware guard.",
+  "The public API, badges, the tamper-proof record and everything else.": "La API pública, las insignias, el registro a prueba de manipulaciones y todo lo demás.",
+  "Clearer translations on the main pages": "Traducciones más claras en las páginas principales",
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "Correcciones revisadas a mano en los otros 10 idiomas en la página de inicio, los menús, el pie de página, el índice de Docs y todas las páginas de Called it. El árabe tenía 177 líneas aún en inglés, una “s” inglesa suelta seguía al número de archivos binarios en todos los idiomas, algunos botones en hindi habían perdido sus palabras (Seguir mostraba solo el nombre) y se reescribieron líneas destrozadas por la traducción automática, como el recuento de calentamiento del tablero de Call. Solo textos: sin cambios en la base de datos, puntuaciones, etiquetas, marcas ni Calls."
 }

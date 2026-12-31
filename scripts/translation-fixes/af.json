@@ -196,7 +196,6 @@
   "Heartbeat OK": "Hartklop in orde",
   "Root files": "Wortellêers",
   "Not read yet": "Nog nie gelees nie",
-  "{rootBinaries} binary or minified file{s}": "{rootBinaries} binêre of verkleinde lêer{s}",
   "Clean root": "Skoon wortel",
   "People & risk": "Mense en risiko",
   "Who builds it, and what to check": "Wie dit bou, en wat om na te gaan",
@@ -328,5 +327,17 @@
   "The malware guard and lure checks hide matching repos from lists. They stay stored, not deleted, and a flagged dossier still opens with a warning. The star check samples recent stargazer activity and counts new or empty accounts. These are signals: they can miss things, and they are not an audit. See the <0>malware guard</0> and <1>star check</1> notes in Docs.": "Die malware guard en lokvaltoetse steek passende repo's uit lyste weg. Hulle bly gestoor, nie geskrap nie, en 'n gemerkte dossier maak steeds oop met 'n waarskuwing. Die star check neem 'n steekproef van onlangse steraktiwiteit en tel nuwe of leë rekeninge. Dit is seine: dit kan iets mis en is nie 'n oudit nie. Sien die <0>malware guard</0>- en <1>star check</1>-notas in Docs.",
   "Is this investment or financial advice?": "Is dit beleggings- of finansiële advies?",
   "No. Omnivarus rates public code projects, not tokens or companies. <0>Read the disclaimer</0>.": "Nee. Omnivarus beoordeel publieke kodeprojekte, nie tekens of maatskappye nie. <0>Lees die vrywaring</0>.",
-  "Signals are not advice and scans are not security audits.": "Seine is nie advies nie, en skanderings is nie sekuriteitsoudits nie."
+  "Signals are not advice and scans are not security audits.": "Seine is nie advies nie, en skanderings is nie sekuriteitsoudits nie.",
+  "1 binary or minified file": "1 binêre of verkleinde lêer",
+  "{n} binary or minified files": "{n} binêre of verkleinde lêers",
+  "npm install scripts and npm lookalike names in the root package.json, on top of advisories": "npm-installeerskripte en npm-naamnabootsings in die hoof-package.json, bo en behalwe waarskuwings",
+  "npm install scripts and lookalike names when the root package.json has them.": "npm-installeerskripte en naamnabootsings wanneer die hoof-package.json dit het.",
+  "What's next": "Wat kom volgende",
+  "Signals are not advice": "Seine is nie advies nie",
+  "Snapshots, velocity, momentum, labels, Early Signal and how calls are graded.": "Momentopnames, snelheid, momentum, etikette, Early Signal en hoe Calls gegradeer word.",
+  "What each dossier panel checks: licences, supply chain, agents, builds, secrets.": "Wat elke dossierpaneel nagaan: lisensies, voorsieningsketting, agente, builds, geheime sleutels.",
+  "Post-quantum readiness, the Q-Day scanner, disclosure and the malware guard.": "Post-kwantumgereedheid, die Q-Day-skandeerder, openbaarmaking en die Malware guard.",
+  "The public API, badges, the tamper-proof record and everything else.": "Die publieke API, kentekens, die peutervaste rekord en alles anders.",
+  "Clearer translations on the main pages": "Duideliker vertalings op die hoofblaaie",
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "Handgekeurde regstellings in die ander 10 tale op die tuisblad, kieslyste, voetskrif, Docs-indeks en elke Called it-blad. Arabies het 177 reëls nog in Engels gehad, 'n verdwaalde Engelse “s” het in elke taal ná die getal binêre lêers gestaan, sommige Hindi-knoppies het hul woorde verloor (Follow het net die naam gewys), en masjien-verminkte reëls soos die Call-bord se opwarmtelling is herskryf. Net woorde: geen databasis-, telling-, etiket-, vlag- of Call-veranderings nie."
 }
