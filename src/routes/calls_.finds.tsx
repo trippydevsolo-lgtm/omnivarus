@@ -81,7 +81,11 @@ function Finds() {
 
   return (
     <CallsShell data={data} tab="finds">
-      <section id="finds" className="scroll-mt-44" aria-labelledby="finds-heading">
+      <section
+        id="finds"
+        className="scroll-mt-[calc(var(--header-h)+5.375rem)]"
+        aria-labelledby="finds-heading"
+      >
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="label-mono text-muted-foreground">

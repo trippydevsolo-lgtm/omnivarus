@@ -347,7 +347,7 @@ export function PeopleSafetyPanels({
     identity: <IdentityPasskeysPanel owner={owner} name={name} />,
   };
   const wrap = (id: FitId) => (
-    <div key={id} id={`panel-${id}`} className="min-w-0 scroll-mt-44">
+    <div key={id} id={`panel-${id}`} className="min-w-0 scroll-mt-[calc(var(--header-h)+5.375rem)]">
       {panel[id]}
     </div>
   );

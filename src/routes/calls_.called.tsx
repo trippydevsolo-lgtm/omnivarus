@@ -126,7 +126,7 @@ function CalledPage() {
           <>
             <div
               id="called-list"
-              className="mt-6 flex scroll-mt-44 flex-wrap items-center justify-between gap-3"
+              className="mt-6 flex scroll-mt-[calc(var(--header-h)+5.375rem)] flex-wrap items-center justify-between gap-3"
             >
               <label htmlFor={sortId} className="inline-flex items-center gap-2">
                 <span className="label-mono text-muted-foreground">{tr("Sort")}</span>

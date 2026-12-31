@@ -397,7 +397,7 @@ function Authors() {
             <>
               <div
                 ref={listTop}
-                className="mt-12 flex scroll-mt-28 flex-wrap items-center justify-between gap-3"
+                className="mt-12 flex scroll-mt-[calc(var(--header-h)+1.375rem)] flex-wrap items-center justify-between gap-3"
               >
                 <div>
                   <h2 className="label-mono text-muted-foreground">

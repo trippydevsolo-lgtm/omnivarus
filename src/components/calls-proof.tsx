@@ -39,7 +39,7 @@ const ids = (list: number[], tr: Translate) =>
 export function CallsProof({
   rows,
   callsMade,
-  className = "mt-16 scroll-mt-32",
+  className = "mt-16 scroll-mt-[calc(var(--header-h)+5.375rem)]",
 }: {
   rows: Row[];
   /** How many calls exist now, so a file made before the newest call can say so. */

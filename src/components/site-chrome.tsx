@@ -14,7 +14,7 @@ import {
   ShieldCheck,
   SlidersHorizontal,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 
 import { openPalette } from "@/components/command-palette";
 import { HelpButton } from "@/components/help-helper";
@@ -210,10 +210,36 @@ function AccountControl() {
   );
 }
 
+/**
+ * Keep `--header-h` equal to the header's real height. The CSS value is right for the usual
+ * layout, but the status strip wraps on narrow phones and the header grows, which slid sticky
+ * tab bars under it and made anchors land behind it.
+ */
+function useHeaderHeight(ref: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const root = document.documentElement;
+    const set = () => root.style.setProperty("--header-h", `${Math.round(el.offsetHeight)}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.removeProperty("--header-h");
+    };
+  }, [ref]);
+}
+
 export function SiteHeader() {
   const t = useT();
+  const ref = useRef<HTMLElement>(null);
+  useHeaderHeight(ref);
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
+    <header
+      ref={ref}
+      className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md"
+    >
       <div className="mx-auto flex max-w-[100rem] items-center gap-2 px-3 py-3 min-[24rem]:gap-4 min-[24rem]:px-4 sm:px-6">
         <Link to="/" className="flex shrink-0 items-center gap-2.5 text-signal">
           <BrandMark className="size-8" />
@@ -275,7 +301,7 @@ export function MobileTabBar() {
   const t = useT();
   const [open, setOpen] = useState(false);
   const tab =
-    "flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 px-0.5 py-2 font-mono text-[0.6875rem] uppercase tracking-normal min-[360px]:text-xs min-[420px]:tracking-wider";
+    "flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 px-0.5 py-2 font-mono text-[0.625rem] uppercase tracking-tight min-[340px]:text-[0.6875rem] min-[340px]:tracking-normal min-[360px]:text-xs min-[420px]:tracking-wider";
   return (
     <nav
       aria-label={t("Main")}

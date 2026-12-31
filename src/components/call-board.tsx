@@ -135,7 +135,7 @@ export function CallBoard({
   ] as const;
 
   return (
-    <div ref={top} className="scroll-mt-44">
+    <div ref={top} className="scroll-mt-[calc(var(--header-h)+5.375rem)]">
       <div className="well flex flex-col gap-3 p-3 lg:flex-row lg:items-center">
         <div className="flex flex-wrap gap-1.5" role="group" aria-label={tr("Show")}>
           {views.map(([v, label]) => (

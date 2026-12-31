@@ -42,7 +42,11 @@ function RecordPage() {
   const { data } = useSuspenseQuery({ ...callsQuery, initialData: Route.useLoaderData() });
   return (
     <CallsShell data={data} tab="record">
-      <CallsProof rows={data.ledger} callsMade={data.calls.length} className="scroll-mt-44" />
+      <CallsProof
+        rows={data.ledger}
+        callsMade={data.calls.length}
+        className="scroll-mt-[calc(var(--header-h)+5.375rem)]"
+      />
     </CallsShell>
   );
 }

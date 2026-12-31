@@ -180,26 +180,41 @@ function SectorPage() {
         <div className="min-w-0 [&_section_p]:max-w-[75ch]">
           {/* Short panels pair up on wide screens; below that they stack at a readable width. */}
           <div className="min-[90rem]:grid min-[90rem]:grid-cols-2 min-[90rem]:gap-x-10">
-            <section id="breadth" className="mt-12 max-w-4xl scroll-mt-32 lg:max-w-none">
+            <section
+              id="breadth"
+              className="mt-12 max-w-4xl scroll-mt-[calc(var(--header-h)+2.375rem)] lg:max-w-none"
+            >
               <SectorBreadth breadth={data.breadth} />
             </section>
-            <section id="alive" className="mt-12 max-w-4xl scroll-mt-32 lg:max-w-none">
+            <section
+              id="alive"
+              className="mt-12 max-w-4xl scroll-mt-[calc(var(--header-h)+2.375rem)] lg:max-w-none"
+            >
               <SectorActivity activity={data.activity} />
             </section>
-            <section id="builders" className="mt-12 max-w-4xl scroll-mt-32 lg:max-w-none">
+            <section
+              id="builders"
+              className="mt-12 max-w-4xl scroll-mt-[calc(var(--header-h)+2.375rem)] lg:max-w-none"
+            >
               <SectorBuilders builders={data.builders} />
             </section>
-            <section id="newcomers" className="mt-12 max-w-4xl scroll-mt-32 lg:max-w-none">
+            <section
+              id="newcomers"
+              className="mt-12 max-w-4xl scroll-mt-[calc(var(--header-h)+2.375rem)] lg:max-w-none"
+            >
               <SectorNewcomers newcomers={data.newcomers} />
             </section>
           </div>
 
-          <section id="history" className="mt-12 max-w-5xl scroll-mt-32 lg:max-w-none">
+          <section
+            id="history"
+            className="mt-12 max-w-5xl scroll-mt-[calc(var(--header-h)+2.375rem)] lg:max-w-none"
+          >
             <SectorHistory name={name} initial={loaded.history} />
           </section>
 
           <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-            <section id="loudest" className="scroll-mt-32">
+            <section id="loudest" className="scroll-mt-[calc(var(--header-h)+2.375rem)]">
               <SectionLabel>{tr("Loudest signals in {name}", { name })}</SectionLabel>
               <div className="panel mt-4">
                 {top.length === 0 ? (
@@ -211,7 +226,7 @@ function SectorPage() {
             </section>
 
             <div className="space-y-12">
-              <section id="mix" className="scroll-mt-32">
+              <section id="mix" className="scroll-mt-[calc(var(--header-h)+2.375rem)]">
                 <SectionLabel>{tr("Signal mix")}</SectionLabel>
                 <div
                   className="track mt-4 flex h-4 overflow-hidden"
@@ -232,7 +247,7 @@ function SectorPage() {
                   <span>{tr("{steady} steady", { steady })}</span>
                 </p>
               </section>
-              <section id="languages" className="scroll-mt-32">
+              <section id="languages" className="scroll-mt-[calc(var(--header-h)+2.375rem)]">
                 <SectionLabel>{tr("Languages")}</SectionLabel>
                 <div className="mt-4">
                   <Bars
@@ -241,7 +256,7 @@ function SectorPage() {
                   />
                 </div>
               </section>
-              <section id="licenses" className="scroll-mt-32">
+              <section id="licenses" className="scroll-mt-[calc(var(--header-h)+2.375rem)]">
                 <SectionLabel>{tr("License tiers")}</SectionLabel>
                 <div className="mt-4">
                   <Bars hue rows={tiers} />
@@ -250,7 +265,7 @@ function SectorPage() {
                   {tr("First-pass grouping of declared licenses, not legal advice.")}
                 </p>
               </section>
-              <section id="topics" className="scroll-mt-32">
+              <section id="topics" className="scroll-mt-[calc(var(--header-h)+2.375rem)]">
                 <SectionLabel>{tr("Common topics")}</SectionLabel>
                 <ul className="mt-4 flex flex-wrap gap-1">
                   {b.topics.map((t) => (
@@ -264,7 +279,10 @@ function SectorPage() {
               </section>
             </div>
           </div>
-          <div id="room" className="mt-16 max-w-3xl scroll-mt-32 lg:max-w-none">
+          <div
+            id="room"
+            className="mt-16 max-w-3xl scroll-mt-[calc(var(--header-h)+2.375rem)] lg:max-w-none"
+          >
             <Discussion
               room={sectorRoom(name)}
               title={`${name} room`}
@@ -339,7 +357,7 @@ function SectorRail() {
   }, []);
   return (
     <nav aria-label={tr("On this page")} className="hidden lg:block">
-      <div className="sticky top-28 mt-12">
+      <div className="sticky top-[calc(var(--header-h)+1.375rem)] mt-12">
         <p className="label-mono text-muted-foreground">{tr("On this page")}</p>
         <ul className="mt-3 border-l border-border">
           {JUMPS.map((j) => (
