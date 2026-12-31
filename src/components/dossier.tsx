@@ -100,7 +100,17 @@ const pct = (n: number, total: number) => Math.round((n / Math.max(1, total)) * 
 import { DOSSIER_TABS, dossierTo, type DossierTab } from "@/lib/dossier-tabs";
 
 /** Ids inside a section that old links point at (e.g. /repo/o/n#discussion), by the tab holding them. */
-const INNER: Record<string, DossierTab> = { discussion: "community", embeds: "code" };
+const INNER: Record<string, DossierTab> = {
+  discussion: "community",
+  embeds: "code",
+  // The safety panels moved from People & risk to Trust & security.
+  ...Object.fromEntries(
+    ["deps", "infra", "cpp", "mobile", "models", "contracts", "agent", "identity"].map((id) => [
+      `panel-${id}`,
+      "trust" as const,
+    ]),
+  ),
+};
 
 /** Old links such as /repo/o/n#trust pointed at a fold on one long page: forward them. */
 function useForwardOldAnchors(owner: string, name: string, tab: DossierTab) {
@@ -922,7 +932,12 @@ export function Dossier({
         </div>
       </Group>
 
-      <Group tab={tab} id="trust" title={tr("Trust")} hint={tr("Do the stars hold up?")}>
+      <Group
+        tab={tab}
+        id="trust"
+        title={tr("Trust & security")}
+        hint={tr("Do the stars and the code hold up?")}
+      >
         <SwipeRow>
           <Panel
             title={tr("Star integrity")}
@@ -1021,6 +1036,18 @@ export function Dossier({
               />
             </TileGrid>
           </Panel>
+          <PeopleSafetyPanels
+            owner={repo.owner}
+            name={repo.name}
+            full={repo.full_name}
+            sector={repo.sector ?? null}
+            basic={basicChecks({
+              details: d ?? null,
+              license: repo.license ?? null,
+              pushedAt: repo.pushed_at ?? null,
+              now,
+            })}
+          />
         </SwipeRow>
       </Group>
 
@@ -1028,7 +1055,7 @@ export function Dossier({
         tab={tab}
         id="people"
         title={tr("People & risk")}
-        hint={tr("Who builds it, and what to check")}
+        hint={tr("Who builds it, license and upkeep")}
       >
         <SwipeRow>
           <Panel
@@ -1214,19 +1241,6 @@ export function Dossier({
               <ArrowUpRight className="size-4 text-muted-foreground" aria-hidden="true" />
             </Link>
           </Panel>
-
-          <PeopleSafetyPanels
-            owner={repo.owner}
-            name={repo.name}
-            full={repo.full_name}
-            sector={repo.sector ?? null}
-            basic={basicChecks({
-              details: d ?? null,
-              license: repo.license ?? null,
-              pushedAt: repo.pushed_at ?? null,
-              now,
-            })}
-          />
         </SwipeRow>
       </Group>
 
