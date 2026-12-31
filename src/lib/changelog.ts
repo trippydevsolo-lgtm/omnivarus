@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-31",
+    title: msg("Overview and People & risk answer what you ask before adopting a repo"),
+    body: msg(
+      "The Overview now opens with four answers before the Momentum score: is it maintained, does it ship releases (latest version, how often, and whether it is still 0.x), can you use it under its license, and are there safety warnings, each linked to its evidence. People & risk adds how long pull requests typically take to merge, how many merged ones came from outside the team, how long issues take to close, open issues apart from open pull requests, the files that show how to contribute and get help, and a plain note when most recent commits come from one person. Read live from GitHub when the tab opens, kept for six hours; typical times need at least 5 items. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-31",
     title: msg("The Code tab finds tests anywhere and shows what to install"),
     body: msg(
       "The Code tab said “Tests · none” for repos such as Ollama, whose Go tests sit beside the code, because it only looked for a tests folder at the root. It now finds test files anywhere in the file list. Quick launch shows the full clone and cd commands without cutting them off, with one button to copy them all, plus the install line for a package on npm, crates.io or PyPI when the registry's page links back to the repo. Two new panels show the repo's size, biggest folders and dependency count, and the files that tell coding agents how to work in it (AGENTS.md, CLAUDE.md and others) or set up a dev container. Read live from GitHub and the public registries when the tab opens, kept for six hours. Display only: no database, score, label, flag or Call changes.",

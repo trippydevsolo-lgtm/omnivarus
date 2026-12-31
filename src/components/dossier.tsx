@@ -84,6 +84,8 @@ import {
 } from "@/lib/signals";
 import { SITE_ORIGIN } from "@/lib/feeds";
 
+import { AdoptPanel, ContributePanel, PullsIssuesPanel } from "@/components/upkeep-panels";
+import { leansOnOne } from "@/lib/upkeep";
 import { msg, useI18n, useT, useNum } from "@/i18n";
 function Flag({ ok, label, value }: { ok: boolean; label: string; value: string }) {
   return (
@@ -272,6 +274,7 @@ export function Dossier({
   const authors = d?.commits.authors ?? [];
   const sampled = d?.commits.sampled ?? 0;
   const topShare = authors[0] ? pct(authors[0].count, sampled) : null;
+  const oneAuthor = leansOnOne(authors, sampled);
   const topTwo = authors[0] ? pct(authors[0].count + (authors[1]?.count ?? 0), sampled) : null;
   const checks = integrityChecks({
     gain24h: repo.gain_24h,
@@ -736,6 +739,17 @@ export function Dossier({
       />
 
       <Group tab={tab} id="signal" title={tr("Signal")} hint={tr("How fast, and for how long")}>
+        <AdoptPanel
+          owner={repo.owner}
+          name={repo.name}
+          archived={repo.archived}
+          daysSincePush={daysSincePush}
+          commits90={d ? sampled : null}
+          tier={tier}
+          license={detected.length === 1 ? (detected[0] ?? null) : repo.license}
+          flagged={repo.flagged}
+          review={repo.flag_reasons.length > 0}
+        />
         <div className="panel grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           <div
             className={`p-6 ${signal === "BREAKOUT" ? "shadow-[-1px_-1px_0_0_var(--border),inset_3px_0_0_var(--hot),inset_56px_0_48px_-40px_color-mix(in_oklab,var(--hot)_32%,transparent)]" : "shadow-[-1px_-1px_0_0_var(--border)]"}`}
@@ -1073,6 +1087,10 @@ export function Dossier({
         title={tr("People & risk")}
         hint={tr("Who builds it, license and upkeep")}
       >
+        <div className="mb-10 grid gap-6 lg:grid-cols-2">
+          <PullsIssuesPanel owner={repo.owner} name={repo.name} openIssues={repo.open_issues} />
+          <ContributePanel owner={repo.owner} name={repo.name} />
+        </div>
         <SwipeRow>
           <Panel
             docs="builders"
@@ -1153,6 +1171,14 @@ export function Dossier({
                   <Tile label={tr("Top author")} value={`${topShare}%`} />
                   <Tile label={tr("Top two")} value={`${topTwo}%`} />
                 </TileGrid>
+                {oneAuthor ? (
+                  <p className="mt-4 border-l-2 border-warn pl-3 text-sm">
+                    {tr(
+                      "Most recent commits come from one person ({login}, {share}%). Work can stall if they step away.",
+                      { login: authorLabel(oneAuthor.login), share: oneAuthor.share },
+                    )}
+                  </p>
+                ) : null}
                 <div className="mt-4">
                   <Bars
                     rows={authors.slice(0, 6).map((a) => ({
