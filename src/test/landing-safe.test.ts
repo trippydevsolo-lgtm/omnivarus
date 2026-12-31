@@ -14,10 +14,10 @@ describe("landing Is it safe? list", () => {
       },
       NOW,
     );
-    const byId = Object.fromEntries(checks.map((c) => [c.id, c]));
-    expect(byId.policy?.state).toBe("found");
-    expect(byId.policy?.note).toBe("SECURITY.md found");
-    expect(byId.updates?.state).toBe("none");
+    const byId = (id: string) => checks.find((c) => c.id === id);
+    expect(byId("policy")?.state).toBe("found");
+    expect(byId("policy")?.note).toBe("SECURITY.md found");
+    expect(byId("updates")?.state).toBe("none");
   });
 
   it("keeps Not read yet when the details were never read", () => {
