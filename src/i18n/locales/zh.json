@@ -4310,5 +4310,20 @@
   "Supply chain": "供应链",
   "Build integrity": "构建完整性",
   "Jump links on the Trust & security tab": "信任与安全标签页新增跳转链接",
-  "The Trust & security tab of a dossier now opens with a row of links, one for each check every repo gets. On a phone the tab runs to 6,000px or more, so one tap takes you straight to the check you came for. Every panel stays open as before. Display only: no database, score, label, flag or Call changes.": "档案的信任与安全标签页现在以一行链接开头，每个仓库都有的每项检查各对应一个链接。在手机上这个标签页长达 6,000px 以上，点一下就能直接跳到你要看的检查。所有面板仍像以前一样展开。仅涉及显示：数据库、评分、标签、标记和 Calls 均无变化。"
+  "The Trust & security tab of a dossier now opens with a row of links, one for each check every repo gets. On a phone the tab runs to 6,000px or more, so one tap takes you straight to the check you came for. Every panel stays open as before. Display only: no database, score, label, flag or Call changes.": "档案的信任与安全标签页现在以一行链接开头，每个仓库都有的每项检查各对应一个链接。在手机上这个标签页长达 6,000px 以上，点一下就能直接跳到你要看的检查。所有面板仍像以前一样展开。仅涉及显示：数据库、评分、标签、标记和 Calls 均无变化。",
+  "Closest repos by shared topics, side by side": "按共同话题最接近的仓库，并排对比",
+  "No rivals yet: no other tracked repo is in this one's sector or shares two or more of its topics.": "暂无对手：没有其他已追踪的仓库与它同属一个领域，或与它共有两个及以上话题。",
+  "Fight card · vs closest rival": "对战卡 · 对比最接近的对手",
+  "This repository against its closest rival": "本仓库与最接近的对手对比",
+  "Closest alternatives": "最接近的替代项目",
+  "Right-hand number = momentum score: how fast stars are coming in now against the repo's size, from Omnivarus's own readings. Warming = not measured yet.": "右侧数字 = 势头评分：相对于仓库规模，现在星标增长有多快，来自 Omnivarus 自己的读数。正在预热 = 尚未测量。",
+  "Shared topics": "共同话题",
+  "other sector: {sector}": "其他领域：{sector}",
+  "Same sector, no shared topics": "同一领域，无共同话题",
+  "1 shared topic": "1 个共同话题",
+  "{n} shared topics": "{n} 个共同话题",
+  "Quick-launch commands, a closest-rival fight card and a discussion": "快速启动命令、与最接近对手的对战卡和讨论",
+  "Rivals are picked by shared topics, not just the sector": "对手按共同话题挑选，而不只看领域",
+  "Rival = the tracked repo whose topics overlap most with this one's; a repo that lists many topics counts for less. Ties go to the same sector, then the most stars per day. Another sector's repo needs two shared topics and a close overlap. ≈ estimates never win a row.": "对手 = 与本仓库话题重合度最高的已追踪仓库；列出大量话题的仓库权重更低。数量相同时同领域优先，其次每日星标更多者。其他领域的仓库需要共有两个话题且重合度接近。≈ 估算值永远不会赢得一行。",
+  "A dossier's Rivals tab set every repo against the fastest riser in its sector, even when the two did different things. Rivals are now the tracked repos whose topics overlap most with it, and a repo that lists many topics counts for less, so it can't match everything. Ties go to the same sector, then the most stars per day, and a repo from another sector needs two shared topics and a close overlap. The fight card says which topics the two share, each alternative shows how many it shares, and the momentum column is labelled. A repo pulled in on demand, with no sector yet, now gets rivals too when its topics match. Only which repos are shown changed: no database, score, label, flag or Call changes.": "档案的竞品标签页过去把每个仓库与其领域中增长最快的仓库对比，即使两者做的事情完全不同。现在对手是与它话题重合度最高的已追踪仓库，列出大量话题的仓库权重更低，以免它与所有仓库都匹配。数量相同时同领域优先，其次每日星标更多者，其他领域的仓库需要共有两个话题且重合度接近。对战卡会写明两者共有哪些话题，每个替代项目显示共有多少个话题，势头一栏也加了标签。按需拉取、尚无领域的仓库，只要话题匹配，现在也会有对手。只改变了显示哪些仓库：数据库、评分、标签、标记和 Calls 均无变化。"
 }

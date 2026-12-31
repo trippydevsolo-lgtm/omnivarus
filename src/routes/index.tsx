@@ -130,7 +130,7 @@ const DOSSIER = [
   msg("Star integrity: do commits and forks back the stars up?"),
   msg("Anomaly radar for patterns worth a second look"),
   msg("Maintainer concentration, license tier and hygiene checks"),
-  msg("Quick-launch commands, a sector rival fight card and a discussion"),
+  msg("Quick-launch commands, a closest-rival fight card and a discussion"),
 ] as const;
 
 const SCAN_CHECKS = [
