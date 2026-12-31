@@ -10,6 +10,7 @@ import {
   coverageOf,
   MIN_COVERAGE,
   type EarlyInput,
+  WARMUP_DAYS,
   YOUNG_DAYS,
   type Ext,
 } from "./early";
@@ -545,6 +546,11 @@ async function evidenceFor(
  * deadline (27 Dec 2026: 0 and 2 of 4 saved after PR #97).
  */
 export const ENRICH_LIMIT = 4;
+/**
+ * Repos join the by-score half of the evidence queue this many days in: one day before warm-up ends,
+ * so a repo reaches day 7 with its evidence read instead of waiting hours in line for it.
+ */
+export const ENRICH_FROM_DAYS = WARMUP_DAYS - 1;
 export const ENRICH_WIDTH = 4;
 /** Counted from the step's start. The tick answers at 3 s; background work must stay well under 10 s. */
 export const ENRICH_BUDGET_MS = 5000;
@@ -641,12 +647,13 @@ export async function enrich(limit = ENRICH_LIMIT): Promise<number> {
       )
       .eq("archived", false)
       .or(`ext_at.is.null,ext_at.lt.${stale}`);
-  // Half by score once scores are out of warm-up (a call needs evidence), the rest by raw momentum.
+  // Half by score from the last day of warm-up (a call needs evidence, so it is in hand when day 7
+  // arrives), the rest by raw momentum.
   // Oldest ext_at only breaks ties, so top candidates are not left waiting weeks.
   const pool = Math.max(limit * 4, 16);
   const [byScore, byMomentum] = await Promise.all([
     due()
-      .gte("early_days", 7)
+      .gte("early_days", ENRICH_FROM_DAYS)
       .order("early_score", { ascending: false, nullsFirst: false })
       .order("ext_at", { ascending: true, nullsFirst: true })
       .limit(pool),

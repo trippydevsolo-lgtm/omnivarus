@@ -34,5 +34,8 @@
   "Home page: public tools, clearer claims and two FAQ answers": "ホーム ページ: 公開ツール, 明確な主張と2つのFAQ回答",
   "Code": "コード",
   "Sign out": "サインアウト",
-  "Remove": "削除"
+  "Remove": "削除",
+  "Confidence {v}%": "信頼度 {v}%",
+  "Confidence {v}%, line at {line}%": "信頼度 {v}%、基準 {line}%",
+  "Confidence · line {n}%": "信頼度 · 基準 {n}%"
 }

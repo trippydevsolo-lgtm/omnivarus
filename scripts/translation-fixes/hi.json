@@ -30,5 +30,6 @@
   "The malware guard and lure checks hide matching repos from lists. They stay stored, not deleted, and a flagged dossier still opens with a warning. The star check samples recent stargazer activity and counts new or empty accounts. These are signals: they can miss things, and they are not an audit. See the <0>malware guard</0> and <1>star check</1> notes in Docs.": "malware guard और चारा जाँच मेल खाने वाले रिपॉज़ को सूचियों से छिपाती हैं। वे संग्रहीत रहते हैं, मिटाए नहीं जाते, और चिह्नित डॉसियर चेतावनी के साथ खुलता है। star check हाल की स्टार गतिविधि का नमूना लेता है और नए या खाली खाते गिनता है। ये सिग्नल हैं: ये चूक सकते हैं और ऑडिट नहीं हैं। Docs में <0>malware guard</0> और <1>star check</1> देखें।",
   "Is this investment or financial advice?": "क्या यह निवेश या वित्तीय सलाह है?",
   "No. Omnivarus rates public code projects, not tokens or companies. <0>Read the disclaimer</0>.": "नहीं। Omnivarus सार्वजनिक कोड परियोजनाओं को आँकता है, टोकन या कंपनियों को नहीं। <0>अस्वीकरण पढ़ें</0>।",
-  "Rivals": "प्रतिद्वंद्वी"
+  "Rivals": "प्रतिद्वंद्वी",
+  "Confidence · line {n}%": "विश्वास · रेखा {n}%"
 }

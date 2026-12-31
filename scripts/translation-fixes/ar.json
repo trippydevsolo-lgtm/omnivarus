@@ -33,5 +33,7 @@
   "Code": "الشيفرة",
   "Rivals": "المنافسون",
   "Sign out": "تسجيل الخروج",
-  "Remove": "إزالة"
+  "Remove": "إزالة",
+  "Needs +{n}% confidence": "يحتاج +{n}% ثقة",
+  "{n} points to go": "تبقّت {n} نقاط"
 }
