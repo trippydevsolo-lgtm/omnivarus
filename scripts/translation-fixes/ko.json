@@ -18,7 +18,7 @@
   "No repo threads yet. Open any dossier and scroll to its discussion to start one.": "아직 저장소 스레드가 없습니다. 아무 도시어나 열고 토론으로 이동해 시작하세요.",
   "No posts here yet. Pick a sector room and be the first blip.": "아직 게시물이 없습니다. 섹터 방을 골라 첫 글을 남겨 보세요.",
   "{n} call logged": "Call {n}건 기록됨",
-  "{n} calls logged": "Call {n}건 기록됨",
+  "{n} calls logged": "예측 {n}건 기록",
   "RSS feeds": "RSS 피드",
   "Movers": "상승 항목",
   "Public API": "공개 API",
@@ -163,5 +163,17 @@
   "Post-quantum readiness, the Q-Day scanner, disclosure and the malware guard.": "양자 내성 준비도, Q-Day 스캐너, 취약점 공개, Malware guard.",
   "The public API, badges, the tamper-proof record and everything else.": "공개 API, 배지, 위변조 방지 기록, 그 밖의 모든 것.",
   "Clearer translations on the main pages": "주요 페이지의 번역을 더 명확하게",
-  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "홈, 메뉴, 푸터, Docs 목차, Called it의 모든 페이지에서 나머지 10개 언어를 직접 확인해 고쳤습니다. 아랍어는 177줄이 아직 영어였고, 모든 언어에서 바이너리 파일 수 뒤에 영어 “s”가 붙어 있었으며, 일부 힌디어 버튼은 단어가 사라졌고(팔로우에 이름만 표시), Call 보드의 준비 기간 집계처럼 기계 번역으로 망가진 줄은 다시 썼습니다. 문구만 바뀝니다. 데이터베이스, 점수, 레이블, 플래그, Call 변경은 없습니다."
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "홈, 메뉴, 푸터, Docs 목차, Called it의 모든 페이지에서 나머지 10개 언어를 직접 확인해 고쳤습니다. 아랍어는 177줄이 아직 영어였고, 모든 언어에서 바이너리 파일 수 뒤에 영어 “s”가 붙어 있었으며, 일부 힌디어 버튼은 단어가 사라졌고(팔로우에 이름만 표시), Call 보드의 준비 기간 집계처럼 기계 번역으로 망가진 줄은 다시 썼습니다. 문구만 바뀝니다. 데이터베이스, 점수, 레이블, 플래그, Call 변경은 없습니다.",
+  "Every tracked repo gets an Early Signal from 0 to 100, with a direction and a confidence. When one reaches {CALL_THRESHOLD} with a confidence of {CALL_MIN_CONFIDENCE} or more, Omnivarus logs a dated call in public, then shows what happened 7 and 30 days later, hits and misses alike.": "모든 추적 저장소에는 방향과 신뢰도가 포함된 0~100의 Early Signal이 부여됩니다. 점수가 {CALL_THRESHOLD}에 도달하고 신뢰도가 {CALL_MIN_CONFIDENCE} 이상이면 Omnivarus는 날짜가 기록된 예측을 공개하고, 7일 및 30일 후의 결과를 성공과 실패 모두 보여줍니다.",
+  "1 call logged": "예측 1건 기록",
+  "Pushed today": "오늘 푸시함",
+  "Pushed yesterday": "어제 푸시함",
+  "Overview: should you adopt it? Upkeep, releases, license and warnings, answered first": "개요: 도입해도 될까? 유지 관리, 릴리스, 라이선스, 경고를 먼저 답합니다",
+  "Momentum and 1h / 24h / 7d velocity, measured or marked ≈, with star history on a true time axis": "모멘텀 및 1시간 / 24시간 / 7일 속도(실측치 또는 ≈ 표시)와 실제 시간축의 스타 기록",
+  "People & risk: how fast pull requests merge and issues close, and who it depends on": "사람과 위험: 풀 리퀘스트 병합과 이슈 종료 속도, 그리고 누구에게 의존하는지",
+  "Code: clone and install commands, where the tests live, size, dependencies and agent-ready files": "코드: 클론 및 설치 명령, 테스트 위치, 크기, 의존성, 에이전트용 파일",
+  "Trust & security: star integrity, anomaly radar, malware guard and supply-chain checks": "신뢰와 보안: 스타 무결성, 이상 징후 레이더, 악성코드 가드, 공급망 점검",
+  "Rivals that share its topics, and a discussion for every repo": "주제를 공유하는 경쟁 저장소와 저장소마다의 토론",
+  "Home page: honest examples and wording": "홈: 정직한 예시와 문구",
+  "The home page no longer shows your recently viewed repos (they are still in search, press /). The Early Signal text now says a Call needs a confidence of 60 as well as a score of 70. The example dossier is the loudest repo past its 7-day warm-up instead of a day-old spike, and its \"Is it safe?\" list now shows the stored security policy and Dependabot checks instead of \"Not read yet\". The dossier list names the current tabs, the sector tiles fill two full rows on wide screens, \"0 days since last push\" reads \"Pushed today\", the hero's Calls count is translated, and the Q-Day top 3 explains \"256-bit curve: under watch\". Display only: no database, score, label, flag or Call changes.": "홈에 최근 본 저장소가 더 이상 표시되지 않습니다(검색에는 남아 있으며 / 키로 열 수 있습니다). Early Signal 설명에 예측에는 점수 70과 함께 신뢰도 60이 필요하다고 명시했습니다. 예시 도시에는 하루짜리 급등이 아니라 7일 준비 기간을 지난 가장 활발한 저장소이며, \"안전한가요?\" 목록에는 \"아직 읽지 않음\" 대신 저장된 보안 정책과 Dependabot 점검 결과가 표시됩니다. 도시에 목록은 현재 탭 이름을 보여주고, 넓은 화면에서 섹터 타일이 두 줄을 꽉 채우며, \"마지막 푸시 후 0일\"은 \"오늘 푸시함\"으로 바뀌었고, 히어로의 예측 수가 번역되었으며, Q-Day 상위 3개는 \"256비트 곡선: 주시 중\"을 설명합니다. 표시만 바뀝니다: 데이터베이스, 점수, 라벨, 플래그, 예측은 그대로입니다."
 }

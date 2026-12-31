@@ -1,7 +1,6 @@
 import { RouteError } from "@/components/route-states";
 import { Count } from "@/components/count";
 import { parseRepoRef } from "@/lib/repo-ref";
-import { RecentStrip } from "@/components/recent-strip";
 import { ChapterHead, ChapterRail, CountUp } from "@/components/landing-fx";
 import { useLandingFx } from "@/hooks/use-landing-fx";
 import { chapter, rankByEarlySignal, stagger } from "@/lib/landing-fx";
@@ -31,7 +30,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { overviewQuery, signalCountsQuery } from "@/lib/radar.queries";
-import { CALL_THRESHOLD, PARTS, WARMUP_DAYS, type PartKey } from "@/lib/early";
+import { CALL_MIN_CONFIDENCE, CALL_THRESHOLD, PARTS, WARMUP_DAYS, type PartKey } from "@/lib/early";
 import { SECTOR_NAMES } from "@/lib/sectors";
 
 import { msg, useT, useNum } from "@/i18n";
@@ -123,14 +122,16 @@ const SIGNALS = [
 ] as const;
 
 const DOSSIER = [
-  msg("Momentum and 1h / 24h / 7d velocity, measured or marked ≈"),
+  msg("Overview: should you adopt it? Upkeep, releases, license and warnings, answered first"),
   msg(
-    "Interactive star history on a true time axis: 24H, 7D, 30D, 90D, 1Y and All, with every snapshot readable",
+    "Momentum and 1h / 24h / 7d velocity, measured or marked ≈, with star history on a true time axis",
   ),
-  msg("Star integrity: do commits and forks back the stars up?"),
-  msg("Anomaly radar for patterns worth a second look"),
-  msg("Maintainer concentration, license tier and hygiene checks"),
-  msg("Quick-launch commands, a closest-rival fight card and a discussion"),
+  msg("People & risk: how fast pull requests merge and issues close, and who it depends on"),
+  msg(
+    "Code: clone and install commands, where the tests live, size, dependencies and agent-ready files",
+  ),
+  msg("Trust & security: star integrity, anomaly radar, malware guard and supply-chain checks"),
+  msg("Rivals that share its topics, and a discussion for every repo"),
 ] as const;
 
 const SCAN_CHECKS = [
@@ -283,9 +284,10 @@ function Index() {
   const firstCall = warmupOver ? null : firstCallDay(data.since);
   const empty = overview.repos === 0;
   const leader = top[0];
-  const dossierRepo = top[1] ?? null;
+  // The dossier chapter's example: the loader's pick (past warm-up, with its file checks), else #2.
+  const dossierRepo = top.find((r) => r.id === data.example?.id) ?? top[1] ?? null;
   const dossierLink = dossierRepo ?? leader;
-  const safeRepo = top[2] ?? null;
+  const safeRepo = dossierRepo ? { ...dossierRepo, details: data.example?.details ?? null } : null;
   const earlyTop = rankByEarlySignal(top);
   const measuredShare = overview.repos > 0 ? overview.measured / overview.repos : 0;
   const sectorMap = new Map(overview.sectors.map((s) => [s.sector, s]));
@@ -426,8 +428,6 @@ function Index() {
         </div>
       </section>
 
-      <RecentStrip className={`${WRAP} pt-8`} />
-
       {/* What Omnivarus is, in plain words */}
       <section {...chapter("what")} className={`scroll-mt-(--header-h) ${WRAP} ${PAD}`}>
         <ChapterHead id="what" />
@@ -534,8 +534,8 @@ function Index() {
               <h2 className={H2}>{tr("Flagged before it trended")}</h2>
               <p className={LEAD}>
                 {tr(
-                  "Every tracked repo gets an Early Signal from 0 to 100, with a direction and a confidence. When one crosses {CALL_THRESHOLD}, Omnivarus logs a dated call in public — then shows what happened 7 and 30 days later, hits and misses alike.",
-                  { CALL_THRESHOLD },
+                  "Every tracked repo gets an Early Signal from 0 to 100, with a direction and a confidence. When one reaches {CALL_THRESHOLD} with a confidence of {CALL_MIN_CONFIDENCE} or more, Omnivarus logs a dated call in public, then shows what happened 7 and 30 days later, hits and misses alike.",
+                  { CALL_THRESHOLD, CALL_MIN_CONFIDENCE },
                 )}
               </p>
               <ol className="panel mt-8 grid grid-cols-1 sm:grid-cols-2">
@@ -623,11 +623,9 @@ function Index() {
             )}
           </p>
           <LazyInView
-            fallback={
-              <SectorHeatGrid heat={[]} fallback={countSectors} showAll={false} limit={6} />
-            }
+            fallback={<SectorHeatGrid heat={[]} fallback={countSectors} showAll={false} />}
           >
-            <SectorHeatBoard fallback={countSectors} showAll={false} limit={6} />
+            <SectorHeatBoard fallback={countSectors} showAll={false} />
           </LazyInView>
           <Link to="/sectors" className="btn-line mt-6 gap-2">
             {tr("All {sectorCount} sectors", { sectorCount: SECTOR_COUNT })}{" "}

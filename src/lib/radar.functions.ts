@@ -23,6 +23,7 @@ import {
 } from "./builders";
 import { LIST_COLS, SEED_STEPS, loadRepo, publicDb, runSweep, withSparks } from "./radar.server";
 import { ADULT_FILTER } from "./adult";
+import type { SafeDetails } from "./landing-safe";
 import { OWNER_QUERY_MIN, ownerMatches, ownerQuery, type OwnerRepoIn } from "./owner-search";
 import { effectiveAsc, type VoteActivity } from "./sort-availability";
 import { SECTOR_NAMES } from "./sectors";
@@ -107,7 +108,10 @@ export async function loadOverview() {
   if (overview.error) throw new Error("Catalogue unavailable");
   // One bulk spark read for both lists, rather than two successive round trips before SSR.
   const topRows = top.data ?? [];
-  const sparked = await withSparks([...topRows, ...(fresh.data ?? [])]);
+  const [sparked, example] = await Promise.all([
+    withSparks([...topRows, ...(fresh.data ?? [])]),
+    landingExample(topRows),
+  ]);
   return {
     overview: {
       ...(overview.data as unknown as Omit<Overview, "seedSteps">),
@@ -118,6 +122,45 @@ export async function loadOverview() {
     signals: signals.error ? null : (signals.data as unknown as SignalCounts),
     record: hitRecord(calls.data ?? []),
     since: first.data?.[0]?.taken_at ?? null,
+    example,
+  };
+}
+
+/** Days of readings a repo needs before the landing shows it as the example dossier. */
+const EXAMPLE_MIN_DAYS = 7;
+
+/**
+ * The landing dossier chapter's example: the loudest repo after the leader that is past its 7-day
+ * warm-up, so the example shows full data rather than a day-old spike, with its stored file checks
+ * for "Is it safe?". One small read of one row. Display only: never an input to any score.
+ */
+async function landingExample(
+  rows: { id: number; early_days: number | null }[],
+): Promise<{ id: number; details: SafeDetails | null } | null> {
+  const pick = rows.slice(1).find((r) => (r.early_days ?? 0) >= EXAMPLE_MIN_DAYS) ?? rows[1];
+  if (!pick) return null;
+  const { data } = await publicDb()
+    .from("repos")
+    .select(
+      "policy:details->securityPolicy, policyOrg:details->securityPolicyOrg, dependabot:details->dependabot, root:details->root",
+    )
+    .eq("id", pick.id)
+    .maybeSingle();
+  const d = data as unknown as {
+    policy: boolean | null;
+    policyOrg: boolean | null;
+    dependabot: boolean | null;
+    root: SafeDetails["root"] | null;
+  } | null;
+  if (!d || d.policy === null || d.dependabot === null) return { id: pick.id, details: null };
+  return {
+    id: pick.id,
+    details: {
+      securityPolicy: d.policy,
+      securityPolicyOrg: d.policyOrg ?? false,
+      dependabot: d.dependabot,
+      root: d.root ?? [],
+    },
   };
 }
 
