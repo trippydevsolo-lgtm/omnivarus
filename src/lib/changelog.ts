@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-31",
+    title: msg("Dossier tabs open on their own content on phones"),
+    body: msg(
+      "On a phone, the Trust, People & risk, Code, Rivals and Community pages opened on the repo header alone: topics, the reading line, share and action buttons filled the first screen, and the tab's own content started below it. On those pages phones now show the repo name, its signal and sector, and one Details and actions button that opens the rest. The Overview and wider screens are unchanged, and a reading older than usual always stays in sight. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-31",
     title: msg("Lighter pages in every language but English"),
     body: msg(
       "Every page in another language carried all of that language's text, about 1 MB, so each page you opened downloaded it again. The text now comes in its own file that your browser keeps, so it downloads once. A German Calls page went from about 1 MB to about 54 KB. English pages were never affected. Display only: no database, score, label, flag or Call changes.",

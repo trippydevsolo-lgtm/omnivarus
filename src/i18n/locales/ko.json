@@ -826,7 +826,7 @@
   "Daily star gains": "매일의 스타 이득",
   "{gain} star": "{gain} 별",
   "{gain} stars": "{gain} 별",
-  "Trust": "의 장점",
+  "Trust": "신뢰",
   "Do the stars hold up?": "스타 수의 신뢰도는?",
   "Star integrity": "스타 무결성",
   "How integrity is checked / what it doesn't prove": "무결성 검사 / 그것이 증명하지 않는 것",
@@ -847,7 +847,7 @@
   "Not read yet": "아직 읽지 않음",
   "{rootBinaries} binary or minified file{s}": "{rootBinaries} 바이너리 또는 축소 파일{s}",
   "Clean root": "깨끗한 뿌리",
-  "People & risk": "사람들 & 위험",
+  "People & risk": "사람과 위험",
   "Who builds it, and what to check": "누가 그것을 구축, 그리고 확인하는 것",
   "How builder counts work": "Builder는 어떻게 작동합니까?",
   "Author": "작성자",
@@ -890,7 +890,7 @@
   "Detected": "감지됨",
   "Quick launch commands": "빠른 실행 명령",
   "Open in {label}": "{label}에서 열기",
-  "Rivals": "Rivals의 특징",
+  "Rivals": "경쟁 저장소",
   "Same sector, side by side": "동일한 분야, 측",
   "No sector rivals: this repository was pulled in on demand and isn't assigned to a sector yet.": "섹터 라이벌 없음: 이 저장소는 수요에 끌어 당기고 아직 섹터에 할당되지 않습니다.",
   "How verdicts are picked": "베레딕트는 어떻게 선택됩니까?",
@@ -4293,5 +4293,9 @@
   "Faster Sectors page": "더 빨라진 섹터 페이지",
   "The Sectors page read the whole catalogue on every visit, so it took about a second before anything showed. Its numbers are now saved right after each hourly reading, and visitors read the saved copy. The time shown with each view still says when the numbers were read. No new tables, and no score, label, flag or Call changes.": "섹터 페이지는 방문할 때마다 전체 카탈로그를 읽어서 무언가 보이기까지 약 1초가 걸렸습니다. 이제 매시간 측정 직후 숫자를 저장하고, 방문자는 저장된 사본을 읽습니다. 각 보기에 표시되는 시간은 여전히 숫자를 읽은 시점을 알려줍니다. 새 테이블은 없고, 점수, 라벨, 플래그, Call 변경도 없습니다.",
   "Lighter pages in every language but English": "영어를 제외한 모든 언어에서 더 가벼워진 페이지",
-  "Every page in another language carried all of that language's text, about 1 MB, so each page you opened downloaded it again. The text now comes in its own file that your browser keeps, so it downloads once. A German Calls page went from about 1 MB to about 54 KB. English pages were never affected. Display only: no database, score, label, flag or Call changes.": "다른 언어로 된 모든 페이지가 그 언어의 텍스트 전체(약 1MB)를 담고 있어서, 페이지를 열 때마다 다시 내려받았습니다. 이제 텍스트는 브라우저가 보관하는 별도 파일로 전달되어 한 번만 내려받습니다. 독일어 Calls 페이지는 약 1MB에서 약 54KB로 줄었습니다. 영어 페이지는 영향을 받은 적이 없습니다. 표시만 바뀌며 데이터베이스, 점수, 라벨, 플래그, Call 변경은 없습니다."
+  "Every page in another language carried all of that language's text, about 1 MB, so each page you opened downloaded it again. The text now comes in its own file that your browser keeps, so it downloads once. A German Calls page went from about 1 MB to about 54 KB. English pages were never affected. Display only: no database, score, label, flag or Call changes.": "다른 언어로 된 모든 페이지가 그 언어의 텍스트 전체(약 1MB)를 담고 있어서, 페이지를 열 때마다 다시 내려받았습니다. 이제 텍스트는 브라우저가 보관하는 별도 파일로 전달되어 한 번만 내려받습니다. 독일어 Calls 페이지는 약 1MB에서 약 54KB로 줄었습니다. 영어 페이지는 영향을 받은 적이 없습니다. 표시만 바뀌며 데이터베이스, 점수, 라벨, 플래그, Call 변경은 없습니다.",
+  "Details and actions": "세부 정보 및 작업",
+  "Fewer details": "세부 정보 줄이기",
+  "Dossier tabs open on their own content on phones": "휴대폰에서 도시에 탭이 자기 내용부터 열립니다",
+  "On a phone, the Trust, People & risk, Code, Rivals and Community pages opened on the repo header alone: topics, the reading line, share and action buttons filled the first screen, and the tab's own content started below it. On those pages phones now show the repo name, its signal and sector, and one Details and actions button that opens the rest. The Overview and wider screens are unchanged, and a reading older than usual always stays in sight. Display only: no database, score, label, flag or Call changes.": "휴대폰에서 신뢰, 사람과 위험, 코드, 경쟁 저장소, 커뮤니티 페이지는 저장소 헤더만 보이며 열렸습니다. 토픽, 측정 시각 줄, 공유·작업 버튼이 첫 화면을 채우고 탭의 실제 내용은 그 아래에서 시작했습니다. 이제 이 페이지에서 휴대폰은 저장소 이름, 신호와 섹터, 그리고 나머지를 여는 세부 정보 및 작업 버튼 하나만 보여 줍니다. 개요 페이지와 넓은 화면은 그대로이며, 평소보다 오래된 측정은 항상 보입니다. 표시만 변경: 데이터베이스, 점수, 라벨, 플래그, Calls 변경 없음."
 }

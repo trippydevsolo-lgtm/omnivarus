@@ -876,7 +876,7 @@
   "Pushed in 30 days": "30日で押し出し",
   "Post-quantum readiness": "ポスト量子の信頼性",
   "Not scanned yet — run a scan": "まだスキャンされていない — スキャンを実行",
-  "Code": "コードコード",
+  "Code": "コード",
   "What's inside, and how to run it": "内なるもの、それを実行する方法",
   "What's scanned / what isn't": "スキャンされたもの/何がしないもの",
   "Architecture x-ray · root of default branch": "アーキテクチャx-ray・デフォルトブランチのルート",
@@ -4293,5 +4293,9 @@
   "Faster Sectors page": "セクターページを高速化",
   "The Sectors page read the whole catalogue on every visit, so it took about a second before anything showed. Its numbers are now saved right after each hourly reading, and visitors read the saved copy. The time shown with each view still says when the numbers were read. No new tables, and no score, label, flag or Call changes.": "セクターページは訪問のたびにカタログ全体を読み込んでいたため、何かが表示されるまで約1秒かかっていました。現在は毎時の計測の直後に数字を保存し、訪問者は保存されたコピーを読み込みます。各ビューに表示される時刻は、引き続き数字を読み取った時刻を示します。新しいテーブルはなく、スコア、ラベル、フラグ、Call の変更もありません。",
   "Lighter pages in every language but English": "英語以外のすべての言語でページを軽量化",
-  "Every page in another language carried all of that language's text, about 1 MB, so each page you opened downloaded it again. The text now comes in its own file that your browser keeps, so it downloads once. A German Calls page went from about 1 MB to about 54 KB. English pages were never affected. Display only: no database, score, label, flag or Call changes.": "英語以外のページには、その言語のテキスト全体（約1 MB）が含まれていたため、ページを開くたびに再ダウンロードされていました。現在はテキストを専用のファイルで配信し、ブラウザが保持するので、ダウンロードは1回だけです。ドイツ語の Calls ページは約1 MBから約54 KBになりました。英語のページは影響を受けていませんでした。表示のみの変更です。データベース、スコア、ラベル、フラグ、Call の変更はありません。"
+  "Every page in another language carried all of that language's text, about 1 MB, so each page you opened downloaded it again. The text now comes in its own file that your browser keeps, so it downloads once. A German Calls page went from about 1 MB to about 54 KB. English pages were never affected. Display only: no database, score, label, flag or Call changes.": "英語以外のページには、その言語のテキスト全体（約1 MB）が含まれていたため、ページを開くたびに再ダウンロードされていました。現在はテキストを専用のファイルで配信し、ブラウザが保持するので、ダウンロードは1回だけです。ドイツ語の Calls ページは約1 MBから約54 KBになりました。英語のページは影響を受けていませんでした。表示のみの変更です。データベース、スコア、ラベル、フラグ、Call の変更はありません。",
+  "Details and actions": "詳細と操作",
+  "Fewer details": "詳細を閉じる",
+  "Dossier tabs open on their own content on phones": "スマホでドシエの各タブが自分の内容から始まるように",
+  "On a phone, the Trust, People & risk, Code, Rivals and Community pages opened on the repo header alone: topics, the reading line, share and action buttons filled the first screen, and the tab's own content started below it. On those pages phones now show the repo name, its signal and sector, and one Details and actions button that opens the rest. The Overview and wider screens are unchanged, and a reading older than usual always stays in sight. Display only: no database, score, label, flag or Call changes.": "スマホでは、信頼性、開発者とリスク、コード、ライバル、コミュニティの各ページがリポジトリのヘッダーだけで始まっていました。トピック、取得日時の行、共有ボタンと操作ボタンが最初の画面を埋め、タブ本来の内容はその下から始まっていました。これらのページでは、スマホにリポジトリ名、シグナル、セクターと、残りを開く「詳細と操作」ボタンだけを表示します。概要ページと広い画面は変わらず、通常より古い取得日時は常に表示されたままです。表示のみの変更です。データベース、スコア、ラベル、フラグ、Calls は変わりません。"
 }
