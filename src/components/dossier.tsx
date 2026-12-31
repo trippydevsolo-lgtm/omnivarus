@@ -44,6 +44,14 @@ import {
 } from "@/components/repo-bits";
 import { EarlyPanel } from "@/components/early-panel";
 import { EmbedPanel } from "@/components/embed-panel";
+import {
+  AgentReadyPanel,
+  CopyCommand,
+  RegistryInstall,
+  SizePanel,
+  TestsChip,
+} from "@/components/code-facts";
+import { launchScript } from "@/lib/code-facts";
 import { StarChart } from "@/components/star-chart";
 import { GrowthPhaseLine } from "@/components/growth-phase";
 import { PageTabs } from "@/components/page-tabs";
@@ -1257,8 +1265,10 @@ export function Dossier({
           <Panel
             docs="dossier"
             docsLabel={tr("What's scanned / what isn't")}
-            title={tr("Architecture x-ray · root of default branch")}
-            note={tr("Missing landmarks are only missing at the root; subfolders aren't scanned.")}
+            title={tr("Architecture x-ray · default branch")}
+            note={tr(
+              "Landmarks are read at the root, except Tests: test files are found anywhere in the file list, such as Go's *_test.go beside the code.",
+            )}
           >
             {langs.length === 0 ? (
               <StateBox>{tr("Languages not read yet.")}</StateBox>
@@ -1273,7 +1283,9 @@ export function Dossier({
             )}
             <ul className="mt-5 flex flex-wrap gap-1">
               {marks.map((m) =>
-                m.path ? (
+                m.label === "Tests" ? (
+                  <TestsChip key="tests" owner={repo.owner} name={repo.name} gh={gh} />
+                ) : m.path ? (
                   <li key={tr(m.label)}>
                     <a
                       href={`${gh}/tree/HEAD/${encodeURIComponent(m.path)}`}
@@ -1303,7 +1315,7 @@ export function Dossier({
                 {root.map((e) => (
                   <li
                     key={e.path}
-                    className={`truncate font-mono text-xs ${e.type === "dir" ? "text-foreground" : "text-muted-foreground"}`}
+                    className={`font-mono text-xs [overflow-wrap:anywhere] ${e.type === "dir" ? "text-foreground" : "text-muted-foreground"}`}
                   >
                     {e.path}
                     {e.type === "dir" ? "/" : ""}
@@ -1339,27 +1351,36 @@ export function Dossier({
             <pre
               tabIndex={0}
               aria-label={tr("Quick launch commands")}
-              className="well mt-3 overflow-x-auto p-4 font-mono text-xs leading-6"
+              className="well mt-3 whitespace-pre-wrap p-4 font-mono text-xs leading-6 [overflow-wrap:anywhere]"
             >
               <code>
                 <span className="text-muted-foreground">$ </span>
                 git clone {gh}.git
                 {"\n"}
+                <span className="text-muted-foreground">$ </span>
+                cd {repo.name}
                 {setup.build ? (
                   <>
-                    <span className="text-muted-foreground">$ </span>
-                    cd {repo.name} && {setup.build}
                     {"\n"}
+                    <span className="text-muted-foreground">$ </span>
+                    {setup.build}
                   </>
                 ) : null}
                 {setup.run ? (
                   <>
+                    {"\n"}
                     <span className="text-muted-foreground">$ </span>
                     {setup.run}
                   </>
                 ) : null}
               </code>
             </pre>
+            <div className="mt-2">
+              <CopyCommand
+                text={launchScript(`${gh}.git`, repo.name, setup.build, setup.run)}
+                label={tr("Copy all commands")}
+              />
+            </div>
             <div className="mt-3 flex flex-wrap gap-2">
               {[
                 ["github.dev", `https://github.dev/${repo.full_name}`],
@@ -1371,7 +1392,11 @@ export function Dossier({
                 </a>
               ))}
             </div>
+            <RegistryInstall owner={repo.owner} name={repo.name} />
           </Panel>
+
+          <SizePanel owner={repo.owner} name={repo.name} gh={gh} />
+          <AgentReadyPanel owner={repo.owner} name={repo.name} gh={gh} />
 
           <EmbedPanel owner={repo.owner} name={repo.name} fullName={repo.full_name} />
         </SwipeRow>

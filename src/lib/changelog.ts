@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-31",
+    title: msg("The Code tab finds tests anywhere and shows what to install"),
+    body: msg(
+      "The Code tab said “Tests · none” for repos such as Ollama, whose Go tests sit beside the code, because it only looked for a tests folder at the root. It now finds test files anywhere in the file list. Quick launch shows the full clone and cd commands without cutting them off, with one button to copy them all, plus the install line for a package on npm, crates.io or PyPI when the registry's page links back to the repo. Two new panels show the repo's size, biggest folders and dependency count, and the files that tell coding agents how to work in it (AGENTS.md, CLAUDE.md and others) or set up a dev container. Read live from GitHub and the public registries when the tab opens, kept for six hours. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-31",
     title: msg("The Call board shows every gap to a call, and how much evidence a repo has"),
     body: msg(
       "A repo one point under the score line read “1 points to go” even when its confidence was under its line too, so reaching 70 would not have made a call. The board now shows both gaps when both are short, and says “1 point to go” for one. A repo short on confidence also shows how many of the formula's 100 points have evidence, such as 60 of 100, so you can see the gap is missing evidence, not a weak signal. Some confidence labels were also mistranslated (Korean said anger). Display only: no database, score, label, flag or Call changes.",
