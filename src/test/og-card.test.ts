@@ -43,11 +43,28 @@ describe("share images", () => {
     );
   });
 
-  it("points previews at omnivarus.dev with large-image cards", () => {
-    const tags = shareImage("/api/public/og/calls", "x");
+  it("adds the hour to a picture address that already has a query", () => {
+    const tags = shareImage(
+      "/api/public/og/compare?a=x/y&b=z/w",
+      "x",
+      new Date("2027-01-05T14:00:00Z"),
+    );
     expect(tags).toContainEqual({
       property: "og:image",
-      content: "https://omnivarus.dev/api/public/og/calls",
+      content: "https://omnivarus.dev/api/public/og/compare?a=x/y&b=z/w&v=2027010514",
+    });
+  });
+
+  it("points previews at omnivarus.dev with large-image cards", () => {
+    const at = new Date("2026-12-31T09:41:00Z");
+    const tags = shareImage("/api/public/og/calls", "x", at);
+    expect(tags).toContainEqual({
+      property: "og:image",
+      content: "https://omnivarus.dev/api/public/og/calls?v=2026123109",
+    });
+    expect(tags).toContainEqual({
+      name: "twitter:image",
+      content: "https://omnivarus.dev/api/public/og/calls?v=2026123109",
     });
     expect(tags).toContainEqual({ name: "twitter:card", content: "summary_large_image" });
   });

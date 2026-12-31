@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-31",
+    title: msg("Fresh link previews"),
+    body: msg(
+      "Shared Omnivarus links could keep an old preview picture: on 31 Dec Discord still showed 1 graded Call on a Calls link after five had graded, because apps keep a picture for as long as its address stays the same. Preview pictures now get a new address every hour, so an app that reads the page again fetches the current numbers. An app that keeps the whole preview for days can still show the old one until it reads the page again. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-31",
     title: msg("Bigger tap targets on Builders"),
     body: msg(
       "On phones the Builder moves links were only about 18px tall, and the Follow buttons and tablet page numbers were 36px. Builder and repo links in Moves, Follow buttons and page numbers across the site are now at least 44px tall on any touch screen, phones and tablets alike. With a mouse on a wider screen they keep their smaller size. Display only: no database, score, label, flag or Call changes.",
