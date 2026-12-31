@@ -1056,10 +1056,9 @@ export function Dossier({
                     {!d
                       ? tr("Not read yet")
                       : rootBinaries.length > 0
-                        ? tr("{rootBinaries} binary or minified file{s}", {
-                            rootBinaries: rootBinaries.length,
-                            s: rootBinaries.length > 1 ? "s" : "",
-                          })
+                        ? rootBinaries.length === 1
+                          ? tr("1 binary or minified file")
+                          : tr("{n} binary or minified files", { n: rootBinaries.length })
                         : tr("Clean root")}
                   </span>
                 }

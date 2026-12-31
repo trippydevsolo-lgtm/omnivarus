@@ -1855,7 +1855,6 @@
   "Heartbeat OK": "fb168a37d1",
   "Root files": "8cf1a8dbbd",
   "Not read yet": "dde0369deb",
-  "{rootBinaries} binary or minified file{s}": "017c18c483",
   "Clean root": "47e6e43a9f",
   "People & risk": "5ad926a46f",
   "Who builds it, and what to check": "fefa5f52e6",
@@ -4253,7 +4252,15 @@
   "Funding links": "685eef5d21",
   "Most recent commits come from one person ({login}, {share}%). Work can stall if they step away.": "6f356fb86e",
   "Overview and People & risk answer what you ask before adopting a repo": "ecf19c6985",
-  "The Overview now opens with four answers before the Momentum score: is it maintained, does it ship releases (latest version, how often, and whether it is still 0.x), can you use it under its license, and are there safety warnings, each linked to its evidence. People & risk adds how long pull requests typically take to merge, how many merged ones came from outside the team, how long issues take to close, open issues apart from open pull requests, the files that show how to contribute and get help, and a plain note when most recent commits come from one person. Read live from GitHub when the tab opens, kept for six hours; typical times need at least 5 items. Display only: no database, score, label, flag or Call changes.": "583aa9c0d3"
+  "The Overview now opens with four answers before the Momentum score: is it maintained, does it ship releases (latest version, how often, and whether it is still 0.x), can you use it under its license, and are there safety warnings, each linked to its evidence. People & risk adds how long pull requests typically take to merge, how many merged ones came from outside the team, how long issues take to close, open issues apart from open pull requests, the files that show how to contribute and get help, and a plain note when most recent commits come from one person. Read live from GitHub when the tab opens, kept for six hours; typical times need at least 5 items. Display only: no database, score, label, flag or Call changes.": "583aa9c0d3",
+  "npm trusted publishing": "a74c544031",
+  "docker compose file": "e868faa8e1",
+  "1 binary or minified file": "118e5636d2",
+  "{n} binary or minified files": "c3dee535cb",
+  "npm install scripts and npm lookalike names in the root package.json, on top of advisories": "f2bd865f5a",
+  "npm install scripts and lookalike names when the root package.json has them.": "4fd06ece8e",
+  "Clearer translations on the main pages": "071a4c1250",
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -6381,7 +6388,6 @@
   "{count} stored snapshots across {days} days{latest}. Real timestamps only; the hatched stretch is before tracking began.": "a030c30f47",
   "; latest {when}": "5815a17b01",
   "Audience · forks ÷ stars {ratio}%": "ba0a288748",
-  "{rootBinaries} binary or minified file{s}": "017c18c483",
   "{sampled} sampled commits (the latest 100 at most), bots included. Concentration isn't proof of ownership or fragility.{know}": "f4264d2f34",
   "License file matches the wording of {detected}": "a0c75a3c59",
   "License file holds the wording of several licenses: {join}": "28de4c18d3",
@@ -8529,7 +8535,13 @@
   "Funding links": "685eef5d21",
   "Most recent commits come from one person ({login}, {share}%). Work can stall if they step away.": "6f356fb86e",
   "Overview and People & risk answer what you ask before adopting a repo": "ecf19c6985",
-  "The Overview now opens with four answers before the Momentum score: is it maintained, does it ship releases (latest version, how often, and whether it is still 0.x), can you use it under its license, and are there safety warnings, each linked to its evidence. People & risk adds how long pull requests typically take to merge, how many merged ones came from outside the team, how long issues take to close, open issues apart from open pull requests, the files that show how to contribute and get help, and a plain note when most recent commits come from one person. Read live from GitHub when the tab opens, kept for six hours; typical times need at least 5 items. Display only: no database, score, label, flag or Call changes.": "583aa9c0d3"
+  "The Overview now opens with four answers before the Momentum score: is it maintained, does it ship releases (latest version, how often, and whether it is still 0.x), can you use it under its license, and are there safety warnings, each linked to its evidence. People & risk adds how long pull requests typically take to merge, how many merged ones came from outside the team, how long issues take to close, open issues apart from open pull requests, the files that show how to contribute and get help, and a plain note when most recent commits come from one person. Read live from GitHub when the tab opens, kept for six hours; typical times need at least 5 items. Display only: no database, score, label, flag or Call changes.": "583aa9c0d3",
+  "1 binary or minified file": "118e5636d2",
+  "{n} binary or minified files": "c3dee535cb",
+  "npm install scripts and npm lookalike names in the root package.json, on top of advisories": "f2bd865f5a",
+  "npm install scripts and lookalike names when the root package.json has them.": "4fd06ece8e",
+  "Clearer translations on the main pages": "071a4c1250",
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -10463,7 +10475,6 @@
   "{starsPerDay} / day lifetime": "ecc83d5ce2",
   "Builder ratio {ratio}%": "f073849402",
   "; latest {when}": "5815a17b01",
-  "{rootBinaries} binary or minified file{s}": "017c18c483",
   "License file matches the wording of {detected}": "a0c75a3c59",
   "Trending alternatives · {sector}": "89feadd613",
   "Roadmap": "8119e7f319",
@@ -12805,7 +12816,13 @@
   "Funding links": "685eef5d21",
   "Most recent commits come from one person ({login}, {share}%). Work can stall if they step away.": "6f356fb86e",
   "Overview and People & risk answer what you ask before adopting a repo": "ecf19c6985",
-  "The Overview now opens with four answers before the Momentum score: is it maintained, does it ship releases (latest version, how often, and whether it is still 0.x), can you use it under its license, and are there safety warnings, each linked to its evidence. People & risk adds how long pull requests typically take to merge, how many merged ones came from outside the team, how long issues take to close, open issues apart from open pull requests, the files that show how to contribute and get help, and a plain note when most recent commits come from one person. Read live from GitHub when the tab opens, kept for six hours; typical times need at least 5 items. Display only: no database, score, label, flag or Call changes.": "583aa9c0d3"
+  "The Overview now opens with four answers before the Momentum score: is it maintained, does it ship releases (latest version, how often, and whether it is still 0.x), can you use it under its license, and are there safety warnings, each linked to its evidence. People & risk adds how long pull requests typically take to merge, how many merged ones came from outside the team, how long issues take to close, open issues apart from open pull requests, the files that show how to contribute and get help, and a plain note when most recent commits come from one person. Read live from GitHub when the tab opens, kept for six hours; typical times need at least 5 items. Display only: no database, score, label, flag or Call changes.": "583aa9c0d3",
+  "1 binary or minified file": "118e5636d2",
+  "{n} binary or minified files": "c3dee535cb",
+  "npm install scripts and npm lookalike names in the root package.json, on top of advisories": "f2bd865f5a",
+  "npm install scripts and lookalike names when the root package.json has them.": "4fd06ece8e",
+  "Clearer translations on the main pages": "071a4c1250",
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -14907,7 +14924,6 @@
   "{count} stored snapshots across {days} days{latest}. Real timestamps only; the hatched stretch is before tracking began.": "a030c30f47",
   "; latest {when}": "5815a17b01",
   "Audience · forks ÷ stars {ratio}%": "ba0a288748",
-  "{rootBinaries} binary or minified file{s}": "017c18c483",
   "How commits are sampled": "136105a9a3",
   "No commits on the default branch in 90 days.": "74cacf05c6",
   "Not read yet.": "bc6e9ac076",
@@ -17081,7 +17097,13 @@
   "Funding links": "685eef5d21",
   "Most recent commits come from one person ({login}, {share}%). Work can stall if they step away.": "6f356fb86e",
   "Overview and People & risk answer what you ask before adopting a repo": "ecf19c6985",
-  "The Overview now opens with four answers before the Momentum score: is it maintained, does it ship releases (latest version, how often, and whether it is still 0.x), can you use it under its license, and are there safety warnings, each linked to its evidence. People & risk adds how long pull requests typically take to merge, how many merged ones came from outside the team, how long issues take to close, open issues apart from open pull requests, the files that show how to contribute and get help, and a plain note when most recent commits come from one person. Read live from GitHub when the tab opens, kept for six hours; typical times need at least 5 items. Display only: no database, score, label, flag or Call changes.": "583aa9c0d3"
+  "The Overview now opens with four answers before the Momentum score: is it maintained, does it ship releases (latest version, how often, and whether it is still 0.x), can you use it under its license, and are there safety warnings, each linked to its evidence. People & risk adds how long pull requests typically take to merge, how many merged ones came from outside the team, how long issues take to close, open issues apart from open pull requests, the files that show how to contribute and get help, and a plain note when most recent commits come from one person. Read live from GitHub when the tab opens, kept for six hours; typical times need at least 5 items. Display only: no database, score, label, flag or Call changes.": "583aa9c0d3",
+  "1 binary or minified file": "118e5636d2",
+  "{n} binary or minified files": "c3dee535cb",
+  "npm install scripts and npm lookalike names in the root package.json, on top of advisories": "f2bd865f5a",
+  "npm install scripts and lookalike names when the root package.json has them.": "4fd06ece8e",
+  "Clearer translations on the main pages": "071a4c1250",
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -19239,7 +19261,6 @@
   "{count} stored snapshots across {days} days{latest}. Real timestamps only; the hatched stretch is before tracking began.": "a030c30f47",
   "; latest {when}": "5815a17b01",
   "Audience · forks ÷ stars {ratio}%": "ba0a288748",
-  "{rootBinaries} binary or minified file{s}": "017c18c483",
   "{sampled} sampled commits (the latest 100 at most), bots included. Concentration isn't proof of ownership or fragility.{know}": "f4264d2f34",
   "License file matches the wording of {detected}": "a0c75a3c59",
   "License file holds the wording of several licenses: {join}": "28de4c18d3",
@@ -21357,7 +21378,13 @@
   "Funding links": "685eef5d21",
   "Most recent commits come from one person ({login}, {share}%). Work can stall if they step away.": "6f356fb86e",
   "Overview and People & risk answer what you ask before adopting a repo": "ecf19c6985",
-  "The Overview now opens with four answers before the Momentum score: is it maintained, does it ship releases (latest version, how often, and whether it is still 0.x), can you use it under its license, and are there safety warnings, each linked to its evidence. People & risk adds how long pull requests typically take to merge, how many merged ones came from outside the team, how long issues take to close, open issues apart from open pull requests, the files that show how to contribute and get help, and a plain note when most recent commits come from one person. Read live from GitHub when the tab opens, kept for six hours; typical times need at least 5 items. Display only: no database, score, label, flag or Call changes.": "583aa9c0d3"
+  "The Overview now opens with four answers before the Momentum score: is it maintained, does it ship releases (latest version, how often, and whether it is still 0.x), can you use it under its license, and are there safety warnings, each linked to its evidence. People & risk adds how long pull requests typically take to merge, how many merged ones came from outside the team, how long issues take to close, open issues apart from open pull requests, the files that show how to contribute and get help, and a plain note when most recent commits come from one person. Read live from GitHub when the tab opens, kept for six hours; typical times need at least 5 items. Display only: no database, score, label, flag or Call changes.": "583aa9c0d3",
+  "1 binary or minified file": "118e5636d2",
+  "{n} binary or minified files": "c3dee535cb",
+  "npm install scripts and npm lookalike names in the root package.json, on top of advisories": "f2bd865f5a",
+  "npm install scripts and lookalike names when the root package.json has them.": "4fd06ece8e",
+  "Clearer translations on the main pages": "071a4c1250",
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -23409,7 +23436,6 @@
   "Heartbeat OK": "fb168a37d1",
   "Root files": "8cf1a8dbbd",
   "Not read yet": "dde0369deb",
-  "{rootBinaries} binary or minified file{s}": "017c18c483",
   "Clean root": "47e6e43a9f",
   "People & risk": "5ad926a46f",
   "Who builds it, and what to check": "fefa5f52e6",
@@ -25636,7 +25662,12 @@
   "Funding links": "685eef5d21",
   "Most recent commits come from one person ({login}, {share}%). Work can stall if they step away.": "6f356fb86e",
   "Overview and People & risk answer what you ask before adopting a repo": "ecf19c6985",
-  "The Overview now opens with four answers before the Momentum score: is it maintained, does it ship releases (latest version, how often, and whether it is still 0.x), can you use it under its license, and are there safety warnings, each linked to its evidence. People & risk adds how long pull requests typically take to merge, how many merged ones came from outside the team, how long issues take to close, open issues apart from open pull requests, the files that show how to contribute and get help, and a plain note when most recent commits come from one person. Read live from GitHub when the tab opens, kept for six hours; typical times need at least 5 items. Display only: no database, score, label, flag or Call changes.": "583aa9c0d3"
+  "The Overview now opens with four answers before the Momentum score: is it maintained, does it ship releases (latest version, how often, and whether it is still 0.x), can you use it under its license, and are there safety warnings, each linked to its evidence. People & risk adds how long pull requests typically take to merge, how many merged ones came from outside the team, how long issues take to close, open issues apart from open pull requests, the files that show how to contribute and get help, and a plain note when most recent commits come from one person. Read live from GitHub when the tab opens, kept for six hours; typical times need at least 5 items. Display only: no database, score, label, flag or Call changes.": "583aa9c0d3",
+  "1 binary or minified file": "118e5636d2",
+  "{n} binary or minified files": "c3dee535cb",
+  "npm install scripts and npm lookalike names in the root package.json, on top of advisories": "f2bd865f5a",
+  "Clearer translations on the main pages": "071a4c1250",
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -27654,7 +27685,6 @@
   "{count} stored snapshots across {days} days{latest}. Real timestamps only; the hatched stretch is before tracking began.": "a030c30f47",
   "; latest {when}": "5815a17b01",
   "Audience · forks ÷ stars {ratio}%": "ba0a288748",
-  "{rootBinaries} binary or minified file{s}": "017c18c483",
   "How commits are sampled": "136105a9a3",
   "{sampled} sampled commits (the latest 100 at most), bots included. Concentration isn't proof of ownership or fragility.{know}": "f4264d2f34",
   "No commits on the default branch in 90 days.": "74cacf05c6",
@@ -29892,7 +29922,13 @@
   "Funding links": "685eef5d21",
   "Most recent commits come from one person ({login}, {share}%). Work can stall if they step away.": "6f356fb86e",
   "Overview and People & risk answer what you ask before adopting a repo": "ecf19c6985",
-  "The Overview now opens with four answers before the Momentum score: is it maintained, does it ship releases (latest version, how often, and whether it is still 0.x), can you use it under its license, and are there safety warnings, each linked to its evidence. People & risk adds how long pull requests typically take to merge, how many merged ones came from outside the team, how long issues take to close, open issues apart from open pull requests, the files that show how to contribute and get help, and a plain note when most recent commits come from one person. Read live from GitHub when the tab opens, kept for six hours; typical times need at least 5 items. Display only: no database, score, label, flag or Call changes.": "583aa9c0d3"
+  "The Overview now opens with four answers before the Momentum score: is it maintained, does it ship releases (latest version, how often, and whether it is still 0.x), can you use it under its license, and are there safety warnings, each linked to its evidence. People & risk adds how long pull requests typically take to merge, how many merged ones came from outside the team, how long issues take to close, open issues apart from open pull requests, the files that show how to contribute and get help, and a plain note when most recent commits come from one person. Read live from GitHub when the tab opens, kept for six hours; typical times need at least 5 items. Display only: no database, score, label, flag or Call changes.": "583aa9c0d3",
+  "1 binary or minified file": "118e5636d2",
+  "{n} binary or minified files": "c3dee535cb",
+  "npm install scripts and npm lookalike names in the root package.json, on top of advisories": "f2bd865f5a",
+  "npm install scripts and lookalike names when the root package.json has them.": "4fd06ece8e",
+  "Clearer translations on the main pages": "071a4c1250",
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -31944,7 +31980,6 @@
   "Builder ratio {ratio}%": "f073849402",
   "Last push {daysSincePush}d ago": "ca2a130c10",
   "Audience · forks ÷ stars {ratio}%": "ba0a288748",
-  "{rootBinaries} binary or minified file{s}": "017c18c483",
   "How commits are sampled": "136105a9a3",
   "{sampled} sampled commits (the latest 100 at most), bots included. Concentration isn't proof of ownership or fragility.{know}": "f4264d2f34",
   "No commits on the default branch in 90 days.": "74cacf05c6",
@@ -34148,7 +34183,13 @@
   "Funding links": "685eef5d21",
   "Most recent commits come from one person ({login}, {share}%). Work can stall if they step away.": "6f356fb86e",
   "Overview and People & risk answer what you ask before adopting a repo": "ecf19c6985",
-  "The Overview now opens with four answers before the Momentum score: is it maintained, does it ship releases (latest version, how often, and whether it is still 0.x), can you use it under its license, and are there safety warnings, each linked to its evidence. People & risk adds how long pull requests typically take to merge, how many merged ones came from outside the team, how long issues take to close, open issues apart from open pull requests, the files that show how to contribute and get help, and a plain note when most recent commits come from one person. Read live from GitHub when the tab opens, kept for six hours; typical times need at least 5 items. Display only: no database, score, label, flag or Call changes.": "583aa9c0d3"
+  "The Overview now opens with four answers before the Momentum score: is it maintained, does it ship releases (latest version, how often, and whether it is still 0.x), can you use it under its license, and are there safety warnings, each linked to its evidence. People & risk adds how long pull requests typically take to merge, how many merged ones came from outside the team, how long issues take to close, open issues apart from open pull requests, the files that show how to contribute and get help, and a plain note when most recent commits come from one person. Read live from GitHub when the tab opens, kept for six hours; typical times need at least 5 items. Display only: no database, score, label, flag or Call changes.": "583aa9c0d3",
+  "1 binary or minified file": "118e5636d2",
+  "{n} binary or minified files": "c3dee535cb",
+  "npm install scripts and npm lookalike names in the root package.json, on top of advisories": "f2bd865f5a",
+  "npm install scripts and lookalike names when the root package.json has them.": "4fd06ece8e",
+  "Clearer translations on the main pages": "071a4c1250",
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -36183,7 +36224,6 @@
   "Heartbeat OK": "fb168a37d1",
   "Root files": "8cf1a8dbbd",
   "Not read yet": "dde0369deb",
-  "{rootBinaries} binary or minified file{s}": "017c18c483",
   "Clean root": "47e6e43a9f",
   "People & risk": "5ad926a46f",
   "Who builds it, and what to check": "fefa5f52e6",
@@ -38404,7 +38444,14 @@
   "Funding links": "685eef5d21",
   "Most recent commits come from one person ({login}, {share}%). Work can stall if they step away.": "6f356fb86e",
   "Overview and People & risk answer what you ask before adopting a repo": "ecf19c6985",
-  "The Overview now opens with four answers before the Momentum score: is it maintained, does it ship releases (latest version, how often, and whether it is still 0.x), can you use it under its license, and are there safety warnings, each linked to its evidence. People & risk adds how long pull requests typically take to merge, how many merged ones came from outside the team, how long issues take to close, open issues apart from open pull requests, the files that show how to contribute and get help, and a plain note when most recent commits come from one person. Read live from GitHub when the tab opens, kept for six hours; typical times need at least 5 items. Display only: no database, score, label, flag or Call changes.": "583aa9c0d3"
+  "The Overview now opens with four answers before the Momentum score: is it maintained, does it ship releases (latest version, how often, and whether it is still 0.x), can you use it under its license, and are there safety warnings, each linked to its evidence. People & risk adds how long pull requests typically take to merge, how many merged ones came from outside the team, how long issues take to close, open issues apart from open pull requests, the files that show how to contribute and get help, and a plain note when most recent commits come from one person. Read live from GitHub when the tab opens, kept for six hours; typical times need at least 5 items. Display only: no database, score, label, flag or Call changes.": "583aa9c0d3",
+  "1 binary or minified file": "118e5636d2",
+  "{n} binary or minified files": "c3dee535cb",
+  "npm install scripts and npm lookalike names in the root package.json, on top of advisories": "f2bd865f5a",
+  "npm install scripts and lookalike names when the root package.json has them.": "4fd06ece8e",
+  "Signals": "2346a18ea3",
+  "Clearer translations on the main pages": "071a4c1250",
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -40570,7 +40617,6 @@
   "{count} stored snapshots across {days} days{latest}. Real timestamps only; the hatched stretch is before tracking began.": "a030c30f47",
   "; latest {when}": "5815a17b01",
   "Audience · forks ÷ stars {ratio}%": "ba0a288748",
-  "{rootBinaries} binary or minified file{s}": "017c18c483",
   "{sampled} sampled commits (the latest 100 at most), bots included. Concentration isn't proof of ownership or fragility.{know}": "f4264d2f34",
   "License file matches the wording of {detected}": "a0c75a3c59",
   "License file holds the wording of several licenses: {join}": "28de4c18d3",
@@ -42683,7 +42729,12 @@
   "Funding links": "685eef5d21",
   "Most recent commits come from one person ({login}, {share}%). Work can stall if they step away.": "6f356fb86e",
   "Overview and People & risk answer what you ask before adopting a repo": "ecf19c6985",
-  "The Overview now opens with four answers before the Momentum score: is it maintained, does it ship releases (latest version, how often, and whether it is still 0.x), can you use it under its license, and are there safety warnings, each linked to its evidence. People & risk adds how long pull requests typically take to merge, how many merged ones came from outside the team, how long issues take to close, open issues apart from open pull requests, the files that show how to contribute and get help, and a plain note when most recent commits come from one person. Read live from GitHub when the tab opens, kept for six hours; typical times need at least 5 items. Display only: no database, score, label, flag or Call changes.": "583aa9c0d3"
+  "The Overview now opens with four answers before the Momentum score: is it maintained, does it ship releases (latest version, how often, and whether it is still 0.x), can you use it under its license, and are there safety warnings, each linked to its evidence. People & risk adds how long pull requests typically take to merge, how many merged ones came from outside the team, how long issues take to close, open issues apart from open pull requests, the files that show how to contribute and get help, and a plain note when most recent commits come from one person. Read live from GitHub when the tab opens, kept for six hours; typical times need at least 5 items. Display only: no database, score, label, flag or Call changes.": "583aa9c0d3",
+  "1 binary or minified file": "118e5636d2",
+  "{n} binary or minified files": "c3dee535cb",
+  "npm install scripts and npm lookalike names in the root package.json, on top of advisories": "f2bd865f5a",
+  "Clearer translations on the main pages": "071a4c1250",
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -43837,7 +43888,6 @@
   "Heartbeat OK": "fb168a37d1",
   "Root files": "8cf1a8dbbd",
   "Not read yet": "dde0369deb",
-  "{rootBinaries} binary or minified file{s}": "017c18c483",
   "Clean root": "47e6e43a9f",
   "People & risk": "5ad926a46f",
   "Who builds it, and what to check": "fefa5f52e6",
@@ -46960,6 +47010,11 @@
   "Funding links": "685eef5d21",
   "Most recent commits come from one person ({login}, {share}%). Work can stall if they step away.": "6f356fb86e",
   "Overview and People & risk answer what you ask before adopting a repo": "ecf19c6985",
-  "The Overview now opens with four answers before the Momentum score: is it maintained, does it ship releases (latest version, how often, and whether it is still 0.x), can you use it under its license, and are there safety warnings, each linked to its evidence. People & risk adds how long pull requests typically take to merge, how many merged ones came from outside the team, how long issues take to close, open issues apart from open pull requests, the files that show how to contribute and get help, and a plain note when most recent commits come from one person. Read live from GitHub when the tab opens, kept for six hours; typical times need at least 5 items. Display only: no database, score, label, flag or Call changes.": "583aa9c0d3"
+  "The Overview now opens with four answers before the Momentum score: is it maintained, does it ship releases (latest version, how often, and whether it is still 0.x), can you use it under its license, and are there safety warnings, each linked to its evidence. People & risk adds how long pull requests typically take to merge, how many merged ones came from outside the team, how long issues take to close, open issues apart from open pull requests, the files that show how to contribute and get help, and a plain note when most recent commits come from one person. Read live from GitHub when the tab opens, kept for six hours; typical times need at least 5 items. Display only: no database, score, label, flag or Call changes.": "583aa9c0d3",
+  "1 binary or minified file": "118e5636d2",
+  "{n} binary or minified files": "c3dee535cb",
+  "npm install scripts and npm lookalike names in the root package.json, on top of advisories": "f2bd865f5a",
+  "Clearer translations on the main pages": "071a4c1250",
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e"
  }
 }

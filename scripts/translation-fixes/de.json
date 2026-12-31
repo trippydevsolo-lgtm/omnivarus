@@ -33,5 +33,21 @@
   "Confidence {v}%": "Konfidenz {v} %",
   "Confidence {v}%, line at {line}%": "Konfidenz {v} %, Linie bei {line} %",
   "Confidence · line {n}%": "Konfidenz · Linie {n} %",
-  "{n} points to go": "Noch {n} Punkte"
+  "{n} points to go": "Noch {n} Punkte",
+  "1 binary or minified file": "1 binäre oder minifizierte Datei",
+  "{n} binary or minified files": "{n} binäre oder minifizierte Dateien",
+  "npm install scripts and npm lookalike names in the root package.json, on top of advisories": "npm-Installationsskripte und npm-Doppelgänger-Namen in der package.json im Stammverzeichnis, zusätzlich zu Sicherheitshinweisen",
+  "npm install scripts and lookalike names when the root package.json has them.": "npm-Installationsskripte und Doppelgänger-Namen, wenn die package.json im Stammverzeichnis sie enthält.",
+  "Calls fingerprint: what is hashed (format v1)": "Calls-Fingerabdruck: was gehasht wird (Format v1)",
+  "Read {now}": "Gelesen {now}",
+  "Watch {fullName}": "{fullName} beobachten",
+  "Follow {login}": "{login} folgen",
+  "<0>Privacy policy</0>": "<0>Datenschutzerklärung</0>",
+  "What's next": "Was als Nächstes kommt",
+  "Snapshots, velocity, momentum, labels, Early Signal and how calls are graded.": "Snapshots, Geschwindigkeit, Momentum, Labels, Early Signal und wie Calls bewertet werden.",
+  "What each dossier panel checks: licences, supply chain, agents, builds, secrets.": "Was jedes Dossier-Panel prüft: Lizenzen, Lieferkette, Agenten, Builds, Secrets.",
+  "Post-quantum readiness, the Q-Day scanner, disclosure and the malware guard.": "Post-Quanten-Bereitschaft, der Q-Day-Scanner, Offenlegung und der Malware guard.",
+  "The public API, badges, the tamper-proof record and everything else.": "Die öffentliche API, Badges, das manipulationssichere Protokoll und alles Weitere.",
+  "Clearer translations on the main pages": "Klarere Übersetzungen auf den Hauptseiten",
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "Von Hand geprüfte Korrekturen in den 10 anderen Sprachen auf der Startseite, in Menüs, Fußzeile, Docs-Übersicht und auf allen Called-it-Seiten. Im Arabischen standen noch 177 Zeilen auf Englisch, in jeder Sprache hing ein verirrtes englisches „s“ an der Zahl der Binärdateien, einige Hindi-Schaltflächen hatten ihre Wörter verloren (Folgen zeigte nur den Namen), und maschinell verstümmelte Zeilen wie die Aufwärmzahl auf dem Call-Board wurden neu geschrieben. Nur Texte: keine Änderungen an Datenbank, Punkten, Labels, Markierungen oder Calls."
 }

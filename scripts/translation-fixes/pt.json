@@ -33,5 +33,20 @@
   "Signals are not advice and scans are not security audits.": "Sinais não são conselhos e varreduras não são auditorias de segurança.",
   "Home page: public tools, clearer claims and two FAQ answers": "Página inicial: ferramentas públicas, afirmações mais claras e duas respostas de FAQ",
   "Remove": "Remover",
-  "{n} points to go": "Faltam {n} pontos"
+  "{n} points to go": "Faltam {n} pontos",
+  "1 binary or minified file": "1 arquivo binário ou minificado",
+  "{n} binary or minified files": "{n} arquivos binários ou minificados",
+  "npm install scripts and npm lookalike names in the root package.json, on top of advisories": "Scripts de instalação do npm e nomes que imitam pacotes do npm no package.json raiz, além dos avisos",
+  "npm install scripts and lookalike names when the root package.json has them.": "Scripts de instalação do npm e nomes imitadores quando o package.json raiz os tem.",
+  "Read {now}": "Lido {now}",
+  "Watch {fullName}": "Acompanhar {fullName}",
+  "Follow {login}": "Seguir {login}",
+  "Formerly FirstBlip": "Antes FirstBlip",
+  "; latest {when}": "; mais recente {when}",
+  "Snapshots, velocity, momentum, labels, Early Signal and how calls are graded.": "Snapshots, velocidade, momentum, rótulos, Early Signal e como os Calls são avaliados.",
+  "What each dossier panel checks: licences, supply chain, agents, builds, secrets.": "O que cada painel do dossiê verifica: licenças, cadeia de suprimentos, agentes, builds, segredos.",
+  "Post-quantum readiness, the Q-Day scanner, disclosure and the malware guard.": "Prontidão pós-quântica, o scanner Q-Day, a divulgação e o Malware guard.",
+  "The public API, badges, the tamper-proof record and everything else.": "A API pública, os selos, o registro à prova de adulteração e todo o resto.",
+  "Clearer translations on the main pages": "Traduções mais claras nas páginas principais",
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "Correções revisadas à mão nos outros 10 idiomas na página inicial, menus, rodapé, índice de Docs e todas as páginas de Called it. O árabe tinha 177 linhas ainda em inglês, um “s” inglês perdido seguia a contagem de arquivos binários em todos os idiomas, alguns botões em hindi tinham perdido as palavras (Seguir mostrava só o nome) e linhas estragadas pela tradução automática, como a contagem de aquecimento do quadro de Calls, foram reescritas. Só textos: sem mudanças no banco de dados, pontuações, rótulos, sinalizações ou Calls."
 }
