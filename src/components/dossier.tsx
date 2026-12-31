@@ -11,7 +11,7 @@ import { repoPath } from "@/lib/feeds";
 import { recordRecent } from "@/hooks/use-recent";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowUpRight, Check, Copy, Minus, ShieldCheck, Swords } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, Copy, Minus, ShieldCheck, Swords } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { readingStale } from "@/lib/freshness";
@@ -226,6 +226,11 @@ export function Dossier({
   const [clock, setClock] = useState(0);
   useEffect(() => setClock(Date.now()), [repo.fetched_at]);
   const stale = clock > 0 && readingStale(repo.fetched_at, clock);
+  // On a sub-page, phones fold the header's extras (topics, reading line, share, actions) behind
+  // one button, so the tab's own content starts on the first screen. Wider screens show them all.
+  const sub = tab !== "signal";
+  const [more, setMore] = useState(false);
+  const fold = sub && !more ? "max-sm:hidden" : "";
   const ageDays = Math.max(
     1,
     Math.floor((now - new Date(repo.repo_created_at).getTime()) / 86_400_000),
@@ -420,7 +425,9 @@ export function Dossier({
     );
 
   return (
-    <div className="mx-auto max-w-[100rem] px-4 py-10 sm:px-6">
+    <div
+      className={cn("mx-auto max-w-[100rem] px-4 sm:px-6", sub ? "pt-5 pb-10 sm:py-10" : "py-10")}
+    >
       <Breadcrumbs>
         <Link to="/">{tr("Radar")}</Link>
         {repo.sector ? (
@@ -447,7 +454,7 @@ export function Dossier({
                 alt=""
                 width={56}
                 height={56}
-                className="avatar size-14 shrink-0"
+                className={cn("avatar shrink-0", sub ? "size-10 sm:size-14" : "size-14")}
               />
             ) : null}
             <h1 className="display-lg min-w-0 break-words">
@@ -487,20 +494,46 @@ export function Dossier({
               {dossierSummary(repo, tr, num)}
             </p>
           ) : null}
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div
+            className={cn(
+              "flex flex-wrap items-center gap-x-4 gap-y-2",
+              sub ? "mt-3 sm:mt-4" : "mt-4",
+            )}
+          >
             <SignalBadge repo={repo} />
             <SectorChip sector={repo.sector} />
             {tags.language ? (
-              <span className="label-mono text-muted-foreground">{tags.language}</span>
+              <span className={cn("label-mono text-muted-foreground", fold)}>{tags.language}</span>
             ) : null}
             {repo.archived ? <span className="label-mono text-warn">{tr("Archived")}</span> : null}
             {tags.topics.map((t) => (
-              <span key={t} className="label-mono text-muted-foreground">
+              <span key={t} className={cn("label-mono text-muted-foreground", fold)}>
                 #{t}
               </span>
             ))}
+            {sub ? (
+              <button
+                type="button"
+                aria-expanded={more}
+                aria-controls="dossier-head-more dossier-head-actions"
+                onClick={() => setMore((m) => !m)}
+                className="label-mono inline-flex min-h-11 items-center gap-1.5 border border-border px-3 text-muted-foreground hover:border-signal hover:text-signal sm:hidden"
+              >
+                {more ? tr("Fewer details") : tr("Details and actions")}
+                <ChevronDown
+                  className={cn("size-4 transition-transform", more && "rotate-180")}
+                  aria-hidden="true"
+                />
+              </button>
+            ) : null}
           </div>
-          <p className={cn("label-mono mt-4", stale ? "text-warn" : "text-muted-foreground")}>
+          {/* A stale reading stays in sight even when the rest is folded away. */}
+          <p
+            className={cn(
+              "label-mono mt-4",
+              stale ? "text-warn" : cn("text-muted-foreground", fold),
+            )}
+          >
             {tr("Last reading")} {stamp(repo.fetched_at)}{" "}
             {stale
               ? tr(
@@ -508,28 +541,30 @@ export function Dossier({
                 )
               : tr("· kept on file if GitHub is unreachable")}
           </p>
-          <FoundLine repo={repo} />
-          {/* Flagged and adult repos get no share row: Omnivarus doesn't help spread them. */}
-          {!repo.flagged && repo.flag_reasons.length === 0 && !isAdult(repo) ? (
-            <div className="mt-4">
-              <ShareRow
-                url={`${SITE_ORIGIN}${repoPath(repo.full_name)}`}
-                title={`${repo.full_name} on Omnivarus`}
-                xText={dossierShareText(repo.full_name)}
-              />
-            </div>
-          ) : null}
-          {repo.formerNames.length > 0 ? (
-            <p className="mt-2 text-sm text-muted-foreground">
-              {tr("Moved on GitHub. Formerly")}{" "}
-              <span className="break-all font-mono text-foreground">
-                {repo.formerNames.join(", ")}
-              </span>
-              {tr("; old links and saved names lead here.")} <DocsLink to="moved-repos" />
-            </p>
-          ) : null}
+          <div id="dossier-head-more" className={fold}>
+            <FoundLine repo={repo} />
+            {/* Flagged and adult repos get no share row: Omnivarus doesn't help spread them. */}
+            {!repo.flagged && repo.flag_reasons.length === 0 && !isAdult(repo) ? (
+              <div className="mt-4">
+                <ShareRow
+                  url={`${SITE_ORIGIN}${repoPath(repo.full_name)}`}
+                  title={`${repo.full_name} on Omnivarus`}
+                  xText={dossierShareText(repo.full_name)}
+                />
+              </div>
+            ) : null}
+            {repo.formerNames.length > 0 ? (
+              <p className="mt-2 text-sm text-muted-foreground">
+                {tr("Moved on GitHub. Formerly")}{" "}
+                <span className="break-all font-mono text-foreground">
+                  {repo.formerNames.join(", ")}
+                </span>
+                {tr("; old links and saved names lead here.")} <DocsLink to="moved-repos" />
+              </p>
+            ) : null}
+          </div>
         </div>
-        <div className="flex flex-wrap items-start gap-2">
+        <div id="dossier-head-actions" className={cn("flex flex-wrap items-start gap-2", fold)}>
           <WatchButton fullName={repo.full_name} withLabel />
           <CompareButton fullName={repo.full_name} withLabel />
           <Link to="/compare" search={{ a: repo.full_name }} className="btn-ghost gap-2">
@@ -678,7 +713,7 @@ export function Dossier({
           ...dossierTo(repo.owner, repo.name, id),
         }))}
         current={tab}
-        className="mt-8"
+        className={sub ? "mt-5 sm:mt-8" : "mt-8"}
       />
 
       <Group tab={tab} id="signal" title={tr("Signal")} hint={tr("How fast, and for how long")}>
