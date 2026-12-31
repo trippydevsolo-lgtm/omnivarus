@@ -17,7 +17,7 @@ const HINTS: Record<string, string> = {
   trust: "Do the stars hold up? Integrity checks, supply chain, build and secrets hygiene.",
   people: "Who builds it, licence, Q-Day readiness and what to check before you depend on it.",
   code: "What's inside, how to run it, and badges and embeds for it.",
-  rivals: "Repos in the same sector, side by side.",
+  rivals: "The repos closest to it by shared topics and sector, side by side.",
   community: "What people who use it say: community signals and discussion.",
 };
 

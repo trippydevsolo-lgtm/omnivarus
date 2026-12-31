@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-31",
+    title: msg("Rivals are picked by shared topics, not just the sector"),
+    body: msg(
+      "A dossier's Rivals tab set every repo against the fastest riser in its sector, even when the two did different things. Rivals are now the tracked repos whose topics overlap most with it, and a repo that lists many topics counts for less, so it can't match everything. Ties go to the same sector, then the most stars per day, and a repo from another sector needs two shared topics and a close overlap. The fight card says which topics the two share, each alternative shows how many it shares, and the momentum column is labelled. A repo pulled in on demand, with no sector yet, now gets rivals too when its topics match. Only which repos are shown changed: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-31",
     title: msg("Jump links on the Trust & security tab"),
     body: msg(
       "The Trust & security tab of a dossier now opens with a row of links, one for each check every repo gets. On a phone the tab runs to 6,000px or more, so one tap takes you straight to the check you came for. Every panel stays open as before. Display only: no database, score, label, flag or Call changes.",

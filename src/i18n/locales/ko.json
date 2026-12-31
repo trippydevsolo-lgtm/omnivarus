@@ -4310,5 +4310,20 @@
   "Supply chain": "공급망",
   "Build integrity": "빌드 무결성",
   "Jump links on the Trust & security tab": "신뢰와 보안 탭에 바로가기 링크",
-  "The Trust & security tab of a dossier now opens with a row of links, one for each check every repo gets. On a phone the tab runs to 6,000px or more, so one tap takes you straight to the check you came for. Every panel stays open as before. Display only: no database, score, label, flag or Call changes.": "도시에의 신뢰와 보안 탭이 이제 링크 한 줄로 시작합니다. 모든 저장소가 받는 검사마다 링크가 하나씩 있습니다. 휴대폰에서는 이 탭이 6,000px 이상이라, 한 번 탭하면 찾던 검사로 바로 이동합니다. 모든 패널은 전처럼 펼쳐져 있습니다. 표시만 바뀌었습니다: 데이터베이스, 점수, 레이블, 플래그, Calls는 변경되지 않았습니다."
+  "The Trust & security tab of a dossier now opens with a row of links, one for each check every repo gets. On a phone the tab runs to 6,000px or more, so one tap takes you straight to the check you came for. Every panel stays open as before. Display only: no database, score, label, flag or Call changes.": "도시에의 신뢰와 보안 탭이 이제 링크 한 줄로 시작합니다. 모든 저장소가 받는 검사마다 링크가 하나씩 있습니다. 휴대폰에서는 이 탭이 6,000px 이상이라, 한 번 탭하면 찾던 검사로 바로 이동합니다. 모든 패널은 전처럼 펼쳐져 있습니다. 표시만 바뀌었습니다: 데이터베이스, 점수, 레이블, 플래그, Calls는 변경되지 않았습니다.",
+  "Closest repos by shared topics, side by side": "공통 토픽 기준 가장 가까운 저장소, 나란히 비교",
+  "No rivals yet: no other tracked repo is in this one's sector or shares two or more of its topics.": "아직 경쟁 저장소가 없습니다: 같은 섹터에 있거나 토픽을 2개 이상 공유하는 다른 추적 저장소가 없습니다.",
+  "Fight card · vs closest rival": "Fight card · 가장 가까운 경쟁 저장소와 비교",
+  "This repository against its closest rival": "이 저장소와 가장 가까운 경쟁 저장소 비교",
+  "Closest alternatives": "가장 가까운 대안",
+  "Right-hand number = momentum score: how fast stars are coming in now against the repo's size, from Omnivarus's own readings. Warming = not measured yet.": "오른쪽 숫자 = Momentum 점수: 저장소 규모에 비해 지금 스타가 얼마나 빠르게 늘고 있는지, Omnivarus 자체 측정값 기준. 준비 중 = 아직 측정 전.",
+  "Shared topics": "공통 토픽",
+  "other sector: {sector}": "다른 섹터: {sector}",
+  "Same sector, no shared topics": "같은 섹터, 공통 토픽 없음",
+  "1 shared topic": "공통 토픽 1개",
+  "{n} shared topics": "공통 토픽 {n}개",
+  "Quick-launch commands, a closest-rival fight card and a discussion": "빠른 실행 명령, 가장 가까운 경쟁 저장소와의 Fight card, 토론",
+  "Rivals are picked by shared topics, not just the sector": "경쟁 저장소를 섹터만이 아니라 공통 토픽으로 고릅니다",
+  "Rival = the tracked repo whose topics overlap most with this one's; a repo that lists many topics counts for less. Ties go to the same sector, then the most stars per day. Another sector's repo needs two shared topics and a close overlap. ≈ estimates never win a row.": "경쟁 저장소 = 이 저장소와 토픽이 가장 많이 겹치는 추적 저장소. 토픽을 아주 많이 단 저장소는 낮게 계산합니다. 같으면 같은 섹터가 먼저, 그다음 하루 스타 수가 많은 순입니다. 다른 섹터의 저장소는 공통 토픽 2개와 가까운 겹침이 필요합니다. ≈ 추정치는 어떤 행에서도 이기지 않습니다.",
+  "A dossier's Rivals tab set every repo against the fastest riser in its sector, even when the two did different things. Rivals are now the tracked repos whose topics overlap most with it, and a repo that lists many topics counts for less, so it can't match everything. Ties go to the same sector, then the most stars per day, and a repo from another sector needs two shared topics and a close overlap. The fight card says which topics the two share, each alternative shows how many it shares, and the momentum column is labelled. A repo pulled in on demand, with no sector yet, now gets rivals too when its topics match. Only which repos are shown changed: no database, score, label, flag or Call changes.": "도시에의 경쟁 저장소 탭은 모든 저장소를 같은 섹터에서 가장 빠르게 성장하는 저장소와 비교했습니다. 둘이 하는 일이 달라도 마찬가지였습니다. 이제 경쟁 저장소는 토픽이 가장 많이 겹치는 추적 저장소이며, 토픽을 아주 많이 단 저장소는 모든 것과 맞지 않도록 낮게 계산합니다. 같으면 같은 섹터가 먼저, 그다음 하루 스타 수가 많은 순이며, 다른 섹터의 저장소는 공통 토픽 2개와 가까운 겹침이 필요합니다. Fight card에는 공통 토픽이 표시되고, 각 대안에는 공유하는 토픽 수가 표시되며, Momentum 열에 라벨이 붙었습니다. 요청으로 추가되어 아직 섹터가 없는 저장소도 토픽이 맞으면 이제 경쟁 저장소가 표시됩니다. 바뀐 것은 어떤 저장소를 보여 주는지뿐입니다: 데이터베이스, 점수, 라벨, 플래그, Calls 변경 없음."
 }

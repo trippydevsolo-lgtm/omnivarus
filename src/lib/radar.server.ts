@@ -19,6 +19,7 @@ import { SWEEP_TARGETS, memberAddSector, sweepSector } from "./sectors";
 import { withoutStarlessEstimates } from "./signals";
 import { fromHeaders } from "./rate-limit";
 import { forgetRepoCaches } from "./memo-cache";
+import { matchTopics, pickRivals } from "./rivals";
 
 export const LIST_COLS =
   "id, full_name, owner, name, avatar_url, description, language, topics, license, sector, stars, forks, open_issues, repo_created_at, pushed_at, fetched_at, v1h, v24h, v7d, v1h_measured, v24h_measured, v7d_measured, gain_24h, momentum, stars_per_day, early_score, early_prev, early_days, early_conf, flagged" as const;
@@ -713,36 +714,56 @@ export async function loadRepo(owner: string, name: string, opts: { addUnknown?:
 
   // Newest readings first, so a busy repo's chart never stops at an old cap; plus its very first
   // stored reading for "Found at". Readings are kept 30 days.
-  const [snapshots, firstSnap, siblings, alternatives, scan, aliases, call] = await Promise.all([
-    db
-      .from("repo_snapshots")
-      .select("taken_at, stars, forks")
-      .eq("repo_id", repo.id)
-      .order("taken_at", { ascending: false })
-      .limit(1000),
-    db
-      .from("repo_snapshots")
-      .select("taken_at, stars, forks")
-      .eq("repo_id", repo.id)
-      .order("taken_at", { ascending: true })
-      .limit(1),
-    db.from("repos").select("stars").eq("owner", repo.owner).neq("id", repo.id).limit(200),
-    // A repo pulled in on demand has no sector, so it has no sector rivals.
-    db
-      .from("repos")
-      .select(LIST_COLS)
-      .eq("sector", repo.sector ?? "")
-      .eq("flagged", false)
-      .not("full_name", "imatch", ADULT_FILTER.name)
-      .or(ADULT_FILTER.description)
-      .not("topics", "ov", ADULT_FILTER.topics)
-      .neq("id", repo.id)
-      .order("stars_per_day", { ascending: false })
-      .limit(5),
-    db.from("pq_scans").select("score, scanned_at, result").eq("repo_id", repo.id).maybeSingle(),
-    db.from("repo_aliases").select("old_name").eq("repo_id", repo.id).limit(5),
-    import("./call-stamp.server").then((m) => m.loadRepoCall(repo.id)).catch(() => null),
-  ]);
+  const rivalTopics = matchTopics(repo.topics);
+  const [snapshots, firstSnap, siblings, sectorPool, topicPool, scan, aliases, call] =
+    await Promise.all([
+      db
+        .from("repo_snapshots")
+        .select("taken_at, stars, forks")
+        .eq("repo_id", repo.id)
+        .order("taken_at", { ascending: false })
+        .limit(1000),
+      db
+        .from("repo_snapshots")
+        .select("taken_at, stars, forks")
+        .eq("repo_id", repo.id)
+        .order("taken_at", { ascending: true })
+        .limit(1),
+      db.from("repos").select("stars").eq("owner", repo.owner).neq("id", repo.id).limit(200),
+      // Rival pool: the sector's fastest risers plus tracked repos that share this repo's topics
+      // (any sector). pickRivals ranks them below. A repo pulled in on demand has no sector, so it
+      // only gets topic rivals.
+      repo.sector
+        ? db
+            .from("repos")
+            .select(LIST_COLS)
+            .eq("sector", repo.sector)
+            .eq("flagged", false)
+            .not("full_name", "imatch", ADULT_FILTER.name)
+            .or(ADULT_FILTER.description)
+            .not("topics", "ov", ADULT_FILTER.topics)
+            .neq("id", repo.id)
+            .order("stars_per_day", { ascending: false })
+            .limit(40)
+        : Promise.resolve({ data: [] as never[] }),
+      rivalTopics.length
+        ? db
+            .from("repos")
+            .select(LIST_COLS)
+            .overlaps("topics", rivalTopics)
+            .not("sector", "is", null)
+            .eq("flagged", false)
+            .not("full_name", "imatch", ADULT_FILTER.name)
+            .or(ADULT_FILTER.description)
+            .not("topics", "ov", ADULT_FILTER.topics)
+            .neq("id", repo.id)
+            .order("stars_per_day", { ascending: false })
+            .limit(40)
+        : Promise.resolve({ data: [] as never[] }),
+      db.from("pq_scans").select("score, scanned_at, result").eq("repo_id", repo.id).maybeSingle(),
+      db.from("repo_aliases").select("old_name").eq("repo_id", repo.id).limit(5),
+      import("./call-stamp.server").then((m) => m.loadRepoCall(repo.id)).catch(() => null),
+    ]);
 
   const points = [...(snapshots.data ?? [])].reverse();
   const oldest = firstSnap.data?.[0];
@@ -777,7 +798,9 @@ export async function loadRepo(owner: string, name: string, opts: { addUnknown?:
       count: siblings.data?.length ?? 0,
       stars: (siblings.data ?? []).reduce((sum, r) => sum + r.stars, 0),
     },
-    alternatives: await withSparks(alternatives.data ?? []),
+    alternatives: await withSparks(
+      pickRivals(repo, [...(sectorPool.data ?? []), ...(topicPool.data ?? [])]),
+    ),
     // Disclosure rule: the dossier gets the grade and counts, nothing more.
     scan: scan.data
       ? {

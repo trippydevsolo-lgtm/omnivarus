@@ -405,7 +405,7 @@ export function Dossier({
           rival.stars_per_day > repo.stars_per_day,
         ],
         [
-          "Momentum",
+          "Momentum score",
           formatMomentum(repo) ?? "warming up",
           formatMomentum(rival) ?? "warming up",
           formatMomentum(repo) !== null &&
@@ -1377,11 +1377,16 @@ export function Dossier({
         </SwipeRow>
       </Group>
 
-      <Group tab={tab} id="rivals" title={tr("Rivals")} hint={tr("Same sector, side by side")}>
+      <Group
+        tab={tab}
+        id="rivals"
+        title={tr("Rivals")}
+        hint={tr("Closest repos by shared topics, side by side")}
+      >
         {!rival ? (
           <StateBox>
             {tr(
-              "No sector rivals: this repository was pulled in on demand and isn't assigned to a sector yet.",
+              "No rivals yet: no other tracked repo is in this one's sector or shares two or more of its topics.",
             )}
           </StateBox>
         ) : (
@@ -1389,11 +1394,12 @@ export function Dossier({
             <Panel
               docs="compare"
               docsLabel={tr("How verdicts are picked")}
-              title={tr("Fight card · vs top sector rival")}
+              title={tr("Fight card · vs closest rival")}
               note={tr(
-                "Rival = the repo in the same sector with the most stars per day. ≈ estimates never win a row.",
+                "Rival = the tracked repo whose topics overlap most with this one's; a repo that lists many topics counts for less. Ties go to the same sector, then the most stars per day. Another sector's repo needs two shared topics and a close overlap. ≈ estimates never win a row.",
               )}
             >
+              <RivalWhy repo={repo} rival={rival} />
               <div
                 className={T.wrap}
                 tabIndex={0}
@@ -1402,7 +1408,7 @@ export function Dossier({
               >
                 <table className={T.table}>
                   <caption className="sr-only">
-                    {tr("This repository against its sector rival")}
+                    {tr("This repository against its closest rival")}
                   </caption>
                   <thead className={T.head}>
                     <tr className={T.headRow}>
@@ -1421,7 +1427,7 @@ export function Dossier({
                     {fight.map(([label, mine, theirs, iWin, theyWin]) => (
                       <tr key={label} className={T.row}>
                         <th scope="row" className={T.th}>
-                          {label}
+                          {tr(label)}
                         </th>
                         <td className={`${T.tdNum} ${iWin ? "font-bold text-signal" : ""}`}>
                           {mine}
@@ -1452,13 +1458,18 @@ export function Dossier({
               </div>
             </Panel>
             <Panel
-              title={tr("Trending alternatives · {sector}", {
-                sector: repo.sector ?? "same sector",
-              })}
+              title={tr("Closest alternatives")}
+              note={tr(
+                "Right-hand number = momentum score: how fast stars are coming in now against the repo's size, from Omnivarus's own readings. Warming = not measured yet.",
+              )}
             >
               <div className="well">
+                <div className="flex items-center justify-between border-b border-border px-4 py-2">
+                  <span className="label-mono text-muted-foreground">{tr("Repo")}</span>
+                  <span className="label-mono text-muted-foreground">{tr("Momentum score")}</span>
+                </div>
                 {repo.alternatives.map((r) => (
-                  <RepoLine key={r.id} repo={r} />
+                  <RepoLine key={r.id} repo={r} tag={<SharedTag other={r} />} />
                 ))}
               </div>
             </Panel>
@@ -1510,5 +1521,47 @@ function FoundLine({
       ) : null}
       {tr("Source:")} {tr(sourceLabel(repo.found_by))}
     </p>
+  );
+}
+
+type RivalLike = { sector: string | null; shared_topics?: string[] };
+
+/** Why this rival: the topics both repos carry, or that it is only the same sector. */
+function RivalWhy({ repo, rival }: { repo: { sector: string | null }; rival: RivalLike }) {
+  const tr = useT();
+  const shared = rival.shared_topics ?? [];
+  return (
+    <p className="mb-3 text-sm text-muted-foreground">
+      {shared.length ? (
+        <>
+          {tr("Shared topics")}:{" "}
+          {shared.map((t, i) => (
+            <span key={t} className="font-mono text-foreground">
+              {i ? ", " : ""}#{t}
+            </span>
+          ))}
+          {repo.sector && rival.sector !== repo.sector ? (
+            <> · {tr("other sector: {sector}", { sector: rival.sector ?? "" })}</>
+          ) : null}
+        </>
+      ) : (
+        tr("Same sector, no shared topics")
+      )}
+    </p>
+  );
+}
+
+/** Small mark after an alternative's name: how many topics it shares with this repo. */
+function SharedTag({ other }: { other: RivalLike }) {
+  const tr = useT();
+  const n = other.shared_topics?.length ?? 0;
+  if (!n) return null;
+  return (
+    <span
+      className="label-mono text-muted-foreground"
+      title={(other.shared_topics ?? []).map((t) => `#${t}`).join(" ")}
+    >
+      {n === 1 ? tr("1 shared topic") : tr("{n} shared topics", { n })}
+    </span>
   );
 }
