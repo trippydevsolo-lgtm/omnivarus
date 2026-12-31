@@ -2759,8 +2759,6 @@
   "A builder is rising when their newest repo gains stars at least {risingRatio}× faster than the middle of their older tracked repos.": "يكون Builder صاعداً عندما يكتسب أحدث مستودع له نجوماً أسرع بـ {risingRatio}× على الأقل من وسيط مستودعاته المتتبَّعة الأقدم.",
   "No builder's newest repo is outrunning their own history right now.": "لا يوجد مستودع جديد لأي بانٍ يتجاوز سجله السابق حالياً.",
   "Newest: {name}": "الأحدث: {name}",
-  "stars/day vs": "نجوم/يوم مقابل",
-  "usual": "المعتاد",
   "A builder with 1,000+ followers starting a repo under 30 days old, or making their first commits to an existing one. Moves count toward that repo's Early Signal.": "بانٍ لديه أكثر من 1,000 متابع ينشئ مستودعاً عمره أقل من 30 يوماً، أو يضع أولى مساهماته في مستودع حالي. تُحتسب التحركات ضمن Early Signal لذلك المستودع.",
   "Warming up. Moves show here as Omnivarus reads each repo's recent commits, a few repos every hour.": "قيد الإحماء. تظهر التحركات هنا بينما يقرأ Omnivarus أحدث إيداعات كل مستودع، بمعدل بضعة مستودعات كل ساعة.",
   "seen": "شوهد",
@@ -4278,5 +4276,8 @@
   "Builders whose newest repo is gaining stars much faster than their older tracked repos usually do. It spots a fast start, not who is biggest.": "مطوّرون يكسب أحدث مستودع لهم النجوم أسرع بكثير مما تفعله مستودعاتهم الأقدم المتتبَّعة عادةً. يرصد بداية سريعة، لا مَن هو الأكبر.",
   "Builders with 1,000+ GitHub followers starting a new repo or making their first commits to an existing one. Bots and AI co-author tags are left out.": "مطوّرون لديهم أكثر من 1,000 متابع على GitHub يبدؤون مستودعًا جديدًا أو يقدّمون أول commits لهم في مستودع قائم. تُستبعد الروبوتات ووسوم المؤلف المشارك بالذكاء الاصطناعي.",
   "Each Builders tab has its own intro and page title": "لكل تبويب في صفحة المطوّرين مقدمة وعنوان صفحة خاصّان به",
-  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "تبدأ تبويبات الترتيب والصاعدون وتحركات البناة والمتابعون الرائجون كلٌّ منها بسطر يوضح ما يعرضه، ولكلٍّ منها عنوان صفحة ومعاينة رابط خاصّان، فلم يعد الرابط المشارَك لتبويب يبدو كصفحة الترتيب. عرض فقط: لا تغييرات على قاعدة البيانات أو الدرجات أو التسميات أو العلامات أو Calls."
+  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "تبدأ تبويبات الترتيب والصاعدون وتحركات البناة والمتابعون الرائجون كلٌّ منها بسطر يوضح ما يعرضه، ولكلٍّ منها عنوان صفحة ومعاينة رابط خاصّان، فلم يعد الرابط المشارَك لتبويب يبدو كصفحة الترتيب. عرض فقط: لا تغييرات على قاعدة البيانات أو الدرجات أو التسميات أو العلامات أو Calls.",
+  "{rate} stars/day vs {usual} usual": "{rate} نجمة/يوم مقابل {usual} في المعتاد",
+  "Rising shows both speeds in full on phones": "قسم «الصاعدون» يعرض السرعتين كاملتين على الهاتف",
+  "On a phone, each Rising row cut its line off before the usual speed, and big numbers had no thousands separator (×2632.2). The newest repo's name now has its own line, and both speeds sit in full on the line below, written in the page language's number format. Display only: no database, score, label, flag or Call changes.": "على الهاتف كان كل صف في «الصاعدون» يقطع سطره قبل السرعة المعتادة، ولم تكن للأرقام الكبيرة فواصل آلاف (×2632.2). أصبح لاسم أحدث مستودع سطره الخاص، وتظهر السرعتان كاملتين في السطر التالي بتنسيق أرقام لغة الصفحة. عرض فقط: لا تغييرات على قاعدة البيانات أو الدرجات أو التسميات أو العلامات أو Calls."
 }

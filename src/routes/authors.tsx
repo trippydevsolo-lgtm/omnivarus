@@ -88,6 +88,9 @@ const NO_RANKING: Ranking = {
 };
 const NO_BUILDERS: BuildersData = { rising: [], moves: [] };
 
+/** One decimal for display; the page-language formatter adds the grouping (2,632.2) and drops ".0". */
+const round1 = (n: number) => Math.round(n * 10) / 10;
+
 const reduceMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -307,15 +310,24 @@ function Authors() {
                           <Link
                             to="/repo/$owner/$name"
                             params={{ owner: r.owner, name: r.name }}
-                            className="row-above mt-0.5 block truncate py-1 text-xs text-muted-foreground hover:text-signal"
+                            className="row-above mt-0.5 block py-1 text-xs text-muted-foreground hover:text-signal"
                           >
-                            {tr("Newest: {name}", { name: r.name })} · {r.rate.toFixed(1)}{" "}
-                            {tr("stars/day vs")} {r.median.toFixed(1)} {tr("usual")}
+                            <span className="block truncate">
+                              {tr("Newest: {name}", { name: r.name })}
+                            </span>
+                            {/* Both speeds on their own line, never cut: on a phone the old single
+                                line truncated before the usual speed. */}
+                            <span className="num block">
+                              {tr("{rate} stars/day vs {usual} usual", {
+                                rate: num(round1(r.rate)),
+                                usual: num(round1(r.median)),
+                              })}
+                            </span>
                           </Link>
                         </div>
                         <div className="row-above flex items-center gap-3">
                           <span className="num-display text-lg text-signal">
-                            ×{r.ratio.toFixed(1)}
+                            ×{num(round1(r.ratio))}
                           </span>
                           <FollowButton login={r.owner} />
                         </div>
