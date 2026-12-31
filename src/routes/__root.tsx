@@ -30,7 +30,7 @@ import { siteStatusQuery } from "@/lib/site-status.queries";
 import { PrivacyNotice } from "@/components/privacy-notice";
 import { I18nProvider, useT } from "@/i18n";
 import { localeDir, type Locale } from "@/i18n/locales";
-import { loadMessages } from "@/i18n/messages";
+import { cachedMessages, ensureMessages } from "@/i18n/messages";
 import { readLocale } from "@/i18n/read-locale";
 import { uploadLocalFollows } from "@/hooks/use-follows";
 import { uploadLocalWatchlist } from "@/hooks/use-watchlist";
@@ -79,11 +79,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   // The language comes from the visitor's saved cookie, so the server renders the page in it.
   loader: async ({ context }) => {
     const locale = readLocale();
-    const [siteStatus, messages] = await Promise.all([
+    // The strings stay out of the returned data (it is written into the page); see ensureMessages.
+    const [siteStatus] = await Promise.all([
       context.queryClient.ensureQueryData(siteStatusQuery).catch(() => SITE_STATUS_OFF),
-      loadMessages(locale),
+      ensureMessages(locale),
     ]);
-    return { siteStatus, locale, messages };
+    return { siteStatus, locale };
   },
   head: () => ({
     // Each content route, / included, must still set its own head() with title, description,
@@ -196,7 +197,8 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const { siteStatus, locale, messages } = Route.useLoaderData();
+  const { siteStatus, locale } = Route.useLoaderData();
+  const messages = cachedMessages(locale);
   const router = useRouter();
 
   // Uncaught errors on omnivarus.dev go to Sentry (see src/lib/sentry.ts for what is sent).

@@ -1,6 +1,8 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
 import { RoutePending } from "./components/route-states";
+import { ensureMessages } from "./i18n/messages";
+import { readLocale } from "./i18n/read-locale";
 import { routeTree } from "./routeTree.gen";
 
 export const getRouter = () => {
@@ -17,6 +19,9 @@ export const getRouter = () => {
     defaultPendingComponent: RoutePending,
     defaultPendingMs: 600,
     defaultPendingMinMs: 300,
+    // In the browser, the page waits for its language's strings before taking over the server's
+    // HTML, so it hydrates in the same language. The strings are not in the HTML (see ensureMessages).
+    hydrate: () => ensureMessages(readLocale()),
   });
 
   return router;
