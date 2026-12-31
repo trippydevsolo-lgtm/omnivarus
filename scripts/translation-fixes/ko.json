@@ -37,5 +37,8 @@
   "Trust": "신뢰",
   "People & risk": "사람과 위험",
   "Rivals": "경쟁 저장소",
-  "Sign out": "로그아웃"
+  "Sign out": "로그아웃",
+  "Confidence {v}%": "신뢰도 {v}%",
+  "Confidence {v}%, line at {line}%": "신뢰도 {v}%, 기준선 {line}%",
+  "Confidence · line {n}%": "신뢰도 · 기준선 {n}%"
 }

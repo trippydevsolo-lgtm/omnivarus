@@ -25,6 +25,7 @@ import {
   ENRICH_REPO_MS,
   ENRICH_WIDTH,
   enrichPick,
+  ENRICH_FROM_DAYS,
   GUARD_BUDGET_MS,
   GUARD_TICK_BUDGET_MS,
   guardBudgetAfterPublish,
@@ -247,6 +248,12 @@ describe("enrich pick", () => {
       row(2, { early_score: 90, momentum: 1, stars: 1, ext_at: "2026-12-26T00:00:00Z" }),
     ];
     expect(enrichPick(byScore, byMomentum, 4).map((r) => r.id)).toEqual([3, 2, 5, 4]);
+  });
+});
+
+describe("evidence is read before warm-up ends", () => {
+  it("queues repos by score from day 6, one day before a call is possible", () => {
+    expect(ENRICH_FROM_DAYS).toBe(6);
   });
 });
 

@@ -502,14 +502,25 @@ export function firstCallDay(firstReading: string | null): string | null {
 export type BoardStatus =
   | { kind: "called"; at: string; again: string }
   | { kind: "over" }
-  | { kind: "conf"; need: number }
-  | { kind: "score"; need: number };
+  | { kind: "conf"; need: number; evidence: number | null }
+  /** confNeed: confidence also short, so reaching the score line alone would not make a call. */
+  | { kind: "score"; need: number; confNeed: number | null; evidence: number | null };
+
+/**
+ * Points of the 100-point formula that have readings, worked back from the stored confidence and
+ * snapped to 5 (every signal's weight is a multiple of 5, so rounding in the stored confidence
+ * can't show a share no repo could have). Null when the days watched aren't known.
+ */
+export function evidencePoints(r: { early_conf: number | null; early_days?: number | null }) {
+  if (r.early_conf === null || r.early_days === null || r.early_days === undefined) return null;
+  return Math.round(coverageOf(r.early_conf, r.early_days) * 20) * 5;
+}
 
 /** A called repo is not called again for this many days; it sits in Already called meanwhile. */
 export const NO_REPEAT_DAYS = 30;
 
 export function boardStatus(
-  repo: { early_score: number | null; early_conf: number | null },
+  repo: { early_score: number | null; early_conf: number | null; early_days?: number | null },
   lastCallAt: string | null,
   now: number,
 ): BoardStatus {
@@ -520,8 +531,17 @@ export function boardStatus(
   }
   const score = repo.early_score ?? 0;
   const conf = repo.early_conf ?? 0;
-  if (score < CALL_THRESHOLD) return { kind: "score", need: CALL_THRESHOLD - score };
-  if (conf < CALL_MIN_CONFIDENCE) return { kind: "conf", need: CALL_MIN_CONFIDENCE - conf };
+  if (score < CALL_THRESHOLD) {
+    const short = conf < CALL_MIN_CONFIDENCE;
+    return {
+      kind: "score",
+      need: CALL_THRESHOLD - score,
+      confNeed: short ? CALL_MIN_CONFIDENCE - conf : null,
+      evidence: short ? evidencePoints(repo) : null,
+    };
+  }
+  if (conf < CALL_MIN_CONFIDENCE)
+    return { kind: "conf", need: CALL_MIN_CONFIDENCE - conf, evidence: evidencePoints(repo) };
   return { kind: "over" };
 }
 

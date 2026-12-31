@@ -28,5 +28,10 @@
   "How do you handle fake stars and malware lures?": "Wie geht ihr mit Fake-Stars und Malware-Ködern um?",
   "The malware guard and lure checks hide matching repos from lists. They stay stored, not deleted, and a flagged dossier still opens with a warning. The star check samples recent stargazer activity and counts new or empty accounts. These are signals: they can miss things, and they are not an audit. See the <0>malware guard</0> and <1>star check</1> notes in Docs.": "Der Malware guard und die Köder-Checks blenden passende Repos aus den Listen aus. Sie bleiben gespeichert, nicht gelöscht, und ein markiertes Dossier öffnet sich weiter mit einer Warnung. Der Star check stichprobt aktuelle Stargazer-Aktivität und zählt neue oder leere Konten. Das sind Signale: sie können etwas übersehen und sind kein Audit. Siehe die Hinweise zu <0>malware guard</0> und <1>star check</1> in Docs.",
   "Is this investment or financial advice?": "Ist das Anlage- oder Finanzberatung?",
-  "No. Omnivarus rates public code projects, not tokens or companies. <0>Read the disclaimer</0>.": "Nein. Omnivarus bewertet öffentliche Code-Projekte, keine Token und keine Firmen. <0>Hinweis lesen</0>."
+  "No. Omnivarus rates public code projects, not tokens or companies. <0>Read the disclaimer</0>.": "Nein. Omnivarus bewertet öffentliche Code-Projekte, keine Token und keine Firmen. <0>Hinweis lesen</0>.",
+  "Needs +{n}% confidence": "Braucht +{n} % Konfidenz",
+  "Confidence {v}%": "Konfidenz {v} %",
+  "Confidence {v}%, line at {line}%": "Konfidenz {v} %, Linie bei {line} %",
+  "Confidence · line {n}%": "Konfidenz · Linie {n} %",
+  "{n} points to go": "Noch {n} Punkte"
 }

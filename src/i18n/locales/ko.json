@@ -180,12 +180,12 @@
   "Warming up — scores appear once repos have 7 days of readings.": "워밍업 - 점수는 한 번 저장소가 7 일의 독서가 나타납니다.",
   "Score": "점수",
   "Early Signal {v} of 100, line at {line}": "Early Signal {v} 100, 선 {line}",
-  "Confidence {v}%": "분노 {v} %",
-  "Confidence {v}%, line at {line}%": "신뢰 {v}%, 에서 선 {line}%",
+  "Confidence {v}%": "신뢰도 {v}%",
+  "Confidence {v}%, line at {line}%": "신뢰도 {v}%, 기준선 {line}%",
   "Repos past warm-up ranked by Early Signal, with how far each is from a call": "Early Signal에 의해 평가 된 과거의 온난화, 얼마나 멀리 각 Call에서",
   "Repository": "저장소",
   "Early Signal · line {n}": "Early Signal · 선 {n}",
-  "Confidence · line {n}%": "신뢰 · 선 {n} %",
+  "Confidence · line {n}%": "신뢰도 · 기준선 {n}%",
   "Status": "상태",
   "Call board pages": "Call 게시판 페이지",
   "Repo gone": "Repo 사라",
@@ -4325,5 +4325,11 @@
   "Quick-launch commands, a closest-rival fight card and a discussion": "빠른 실행 명령, 가장 가까운 경쟁 저장소와의 Fight card, 토론",
   "Rivals are picked by shared topics, not just the sector": "경쟁 저장소를 섹터만이 아니라 공통 토픽으로 고릅니다",
   "Rival = the tracked repo whose topics overlap most with this one's; a repo that lists many topics counts for less. Ties go to the same sector, then the most stars per day. Another sector's repo needs two shared topics and a close overlap. ≈ estimates never win a row.": "경쟁 저장소 = 이 저장소와 토픽이 가장 많이 겹치는 추적 저장소. 토픽을 아주 많이 단 저장소는 낮게 계산합니다. 같으면 같은 섹터가 먼저, 그다음 하루 스타 수가 많은 순입니다. 다른 섹터의 저장소는 공통 토픽 2개와 가까운 겹침이 필요합니다. ≈ 추정치는 어떤 행에서도 이기지 않습니다.",
-  "A dossier's Rivals tab set every repo against the fastest riser in its sector, even when the two did different things. Rivals are now the tracked repos whose topics overlap most with it, and a repo that lists many topics counts for less, so it can't match everything. Ties go to the same sector, then the most stars per day, and a repo from another sector needs two shared topics and a close overlap. The fight card says which topics the two share, each alternative shows how many it shares, and the momentum column is labelled. A repo pulled in on demand, with no sector yet, now gets rivals too when its topics match. Only which repos are shown changed: no database, score, label, flag or Call changes.": "도시에의 경쟁 저장소 탭은 모든 저장소를 같은 섹터에서 가장 빠르게 성장하는 저장소와 비교했습니다. 둘이 하는 일이 달라도 마찬가지였습니다. 이제 경쟁 저장소는 토픽이 가장 많이 겹치는 추적 저장소이며, 토픽을 아주 많이 단 저장소는 모든 것과 맞지 않도록 낮게 계산합니다. 같으면 같은 섹터가 먼저, 그다음 하루 스타 수가 많은 순이며, 다른 섹터의 저장소는 공통 토픽 2개와 가까운 겹침이 필요합니다. Fight card에는 공통 토픽이 표시되고, 각 대안에는 공유하는 토픽 수가 표시되며, Momentum 열에 라벨이 붙었습니다. 요청으로 추가되어 아직 섹터가 없는 저장소도 토픽이 맞으면 이제 경쟁 저장소가 표시됩니다. 바뀐 것은 어떤 저장소를 보여 주는지뿐입니다: 데이터베이스, 점수, 라벨, 플래그, Calls 변경 없음."
+  "A dossier's Rivals tab set every repo against the fastest riser in its sector, even when the two did different things. Rivals are now the tracked repos whose topics overlap most with it, and a repo that lists many topics counts for less, so it can't match everything. Ties go to the same sector, then the most stars per day, and a repo from another sector needs two shared topics and a close overlap. The fight card says which topics the two share, each alternative shows how many it shares, and the momentum column is labelled. A repo pulled in on demand, with no sector yet, now gets rivals too when its topics match. Only which repos are shown changed: no database, score, label, flag or Call changes.": "도시에의 경쟁 저장소 탭은 모든 저장소를 같은 섹터에서 가장 빠르게 성장하는 저장소와 비교했습니다. 둘이 하는 일이 달라도 마찬가지였습니다. 이제 경쟁 저장소는 토픽이 가장 많이 겹치는 추적 저장소이며, 토픽을 아주 많이 단 저장소는 모든 것과 맞지 않도록 낮게 계산합니다. 같으면 같은 섹터가 먼저, 그다음 하루 스타 수가 많은 순이며, 다른 섹터의 저장소는 공통 토픽 2개와 가까운 겹침이 필요합니다. Fight card에는 공통 토픽이 표시되고, 각 대안에는 공유하는 토픽 수가 표시되며, Momentum 열에 라벨이 붙었습니다. 요청으로 추가되어 아직 섹터가 없는 저장소도 토픽이 맞으면 이제 경쟁 저장소가 표시됩니다. 바뀐 것은 어떤 저장소를 보여 주는지뿐입니다: 데이터베이스, 점수, 라벨, 플래그, Calls 변경 없음.",
+  "Evidence on {n} of 100 points": "100점 중 {n}점에 근거 있음",
+  "1 point to go": "1점 남음",
+  "The Call board shows every gap to a call, and how much evidence a repo has": "Call 보드가 Call까지의 모든 차이와 저장소의 근거 양을 보여줍니다",
+  "A repo one point under the score line read “1 points to go” even when its confidence was under its line too, so reaching 70 would not have made a call. The board now shows both gaps when both are short, and says “1 point to go” for one. A repo short on confidence also shows how many of the formula's 100 points have evidence, such as 60 of 100, so you can see the gap is missing evidence, not a weak signal. Some confidence labels were also mistranslated (Korean said anger). Display only: no database, score, label, flag or Call changes.": "점수 기준선에서 1점 모자란 저장소는 신뢰도도 기준선 아래라 70이 돼도 Call이 되지 않는 경우에도 “1 points to go”로 표시됐습니다. 이제 둘 다 모자라면 두 차이를 모두 보여주고, 1점일 때는 “1점 남음”이라고 합니다. 신뢰도가 모자란 저장소는 공식 100점 중 근거가 있는 점수(예: 100점 중 60점)도 보여주므로, 신호가 약한 게 아니라 근거가 부족하다는 걸 알 수 있습니다. 일부 신뢰도 라벨의 오역도 고쳤습니다(한국어로 ‘분노’라고 나왔습니다). 표시만 변경: 데이터베이스, 점수, 라벨, 플래그, Call 변경 없음.",
+  "Evidence is read the day before warm-up ends": "워밍업이 끝나기 하루 전에 근거를 읽습니다",
+  "Outside evidence (Hacker News, contributors, notable builders) was read for the top-scoring repos only once they reached day 7, a few at a time. On 31 Dec five repos reached the score line together and waited hours for it, so their confidence sat at 55 and none could be called. Top-scoring repos now join that queue on day 6, so most reach day 7 with their evidence in hand. The score, the call line of 70 and the confidence line of 60 are unchanged. Calls already made keep their recorded score.": "외부 근거(Hacker News, 기여자, 주목할 빌더)는 점수 상위 저장소도 7일째가 돼서야 몇 개씩 읽었습니다. 12월 31일 저장소 5개가 함께 점수 기준선에 닿고 몇 시간을 기다려 신뢰도가 55에 머물렀고, 어느 것도 Call될 수 없었습니다. 이제 점수 상위 저장소는 6일째에 그 대기열에 들어가므로 대부분 근거를 갖춘 채 7일째를 맞습니다. 점수, Call 기준선 70, 신뢰도 기준선 60은 그대로입니다. 이미 나온 Call은 기록된 점수를 유지합니다."
 }

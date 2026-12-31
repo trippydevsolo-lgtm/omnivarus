@@ -61,15 +61,35 @@ function StatusTag({ s }: { s: BoardStatus }) {
     );
   if (s.kind === "over")
     return <span className="tag border-hot text-hot">{tr("Over the line")}</span>;
+  // Both gaps are shown when both are short: "1 point to go" alone would promise a call that
+  // reaching the score line can't make while confidence is under its line too.
+  const evidence =
+    (s.kind === "conf" || s.kind === "score") && s.evidence !== null ? (
+      <span className="label-mono text-muted-foreground">
+        {tr("Evidence on {n} of 100 points", { n: s.evidence })}
+      </span>
+    ) : null;
+  const confTag = (n: number) => (
+    <span className="tag border-border text-foreground/85">
+      {tr("Needs +{n}% confidence", { n })}
+    </span>
+  );
   if (s.kind === "conf")
     return (
-      <span className="tag border-border text-foreground/85">
-        {tr("Needs +{n}% confidence", { n: s.need })}
+      <span className="inline-flex flex-col items-start gap-1 md:items-end">
+        {confTag(s.need)}
+        {evidence}
       </span>
     );
   return (
-    <span className="tag border-border text-muted-foreground">
-      {tr("{n} points to go", { n: s.need })}
+    <span className="inline-flex flex-col items-start gap-1 md:items-end">
+      <span className="flex flex-wrap gap-1 md:justify-end">
+        <span className="tag border-border text-muted-foreground">
+          {s.need === 1 ? tr("1 point to go") : tr("{n} points to go", { n: s.need })}
+        </span>
+        {s.confNeed !== null ? confTag(s.confNeed) : null}
+      </span>
+      {evidence}
     </span>
   );
 }

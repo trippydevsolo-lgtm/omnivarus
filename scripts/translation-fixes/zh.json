@@ -34,5 +34,10 @@
   "Home page: public tools, clearer claims and two FAQ answers": "主页:公开工具,更清晰的主张和两个FAQ解答",
   "Rivals": "竞品",
   "Sign out": "退出登录",
-  "Remove": "移除"
+  "Remove": "移除",
+  "Needs +{n}% confidence": "置信度还差 +{n}%",
+  "Confidence {v}%": "置信度 {v}%",
+  "Confidence {v}%, line at {line}%": "置信度 {v}%,基准线 {line}%",
+  "Confidence · line {n}%": "置信度 · 基准线 {n}%",
+  "{n} points to go": "还差 {n} 分"
 }

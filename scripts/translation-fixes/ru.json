@@ -31,5 +31,10 @@
   "Is this investment or financial advice?": "Это инвестиционная или финансовая рекомендация?",
   "No. Omnivarus rates public code projects, not tokens or companies. <0>Read the disclaimer</0>.": "Нет. Omnivarus оценивает публичные проекты кода, а не токены и не компании. <0>Прочитать отказ от ответственности</0>.",
   "Sign out": "Выйти",
-  "Remove": "Убрать"
+  "Remove": "Убрать",
+  "Needs +{n}% confidence": "Нужно ещё +{n}% уверенности",
+  "Confidence {v}%": "Уверенность {v}%",
+  "Confidence {v}%, line at {line}%": "Уверенность {v}%, линия на {line}%",
+  "Confidence · line {n}%": "Уверенность · линия {n}%",
+  "{n} points to go": "Осталось баллов: {n}"
 }

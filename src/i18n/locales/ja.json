@@ -180,12 +180,12 @@
   "Warming up — scores appear once repos have 7 days of readings.": "ウォームアップ — 再投稿後、7日間の読書を繰り返してスコアが表示されます。",
   "Score": "スコア",
   "Early Signal {v} of 100, line at {line}": "Early Signal {v} / 100、基準 {line}",
-  "Confidence {v}%": "自信 {v}%",
-  "Confidence {v}%, line at {line}%": "機密 {v}%、行で{line}%",
+  "Confidence {v}%": "信頼度 {v}%",
+  "Confidence {v}%, line at {line}%": "信頼度 {v}%、基準 {line}%",
   "Repos past warm-up ranked by Early Signal, with how far each is from a call": "Early Signal でランク付けされたウォームアップを繰り返します。",
   "Repository": "リポジトリ",
   "Early Signal · line {n}": "Early Signal · ライン {n}",
-  "Confidence · line {n}%": "自信・ライン {n}%",
+  "Confidence · line {n}%": "信頼度 · 基準 {n}%",
   "Status": "状態",
   "Call board pages": "Call ボードページ",
   "Repo gone": "Repo が消える",
@@ -4325,5 +4325,11 @@
   "Quick-launch commands, a closest-rival fight card and a discussion": "クイック起動コマンド、最も近いライバルとのファイトカード、ディスカッション",
   "Rivals are picked by shared topics, not just the sector": "ライバルはセクターだけでなく共通トピックで選ぶように",
   "Rival = the tracked repo whose topics overlap most with this one's; a repo that lists many topics counts for less. Ties go to the same sector, then the most stars per day. Another sector's repo needs two shared topics and a close overlap. ≈ estimates never win a row.": "ライバル＝このリポジトリとトピックの重なりが最も大きい追跡中のリポジトリ。トピックを大量に付けたリポジトリは低く数えます。同点なら同じセクターを優先し、次に1日あたりのスター数が多い方。別セクターのリポジトリは共通トピック2つと近い重なりが必要です。≈ の推定値は行を勝ち取りません。",
-  "A dossier's Rivals tab set every repo against the fastest riser in its sector, even when the two did different things. Rivals are now the tracked repos whose topics overlap most with it, and a repo that lists many topics counts for less, so it can't match everything. Ties go to the same sector, then the most stars per day, and a repo from another sector needs two shared topics and a close overlap. The fight card says which topics the two share, each alternative shows how many it shares, and the momentum column is labelled. A repo pulled in on demand, with no sector yet, now gets rivals too when its topics match. Only which repos are shown changed: no database, score, label, flag or Call changes.": "ドシエのライバルタブは、各リポジトリをそのセクターで最も速く伸びているリポジトリと比べていました。用途がまったく違っても同じでした。今はライバルを、トピックの重なりが最も大きい追跡中のリポジトリにしています。トピックを大量に付けたリポジトリは何にでも一致しないよう低く数えます。同点なら同じセクターを優先し、次に1日あたりのスター数が多い方。別セクターのリポジトリは共通トピック2つと近い重なりが必要です。ファイトカードには共通トピックが表示され、各代替候補には共有するトピック数が表示され、モメンタム列にはラベルが付きました。オンデマンドで追加されたセクター未設定のリポジトリにも、トピックが一致すればライバルが表示されます。変わったのは表示するリポジトリだけです：データベース、スコア、ラベル、フラグ、Calls に変更はありません。"
+  "A dossier's Rivals tab set every repo against the fastest riser in its sector, even when the two did different things. Rivals are now the tracked repos whose topics overlap most with it, and a repo that lists many topics counts for less, so it can't match everything. Ties go to the same sector, then the most stars per day, and a repo from another sector needs two shared topics and a close overlap. The fight card says which topics the two share, each alternative shows how many it shares, and the momentum column is labelled. A repo pulled in on demand, with no sector yet, now gets rivals too when its topics match. Only which repos are shown changed: no database, score, label, flag or Call changes.": "ドシエのライバルタブは、各リポジトリをそのセクターで最も速く伸びているリポジトリと比べていました。用途がまったく違っても同じでした。今はライバルを、トピックの重なりが最も大きい追跡中のリポジトリにしています。トピックを大量に付けたリポジトリは何にでも一致しないよう低く数えます。同点なら同じセクターを優先し、次に1日あたりのスター数が多い方。別セクターのリポジトリは共通トピック2つと近い重なりが必要です。ファイトカードには共通トピックが表示され、各代替候補には共有するトピック数が表示され、モメンタム列にはラベルが付きました。オンデマンドで追加されたセクター未設定のリポジトリにも、トピックが一致すればライバルが表示されます。変わったのは表示するリポジトリだけです：データベース、スコア、ラベル、フラグ、Calls に変更はありません。",
+  "Evidence on {n} of 100 points": "100 点中 {n} 点に根拠あり",
+  "1 point to go": "あと 1 ポイント",
+  "The Call board shows every gap to a call, and how much evidence a repo has": "Call ボードが Call までのすべての差と、リポジトリの根拠の量を表示",
+  "A repo one point under the score line read “1 points to go” even when its confidence was under its line too, so reaching 70 would not have made a call. The board now shows both gaps when both are short, and says “1 point to go” for one. A repo short on confidence also shows how many of the formula's 100 points have evidence, such as 60 of 100, so you can see the gap is missing evidence, not a weak signal. Some confidence labels were also mistranslated (Korean said anger). Display only: no database, score, label, flag or Call changes.": "スコアラインまであと 1 点のリポジトリは、信頼度も基準未満で 70 に届いても Call にならない場合でも「1 points to go」と表示していました。今は両方が足りないときは両方の差を表示し、1 点のときは「あと 1 ポイント」と表示します。信頼度が足りないリポジトリには、式の 100 点のうち根拠がある点数（例: 100 点中 60 点）も表示するので、弱いシグナルではなく根拠不足だとわかります。一部の信頼度ラベルの誤訳も直しました（韓国語では「怒り」になっていました）。表示のみ: データベース、スコア、ラベル、フラグ、Call の変更はありません。",
+  "Evidence is read the day before warm-up ends": "ウォームアップ終了の前日に根拠を読み取るように",
+  "Outside evidence (Hacker News, contributors, notable builders) was read for the top-scoring repos only once they reached day 7, a few at a time. On 31 Dec five repos reached the score line together and waited hours for it, so their confidence sat at 55 and none could be called. Top-scoring repos now join that queue on day 6, so most reach day 7 with their evidence in hand. The score, the call line of 70 and the confidence line of 60 are unchanged. Calls already made keep their recorded score.": "外部の根拠（Hacker News、コントリビューター、注目のビルダー）は、スコア上位のリポジトリでも 7 日目になってから数件ずつ読み取っていました。12 月 31 日には 5 件が同時にスコアラインに達して何時間も待ち、信頼度が 55 のままでどれも Call できませんでした。スコア上位のリポジトリは 6 日目からその列に入るようになり、ほとんどが根拠をそろえて 7 日目を迎えます。スコア、Call ライン 70、信頼度ライン 60 は変わりません。既存の Call は記録されたスコアのままです。"
 }
