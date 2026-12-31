@@ -5,7 +5,7 @@ import { msg } from "@/i18n";
 /** The dossier's pages: the overview (/repo/<owner>/<name>) and one sub-page per section. */
 export const DOSSIER_TABS = [
   ["signal", msg("Overview")],
-  ["trust", msg("Trust")],
+  ["trust", msg("Trust & security")],
   ["people", msg("People & risk")],
   ["code", msg("Code")],
   ["rivals", msg("Rivals")],

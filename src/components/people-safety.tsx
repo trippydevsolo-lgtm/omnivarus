@@ -313,7 +313,7 @@ function NotApplicable({ count, children }: { count: number; children: ReactNode
 }
 
 /**
- * People & risk safety panels in an order that fits the repo: panels with evidence first, then the
+ * Trust & security safety panels in an order that fits the repo: panels with evidence first, then the
  * ones every repo gets, then a closed group for checks that don't apply. Until every reading has
  * answered, the default order shows, and it changes once.
  */

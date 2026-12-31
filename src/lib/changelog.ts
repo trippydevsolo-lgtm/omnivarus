@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-31",
+    title: msg("Security checks moved to Trust & security"),
+    body: msg(
+      "A dossier's security checks (Coverage for this sector, Built for this repo and every safety panel, from Supply chain to Identity and passkeys) were on People & risk, mixed in with who builds the repo. They now sit on the Trust tab, renamed Trust & security, after the star checks. People & risk keeps the author, maintainer concentration, license, upkeep and Q-Day readiness. Old links to a safety panel open it on its new tab. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-31",
     title: msg("Dossier tabs open on their own content on phones"),
     body: msg(
       "On a phone, the Trust, People & risk, Code, Rivals and Community pages opened on the repo header alone: topics, the reading line, share and action buttons filled the first screen, and the tab's own content started below it. On those pages phones now show the repo name, its signal and sector, and one Details and actions button that opens the rest. The Overview and wider screens are unchanged, and a reading older than usual always stays in sight. Display only: no database, score, label, flag or Call changes.",
