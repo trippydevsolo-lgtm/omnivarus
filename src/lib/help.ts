@@ -352,7 +352,7 @@ export const FAQ: HelpEntry[] = [
   },
   {
     q: msg("Why does a builder have two follower numbers?"),
-    a: 'msg("Follows on Omnivarus") counts signed-in Omnivarus members who follow the builder here. msg("GitHub followers") is read from GitHub. Followers trending uses only the first; follows saved on a device while signed out are not counted.',
+    a: 'msg("Follows on Omnivarus") counts signed-in Omnivarus members who follow the builder here. msg("GitHub followers") is read from GitHub. Most followed uses only the first; follows saved on a device while signed out are not counted.',
     anchor: "builders",
     pages: ["/authors", "/followers", "/author", "/graph"],
   },

@@ -121,8 +121,8 @@ describe("graph layout", () => {
   });
 });
 
-describe("followers trending", () => {
-  it("ranks by Omnivarus follows: newest follows first, then total, and skips builders nobody follows", async () => {
+describe("most followed", () => {
+  it("ranks by Omnivarus follows once there are enough: newest follows first, then total, and skips builders nobody follows", async () => {
     const { followTrend } = await import("@/lib/builders");
     const t = followTrend([
       { login: "old-favourite", follows: 40, recent: 0 },
@@ -133,6 +133,18 @@ describe("followers trending", () => {
     expect(t.ranked.map((r) => r.login)).toEqual(["steady", "rising", "old-favourite"]);
     expect(t.total).toBe(58);
     expect(t.recent).toBe(10);
+    expect(t.rankable).toBe(true);
+  });
+  it("with too few follows, lists by total then name and doesn't rank", async () => {
+    const { followTrend, FOLLOW_RANK_MIN } = await import("@/lib/builders");
+    const t = followTrend([
+      { login: "zed", follows: 1, recent: 1 },
+      { login: "amy", follows: 1, recent: 0 },
+      { login: "two", follows: 2, recent: 0 },
+    ]);
+    expect(t.total).toBeLessThan(FOLLOW_RANK_MIN);
+    expect(t.rankable).toBe(false);
+    expect(t.ranked.map((r) => r.login)).toEqual(["two", "amy", "zed"]);
   });
 });
 

@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-31",
+    title: msg("Followers trending is now Most followed"),
+    body: msg(
+      "With only a handful of follows on Omnivarus so far, the Followers trending tab numbered builders 01, 02, 03 on ties of one follow each. The tab is now called Most followed, and until there are 25 follows in total it lists builders by total follows, then by name, with no numbered ranks. From 25 follows it ranks by new follows this week again. The old /followers link still works. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-31",
     title: msg("Builders are ranked by their best repo"),
     body: msg(
       'The Ranked tab added up the momentum of each builder\'s best 3 repos, so three middling repos could outrank one much stronger repo, and the ranking could disagree with the top repo on the builder\'s own profile. Builders are now ranked by the momentum of their best repo, the same top repo their profile shows, and a falling repo still never pulls anyone down. Sector links on the Sectors page also carry the word "sector" for screen readers and search engines, so a bare "Go" link no longer reads as "go here". No database, Early Signal, label, flag or Call changes.',

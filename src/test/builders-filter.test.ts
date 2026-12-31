@@ -56,7 +56,7 @@ describe("Builders lists use the Screener's exclusions", () => {
     },
   );
 
-  it("Followers trending leaves out builders whose every repo is hidden", () => {
+  it("Most followed leaves out builders whose every repo is hidden", () => {
     expect(latestFunction("follow_totals")).toContain("public.repos_listed");
   });
 });

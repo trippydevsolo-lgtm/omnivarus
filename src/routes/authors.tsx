@@ -34,7 +34,7 @@ const TABS = [
   ["ranked", msg("Ranked")],
   ["rising", msg("Rising")],
   ["moves", msg("Builder moves")],
-  ["followers", msg("Followers trending")],
+  ["followers", msg("Most followed")],
 ] as const;
 type BuildersTab = (typeof TABS)[number][0];
 const tabOf = (t: string | undefined): BuildersTab =>
@@ -66,10 +66,10 @@ const TAB_META: Record<BuildersTab, { title: string; description: string; intro:
     ),
   },
   followers: {
-    title: "Followers trending — Omnivarus",
-    description: "Builders ranked by how many Omnivarus members follow them.",
+    title: "Most followed builders — Omnivarus",
+    description: "Builders with the most follows from Omnivarus members.",
     intro: msg(
-      "Builders ranked by how many Omnivarus members follow them. Only follows made while signed in are counted, and only the totals are shown, never who follows whom. GitHub follower counts are a separate number, shown on each builder's page.",
+      "Builders with the most follows from Omnivarus members. Only follows made while signed in are counted, and only the totals are shown, never who follows whom. GitHub follower counts are a separate number, shown on each builder's page.",
     ),
   },
 };

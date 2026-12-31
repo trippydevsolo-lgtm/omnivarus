@@ -202,7 +202,7 @@ function AuthorPage() {
             </dd>
             <dd className="mt-1 text-xs text-muted-foreground">
               {author.followers !== null
-                ? tr("Read from GitHub. Not counted in Followers trending.")
+                ? tr("Read from GitHub. Not counted in Most followed.")
                 : tr(
                     "Not read yet. Omnivarus reads follower counts from the people whose commits it reads, so organisations and builders with no commits read yet show none.",
                   )}
