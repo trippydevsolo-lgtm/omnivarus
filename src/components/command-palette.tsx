@@ -33,7 +33,7 @@ const PAGES = [
   { label: msg("Weekly movers"), to: "/movers" },
   { label: msg("Builders"), to: "/authors" },
   { label: msg("Builder graph"), to: "/graph" },
-  { label: msg("Followers trending"), to: "/followers" },
+  { label: msg("Most followed builders"), to: "/followers" },
   { label: msg("Your profile"), to: "/profile" },
   { label: msg("Post-quantum scanner"), to: "/scanner" },
   { label: msg("Q-Day clock"), to: "/qday" },

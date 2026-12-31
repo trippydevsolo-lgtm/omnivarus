@@ -2,11 +2,11 @@ import { Link } from "@tanstack/react-router";
 
 import { FollowButton } from "@/components/follow-button";
 import { DocsLink, Panel, StateBox, Tile, TileGrid } from "@/components/kit";
-import { followTrend, type FollowTotal } from "@/lib/builders";
+import { FOLLOW_RANK_MIN, followTrend, type FollowTotal } from "@/lib/builders";
 import { useSessionUser } from "@/lib/session";
 
 import { useT } from "@/i18n";
-/** Followers trending: builders ranked by follows made on Omnivarus. Totals only, never who follows whom. */
+/** Most followed: builders by follows made on Omnivarus, numbered only once there are enough follows to rank. Totals only, never who follows whom. */
 export function FollowersBoard({ rows }: { rows: FollowTotal[] }) {
   const tr = useT();
   const t = followTrend(rows);
@@ -32,7 +32,14 @@ export function FollowersBoard({ rows }: { rows: FollowTotal[] }) {
         level={2}
         className="mt-10"
         title={tr("Most followed on Omnivarus")}
-        note={tr("Ranked by new follows in the last 7 days, then by total follows.")}
+        note={
+          t.rankable
+            ? tr("Ranked by new follows in the last 7 days, then by total follows.")
+            : tr(
+                "Too few follows to rank anyone yet: {total} so far. Builders are listed by total follows, then by name, and numbered ranks start at {min} follows.",
+                { total: t.total, min: FOLLOW_RANK_MIN },
+              )
+        }
       >
         {t.ranked.length === 0 ? (
           <StateBox>
@@ -41,7 +48,7 @@ export function FollowersBoard({ rows }: { rows: FollowTotal[] }) {
             )}
           </StateBox>
         ) : (
-          <ol className="well">
+          <ol className={t.rankable ? "well" : "well list-none"}>
             {t.ranked.map((r, i) => (
               <li
                 key={r.login}
@@ -52,9 +59,11 @@ export function FollowersBoard({ rows }: { rows: FollowTotal[] }) {
                   params={{ login: r.login }}
                   className="flex min-w-0 items-center gap-3 hover:text-signal"
                 >
-                  <span className="num w-6 shrink-0 text-sm text-muted-foreground">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
+                  {t.rankable ? (
+                    <span className="num w-6 shrink-0 text-sm text-muted-foreground">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                  ) : null}
                   <img
                     src={`https://github.com/${r.login}.png?size=64`}
                     alt=""

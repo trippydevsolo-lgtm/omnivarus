@@ -240,16 +240,27 @@ export function graphPositions(g: {
 export type FollowTotal = { login: string; follows: number; recent: number };
 
 /**
- * Followers trending counts follows made on Omnivarus, never GitHub followers.
+ * Most followed counts follows made on Omnivarus, never GitHub followers.
  * Ranked by follows gained in the last 7 days, then by total; builders nobody follows are left out.
  */
+/** Below this many follows in total, Most followed lists builders without numbered ranks: a handful of follows can't rank anyone. */
+export const FOLLOW_RANK_MIN = 25;
+
 export function followTrend(rows: FollowTotal[]) {
-  const ranked = rows
-    .filter((r) => r.follows > 0)
-    .sort((a, b) => b.recent - a.recent || b.follows - a.follows || a.login.localeCompare(b.login));
+  const followed = rows.filter((r) => r.follows > 0);
+  const total = followed.reduce((sum, r) => sum + r.follows, 0);
+  const rankable = total >= FOLLOW_RANK_MIN;
+  // Too few follows: list by total follows, then name, so a single new follow can't put anyone "on top this week".
+  const ranked = followed.sort(
+    (a, b) =>
+      (rankable ? b.recent - a.recent : 0) ||
+      b.follows - a.follows ||
+      a.login.localeCompare(b.login),
+  );
   return {
     ranked,
-    total: ranked.reduce((sum, r) => sum + r.follows, 0),
+    rankable,
+    total,
     recent: ranked.reduce((sum, r) => sum + r.recent, 0),
   };
 }

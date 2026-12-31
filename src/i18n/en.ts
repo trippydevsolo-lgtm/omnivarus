@@ -59,7 +59,7 @@ export const en = {
   "footer.calls": "Called it: track record",
   "footer.builders": "Builders",
   "footer.graph": "Builder graph",
-  "footer.followers": "Followers trending",
+  "footer.followers": "Most followed",
   "footer.scanner": "Post-quantum scanner",
   "footer.qdayClock": "Q-Day clock",
   "footer.qdayBoard": "Q-Day leaderboard",

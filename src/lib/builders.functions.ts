@@ -62,7 +62,7 @@ export const getGraph = createServerFn({ method: "GET" }).handler(async (): Prom
   }
 });
 
-/** Follows made on Omnivarus per builder (totals only), for the Followers trending tab. Public. */
+/** Follows made on Omnivarus per builder (totals only), for the Most followed tab. Public. */
 export const getFollowTotals = createServerFn({ method: "GET" }).handler(async () =>
   cachedUnlessFailed("follow-totals", loadFollowTotals),
 );
