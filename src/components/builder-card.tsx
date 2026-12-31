@@ -85,7 +85,7 @@ export function BuilderCard({
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={share}
-            aria-valuetext={tr("{share}% of the top-10% mark for combined momentum", { share })}
+            aria-valuetext={tr("{share}% of the top-10% mark for best repo momentum", { share })}
             className="track mt-1 h-1.5 w-full"
           >
             <div

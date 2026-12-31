@@ -254,10 +254,10 @@ export function followTrend(rows: FollowTotal[]) {
   };
 }
 
-/** The builder cards' yardstick sits at this percentile of the list's combined momentum, so one runaway repo can't flatten every bar. */
+/** The builder cards' yardstick sits at this percentile of the list's best-repo momentum, so one runaway repo can't flatten every bar. */
 export const CARD_YARDSTICK_PERCENTILE = 0.9;
 
-/** Combined momentum at the yardstick percentile of a list (nearest rank). Zero for an empty list. */
+/** Best-repo momentum at the yardstick percentile of a list (nearest rank). Zero for an empty list. */
 export function momentumYardstick(values: number[]): number {
   const sorted = values.filter((v) => Number.isFinite(v) && v > 0).sort((a, b) => a - b);
   if (sorted.length === 0) return 0;
@@ -265,7 +265,7 @@ export function momentumYardstick(values: number[]): number {
   return sorted[Math.max(0, Math.min(sorted.length - 1, idx))] ?? 0;
 }
 
-/** A builder's combined momentum as a whole-number percent of the yardstick, capped at 0 to 100. Null when there is nothing to compare against. */
+/** A builder's best-repo momentum as a whole-number percent of the yardstick, capped at 0 to 100. Null when there is nothing to compare against. */
 export function momentumShare(momentum: number, top: number): number | null {
   if (!Number.isFinite(momentum) || !Number.isFinite(top) || top <= 0) return null;
   return Math.max(0, Math.min(100, Math.round((momentum / top) * 100)));
@@ -305,22 +305,19 @@ export type AuthorRepoRow = {
   momentum: number | null;
 };
 
-/** How many of a builder's repos count toward their Trending momentum. */
-export const TRENDING_TOP_REPOS = 3;
-
 /**
- * A builder's Trending momentum: the sum of their best TRENDING_TOP_REPOS repos' momentum, counting only
- * repos above zero. Owning many small repos no longer adds up, and a falling repo never pulls a builder down.
+ * A builder's ranking momentum: the momentum of their best repo, counting only repos above zero.
+ * The same repo the profile calls their top repo. Owning more repos never adds up, and a falling
+ * repo never pulls a builder down.
  */
-export function trendingMomentum(values: (number | null)[]): number {
-  return values
-    .filter((m): m is number => m !== null && Number.isFinite(m) && m > 0)
-    .sort((a, b) => b - a)
-    .slice(0, TRENDING_TOP_REPOS)
-    .reduce((sum, m) => sum + m, 0);
+export function bestRepoMomentum(values: (number | null)[]): number {
+  return values.reduce<number>(
+    (best, m) => (m !== null && Number.isFinite(m) && m > best ? m : best),
+    0,
+  );
 }
 
-/** Builders ranked by Trending momentum (best 3 repos above zero), ties by stars then name: the Builders page's full list. */
+/** Builders ranked by their best repo's momentum (above zero), ties by stars then name: the Builders page's full list. */
 export function rankAuthors(rows: AuthorRepoRow[]) {
   const by = new Map<
     string,
@@ -361,7 +358,7 @@ export function rankAuthors(rows: AuthorRepoRow[]) {
       avatar_url: a.avatar_url,
       repos: a.repos,
       stars: a.stars,
-      momentum: Math.round(trendingMomentum(a.ms) * 10) / 10,
+      momentum: Math.round(bestRepoMomentum(a.ms) * 10) / 10,
       top_repo: a.top.name,
       top_sector: a.top.sector ?? "Uncatalogued",
     }))

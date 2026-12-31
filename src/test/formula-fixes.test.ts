@@ -1,13 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { rankAuthors, trendingMomentum } from "@/lib/builders";
+import { bestRepoMomentum, rankAuthors } from "@/lib/builders";
 import { callOutcome, hitRecord, HIT_7D, repoGone } from "@/lib/early";
 import { outcomeLine } from "@/lib/calls-ledger";
 import { eventText } from "@/lib/discord-alerts";
 
-describe("Builders Trending: best 3 repos above zero", () => {
-  it("adds only the top three positive values", () => {
-    expect(trendingMomentum([10, 50, -30, null, 5, 20, 1])).toBe(80);
-    expect(trendingMomentum([-5, null, 0])).toBe(0);
+describe("Builders ranking: best repo above zero", () => {
+  it("takes the single best positive value", () => {
+    expect(bestRepoMomentum([10, 50, -30, null, 5, 20, 1])).toBe(50);
+    expect(bestRepoMomentum([-5, null, 0])).toBe(0);
+    expect(bestRepoMomentum([])).toBe(0);
   });
   it("many small repos no longer beat one strong repo", () => {
     const row = (owner: string, name: string, momentum: number) => ({
@@ -23,11 +24,15 @@ describe("Builders Trending: best 3 repos above zero", () => {
       row("one", "big", 60),
       row("neg", "a", 40),
       row("neg", "b", -200),
+      row("pair", "a", 35),
+      row("pair", "b", 35),
     ]);
+    // Two strong repos no longer beat one stronger one: each builder counts their best repo only.
     expect(ranked.map((a) => [a.owner, a.momentum])).toEqual([
       ["one", 60],
       ["neg", 40],
-      ["many", 30],
+      ["pair", 35],
+      ["many", 10],
     ]);
   });
 });
