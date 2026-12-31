@@ -13,14 +13,7 @@ export function FollowersBoard({ rows }: { rows: FollowTotal[] }) {
   const user = useSessionUser();
   return (
     <div>
-      <p className="max-w-3xl text-muted-foreground">
-        {tr(
-          "Builders ranked by how many Omnivarus members follow them. Only follows made while signed in are counted, and only the totals are shown, never who follows whom. GitHub follower counts are a separate number, shown on each builder's page.",
-        )}
-      </p>
-      <DocsLink to="builders" className="mt-3">
-        {tr("How follower counts work / what isn't counted")}
-      </DocsLink>
+      <DocsLink to="builders">{tr("How follower counts work / what isn't counted")}</DocsLink>
       <TileGrid className="mt-8 grid-cols-1 sm:grid-cols-3">
         <Tile label={tr("Builders followed")} value={t.ranked.length} />
         <Tile label={tr("Follows on Omnivarus")} value={t.total} tone="signal" />

@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-30",
+    title: msg("Each Builders tab has its own intro and page title"),
+    body: msg(
+      "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-30",
     title: msg("No first-day scores in Sweep finds"),
     body: msg(
       "Sweep finds showed an Early Signal number for repos tracked for only a day, often 100 from a single part of the formula. It now follows the same rule as every other page: warming up until there are 7 days of readings, and a dash while the evidence is still thin. Closest to qualifying on the Calls page also leaves out repos whose score rests on less than half the formula. Display only: no database, score, label, flag or Call changes.",
