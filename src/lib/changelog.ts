@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-31",
+    title: msg("Faster Sectors page"),
+    body: msg(
+      "The Sectors page read the whole catalogue on every visit, so it took about a second before anything showed. Its numbers are now saved right after each hourly reading, and visitors read the saved copy. The time shown with each view still says when the numbers were read. No new tables, and no score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-31",
     title: msg("Fresh link previews"),
     body: msg(
       "Shared Omnivarus links could keep an old preview picture: on 31 Dec Discord still showed 1 graded Call on a Calls link after five had graded, because apps keep a picture for as long as its address stays the same. Preview pictures now get a new address every hour, so an app that reads the page again fetches the current numbers. An app that keeps the whole preview for days can still show the old one until it reads the page again. Display only: no database, score, label, flag or Call changes.",

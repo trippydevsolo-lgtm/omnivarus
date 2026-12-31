@@ -671,33 +671,46 @@ const HEAT_MAX_PAGES = 10;
 export const getSectorHeat = createServerFn({ method: "GET" }).handler(
   async (): Promise<SectorHeatData> => {
     try {
-      return await pageCache.get("sector-heat:v2", async () => {
-        const db = publicDb();
-        const rows: HeatInput[] = [];
-        for (let page = 0; page < HEAT_MAX_PAGES; page++) {
-          const { data, error } = await db
-            .from("repos")
-            .select("sector, owner, name, momentum, gain_24h, v24h_measured")
-            .eq("flagged", false)
-            .not("full_name", "imatch", ADULT_FILTER.name)
-            .or(ADULT_FILTER.description)
-            .not("topics", "ov", ADULT_FILTER.topics)
-            .order("id", { ascending: true })
-            .range(page * HEAT_PAGE, page * HEAT_PAGE + HEAT_PAGE - 1);
-          if (error) throw new NotCached(error.message);
-          rows.push(...((data ?? []) as HeatInput[]));
-          if (!data || data.length < HEAT_PAGE) break;
-        }
-        const heat = sectorHeat(rows, SECTOR_NAMES);
-        if (heat.length === 0) throw new NotCached("no sector readings");
-        return { heat, unsorted: unsortedCount(rows, SECTOR_NAMES) };
-      });
+      return await pageCache.get(SECTOR_HEAT_SNAPSHOT_KEY, () =>
+        snapshotGet(SECTOR_HEAT_SNAPSHOT_KEY, SECTORS_SNAPSHOT_MAX_AGE_MS, loadSectorHeat),
+      );
     } catch (e) {
       if (!(e instanceof NotCached)) console.error(e);
       return { heat: [], unsorted: 0 };
     }
   },
 );
+
+export const SECTOR_HEAT_SNAPSHOT_KEY = "sector-heat:v2";
+export const SECTOR_INTEL_SNAPSHOT_KEY = "sector-intel:v1";
+/** Readings change once an hour and the hourly tick rebuilds both rows, so an hour-old row is current. */
+export const SECTORS_SNAPSHOT_MAX_AGE_MS = 65 * 60 * 1000;
+
+/**
+ * Builds the sector heat from the catalogue. Saved in `page_snapshots` and rebuilt by the hourly
+ * tick, because reading the whole catalogue took the Sectors page about a second per visit.
+ */
+export async function loadSectorHeat(): Promise<SectorHeatData> {
+  const db = publicDb();
+  const rows: HeatInput[] = [];
+  for (let page = 0; page < HEAT_MAX_PAGES; page++) {
+    const { data, error } = await db
+      .from("repos")
+      .select("sector, owner, name, momentum, gain_24h, v24h_measured")
+      .eq("flagged", false)
+      .not("full_name", "imatch", ADULT_FILTER.name)
+      .or(ADULT_FILTER.description)
+      .not("topics", "ov", ADULT_FILTER.topics)
+      .order("id", { ascending: true })
+      .range(page * HEAT_PAGE, page * HEAT_PAGE + HEAT_PAGE - 1);
+    if (error) throw new NotCached(error.message);
+    rows.push(...((data ?? []) as HeatInput[]));
+    if (!data || data.length < HEAT_PAGE) break;
+  }
+  const heat = sectorHeat(rows, SECTOR_NAMES);
+  if (heat.length === 0) throw new NotCached("no sector readings");
+  return { heat, unsorted: unsortedCount(rows, SECTOR_NAMES) };
+}
 
 /**
  * Sector Intelligence for the Sectors page: one read of the catalogue, kept for two minutes and
@@ -790,20 +803,25 @@ export const getSectorHistoryFor = createServerFn({ method: "GET" })
     },
   );
 
+/** Builds Sector Intelligence from the catalogue; saved and refreshed like the sector heat. */
+export async function loadSectorIntel(): Promise<SectorIntelData> {
+  const rows = await readIntelRows();
+  const now = Date.now();
+  const sectors = sectorIntel(rows, SECTOR_NAMES, now);
+  if (sectors.length === 0) throw new NotCached("no sector readings");
+  return {
+    sectors,
+    unsorted: unsortedCount(rows, SECTOR_NAMES),
+    readAt: new Date(now).toISOString(),
+  };
+}
+
 export const getSectorIntel = createServerFn({ method: "GET" }).handler(
   async (): Promise<SectorIntelData> => {
     try {
-      return await pageCache.get("sector-intel:v1", async () => {
-        const rows = await readIntelRows();
-        const now = Date.now();
-        const sectors = sectorIntel(rows, SECTOR_NAMES, now);
-        if (sectors.length === 0) throw new NotCached("no sector readings");
-        return {
-          sectors,
-          unsorted: unsortedCount(rows, SECTOR_NAMES),
-          readAt: new Date(now).toISOString(),
-        };
-      });
+      return await pageCache.get(SECTOR_INTEL_SNAPSHOT_KEY, () =>
+        snapshotGet(SECTOR_INTEL_SNAPSHOT_KEY, SECTORS_SNAPSHOT_MAX_AGE_MS, loadSectorIntel),
+      );
     } catch (e) {
       // No readings yet is a warming-up state, not an error; a failed read is an error the page can retry.
       if (e instanceof NotCached && e.message === "no sector readings")

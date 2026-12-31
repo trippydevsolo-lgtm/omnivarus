@@ -1,5 +1,5 @@
 /**
- * Rebuilds the saved Status, Homepage, Builders, Builder graph, Calls, Call board and Movers answers in `page_snapshots`. Run by the
+ * Rebuilds the saved Status, Homepage, Builders, Builder graph, Calls, Call board, Movers and Sectors answers in `page_snapshots`. Run by the
  * hourly tick after its job, so visitors read fresh saved rows instead of waiting on Sentry or
  * a full read of the repos table. Each part is independent: one failing never stops the others,
  * and a failed build never overwrites the last good row. Never throws.
@@ -20,6 +20,10 @@ import {
   BOARD_DEFAULT_INPUT,
   BOARD_DEFAULT_SNAPSHOT_KEY,
   CALLS_SNAPSHOT_KEY,
+  loadSectorHeat,
+  loadSectorIntel,
+  SECTOR_HEAT_SNAPSHOT_KEY,
+  SECTOR_INTEL_SNAPSHOT_KEY,
 } from "./radar.functions";
 
 export async function refreshSnapshots(): Promise<Record<string, "ok" | "failed">> {
@@ -30,6 +34,9 @@ export async function refreshSnapshots(): Promise<Record<string, "ok" | "failed"
     [GRAPH_SNAPSHOT_KEY, buildGraph],
     [CALLS_SNAPSHOT_KEY, loadCalls],
     [BOARD_DEFAULT_SNAPSHOT_KEY, () => loadCallBoard({ ...BOARD_DEFAULT_INPUT })],
+    // The Sectors page's two reads of the whole catalogue (Table, Heat; Chart reads history).
+    [SECTOR_HEAT_SNAPSHOT_KEY, loadSectorHeat],
+    [SECTOR_INTEL_SNAPSHOT_KEY, loadSectorIntel],
     // Movers' first page in each order, so the default view and its re-sorts read saved rows.
     ...MOVER_SORTS.flatMap((sort) =>
       [false, true].map(
