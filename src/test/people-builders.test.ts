@@ -49,10 +49,10 @@ describe("Builders full ranking", () => {
     momentum,
   });
 
-  it("sums momentum per owner and names the loudest repo", () => {
+  it("ranks each owner by their best repo and names it", () => {
     const ranked = rankAuthors([row("a", "one", 5), row("b", "two", 9), row("a", "three", 7)]);
-    expect(ranked.map((r) => r.owner)).toEqual(["a", "b"]);
-    expect(ranked[0]).toMatchObject({ repos: 2, stars: 20, momentum: 12, top_repo: "three" });
+    expect(ranked.map((r) => r.owner)).toEqual(["b", "a"]);
+    expect(ranked[1]).toMatchObject({ repos: 2, stars: 20, momentum: 7, top_repo: "three" });
   });
 
   it("breaks ties by stars, then name", () => {

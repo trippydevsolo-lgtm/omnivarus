@@ -44,9 +44,9 @@ const tabOf = (t: string | undefined): BuildersTab =>
 const TAB_META: Record<BuildersTab, { title: string; description: string; intro: string }> = {
   ranked: {
     title: "Builders — Omnivarus",
-    description: "Builders ranked by the momentum of their best 3 tracked repositories.",
+    description: "Builders ranked by the momentum of their best tracked repository.",
     intro: msg(
-      "People and organisations ranked by the momentum of their best 3 tracked repositories. One runaway repo can put an author on top; up to three strong ones can too.",
+      "People and organisations ranked by the momentum of their best tracked repository, the same top repo their profile shows. Owning more repos doesn't move anyone up.",
     ),
   },
   rising: {
@@ -401,7 +401,7 @@ function Authors() {
               >
                 <div>
                   <h2 className="label-mono text-muted-foreground">
-                    {tr("// Ranked by top 3 repos")}
+                    {tr("// Ranked by best repo")}
                   </h2>
                   <p className="label-mono mt-1 text-muted-foreground">
                     {num(total)} {tr("builders")}
@@ -521,8 +521,8 @@ function Authors() {
                             {fixed1(a.momentum)}
                           </p>
                           <p className="label-mono text-muted-foreground">
-                            {tr("combined momentum · {repos}", { repos: a.repos })}{" "}
-                            {a.repos === 1 ? "repo" : "repos"}
+                            {tr("best repo momentum")} ·{" "}
+                            {a.repos === 1 ? tr("1 repo") : tr("{n} repos", { n: a.repos })}
                           </p>
                         </li>
                       ))}
@@ -532,7 +532,7 @@ function Authors() {
                   {/* Phone in list view: compact rows */}
                   {!cards ? (
                     <ol
-                      aria-label={tr("Builders ranked by combined momentum")}
+                      aria-label={tr("Builders ranked by best repo momentum")}
                       className="list-fade mt-6 border-t border-border md:hidden"
                     >
                       {shown.map((a) => (
@@ -544,7 +544,7 @@ function Authors() {
                   {/* Cards view, every screen: builder cards (only drawn when picked) */}
                   {cards ? (
                     <ol
-                      aria-label={tr("Builders ranked by combined momentum")}
+                      aria-label={tr("Builders ranked by best repo momentum")}
                       className="list-fade mt-6 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4"
                     >
                       {shown.map((a) => (

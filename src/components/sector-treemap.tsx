@@ -276,6 +276,7 @@ export function SectorTreemap({
                           {i + 1}
                         </span>
                         <span className="min-w-0 break-words">{s.sector}</span>
+                        <span className="sr-only"> {tr("sector")}</span>
                         <NewTag sector={s.sector} className="text-signal" />
                       </span>
                       <span className="num shrink-0 text-muted-foreground">

@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-31",
+    title: msg("Builders are ranked by their best repo"),
+    body: msg(
+      'The Ranked tab added up the momentum of each builder\'s best 3 repos, so three middling repos could outrank one much stronger repo, and the ranking could disagree with the top repo on the builder\'s own profile. Builders are now ranked by the momentum of their best repo, the same top repo their profile shows, and a falling repo still never pulls anyone down. Sector links on the Sectors page also carry the word "sector" for screen readers and search engines, so a bare "Go" link no longer reads as "go here". No database, Early Signal, label, flag or Call changes.',
+    ),
+  },
+  {
+    date: "2026-12-31",
     title: msg("Rising shows both speeds in full on phones"),
     body: msg(
       "On a phone, each Rising row cut its line off before the usual speed, and big numbers had no thousands separator (×2632.2). The newest repo's name now has its own line, and both speeds sit in full on the line below, written in the page language's number format. Display only: no database, score, label, flag or Call changes.",

@@ -492,7 +492,7 @@ export const AUTHORS_PAGE_SIZE = 25;
 const AUTHORS_CACHE_MS = 300_000;
 
 /**
- * Every builder with a listed repo, ranked by combined momentum. Read straight from the repos
+ * Every builder with a listed repo, ranked by their best repo's momentum. Read straight from the repos
  * table (not the 100-row `trending_authors` RPC) so the page can list all of them, and so the
  * adult toggle can bring adult-content builders back. Flagged repos never count. Requests that
  * arrive together share one read; errors are never kept.

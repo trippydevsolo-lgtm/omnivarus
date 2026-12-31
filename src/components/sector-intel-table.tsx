@@ -335,6 +335,8 @@ export function SectorIntelTable({
                           className="hue-text inline-flex min-h-9 min-w-0 items-center font-sans text-sm font-bold uppercase hover:underline"
                         >
                           <span className="truncate">{s.sector}</span>
+                          {/* Spoken and read by search engines: a bare "Go" reads as "go here". */}
+                          <span className="sr-only"> {tr("sector")}</span>
                         </Link>
                         <NewTag sector={s.sector} className="text-signal" />
                         {cov ? (
@@ -485,6 +487,7 @@ export function SectorIntelTable({
                               className="hue-text inline-flex min-h-9 items-center font-sans text-sm font-bold uppercase hover:underline"
                             >
                               {s.sector}
+                              <span className="sr-only"> {tr("sector")}</span>
                             </Link>
                             <NewTag sector={s.sector} className="text-signal" />
                             {cov ? (
