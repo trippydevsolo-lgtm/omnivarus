@@ -14,6 +14,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowUpRight, Check, ChevronDown, Copy, Minus, ShieldCheck, Swords } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { TRUST_JUMP_OFFSET, TrustJumpRow } from "@/components/trust-jumps";
 import { readingStale } from "@/lib/freshness";
 import { toast } from "sonner";
 
@@ -938,8 +939,11 @@ export function Dossier({
         title={tr("Trust & security")}
         hint={tr("Do the stars and the code hold up?")}
       >
+        <TrustJumpRow />
         <SwipeRow>
           <Panel
+            id="trust-integrity"
+            className={TRUST_JUMP_OFFSET}
             title={tr("Star integrity")}
             docs="dossier"
             docsLabel={tr("How integrity is checked / what it doesn't prove")}
@@ -968,6 +972,8 @@ export function Dossier({
 
           <Panel
             docs="dossier"
+            id="trust-anomaly"
+            className={TRUST_JUMP_OFFSET}
             docsLabel={tr("What each indicator means / what it doesn't prove")}
             title={tr("Anomaly radar")}
             info="anomaly"
@@ -1000,6 +1006,8 @@ export function Dossier({
           </Panel>
 
           <Panel
+            id="trust-why"
+            className={TRUST_JUMP_OFFSET}
             docs="dossier"
             title={tr("Why stars lie")}
             note={tr(
