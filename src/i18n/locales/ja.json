@@ -2759,8 +2759,6 @@
   "A builder is rising when their newest repo gains stars at least {risingRatio}× faster than the middle of their older tracked repos.": "最新リポジトリが星を獲得したときにビルダーが立ち上がる {risingRatio}× は、古いトラックのリポジトリの真ん中よりも速くなります。",
   "No builder's newest repo is outrunning their own history right now.": "現在、過去の実績を上回る最新リポジトリを持つ開発者はいません。",
   "Newest: {name}": "最新: {name}",
-  "stars/day vs": "スター数/日 vs",
-  "usual": "通常",
   "A builder with 1,000+ followers starting a repo under 30 days old, or making their first commits to an existing one. Moves count toward that repo's Early Signal.": "フォロワー1,000人以上の開発者が30日未満のリポジトリを開始、または既存のものへ初コミットした動き。そのリポジトリのEarly Signalに加算されます。",
   "Warming up. Moves show here as Omnivarus reads each repo's recent commits, a few repos every hour.": "準備中。Omnivarusが1時間に数件ずつ最近のコミットを読み込み、ここに動きを表示します。",
   "seen": "検出",
@@ -4278,5 +4276,8 @@
   "Builders whose newest repo is gaining stars much faster than their older tracked repos usually do. It spots a fast start, not who is biggest.": "最新のリポジトリが、これまでの追跡リポジトリの普段のペースよりずっと速くスターを集めているビルダー。規模の大きさではなく、速いスタートを見つけます。",
   "Builders with 1,000+ GitHub followers starting a new repo or making their first commits to an existing one. Bots and AI co-author tags are left out.": "GitHub フォロワー 1,000 人以上のビルダーが、新しいリポジトリを始めたり、既存のリポジトリに初めてコミットしたりした動き。ボットと AI の共著者タグは除外しています。",
   "Each Builders tab has its own intro and page title": "ビルダーの各タブに専用の説明文とページタイトル",
-  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "「ランキング」「ライジング」「開発者の動き」「急上昇フォロワー」の各タブは、そのタブが何を表示するかを一行で説明してから始まり、それぞれ専用のページタイトルとリンクプレビューを持つようになりました。タブへの共有リンクがランキングページのように見えることはもうありません。表示のみ：データベース、スコア、ラベル、フラグ、Call の変更はありません。"
+  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "「ランキング」「ライジング」「開発者の動き」「急上昇フォロワー」の各タブは、そのタブが何を表示するかを一行で説明してから始まり、それぞれ専用のページタイトルとリンクプレビューを持つようになりました。タブへの共有リンクがランキングページのように見えることはもうありません。表示のみ：データベース、スコア、ラベル、フラグ、Call の変更はありません。",
+  "{rate} stars/day vs {usual} usual": "{rate} スター/日（通常 {usual}）",
+  "Rising shows both speeds in full on phones": "急上昇でスマホでも2つの速さを省略せず表示",
+  "On a phone, each Rising row cut its line off before the usual speed, and big numbers had no thousands separator (×2632.2). The newest repo's name now has its own line, and both speeds sit in full on the line below, written in the page language's number format. Display only: no database, score, label, flag or Call changes.": "スマホでは急上昇の各行が通常の速さの手前で切れ、大きな数字に桁区切りがありませんでした（×2632.2）。最新リポジトリ名を独立した行にし、2つの速さをその下の行にページの言語の数字形式で省略せず表示します。表示のみの変更です。データベース、スコア、ラベル、フラグ、Calls は変わりません。"
 }

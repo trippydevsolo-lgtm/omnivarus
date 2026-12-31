@@ -479,8 +479,6 @@
   "Rising builders": "69dda8696f",
   "No builder's newest repo is outrunning their own history right now.": "a0f8ece724",
   "Newest: {name}": "734bbe4fc8",
-  "stars/day vs": "63599f7b45",
-  "usual": "bf9ebd700b",
   "Builder moves": "83a791d6c2",
   "A builder with 1,000+ followers starting a repo under 30 days old, or making their first commits to an existing one. Moves count toward that repo's Early Signal.": "73fb5d27c4",
   "Warming up. Moves show here as Omnivarus reads each repo's recent commits, a few repos every hour.": "50c450e217",
@@ -4096,7 +4094,10 @@
   "Builders whose newest repo is gaining stars much faster than their older tracked repos usually do. It spots a fast start, not who is biggest.": "9eb5ca9527",
   "Builders with 1,000+ GitHub followers starting a new repo or making their first commits to an existing one. Bots and AI co-author tags are left out.": "ba25618a46",
   "Each Builders tab has its own intro and page title": "a2fc5a4946",
-  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d"
+  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d",
+  "{rate} stars/day vs {usual} usual": "3ab7b5bbef",
+  "Rising shows both speeds in full on phones": "812aa43fbb",
+  "On a phone, each Rising row cut its line off before the usual speed, and big numbers had no thousands separator (×2632.2). The newest repo's name now has its own line, and both speeds sit in full on the line below, written in the page language's number format. Display only: no database, score, label, flag or Call changes.": "cd1a5a7af1"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -4578,8 +4579,6 @@
   "Rising builders": "69dda8696f",
   "No builder's newest repo is outrunning their own history right now.": "a0f8ece724",
   "Newest: {name}": "734bbe4fc8",
-  "stars/day vs": "63599f7b45",
-  "usual": "bf9ebd700b",
   "Builder moves": "83a791d6c2",
   "A builder with 1,000+ followers starting a repo under 30 days old, or making their first commits to an existing one. Moves count toward that repo's Early Signal.": "73fb5d27c4",
   "Warming up. Moves show here as Omnivarus reads each repo's recent commits, a few repos every hour.": "50c450e217",
@@ -8215,7 +8214,10 @@
   "Builders whose newest repo is gaining stars much faster than their older tracked repos usually do. It spots a fast start, not who is biggest.": "9eb5ca9527",
   "Builders with 1,000+ GitHub followers starting a new repo or making their first commits to an existing one. Bots and AI co-author tags are left out.": "ba25618a46",
   "Each Builders tab has its own intro and page title": "a2fc5a4946",
-  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d"
+  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d",
+  "{rate} stars/day vs {usual} usual": "3ab7b5bbef",
+  "Rising shows both speeds in full on phones": "812aa43fbb",
+  "On a phone, each Rising row cut its line off before the usual speed, and big numbers had no thousands separator (×2632.2). The newest repo's name now has its own line, and both speeds sit in full on the line below, written in the page language's number format. Display only: no database, score, label, flag or Call changes.": "cd1a5a7af1"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -8697,8 +8699,6 @@
   "Rising builders": "69dda8696f",
   "No builder's newest repo is outrunning their own history right now.": "a0f8ece724",
   "Newest: {name}": "734bbe4fc8",
-  "stars/day vs": "63599f7b45",
-  "usual": "bf9ebd700b",
   "Builder moves": "83a791d6c2",
   "A builder with 1,000+ followers starting a repo under 30 days old, or making their first commits to an existing one. Moves count toward that repo's Early Signal.": "73fb5d27c4",
   "Warming up. Moves show here as Omnivarus reads each repo's recent commits, a few repos every hour.": "50c450e217",
@@ -12334,7 +12334,10 @@
   "Builders whose newest repo is gaining stars much faster than their older tracked repos usually do. It spots a fast start, not who is biggest.": "9eb5ca9527",
   "Builders with 1,000+ GitHub followers starting a new repo or making their first commits to an existing one. Bots and AI co-author tags are left out.": "ba25618a46",
   "Each Builders tab has its own intro and page title": "a2fc5a4946",
-  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d"
+  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d",
+  "{rate} stars/day vs {usual} usual": "3ab7b5bbef",
+  "Rising shows both speeds in full on phones": "812aa43fbb",
+  "On a phone, each Rising row cut its line off before the usual speed, and big numbers had no thousands separator (×2632.2). The newest repo's name now has its own line, and both speeds sit in full on the line below, written in the page language's number format. Display only: no database, score, label, flag or Call changes.": "cd1a5a7af1"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -12816,8 +12819,6 @@
   "Rising builders": "69dda8696f",
   "No builder's newest repo is outrunning their own history right now.": "a0f8ece724",
   "Newest: {name}": "734bbe4fc8",
-  "stars/day vs": "63599f7b45",
-  "usual": "bf9ebd700b",
   "Builder moves": "83a791d6c2",
   "A builder with 1,000+ followers starting a repo under 30 days old, or making their first commits to an existing one. Moves count toward that repo's Early Signal.": "73fb5d27c4",
   "Warming up. Moves show here as Omnivarus reads each repo's recent commits, a few repos every hour.": "50c450e217",
@@ -16453,7 +16454,10 @@
   "Builders whose newest repo is gaining stars much faster than their older tracked repos usually do. It spots a fast start, not who is biggest.": "9eb5ca9527",
   "Builders with 1,000+ GitHub followers starting a new repo or making their first commits to an existing one. Bots and AI co-author tags are left out.": "ba25618a46",
   "Each Builders tab has its own intro and page title": "a2fc5a4946",
-  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d"
+  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d",
+  "{rate} stars/day vs {usual} usual": "3ab7b5bbef",
+  "Rising shows both speeds in full on phones": "812aa43fbb",
+  "On a phone, each Rising row cut its line off before the usual speed, and big numbers had no thousands separator (×2632.2). The newest repo's name now has its own line, and both speeds sit in full on the line below, written in the page language's number format. Display only: no database, score, label, flag or Call changes.": "cd1a5a7af1"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -16935,8 +16939,6 @@
   "Rising builders": "69dda8696f",
   "No builder's newest repo is outrunning their own history right now.": "a0f8ece724",
   "Newest: {name}": "734bbe4fc8",
-  "stars/day vs": "63599f7b45",
-  "usual": "bf9ebd700b",
   "Builder moves": "83a791d6c2",
   "A builder with 1,000+ followers starting a repo under 30 days old, or making their first commits to an existing one. Moves count toward that repo's Early Signal.": "73fb5d27c4",
   "Warming up. Moves show here as Omnivarus reads each repo's recent commits, a few repos every hour.": "50c450e217",
@@ -20572,7 +20574,10 @@
   "Builders whose newest repo is gaining stars much faster than their older tracked repos usually do. It spots a fast start, not who is biggest.": "9eb5ca9527",
   "Builders with 1,000+ GitHub followers starting a new repo or making their first commits to an existing one. Bots and AI co-author tags are left out.": "ba25618a46",
   "Each Builders tab has its own intro and page title": "a2fc5a4946",
-  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d"
+  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d",
+  "{rate} stars/day vs {usual} usual": "3ab7b5bbef",
+  "Rising shows both speeds in full on phones": "812aa43fbb",
+  "On a phone, each Rising row cut its line off before the usual speed, and big numbers had no thousands separator (×2632.2). The newest repo's name now has its own line, and both speeds sit in full on the line below, written in the page language's number format. Display only: no database, score, label, flag or Call changes.": "cd1a5a7af1"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -21054,8 +21059,6 @@
   "Rising builders": "69dda8696f",
   "No builder's newest repo is outrunning their own history right now.": "a0f8ece724",
   "Newest: {name}": "734bbe4fc8",
-  "stars/day vs": "63599f7b45",
-  "usual": "bf9ebd700b",
   "Builder moves": "83a791d6c2",
   "A builder with 1,000+ followers starting a repo under 30 days old, or making their first commits to an existing one. Moves count toward that repo's Early Signal.": "73fb5d27c4",
   "Warming up. Moves show here as Omnivarus reads each repo's recent commits, a few repos every hour.": "50c450e217",
@@ -24694,7 +24697,10 @@
   "Builders whose newest repo is gaining stars much faster than their older tracked repos usually do. It spots a fast start, not who is biggest.": "9eb5ca9527",
   "Builders with 1,000+ GitHub followers starting a new repo or making their first commits to an existing one. Bots and AI co-author tags are left out.": "ba25618a46",
   "Each Builders tab has its own intro and page title": "a2fc5a4946",
-  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d"
+  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d",
+  "{rate} stars/day vs {usual} usual": "3ab7b5bbef",
+  "Rising shows both speeds in full on phones": "812aa43fbb",
+  "On a phone, each Rising row cut its line off before the usual speed, and big numbers had no thousands separator (×2632.2). The newest repo's name now has its own line, and both speeds sit in full on the line below, written in the page language's number format. Display only: no database, score, label, flag or Call changes.": "cd1a5a7af1"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -25174,8 +25180,6 @@
   "Rising builders": "69dda8696f",
   "No builder's newest repo is outrunning their own history right now.": "a0f8ece724",
   "Newest: {name}": "734bbe4fc8",
-  "stars/day vs": "63599f7b45",
-  "usual": "bf9ebd700b",
   "Builder moves": "83a791d6c2",
   "A builder with 1,000+ followers starting a repo under 30 days old, or making their first commits to an existing one. Moves count toward that repo's Early Signal.": "73fb5d27c4",
   "Warming up. Moves show here as Omnivarus reads each repo's recent commits, a few repos every hour.": "50c450e217",
@@ -28793,7 +28797,10 @@
   "Builders whose newest repo is gaining stars much faster than their older tracked repos usually do. It spots a fast start, not who is biggest.": "9eb5ca9527",
   "Builders with 1,000+ GitHub followers starting a new repo or making their first commits to an existing one. Bots and AI co-author tags are left out.": "ba25618a46",
   "Each Builders tab has its own intro and page title": "a2fc5a4946",
-  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d"
+  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d",
+  "{rate} stars/day vs {usual} usual": "3ab7b5bbef",
+  "Rising shows both speeds in full on phones": "812aa43fbb",
+  "On a phone, each Rising row cut its line off before the usual speed, and big numbers had no thousands separator (×2632.2). The newest repo's name now has its own line, and both speeds sit in full on the line below, written in the page language's number format. Display only: no database, score, label, flag or Call changes.": "cd1a5a7af1"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -29275,8 +29282,6 @@
   "Rising builders": "69dda8696f",
   "No builder's newest repo is outrunning their own history right now.": "a0f8ece724",
   "Newest: {name}": "734bbe4fc8",
-  "stars/day vs": "63599f7b45",
-  "usual": "bf9ebd700b",
   "Builder moves": "83a791d6c2",
   "A builder with 1,000+ followers starting a repo under 30 days old, or making their first commits to an existing one. Moves count toward that repo's Early Signal.": "73fb5d27c4",
   "Warming up. Moves show here as Omnivarus reads each repo's recent commits, a few repos every hour.": "50c450e217",
@@ -32892,7 +32897,10 @@
   "Builders whose newest repo is gaining stars much faster than their older tracked repos usually do. It spots a fast start, not who is biggest.": "9eb5ca9527",
   "Builders with 1,000+ GitHub followers starting a new repo or making their first commits to an existing one. Bots and AI co-author tags are left out.": "ba25618a46",
   "Each Builders tab has its own intro and page title": "a2fc5a4946",
-  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d"
+  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d",
+  "{rate} stars/day vs {usual} usual": "3ab7b5bbef",
+  "Rising shows both speeds in full on phones": "812aa43fbb",
+  "On a phone, each Rising row cut its line off before the usual speed, and big numbers had no thousands separator (×2632.2). The newest repo's name now has its own line, and both speeds sit in full on the line below, written in the page language's number format. Display only: no database, score, label, flag or Call changes.": "cd1a5a7af1"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -33372,8 +33380,6 @@
   "Rising builders": "69dda8696f",
   "No builder's newest repo is outrunning their own history right now.": "a0f8ece724",
   "Newest: {name}": "734bbe4fc8",
-  "stars/day vs": "63599f7b45",
-  "usual": "bf9ebd700b",
   "Builder moves": "83a791d6c2",
   "A builder with 1,000+ followers starting a repo under 30 days old, or making their first commits to an existing one. Moves count toward that repo's Early Signal.": "73fb5d27c4",
   "Warming up. Moves show here as Omnivarus reads each repo's recent commits, a few repos every hour.": "50c450e217",
@@ -36991,7 +36997,10 @@
   "Builders whose newest repo is gaining stars much faster than their older tracked repos usually do. It spots a fast start, not who is biggest.": "9eb5ca9527",
   "Builders with 1,000+ GitHub followers starting a new repo or making their first commits to an existing one. Bots and AI co-author tags are left out.": "ba25618a46",
   "Each Builders tab has its own intro and page title": "a2fc5a4946",
-  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d"
+  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d",
+  "{rate} stars/day vs {usual} usual": "3ab7b5bbef",
+  "Rising shows both speeds in full on phones": "812aa43fbb",
+  "On a phone, each Rising row cut its line off before the usual speed, and big numbers had no thousands separator (×2632.2). The newest repo's name now has its own line, and both speeds sit in full on the line below, written in the page language's number format. Display only: no database, score, label, flag or Call changes.": "cd1a5a7af1"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -37473,8 +37482,6 @@
   "Rising builders": "69dda8696f",
   "No builder's newest repo is outrunning their own history right now.": "a0f8ece724",
   "Newest: {name}": "734bbe4fc8",
-  "stars/day vs": "63599f7b45",
-  "usual": "bf9ebd700b",
   "Builder moves": "83a791d6c2",
   "A builder with 1,000+ followers starting a repo under 30 days old, or making their first commits to an existing one. Moves count toward that repo's Early Signal.": "73fb5d27c4",
   "Warming up. Moves show here as Omnivarus reads each repo's recent commits, a few repos every hour.": "50c450e217",
@@ -41113,7 +41120,10 @@
   "Builders whose newest repo is gaining stars much faster than their older tracked repos usually do. It spots a fast start, not who is biggest.": "9eb5ca9527",
   "Builders with 1,000+ GitHub followers starting a new repo or making their first commits to an existing one. Bots and AI co-author tags are left out.": "ba25618a46",
   "Each Builders tab has its own intro and page title": "a2fc5a4946",
-  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d"
+  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d",
+  "{rate} stars/day vs {usual} usual": "3ab7b5bbef",
+  "Rising shows both speeds in full on phones": "812aa43fbb",
+  "On a phone, each Rising row cut its line off before the usual speed, and big numbers had no thousands separator (×2632.2). The newest repo's name now has its own line, and both speeds sit in full on the line below, written in the page language's number format. Display only: no database, score, label, flag or Call changes.": "cd1a5a7af1"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -41595,8 +41605,6 @@
   "Rising builders": "69dda8696f",
   "No builder's newest repo is outrunning their own history right now.": "a0f8ece724",
   "Newest: {name}": "734bbe4fc8",
-  "stars/day vs": "63599f7b45",
-  "usual": "bf9ebd700b",
   "Builder moves": "83a791d6c2",
   "A builder with 1,000+ followers starting a repo under 30 days old, or making their first commits to an existing one. Moves count toward that repo's Early Signal.": "73fb5d27c4",
   "Warming up. Moves show here as Omnivarus reads each repo's recent commits, a few repos every hour.": "50c450e217",
@@ -45233,6 +45241,9 @@
   "Builders whose newest repo is gaining stars much faster than their older tracked repos usually do. It spots a fast start, not who is biggest.": "9eb5ca9527",
   "Builders with 1,000+ GitHub followers starting a new repo or making their first commits to an existing one. Bots and AI co-author tags are left out.": "ba25618a46",
   "Each Builders tab has its own intro and page title": "a2fc5a4946",
-  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d"
+  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "937c23fb9d",
+  "{rate} stars/day vs {usual} usual": "3ab7b5bbef",
+  "Rising shows both speeds in full on phones": "812aa43fbb",
+  "On a phone, each Rising row cut its line off before the usual speed, and big numbers had no thousands separator (×2632.2). The newest repo's name now has its own line, and both speeds sit in full on the line below, written in the page language's number format. Display only: no database, score, label, flag or Call changes.": "cd1a5a7af1"
  }
 }

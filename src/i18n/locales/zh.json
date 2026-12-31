@@ -2759,8 +2759,6 @@
   "A builder is rising when their newest repo gains stars at least {risingRatio}× faster than the middle of their older tracked repos.": "当它们最新的Repo至少比老的履带重置器中间的{risingRatio}×更快获得恒星时,一个建造者正在上升.",
   "No builder's newest repo is outrunning their own history right now.": "目前还没有开发者的最新仓库超越其以往表现。",
   "Newest: {name}": "最新：{name}",
-  "stars/day vs": "星标/天 对比",
-  "usual": "平时",
   "A builder with 1,000+ followers starting a repo under 30 days old, or making their first commits to an existing one. Moves count toward that repo's Early Signal.": "拥有 1,000+ 关注者的开发者新建了不足 30 天的仓库，或首次向现有仓库提交代码。这些动态会计入该仓库的 Early Signal。",
   "Warming up. Moves show here as Omnivarus reads each repo's recent commits, a few repos every hour.": "预热中。Omnivarus 每小时读取若干仓库的近期提交，动态会显示在这里。",
   "seen": "已记录",
@@ -4278,5 +4276,8 @@
   "Builders whose newest repo is gaining stars much faster than their older tracked repos usually do. It spots a fast start, not who is biggest.": "最新仓库获得星标的速度远快于其较早被追踪仓库通常速度的开发者。它发现的是快速起步，而不是谁规模最大。",
   "Builders with 1,000+ GitHub followers starting a new repo or making their first commits to an existing one. Bots and AI co-author tags are left out.": "拥有 1,000+ GitHub 关注者的开发者新建仓库，或首次向已有仓库提交 commit。机器人和 AI 共同作者标记不计入。",
   "Each Builders tab has its own intro and page title": "开发者页面的每个标签都有自己的简介和页面标题",
-  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "“排名”“上升”“开发者动态”“关注者趋势”每个标签现在都以一行说明开头，讲清这个标签显示什么，并各有自己的页面标题和链接预览，因此分享的标签链接不再看起来像排名页面。仅限显示：数据库、分数、标签、标记和 Call 均无变化。"
+  "Ranked, Rising, Builder moves and Followers trending each open with a line saying what that tab shows, and each has its own page title and link preview, so a shared link to a tab no longer reads like the Ranked page. Display only: no database, score, label, flag or Call changes.": "“排名”“上升”“开发者动态”“关注者趋势”每个标签现在都以一行说明开头，讲清这个标签显示什么，并各有自己的页面标题和链接预览，因此分享的标签链接不再看起来像排名页面。仅限显示：数据库、分数、标签、标记和 Call 均无变化。",
+  "{rate} stars/day vs {usual} usual": "每天 {rate} 星，平时 {usual}",
+  "Rising shows both speeds in full on phones": "上升榜在手机上完整显示两个速度",
+  "On a phone, each Rising row cut its line off before the usual speed, and big numbers had no thousands separator (×2632.2). The newest repo's name now has its own line, and both speeds sit in full on the line below, written in the page language's number format. Display only: no database, score, label, flag or Call changes.": "在手机上，上升榜的每一行都会在平时速度之前被截断，大数字也没有千位分隔符（×2632.2）。现在最新仓库名单独一行，两个速度完整显示在下一行，并使用页面语言的数字格式。仅显示变化：数据库、评分、标签、标记和 Calls 均不变。"
 }

@@ -5,6 +5,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
+    date: "2026-12-31",
+    title: msg("Rising shows both speeds in full on phones"),
+    body: msg(
+      "On a phone, each Rising row cut its line off before the usual speed, and big numbers had no thousands separator (×2632.2). The newest repo's name now has its own line, and both speeds sit in full on the line below, written in the page language's number format. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
     date: "2026-12-30",
     title: msg("Each Builders tab has its own intro and page title"),
     body: msg(
