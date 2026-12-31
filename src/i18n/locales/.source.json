@@ -4124,7 +4124,11 @@
   "Sticky bars and jump links no longer hide under the header": "9b0fe31ae0",
   "On narrow phones the status strip wraps and the header grows, so the sticky tab bars slid under it and jump links landed behind it. The header now reports its real height, so tab bars, side menus and anchors on Called it, Sectors, Screener, Movers, Builders and the home page sit just below it on every screen size. Tab-strip arrows and fades now follow the reading direction in Arabic, and bottom-bar labels such as Watchlist fit on 320px phones. Display only: no database, score, label, flag or Call changes.": "133916d57c",
   "Selected tabs are underlined, and sign-out and delete buttons are neutral": "3c341b5f35",
-  "Selected tabs, toggles and filter chips now show green text with a green underline instead of a solid green block, so solid green marks only the main action on a screen. Sign out, Delete and invalid form fields now use a neutral outline instead of magenta, which stays for Breakouts and Q-Day. The Sign out and Remove labels were also mistranslated in some languages (Japanese and Korean said sign up, Russian said subscribe). Display only: no database, score, label, flag or Call changes.": "726395cb4b"
+  "Selected tabs, toggles and filter chips now show green text with a green underline instead of a solid green block, so solid green marks only the main action on a screen. Sign out, Delete and invalid form fields now use a neutral outline instead of magenta, which stays for Breakouts and Q-Day. The Sign out and Remove labels were also mistranslated in some languages (Japanese and Korean said sign up, Russian said subscribe). Display only: no database, score, label, flag or Call changes.": "726395cb4b",
+  "Supply chain": "fb85566784",
+  "Build integrity": "559ad158d8",
+  "Jump links on the Trust & security tab": "63410b1ffd",
+  "The Trust & security tab of a dossier now opens with a row of links, one for each check every repo gets. On a phone the tab runs to 6,000px or more, so one tap takes you straight to the check you came for. Every panel stays open as before. Display only: no database, score, label, flag or Call changes.": "aa34222649"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -8271,7 +8275,11 @@
   "Sticky bars and jump links no longer hide under the header": "9b0fe31ae0",
   "On narrow phones the status strip wraps and the header grows, so the sticky tab bars slid under it and jump links landed behind it. The header now reports its real height, so tab bars, side menus and anchors on Called it, Sectors, Screener, Movers, Builders and the home page sit just below it on every screen size. Tab-strip arrows and fades now follow the reading direction in Arabic, and bottom-bar labels such as Watchlist fit on 320px phones. Display only: no database, score, label, flag or Call changes.": "133916d57c",
   "Selected tabs are underlined, and sign-out and delete buttons are neutral": "3c341b5f35",
-  "Selected tabs, toggles and filter chips now show green text with a green underline instead of a solid green block, so solid green marks only the main action on a screen. Sign out, Delete and invalid form fields now use a neutral outline instead of magenta, which stays for Breakouts and Q-Day. The Sign out and Remove labels were also mistranslated in some languages (Japanese and Korean said sign up, Russian said subscribe). Display only: no database, score, label, flag or Call changes.": "726395cb4b"
+  "Selected tabs, toggles and filter chips now show green text with a green underline instead of a solid green block, so solid green marks only the main action on a screen. Sign out, Delete and invalid form fields now use a neutral outline instead of magenta, which stays for Breakouts and Q-Day. The Sign out and Remove labels were also mistranslated in some languages (Japanese and Korean said sign up, Russian said subscribe). Display only: no database, score, label, flag or Call changes.": "726395cb4b",
+  "Supply chain": "fb85566784",
+  "Build integrity": "559ad158d8",
+  "Jump links on the Trust & security tab": "63410b1ffd",
+  "The Trust & security tab of a dossier now opens with a row of links, one for each check every repo gets. On a phone the tab runs to 6,000px or more, so one tap takes you straight to the check you came for. Every panel stays open as before. Display only: no database, score, label, flag or Call changes.": "aa34222649"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -12418,7 +12426,11 @@
   "Sticky bars and jump links no longer hide under the header": "9b0fe31ae0",
   "On narrow phones the status strip wraps and the header grows, so the sticky tab bars slid under it and jump links landed behind it. The header now reports its real height, so tab bars, side menus and anchors on Called it, Sectors, Screener, Movers, Builders and the home page sit just below it on every screen size. Tab-strip arrows and fades now follow the reading direction in Arabic, and bottom-bar labels such as Watchlist fit on 320px phones. Display only: no database, score, label, flag or Call changes.": "133916d57c",
   "Selected tabs are underlined, and sign-out and delete buttons are neutral": "3c341b5f35",
-  "Selected tabs, toggles and filter chips now show green text with a green underline instead of a solid green block, so solid green marks only the main action on a screen. Sign out, Delete and invalid form fields now use a neutral outline instead of magenta, which stays for Breakouts and Q-Day. The Sign out and Remove labels were also mistranslated in some languages (Japanese and Korean said sign up, Russian said subscribe). Display only: no database, score, label, flag or Call changes.": "726395cb4b"
+  "Selected tabs, toggles and filter chips now show green text with a green underline instead of a solid green block, so solid green marks only the main action on a screen. Sign out, Delete and invalid form fields now use a neutral outline instead of magenta, which stays for Breakouts and Q-Day. The Sign out and Remove labels were also mistranslated in some languages (Japanese and Korean said sign up, Russian said subscribe). Display only: no database, score, label, flag or Call changes.": "726395cb4b",
+  "Supply chain": "fb85566784",
+  "Build integrity": "559ad158d8",
+  "Jump links on the Trust & security tab": "63410b1ffd",
+  "The Trust & security tab of a dossier now opens with a row of links, one for each check every repo gets. On a phone the tab runs to 6,000px or more, so one tap takes you straight to the check you came for. Every panel stays open as before. Display only: no database, score, label, flag or Call changes.": "aa34222649"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -16565,7 +16577,11 @@
   "Sticky bars and jump links no longer hide under the header": "9b0fe31ae0",
   "On narrow phones the status strip wraps and the header grows, so the sticky tab bars slid under it and jump links landed behind it. The header now reports its real height, so tab bars, side menus and anchors on Called it, Sectors, Screener, Movers, Builders and the home page sit just below it on every screen size. Tab-strip arrows and fades now follow the reading direction in Arabic, and bottom-bar labels such as Watchlist fit on 320px phones. Display only: no database, score, label, flag or Call changes.": "133916d57c",
   "Selected tabs are underlined, and sign-out and delete buttons are neutral": "3c341b5f35",
-  "Selected tabs, toggles and filter chips now show green text with a green underline instead of a solid green block, so solid green marks only the main action on a screen. Sign out, Delete and invalid form fields now use a neutral outline instead of magenta, which stays for Breakouts and Q-Day. The Sign out and Remove labels were also mistranslated in some languages (Japanese and Korean said sign up, Russian said subscribe). Display only: no database, score, label, flag or Call changes.": "726395cb4b"
+  "Selected tabs, toggles and filter chips now show green text with a green underline instead of a solid green block, so solid green marks only the main action on a screen. Sign out, Delete and invalid form fields now use a neutral outline instead of magenta, which stays for Breakouts and Q-Day. The Sign out and Remove labels were also mistranslated in some languages (Japanese and Korean said sign up, Russian said subscribe). Display only: no database, score, label, flag or Call changes.": "726395cb4b",
+  "Supply chain": "fb85566784",
+  "Build integrity": "559ad158d8",
+  "Jump links on the Trust & security tab": "63410b1ffd",
+  "The Trust & security tab of a dossier now opens with a row of links, one for each check every repo gets. On a phone the tab runs to 6,000px or more, so one tap takes you straight to the check you came for. Every panel stays open as before. Display only: no database, score, label, flag or Call changes.": "aa34222649"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -20712,7 +20728,11 @@
   "Sticky bars and jump links no longer hide under the header": "9b0fe31ae0",
   "On narrow phones the status strip wraps and the header grows, so the sticky tab bars slid under it and jump links landed behind it. The header now reports its real height, so tab bars, side menus and anchors on Called it, Sectors, Screener, Movers, Builders and the home page sit just below it on every screen size. Tab-strip arrows and fades now follow the reading direction in Arabic, and bottom-bar labels such as Watchlist fit on 320px phones. Display only: no database, score, label, flag or Call changes.": "133916d57c",
   "Selected tabs are underlined, and sign-out and delete buttons are neutral": "3c341b5f35",
-  "Selected tabs, toggles and filter chips now show green text with a green underline instead of a solid green block, so solid green marks only the main action on a screen. Sign out, Delete and invalid form fields now use a neutral outline instead of magenta, which stays for Breakouts and Q-Day. The Sign out and Remove labels were also mistranslated in some languages (Japanese and Korean said sign up, Russian said subscribe). Display only: no database, score, label, flag or Call changes.": "726395cb4b"
+  "Selected tabs, toggles and filter chips now show green text with a green underline instead of a solid green block, so solid green marks only the main action on a screen. Sign out, Delete and invalid form fields now use a neutral outline instead of magenta, which stays for Breakouts and Q-Day. The Sign out and Remove labels were also mistranslated in some languages (Japanese and Korean said sign up, Russian said subscribe). Display only: no database, score, label, flag or Call changes.": "726395cb4b",
+  "Supply chain": "fb85566784",
+  "Build integrity": "559ad158d8",
+  "Jump links on the Trust & security tab": "63410b1ffd",
+  "The Trust & security tab of a dossier now opens with a row of links, one for each check every repo gets. On a phone the tab runs to 6,000px or more, so one tap takes you straight to the check you came for. Every panel stays open as before. Display only: no database, score, label, flag or Call changes.": "aa34222649"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -24862,7 +24882,11 @@
   "Sticky bars and jump links no longer hide under the header": "9b0fe31ae0",
   "On narrow phones the status strip wraps and the header grows, so the sticky tab bars slid under it and jump links landed behind it. The header now reports its real height, so tab bars, side menus and anchors on Called it, Sectors, Screener, Movers, Builders and the home page sit just below it on every screen size. Tab-strip arrows and fades now follow the reading direction in Arabic, and bottom-bar labels such as Watchlist fit on 320px phones. Display only: no database, score, label, flag or Call changes.": "133916d57c",
   "Selected tabs are underlined, and sign-out and delete buttons are neutral": "3c341b5f35",
-  "Selected tabs, toggles and filter chips now show green text with a green underline instead of a solid green block, so solid green marks only the main action on a screen. Sign out, Delete and invalid form fields now use a neutral outline instead of magenta, which stays for Breakouts and Q-Day. The Sign out and Remove labels were also mistranslated in some languages (Japanese and Korean said sign up, Russian said subscribe). Display only: no database, score, label, flag or Call changes.": "726395cb4b"
+  "Selected tabs, toggles and filter chips now show green text with a green underline instead of a solid green block, so solid green marks only the main action on a screen. Sign out, Delete and invalid form fields now use a neutral outline instead of magenta, which stays for Breakouts and Q-Day. The Sign out and Remove labels were also mistranslated in some languages (Japanese and Korean said sign up, Russian said subscribe). Display only: no database, score, label, flag or Call changes.": "726395cb4b",
+  "Supply chain": "fb85566784",
+  "Build integrity": "559ad158d8",
+  "Jump links on the Trust & security tab": "63410b1ffd",
+  "The Trust & security tab of a dossier now opens with a row of links, one for each check every repo gets. On a phone the tab runs to 6,000px or more, so one tap takes you straight to the check you came for. Every panel stays open as before. Display only: no database, score, label, flag or Call changes.": "aa34222649"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -28989,7 +29013,11 @@
   "Sticky bars and jump links no longer hide under the header": "9b0fe31ae0",
   "On narrow phones the status strip wraps and the header grows, so the sticky tab bars slid under it and jump links landed behind it. The header now reports its real height, so tab bars, side menus and anchors on Called it, Sectors, Screener, Movers, Builders and the home page sit just below it on every screen size. Tab-strip arrows and fades now follow the reading direction in Arabic, and bottom-bar labels such as Watchlist fit on 320px phones. Display only: no database, score, label, flag or Call changes.": "133916d57c",
   "Selected tabs are underlined, and sign-out and delete buttons are neutral": "3c341b5f35",
-  "Selected tabs, toggles and filter chips now show green text with a green underline instead of a solid green block, so solid green marks only the main action on a screen. Sign out, Delete and invalid form fields now use a neutral outline instead of magenta, which stays for Breakouts and Q-Day. The Sign out and Remove labels were also mistranslated in some languages (Japanese and Korean said sign up, Russian said subscribe). Display only: no database, score, label, flag or Call changes.": "726395cb4b"
+  "Selected tabs, toggles and filter chips now show green text with a green underline instead of a solid green block, so solid green marks only the main action on a screen. Sign out, Delete and invalid form fields now use a neutral outline instead of magenta, which stays for Breakouts and Q-Day. The Sign out and Remove labels were also mistranslated in some languages (Japanese and Korean said sign up, Russian said subscribe). Display only: no database, score, label, flag or Call changes.": "726395cb4b",
+  "Supply chain": "fb85566784",
+  "Build integrity": "559ad158d8",
+  "Jump links on the Trust & security tab": "63410b1ffd",
+  "The Trust & security tab of a dossier now opens with a row of links, one for each check every repo gets. On a phone the tab runs to 6,000px or more, so one tap takes you straight to the check you came for. Every panel stays open as before. Display only: no database, score, label, flag or Call changes.": "aa34222649"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -33116,7 +33144,11 @@
   "Sticky bars and jump links no longer hide under the header": "9b0fe31ae0",
   "On narrow phones the status strip wraps and the header grows, so the sticky tab bars slid under it and jump links landed behind it. The header now reports its real height, so tab bars, side menus and anchors on Called it, Sectors, Screener, Movers, Builders and the home page sit just below it on every screen size. Tab-strip arrows and fades now follow the reading direction in Arabic, and bottom-bar labels such as Watchlist fit on 320px phones. Display only: no database, score, label, flag or Call changes.": "133916d57c",
   "Selected tabs are underlined, and sign-out and delete buttons are neutral": "3c341b5f35",
-  "Selected tabs, toggles and filter chips now show green text with a green underline instead of a solid green block, so solid green marks only the main action on a screen. Sign out, Delete and invalid form fields now use a neutral outline instead of magenta, which stays for Breakouts and Q-Day. The Sign out and Remove labels were also mistranslated in some languages (Japanese and Korean said sign up, Russian said subscribe). Display only: no database, score, label, flag or Call changes.": "726395cb4b"
+  "Selected tabs, toggles and filter chips now show green text with a green underline instead of a solid green block, so solid green marks only the main action on a screen. Sign out, Delete and invalid form fields now use a neutral outline instead of magenta, which stays for Breakouts and Q-Day. The Sign out and Remove labels were also mistranslated in some languages (Japanese and Korean said sign up, Russian said subscribe). Display only: no database, score, label, flag or Call changes.": "726395cb4b",
+  "Supply chain": "fb85566784",
+  "Build integrity": "559ad158d8",
+  "Jump links on the Trust & security tab": "63410b1ffd",
+  "The Trust & security tab of a dossier now opens with a row of links, one for each check every repo gets. On a phone the tab runs to 6,000px or more, so one tap takes you straight to the check you came for. Every panel stays open as before. Display only: no database, score, label, flag or Call changes.": "aa34222649"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -37243,7 +37275,11 @@
   "Sticky bars and jump links no longer hide under the header": "9b0fe31ae0",
   "On narrow phones the status strip wraps and the header grows, so the sticky tab bars slid under it and jump links landed behind it. The header now reports its real height, so tab bars, side menus and anchors on Called it, Sectors, Screener, Movers, Builders and the home page sit just below it on every screen size. Tab-strip arrows and fades now follow the reading direction in Arabic, and bottom-bar labels such as Watchlist fit on 320px phones. Display only: no database, score, label, flag or Call changes.": "133916d57c",
   "Selected tabs are underlined, and sign-out and delete buttons are neutral": "3c341b5f35",
-  "Selected tabs, toggles and filter chips now show green text with a green underline instead of a solid green block, so solid green marks only the main action on a screen. Sign out, Delete and invalid form fields now use a neutral outline instead of magenta, which stays for Breakouts and Q-Day. The Sign out and Remove labels were also mistranslated in some languages (Japanese and Korean said sign up, Russian said subscribe). Display only: no database, score, label, flag or Call changes.": "726395cb4b"
+  "Selected tabs, toggles and filter chips now show green text with a green underline instead of a solid green block, so solid green marks only the main action on a screen. Sign out, Delete and invalid form fields now use a neutral outline instead of magenta, which stays for Breakouts and Q-Day. The Sign out and Remove labels were also mistranslated in some languages (Japanese and Korean said sign up, Russian said subscribe). Display only: no database, score, label, flag or Call changes.": "726395cb4b",
+  "Supply chain": "fb85566784",
+  "Build integrity": "559ad158d8",
+  "Jump links on the Trust & security tab": "63410b1ffd",
+  "The Trust & security tab of a dossier now opens with a row of links, one for each check every repo gets. On a phone the tab runs to 6,000px or more, so one tap takes you straight to the check you came for. Every panel stays open as before. Display only: no database, score, label, flag or Call changes.": "aa34222649"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -41393,7 +41429,11 @@
   "Sticky bars and jump links no longer hide under the header": "9b0fe31ae0",
   "On narrow phones the status strip wraps and the header grows, so the sticky tab bars slid under it and jump links landed behind it. The header now reports its real height, so tab bars, side menus and anchors on Called it, Sectors, Screener, Movers, Builders and the home page sit just below it on every screen size. Tab-strip arrows and fades now follow the reading direction in Arabic, and bottom-bar labels such as Watchlist fit on 320px phones. Display only: no database, score, label, flag or Call changes.": "133916d57c",
   "Selected tabs are underlined, and sign-out and delete buttons are neutral": "3c341b5f35",
-  "Selected tabs, toggles and filter chips now show green text with a green underline instead of a solid green block, so solid green marks only the main action on a screen. Sign out, Delete and invalid form fields now use a neutral outline instead of magenta, which stays for Breakouts and Q-Day. The Sign out and Remove labels were also mistranslated in some languages (Japanese and Korean said sign up, Russian said subscribe). Display only: no database, score, label, flag or Call changes.": "726395cb4b"
+  "Selected tabs, toggles and filter chips now show green text with a green underline instead of a solid green block, so solid green marks only the main action on a screen. Sign out, Delete and invalid form fields now use a neutral outline instead of magenta, which stays for Breakouts and Q-Day. The Sign out and Remove labels were also mistranslated in some languages (Japanese and Korean said sign up, Russian said subscribe). Display only: no database, score, label, flag or Call changes.": "726395cb4b",
+  "Supply chain": "fb85566784",
+  "Build integrity": "559ad158d8",
+  "Jump links on the Trust & security tab": "63410b1ffd",
+  "The Trust & security tab of a dossier now opens with a row of links, one for each check every repo gets. On a phone the tab runs to 6,000px or more, so one tap takes you straight to the check you came for. Every panel stays open as before. Display only: no database, score, label, flag or Call changes.": "aa34222649"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -45541,6 +45581,10 @@
   "Sticky bars and jump links no longer hide under the header": "9b0fe31ae0",
   "On narrow phones the status strip wraps and the header grows, so the sticky tab bars slid under it and jump links landed behind it. The header now reports its real height, so tab bars, side menus and anchors on Called it, Sectors, Screener, Movers, Builders and the home page sit just below it on every screen size. Tab-strip arrows and fades now follow the reading direction in Arabic, and bottom-bar labels such as Watchlist fit on 320px phones. Display only: no database, score, label, flag or Call changes.": "133916d57c",
   "Selected tabs are underlined, and sign-out and delete buttons are neutral": "3c341b5f35",
-  "Selected tabs, toggles and filter chips now show green text with a green underline instead of a solid green block, so solid green marks only the main action on a screen. Sign out, Delete and invalid form fields now use a neutral outline instead of magenta, which stays for Breakouts and Q-Day. The Sign out and Remove labels were also mistranslated in some languages (Japanese and Korean said sign up, Russian said subscribe). Display only: no database, score, label, flag or Call changes.": "726395cb4b"
+  "Selected tabs, toggles and filter chips now show green text with a green underline instead of a solid green block, so solid green marks only the main action on a screen. Sign out, Delete and invalid form fields now use a neutral outline instead of magenta, which stays for Breakouts and Q-Day. The Sign out and Remove labels were also mistranslated in some languages (Japanese and Korean said sign up, Russian said subscribe). Display only: no database, score, label, flag or Call changes.": "726395cb4b",
+  "Supply chain": "fb85566784",
+  "Build integrity": "559ad158d8",
+  "Jump links on the Trust & security tab": "63410b1ffd",
+  "The Trust & security tab of a dossier now opens with a row of links, one for each check every repo gets. On a phone the tab runs to 6,000px or more, so one tap takes you straight to the check you came for. Every panel stays open as before. Display only: no database, score, label, flag or Call changes.": "aa34222649"
  }
 }

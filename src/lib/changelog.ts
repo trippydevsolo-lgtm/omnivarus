@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-31",
+    title: msg("Jump links on the Trust & security tab"),
+    body: msg(
+      "The Trust & security tab of a dossier now opens with a row of links, one for each check every repo gets. On a phone the tab runs to 6,000px or more, so one tap takes you straight to the check you came for. Every panel stays open as before. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-31",
     title: msg("Selected tabs are underlined, and sign-out and delete buttons are neutral"),
     body: msg(
       "Selected tabs, toggles and filter chips now show green text with a green underline instead of a solid green block, so solid green marks only the main action on a screen. Sign out, Delete and invalid form fields now use a neutral outline instead of magenta, which stays for Breakouts and Q-Day. The Sign out and Remove labels were also mistranslated in some languages (Japanese and Korean said sign up, Russian said subscribe). Display only: no database, score, label, flag or Call changes.",

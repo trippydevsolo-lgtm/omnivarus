@@ -15,6 +15,7 @@ import { MobileSafetyPanel } from "@/components/mobile-safety";
 import { ContractSafetyPanel, ModelSafetyPanel } from "@/components/model-contract-safety";
 import { StarCheckPanel } from "@/components/star-check";
 import { SupplyChainPanel } from "@/components/supply-chain";
+import { TRUST_JUMP_OFFSET } from "@/components/trust-jumps";
 import type { BasicCheck } from "@/lib/basic-checks";
 import { getAgentSecurity } from "@/lib/agentsec.functions";
 import { getCppSafety } from "@/lib/cppsec.functions";
@@ -99,6 +100,7 @@ function FitBlock({
   return (
     <Panel
       id="built-for-this-repo"
+      className={TRUST_JUMP_OFFSET}
       title={tr("Built for this repo")}
       info="adaptivePanels"
       docs="adaptive-panels"
@@ -215,6 +217,7 @@ function SectorCoverageBlock({
   return (
     <Panel
       id="sector-coverage"
+      className={TRUST_JUMP_OFFSET}
       title={tr("Coverage for this sector")}
       info="sectorCoverage"
       docs="sector-coverage"
@@ -351,11 +354,17 @@ export function PeopleSafetyPanels({
       {panel[id]}
     </div>
   );
+  // Each always-on panel carries the anchor the Trust & security jump links point at.
+  const anchor = (id: string, node: ReactNode) => (
+    <div key={id} id={id} className={cn("min-w-0", TRUST_JUMP_OFFSET)}>
+      {node}
+    </div>
+  );
   const always = [
-    <SupplyChainPanel key="supply" owner={owner} name={name} basic={basic} />,
-    <BuildIntegrityPanel key="build" owner={owner} name={name} />,
-    <SecretsHygienePanel key="secrets" owner={owner} name={name} />,
-    <StarCheckPanel key="stars" owner={owner} name={name} />,
+    anchor("trust-supply", <SupplyChainPanel owner={owner} name={name} basic={basic} />),
+    anchor("trust-build", <BuildIntegrityPanel owner={owner} name={name} />),
+    anchor("trust-secrets", <SecretsHygienePanel owner={owner} name={name} />),
+    anchor("trust-stargazers", <StarCheckPanel owner={owner} name={name} />),
   ];
   const coverage = <SectorCoverageBlock key="coverage" sector={sector} full={full} rows={rows} />;
   const block = <FitBlock key="fit" rows={rows} cryptoLibs={fit?.cryptoLibs ?? 0} full={full} />;
