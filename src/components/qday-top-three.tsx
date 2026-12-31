@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { InfoTip } from "@/components/kit";
 import { PodiumControls } from "@/components/top-three";
 import { PODIUM_TRACK, podiumItemClass, usePodiumSlider } from "@/hooks/use-podium-slider";
 import {
@@ -83,8 +84,13 @@ function QdayCard({ row, rank, now }: { row: QdayTopRow; rank: number; now: numb
         </div>
       </dl>
 
-      <p className="label-mono mt-3 min-h-5 text-warn">
-        {row.curve ? CURVE_WATCH_LABEL[row.curve] : ""}
+      <p className="label-mono mt-3 flex min-h-6 items-center justify-center gap-1 text-warn">
+        {row.curve ? (
+          <>
+            {CURVE_WATCH_LABEL[row.curve]}
+            <InfoTip term="curveWatch" />
+          </>
+        ) : null}
       </p>
       <p className="label-mono mt-1 text-muted-foreground" suppressHydrationWarning>
         {row.scannedAt && now ? tr("Scanned {when}", { when: ago(row.scannedAt, now) }) : ""}

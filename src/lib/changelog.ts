@@ -5,6 +5,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
+    date: "2027-01-01",
+    title: msg("Home page: honest examples and wording"),
+    body: msg(
+      'The home page no longer shows your recently viewed repos (they are still in search, press /). The Early Signal text now says a Call needs a confidence of 60 as well as a score of 70. The example dossier is the loudest repo past its 7-day warm-up instead of a day-old spike, and its "Is it safe?" list now shows the stored security policy and Dependabot checks instead of "Not read yet". The dossier list names the current tabs, the sector tiles fill two full rows on wide screens, "0 days since last push" reads "Pushed today", the hero\'s Calls count is translated, and the Q-Day top 3 explains "256-bit curve: under watch". Display only: no database, score, label, flag or Call changes.',
+    ),
+  },
+  {
     date: "2026-12-31",
     title: msg("Clearer translations on the main pages"),
     body: msg(

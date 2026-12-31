@@ -18,7 +18,7 @@
   "No repo threads yet. Open any dossier and scroll to its discussion to start one.": "还没有仓库讨论。打开任意档案并滚动到讨论区即可开始。",
   "No posts here yet. Pick a sector room and be the first blip.": "这里还没有帖子。选一个领域房间，成为第一个发言的人。",
   "{n} call logged": "已记录 {n} 次 Call",
-  "{n} calls logged": "已记录 {n} 次 Call",
+  "{n} calls logged": "已记录 {n} 次预测",
   "RSS feeds": "RSS 订阅",
   "Movers": "上升项目",
   "Public API": "公开 API",
@@ -139,5 +139,17 @@
   "Post-quantum readiness, the Q-Day scanner, disclosure and the malware guard.": "后量子就绪度、Q-Day 扫描器、漏洞披露和 Malware guard。",
   "The public API, badges, the tamper-proof record and everything else.": "公开 API、徽章、防篡改记录以及其他一切。",
   "Clearer translations on the main pages": "主要页面的翻译更清楚了",
-  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "对首页、菜单、页脚、Docs 目录和所有 Called it 页面中的其他 10 种语言做了人工核对修正。阿拉伯语还有 177 行是英文；所有语言里二进制文件数量后面都多了一个英文 “s”；部分印地语按钮丢了文字（关注只显示名字）；Call 榜单的预热数量等被机器翻译弄乱的句子已重写。仅改文字：不涉及数据库、分数、标签、标记或 Call。"
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "对首页、菜单、页脚、Docs 目录和所有 Called it 页面中的其他 10 种语言做了人工核对修正。阿拉伯语还有 177 行是英文；所有语言里二进制文件数量后面都多了一个英文 “s”；部分印地语按钮丢了文字（关注只显示名字）；Call 榜单的预热数量等被机器翻译弄乱的句子已重写。仅改文字：不涉及数据库、分数、标签、标记或 Call。",
+  "Every tracked repo gets an Early Signal from 0 to 100, with a direction and a confidence. When one reaches {CALL_THRESHOLD} with a confidence of {CALL_MIN_CONFIDENCE} or more, Omnivarus logs a dated call in public, then shows what happened 7 and 30 days later, hits and misses alike.": "每个追踪的项目都会获得一个 0 到 100 的 Early Signal，附带方向和置信度。当分数达到 {CALL_THRESHOLD} 且置信度不低于 {CALL_MIN_CONFIDENCE} 时，Omnivarus 会公开记录带日期的预测，并在 7 天和 30 天后展示结果，命中与落空都会显示。",
+  "1 call logged": "已记录 1 次预测",
+  "Pushed today": "今天有推送",
+  "Pushed yesterday": "昨天有推送",
+  "Overview: should you adopt it? Upkeep, releases, license and warnings, answered first": "概览：值得采用吗？维护、版本发布、许可证和警告，最先回答",
+  "Momentum and 1h / 24h / 7d velocity, measured or marked ≈, with star history on a true time axis": "动量及 1小时 / 24小时 / 7天 增速（实测或标有 ≈），以及真实时间轴上的星标历史",
+  "People & risk: how fast pull requests merge and issues close, and who it depends on": "团队与风险：拉取请求合并和问题关闭的速度，以及项目依赖于谁",
+  "Code: clone and install commands, where the tests live, size, dependencies and agent-ready files": "代码：克隆和安装命令、测试所在位置、规模、依赖项以及面向智能体的文件",
+  "Trust & security: star integrity, anomaly radar, malware guard and supply-chain checks": "信任与安全：星标真实性、异常雷达、恶意软件防护和供应链检查",
+  "Rivals that share its topics, and a discussion for every repo": "共享主题的竞品，以及每个项目的讨论区",
+  "Home page: honest examples and wording": "首页：更诚实的示例和措辞",
+  "The home page no longer shows your recently viewed repos (they are still in search, press /). The Early Signal text now says a Call needs a confidence of 60 as well as a score of 70. The example dossier is the loudest repo past its 7-day warm-up instead of a day-old spike, and its \"Is it safe?\" list now shows the stored security policy and Dependabot checks instead of \"Not read yet\". The dossier list names the current tabs, the sector tiles fill two full rows on wide screens, \"0 days since last push\" reads \"Pushed today\", the hero's Calls count is translated, and the Q-Day top 3 explains \"256-bit curve: under watch\". Display only: no database, score, label, flag or Call changes.": "首页不再显示你最近浏览的项目（它们仍在搜索中，按 / 打开）。Early Signal 说明现在写明，预测除了需要 70 分外，还需要 60 的置信度。示例档案改为已度过 7 天预热期的最活跃项目，而不是刚出现一天的峰值，其“是否安全？”列表现在显示已存储的安全策略和 Dependabot 检查结果，而不是“尚未读取”。档案列表列出了当前的标签页，宽屏上的板块卡片填满两整行，“距上次推送 0 天”改为“今天有推送”，首页的预测数量已翻译，Q-Day 前三名解释了“256 位曲线：观察中”。仅影响显示：数据库、分数、标签、标记和预测均无变化。"
 }

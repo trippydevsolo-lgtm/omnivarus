@@ -68,7 +68,11 @@ export function HeroFeed({
         <span className="text-muted-foreground" aria-hidden="true">
           ›{" "}
         </span>
-        {calls > 0 ? `${calls} ${calls === 1 ? "call" : "calls"} logged` : callsNote}
+        {calls === 1
+          ? tr("1 call logged")
+          : calls > 0
+            ? tr("{n} calls logged", { n: calls })
+            : callsNote}
       </Link>
       <Link
         to="/screener"

@@ -18,7 +18,7 @@
   "No repo threads yet. Open any dossier and scroll to its discussion to start one.": "まだリポジトリのスレッドはありません。どれかの詳細を開き、議論まで進めて開始できます。",
   "No posts here yet. Pick a sector room and be the first blip.": "まだ投稿はありません。セクターのルームを選んで最初の投稿をしてください。",
   "{n} call logged": "{n} 件の Call を記録",
-  "{n} calls logged": "{n} 件の Call を記録",
+  "{n} calls logged": "予測 {n} 件を記録",
   "RSS feeds": "RSSフィード",
   "Movers": "上昇中",
   "Public API": "公開 API",
@@ -141,5 +141,17 @@
   "Post-quantum readiness, the Q-Day scanner, disclosure and the malware guard.": "耐量子への準備、Q-Day スキャナー、脆弱性の開示、Malware guard。",
   "The public API, badges, the tamper-proof record and everything else.": "公開 API、バッジ、改ざん防止の記録、その他すべて。",
   "Clearer translations on the main pages": "主要ページの翻訳をより分かりやすく",
-  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "ホーム、メニュー、フッター、Docs の目次、Called it の全ページで、ほかの10言語を手作業で確認して修正しました。アラビア語では177行が英語のままで、全言語でバイナリファイル数の後ろに英語の「s」が残り、ヒンディー語の一部のボタンは言葉が消えて（フォローに名前だけ）、Call ボードの準備期間の件数のような機械翻訳で崩れた行は書き直しました。文言のみ：データベース、スコア、ラベル、フラグ、Call の変更はありません。"
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "ホーム、メニュー、フッター、Docs の目次、Called it の全ページで、ほかの10言語を手作業で確認して修正しました。アラビア語では177行が英語のままで、全言語でバイナリファイル数の後ろに英語の「s」が残り、ヒンディー語の一部のボタンは言葉が消えて（フォローに名前だけ）、Call ボードの準備期間の件数のような機械翻訳で崩れた行は書き直しました。文言のみ：データベース、スコア、ラベル、フラグ、Call の変更はありません。",
+  "Every tracked repo gets an Early Signal from 0 to 100, with a direction and a confidence. When one reaches {CALL_THRESHOLD} with a confidence of {CALL_MIN_CONFIDENCE} or more, Omnivarus logs a dated call in public, then shows what happened 7 and 30 days later, hits and misses alike.": "追跡対象の全リポジトリには0〜100のEarly Signal、方向性、信頼度が付与されます。スコアが{CALL_THRESHOLD}に達し、信頼度が{CALL_MIN_CONFIDENCE}以上になると、Omnivarusは日付付きの予測を公開で記録し、7日後と30日後の結果を当たりも外れも表示します。",
+  "1 call logged": "予測 1 件を記録",
+  "Pushed today": "今日プッシュあり",
+  "Pushed yesterday": "昨日プッシュあり",
+  "Overview: should you adopt it? Upkeep, releases, license and warnings, answered first": "概要：採用すべきか？保守状況、リリース、ライセンス、警告に最初に答えます",
+  "Momentum and 1h / 24h / 7d velocity, measured or marked ≈, with star history on a true time axis": "モメンタムおよび 1h / 24h / 7d 速度（測定値または ≈ 表記）と、実際の時間軸でのスター推移",
+  "People & risk: how fast pull requests merge and issues close, and who it depends on": "開発者とリスク：プルリクエストのマージや issue のクローズの速さ、誰に依存しているか",
+  "Code: clone and install commands, where the tests live, size, dependencies and agent-ready files": "コード：クローンとインストールのコマンド、テストの場所、規模、依存関係、エージェント向けファイル",
+  "Trust & security: star integrity, anomaly radar, malware guard and supply-chain checks": "信頼性とセキュリティ：スターの健全性、異常レーダー、マルウェアガード、サプライチェーンのチェック",
+  "Rivals that share its topics, and a discussion for every repo": "トピックが共通するライバルと、各リポジトリのディスカッション",
+  "Home page: honest examples and wording": "ホーム：正直な例と言葉づかい",
+  "The home page no longer shows your recently viewed repos (they are still in search, press /). The Early Signal text now says a Call needs a confidence of 60 as well as a score of 70. The example dossier is the loudest repo past its 7-day warm-up instead of a day-old spike, and its \"Is it safe?\" list now shows the stored security policy and Dependabot checks instead of \"Not read yet\". The dossier list names the current tabs, the sector tiles fill two full rows on wide screens, \"0 days since last push\" reads \"Pushed today\", the hero's Calls count is translated, and the Q-Day top 3 explains \"256-bit curve: under watch\". Display only: no database, score, label, flag or Call changes.": "ホームには最近見たリポジトリが表示されなくなりました（検索には残ります。/ キーで開けます）。Early Signal の説明に、予測にはスコア70に加えて信頼度60が必要だと明記しました。例のドシエは、1日だけの急上昇ではなく、7日間のウォームアップを終えた最も勢いのあるリポジトリになり、「安全ですか？」の一覧には「未読」ではなく保存済みのセキュリティポリシーと Dependabot のチェックが表示されます。ドシエの一覧は現在のタブ名を挙げ、セクタータイルは広い画面で2列をきれいに埋め、「最終プッシュから0日」は「今日プッシュあり」になり、ヒーローの予測件数は翻訳され、Q-Day トップ3は「256ビット曲線：監視中」を説明します。表示のみの変更です：データベース、スコア、ラベル、フラグ、予測は変わりません。"
 }
