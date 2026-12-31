@@ -316,7 +316,7 @@ function Screener() {
         className={cn(
           "label-mono border px-2.5 py-1.5 transition-colors",
           search.sector === s
-            ? "border-signal bg-signal text-primary-foreground"
+            ? "is-on border-signal"
             : "border-border text-foreground/80 hover:border-signal hover:text-signal",
         )}
       >
@@ -453,7 +453,7 @@ function Screener() {
                           className={cn(
                             "label-mono min-h-10 border px-2.5 py-1.5 transition-colors",
                             search.sort === key
-                              ? "border-signal bg-signal text-primary-foreground"
+                              ? "is-on border-signal"
                               : off
                                 ? "cursor-not-allowed border-border/60 text-muted-foreground"
                                 : "border-border text-foreground/80 hover:border-signal hover:text-signal",
@@ -485,7 +485,7 @@ function Screener() {
                           className={cn(
                             "label-mono min-h-10 border px-2.5 py-1.5 transition-colors",
                             search.sort === key
-                              ? "border-signal bg-signal text-primary-foreground"
+                              ? "is-on border-signal"
                               : off
                                 ? "cursor-not-allowed border-border/60 text-muted-foreground"
                                 : "border-border text-foreground/80 hover:border-signal hover:text-signal",

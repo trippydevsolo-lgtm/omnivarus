@@ -31,5 +31,7 @@
   "Is this investment or financial advice?": "هل هذا نصيحة استثمارية أو مالية؟",
   "No. Omnivarus rates public code projects, not tokens or companies. <0>Read the disclaimer</0>.": "لا. يقيّم Omnivarus مشاريع شيفرة عامة، لا رموزًا ولا شركات. <0>اقرأ إخلاء المسؤولية</0>.",
   "Code": "الشيفرة",
-  "Rivals": "المنافسون"
+  "Rivals": "المنافسون",
+  "Sign out": "تسجيل الخروج",
+  "Remove": "إزالة"
 }

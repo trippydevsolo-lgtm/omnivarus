@@ -167,9 +167,7 @@ export function StarChart({
                 }
                 className={cn(
                   "label-mono min-h-9 px-3 py-1.5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal",
-                  range === r.key
-                    ? "bg-signal text-primary-foreground"
-                    : "text-foreground/80 hover:text-signal",
+                  range === r.key ? "is-on" : "text-foreground/80 hover:text-signal",
                   notYet && range !== r.key && "text-muted-foreground",
                 )}
               >

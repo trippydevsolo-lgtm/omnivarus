@@ -113,7 +113,7 @@ function Groups() {
   const tab = (active: boolean) =>
     cn(
       "label-mono inline-flex min-h-11 items-center px-3 md:min-h-9",
-      active ? "bg-signal text-primary-foreground" : "text-muted-foreground hover:text-signal",
+      active ? "is-on" : "text-muted-foreground hover:text-signal",
     );
 
   return (

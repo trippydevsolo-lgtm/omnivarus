@@ -39,7 +39,7 @@ function Toggle<T extends string | boolean>({
           type="button"
           aria-pressed={value === v}
           onClick={() => onChange(v)}
-          className={`label-mono min-h-10 px-3 py-1.5 ${value === v ? "bg-signal text-primary-foreground" : "text-foreground/80 hover:text-signal"}`}
+          className={`label-mono min-h-10 px-3 py-1.5 ${value === v ? "is-on" : "text-foreground/80 hover:text-signal"}`}
         >
           {tr(text)}
         </button>

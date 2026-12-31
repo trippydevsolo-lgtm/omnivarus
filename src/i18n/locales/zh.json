@@ -1292,7 +1292,7 @@
   "Reason for {title}": "{title} 原因",
   "Reason (optional, logged)": "理由(可选、登录)",
   "Remove \"{title}\" for good?": "永远删除“ {title} ” ?",
-  "Remove": "删除",
+  "Remove": "移除",
   "Your device looks offline. Omnivarus will load again once you're back online.": "你的设备似乎处于离线状态。重新联网后 Omnivarus 会自动加载。",
   "Usually this is a brief hiccup reaching GitHub or our database. Your watchlist and settings are safe.": "通常这只是连接 GitHub 或我们数据库时的短暂异常。你的 Watchlist 和设置安然无恙。",
   "Trying again": "正在重试",
@@ -3197,7 +3197,7 @@
   "Your email address is never shown to other visitors, and never used as your name on posts.": "您的电子邮件地址从未显示给其他访客, 也从未在帖子上作为您的姓名 。",
   "Posts show the name and picture from your sign-in provider. You can post 5 times a minute and 30 times a day.": "帖子显示您登录提供者的姓名和图片。 您可以每天张贴5次, 共30次 。",
   "<0>Privacy policy</0>": "<0>隐私政策</0>",
-  "Sign out": "签了字",
+  "Sign out": "退出登录",
   "Download a copy of everything we store for your account: sign-in details, watchlist, followed builders, votes, posts, suggestions and reports, as one JSON file.": "下载我们为您帐号储存的所有文件:登录细节、监视列表、跟随建设者、选票、帖子、建议和报告,作为JSON文件。",
   "Preparing your file": "准备您的文件",
   "Download my data": "下载我的数据",
@@ -4304,5 +4304,7 @@
   "Security checks moved to Trust & security": "安全检查移至「信任与安全」",
   "A dossier's security checks (Coverage for this sector, Built for this repo and every safety panel, from Supply chain to Identity and passkeys) were on People & risk, mixed in with who builds the repo. They now sit on the Trust tab, renamed Trust & security, after the star checks. People & risk keeps the author, maintainer concentration, license, upkeep and Q-Day readiness. Old links to a safety panel open it on its new tab. Display only: no database, score, label, flag or Call changes.": "档案的安全检查（本赛道覆盖范围、为此仓库匹配的检查，以及从供应链到身份与通行密钥的每个安全面板）原本在「团队与风险」中，与仓库构建者信息混在一起。现在它们位于星标检查之后的「信任度」标签页，该标签页已更名为「信任与安全」。「团队与风险」保留作者、维护者集中度、许可证、维护情况和 Q-Day 就绪度。指向安全面板的旧链接会在新标签页中打开它。仅显示变更：数据库、评分、标签、标记和 Call 均未改变。",
   "Sticky bars and jump links no longer hide under the header": "固定栏和跳转链接不再被页头遮住",
-  "On narrow phones the status strip wraps and the header grows, so the sticky tab bars slid under it and jump links landed behind it. The header now reports its real height, so tab bars, side menus and anchors on Called it, Sectors, Screener, Movers, Builders and the home page sit just below it on every screen size. Tab-strip arrows and fades now follow the reading direction in Arabic, and bottom-bar labels such as Watchlist fit on 320px phones. Display only: no database, score, label, flag or Call changes.": "在窄屏手机上，状态条会折成两行，页头随之变高，于是固定的标签栏会滑到页头下面，跳转链接也会停在页头后面。现在页头会报告自己的真实高度，Called it、部门、Screener、上升项目、Builders 和首页上的标签栏、侧边菜单和锚点在任何屏幕尺寸下都紧贴在页头下方。标签条的箭头和渐隐效果在阿拉伯语中会跟随阅读方向，底部栏的 Watchlist 等标签在 320px 宽的手机上也能完整显示。仅涉及显示：数据库、评分、标签、标记和 Call 均无变化。"
+  "On narrow phones the status strip wraps and the header grows, so the sticky tab bars slid under it and jump links landed behind it. The header now reports its real height, so tab bars, side menus and anchors on Called it, Sectors, Screener, Movers, Builders and the home page sit just below it on every screen size. Tab-strip arrows and fades now follow the reading direction in Arabic, and bottom-bar labels such as Watchlist fit on 320px phones. Display only: no database, score, label, flag or Call changes.": "在窄屏手机上，状态条会折成两行，页头随之变高，于是固定的标签栏会滑到页头下面，跳转链接也会停在页头后面。现在页头会报告自己的真实高度，Called it、部门、Screener、上升项目、Builders 和首页上的标签栏、侧边菜单和锚点在任何屏幕尺寸下都紧贴在页头下方。标签条的箭头和渐隐效果在阿拉伯语中会跟随阅读方向，底部栏的 Watchlist 等标签在 320px 宽的手机上也能完整显示。仅涉及显示：数据库、评分、标签、标记和 Call 均无变化。",
+  "Selected tabs are underlined, and sign-out and delete buttons are neutral": "选中的标签页改为下划线，退出登录和删除按钮改为中性色",
+  "Selected tabs, toggles and filter chips now show green text with a green underline instead of a solid green block, so solid green marks only the main action on a screen. Sign out, Delete and invalid form fields now use a neutral outline instead of magenta, which stays for Breakouts and Q-Day. The Sign out and Remove labels were also mistranslated in some languages (Japanese and Korean said sign up, Russian said subscribe). Display only: no database, score, label, flag or Call changes.": "选中的标签页、切换按钮和筛选标签现在显示为绿色文字加绿色下划线，而不是实心绿色块，这样实心绿色只用于每个屏幕上的主要操作。退出登录、删除和无效的表单字段现在使用中性边框，不再使用洋红色，洋红色只用于 Breakout 和 Q-Day。部分语言中“退出登录”和“移除”标签的翻译也有误（日语和韩语写成了注册，俄语写成了订阅）。仅涉及显示：数据库、评分、标签、标记和 Calls 均无变化。"
 }

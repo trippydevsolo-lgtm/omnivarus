@@ -452,9 +452,7 @@ function OverlayChart({ items }: { items: Derived[] }) {
               onClick={() => setRange(r)}
               className={cn(
                 "label-mono min-h-9 px-3",
-                range === r
-                  ? "bg-signal text-primary-foreground"
-                  : "text-foreground/80 hover:text-signal",
+                range === r ? "is-on" : "text-foreground/80 hover:text-signal",
               )}
             >
               {r}D

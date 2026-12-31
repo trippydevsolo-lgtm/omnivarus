@@ -125,7 +125,7 @@ export function ScreenerViews({
                     className={cn(
                       "label-mono inline-flex min-h-10 max-w-[16rem] items-center truncate border border-r-0 px-2.5 md:min-h-9",
                       active
-                        ? "border-signal bg-signal text-primary-foreground"
+                        ? "is-on border-signal"
                         : "border-border text-foreground/80 hover:border-signal hover:text-signal",
                     )}
                   >
