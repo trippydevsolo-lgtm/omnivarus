@@ -1292,7 +1292,7 @@
   "Reason for {title}": "理由 {title}",
   "Reason (optional, logged)": "理由(任意、記録される)",
   "Remove \"{title}\" for good?": "「{title}」をうまく削除しますか?",
-  "Remove": "削除する",
+  "Remove": "削除",
   "Your device looks offline. Omnivarus will load again once you're back online.": "オフラインのようです。オンラインに戻るとOmnivarusが再読み込みされます。",
   "Usually this is a brief hiccup reaching GitHub or our database. Your watchlist and settings are safe.": "通常、GitHubまたはデータベースへの一時的な接続エラーです。ウォッチリストと設定は安全です。",
   "Trying again": "再試行中",
@@ -3197,7 +3197,7 @@
   "Your email address is never shown to other visitors, and never used as your name on posts.": "電子メールアドレスは他の訪問者に表示されず、投稿の名前として使用することはありません。",
   "Posts show the name and picture from your sign-in provider. You can post 5 times a minute and 30 times a day.": "投稿は、サインインプロバイダから名前と写真を表示します。 1日5回30回投稿できます。",
   "<0>Privacy policy</0>": "<0>プライバシーポリシー</0>",
-  "Sign out": "サインアップ",
+  "Sign out": "サインアウト",
   "Download a copy of everything we store for your account: sign-in details, watchlist, followed builders, votes, posts, suggestions and reports, as one JSON file.": "アカウントについて保存しているすべて（サインイン情報、ウォッチリスト、フォロー中のビルダー、投票、投稿、提案、報告）を、1つの JSON ファイルでダウンロードします。",
   "Preparing your file": "ファイルの準備",
   "Download my data": "データのダウンロード",
@@ -4304,5 +4304,7 @@
   "Security checks moved to Trust & security": "セキュリティチェックを「信頼性とセキュリティ」へ移動",
   "A dossier's security checks (Coverage for this sector, Built for this repo and every safety panel, from Supply chain to Identity and passkeys) were on People & risk, mixed in with who builds the repo. They now sit on the Trust tab, renamed Trust & security, after the star checks. People & risk keeps the author, maintainer concentration, license, upkeep and Q-Day readiness. Old links to a safety panel open it on its new tab. Display only: no database, score, label, flag or Call changes.": "詳細ページのセキュリティチェック（このセクターのカバー範囲、このリポジトリ向けの確認、サプライチェーンからIDとパスキーまでの各安全パネル）は「開発者とリスク」にあり、リポジトリの開発者情報と混ざっていました。現在は★の確認の後、「信頼性」タブを改名した「信頼性とセキュリティ」にあります。「開発者とリスク」には作者、メンテナーの集中度、ライセンス、保守状況、Q-Day 対応が残ります。安全パネルへの古いリンクは新しいタブで開きます。表示のみの変更で、データベース、スコア、ラベル、フラグ、Call は変わりません。",
   "Sticky bars and jump links no longer hide under the header": "固定バーとジャンプリンクがヘッダーの下に隠れなくなりました",
-  "On narrow phones the status strip wraps and the header grows, so the sticky tab bars slid under it and jump links landed behind it. The header now reports its real height, so tab bars, side menus and anchors on Called it, Sectors, Screener, Movers, Builders and the home page sit just below it on every screen size. Tab-strip arrows and fades now follow the reading direction in Arabic, and bottom-bar labels such as Watchlist fit on 320px phones. Display only: no database, score, label, flag or Call changes.": "幅の狭いスマホではステータス帯が2行に折り返してヘッダーが高くなるため、固定タブバーがその下に潜り込み、ジャンプリンクの移動先もヘッダーの裏に隠れていました。ヘッダーが実際の高さを伝えるようになり、Called it、セクター、Screener、上昇中、Builders、ホームのタブバー・サイドメニュー・アンカーが、どの画面サイズでもヘッダーのすぐ下に収まります。タブ帯の矢印とフェードはアラビア語で読む方向に従うようになり、Watchlist などの下部バーのラベルは幅320pxのスマホでも収まります。表示のみの変更です。データベース、スコア、ラベル、フラグ、Call は変わりません。"
+  "On narrow phones the status strip wraps and the header grows, so the sticky tab bars slid under it and jump links landed behind it. The header now reports its real height, so tab bars, side menus and anchors on Called it, Sectors, Screener, Movers, Builders and the home page sit just below it on every screen size. Tab-strip arrows and fades now follow the reading direction in Arabic, and bottom-bar labels such as Watchlist fit on 320px phones. Display only: no database, score, label, flag or Call changes.": "幅の狭いスマホではステータス帯が2行に折り返してヘッダーが高くなるため、固定タブバーがその下に潜り込み、ジャンプリンクの移動先もヘッダーの裏に隠れていました。ヘッダーが実際の高さを伝えるようになり、Called it、セクター、Screener、上昇中、Builders、ホームのタブバー・サイドメニュー・アンカーが、どの画面サイズでもヘッダーのすぐ下に収まります。タブ帯の矢印とフェードはアラビア語で読む方向に従うようになり、Watchlist などの下部バーのラベルは幅320pxのスマホでも収まります。表示のみの変更です。データベース、スコア、ラベル、フラグ、Call は変わりません。",
+  "Selected tabs are underlined, and sign-out and delete buttons are neutral": "選択中のタブは下線表示に、サインアウトと削除のボタンは中立色に",
+  "Selected tabs, toggles and filter chips now show green text with a green underline instead of a solid green block, so solid green marks only the main action on a screen. Sign out, Delete and invalid form fields now use a neutral outline instead of magenta, which stays for Breakouts and Q-Day. The Sign out and Remove labels were also mistranslated in some languages (Japanese and Korean said sign up, Russian said subscribe). Display only: no database, score, label, flag or Call changes.": "選択中のタブ、切り替え、フィルターチップは、緑の塗りつぶしではなく緑の文字と緑の下線で表示されるようになりました。緑の塗りつぶしは画面ごとのメインの操作だけを示します。サインアウト、削除、無効なフォーム入力欄は、マゼンタではなく中立色の枠線を使うようになりました。マゼンタはBreakoutとQ-Day専用です。一部の言語ではサインアウトと削除のラベルも誤訳されていました（日本語と韓国語は「登録」、ロシア語は「購読」になっていました）。表示のみの変更です。データベース、スコア、ラベル、フラグ、Callsは変わりません。"
 }

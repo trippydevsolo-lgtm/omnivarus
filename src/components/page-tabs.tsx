@@ -72,7 +72,7 @@ export function PageTabs({
                 data-open-tab={t.id === current ? "" : undefined}
                 className={
                   t.id === current
-                    ? "label-mono inline-flex min-h-11 items-center bg-signal px-3 text-primary-foreground md:min-h-9"
+                    ? "label-mono is-on inline-flex min-h-11 items-center px-3 md:min-h-9"
                     : "label-mono inline-flex min-h-11 items-center px-3 text-muted-foreground hover:text-signal md:min-h-9"
                 }
               >

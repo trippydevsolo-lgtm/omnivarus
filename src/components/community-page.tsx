@@ -201,7 +201,7 @@ export function CommunityPage({ tab }: { tab: CommunityTab }) {
                     type="button"
                     aria-pressed={filter === key}
                     onClick={() => setFilter(key)}
-                    className={`label-mono px-3 py-1.5 ${filter === key ? "bg-signal text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
+                    className={`label-mono px-3 py-1.5 ${filter === key ? "is-on" : "text-muted-foreground hover:text-foreground"}`}
                   >
                     {tr(label)}
                   </button>

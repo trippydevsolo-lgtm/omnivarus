@@ -374,10 +374,12 @@
     color: var(--primary-foreground);
     box-shadow: var(--glow-signal);
   }
+  /* Danger (sign out, remove) is a neutral outline: red stays for a Miss and hot for Breakout
+     and Q-Day, so no colour means two things. The label says what the button does. */
   .btn-danger:hover {
-    border-color: var(--hot);
-    color: var(--hot);
-    box-shadow: inset 0 -2px 0 var(--hot);
+    border-color: color-mix(in oklab, var(--foreground) 70%, transparent);
+    color: var(--foreground);
+    box-shadow: inset 0 -2px 0 var(--foreground);
   }
   /* v3 sizes: btn-lg for page-level calls to action (body face, bold caps: Unbounded stays 18px and up),
      btn-sm for compact controls inside rows and toolbars. */
@@ -394,12 +396,15 @@
     padding: 0 0.75rem;
   }
   .btn-danger {
-    border-color: color-mix(in oklab, var(--hot) 55%, transparent);
-    color: var(--hot);
+    border-color: color-mix(in oklab, var(--foreground) 32%, transparent);
   }
-  .btn-danger:hover {
-    background: var(--hot);
-    color: var(--background);
+  /* Selected tab, segmented toggle or filter chip: signal text on a faint tint with a signal
+     underline, never a solid green fill. Solid green is kept for the one main action on a
+     screen (btn-solid). Add border-signal on chips that have a border. */
+  .is-on {
+    color: var(--signal);
+    background: color-mix(in oklab, var(--signal) 9%, transparent);
+    box-shadow: inset 0 -2px 0 var(--signal);
   }
   /* v3 overlays (28 Dec 2026, part 2): menus, popovers, dialogs, the command palette and
      floating bars use the card fill with a cut corner and a hairline. clip-path drops outer
@@ -417,7 +422,7 @@
     background: linear-gradient(180deg, var(--panel-top), var(--panel-bottom));
   }
   /* v3 form field (28 Dec 2026, part 2): a dark well with a small cut corner, a hairline at
-     rest, a signal edge and underline on focus, and hot for invalid input. Works on inputs,
+     rest, a signal edge and underline on focus, and a bright neutral edge for invalid input. Works on inputs,
      selects and textareas, and on a wrapper (label or box) that holds a bare input. */
   .field {
     background: color-mix(in oklab, var(--background) 82%, black);
@@ -442,8 +447,8 @@
   }
   .field:is([aria-invalid="true"], :user-invalid) {
     box-shadow:
-      inset 0 0 0 1px color-mix(in oklab, var(--hot) 70%, transparent),
-      inset 0 -2px 0 var(--hot);
+      inset 0 0 0 1px color-mix(in oklab, var(--foreground) 70%, transparent),
+      inset 0 -2px 0 var(--foreground);
   }
   .field:disabled {
     opacity: 0.55;
