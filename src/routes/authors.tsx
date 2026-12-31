@@ -362,7 +362,7 @@ function Authors() {
                           <Link
                             to="/author/$login"
                             params={{ login: m.login }}
-                            className="font-mono text-signal hover:underline"
+                            className="inline-flex min-h-11 items-center break-all font-mono text-signal hover:underline md:pointer-fine:min-h-0"
                           >
                             {m.login}
                           </Link>{" "}
@@ -370,7 +370,7 @@ function Authors() {
                           <Link
                             to="/repo/$owner/$name"
                             params={{ owner: m.repo.owner, name: m.repo.name }}
-                            className="font-mono underline underline-offset-4 hover:text-signal"
+                            className="inline-flex min-h-11 items-center break-all font-mono underline underline-offset-4 hover:text-signal md:pointer-fine:min-h-0"
                           >
                             {m.repo.full_name}
                           </Link>

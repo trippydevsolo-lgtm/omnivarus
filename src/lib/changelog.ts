@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-31",
+    title: msg("Bigger tap targets on Builders"),
+    body: msg(
+      "On phones the Builder moves links were only about 18px tall, and the Follow buttons and tablet page numbers were 36px. Builder and repo links in Moves, Follow buttons and page numbers across the site are now at least 44px tall on any touch screen, phones and tablets alike. With a mouse on a wider screen they keep their smaller size. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-31",
     title: msg("Followers trending is now Most followed"),
     body: msg(
       "With only a handful of follows on Omnivarus so far, the Followers trending tab numbered builders 01, 02, 03 on ties of one follow each. The tab is now called Most followed, and until there are 25 follows in total it lists builders by total follows, then by name, with no numbered ranks. From 25 follows it ranks by new follows this week again. The old /followers link still works. Display only: no database, score, label, flag or Call changes.",
