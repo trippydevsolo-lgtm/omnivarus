@@ -111,7 +111,11 @@ function Board() {
 
   return (
     <CallsShell data={data} tab="board">
-      <section id="board" className="scroll-mt-44" aria-labelledby="board-heading">
+      <section
+        id="board"
+        className="scroll-mt-[calc(var(--header-h)+5.375rem)]"
+        aria-labelledby="board-heading"
+      >
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="label-mono text-muted-foreground">

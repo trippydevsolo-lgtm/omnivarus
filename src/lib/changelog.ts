@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2026-12-31",
+    title: msg("Sticky bars and jump links no longer hide under the header"),
+    body: msg(
+      "On narrow phones the status strip wraps and the header grows, so the sticky tab bars slid under it and jump links landed behind it. The header now reports its real height, so tab bars, side menus and anchors on Called it, Sectors, Screener, Movers, Builders and the home page sit just below it on every screen size. Tab-strip arrows and fades now follow the reading direction in Arabic, and bottom-bar labels such as Watchlist fit on 320px phones. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2026-12-31",
     title: msg("Security checks moved to Trust & security"),
     body: msg(
       "A dossier's security checks (Coverage for this sector, Built for this repo and every safety panel, from Supply chain to Identity and passkeys) were on People & risk, mixed in with who builds the repo. They now sit on the Trust tab, renamed Trust & security, after the star checks. People & risk keeps the author, maintainer concentration, license, upkeep and Q-Day readiness. Old links to a safety panel open it on its new tab. Display only: no database, score, label, flag or Call changes.",

@@ -429,7 +429,7 @@ function Index() {
       <RecentStrip className={`${WRAP} pt-8`} />
 
       {/* What Omnivarus is, in plain words */}
-      <section {...chapter("what")} className={`scroll-mt-20 ${WRAP} ${PAD}`}>
+      <section {...chapter("what")} className={`scroll-mt-(--header-h) ${WRAP} ${PAD}`}>
         <ChapterHead id="what" />
         <Head label={tr("What is Omnivarus")} title={tr("A radar for open-source code")}>
           {tr(
@@ -465,7 +465,7 @@ function Index() {
       {/* The live radar, moved out of the hero into its own chapter */}
       <section
         {...chapter("radar", "ping")}
-        className="relative scroll-mt-20 overflow-hidden border-y border-border bg-surface"
+        className="relative scroll-mt-(--header-h) overflow-hidden border-y border-border bg-surface"
       >
         <div
           className={`relative ${WRAP} grid grid-cols-1 gap-10 ${PAD} lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-center`}
@@ -523,7 +523,7 @@ function Index() {
       {/* Early Signal + top 5 */}
       <section
         {...chapter("early", "early")}
-        className="relative scroll-mt-20 overflow-hidden border-y border-border bg-surface"
+        className="relative scroll-mt-(--header-h) overflow-hidden border-y border-border bg-surface"
       >
         <div className="fx-bg fx-rings" aria-hidden="true" />
         <div className={`relative ${WRAP} ${PAD}`}>
@@ -600,7 +600,10 @@ function Index() {
       </section>
 
       {/* Sectors */}
-      <section {...chapter("sectors")} className="scroll-mt-20 border-y border-border bg-surface">
+      <section
+        {...chapter("sectors")}
+        className="scroll-mt-(--header-h) border-y border-border bg-surface"
+      >
         <div className={`${WRAP} ${PAD}`}>
           <ChapterHead id="sectors" />
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -634,7 +637,10 @@ function Index() {
       </section>
 
       {/* Dossier */}
-      <section {...chapter("dossier", "unfold")} className={`scroll-mt-20 ${WRAP} ${PAD}`}>
+      <section
+        {...chapter("dossier", "unfold")}
+        className={`scroll-mt-(--header-h) ${WRAP} ${PAD}`}
+      >
         <ChapterHead id="dossier" />
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-center">
           <div className="min-w-0">
@@ -679,7 +685,7 @@ function Index() {
       {/* Scanner */}
       <section
         {...chapter("qday", "scan")}
-        className="relative scroll-mt-20 overflow-hidden border-y border-border bg-surface"
+        className="relative scroll-mt-(--header-h) overflow-hidden border-y border-border bg-surface"
       >
         <div className="fx-bg fx-lattice" aria-hidden="true" />
         <span className="fx-scanline" aria-hidden="true" />
@@ -717,7 +723,7 @@ function Index() {
       {/* Open source: the repo, contributors, ways to help */}
       <section
         {...chapter("open", "steps")}
-        className="relative scroll-mt-20 overflow-hidden border-y border-border bg-surface"
+        className="relative scroll-mt-(--header-h) overflow-hidden border-y border-border bg-surface"
       >
         <div className="fx-bg fx-nodes" aria-hidden="true" />
         <div className={`relative ${WRAP} ${PAD}`}>
@@ -739,7 +745,7 @@ function Index() {
       </section>
 
       {/* Formulas + FAQ */}
-      <section {...chapter("method")} className="relative scroll-mt-20 overflow-hidden">
+      <section {...chapter("method")} className="relative scroll-mt-(--header-h) overflow-hidden">
         <div className="fx-bg fx-blueprint" aria-hidden="true" />
         <div className={`relative ${WRAP} grid grid-cols-1 gap-12 ${PAD} md:grid-cols-2`}>
           <ChapterHead id="method" />

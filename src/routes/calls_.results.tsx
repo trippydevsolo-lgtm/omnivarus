@@ -209,7 +209,7 @@ function ResultsPage() {
           <>
             <div
               id="results-list"
-              className="mt-10 flex scroll-mt-44 flex-wrap items-center justify-between gap-3"
+              className="mt-10 flex scroll-mt-[calc(var(--header-h)+5.375rem)] flex-wrap items-center justify-between gap-3"
             >
               <div className="flex min-w-0 max-w-full flex-wrap items-center gap-3">
                 <div role="group" aria-label={tr("Show")} className="flex flex-wrap gap-1">

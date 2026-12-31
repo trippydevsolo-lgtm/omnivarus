@@ -49,7 +49,7 @@ function Method() {
   return (
     <CallsShell data={data} tab="method">
       <div className="grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2">
-        <div id="how" className="scroll-mt-44">
+        <div id="how" className="scroll-mt-[calc(var(--header-h)+5.375rem)]">
           <Panel
             level={2}
             title={tr("How a call is made")}
@@ -101,7 +101,7 @@ function Method() {
           </Panel>
         </div>
 
-        <div id="evidence" className="scroll-mt-44">
+        <div id="evidence" className="scroll-mt-[calc(var(--header-h)+5.375rem)]">
           <Panel
             level={2}
             title={tr("Early evidence")}

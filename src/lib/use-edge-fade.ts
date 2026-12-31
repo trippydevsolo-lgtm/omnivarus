@@ -12,11 +12,11 @@ export function useScrollEdges(
   useEffect(() => {
     const ul = strip.current;
     if (!ul) return;
-    const read = () =>
-      setEdges({
-        start: ul.scrollLeft > 4,
-        end: ul.scrollLeft + ul.clientWidth < ul.scrollWidth - 4,
-      });
+    // In right-to-left pages scrollLeft runs from 0 down to negative numbers, so read its size.
+    const read = () => {
+      const from = Math.abs(ul.scrollLeft);
+      setEdges({ start: from > 4, end: from + ul.clientWidth < ul.scrollWidth - 4 });
+    };
     read();
     ul.addEventListener("scroll", read, { passive: true });
     window.addEventListener("resize", read);
@@ -33,9 +33,9 @@ export const fadeClass = (edges: { start: boolean; end: boolean }): string =>
   edges.start && edges.end
     ? "[mask-image:linear-gradient(to_right,transparent,black_28px,black_calc(100%-28px),transparent)]"
     : edges.start
-      ? "[mask-image:linear-gradient(to_right,transparent,black_28px)]"
+      ? "[mask-image:linear-gradient(to_right,transparent,black_28px)] rtl:[mask-image:linear-gradient(to_left,transparent,black_28px)]"
       : edges.end
-        ? "[mask-image:linear-gradient(to_left,transparent,black_28px)]"
+        ? "[mask-image:linear-gradient(to_left,transparent,black_28px)] rtl:[mask-image:linear-gradient(to_right,transparent,black_28px)]"
         : "";
 
 export function useEdgeFade(strip: RefObject<HTMLElement | null>, dep: unknown): string {

@@ -270,7 +270,10 @@ function Calls() {
   return (
     <CallsShell data={data} tab="calls">
       <section aria-labelledby="calls-heading">
-        <h2 id="calls-heading" className="display-md scroll-mt-32 uppercase">
+        <h2
+          id="calls-heading"
+          className="display-md scroll-mt-[calc(var(--header-h)+5.375rem)] uppercase"
+        >
           {tr("The calls")}
         </h2>
         {calls.length === 0 ? (

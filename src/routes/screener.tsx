@@ -714,7 +714,7 @@ function Screener() {
       {search.q ? <OwnerMatches q={search.q} /> : null}
       <div
         ref={resultsRef}
-        className="mt-2 flex scroll-mt-24 flex-wrap items-center justify-between gap-3"
+        className="mt-2 flex scroll-mt-[calc(var(--header-h)+0.75rem)] flex-wrap items-center justify-between gap-3"
       >
         <p className="label-mono text-muted-foreground" aria-live="polite">
           {num(data.total)} {tr("matches · page {page} of {pages}", { page: data.page, pages })}

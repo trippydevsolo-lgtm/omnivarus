@@ -166,7 +166,7 @@ function MoversPage() {
 
       <div
         id="movers-list"
-        className="mt-4 flex scroll-mt-24 flex-wrap items-center justify-between gap-3"
+        className="mt-4 flex scroll-mt-[calc(var(--header-h)+0.75rem)] flex-wrap items-center justify-between gap-3"
       >
         <div className="flex flex-wrap gap-2">
           <div className="inline-flex" role="group" aria-label={tr("Sort by")}>
