@@ -47,11 +47,19 @@ export function previewText(s: string): string {
 }
 
 /**
+ * The UTC hour, as yyyymmddhh. Discord, X and Slack keep a preview picture for as long as its
+ * address stays the same, so a card shared on 28 Dec still read "1 graded" on 31 Dec. Adding the
+ * hour to the address makes them fetch the current picture when they next read the page; the
+ * picture routes ignore it. The numbers on every picture change at most once an hour.
+ */
+export const shareStamp = (now: Date) => now.toISOString().slice(0, 13).replace(/[-T]/g, "");
+
+/**
  * Meta tags for a page's own link-preview picture (1200×630 PNG). `path` is an
  * /api/public/og/… route. Only pages with their own picture call this; the root never does.
  */
-export function shareImage(path: string, alt: string) {
-  const url = `${SITE_ORIGIN}${path}`;
+export function shareImage(path: string, alt: string, now: Date = new Date()) {
+  const url = `${SITE_ORIGIN}${path}${path.includes("?") ? "&" : "?"}v=${shareStamp(now)}`;
   return [
     { property: "og:image", content: url },
     { property: "og:image:type", content: "image/png" },
