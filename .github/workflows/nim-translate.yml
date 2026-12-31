@@ -1,0 +1,28 @@
+name: NIM translation run
+# Runs only on pushes to nim-run/** branches. Output is an artifact; nothing is committed.
+on:
+  push:
+    branches: ["nim-run/**"]
+permissions:
+  contents: read
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        locale: [de, es, fr]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Translate
+        env:
+          NIM_API_KEY: ${{ secrets.NIM_API_KEY }}
+          NIM_MODEL: nvidia/nemotron-3-ultra-550b-a55b
+        run: python3 scripts/nim/translate.py scripts/nim/input-${{ matrix.locale }}.json scripts/nim/system-${{ matrix.locale }}.txt out-${{ matrix.locale }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nim-${{ matrix.locale }}
+          path: out-${{ matrix.locale }}.json
+          retention-days: 7
