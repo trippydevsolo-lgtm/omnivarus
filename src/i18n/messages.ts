@@ -42,6 +42,24 @@ export async function loadMessages(locale: Locale): Promise<Messages> {
   }
 }
 
+// Each language's strings, once loaded. The strings are kept out of the root loader's data on purpose:
+// loader data is written into every page's HTML, which made each non-English page about 1 MB.
+// Instead the server and the browser each load the language's own chunk (the browser caches it).
+const loaded = new Map<Locale, Messages>();
+
+/** Loads a language's strings once, for cachedMessages. A failed load is retried next time. */
+export async function ensureMessages(locale: Locale): Promise<void> {
+  if (locale === "en" || loaded.has(locale)) return;
+  const messages = await loadMessages(locale);
+  if (Object.keys(messages).length > 0) loaded.set(locale, messages);
+}
+
+/** The strings ensureMessages loaded for a language; none (English) when they never arrived. */
+export function cachedMessages(locale: Locale): Messages {
+  return loaded.get(locale) ?? EMPTY;
+}
+const EMPTY: Messages = {};
+
 const rules = new Map<string, Intl.PluralRules>();
 const seps = new Map<string, { group: string; decimal: string }>();
 /** A language's digit-group and decimal marks, such as "." and "," in German. */

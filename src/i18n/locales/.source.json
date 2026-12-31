@@ -4109,7 +4109,9 @@
   "Fresh link previews": "c77ff64db0",
   "Shared Omnivarus links could keep an old preview picture: on 31 Dec Discord still showed 1 graded Call on a Calls link after five had graded, because apps keep a picture for as long as its address stays the same. Preview pictures now get a new address every hour, so an app that reads the page again fetches the current numbers. An app that keeps the whole preview for days can still show the old one until it reads the page again. Display only: no database, score, label, flag or Call changes.": "6c3d8610d2",
   "Faster Sectors page": "322947f9f1",
-  "The Sectors page read the whole catalogue on every visit, so it took about a second before anything showed. Its numbers are now saved right after each hourly reading, and visitors read the saved copy. The time shown with each view still says when the numbers were read. No new tables, and no score, label, flag or Call changes.": "cff9e9c5ae"
+  "The Sectors page read the whole catalogue on every visit, so it took about a second before anything showed. Its numbers are now saved right after each hourly reading, and visitors read the saved copy. The time shown with each view still says when the numbers were read. No new tables, and no score, label, flag or Call changes.": "cff9e9c5ae",
+  "Lighter pages in every language but English": "4a4296a54d",
+  "Every page in another language carried all of that language's text, about 1 MB, so each page you opened downloaded it again. The text now comes in its own file that your browser keeps, so it downloads once. A German Calls page went from about 1 MB to about 54 KB. English pages were never affected. Display only: no database, score, label, flag or Call changes.": "caaceb3f7c"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -8241,7 +8243,9 @@
   "Fresh link previews": "c77ff64db0",
   "Shared Omnivarus links could keep an old preview picture: on 31 Dec Discord still showed 1 graded Call on a Calls link after five had graded, because apps keep a picture for as long as its address stays the same. Preview pictures now get a new address every hour, so an app that reads the page again fetches the current numbers. An app that keeps the whole preview for days can still show the old one until it reads the page again. Display only: no database, score, label, flag or Call changes.": "6c3d8610d2",
   "Faster Sectors page": "322947f9f1",
-  "The Sectors page read the whole catalogue on every visit, so it took about a second before anything showed. Its numbers are now saved right after each hourly reading, and visitors read the saved copy. The time shown with each view still says when the numbers were read. No new tables, and no score, label, flag or Call changes.": "cff9e9c5ae"
+  "The Sectors page read the whole catalogue on every visit, so it took about a second before anything showed. Its numbers are now saved right after each hourly reading, and visitors read the saved copy. The time shown with each view still says when the numbers were read. No new tables, and no score, label, flag or Call changes.": "cff9e9c5ae",
+  "Lighter pages in every language but English": "4a4296a54d",
+  "Every page in another language carried all of that language's text, about 1 MB, so each page you opened downloaded it again. The text now comes in its own file that your browser keeps, so it downloads once. A German Calls page went from about 1 MB to about 54 KB. English pages were never affected. Display only: no database, score, label, flag or Call changes.": "caaceb3f7c"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -12373,7 +12377,9 @@
   "Fresh link previews": "c77ff64db0",
   "Shared Omnivarus links could keep an old preview picture: on 31 Dec Discord still showed 1 graded Call on a Calls link after five had graded, because apps keep a picture for as long as its address stays the same. Preview pictures now get a new address every hour, so an app that reads the page again fetches the current numbers. An app that keeps the whole preview for days can still show the old one until it reads the page again. Display only: no database, score, label, flag or Call changes.": "6c3d8610d2",
   "Faster Sectors page": "322947f9f1",
-  "The Sectors page read the whole catalogue on every visit, so it took about a second before anything showed. Its numbers are now saved right after each hourly reading, and visitors read the saved copy. The time shown with each view still says when the numbers were read. No new tables, and no score, label, flag or Call changes.": "cff9e9c5ae"
+  "The Sectors page read the whole catalogue on every visit, so it took about a second before anything showed. Its numbers are now saved right after each hourly reading, and visitors read the saved copy. The time shown with each view still says when the numbers were read. No new tables, and no score, label, flag or Call changes.": "cff9e9c5ae",
+  "Lighter pages in every language but English": "4a4296a54d",
+  "Every page in another language carried all of that language's text, about 1 MB, so each page you opened downloaded it again. The text now comes in its own file that your browser keeps, so it downloads once. A German Calls page went from about 1 MB to about 54 KB. English pages were never affected. Display only: no database, score, label, flag or Call changes.": "caaceb3f7c"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -16505,7 +16511,9 @@
   "Fresh link previews": "c77ff64db0",
   "Shared Omnivarus links could keep an old preview picture: on 31 Dec Discord still showed 1 graded Call on a Calls link after five had graded, because apps keep a picture for as long as its address stays the same. Preview pictures now get a new address every hour, so an app that reads the page again fetches the current numbers. An app that keeps the whole preview for days can still show the old one until it reads the page again. Display only: no database, score, label, flag or Call changes.": "6c3d8610d2",
   "Faster Sectors page": "322947f9f1",
-  "The Sectors page read the whole catalogue on every visit, so it took about a second before anything showed. Its numbers are now saved right after each hourly reading, and visitors read the saved copy. The time shown with each view still says when the numbers were read. No new tables, and no score, label, flag or Call changes.": "cff9e9c5ae"
+  "The Sectors page read the whole catalogue on every visit, so it took about a second before anything showed. Its numbers are now saved right after each hourly reading, and visitors read the saved copy. The time shown with each view still says when the numbers were read. No new tables, and no score, label, flag or Call changes.": "cff9e9c5ae",
+  "Lighter pages in every language but English": "4a4296a54d",
+  "Every page in another language carried all of that language's text, about 1 MB, so each page you opened downloaded it again. The text now comes in its own file that your browser keeps, so it downloads once. A German Calls page went from about 1 MB to about 54 KB. English pages were never affected. Display only: no database, score, label, flag or Call changes.": "caaceb3f7c"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -20637,7 +20645,9 @@
   "Fresh link previews": "c77ff64db0",
   "Shared Omnivarus links could keep an old preview picture: on 31 Dec Discord still showed 1 graded Call on a Calls link after five had graded, because apps keep a picture for as long as its address stays the same. Preview pictures now get a new address every hour, so an app that reads the page again fetches the current numbers. An app that keeps the whole preview for days can still show the old one until it reads the page again. Display only: no database, score, label, flag or Call changes.": "6c3d8610d2",
   "Faster Sectors page": "322947f9f1",
-  "The Sectors page read the whole catalogue on every visit, so it took about a second before anything showed. Its numbers are now saved right after each hourly reading, and visitors read the saved copy. The time shown with each view still says when the numbers were read. No new tables, and no score, label, flag or Call changes.": "cff9e9c5ae"
+  "The Sectors page read the whole catalogue on every visit, so it took about a second before anything showed. Its numbers are now saved right after each hourly reading, and visitors read the saved copy. The time shown with each view still says when the numbers were read. No new tables, and no score, label, flag or Call changes.": "cff9e9c5ae",
+  "Lighter pages in every language but English": "4a4296a54d",
+  "Every page in another language carried all of that language's text, about 1 MB, so each page you opened downloaded it again. The text now comes in its own file that your browser keeps, so it downloads once. A German Calls page went from about 1 MB to about 54 KB. English pages were never affected. Display only: no database, score, label, flag or Call changes.": "caaceb3f7c"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -24772,7 +24782,9 @@
   "Fresh link previews": "c77ff64db0",
   "Shared Omnivarus links could keep an old preview picture: on 31 Dec Discord still showed 1 graded Call on a Calls link after five had graded, because apps keep a picture for as long as its address stays the same. Preview pictures now get a new address every hour, so an app that reads the page again fetches the current numbers. An app that keeps the whole preview for days can still show the old one until it reads the page again. Display only: no database, score, label, flag or Call changes.": "6c3d8610d2",
   "Faster Sectors page": "322947f9f1",
-  "The Sectors page read the whole catalogue on every visit, so it took about a second before anything showed. Its numbers are now saved right after each hourly reading, and visitors read the saved copy. The time shown with each view still says when the numbers were read. No new tables, and no score, label, flag or Call changes.": "cff9e9c5ae"
+  "The Sectors page read the whole catalogue on every visit, so it took about a second before anything showed. Its numbers are now saved right after each hourly reading, and visitors read the saved copy. The time shown with each view still says when the numbers were read. No new tables, and no score, label, flag or Call changes.": "cff9e9c5ae",
+  "Lighter pages in every language but English": "4a4296a54d",
+  "Every page in another language carried all of that language's text, about 1 MB, so each page you opened downloaded it again. The text now comes in its own file that your browser keeps, so it downloads once. A German Calls page went from about 1 MB to about 54 KB. English pages were never affected. Display only: no database, score, label, flag or Call changes.": "caaceb3f7c"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -28884,7 +28896,9 @@
   "Fresh link previews": "c77ff64db0",
   "Shared Omnivarus links could keep an old preview picture: on 31 Dec Discord still showed 1 graded Call on a Calls link after five had graded, because apps keep a picture for as long as its address stays the same. Preview pictures now get a new address every hour, so an app that reads the page again fetches the current numbers. An app that keeps the whole preview for days can still show the old one until it reads the page again. Display only: no database, score, label, flag or Call changes.": "6c3d8610d2",
   "Faster Sectors page": "322947f9f1",
-  "The Sectors page read the whole catalogue on every visit, so it took about a second before anything showed. Its numbers are now saved right after each hourly reading, and visitors read the saved copy. The time shown with each view still says when the numbers were read. No new tables, and no score, label, flag or Call changes.": "cff9e9c5ae"
+  "The Sectors page read the whole catalogue on every visit, so it took about a second before anything showed. Its numbers are now saved right after each hourly reading, and visitors read the saved copy. The time shown with each view still says when the numbers were read. No new tables, and no score, label, flag or Call changes.": "cff9e9c5ae",
+  "Lighter pages in every language but English": "4a4296a54d",
+  "Every page in another language carried all of that language's text, about 1 MB, so each page you opened downloaded it again. The text now comes in its own file that your browser keeps, so it downloads once. A German Calls page went from about 1 MB to about 54 KB. English pages were never affected. Display only: no database, score, label, flag or Call changes.": "caaceb3f7c"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -32996,7 +33010,9 @@
   "Fresh link previews": "c77ff64db0",
   "Shared Omnivarus links could keep an old preview picture: on 31 Dec Discord still showed 1 graded Call on a Calls link after five had graded, because apps keep a picture for as long as its address stays the same. Preview pictures now get a new address every hour, so an app that reads the page again fetches the current numbers. An app that keeps the whole preview for days can still show the old one until it reads the page again. Display only: no database, score, label, flag or Call changes.": "6c3d8610d2",
   "Faster Sectors page": "322947f9f1",
-  "The Sectors page read the whole catalogue on every visit, so it took about a second before anything showed. Its numbers are now saved right after each hourly reading, and visitors read the saved copy. The time shown with each view still says when the numbers were read. No new tables, and no score, label, flag or Call changes.": "cff9e9c5ae"
+  "The Sectors page read the whole catalogue on every visit, so it took about a second before anything showed. Its numbers are now saved right after each hourly reading, and visitors read the saved copy. The time shown with each view still says when the numbers were read. No new tables, and no score, label, flag or Call changes.": "cff9e9c5ae",
+  "Lighter pages in every language but English": "4a4296a54d",
+  "Every page in another language carried all of that language's text, about 1 MB, so each page you opened downloaded it again. The text now comes in its own file that your browser keeps, so it downloads once. A German Calls page went from about 1 MB to about 54 KB. English pages were never affected. Display only: no database, score, label, flag or Call changes.": "caaceb3f7c"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -37108,7 +37124,9 @@
   "Fresh link previews": "c77ff64db0",
   "Shared Omnivarus links could keep an old preview picture: on 31 Dec Discord still showed 1 graded Call on a Calls link after five had graded, because apps keep a picture for as long as its address stays the same. Preview pictures now get a new address every hour, so an app that reads the page again fetches the current numbers. An app that keeps the whole preview for days can still show the old one until it reads the page again. Display only: no database, score, label, flag or Call changes.": "6c3d8610d2",
   "Faster Sectors page": "322947f9f1",
-  "The Sectors page read the whole catalogue on every visit, so it took about a second before anything showed. Its numbers are now saved right after each hourly reading, and visitors read the saved copy. The time shown with each view still says when the numbers were read. No new tables, and no score, label, flag or Call changes.": "cff9e9c5ae"
+  "The Sectors page read the whole catalogue on every visit, so it took about a second before anything showed. Its numbers are now saved right after each hourly reading, and visitors read the saved copy. The time shown with each view still says when the numbers were read. No new tables, and no score, label, flag or Call changes.": "cff9e9c5ae",
+  "Lighter pages in every language but English": "4a4296a54d",
+  "Every page in another language carried all of that language's text, about 1 MB, so each page you opened downloaded it again. The text now comes in its own file that your browser keeps, so it downloads once. A German Calls page went from about 1 MB to about 54 KB. English pages were never affected. Display only: no database, score, label, flag or Call changes.": "caaceb3f7c"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -41243,7 +41261,9 @@
   "Fresh link previews": "c77ff64db0",
   "Shared Omnivarus links could keep an old preview picture: on 31 Dec Discord still showed 1 graded Call on a Calls link after five had graded, because apps keep a picture for as long as its address stays the same. Preview pictures now get a new address every hour, so an app that reads the page again fetches the current numbers. An app that keeps the whole preview for days can still show the old one until it reads the page again. Display only: no database, score, label, flag or Call changes.": "6c3d8610d2",
   "Faster Sectors page": "322947f9f1",
-  "The Sectors page read the whole catalogue on every visit, so it took about a second before anything showed. Its numbers are now saved right after each hourly reading, and visitors read the saved copy. The time shown with each view still says when the numbers were read. No new tables, and no score, label, flag or Call changes.": "cff9e9c5ae"
+  "The Sectors page read the whole catalogue on every visit, so it took about a second before anything showed. Its numbers are now saved right after each hourly reading, and visitors read the saved copy. The time shown with each view still says when the numbers were read. No new tables, and no score, label, flag or Call changes.": "cff9e9c5ae",
+  "Lighter pages in every language but English": "4a4296a54d",
+  "Every page in another language carried all of that language's text, about 1 MB, so each page you opened downloaded it again. The text now comes in its own file that your browser keeps, so it downloads once. A German Calls page went from about 1 MB to about 54 KB. English pages were never affected. Display only: no database, score, label, flag or Call changes.": "caaceb3f7c"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -45376,6 +45396,8 @@
   "Fresh link previews": "c77ff64db0",
   "Shared Omnivarus links could keep an old preview picture: on 31 Dec Discord still showed 1 graded Call on a Calls link after five had graded, because apps keep a picture for as long as its address stays the same. Preview pictures now get a new address every hour, so an app that reads the page again fetches the current numbers. An app that keeps the whole preview for days can still show the old one until it reads the page again. Display only: no database, score, label, flag or Call changes.": "6c3d8610d2",
   "Faster Sectors page": "322947f9f1",
-  "The Sectors page read the whole catalogue on every visit, so it took about a second before anything showed. Its numbers are now saved right after each hourly reading, and visitors read the saved copy. The time shown with each view still says when the numbers were read. No new tables, and no score, label, flag or Call changes.": "cff9e9c5ae"
+  "The Sectors page read the whole catalogue on every visit, so it took about a second before anything showed. Its numbers are now saved right after each hourly reading, and visitors read the saved copy. The time shown with each view still says when the numbers were read. No new tables, and no score, label, flag or Call changes.": "cff9e9c5ae",
+  "Lighter pages in every language but English": "4a4296a54d",
+  "Every page in another language carried all of that language's text, about 1 MB, so each page you opened downloaded it again. The text now comes in its own file that your browser keeps, so it downloads once. A German Calls page went from about 1 MB to about 54 KB. English pages were never affected. Display only: no database, score, label, flag or Call changes.": "caaceb3f7c"
  }
 }
