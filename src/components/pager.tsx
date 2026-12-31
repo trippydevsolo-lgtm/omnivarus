@@ -17,11 +17,12 @@ type Props = {
 };
 
 const cell =
-  "label-mono inline-flex min-h-11 min-w-11 items-center justify-center border px-2 tabular-nums transition-colors md:min-h-9 md:min-w-9";
+  "label-mono inline-flex min-h-11 min-w-11 items-center justify-center border px-2 tabular-nums transition-colors md:pointer-fine:min-h-9 md:pointer-fine:min-w-9";
 const idle = "border-border text-muted-foreground hover:border-signal hover:text-signal";
 const off = "pointer-events-none border-border/50 opacity-40";
 
 /** Numbered pager with First/Last, Prev/Next and a jump-to-page box.
+ * Buttons are 44px for touch (phones, and tablets of any width); 36px only with a mouse on wider screens.
  * Phones get Prev/Next with the page box between them; tablets and up see the numbers too. */
 export function Pager({ page, pages, onPage, label, className, compact }: Props) {
   const num = useNum();
@@ -137,7 +138,7 @@ export function Pager({ page, pages, onPage, label, className, compact }: Props)
             onChange={(e) => setDraft(e.target.value.replace(/[^0-9]/g, "").slice(0, 5))}
             onFocus={(e) => e.currentTarget.select()}
             aria-describedby={`${inputId}-of`}
-            className="field min-h-11 w-16 px-2 text-center font-mono tabular-nums md:min-h-9"
+            className="field min-h-11 w-16 px-2 text-center font-mono tabular-nums md:pointer-fine:min-h-9"
           />
           <span id={`${inputId}-of`} className="label-mono text-muted-foreground">
             {tr("of")} {num(pages)}

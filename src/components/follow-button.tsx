@@ -23,7 +23,10 @@ export function FollowButton({ login, withLabel }: { login: string; withLabel?: 
       }
       className={cn(
         "inline-flex shrink-0 items-center justify-center gap-2 border px-2 py-1.5 transition-colors hover:border-signal hover:text-signal",
-        withLabel ? "min-h-11 px-3" : "min-h-9 min-w-9",
+        // 44px for touch at any width; 36px only with a mouse on wider screens.
+        withLabel
+          ? "min-h-11 px-3"
+          : "min-h-11 min-w-11 md:pointer-fine:min-h-9 md:pointer-fine:min-w-9",
         following ? "border-signal text-signal" : "border-border text-muted-foreground",
       )}
     >
