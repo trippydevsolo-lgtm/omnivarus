@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-01",
+    title: msg("The Changelog on day cards"),
+    body: msg(
+      "Each day on the Changelog and Method changes is now one card, with its date in the tab on top and the newest day marked Latest. Search, sort, dates and topics sit together in one filter card, the count and page buttons sit above the list as on the Call board, and the selected topic uses the underline. Wrong labels and intros are fixed in Arabic, German, Korean, Japanese, Chinese, Hindi, Russian, Spanish and Portuguese. Display only: no database, score, label or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-01",
     title: msg("Page titles are centered"),
     body: msg(
       "The title at the top of every page is now centered like the landing page: the breadcrumbs, the small label, the big heading, the intro and the buttons right under it. Section headings further down stay lined up with the tables and text they belong to, so pages still read left to right, and right to left in Arabic. Display only: no database, score, label or Call changes.",

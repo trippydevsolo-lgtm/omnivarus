@@ -267,7 +267,7 @@
   "Newest first": "新しい順",
   "Oldest first": "古い順",
   "Busiest days first": "初日のバス",
-  "When": "いつか",
+  "When": "期間",
   "Any time": "任意の時間",
   "Last 7 days": "最終日 7日間",
   "Last 30 days": "過去30日",
@@ -285,8 +285,8 @@
   "Changelog": "更新履歴",
   "Method changes": "手法の変更",
   "Updates": "更新情報",
-  "What shipped, and every change to how Omnivarus measures. Rule changes are dated so you can tell which rules a number or a call was made under.": "Omnivarus の対策に、どのような発送や変更が起きているか、ルールの変更が日付通りになっているので、どのルールの番号やCallが下で行われたかを伝えることができます。",
-  "Every dated change to scoring, labels, thresholds, filters and data sources, so you can tell which rules a number or a call was made under.": "スコアリング、ラベル、しきい値、フィルタ、データソースに変更されるので、番号やCallのルールが下にあるかを伝えることができます。",
+  "What shipped, and every change to how Omnivarus measures. Rule changes are dated so you can tell which rules a number or a call was made under.": "リリースした内容と、Omnivarus の測り方の変更をすべて記録しています。ルールの変更には日付があるので、ある数値や Call がどのルールで出されたかがわかります。",
+  "Every dated change to scoring, labels, thresholds, filters and data sources, so you can tell which rules a number or a call was made under.": "スコア、ラベル、しきい値、フィルター、データソースへの変更をすべて日付付きで記録しています。ある数値や Call がどのルールで出されたかがわかります。",
   "Changelog links": "変更ログのリンク",
   "What's next": "今後の予定",
   "RSS: changelog": "RSS: 変更ログ",
@@ -4785,5 +4785,8 @@
   "The Roadmap as a commit graph": "ロードマップをコミットグラフに",
   "The main roadmap now reads like a git log: one line from the first shipped item to the last planned one. Shipped items sit on the solid green part as one-line commits with their date where our records give one, and open to show the details. A HEAD marker shows where we are today, work in progress branches off, and planned work sits on the dashed part. The Speed pass item now says later lab runs vary (46 to 67 on 30 Dec 2026) instead of implying the 100 still holds, and the Shipped, In progress and Planned labels are fixed in several languages. Display only: no database, score, label or Call changes.": "メインのロードマップが git log のように読めるようになりました。最初にリリースした項目から最後の予定項目まで 1 本の線でつながります。リリース済みの項目は緑の実線上に 1 行のコミットとして並び、記録に日付がある場合は日付を表示し、開くと詳細が見られます。HEAD マーカーが現在地を示し、進行中の作業はブランチとして分かれ、予定の作業は破線上にあります。速度改善の項目は、100 が今も続いているかのような書き方をやめ、その後のラボ計測はばらつきがある(2026年12月30日は 46〜67)と書くようにしました。リリース済み、進行中、予定のラベルもいくつかの言語で修正しました。表示のみの変更で、データベース、スコア、ラベル、Call は変わりません。",
   "Page titles are centered": "ページタイトルを中央揃えに",
-  "The title at the top of every page is now centered like the landing page: the breadcrumbs, the small label, the big heading, the intro and the buttons right under it. Section headings further down stay lined up with the tables and text they belong to, so pages still read left to right, and right to left in Arabic. Display only: no database, score, label or Call changes.": "各ページ上部のタイトルが、ランディングページと同じく中央揃えになりました。パンくずリスト、小さなラベル、大見出し、説明文、そのすぐ下のボタンが対象です。ページ下部のセクション見出しは、属する表や本文に揃えたままなので、ページは引き続き左から右へ(アラビア語では右から左へ)読めます。表示のみの変更で、データベース、スコア、ラベル、Call は変わりません。"
+  "The title at the top of every page is now centered like the landing page: the breadcrumbs, the small label, the big heading, the intro and the buttons right under it. Section headings further down stay lined up with the tables and text they belong to, so pages still read left to right, and right to left in Arabic. Display only: no database, score, label or Call changes.": "各ページ上部のタイトルが、ランディングページと同じく中央揃えになりました。パンくずリスト、小さなラベル、大見出し、説明文、そのすぐ下のボタンが対象です。ページ下部のセクション見出しは、属する表や本文に揃えたままなので、ページは引き続き左から右へ(アラビア語では右から左へ)読めます。表示のみの変更で、データベース、スコア、ラベル、Call は変わりません。",
+  "Changelog entries, pages, top": "変更ログのエントリ、ページ（上）",
+  "The Changelog on day cards": "変更ログを日ごとのカードに",
+  "Each day on the Changelog and Method changes is now one card, with its date in the tab on top and the newest day marked Latest. Search, sort, dates and topics sit together in one filter card, the count and page buttons sit above the list as on the Call board, and the selected topic uses the underline. Wrong labels and intros are fixed in Arabic, German, Korean, Japanese, Chinese, Hindi, Russian, Spanish and Portuguese. Display only: no database, score, label or Call changes.": "変更ログと手法の変更では、1日ごとに1枚のカードになりました。上のタブに日付があり、最新の日には「最新」と表示されます。検索、並べ替え、期間、トピックは1枚のフィルターカードにまとまり、件数とページボタンは Call ボードと同じくリストの上にあります。選択中のトピックは下線で示します。アラビア語、ドイツ語、韓国語、日本語、中国語、ヒンディー語、ロシア語、スペイン語、ポルトガル語の誤ったラベルと導入文を修正しました。表示のみの変更で、データベース、スコア、ラベル、Call は変わりません。"
 }
