@@ -14,7 +14,7 @@ export function FollowersBoard({ rows }: { rows: FollowTotal[] }) {
   return (
     <div>
       <DocsLink to="builders">{tr("How follower counts work / what isn't counted")}</DocsLink>
-      <TileGrid className="mt-8 grid-cols-1 sm:grid-cols-3">
+      <TileGrid card className="mt-8 grid-cols-1 sm:grid-cols-3">
         <Tile label={tr("Builders followed")} value={t.ranked.length} />
         <Tile label={tr("Follows on Omnivarus")} value={t.total} tone="signal" />
         <Tile label={tr("New in the last 7 days")} value={t.recent} />
@@ -48,11 +48,11 @@ export function FollowersBoard({ rows }: { rows: FollowTotal[] }) {
             )}
           </StateBox>
         ) : (
-          <ol className={t.rankable ? "well" : "well list-none"}>
+          <ol className={t.rankable ? "card" : "card list-none"}>
             {t.ranked.map((r, i) => (
               <li
                 key={r.login}
-                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border p-3 last:border-b-0"
+                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border/60 p-3 last:border-b-0"
               >
                 <Link
                   to="/author/$login"
@@ -72,7 +72,7 @@ export function FollowersBoard({ rows }: { rows: FollowTotal[] }) {
                     loading="lazy"
                     className="avatar size-7 shrink-0"
                   />
-                  <span className="truncate font-mono text-sm">{r.login}</span>
+                  <span className="min-w-0 font-mono text-sm break-all">{r.login}</span>
                 </Link>
                 <div className="flex items-center gap-3">
                   <span className="text-right">
