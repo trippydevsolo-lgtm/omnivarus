@@ -5,6 +5,7 @@ import { builderLicences } from "@/lib/builder-licences";
 import { builderSectorRank, mainSector, type RankRepoIn } from "@/lib/builder-sector-rank";
 import { builderFollowers, type FollowerReading } from "@/lib/builder-followers";
 import { builderMoves, type MoveRowIn } from "@/lib/builder-moves";
+import { MOVES_PAGE } from "@/lib/builders";
 import { builderUpkeep } from "@/lib/builder-upkeep";
 import {
   graphPositions,
@@ -278,6 +279,10 @@ type RisingRow = {
   name: string;
   sector: string;
   stars: number;
+  /** Stars the newest repo gained over the last `days` days (7, or its age when younger). */
+  gain: number;
+  days: number;
+  /** `gain / days`: this week's stars a day. */
   rate: number;
   repo_created_at: string;
   older: number;
@@ -291,54 +296,158 @@ type MoveRow = {
   repos: (RepoRef & HiddenFields) | null;
 };
 
+/** Most rows the Rising list keeps; the page shows RISING_PAGE at a time (builders.ts). */
+const RISING_MAX = 60;
+
 /** `report.failed` is set when a read failed, so callers can skip caching a partial answer. */
 export async function loadBuilders(report?: { failed: boolean }) {
-  const db = await admin();
-  const [rising, moves] = await Promise.all([
-    db.rpc("rising_builders", { max_rows: 60 }),
-    db
-      .from("repo_builders")
-      .select(
-        "login, followers, move, moved_at, repos(full_name, owner, name, stars, sector, flagged, description, topics)",
-      )
-      .not("move", "is", null)
-      .order("moved_at", { ascending: false })
-      .limit(80),
-  ]);
+  const rising = await (await admin()).rpc("rising_builders", { max_rows: 100 });
   if (rising.error) console.error("Rising builders failed", rising.error.message);
-  if (moves.error) console.error("Builder moves failed", moves.error.message);
-  if (report && (rising.error || moves.error)) report.failed = true;
+  if (report && rising.error) report.failed = true;
   return {
     rising: ((rising.data as unknown as RisingRow[] | null) ?? [])
       .flatMap((r) => {
         const ratio = risingRatio(r.rate, r.median, r.older);
         return ratio === null ? [] : [{ ...r, ratio }];
       })
-      .slice(0, 12),
-    // Same exclusion as the Screener: no flagged or adult-content repos in builder moves. Rows saved
-    // before tool accounts stopped making moves (30 Dec 2026) are left out here too.
-    moves: ((moves.data as unknown as MoveRow[] | null) ?? [])
-      .flatMap((m) =>
-        m.repos && isListedRepo(m.repos) && !isToolAccount(m.login)
-          ? [
-              {
-                login: m.login,
-                followers: m.followers,
-                move: m.move,
-                moved_at: m.moved_at,
-                repo: {
-                  full_name: m.repos.full_name,
-                  owner: m.repos.owner,
-                  name: m.repos.name,
-                  stars: m.repos.stars,
-                  sector: m.repos.sector,
-                },
-              },
-            ]
-          : [],
-      )
-      .slice(0, 24),
+      .slice(0, RISING_MAX),
   };
+}
+
+/** Most saved moves read at once; about 115 are on file today (1 Jan 2027). */
+const MOVES_READ_LIMIT = 2000;
+
+export type BuilderMove = {
+  login: string;
+  followers: number | null;
+  move: "started" | "joined";
+  moved_at: string;
+  repo: RepoRef;
+};
+
+/**
+ * Every recorded builder move on a listed repo, newest first, at most `limit`. Same exclusion as
+ * the Screener: no flagged or adult-content repos. Rows saved before tool accounts stopped making
+ * moves (30 Dec 2026) are left out too. Null when the read fails. Pages come from this one list,
+ * so the count and page numbers never include a hidden row.
+ */
+async function readMoves(): Promise<BuilderMove[] | null> {
+  const { data, error } = await (
+    await admin()
+  )
+    .from("repo_builders")
+    .select(
+      "login, followers, move, moved_at, repos(full_name, owner, name, stars, sector, flagged, description, topics)",
+    )
+    .not("move", "is", null)
+    .order("moved_at", { ascending: false })
+    .limit(MOVES_READ_LIMIT);
+  if (error) {
+    console.error("Builder moves failed", error.message);
+    return null;
+  }
+  return ((data as unknown as MoveRow[] | null) ?? []).flatMap((m) =>
+    m.repos && isListedRepo(m.repos) && !isToolAccount(m.login)
+      ? [
+          {
+            login: m.login,
+            followers: m.followers,
+            move: m.move,
+            moved_at: m.moved_at,
+            repo: {
+              full_name: m.repos.full_name,
+              owner: m.repos.owner,
+              name: m.repos.name,
+              stars: m.repos.stars,
+              sector: m.repos.sector,
+            },
+          },
+        ]
+      : [],
+  );
+}
+
+/** One page of the whole move history, newest or oldest first. Throws when the read fails. */
+export async function loadMovesPage(page: number, oldest: boolean) {
+  const all = await readMoves();
+  if (all === null) throw new Error("builder moves failed");
+  return movesPage(all, page, oldest);
+}
+
+/** Pure paging of the move history: the page is clamped to the ones that exist. */
+export function movesPage(all: BuilderMove[], page: number, oldest: boolean) {
+  const total = all.length;
+  const pages = Math.max(1, Math.ceil(total / MOVES_PAGE));
+  const p = Math.min(Math.max(1, page), pages);
+  const ordered = oldest ? [...all].reverse() : all;
+  return {
+    rows: ordered.slice((p - 1) * MOVES_PAGE, p * MOVES_PAGE),
+    total,
+    page: p,
+    pages,
+    first: total ? all[total - 1]!.moved_at : null,
+  };
+}
+
+export type RisingDayRow = {
+  rank: number;
+  owner: string;
+  name: string;
+  sector: string | null;
+  stars: number;
+  gain: number;
+  days: number;
+  rate: number;
+  median: number;
+  older: number;
+  ratio: number;
+};
+
+/**
+ * Rising history: the UTC days on file (newest first) and the list as it stood on `day`, or on
+ * the newest day when `day` is missing or not on file. Server-only table; read with the service key.
+ */
+export async function loadRisingHistory(day: string | null) {
+  const db = await admin();
+  // One row per rising builder per day: at most 100 a day, so 5,000 rows cover weeks of days.
+  const days = await db
+    .from("rising_daily")
+    .select("day")
+    .order("day", { ascending: false })
+    .limit(5000);
+  if (days.error) throw new Error(days.error.message);
+  const list = [...new Set((days.data ?? []).map((r) => r.day as string))];
+  const pick = day && list.includes(day) ? day : (list[0] ?? null);
+  if (!pick) return { days: list, day: null, rows: [] as RisingDayRow[] };
+  const rows = await db
+    .from("rising_daily")
+    .select("rank, owner, name, sector, stars, gain, days, rate, median, older, ratio")
+    .eq("day", pick)
+    .order("rank", { ascending: true })
+    .limit(100);
+  if (rows.error) throw new Error(rows.error.message);
+  return { days: list, day: pick, rows: (rows.data ?? []) as RisingDayRow[] };
+}
+
+/**
+ * Keeps today's Rising list in `rising_daily` once a UTC day: the first hourly tick of the day
+ * records it, later ticks see the day on file and stop after one cheap read.
+ */
+export async function recordRisingDay(): Promise<"recorded" | "on-file" | "failed"> {
+  const db = await admin();
+  const today = new Date().toISOString().slice(0, 10);
+  const seen = await db.from("rising_daily").select("day").eq("day", today).limit(1);
+  if (seen.error) {
+    console.error("Rising history check failed", seen.error.message);
+    return "failed";
+  }
+  if ((seen.data ?? []).length > 0) return "on-file";
+  const { error } = await db.rpc("record_rising_daily");
+  if (error) {
+    console.error("Rising history failed", error.message);
+    return "failed";
+  }
+  return "recorded";
 }
 
 export type BuilderGraph = {

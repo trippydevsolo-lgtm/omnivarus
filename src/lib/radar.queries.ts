@@ -1,4 +1,10 @@
-import { getBuilders, getFollowTotals, getGraph } from "./builders.functions";
+import {
+  getBuilders,
+  getFollowTotals,
+  getGraph,
+  getMoves,
+  getRisingHistory,
+} from "./builders.functions";
 import { keepPreviousData, queryOptions } from "@tanstack/react-query";
 
 import { getMovers } from "./movers.functions";
@@ -144,6 +150,20 @@ export const buildersQuery = queryOptions({
   queryFn: () => getBuilders(),
   staleTime: 60_000,
 });
+
+export const movesQuery = (page: number, oldest: boolean) =>
+  queryOptions({
+    queryKey: ["radar", "builder-moves", page, oldest],
+    queryFn: () => getMoves({ data: { page, oldest } }),
+    staleTime: 60_000,
+  });
+
+export const risingHistoryQuery = (day: string | null) =>
+  queryOptions({
+    queryKey: ["radar", "rising-history", day],
+    queryFn: () => getRisingHistory({ data: { day } }),
+    staleTime: 60_000,
+  });
 
 export const graphQuery = queryOptions({
   queryKey: ["radar", "graph"],

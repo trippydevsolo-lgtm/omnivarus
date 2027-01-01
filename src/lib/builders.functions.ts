@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
 
 import {
   buildGraph,
@@ -6,6 +7,8 @@ import {
   GRAPH_SNAPSHOT_MAX_AGE,
   loadBuilders,
   loadFollowTotals,
+  loadMovesPage,
+  loadRisingHistory,
 } from "./builders.server";
 import { NotCached, pageCache } from "./memo-cache";
 import { snapshotGet } from "./page-snapshots.server";
@@ -14,6 +17,51 @@ import { snapshotGet } from "./page-snapshots.server";
 export const getBuilders = createServerFn({ method: "GET" }).handler(async () =>
   cachedUnlessFailed("builders", loadBuilders),
 );
+
+/** One page of every recorded builder move, newest or oldest first. Public. Kept 2 minutes. */
+export const getMoves = createServerFn({ method: "GET" })
+  .inputValidator((d) =>
+    z
+      .object({
+        page: z.number().int().min(1).max(500).default(1),
+        oldest: z.boolean().default(false),
+      })
+      .parse(d ?? {}),
+  )
+  .handler(async ({ data }) => {
+    try {
+      return await pageCache.get(`moves:${data.oldest ? "old:" : ""}${data.page}`, () =>
+        loadMovesPage(data.page, data.oldest),
+      );
+    } catch (e) {
+      console.error(e);
+      return { rows: [], total: 0, page: data.page, pages: 1, first: null, failed: true as const };
+    }
+  });
+
+/** The Rising list as it stood on one past UTC day, and the days on file. Public. Kept 2 minutes. */
+export const getRisingHistory = createServerFn({ method: "GET" })
+  .inputValidator((d) =>
+    z
+      .object({
+        day: z
+          .string()
+          .regex(/^\d{4}-\d{2}-\d{2}$/)
+          .nullable()
+          .default(null),
+      })
+      .parse(d ?? {}),
+  )
+  .handler(async ({ data }) => {
+    try {
+      return await pageCache.get(`rising-history:${data.day ?? "latest"}`, () =>
+        loadRisingHistory(data.day),
+      );
+    } catch (e) {
+      console.error(e);
+      return { days: [] as string[], day: null, rows: [], failed: true as const };
+    }
+  });
 
 /**
  * `load`'s answer, kept 2 minutes per server instance. When one of its reads failed, the partial
