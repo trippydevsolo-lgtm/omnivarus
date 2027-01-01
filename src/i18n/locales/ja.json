@@ -2189,7 +2189,7 @@
   "The day a quantum computer can break today's RSA and elliptic-curve encryption. Nobody knows when it comes; the clock shows published standards and deadlines, not a prediction.": "量子コンピュータは、今日のRSAと楕円曲線の暗号化を破ることができます。 誰もそれが来るときを知りません。 クロックは、公開された基準と期限が示されている、予測ではありません。",
   "Harvest now, decrypt later": "今収集し、後で解読する（SNDL）",
   "Attackers can record encrypted traffic today and read it once Q-Day arrives. That is why data that must stay secret for years needs post-quantum protection now.": "攻撃者は、暗号化されたトラフィックを今日記録し、Q-Dayが到着したら、それを読むことができます。 そのため、何年もの間秘密に滞在しなければならないデータは、現在ポスト量子の保護を必要とします。",
-  "PQC-ready": "PQC-readyの特長",
+  "PQC-ready": "PQC対応",
   "A library whose scan found post-quantum algorithms (ML-KEM or ML-DSA) in its code. It is name-based triage of public code, not an audit of how they are used.": "スキャンしたライブラリは、そのコードのポスト量アルゴリズム(ML-KEMまたはML-DSA)を発見しました。 パブリックコードの名前ベースのトリアージで、それらがどのように使用されるかの監査ではありません。",
   "Evidence level": "証拠レベル",
   "How far the proof goes for post-quantum support. Mentioned: the names appear in the repo's files. Implemented: it depends on a post-quantum library. Verified (independently tested) and Adopted (measured ecosystem use) stay empty until Omnivarus has a real source for them.": "耐量子対応の証明がどこまでか。言及: 名前がリポジトリのファイルに出る。実装済み: 耐量子ライブラリに依存する。検証済み（独立に試験）と採用済み（生態系での利用を測定）は、Omnivarus に本物の情報源ができるまで空のままです。",
@@ -4770,5 +4770,9 @@
   "Tools, newsletters, funds and research teams that want Omnivarus readings in their own product, beyond what the free public API covers.": "Tools, newsletters, funds and research teams that want Omnivarus readings in their own product, beyond what the free public API covers.",
   "Quick answers to what people ask about Omnivarus most, and how to reach a person when the answer isn't here.": "Quick answers to what people ask about Omnivarus most, and how to reach a person when the answer isn't here.",
   "New badges on the new pages": "新しいページに New バッジ",
-  "The five new pages and Early evidence carry a New mark in the menus, the phone menu and the footer for 14 days from the day they went live, then it goes away by itself. Nothing about you is read or stored to show it.": "5 つの新しいページと「初期シグナル」には、公開日から 14 日間、メニュー、スマホのメニュー、フッターに New の印が付き、その後は自動で消えます。表示のためにあなたの情報を読み取ったり保存したりはしません。"
+  "The five new pages and Early evidence carry a New mark in the menus, the phone menu and the footer for 14 days from the day they went live, then it goes away by itself. Nothing about you is read or stored to show it.": "5 つの新しいページと「初期シグナル」には、公開日から 14 日間、メニュー、スマホのメニュー、フッターに New の印が付き、その後は自動で消えます。表示のためにあなたの情報を読み取ったり保存したりはしません。",
+  "Grid": "グリッド",
+  "Score {v} of 100, line at {line}": "スコア {v} / 100、基準 {line}",
+  "Screener, Builders, Q-Day board and Sweep finds tables match the Call board": "Screener、Builders、Q-Day、Sweep finds の表を Call board に合わせました",
+  "On tablets and desktops these tables now follow the Call board: sort and filter buttons sit in one card above the table, the count and page buttons share the row under it, ranks read 01, 02, 03, and repo names wrap at the slash instead of being cut off. The Q-Day board shows each score with a bar and the 80 line for PQC-ready, and Builders link the loudest repo by its full name. The selected order button uses the underline everywhere, and the Japanese, Korean and Chinese PQC-ready labels are fixed. Display only: no database, score, label or Call changes.": "タブレットとデスクトップでは、これらの表が Call board と同じ形になりました。並べ替えと絞り込みのボタンは表の上の 1 枚のカードにまとまり、件数とページボタンはその下の行に並び、順位は 01、02、03 と表示され、リポジトリ名は切れずにスラッシュの位置で折り返します。Q-Day の表は各スコアをバーと PQC 対応の 80 の線で示し、Builders は最も注目されたリポジトリを正式名でリンクします。選択中の並び順ボタンはどこでも下線で示し、日本語・韓国語・中国語の PQC-ready の表記を修正しました。表示のみの変更で、データベース、スコア、ラベル、Call は変わりません。"
 }

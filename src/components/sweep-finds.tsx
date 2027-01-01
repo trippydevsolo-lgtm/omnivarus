@@ -68,7 +68,12 @@ export function SweepFinds({
 
   return (
     <div>
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      {onOrder ? (
+        <div className={T.bar}>
+          <OrderToggle asc={oldest} onChange={onOrder} labels={["Newest first", "Oldest first"]} />
+        </div>
+      ) : null}
+      <div className={cn("flex flex-wrap items-center justify-between gap-3", onOrder && "mt-3")}>
         <p className="label-mono text-muted-foreground" aria-live="polite">
           {isPending
             ? tr("Loading…")
@@ -83,22 +88,7 @@ export function SweepFinds({
                   })}
           {isFetching && !isPending ? ` · ${tr("updating")}` : ""}
         </p>
-        <div className="flex flex-wrap items-center gap-3">
-          {onOrder ? (
-            <OrderToggle
-              asc={oldest}
-              onChange={onOrder}
-              labels={["Newest first", "Oldest first"]}
-            />
-          ) : null}
-          <Pager
-            page={page}
-            pages={pages}
-            onPage={go}
-            label={tr("Sweep finds pages, top")}
-            compact
-          />
-        </div>
+        <Pager page={page} pages={pages} onPage={go} label={tr("Sweep finds pages, top")} compact />
       </div>
 
       {failed ? (

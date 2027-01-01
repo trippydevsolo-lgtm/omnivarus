@@ -14,6 +14,8 @@ import {
   Breadcrumbs,
   PageHeader,
   Panel,
+  Meter,
+  rank2,
   StateBox,
   T,
   Tile,
@@ -250,32 +252,31 @@ function Leaderboard() {
         className="label-mono mt-12 scroll-mt-[calc(var(--header-h)+1.5rem)] text-muted-foreground"
       >
         {tr("// Ranked by first-pass reading")}
-        {pages > 1 ? (
-          <span className="text-muted-foreground">
-            {" "}
-            · {offset + 1}–{offset + shown.length} {tr("of {length}", { length: data.length })}
-          </span>
-        ) : null}
       </h2>
-      <OrderToggle
-        className="mt-4"
-        asc={asc}
-        labels={["Most ready first", "Least ready first"]}
-        onChange={(next) =>
-          void navigate({
-            search: (prev) => ({ ...prev, asc: next || undefined, page: undefined }),
-            resetScroll: false,
-          })
-        }
-      />
-      <Pager
-        page={page}
-        pages={pages}
-        onPage={goPage}
-        label={tr("Leaderboard pages, top")}
-        className="mt-4"
-        compact
-      />
+      <div className={cn(T.bar, "mt-4")}>
+        <OrderToggle
+          asc={asc}
+          labels={["Most ready first", "Least ready first"]}
+          onChange={(next) =>
+            void navigate({
+              search: (prev) => ({ ...prev, asc: next || undefined, page: undefined }),
+              resetScroll: false,
+            })
+          }
+        />
+      </div>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+        <p className="label-mono text-muted-foreground" aria-live="polite">
+          {offset + 1}–{offset + shown.length} {tr("of {length}", { length: data.length })}
+        </p>
+        <Pager
+          page={page}
+          pages={pages}
+          onPage={goPage}
+          label={tr("Leaderboard pages, top")}
+          compact
+        />
+      </div>
 
       {/* Phone: cards */}
       <ol className="mt-4 grid grid-cols-1 gap-3 md:hidden">
@@ -346,7 +347,7 @@ function Leaderboard() {
           <caption className="sr-only">{tr("Libraries ranked by post-quantum readiness")}</caption>
           <thead className={T.head}>
             <tr className={T.headRow}>
-              <th scope="col" className={`${T.th} w-10`}>
+              <th scope="col" className={`${T.th} w-14`}>
                 #
               </th>
               <th scope="col" className={T.th}>
@@ -364,24 +365,23 @@ function Leaderboard() {
               <th scope="col" className={T.th}>
                 {tr("Reading")}
               </th>
-              <th scope="col" className={T.thNum}>
-                {tr("Score")}
+              <th scope="col" className={cn(T.th, "w-[16%]")}>
+                {tr("Score · line {n}", { n: 80 })}
               </th>
             </tr>
           </thead>
           <tbody>
             {shown.map((r) => (
-              <tr key={r.repo} className={T.row}>
-                <td className={`${T.td} font-mono tabular-nums text-muted-foreground`}>
-                  {rankOf(r.repo)}
-                </td>
+              <tr key={r.repo} className={cn(T.row, "row-tap")}>
+                <td className={T.rank}>{rank2(rankOf(r.repo))}</td>
                 <td className={`${T.td} max-w-[16rem]`}>
                   <Link
                     to="/scanner"
                     search={{ repo: r.repo }}
-                    className="block break-words font-mono hover:text-signal"
+                    className="row-link block break-words font-mono hover:text-signal"
                   >
-                    {r.repo.split("/")[0]}/<wbr />
+                    <span className="text-muted-foreground">{r.repo.split("/")[0]}/</span>
+                    <wbr />
                     {r.repo.split("/")[1]}
                   </Link>
                 </td>
@@ -402,8 +402,21 @@ function Leaderboard() {
                 <td className={`${T.td} text-muted-foreground`}>
                   {r.scannedAt ? scanGrade(r.score, r.codeSearched) : tr("In the queue")}
                 </td>
-                <td className={cn(T.td, "num text-right", tone(r.score))}>
-                  {r.scannedAt ? (r.score ?? "—") : "—"}
+                <td className={T.td}>
+                  {r.scannedAt && r.score !== null ? (
+                    <span className="flex items-center gap-3">
+                      <span className={cn("num-display w-8 text-lg", tone(r.score))}>
+                        {r.score}
+                      </span>
+                      <Meter
+                        value={r.score}
+                        line={80}
+                        label={tr("Score {v} of 100, line at {line}", { v: r.score, line: 80 })}
+                      />
+                    </span>
+                  ) : (
+                    <span className="num-display text-lg text-muted-foreground">—</span>
+                  )}
                 </td>
               </tr>
             ))}

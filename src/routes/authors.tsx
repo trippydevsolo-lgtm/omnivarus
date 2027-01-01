@@ -14,7 +14,7 @@ import { BuilderCard, BuilderRow } from "@/components/builder-card";
 import { FollowButton } from "@/components/follow-button";
 import { FollowersBoard } from "@/components/followers-board";
 import { OwnerMatches } from "@/components/owner-matches";
-import { Breadcrumbs, DocsLink, PageHeader, Panel, StateBox, T } from "@/components/kit";
+import { Breadcrumbs, DocsLink, PageHeader, Panel, rank2, StateBox, T } from "@/components/kit";
 import { PageTabs } from "@/components/page-tabs";
 import { OrderToggle } from "@/components/order-toggle";
 import { Pager } from "@/components/pager";
@@ -572,20 +572,9 @@ function Authors() {
 
           {tab === "ranked" ? (
             <>
-              <div
-                ref={listTop}
-                className="mt-12 flex scroll-mt-[calc(var(--header-h)+1.375rem)] flex-wrap items-center justify-between gap-3"
-              >
-                <div>
-                  <h2 className="label-mono text-muted-foreground">
-                    {tr("// Ranked by best repo")}
-                  </h2>
-                  <p className="label-mono mt-1 text-muted-foreground">
-                    {num(total)} {tr("builders")}
-                    {pages > 1 ? ` · ${num(offset + 1)}–${num(offset + shown.length)}` : ""}
-                  </p>
-                </div>
-                <div className="flex flex-wrap items-center gap-3">
+              <div ref={listTop} className="mt-12 scroll-mt-[calc(var(--header-h)+1.375rem)]">
+                <h2 className="label-mono text-muted-foreground">{tr("// Ranked by best repo")}</h2>
+                <div className={cn(T.bar, "mt-4")}>
                   <OrderToggle
                     asc={asc}
                     onChange={(next) =>
@@ -652,15 +641,20 @@ function Authors() {
                     ))}
                   </div>
                 </div>
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                  <p className="label-mono text-muted-foreground" aria-live="polite">
+                    {num(total)} {tr("builders")}
+                    {pages > 1 ? ` · ${num(offset + 1)}–${num(offset + shown.length)}` : ""}
+                  </p>
+                  <Pager
+                    page={page}
+                    pages={pages}
+                    onPage={goPage}
+                    label={tr("Builders pages, top")}
+                    compact
+                  />
+                </div>
               </div>
-              <Pager
-                page={page}
-                pages={pages}
-                onPage={goPage}
-                label={tr("Builders pages, top")}
-                className="mt-6"
-                compact
-              />
 
               {total === 0 ? (
                 <StateBox className="mt-10">{tr("No authors catalogued yet.")}</StateBox>
@@ -765,7 +759,7 @@ function Authors() {
                       </caption>
                       <thead className={T.head}>
                         <tr className={T.headRow}>
-                          <th scope="col" className={`${T.th} w-10`}>
+                          <th scope="col" className={`${T.th} w-14`}>
                             #
                           </th>
                           <th scope="col" className={T.th}>
@@ -787,15 +781,13 @@ function Authors() {
                       </thead>
                       <tbody className="list-fade">
                         {shown.map((a) => (
-                          <tr key={a.owner} className={T.row}>
-                            <td className={`${T.td} font-mono tabular-nums text-muted-foreground`}>
-                              {a.rank}
-                            </td>
+                          <tr key={a.owner} className={cn(T.row, "row-tap")}>
+                            <td className={T.rank}>{rank2(a.rank)}</td>
                             <td className={`${T.td} max-w-[16rem]`}>
                               <Link
                                 to="/author/$login"
                                 params={{ login: a.owner }}
-                                className="flex min-w-0 items-center gap-2 hover:text-signal"
+                                className="row-link flex min-w-0 items-center gap-2 hover:text-signal"
                               >
                                 {a.avatar_url ? (
                                   <img
@@ -814,8 +806,10 @@ function Authors() {
                               <Link
                                 to="/repo/$owner/$name"
                                 params={{ owner: a.owner, name: a.top_repo }}
-                                className="block font-mono break-all text-muted-foreground hover:text-signal"
+                                className="row-above block break-words font-mono hover:text-signal"
                               >
+                                <span className="text-muted-foreground">{a.owner}/</span>
+                                <wbr />
                                 {a.top_repo}
                               </Link>
                             </td>
@@ -823,7 +817,9 @@ function Authors() {
                             <td className={T.tdNum}>
                               <Count n={a.stars} />
                             </td>
-                            <td className={`${T.td} num text-right`}>{fixed1(a.momentum)}</td>
+                            <td className={T.tdNum}>
+                              <span className="num-display text-lg">{fixed1(a.momentum)}</span>
+                            </td>
                           </tr>
                         ))}
                       </tbody>
