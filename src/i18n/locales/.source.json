@@ -4265,7 +4265,9 @@
   "Sectors: a new card design": "577871434d",
   "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d",
   "Dossier: the new card design": "dab26fa457",
-  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91"
+  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91",
+  "Dossier: the repo header is a card": "cdf3d79427",
+  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -8551,7 +8553,9 @@
   "Sectors: a new card design": "577871434d",
   "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d",
   "Dossier: the new card design": "dab26fa457",
-  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91"
+  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91",
+  "Dossier: the repo header is a card": "cdf3d79427",
+  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -12837,7 +12841,9 @@
   "Sectors: a new card design": "577871434d",
   "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d",
   "Dossier: the new card design": "dab26fa457",
-  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91"
+  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91",
+  "Dossier: the repo header is a card": "cdf3d79427",
+  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -17123,7 +17129,9 @@
   "Sectors: a new card design": "577871434d",
   "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d",
   "Dossier: the new card design": "dab26fa457",
-  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91"
+  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91",
+  "Dossier: the repo header is a card": "cdf3d79427",
+  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -21409,7 +21417,9 @@
   "Sectors: a new card design": "577871434d",
   "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d",
   "Dossier: the new card design": "dab26fa457",
-  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91"
+  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91",
+  "Dossier: the repo header is a card": "cdf3d79427",
+  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -25697,7 +25707,9 @@
   "Sectors: a new card design": "577871434d",
   "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d",
   "Dossier: the new card design": "dab26fa457",
-  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91"
+  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91",
+  "Dossier: the repo header is a card": "cdf3d79427",
+  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -29963,7 +29975,9 @@
   "Sectors: a new card design": "577871434d",
   "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d",
   "Dossier: the new card design": "dab26fa457",
-  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91"
+  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91",
+  "Dossier: the repo header is a card": "cdf3d79427",
+  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -34229,7 +34243,9 @@
   "Sectors: a new card design": "577871434d",
   "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d",
   "Dossier: the new card design": "dab26fa457",
-  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91"
+  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91",
+  "Dossier: the repo header is a card": "cdf3d79427",
+  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -38496,7 +38512,9 @@
   "Sectors: a new card design": "577871434d",
   "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d",
   "Dossier: the new card design": "dab26fa457",
-  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91"
+  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91",
+  "Dossier: the repo header is a card": "cdf3d79427",
+  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -42784,7 +42802,9 @@
   "Sectors: a new card design": "577871434d",
   "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d",
   "Dossier: the new card design": "dab26fa457",
-  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91"
+  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91",
+  "Dossier: the repo header is a card": "cdf3d79427",
+  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -47070,6 +47090,8 @@
   "Sectors: a new card design": "577871434d",
   "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d",
   "Dossier: the new card design": "dab26fa457",
-  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91"
+  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91",
+  "Dossier: the repo header is a card": "cdf3d79427",
+  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa"
  }
 }

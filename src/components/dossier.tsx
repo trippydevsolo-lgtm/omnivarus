@@ -11,7 +11,7 @@ import { repoPath } from "@/lib/feeds";
 import { recordRecent } from "@/hooks/use-recent";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { ArrowUpRight, Check, ChevronDown, Copy, Minus, ShieldCheck, Swords } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, Copy, Minus, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { TRUST_JUMP_OFFSET, TrustJumpRow } from "@/components/trust-jumps";
@@ -440,6 +440,7 @@ export function Dossier({
         </Breadcrumbs>
         <h1 className="display-lg min-w-0 break-words">
           <span className="text-muted-foreground">{repo.owner}/</span>
+          <wbr />
           {repo.name} <AdultTag repo={repo} className="align-middle" />
         </h1>
         <AdultDossierGate repo={repo}>{null}</AdultDossierGate>
@@ -467,8 +468,9 @@ export function Dossier({
 
       <GuardBanner flags={repo.flag_reasons} />
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
-        <div className="min-w-0">
+      {/* Wide card: who and what on top, the reading and the actions in the footer bar. */}
+      <section data-testid="dossier-head" aria-label={repo.full_name} className="card card-wide">
+        <div className="min-w-0 px-4 pt-5 pb-4 sm:px-6 sm:pt-6">
           <div className="flex min-w-0 items-center gap-4">
             {repo.avatar_url ? (
               <img
@@ -481,6 +483,7 @@ export function Dossier({
             ) : null}
             <h1 className="display-lg min-w-0 break-words">
               <span className="text-muted-foreground">{repo.owner}/</span>
+              <wbr />
               {repo.name}
             </h1>
             <OursTag owner={repo.owner} name={repo.name} />
@@ -549,20 +552,6 @@ export function Dossier({
               </button>
             ) : null}
           </div>
-          {/* A stale reading stays in sight even when the rest is folded away. */}
-          <p
-            className={cn(
-              "label-mono mt-4",
-              stale ? "text-warn" : cn("text-muted-foreground", fold),
-            )}
-          >
-            {tr("Last reading")} {stamp(repo.fetched_at)}{" "}
-            {stale
-              ? tr(
-                  "· older than usual: readings normally come hourly, so these numbers may be out of date",
-                )
-              : tr("· kept on file if GitHub is unreachable")}
-          </p>
           <div id="dossier-head-more" className={fold}>
             <FoundLine repo={repo} />
             {/* Flagged and adult repos get no share row: Omnivarus doesn't help spread them. */}
@@ -586,27 +575,35 @@ export function Dossier({
             ) : null}
           </div>
         </div>
-        <div id="dossier-head-actions" className={cn("flex flex-wrap items-start gap-2", fold)}>
-          <WatchButton fullName={repo.full_name} withLabel />
-          <CompareButton fullName={repo.full_name} withLabel />
-          <Link to="/compare" search={{ a: repo.full_name }} className="btn-ghost gap-2">
-            <Swords className="size-4" aria-hidden="true" /> {tr("Compare")}
-          </Link>
-          <a
-            href={gh}
-            target="_blank"
-            rel="noreferrer"
-            className="label-mono inline-flex min-h-11 items-center gap-2 bg-signal px-3 py-1.5 font-bold text-primary-foreground"
+        <div className={cn("card-foot flex-wrap px-4 py-3 sm:px-6", stale ? "" : fold)}>
+          {/* A stale reading stays in sight even when the rest is folded away. */}
+          <p
+            className={cn(
+              "label-mono min-w-0",
+              stale ? "text-warn" : cn("text-muted-foreground", fold),
+            )}
           >
-            {tr("GitHub")} <ArrowUpRight className="size-4" />
-          </a>
-          <ReportRepo
-            repoId={repo.id}
-            fullName={repo.full_name}
-            flagged={repo.flag_reasons.length > 0}
-          />
+            {tr("Last reading")} {stamp(repo.fetched_at)}{" "}
+            {stale
+              ? tr(
+                  "· older than usual: readings normally come hourly, so these numbers may be out of date",
+                )
+              : tr("· kept on file if GitHub is unreachable")}
+          </p>
+          <div id="dossier-head-actions" className={cn("flex flex-wrap items-center gap-2", fold)}>
+            <WatchButton fullName={repo.full_name} withLabel />
+            <CompareButton fullName={repo.full_name} withLabel />
+            <a href={gh} target="_blank" rel="noreferrer" className="btn-cut min-h-11">
+              {tr("GitHub")} <ArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
+            <ReportRepo
+              repoId={repo.id}
+              fullName={repo.full_name}
+              flagged={repo.flag_reasons.length > 0}
+            />
+          </div>
         </div>
-      </div>
+      </section>
 
       {tab === "signal" ? (
         <p

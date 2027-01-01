@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-01",
+    title: msg("Dossier: the repo header is a card"),
+    body: msg(
+      "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-01",
     title: msg("Dossier: the new card design"),
     body: msg(
       "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.",
