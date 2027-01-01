@@ -111,7 +111,7 @@ const SECTIONS: {
     title: msg("Backups"),
     body: [
       msg(
-        "Once a week, on Sunday shortly after 03:00 UTC, our server saves a copy of the long-term history to a private Google Drive folder that belongs to the owner: the daily star counts, the daily Early Signal history, the last 44 days of Early Signal scores, every Call and its grades, and the sector history. Hourly star readings are left out. Each table is one compressed CSV file, split into several once it passes 50,000 rows, in a dated folder with a list of the files, sizes and row counts.",
+        "Once a week, on Sunday shortly after 03:00 UTC, our server saves a copy of the long-term history to a private Google Drive folder that belongs to the owner: the daily star counts, the daily Early Signal history, the last 44 days of Early Signal scores, every Call and its grades, the sector history and the daily evidence history. Hourly star readings are left out. Each table is one compressed CSV file, split into several once it passes 50,000 rows, in a dated folder with a list of the files, sizes and row counts.",
       ),
       msg(
         "A copy holds finished UTC days only, because the current day is still changing; that day goes in the next copy. Before a copy counts as finished, the rows in the files are checked against the database, and a copy that differs stops the run. The 8 newest copies are kept, and the first copy of each month is kept for good; older ones are moved to the Drive bin, which Google empties after 30 days. Only folders the backup made are ever touched.",
@@ -199,6 +199,9 @@ const SECTIONS: {
       ),
       msg(
         "Every tracked repository is re-read from GitHub about once an hour. Once a day a discovery sweep looks for newly created repositories already picking up stars, whatever their sector. Outside evidence (Hacker News, contributors, stargazers) is gathered for about ten repositories an hour, the most promising first, and refreshed every three days. The score is a signal, not advice.",
+      ),
+      msg(
+        "Evidence history: since 1 Jan 2027 every outside-evidence check is also saved to an add-only table, one row per repository per UTC day, with its Hacker News points and post and its notable stargazers. Rows are never changed or deleted, not even by our own server, and each dossier lists them under Evidence history. Checks before 1 Jan 2027 were not kept: a repository's first row is its last check before that day, dated when it ran. Each Call receipt also shows the readings saved with the Call, under Why it was called; they are part of the Call's fingerprint in the daily record. Evidence counts in the Early Signal only through its Hacker News (10 points) and notable-stargazer (15 points) parts and in confidence; the history itself feeds nothing.",
       ),
     ],
   },

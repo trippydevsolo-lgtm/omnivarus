@@ -6,6 +6,7 @@ import { Check, Copy } from "lucide-react";
 import { useState } from "react";
 
 import { Receipt, day } from "@/components/call-receipt";
+import { CallWhy } from "@/components/call-why";
 import { Breadcrumbs, DocsLink, PageHeader } from "@/components/kit";
 import { RouteError } from "@/components/route-states";
 import { CALL_THRESHOLD } from "@/lib/early";
@@ -95,9 +96,12 @@ function CallPage() {
       />
       {/* Desktop: receipt on the left at reading width, share and navigation beside it. */}
       <div className="mt-8 lg:grid lg:grid-cols-[minmax(0,44rem)_minmax(0,1fr)] lg:items-start lg:gap-10">
-        <ol>
-          <Receipt c={c} n={num} standalone />
-        </ol>
+        <div className="min-w-0">
+          <ol>
+            <Receipt c={c} n={num} standalone />
+          </ol>
+          <CallWhy reasons={c.reasons} calledAt={c.called_at} confidence={c.confidence} />
+        </div>
         <div className="lg:sticky lg:top-24">
           <div className="mt-6 flex flex-wrap items-center gap-3 lg:mt-0">
             <button type="button" onClick={copy} className="btn-line">

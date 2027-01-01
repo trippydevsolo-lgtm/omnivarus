@@ -1562,7 +1562,7 @@ export async function loadCall(n: number) {
   const [row, total] = await Promise.all([
     db
       .from("calls")
-      .select(CALL_COLS)
+      .select(`${CALL_COLS}, reasons`)
       .order("called_at", { ascending: true })
       .order("id", { ascending: true })
       .range(n - 1, n - 1),
