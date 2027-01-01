@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-01",
+    title: msg("Builders on the card design"),
+    body: msg(
+      "The Builders page moves to the card design. The top three builders are tall cards with their rank in the tab, the first in green. In Cards view each builder is a card with the rank tab, Repos, Stars and Momentum side by side, the top-10% bar, and the loudest repo with Open in the footer. On phones the ranking is one card of rows, and on tablets and desktops the table sits on the same surface. Rising builders are cards with how many times faster their newest repo is in the tab, and Builder moves are cards with the day the move was seen. Builder and repo names wrap instead of being cut off, and the selected Table or Cards view uses the underline. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-01",
     title: msg("The rest of Calls on the card design"),
     body: msg(
       "The Call board, Already called, Results, Sweep finds, Tamper-proof record and Early evidence move to the card design. On phones each board row, Call, result, find and evidence repo is a card with its rank or Call number in the tab and the full name wrapping at the slash instead of being cut off. A Call's tab is green for a Hit and red for a Miss; red stays reserved for Misses. The board's selected filter uses the underline, and a repo over the line is no longer shown in magenta, which stays for Breakouts and Q-Day. The record's latest fingerprint is a card with Check it now in the footer. Display only: no database, score, label, flag or Call changes.",

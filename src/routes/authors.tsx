@@ -5,7 +5,7 @@ import { RouteError } from "@/components/route-states";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 
-import { LayoutGrid, List, Search } from "lucide-react";
+import { ArrowUpRight, LayoutGrid, List, Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { z } from "zod";
 
@@ -267,7 +267,7 @@ function Authors() {
         </div>
       ) : (
         <>
-          <div className="mt-10 max-w-4xl">
+          <div className="mt-10 max-w-5xl">
             {tab === "rising" ? (
               <Panel
                 level={2}
@@ -283,54 +283,62 @@ function Authors() {
                     {tr("No builder's newest repo is outrunning their own history right now.")}
                   </StateBox>
                 ) : (
-                  <ul className="panel">
+                  <ul className="grid grid-cols-1 gap-3 md:grid-cols-2" data-testid="rising-cards">
                     {builders.rising.map((r) => (
-                      <li
-                        key={r.owner}
-                        className="row-tap grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border p-3 last:border-b-0 hover:bg-foreground/5"
-                      >
-                        <div className="min-w-0">
-                          <Link
-                            to="/author/$login"
-                            params={{ login: r.owner }}
-                            className="row-link flex min-w-0 items-center gap-2 hover:text-signal"
-                          >
-                            {r.avatar_url ? (
-                              <img
-                                src={`${r.avatar_url}&s=48`}
-                                alt=""
-                                width={20}
-                                height={20}
-                                loading="lazy"
-                                className="avatar size-5 shrink-0"
-                              />
-                            ) : null}
-                            <span className="truncate font-mono text-sm">{r.owner}</span>
-                          </Link>
-                          <Link
-                            to="/repo/$owner/$name"
-                            params={{ owner: r.owner, name: r.name }}
-                            className="row-above mt-0.5 block py-1 text-xs text-muted-foreground hover:text-signal"
-                          >
-                            <span className="block truncate">
-                              {tr("Newest: {name}", { name: r.name })}
-                            </span>
-                            {/* Both speeds on their own line, never cut: on a phone the old single
-                                line truncated before the usual speed. */}
-                            <span className="num block">
-                              {tr("{rate} stars/day vs {usual} usual", {
-                                rate: num(round1(r.rate)),
-                                usual: num(round1(r.median)),
-                              })}
-                            </span>
-                          </Link>
-                        </div>
-                        <div className="row-above flex items-center gap-3">
-                          <span className="num-display text-lg text-signal">
+                      <li key={r.owner} className="min-w-0">
+                        <article className="card row-tap h-full">
+                          <span className="card-tab num" data-tone="signal">
                             ×{num(round1(r.ratio))}
                           </span>
-                          <FollowButton login={r.owner} />
-                        </div>
+                          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 px-4 pt-3">
+                            <div className="min-w-0">
+                              <Link
+                                to="/author/$login"
+                                params={{ login: r.owner }}
+                                className="row-link flex min-w-0 items-start gap-2 hover:text-signal"
+                              >
+                                {r.avatar_url ? (
+                                  <img
+                                    src={`${r.avatar_url}&s=48`}
+                                    alt=""
+                                    width={20}
+                                    height={20}
+                                    loading="lazy"
+                                    className="avatar mt-px size-5 shrink-0"
+                                  />
+                                ) : null}
+                                <span className="min-w-0 font-mono text-sm break-all">
+                                  {r.owner}
+                                </span>
+                              </Link>
+                              <p className="mt-1.5 text-xs break-all text-muted-foreground">
+                                {tr("Newest: {name}", { name: r.name })}
+                              </p>
+                            </div>
+                            <span className="row-above">
+                              <FollowButton login={r.owner} />
+                            </span>
+                          </div>
+                          <p className="num mt-4 px-4 text-sm break-words">
+                            {tr("{rate} stars/day vs {usual} usual", {
+                              rate: num(round1(r.rate)),
+                              usual: num(round1(r.median)),
+                            })}
+                          </p>
+                          <div className="card-foot mt-4 justify-end px-4 py-3">
+                            <Link
+                              to="/repo/$owner/$name"
+                              params={{ owner: r.owner, name: r.name }}
+                              className="row-above btn-cut min-h-11 md:pointer-fine:min-h-9"
+                            >
+                              {tr("Open")} <ArrowUpRight className="size-3" aria-hidden="true" />
+                              <span className="sr-only">
+                                {" "}
+                                {r.owner}/{r.name}
+                              </span>
+                            </Link>
+                          </div>
+                        </article>
                       </li>
                     ))}
                   </ul>
@@ -352,39 +360,51 @@ function Authors() {
                     )}
                   </StateBox>
                 ) : (
-                  <ul className="panel">
+                  <ul className="grid grid-cols-1 gap-3" data-testid="moves-cards">
                     {builders.moves.map((m) => (
-                      <li
-                        key={`${m.login}/${m.repo.full_name}`}
-                        className="border-b border-border p-3 last:border-b-0"
-                      >
-                        <p className="min-w-0 break-words text-sm">
-                          <Link
-                            to="/author/$login"
-                            params={{ login: m.login }}
-                            className="inline-flex min-h-11 items-center break-all font-mono text-signal hover:underline md:pointer-fine:min-h-0"
-                          >
-                            {m.login}
-                          </Link>{" "}
-                          {m.move}{" "}
-                          <Link
-                            to="/repo/$owner/$name"
-                            params={{ owner: m.repo.owner, name: m.repo.name }}
-                            className="inline-flex min-h-11 items-center break-all font-mono underline underline-offset-4 hover:text-signal md:pointer-fine:min-h-0"
-                          >
-                            {m.repo.full_name}
-                          </Link>
-                        </p>
-                        <p className="label-mono mt-1 text-muted-foreground">
-                          {m.followers !== null ? (
-                            <>
-                              <Count n={m.followers} /> followers ·{" "}
-                            </>
-                          ) : (
-                            ""
-                          )}
-                          {tr("seen")} {m.moved_at.slice(0, 10)}
-                        </p>
+                      <li key={`${m.login}/${m.repo.full_name}`} className="min-w-0">
+                        <article className="card h-full">
+                          <span className="card-tab num">
+                            {tr("seen")} {m.moved_at.slice(0, 10)}
+                          </span>
+                          <p className="min-w-0 px-4 pt-3 text-sm break-words">
+                            <Link
+                              to="/author/$login"
+                              params={{ login: m.login }}
+                              className="inline-flex min-h-11 items-center break-all font-mono text-signal hover:underline md:pointer-fine:min-h-0"
+                            >
+                              {m.login}
+                            </Link>{" "}
+                            {m.move}{" "}
+                            <Link
+                              to="/repo/$owner/$name"
+                              params={{ owner: m.repo.owner, name: m.repo.name }}
+                              className="inline-flex min-h-11 items-center break-all font-mono underline underline-offset-4 hover:text-signal md:pointer-fine:min-h-0"
+                            >
+                              <span className="text-muted-foreground">{m.repo.owner}/</span>
+                              <wbr />
+                              {m.repo.name}
+                            </Link>
+                          </p>
+                          <div className="card-foot mt-3 px-4 py-3">
+                            <span className="label-mono text-muted-foreground">
+                              {m.followers !== null
+                                ? tr("{followers} GitHub followers", {
+                                    followers: num(m.followers),
+                                  })
+                                : null}
+                            </span>
+                            <Link
+                              to="/repo/$owner/$name"
+                              params={{ owner: m.repo.owner, name: m.repo.name }}
+                              tabIndex={-1}
+                              className="btn-cut min-h-11 md:pointer-fine:min-h-9"
+                            >
+                              {tr("Open")} <ArrowUpRight className="size-3" aria-hidden="true" />
+                              <span className="sr-only"> {m.repo.full_name}</span>
+                            </Link>
+                          </div>
+                        </article>
                       </li>
                     ))}
                   </ul>
@@ -466,11 +486,11 @@ function Authors() {
                         className={cn(
                           "label-mono inline-flex min-h-9 items-center gap-1.5 border px-3 transition-colors",
                           search.view === v
-                            ? "border-signal text-signal"
+                            ? "is-on border-signal"
                             : "border-border/60 text-muted-foreground hover:text-foreground",
                         )}
                       >
-                        <Icon className="size-3.5" aria-hidden="true" /> {label}
+                        <Icon className="size-3.5" aria-hidden="true" /> {tr(label)}
                       </Link>
                     ))}
                   </div>
@@ -490,40 +510,67 @@ function Authors() {
               ) : (
                 <>
                   {page === 1 && (
-                    <ol className="panel mt-10 hidden grid-cols-1 md:grid md:grid-cols-3">
+                    <ol
+                      className="mt-10 hidden grid-cols-3 gap-3 md:grid"
+                      data-testid="builders-podium"
+                    >
                       {podium.map((a, i) => (
-                        <li key={a.owner} className="p-6 shadow-[-1px_-1px_0_0_var(--border)]">
-                          <p className="font-display text-5xl font-black text-outline">
-                            {String(i + 1).padStart(2, "0")}
-                          </p>
-                          <div className="mt-4 flex min-w-0 items-center gap-3">
-                            {a.avatar_url ? (
-                              <img
-                                src={`${a.avatar_url}&s=128`}
-                                alt=""
-                                width={56}
-                                height={56}
-                                className="avatar size-14 shrink-0"
-                              />
-                            ) : null}
-                            <div className="min-w-0">
-                              <Link
-                                to="/author/$login"
-                                params={{ login: a.owner }}
-                                className="display-sm block truncate hover:text-signal"
-                              >
-                                {a.owner}
-                              </Link>
-                              <SectorChip sector={a.top_sector} />
+                        <li key={a.owner} className="min-w-0">
+                          <article className="card card-feature row-tap h-full">
+                            <span
+                              className="card-tab num"
+                              data-tone={i === 0 ? "signal" : undefined}
+                            >
+                              #{String(i + 1).padStart(2, "0")}
+                            </span>
+                            <div className="flex min-w-0 items-start gap-3 px-5 pt-4">
+                              {a.avatar_url ? (
+                                <img
+                                  src={`${a.avatar_url}&s=128`}
+                                  alt=""
+                                  width={56}
+                                  height={56}
+                                  className="avatar size-14 shrink-0"
+                                />
+                              ) : null}
+                              <div className="min-w-0">
+                                <Link
+                                  to="/author/$login"
+                                  params={{ login: a.owner }}
+                                  className="row-link display-sm block break-all hover:text-signal"
+                                >
+                                  {a.owner}
+                                </Link>
+                                <SectorChip sector={a.top_sector} />
+                              </div>
                             </div>
-                          </div>
-                          <p className="num-display mt-4 text-3xl text-signal">
-                            {fixed1(a.momentum)}
-                          </p>
-                          <p className="label-mono text-muted-foreground">
-                            {tr("best repo momentum")} ·{" "}
-                            {a.repos === 1 ? tr("1 repo") : tr("{n} repos", { n: a.repos })}
-                          </p>
+                            <dl className="card-stats mt-5 px-5">
+                              <div>
+                                <dt className="label-mono text-muted-foreground">
+                                  {tr("best repo momentum")}
+                                </dt>
+                                <dd className="num-display mt-1 text-3xl text-signal">
+                                  {fixed1(a.momentum)}
+                                </dd>
+                              </div>
+                              <div>
+                                <dt className="label-mono text-muted-foreground">{tr("Repos")}</dt>
+                                <dd className="num-display mt-1 text-3xl">{num(a.repos)}</dd>
+                              </div>
+                            </dl>
+                            <div className="card-foot mt-5 px-5 py-3">
+                              <Link
+                                to="/repo/$owner/$name"
+                                params={{ owner: a.owner, name: a.top_repo }}
+                                className="row-above label-mono min-w-0 break-all text-muted-foreground hover:text-signal"
+                              >
+                                {tr("Loudest: {top_repo}", { top_repo: a.top_repo })}
+                              </Link>
+                              <span aria-hidden="true" className="btn-cut">
+                                {tr("Open")} <ArrowUpRight className="size-3" />
+                              </span>
+                            </div>
+                          </article>
                         </li>
                       ))}
                     </ol>
@@ -533,7 +580,7 @@ function Authors() {
                   {!cards ? (
                     <ol
                       aria-label={tr("Builders ranked by best repo momentum")}
-                      className="list-fade mt-6 border-t border-border md:hidden"
+                      className="card list-fade mt-6 md:hidden"
                     >
                       {shown.map((a) => (
                         <BuilderRow key={a.owner} author={a} rank={a.rank} />
@@ -554,7 +601,7 @@ function Authors() {
                   ) : null}
 
                   {/* Tablet and up in table view */}
-                  <div className={cn(T.wrap, "mt-6 hidden", !cards && "md:block")}>
+                  <div className={cn("card mt-6 hidden overflow-x-auto", !cards && "md:block")}>
                     <table className={T.table}>
                       <caption className="sr-only">
                         {tr("Builders with their loudest repo, repo count, stars and momentum")}
@@ -587,7 +634,7 @@ function Authors() {
                             <td className={`${T.td} font-mono tabular-nums text-muted-foreground`}>
                               {a.rank}
                             </td>
-                            <td className={`${T.td} max-w-[14rem]`}>
+                            <td className={`${T.td} max-w-[16rem]`}>
                               <Link
                                 to="/author/$login"
                                 params={{ login: a.owner }}
@@ -603,19 +650,19 @@ function Authors() {
                                     className="avatar size-5 shrink-0"
                                   />
                                 ) : null}
-                                <span className="truncate font-mono">{a.owner}</span>
+                                <span className="min-w-0 font-mono break-all">{a.owner}</span>
                               </Link>
                             </td>
-                            <td className={`${T.td} max-w-[14rem]`}>
+                            <td className={`${T.td} max-w-[16rem]`}>
                               <Link
                                 to="/repo/$owner/$name"
                                 params={{ owner: a.owner, name: a.top_repo }}
-                                className="block truncate font-mono text-muted-foreground hover:text-signal"
+                                className="block font-mono break-all text-muted-foreground hover:text-signal"
                               >
                                 {a.top_repo}
                               </Link>
                             </td>
-                            <td className={T.tdNum}>{a.repos}</td>
+                            <td className={T.tdNum}>{num(a.repos)}</td>
                             <td className={T.tdNum}>
                               <Count n={a.stars} />
                             </td>
