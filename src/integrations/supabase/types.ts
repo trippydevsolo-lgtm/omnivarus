@@ -901,6 +901,55 @@ export type Database = {
         }
         Relationships: []
       }
+      rising_daily: {
+        Row: {
+          day: string
+          days: number
+          gain: number
+          median: number
+          name: string
+          older: number
+          owner: string
+          rank: number
+          rate: number
+          ratio: number
+          recorded_at: string
+          sector: string | null
+          stars: number
+        }
+        ComputedFields: never
+        Insert: {
+          day: string
+          days: number
+          gain: number
+          median: number
+          name: string
+          older: number
+          owner: string
+          rank: number
+          rate: number
+          ratio: number
+          recorded_at?: string
+          sector?: string | null
+          stars: number
+        }
+        Update: {
+          day?: string
+          days?: number
+          gain?: number
+          median?: number
+          name?: string
+          older?: number
+          owner?: string
+          rank?: number
+          rate?: number
+          ratio?: number
+          recorded_at?: string
+          sector?: string | null
+          stars?: number
+        }
+        Relationships: []
+      }
       roadmap_votes: {
         Row: {
           created_at: string
@@ -1342,6 +1391,7 @@ export type Database = {
         Returns: boolean
       }
       radar_overview: { Args: Record<PropertyKey, never>; Returns: Json }
+      record_rising_daily: { Args: Record<PropertyKey, never>; Returns: number }
       rename_repos: { Args: { payload: Json }; Returns: number }
       repo_day_close: {
         Args: { from_day: string; to_day: string }
