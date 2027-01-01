@@ -13,6 +13,8 @@ export type RoadmapItem = {
   /** Extra phrases a suggestion may use for the same thing. All words of one phrase must appear. */
   match: string[];
   status?: ItemStatus;
+  /** The day it went live (YYYY-MM-DD), only where our own records give one. Never estimated. */
+  date?: string;
 };
 
 export type Phase = { id: string; name: string; when: string; aim: string; items: RoadmapItem[] };
@@ -38,6 +40,7 @@ export const PHASES: Phase[] = [
         ),
         match: ["malware guard", "malware warning", "flag malware", "scam repos", "fake repos"],
         status: "shipped",
+        date: "2026-12-18",
       },
       {
         id: "error-tracking",
@@ -47,6 +50,7 @@ export const PHASES: Phase[] = [
         ),
         match: ["error tracking", "crash reports", "uptime check", "site down alert", "sentry"],
         status: "shipped",
+        date: "2026-12-20",
       },
       {
         id: "your-data",
@@ -56,6 +60,7 @@ export const PHASES: Phase[] = [
         ),
         match: ["download my data", "my data", "data request", "popia", "gdpr", "export account"],
         status: "shipped",
+        date: "2026-12-21",
       },
       {
         id: "rate-limit-watch",
@@ -65,6 +70,7 @@ export const PHASES: Phase[] = [
         ),
         match: ["rate limit", "github limit", "api limit", "readings stalled", "rate-limit watch"],
         status: "shipped",
+        date: "2026-12-21",
       },
       {
         id: "discord-alerts",
@@ -80,6 +86,7 @@ export const PHASES: Phase[] = [
           "alerts",
         ],
         status: "shipped",
+        date: "2026-12-20",
       },
       {
         id: "watchlist-alerts",
@@ -89,6 +96,7 @@ export const PHASES: Phase[] = [
         ),
         match: ["watchlist alerts", "repo alerts", "notify me", "notifications", "alert badge"],
         status: "shipped",
+        date: "2026-12-20",
       },
       {
         id: "home-hit-rate",
@@ -236,10 +244,11 @@ export const PHASES: Phase[] = [
         id: "speed-pass",
         title: msg("Speed pass"),
         text: msg(
-          "Faster first load and lighter pages, measured before and after. Google PageSpeed Insights now scores the home page 100 for performance on both phone and desktop (19 Dec 2026), up from 53 to 55 on phones.",
+          "Faster first load and lighter pages, measured before and after. On 19 Dec 2026 Google PageSpeed Insights scored the home page 100 for performance on phone and desktop, up from 53 to 55 on phones. Later lab runs vary (46 to 67 on 30 Dec 2026), so the speed work goes on.",
         ),
         match: ["faster loading", "page speed", "performance", "slow site", "load time"],
         status: "shipped",
+        date: "2026-12-19",
       },
       {
         id: "share-images",

@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-01",
+    title: msg("The Roadmap as a commit graph"),
+    body: msg(
+      "The main roadmap now reads like a git log: one line from the first shipped item to the last planned one. Shipped items sit on the solid green part as one-line commits with their date where our records give one, and open to show the details. A HEAD marker shows where we are today, work in progress branches off, and planned work sits on the dashed part. The Speed pass item now says later lab runs vary (46 to 67 on 30 Dec 2026) instead of implying the 100 still holds, and the Shipped, In progress and Planned labels are fixed in several languages. Display only: no database, score, label or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-01",
     title: msg("Sort cards on phones, and the Sectors table on the card design"),
     body: msg(
       "Sorting now sits in one card above the list on every screen size, phones included: Screener, Weekly movers, Already called, Results, Early evidence and the Builders Rising and Moves tabs. On Sectors, search, filters, sort and CSV share that card, and the desktop table sits on the card design with ranks read 01, 02, 03. The builder profile's sector footprint and the sector history numbers table use the same table style. Display only: no database, score, label or Call changes.",
