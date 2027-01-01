@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-01",
+    title: msg("New badges on the new pages"),
+    body: msg(
+      "The five new pages and Early evidence carry a New mark in the menus, the phone menu and the footer for 14 days from the day they went live, then it goes away by itself. Nothing about you is read or stored to show it.",
+    ),
+  },
+  {
+    date: "2027-01-01",
     title: msg(
       "About, Public API, Support, Pricing and Partners pages, and every page in the menus",
     ),
