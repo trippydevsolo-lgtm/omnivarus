@@ -25,8 +25,8 @@ export function OpenSource() {
   const people = { isPending: q.isPending, data: q.data?.contributors };
 
   return (
-    <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-      <div className="min-w-0">
+    <div className="flex flex-col gap-10">
+      <div className="mx-auto w-full min-w-0 max-w-3xl">
         <a
           href={REPO_URL}
           target="_blank"
@@ -132,7 +132,7 @@ export function OpenSource() {
         </div>
       </div>
 
-      <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {HELP_WAYS.map((w, i) => {
           const inner = (
             <>
