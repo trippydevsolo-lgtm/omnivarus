@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-01",
+    title: msg("Sectors: cards say they open"),
+    body: msg(
+      "On phones and tablets each card in the Sectors table now says Show details under its figures, and Hide details once it is open, so it is clear the card opens. Opening one card still leaves the cards next to it unchanged. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-01",
     title: msg("Calls: the new card design"),
     body: msg(
       "Call receipts, the Top 5 on the Calls page and the links to the other Calls pages now use the new Omnivarus card design: a matte black card with a lit edge and a tab with the Call number, green when the 7-day grade was a hit. Each receipt ends with its Early Signal score and an Open receipt and share button. The Open button on sector cards now works too. Display only: no database, score, label, flag or Call changes.",
