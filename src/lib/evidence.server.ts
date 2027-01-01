@@ -95,3 +95,38 @@ async function readEvidencePage(q: EvidenceQuery): Promise<EvidencePage> {
     since: oldest.data?.[0]?.ext_at ?? null,
   };
 }
+
+export type EvidenceDay = {
+  day: string;
+  checked_at: string;
+  hn_points: number;
+  notable_count: number;
+  hn_title: string | null;
+  hn_id: string | null;
+};
+
+/** The newest days of one repo's evidence history (evidence_daily, add-only), newest first. */
+export const EVIDENCE_HISTORY_DAYS = 60;
+
+export function loadEvidenceHistory(repoId: number): Promise<EvidenceDay[]> {
+  return publicApiCache.get(`evidence-history:${repoId}`, async () => {
+    const res = await publicDb()
+      .from("evidence_daily")
+      .select("day, checked_at, hn_points, notable_count, ext")
+      .eq("repo_id", repoId)
+      .order("day", { ascending: false })
+      .limit(EVIDENCE_HISTORY_DAYS);
+    if (res.error) throw new Error("Evidence history unavailable");
+    return (res.data ?? []).map((r) => {
+      const hn = (r.ext as Ext | null)?.hn ?? null;
+      return {
+        day: r.day,
+        checked_at: r.checked_at,
+        hn_points: r.hn_points,
+        notable_count: r.notable_count,
+        hn_title: hn?.top_title ?? null,
+        hn_id: hn?.top_id ?? null,
+      };
+    });
+  });
+}

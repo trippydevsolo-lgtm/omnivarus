@@ -1,6 +1,6 @@
 // /calls/evidence: every repo with early evidence on file (Hacker News posts, notable stargazers),
 // 20 a page. Page, sort and filters live in the URL, so Back and shared links keep the view.
-// Stored rows only; evidence never changes a score, label, flag or Call.
+// Stored rows only. The evidence feeds two Early Signal parts; this page itself changes nothing.
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect, useId, useState } from "react";
@@ -135,7 +135,7 @@ function EvidencePage() {
         </h2>
         <p className="mt-3 max-w-3xl text-muted-foreground">
           {tr(
-            "While a repo's Early Signal warms up, Omnivarus looks for outside signs that people have noticed it: Hacker News posts about it, and well-known developers among its stargazers. About ten repos are checked an hour. This is context only: it never changes a score, a label or a Call.",
+            "While a repo's Early Signal warms up, Omnivarus looks for outside signs that people have noticed it: Hacker News posts about it, and well-known developers among its stargazers. About ten repos are checked an hour. These are two of the six Early Signal parts (10 and 15 of its 100 points) and count towards confidence, but evidence alone never makes a Call.",
           )}
         </p>
         <p className="mt-2">

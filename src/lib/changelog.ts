@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-01",
+    title: msg("Calls: why each Call was made, and evidence history"),
+    body: msg(
+      "Every Call receipt now has a Why it was called section: the readings saved with the Call at the moment it was made, with the Hacker News post and the score parts, never today's figures. They are part of the Call's fingerprint in the daily record, so they cannot change unnoticed. Every outside-evidence check is now also kept in an add-only evidence history, one row per repo per day, shown on each dossier under Evidence history and copied in the weekly backup. History starts on 1 Jan 2027; earlier checks were not kept.",
+    ),
+  },
+  {
+    date: "2027-01-01",
     title: msg("Calls: Early evidence gets its own tab"),
     body: msg(
       "Early evidence now has its own tab under Called it, with every repo checked so far instead of the newest 60: 20 to a page, a page number you can type, and sorting by newest check, HN points, notable stargazers or Early Signal, plus filters for the kind of evidence and the sector. The page and filters stay in the address, so Back and shared links work. How it works is now a short lesson for newcomers in four steps, with a real graded Call as the example; the full rules stay in Docs.",

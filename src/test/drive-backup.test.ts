@@ -15,13 +15,14 @@ const weekly = (start: string, n: number) =>
   );
 
 describe("weekly Drive backup", () => {
-  it("copies the five long-term tables and never the hourly readings", () => {
+  it("copies the six long-term tables and never the hourly readings", () => {
     expect(BACKUP_TABLES.map((t) => t.table)).toEqual([
       "repo_daily",
       "early_daily",
       "early_history",
       "calls",
       "sector_daily",
+      "evidence_daily",
     ]);
   });
 

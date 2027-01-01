@@ -1,5 +1,5 @@
 // The Early evidence tab (/calls/evidence): what it can sort and filter by, shared by the page and
-// the server. Display only: evidence never changes a score, label, flag or Call.
+// the server. The list is display only; the evidence itself feeds two Early Signal parts.
 import { msg } from "@/i18n/messages";
 
 export const EVIDENCE_PAGE_SIZE = 20;

@@ -71,6 +71,7 @@ import {
   trendingStreak,
 } from "@/lib/dossier";
 import { earlyView, whyRising, type Facts, type Parts } from "@/lib/early";
+import { EvidenceHistory } from "@/components/evidence-history";
 import { firstReading, sourceLabel } from "@/lib/found-at";
 import { pqGrade, scanGrade } from "@/lib/pq";
 import {
@@ -952,6 +953,9 @@ export function Dossier({
               )}
             </Panel>
           </SwipeRow>
+          <div className="mt-10">
+            <EvidenceHistory repoId={repo.id} />
+          </div>
         </div>
       </Group>
 
