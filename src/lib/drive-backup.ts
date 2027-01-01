@@ -16,7 +16,13 @@ export const EARLY_HISTORY_DAYS = 44;
 
 export type BackupTable = {
   table:
-    "repo_daily" | "early_daily" | "early_history" | "calls" | "sector_daily" | "evidence_daily";
+    | "repo_daily"
+    | "early_daily"
+    | "early_history"
+    | "calls"
+    | "sector_daily"
+    | "evidence_daily"
+    | "rising_daily";
   columns: readonly string[];
   /** A unique order, so pages never overlap. */
   order: readonly string[];
@@ -104,6 +110,26 @@ export const BACKUP_TABLES: readonly BackupTable[] = [
     table: "evidence_daily",
     columns: ["day", "repo_id", "checked_at", "hn_points", "notable_count", "ext", "recorded_at"],
     order: ["day", "repo_id"],
+    byDay: true,
+  },
+  {
+    table: "rising_daily",
+    columns: [
+      "day",
+      "rank",
+      "owner",
+      "name",
+      "sector",
+      "stars",
+      "gain",
+      "days",
+      "rate",
+      "median",
+      "ratio",
+      "older",
+      "recorded_at",
+    ],
+    order: ["day", "owner"],
     byDay: true,
   },
 ];

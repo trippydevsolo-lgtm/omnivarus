@@ -282,7 +282,7 @@ export const GLOSSARY = {
   risingBuilder: {
     title: msg("Rising builder"),
     body: msg(
-      "A GitHub account whose tracked repos gained the most momentum recently. Only repos Omnivarus tracks count, so a builder's work elsewhere is not included.",
+      "A builder whose newest tracked repo gained stars over the last 7 days at least 2× faster than the middle of their older tracked repos. Only repos Omnivarus tracks count. Display only: it never feeds Early Signal, Calls or a label.",
     ),
     anchor: "builders",
   },

@@ -15,7 +15,7 @@ const weekly = (start: string, n: number) =>
   );
 
 describe("weekly Drive backup", () => {
-  it("copies the six long-term tables and never the hourly readings", () => {
+  it("copies the seven long-term tables and never the hourly readings", () => {
     expect(BACKUP_TABLES.map((t) => t.table)).toEqual([
       "repo_daily",
       "early_daily",
@@ -23,6 +23,7 @@ describe("weekly Drive backup", () => {
       "calls",
       "sector_daily",
       "evidence_daily",
+      "rising_daily",
     ]);
   });
 

@@ -31,9 +31,14 @@ export const Route = createFileRoute("/api/public/jobs/tick")({
         );
         // Save fresh Status, Homepage and Builders answers before open tabs are told to refetch.
         const snapshots = await refreshSnapshots();
+        // Rising history: the first tick of each UTC day keeps that day's Rising list.
+        // Display only; a failure is logged and never fails the job.
+        const rising = await import("@/lib/builders.server")
+          .then((m) => m.recordRisingDay())
+          .catch(() => "failed" as const);
         // Open tabs refetch on this ping (throttled); a failed ping never fails the job.
         const live = await broadcastLive({ kind: job });
-        return withNoStore(Response.json({ ok: true, result, snapshots, live }));
+        return withNoStore(Response.json({ ok: true, result, snapshots, rising, live }));
       },
     },
   },

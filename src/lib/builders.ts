@@ -5,10 +5,17 @@ import { HIT_30D, HIT_7D, NOTABLE_FOLLOWERS, callOutcome } from "./early";
 import { interpolate } from "@/i18n/format";
 import { msg } from "@/i18n/messages";
 
-/** A builder is rising when their newest repo gains stars this many times faster than their older repos' median. */
+/**
+ * A builder is rising when their newest repo gained stars over the last 7 days (rising_builders, 0057)
+ * this many times faster than their older repos' median lifetime stars a day.
+ */
 export const RISING_RATIO = 2;
-/** ...and it gains at least this many stars a day, so tiny numbers don't qualify. */
+/** ...and it gained at least this many stars a day this week, so tiny numbers don't qualify. */
 export const RISING_MIN_RATE = 3;
+/** Rising builders per page. */
+export const RISING_PAGE = 12;
+/** Builder moves per page. */
+export const MOVES_PAGE = 24;
 /** ...and they have at least this many older tracked repos to compare against. */
 export const RISING_MIN_OLDER = 2;
 /** A notable builder "started" a repo when it is at most this many days old. */

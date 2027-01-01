@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-01",
+    title: msg("Rising counts this week, with daily history; every builder move on pages"),
+    body: msg(
+      "Rising builders now compares the stars a builder's newest repo gained over the last 7 days with the usual pace of their older repos, instead of the repo's lifetime average. A big launch months ago no longer keeps a builder on the list. Rising shows 12 builders a page, and a Day picker opens Rising history: the list as it stood on each UTC day, kept from 1 Jan 2027 and never changed. Builder moves now lists every move on file, 24 a page, with a page box and newest or oldest first. Display only: no score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-01",
     title: msg("Builders on the card design"),
     body: msg(
       "The Builders page moves to the card design. The top three builders are tall cards with their rank in the tab, the first in green. In Cards view each builder is a card with the rank tab, Repos, Stars and Momentum side by side, the top-10% bar, and the loudest repo with Open in the footer. On phones the ranking is one card of rows, and on tablets and desktops the table sits on the same surface. Rising builders are cards with how many times faster their newest repo is in the tab, and Builder moves are cards with the day the move was seen. Builder and repo names wrap instead of being cut off, and the selected Table or Cards view uses the underline. Display only: no database, score, label, flag or Call changes.",
@@ -2186,6 +2193,13 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 ];
 
 export const METHOD_CHANGES: ChangeEntry[] = [
+  {
+    date: "2027-01-01",
+    title: msg("Rising builders measured over the last 7 days"),
+    body: msg(
+      "Rising compared a newest repo's lifetime stars a day with the builder's older repos, so a launch with a big first month stayed on the list for months after it went quiet. It now uses the stars gained over the last 7 days, from the daily star closes, against the same usual pace. The lines are unchanged: 2× the usual pace, at least 3 stars a day, at least two older repos. On 1 Jan 7 builders qualified. Rising never fed Early Signal, Calls or a label, and still does not.",
+    ),
+  },
   {
     date: "2026-12-31",
     title: msg("Evidence is read the day before warm-up ends"),

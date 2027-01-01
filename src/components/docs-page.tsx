@@ -113,6 +113,7 @@ const SECTIONS: {
       msg(
         "Once a week, on Sunday shortly after 03:00 UTC, our server saves a copy of the long-term history to a private Google Drive folder that belongs to the owner: the daily star counts, the daily Early Signal history, the last 44 days of Early Signal scores, every Call and its grades, the sector history and the daily evidence history. Hourly star readings are left out. Each table is one compressed CSV file, split into several once it passes 50,000 rows, in a dated folder with a list of the files, sizes and row counts.",
       ),
+      msg("Since 1 Jan 2027 the copy also holds the daily Rising builders history."),
       msg(
         "A copy holds finished UTC days only, because the current day is still changing; that day goes in the next copy. Before a copy counts as finished, the rows in the files are checked against the database, and a copy that differs stops the run. The 8 newest copies are kept, and the first copy of each month is kept for good; older ones are moved to the Drive bin, which Google empties after 30 days. Only folders the backup made are ever touched.",
       ),
@@ -651,7 +652,10 @@ const SECTIONS: {
         "A builder profile shows their tracked repos, tracked stars, sectors, launches in the last 90 days, the other tracked repos they commit to, who they build with, and the hit rate of calls made on their repos.",
       ),
       msg(
-        "A builder is rising when their newest repo gains stars at least 2× faster than the middle of their older tracked repos, at 3 or more stars a day, with at least two older repos to compare.",
+        "A builder is rising when their newest repo gained stars over the last 7 days at least 2× faster than the middle lifetime stars a day of their older tracked repos, at 3 or more stars a day this week, with at least two older repos to compare. The week is measured from the repo's daily star close 7 days ago; a repo younger than that counts every star since it was made. A repo whose week was not measured is left out.",
+      ),
+      msg(
+        "Rising history keeps the Rising list once a UTC day, from the first check of the day, starting 1 Jan 2027. A saved day is never changed. Pick a day on the Rising tab to see it. Builder moves keep every move ever recorded, with pages, a page box, and newest or oldest first. Both are display only: they never feed Early Signal, Calls or a label.",
       ),
       msg(
         "A builder move is flagged when someone with 1,000+ followers starts a repo under 30 days old, or makes their first commits to an existing repo within the last 14 days. Moves count toward that repo's Early Signal, in the notable-builders part.",
