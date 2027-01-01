@@ -89,67 +89,72 @@ export function CallsProof({
         </StateBox>
       ) : (
         <>
-          <dl className="grid grid-cols-1 gap-x-8 gap-y-4 sm:grid-cols-3">
-            <div>
-              <dt className="label-mono text-muted-foreground">{tr("Latest fingerprint")}</dt>
-              <dd className="mt-1 font-mono text-sm">{dayLabel(latest.day)}</dd>
-            </div>
-            <div>
-              <dt className="label-mono text-muted-foreground">{tr("Calls covered")}</dt>
-              <dd className="mt-1 font-mono text-sm tabular-nums">
-                {callsMade !== undefined && callsMade > latest.call_count
-                  ? tr("{covered} of {made}", { covered: latest.call_count, made: callsMade })
-                  : latest.call_count}
-              </dd>
-              {callsMade !== undefined && callsMade > latest.call_count ? (
-                <dd className="mt-1 text-xs text-muted-foreground">
-                  {callsMade - latest.call_count === 1
-                    ? tr(
-                        "1 call was made after this file was written. Nothing is missing: it goes in the next daily file, published between 01:00 and 02:00 UTC.",
-                      )
-                    : tr(
-                        "{newer} calls were made after this file was written. Nothing is missing: they go in the next daily file, published between 01:00 and 02:00 UTC.",
-                        { newer: callsMade - latest.call_count },
-                      )}
+          <article className="card" data-testid="proof-card">
+            <span className="flex h-6 items-start gap-1">
+              <span className="card-tab" data-tone="signal">
+                {tr("Latest fingerprint")} · {dayLabel(latest.day)}
+              </span>
+            </span>
+            <dl className="card-stats px-4 pt-4 pb-4">
+              <div>
+                <dt className="label-mono text-muted-foreground">{tr("Calls covered")}</dt>
+                <dd className="num-display mt-1 text-2xl tabular-nums">
+                  {callsMade !== undefined && callsMade > latest.call_count
+                    ? tr("{covered} of {made}", { covered: latest.call_count, made: callsMade })
+                    : latest.call_count}
                 </dd>
-              ) : null}
+              </div>
+              <div className="min-w-0">
+                <dt className="label-mono text-muted-foreground">{tr("SHA-256")}</dt>
+                <dd className="mt-2 break-all font-mono text-sm" title={latest.root}>
+                  <span aria-hidden="true">{shortHash(latest.root)}</span>
+                  <span className="sr-only">{latest.root}</span>
+                </dd>
+              </div>
+            </dl>
+            {callsMade !== undefined && callsMade > latest.call_count ? (
+              <p className="px-4 pb-4 text-xs text-muted-foreground">
+                {callsMade - latest.call_count === 1
+                  ? tr(
+                      "1 call was made after this file was written. Nothing is missing: it goes in the next daily file, published between 01:00 and 02:00 UTC.",
+                    )
+                  : tr(
+                      "{newer} calls were made after this file was written. Nothing is missing: they go in the next daily file, published between 01:00 and 02:00 UTC.",
+                      { newer: callsMade - latest.call_count },
+                    )}
+              </p>
+            ) : null}
+            <div className="card-foot flex-wrap px-4 py-3">
+              <span className="flex flex-wrap items-center gap-2">
+                <a
+                  href={latest.file_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="chip inline-flex min-h-11 items-center gap-1 md:pointer-fine:min-h-9"
+                >
+                  {tr("Open the file on GitHub")}{" "}
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </a>
+                <a
+                  href={LEDGER_HISTORY_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="chip inline-flex min-h-11 items-center gap-1 md:pointer-fine:min-h-9"
+                >
+                  {tr("History")} <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </a>
+              </span>
+              <button
+                type="button"
+                className="btn-cut min-h-11 md:pointer-fine:min-h-9"
+                disabled={check.state === "busy"}
+                onClick={() => void run(latest.day)}
+              >
+                {check.state === "busy" ? tr("Checking") : tr("Check it now")}
+              </button>
             </div>
-            <div className="min-w-0">
-              <dt className="label-mono text-muted-foreground">{tr("SHA-256")}</dt>
-              <dd className="mt-1 font-mono text-sm" title={latest.root}>
-                <span aria-hidden="true">{shortHash(latest.root)}</span>
-                <span className="sr-only">{latest.root}</span>
-              </dd>
-            </div>
-          </dl>
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              className="btn-line"
-              disabled={check.state === "busy"}
-              onClick={() => void run(latest.day)}
-            >
-              {check.state === "busy" ? tr("Checking") : tr("Check it now")}
-            </button>
-            <a
-              href={latest.file_url}
-              target="_blank"
-              rel="noreferrer"
-              className="chip-signal inline-flex items-center gap-1"
-            >
-              {tr("Open the file on GitHub")}{" "}
-              <ArrowUpRight className="size-3.5" aria-hidden="true" />
-            </a>
-            <a
-              href={LEDGER_HISTORY_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="chip inline-flex items-center gap-1"
-            >
-              {tr("History")} <ArrowUpRight className="size-3.5" aria-hidden="true" />
-            </a>
-          </div>
-          <p className="mt-2 text-sm text-muted-foreground">
+          </article>
+          <p className="mt-3 text-sm text-muted-foreground">
             {tr(
               "Check it now runs in your browser: it downloads the file from GitHub and the calls from this site, and compares them. Your browser contacts GitHub only when you press it.",
             )}

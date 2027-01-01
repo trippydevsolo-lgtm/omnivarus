@@ -2,6 +2,7 @@
 // 20 a page. Page, sort and filters live in the URL, so Back and shared links keep the view.
 // Stored rows only. The evidence feeds two Early Signal parts; this page itself changes nothing.
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { ArrowUpRight } from "lucide-react";
 import { createFileRoute, Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect, useId, useState } from "react";
 import { z } from "zod";
@@ -235,7 +236,7 @@ function EvidencePage() {
               />
             </div>
             <ol
-              className={`card mt-3 divide-y divide-border transition-opacity ${loading ? "opacity-60" : ""}`}
+              className={`mt-3 grid grid-cols-1 gap-3 transition-opacity lg:grid-cols-2 ${loading ? "opacity-60" : ""}`}
             >
               {data.rows.map((r) => (
                 <EvidenceLine key={r.id} r={r} now={now} />
@@ -261,46 +262,57 @@ function EvidenceLine({ r, now }: { r: EvidenceRow; now: number | null }) {
   const ago = useTimeAgo();
   const hn = r.ext?.hn;
   const notable = r.ext?.notable?.count ?? 0;
+  const ready = r.early_score !== null && (r.early_days ?? 0) >= 7;
   return (
-    <li className="row-tap grid grid-cols-1 gap-2 p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-4">
-      <span className="min-w-0">
-        <Link
-          to="/repo/$owner/$name"
-          params={{ owner: r.owner, name: r.name }}
-          className="row-link block break-words font-mono text-sm hover:text-signal"
-        >
-          <span className="text-muted-foreground">{r.owner}/</span>
-          {r.name}
-        </Link>
-        {hn?.top_title ? (
-          <span className="mt-1 block text-sm text-muted-foreground">“{hn.top_title}”</span>
-        ) : null}
-        <span className="label-mono mt-1 block text-muted-foreground">
-          {[
-            r.sector,
-            r.ext_at && now !== null ? tr("Checked {when}", { when: ago(r.ext_at, now) }) : null,
-            r.early_score !== null && (r.early_days ?? 0) >= 7
-              ? tr("Early Signal {score}", { score: r.early_score })
-              : tr("Warming up"),
-          ]
-            .filter(Boolean)
-            .join(" · ")}
+    <li className="min-w-0" data-testid="evidence-card">
+      <article className="card row-tap h-full">
+        <span className="flex h-6 items-start gap-1">
+          <span className="card-tab" data-tone={ready ? "signal" : undefined}>
+            {ready ? tr("Early Signal {score}", { score: r.early_score ?? 0 }) : tr("Warming up")}
+          </span>
         </span>
-      </span>
-      <span className="flex flex-wrap gap-x-4 gap-y-1 sm:flex-col sm:items-end sm:text-right">
-        {hn && hn.points > 0 ? (
-          <span className="label-mono text-signal">
-            {num(hn.points)} {tr("HN points")}
+        <div className="px-4 pt-3">
+          <Link
+            to="/repo/$owner/$name"
+            params={{ owner: r.owner, name: r.name }}
+            className="row-link block min-w-0 break-words font-mono text-sm hover:text-signal"
+          >
+            <span className="text-muted-foreground">{r.owner}/</span>
+            <wbr />
+            {r.name}
+          </Link>
+          {hn?.top_title ? (
+            <span className="mt-1 block break-words text-sm text-muted-foreground">
+              “{hn.top_title}”
+            </span>
+          ) : null}
+        </div>
+        <dl className="card-stats mt-4 px-4 pb-4">
+          <div>
+            <dt className="label-mono text-muted-foreground">{tr("HN points")}</dt>
+            <dd className={`num-display mt-1 text-xl ${hn && hn.points > 0 ? "text-signal" : ""}`}>
+              {hn && hn.points > 0 ? num(hn.points) : "—"}
+            </dd>
+          </div>
+          <div>
+            <dt className="label-mono text-muted-foreground">{tr("Notable stargazers")}</dt>
+            <dd className="num-display mt-1 text-xl">{notable > 0 ? num(notable) : "—"}</dd>
+          </div>
+        </dl>
+        <div className="card-foot px-4 py-3">
+          <span className="label-mono min-w-0 text-muted-foreground">
+            {[
+              r.sector,
+              r.ext_at && now !== null ? tr("Checked {when}", { when: ago(r.ext_at, now) }) : null,
+            ]
+              .filter(Boolean)
+              .join(" · ")}
           </span>
-        ) : null}
-        {notable > 0 ? (
-          <span className="label-mono text-foreground/85">
-            {notable === 1
-              ? tr("1 notable stargazer")
-              : tr("{count} notable stargazers", { count: num(notable) })}
+          <span className="btn-cut" aria-hidden="true">
+            {tr("Open")} <ArrowUpRight className="size-3" />
           </span>
-        ) : null}
-      </span>
+        </div>
+      </article>
     </li>
   );
 }

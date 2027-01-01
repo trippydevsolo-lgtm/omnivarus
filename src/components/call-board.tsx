@@ -3,7 +3,7 @@
 // be shared or bookmarked.
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Link, useHydrated } from "@tanstack/react-router";
-import { Search, X } from "lucide-react";
+import { ArrowUpRight, Search, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 
 import { StateBox, T } from "@/components/kit";
@@ -60,7 +60,7 @@ function StatusTag({ s }: { s: BoardStatus }) {
       </span>
     );
   if (s.kind === "over")
-    return <span className="tag border-hot text-hot">{tr("Over the line")}</span>;
+    return <span className="tag border-signal text-signal">{tr("Over the line")}</span>;
   // Both gaps are shown when both are short: "1 point to go" alone would promise a call that
   // reaching the score line can't make while confidence is under its line too.
   const evidence =
@@ -156,8 +156,8 @@ export function CallBoard({
 
   return (
     <div ref={top} className="scroll-mt-[calc(var(--header-h)+5.375rem)]">
-      <div className="well flex flex-col gap-3 p-3 lg:flex-row lg:items-center">
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label={tr("Show")}>
+      <div className="card flex flex-col gap-3 p-3 lg:flex-row lg:items-center">
+        <div className="flex flex-wrap gap-1.5 pe-4" role="group" aria-label={tr("Show")}>
           {views.map(([v, label]) => (
             <button
               key={v}
@@ -165,10 +165,10 @@ export function CallBoard({
               aria-pressed={search.view === v}
               onClick={() => onSearch({ view: v, page: 1 })}
               className={cn(
-                "label-mono inline-flex min-h-11 items-center px-3 transition-colors md:min-h-9",
+                "label-mono inline-flex min-h-11 items-center whitespace-nowrap border px-3 transition-colors md:min-h-9",
                 search.view === v
-                  ? "bg-signal text-background"
-                  : "bg-foreground/[0.05] text-muted-foreground hover:bg-signal/10 hover:text-signal",
+                  ? "is-on border-signal"
+                  : "border-border text-muted-foreground hover:border-signal hover:text-foreground",
               )}
             >
               {label}
@@ -262,67 +262,112 @@ export function CallBoard({
       ) : (
         <div className={cn("mt-3 transition-opacity", isFetching && "opacity-60")}>
           {/* Phone: one card a repo */}
-          <ol className="grid grid-cols-1 gap-2 md:hidden">
+          <ol className="grid grid-cols-1 gap-3 md:hidden" data-testid="board-cards">
             {rows.map((r, i) => {
               const s = boardStatus(r, called.get(r.full_name) ?? null, now);
+              const score = r.early_score ?? 0;
+              const conf = r.early_conf ?? 0;
               return (
-                <li key={r.id} className="panel row-tap p-3">
-                  <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-3">
-                    <span className="num-display w-10 text-lg text-muted-foreground">
-                      {String(offset + i + 1).padStart(2, "0")}
+                <li key={r.id} className="min-w-0">
+                  <article className="card row-tap h-full">
+                    <span className="flex h-6 items-start gap-1">
+                      <span className="card-tab num">
+                        #{String(offset + i + 1).padStart(2, "0")}
+                      </span>
+                      {s.kind === "called" ? (
+                        <span className="card-tab" data-tone="signal">
+                          {tr("Called {d}", { d: shortDay(s.at) })}
+                        </span>
+                      ) : null}
                     </span>
-                    <span className="min-w-0">
+                    <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 px-4 pt-3">
+                      <span className="min-w-0">
+                        <Link
+                          to="/repo/$owner/$name"
+                          params={{ owner: r.owner, name: r.name }}
+                          className="row-link flex min-w-0 items-start gap-2 hover:text-signal"
+                        >
+                          {r.avatar_url ? (
+                            <img
+                              src={`${r.avatar_url}&s=48`}
+                              alt=""
+                              width={20}
+                              height={20}
+                              loading="lazy"
+                              className="avatar mt-px size-5 shrink-0"
+                            />
+                          ) : null}
+                          <span className="min-w-0 break-words font-mono text-sm">
+                            <span className="text-muted-foreground">{r.owner}/</span>
+                            <wbr />
+                            {r.name}
+                          </span>
+                        </Link>
+                        <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+                          <SectorChip sector={r.sector} />
+                          <span className="label-mono text-muted-foreground">★ {num(r.stars)}</span>
+                        </span>
+                      </span>
+                      <span className="num-display text-3xl leading-none">{score}</span>
+                    </div>
+                    <dl className="card-stats mt-4 px-4">
+                      <div>
+                        <dt className="label-mono text-muted-foreground">
+                          {tr("Score · line {n}", { n: CALL_THRESHOLD })}
+                        </dt>
+                        <dd className="mt-2">
+                          <Meter
+                            value={score}
+                            line={CALL_THRESHOLD}
+                            label={tr("Early Signal {v} of 100, line at {line}", {
+                              v: score,
+                              line: CALL_THRESHOLD,
+                            })}
+                          />
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="label-mono text-muted-foreground">
+                          {tr("Confidence {v}%", { v: conf })}
+                        </dt>
+                        <dd className="mt-2">
+                          <Meter
+                            value={conf}
+                            line={CALL_MIN_CONFIDENCE}
+                            label={tr("Confidence {v}%, line at {line}%", {
+                              v: conf,
+                              line: CALL_MIN_CONFIDENCE,
+                            })}
+                          />
+                        </dd>
+                      </div>
+                    </dl>
+                    <div className="card-foot mt-4 px-4 py-3">
+                      {s.kind === "called" ? (
+                        <span className="label-mono text-muted-foreground">
+                          {tr("No repeat call until {d}", { d: shortDay(s.again) })}
+                        </span>
+                      ) : (
+                        <StatusTag s={s} />
+                      )}
                       <Link
                         to="/repo/$owner/$name"
                         params={{ owner: r.owner, name: r.name }}
-                        className="row-link block break-words font-mono text-sm hover:text-signal"
+                        tabIndex={-1}
+                        className="btn-cut min-h-11 shrink-0 self-end"
                       >
-                        <span className="text-muted-foreground">{r.owner}/</span>
-                        {r.name}
+                        {tr("Open")} <ArrowUpRight className="size-3" aria-hidden="true" />
+                        <span className="sr-only"> {r.full_name}</span>
                       </Link>
-                      <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-                        <SectorChip sector={r.sector} />
-                        <span className="label-mono text-muted-foreground">★ {num(r.stars)}</span>
-                      </span>
-                    </span>
-                    <span className="num-display text-2xl">{r.early_score ?? 0}</span>
-                  </div>
-                  <div className="mt-3 grid grid-cols-2 gap-3">
-                    <span>
-                      <span className="label-mono text-muted-foreground">{tr("Score")}</span>
-                      <Meter
-                        value={r.early_score ?? 0}
-                        line={CALL_THRESHOLD}
-                        label={tr("Early Signal {v} of 100, line at {line}", {
-                          v: r.early_score ?? 0,
-                          line: CALL_THRESHOLD,
-                        })}
-                      />
-                    </span>
-                    <span>
-                      <span className="label-mono text-muted-foreground">
-                        {tr("Confidence {v}%", { v: r.early_conf ?? 0 })}
-                      </span>
-                      <Meter
-                        value={r.early_conf ?? 0}
-                        line={CALL_MIN_CONFIDENCE}
-                        label={tr("Confidence {v}%, line at {line}%", {
-                          v: r.early_conf ?? 0,
-                          line: CALL_MIN_CONFIDENCE,
-                        })}
-                      />
-                    </span>
-                  </div>
-                  <div className="mt-3">
-                    <StatusTag s={s} />
-                  </div>
+                    </div>
+                  </article>
                 </li>
               );
             })}
           </ol>
 
           {/* Tablet and up: a table */}
-          <div className={cn(T.wrap, "hidden md:block")}>
+          <div className="card hidden overflow-x-auto md:block">
             <table className={T.table}>
               <caption className="sr-only">
                 {tr("Repos past warm-up ranked by Early Signal, with how far each is from a call")}
@@ -355,7 +400,7 @@ export function CallBoard({
                   const score = r.early_score ?? 0;
                   const conf = r.early_conf ?? 0;
                   return (
-                    <tr key={r.id} className={cn(T.row, "row-tap", s.kind === "over" && "hot-row")}>
+                    <tr key={r.id} className={cn(T.row, "row-tap")}>
                       <td className={cn(T.td, "num text-muted-foreground")}>
                         {String(offset + i + 1).padStart(2, "0")}
                       </td>
@@ -374,9 +419,10 @@ export function CallBoard({
                           <Link
                             to="/repo/$owner/$name"
                             params={{ owner: r.owner, name: r.name }}
-                            className="row-link block truncate font-mono hover:text-signal"
+                            className="row-link block min-w-0 break-words font-mono hover:text-signal"
                           >
                             <span className="text-muted-foreground">{r.owner}/</span>
+                            <wbr />
                             {r.name}
                           </Link>
                         </span>

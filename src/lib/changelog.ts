@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-01",
+    title: msg("The rest of Calls on the card design"),
+    body: msg(
+      "The Call board, Already called, Results, Sweep finds, Tamper-proof record and Early evidence move to the card design. On phones each board row, Call, result, find and evidence repo is a card with its rank or Call number in the tab and the full name wrapping at the slash instead of being cut off. A Call's tab is green for a Hit and red for a Miss; red stays reserved for Misses. The board's selected filter uses the underline, and a repo over the line is no longer shown in magenta, which stays for Breakouts and Q-Day. The record's latest fingerprint is a card with Check it now in the footer. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-01",
     title: msg("Compare on the card design"),
     body: msg(
       "Compare moves to the card design. Each chosen repository is a card with its chart line in the tab, the full name wrapping at the slash instead of being cut off, and Move left and Remove in the footer, now 44px on touch screens. Each verdict is a card with its title in the tab, green when it has a leader. The star growth chart, the phone metric cards and the tablet and desktop table sit on the same matte surface, and a winning value is marked by green bold text without a tinted cell. The verdict titles Speed, Stability, Safety and Setup are now translated. Display only: no database, score, label, flag or Call changes.",

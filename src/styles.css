@@ -1510,6 +1510,11 @@ main section[data-chapter] {
     background: color-mix(in oklab, var(--signal) 14%, transparent);
     color: var(--signal);
   }
+  /* Red is kept for a Call's Miss. */
+  .card-tab[data-tone="miss"] {
+    background: color-mix(in oklab, var(--destructive) 14%, transparent);
+    color: var(--destructive);
+  }
   .card-tab[data-tone="warn"] {
     background: color-mix(in oklab, var(--warn) 14%, transparent);
     color: var(--warn);
