@@ -50,7 +50,7 @@ function QdayCard({ row, rank, now }: { row: QdayTopRow; rank: number; now: numb
     >
       {first ? <span className="top3-crown" aria-hidden="true" /> : null}
       <div className="flex items-center justify-between gap-2">
-        <span className="num well px-2 py-0.5 text-sm font-bold">
+        <span className="card-tab num" data-tone={first ? "hot" : undefined}>
           <span className="sr-only">{tr("Rank")} </span>#{rank}
         </span>
         <span className="label-mono text-muted-foreground">
@@ -71,7 +71,7 @@ function QdayCard({ row, rank, now }: { row: QdayTopRow; rank: number; now: numb
       </p>
       <p className="label-mono mt-1 text-foreground">{pqGrade(row.score)}</p>
 
-      <dl className="well mt-4 grid grid-cols-2 py-2.5">
+      <dl className="card-stats mt-4 border-y border-border py-2.5">
         <div>
           <dt className="label-mono text-muted-foreground">{tr("New standards")}</dt>
           <dd className="mt-0.5 text-sm text-signal">{standards || tr("None found")}</dd>

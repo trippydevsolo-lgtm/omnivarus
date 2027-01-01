@@ -4267,7 +4267,11 @@
   "Dossier: the new card design": "dab26fa457",
   "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91",
   "Dossier: the repo header is a card": "cdf3d79427",
-  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa"
+  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa",
+  "Home page: every box is a card": "bf4e8cb0a2",
+  "{n} commit": "7f84d95cec",
+  "{n} commits": "23c25594de",
+  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -8555,7 +8559,11 @@
   "Dossier: the new card design": "dab26fa457",
   "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91",
   "Dossier: the repo header is a card": "cdf3d79427",
-  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa"
+  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa",
+  "Home page: every box is a card": "bf4e8cb0a2",
+  "{n} commit": "7f84d95cec",
+  "{n} commits": "23c25594de",
+  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -12843,7 +12851,11 @@
   "Dossier: the new card design": "dab26fa457",
   "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91",
   "Dossier: the repo header is a card": "cdf3d79427",
-  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa"
+  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa",
+  "Home page: every box is a card": "bf4e8cb0a2",
+  "{n} commit": "7f84d95cec",
+  "{n} commits": "23c25594de",
+  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -17131,7 +17143,11 @@
   "Dossier: the new card design": "dab26fa457",
   "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91",
   "Dossier: the repo header is a card": "cdf3d79427",
-  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa"
+  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa",
+  "Home page: every box is a card": "bf4e8cb0a2",
+  "{n} commit": "7f84d95cec",
+  "{n} commits": "23c25594de",
+  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -21419,7 +21435,11 @@
   "Dossier: the new card design": "dab26fa457",
   "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91",
   "Dossier: the repo header is a card": "cdf3d79427",
-  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa"
+  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa",
+  "Home page: every box is a card": "bf4e8cb0a2",
+  "{n} commit": "7f84d95cec",
+  "{n} commits": "23c25594de",
+  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -25709,7 +25729,11 @@
   "Dossier: the new card design": "dab26fa457",
   "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91",
   "Dossier: the repo header is a card": "cdf3d79427",
-  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa"
+  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa",
+  "Home page: every box is a card": "bf4e8cb0a2",
+  "{n} commit": "7f84d95cec",
+  "{n} commits": "23c25594de",
+  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -29977,7 +30001,11 @@
   "Dossier: the new card design": "dab26fa457",
   "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91",
   "Dossier: the repo header is a card": "cdf3d79427",
-  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa"
+  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa",
+  "Home page: every box is a card": "bf4e8cb0a2",
+  "{n} commit": "7f84d95cec",
+  "{n} commits": "23c25594de",
+  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -34245,7 +34273,11 @@
   "Dossier: the new card design": "dab26fa457",
   "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91",
   "Dossier: the repo header is a card": "cdf3d79427",
-  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa"
+  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa",
+  "Home page: every box is a card": "bf4e8cb0a2",
+  "{n} commit": "7f84d95cec",
+  "{n} commits": "23c25594de",
+  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -38514,7 +38546,11 @@
   "Dossier: the new card design": "dab26fa457",
   "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91",
   "Dossier: the repo header is a card": "cdf3d79427",
-  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa"
+  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa",
+  "Home page: every box is a card": "bf4e8cb0a2",
+  "{n} commit": "7f84d95cec",
+  "{n} commits": "23c25594de",
+  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -42804,7 +42840,11 @@
   "Dossier: the new card design": "dab26fa457",
   "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91",
   "Dossier: the repo header is a card": "cdf3d79427",
-  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa"
+  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa",
+  "Home page: every box is a card": "bf4e8cb0a2",
+  "{n} commit": "7f84d95cec",
+  "{n} commits": "23c25594de",
+  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -47092,6 +47132,10 @@
   "Dossier: the new card design": "dab26fa457",
   "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91",
   "Dossier: the repo header is a card": "cdf3d79427",
-  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa"
+  "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.": "5412d2afaa",
+  "Home page: every box is a card": "bf4e8cb0a2",
+  "{n} commit": "7f84d95cec",
+  "{n} commits": "23c25594de",
+  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206"
  }
 }

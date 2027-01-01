@@ -70,7 +70,7 @@ export function HeroWindow({
   };
 
   return (
-    <div className="panel min-w-0">
+    <div className="card min-w-0">
       <div className="flex min-h-10 items-center gap-3 border-b border-border px-4">
         <span className="flex shrink-0 gap-1.5" aria-hidden="true">
           <span className="size-2 bg-foreground/25" />
