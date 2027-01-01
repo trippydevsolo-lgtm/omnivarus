@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-01",
+    title: msg("Weekly movers on the card design"),
+    body: msg(
+      "Weekly movers is now a grid of cards: the rank in the tab, a Called #n tab when the repo has a Call, the full name wrapping at the slash instead of being cut off, Watch and Add to compare on every card, then stars gained, % growth and the stars a week ago and now side by side, with the trend line and Open in the footer. The figure the list is sorted by has a green label, and the selected sort and sector now use the underline like the rest of the site. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-01",
     title: msg("Screener spotlight, a calmer sorted column, and the sector coverage card"),
     body: msg(
       "The Current signal leader at the top of the Screener is now a spotlight card: the owner's avatar in a lit frame, the name, sector and labels, a bigger momentum figure with its trend line, stars, 24h, 7d and stars per day side by side, and Watch, Add to compare and Open dossier in the footer. Its light is one gradient, magenta only when the leader is a Breakout. In the Screener table, the sorted column no longer tints every cell green: its green header and arrow mark it. On a dossier's Trust & security tab, Coverage for this sector moves to the card design, with the coverage level in the tab and the sector's icon. Display only: no database, score, label, flag or Call changes.",

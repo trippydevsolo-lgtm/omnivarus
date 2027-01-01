@@ -7,7 +7,9 @@ import { z } from "zod";
 import { Breadcrumbs, DocsLink, PageHeader, StateBox } from "@/components/kit";
 import { OrderToggle } from "@/components/order-toggle";
 import { Pager } from "@/components/pager";
-import { RepoHover, SectorChip, Spark } from "@/components/repo-bits";
+import { ArrowUpRight } from "lucide-react";
+import { CompareButton } from "@/components/compare-tray";
+import { RepoHover, SectorChip, Spark, WatchButton } from "@/components/repo-bits";
 import { RouteError } from "@/components/route-states";
 import { msg, useT, useNum } from "@/i18n";
 import { MOVER_SORTS } from "@/lib/movers";
@@ -38,8 +40,8 @@ const depsOf = (s: z.infer<typeof searchSchema>) => ({
 });
 
 const SORT_LABELS: Record<(typeof MOVER_SORTS)[number], string> = {
-  gain: "Stars gained",
-  pct: "% growth",
+  gain: msg("Stars gained"),
+  pct: msg("% growth"),
 };
 
 export const Route = createFileRoute("/movers")({
@@ -103,10 +105,11 @@ function MoversPage() {
     cn(
       "label-mono inline-flex min-h-11 items-center gap-1.5 border px-3 transition-colors md:min-h-9",
       on
-        ? "border-signal text-signal"
+        ? "is-on border-signal"
         : "border-border text-muted-foreground hover:border-signal hover:text-foreground",
     );
   const at = new Date(data.at).getTime();
+  const statLabel = (on: boolean) => cn("label-mono", on ? "text-signal" : "text-muted-foreground");
 
   return (
     <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
@@ -140,7 +143,7 @@ function MoversPage() {
               aria-current={!sector ? "page" : undefined}
               className={cn(
                 "chip min-h-9 shrink-0 whitespace-nowrap",
-                !sector && "border-signal text-signal",
+                !sector && "is-on border-signal",
               )}
             >
               {tr("All sectors")}
@@ -154,7 +157,7 @@ function MoversPage() {
                 aria-current={sector === s.sector ? "page" : undefined}
                 className={cn(
                   "chip min-h-9 shrink-0 whitespace-nowrap",
-                  sector === s.sector && "border-signal text-signal",
+                  sector === s.sector && "is-on border-signal",
                 )}
               >
                 {s.sector} <span className="text-foreground">{fmt(s.count)}</span>
@@ -193,80 +196,120 @@ function MoversPage() {
         />
       </div>
 
-      <div className="panel mt-3">
-        {data.movers.length === 0 ? (
+      {data.movers.length === 0 ? (
+        <div className="card mt-3">
           <StateBox className="border-0">
             {tr("No measured gains in this sector this week yet.")}
           </StateBox>
-        ) : (
-          <ol aria-label={tr("Weekly movers")} className="xl:grid xl:grid-cols-2">
-            {data.movers.map((r, i) => (
-              <li
-                key={r.id}
-                className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 border-b border-border px-4 py-3 last:border-b-0 sm:grid-cols-[auto_minmax(0,1fr)_auto_auto] xl:odd:border-r xl:[&:nth-child(odd):nth-last-child(2)]:border-b-0"
-              >
-                <span className="num-display min-w-7 text-lg tabular-nums text-muted-foreground">
-                  {String(deps.asc ? data.total - (data.offset + i) : data.offset + i + 1).padStart(
-                    2,
-                    "0",
-                  )}
-                </span>
-                <RepoHover repo={r}>
-                  <Link
-                    to="/repo/$owner/$name"
-                    params={{ owner: r.owner, name: r.name }}
-                    className="group min-w-0"
-                  >
-                    <span className="flex min-w-0 items-center gap-2">
-                      {r.avatar_url ? (
-                        <img
-                          src={`${r.avatar_url}&s=48`}
-                          alt=""
-                          width={20}
-                          height={20}
-                          loading="lazy"
-                          className="avatar size-5 shrink-0"
-                        />
-                      ) : null}
-                      <span className="truncate font-mono text-sm group-hover:text-signal">
-                        <span className="text-muted-foreground max-sm:sr-only">{r.owner}/</span>
-                        {r.name}
-                      </span>
-                    </span>
-                    <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-                      {r.sector ? <SectorChip sector={r.sector} /> : null}
-                      <span className="label-mono text-muted-foreground">
-                        ★ <Count n={r.starsWeekAgo} /> → <Count n={r.stars} />
-                      </span>
-                    </span>
-                  </Link>
-                </RepoHover>
-                <span className="hidden sm:block">
-                  <Spark points={r.spark} />
-                </span>
-                <span className="flex flex-col items-end gap-1 text-right">
-                  <span className="num text-base text-signal">+{fmt(r.gain7d)} ★</span>
-                  <span className="label-mono text-muted-foreground">
-                    {r.v7d > 0 && r.v7d < 0.05
-                      ? "<0.1"
-                      : `+${r.v7d >= 100 ? Math.round(r.v7d) : r.v7d.toFixed(1)}`}
-                    %
+        </div>
+      ) : (
+        <ol
+          aria-label={tr("Weekly movers")}
+          className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3"
+          data-testid="movers-cards"
+        >
+          {data.movers.map((r, i) => {
+            const rank = deps.asc ? data.total - (data.offset + i) : data.offset + i + 1;
+            const pct =
+              r.v7d > 0 && r.v7d < 0.05
+                ? "<0.1"
+                : `+${r.v7d >= 100 ? Math.round(r.v7d) : r.v7d.toFixed(1)}`;
+            return (
+              <li key={r.id} className="min-w-0">
+                <article className="card row-tap h-full">
+                  <span className="flex h-6 items-start gap-1">
+                    <span className="card-tab num">#{String(rank).padStart(2, "0")}</span>
+                    {r.callN ? (
+                      <Link
+                        to="/calls/$n"
+                        params={{ n: String(r.callN) }}
+                        className="card-tab hover:brightness-125"
+                        data-tone="signal"
+                      >
+                        {tr("Called #{n}", { n: r.callN })}
+                      </Link>
+                    ) : null}
                   </span>
-                  {r.callN ? (
+                  <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 px-4 pt-3">
+                    <RepoHover repo={r}>
+                      <Link
+                        to="/repo/$owner/$name"
+                        params={{ owner: r.owner, name: r.name }}
+                        className="group min-w-0"
+                      >
+                        <span className="flex min-w-0 items-start gap-2">
+                          {r.avatar_url ? (
+                            <img
+                              src={`${r.avatar_url}&s=48`}
+                              alt=""
+                              width={20}
+                              height={20}
+                              loading="lazy"
+                              className="avatar mt-px size-5 shrink-0"
+                            />
+                          ) : null}
+                          <span className="min-w-0 font-mono text-sm break-words group-hover:text-signal">
+                            <span className="text-muted-foreground">{r.owner}/</span>
+                            <wbr />
+                            {r.name}
+                          </span>
+                        </span>
+                        {r.sector ? (
+                          <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+                            <SectorChip sector={r.sector} />
+                          </span>
+                        ) : null}
+                      </Link>
+                    </RepoHover>
+                    <span className="flex shrink-0 flex-col gap-1.5">
+                      <WatchButton fullName={r.full_name} />
+                      <CompareButton fullName={r.full_name} />
+                    </span>
+                  </div>
+                  <dl className="card-stats mt-auto px-4 pt-4 pb-4">
+                    <div>
+                      <dt className={statLabel(deps.sort === "gain")}>{tr("Stars gained")}</dt>
+                      <dd className="mt-1 font-mono text-sm tabular-nums text-signal">
+                        <span className="whitespace-nowrap">
+                          +{fmt(r.gain7d)}
+                          <span className="max-sm:hidden"> ★</span>
+                        </span>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className={statLabel(deps.sort === "pct")}>{tr("% growth")}</dt>
+                      <dd className="mt-1 font-mono text-sm tabular-nums">{pct}%</dd>
+                    </div>
+                    <div>
+                      <dt className="label-mono text-muted-foreground">{tr("Stars")}</dt>
+                      <dd className="mt-1 font-mono text-sm tabular-nums">
+                        <Count n={r.stars} />
+                      </dd>
+                      <dd className="label-mono mt-0.5 break-words text-muted-foreground">
+                        {tr("Week ago")} <Count n={r.starsWeekAgo} />
+                      </dd>
+                    </div>
+                  </dl>
+                  <div className="card-foot px-4 py-3">
+                    <Spark points={r.spark} />
+                    {/* The name above is the card's link for keyboards and screen readers; this is
+                        a bigger target for a mouse or a thumb, so it stays out of the tab order. */}
                     <Link
-                      to="/calls/$n"
-                      params={{ n: String(r.callN) }}
-                      className="label-mono inline-flex min-h-6 items-center border border-signal/50 px-1.5 text-signal hover:bg-signal/10"
+                      to="/repo/$owner/$name"
+                      params={{ owner: r.owner, name: r.name }}
+                      tabIndex={-1}
+                      className="btn-cut min-h-11 md:pointer-fine:min-h-9"
                     >
-                      {tr("Called #{n}", { n: r.callN })}
+                      {tr("Open")} <ArrowUpRight className="size-3" aria-hidden="true" />
+                      <span className="sr-only"> {r.full_name}</span>
                     </Link>
-                  ) : null}
-                </span>
+                  </div>
+                </article>
               </li>
-            ))}
-          </ol>
-        )}
-      </div>
+            );
+          })}
+        </ol>
+      )}
       <Pager
         page={data.page}
         pages={data.pages}
