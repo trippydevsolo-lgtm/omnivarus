@@ -13,6 +13,12 @@ export const NEW_PAGES: Record<string, string> = {
   "/calls/called": "2026-12-24",
   "/sectors": "2026-12-24",
   "/calls/results": "2026-12-28",
+  "/calls/evidence": "2027-01-01",
+  "/about": "2027-01-01",
+  "/developers": "2027-01-01",
+  "/support": "2027-01-01",
+  "/pricing": "2027-01-01",
+  "/partners": "2027-01-01",
 };
 
 /** Sector name → the UTC day it was added. */

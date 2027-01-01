@@ -19,4 +19,18 @@ describe("New badges", () => {
     expect(isNewSector("Rust", at("2026-12-25"))).toBe(false);
     expect(isNewSector(null, at("2026-12-25"))).toBe(false);
   });
+  it("marks the pages that went live on 1 Jan 2027 until 15 Jan", () => {
+    for (const p of [
+      "/about",
+      "/developers",
+      "/support",
+      "/pricing",
+      "/partners",
+      "/calls/evidence",
+    ]) {
+      expect(isNewPage(p, at("2027-01-01"))).toBe(true);
+      expect(isNewPage(p, at("2027-01-14"))).toBe(true);
+      expect(isNewPage(p, at("2027-01-15"))).toBe(false);
+    }
+  });
 });

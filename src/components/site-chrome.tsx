@@ -513,6 +513,7 @@ function FooterLinks({ links }: { links: FooterLink[] }) {
             className="inline-flex min-h-10 items-center hover:text-foreground md:min-h-6"
           >
             {t(l.label)}
+            {l.hash || l.search ? null : <NewTag path={l.to} className="ms-1.5 text-signal" />}
           </Link>
         </li>
       ))}
