@@ -4,7 +4,7 @@ import { previewText, shareImage } from "@/lib/feeds";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { z } from "zod";
 
-import { Breadcrumbs, DocsLink, PageHeader, StateBox } from "@/components/kit";
+import { Breadcrumbs, DocsLink, PageHeader, StateBox, T } from "@/components/kit";
 import { OrderToggle } from "@/components/order-toggle";
 import { Pager } from "@/components/pager";
 import { ArrowUpRight } from "lucide-react";
@@ -167,11 +167,8 @@ function MoversPage() {
         </ul>
       </nav>
 
-      <div
-        id="movers-list"
-        className="mt-4 flex scroll-mt-[calc(var(--header-h)+0.75rem)] flex-wrap items-center justify-between gap-3"
-      >
-        <div className="flex flex-wrap gap-2">
+      <div id="movers-list" className="mt-4 scroll-mt-[calc(var(--header-h)+0.75rem)]">
+        <div className={cn(T.bar, "flex-row flex-wrap items-center")}>
           <div className="inline-flex" role="group" aria-label={tr("Sort by")}>
             {MOVER_SORTS.map((key) => (
               <button
@@ -187,13 +184,15 @@ function MoversPage() {
           </div>
           <OrderToggle asc={deps.asc} onChange={(asc) => set({ asc })} />
         </div>
-        <Pager
-          page={data.page}
-          pages={data.pages}
-          onPage={go}
-          label={tr("Weekly movers pages, top")}
-          compact
-        />
+        <div className="mt-3 flex justify-end">
+          <Pager
+            page={data.page}
+            pages={data.pages}
+            onPage={go}
+            label={tr("Weekly movers pages, top")}
+            compact
+          />
+        </div>
       </div>
 
       {data.movers.length === 0 ? (

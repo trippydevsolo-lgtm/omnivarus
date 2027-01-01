@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-01",
+    title: msg("Sort cards on phones, and the Sectors table on the card design"),
+    body: msg(
+      "Sorting now sits in one card above the list on every screen size, phones included: Screener, Weekly movers, Already called, Results, Early evidence and the Builders Rising and Moves tabs. On Sectors, search, filters, sort and CSV share that card, and the desktop table sits on the card design with ranks read 01, 02, 03. The builder profile's sector footprint and the sector history numbers table use the same table style. Display only: no database, score, label or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-01",
     title: msg("Screener, Builders, Q-Day board and Sweep finds tables match the Call board"),
     body: msg(
       "On tablets and desktops these tables now follow the Call board: sort and filter buttons sit in one card above the table, the count and page buttons share the row under it, ranks read 01, 02, 03, and repo names wrap at the slash instead of being cut off. The Q-Day board shows each score with a bar and the 80 line for PQC-ready, and Builders link the loudest repo by its full name. The selected order button uses the underline everywhere, and the Japanese, Korean and Chinese PQC-ready labels are fixed. Display only: no database, score, label or Call changes.",

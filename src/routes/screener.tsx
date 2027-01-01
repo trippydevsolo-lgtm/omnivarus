@@ -383,8 +383,8 @@ function Screener() {
         {sectorLinks()}
       </div>
 
-      {/* Phone and tablet: filters in a side drawer, sort as a menu */}
-      <div className="mt-3 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 md:grid-cols-[auto_minmax(0,1fr)] lg:hidden">
+      {/* Phone and tablet: filters in a side drawer; sorting sits in the sort card above the results */}
+      <div className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 lg:hidden">
         <Sheet open={drawer} onOpenChange={setDrawer}>
           <SheetTrigger className="btn-ghost gap-2">
             <SlidersHorizontal className="size-4" aria-hidden="true" />
@@ -577,44 +577,6 @@ function Screener() {
             ) : null}
           </SheetContent>
         </Sheet>
-        <label className="min-w-0 md:hidden">
-          <span className="sr-only">{tr("Sort by")}</span>
-          <select
-            value={search.sort}
-            onChange={(e) =>
-              void navigate({
-                search: (prev) => ({ ...prev, sort: e.target.value, asc: false, page: 1 }),
-              })
-            }
-            className="field label-mono h-11 w-full truncate px-3 text-foreground"
-          >
-            {Object.entries(SORT_LABELS).map(([key, label]) => sortOption(key, label))}
-            <optgroup label={tr("Community signals")}>
-              {Object.entries(COMMUNITY_SORT_LABELS).map(([key, label]) => sortOption(key, label))}
-            </optgroup>
-          </select>
-        </label>
-        <button
-          type="button"
-          disabled={ascLocked}
-          title={ascLocked ? tr("Vote sorts run highest first") : undefined}
-          onClick={() =>
-            void navigate({ search: (prev) => ({ ...prev, asc: !prev.asc, page: 1 }) })
-          }
-          aria-label={
-            search.asc
-              ? tr("Low: sorted lowest first. Switch to highest first")
-              : tr("High: sorted highest first. Switch to lowest first")
-          }
-          className="btn-ghost gap-1.5 md:hidden"
-        >
-          {order ? (
-            <ArrowUp className="size-4" aria-hidden="true" />
-          ) : (
-            <ArrowDown className="size-4" aria-hidden="true" />
-          )}
-          {order ? tr("Low") : tr("High")}
-        </button>
         <div className="hidden min-w-0 flex-wrap gap-1 md:flex">
           {search.sector ? (
             <Link
@@ -688,8 +650,8 @@ function Screener() {
       />
       {search.q ? <OwnerMatches q={search.q} /> : null}
       <div ref={resultsRef} className="mt-2 scroll-mt-[calc(var(--header-h)+0.75rem)]">
-        <div className={cn(T.bar, "hidden md:flex lg:justify-end")}>
-          <label className="inline-flex items-center gap-2">
+        <div className={cn(T.bar, "flex-row flex-wrap items-center lg:justify-end")}>
+          <label className="flex min-w-0 flex-1 items-center gap-2 md:flex-none">
             <span className="label-mono text-muted-foreground">{tr("Sort")}</span>
             <select
               value={search.sort in ALL_SORT_LABELS ? search.sort : "momentum"}
@@ -698,7 +660,7 @@ function Screener() {
                   search: (prev) => ({ ...prev, sort: e.target.value, asc: false, page: 1 }),
                 })
               }
-              className="field label-mono h-9 px-2 text-foreground"
+              className="field label-mono h-11 min-w-0 flex-1 px-2 text-foreground md:h-9 md:flex-none"
             >
               {Object.entries(SORT_LABELS).map(([key, label]) => sortOption(key, label))}
               <optgroup label={tr("Community signals")}>
@@ -720,7 +682,7 @@ function Screener() {
                 ? tr("Lowest first. Switch to highest first")
                 : tr("Highest first. Switch to lowest first")
             }
-            className="btn-ghost btn-sm gap-1.5 text-muted-foreground"
+            className="btn-ghost btn-sm min-h-11 gap-1.5 text-muted-foreground md:min-h-9"
           >
             {order ? (
               <ArrowUp className="size-3.5" aria-hidden="true" />
@@ -729,7 +691,11 @@ function Screener() {
             )}
             {order ? tr("Lowest first") : tr("Highest first")}
           </button>
-          <div role="group" aria-label={tr("Layout")} className="inline-flex items-center">
+          <div
+            role="group"
+            aria-label={tr("Layout")}
+            className="hidden items-center md:inline-flex"
+          >
             {(
               [
                 ["list", "List", List],
