@@ -6,7 +6,7 @@ import { Link, useHydrated } from "@tanstack/react-router";
 import { ArrowUpRight, Search, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 
-import { StateBox, T } from "@/components/kit";
+import { Meter, StateBox, T } from "@/components/kit";
 import { Pager } from "@/components/pager";
 import { SectorChip } from "@/components/repo-bits";
 import { CALL_MIN_CONFIDENCE, CALL_THRESHOLD, boardStatus, type BoardStatus } from "@/lib/early";
@@ -27,27 +27,6 @@ const shortDay = (iso: string) =>
   new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 
 /** A 0–100 track with the rule's line marked, so "how close" reads at a glance. */
-function Meter({ value, line, label }: { value: number; line: number; label: string }) {
-  const over = value >= line;
-  return (
-    <span
-      className="relative block h-1.5 w-full min-w-16 bg-border/60"
-      role="img"
-      aria-label={label}
-    >
-      <span
-        className={cn("absolute inset-y-0 left-0", over ? "bg-signal" : "bg-foreground/45")}
-        style={{ width: `${Math.max(2, Math.min(100, value))}%` }}
-      />
-      <span
-        className="absolute -inset-y-1 w-px bg-hot"
-        style={{ left: `${line}%` }}
-        aria-hidden="true"
-      />
-    </span>
-  );
-}
-
 function StatusTag({ s }: { s: BoardStatus }) {
   const tr = useT();
   if (s.kind === "called")

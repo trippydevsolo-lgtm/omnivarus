@@ -16,7 +16,7 @@ import { clampPage } from "@/lib/pager";
 import { ScreenerViews } from "@/components/screener-views";
 import { OwnerMatches } from "@/components/owner-matches";
 import { RepoPulse, usePublicCounts } from "@/components/repo-pulse";
-import { DocsLink, InfoTip, PageHeader, StateBox, T } from "@/components/kit";
+import { DocsLink, InfoTip, PageHeader, rank2, StateBox, T } from "@/components/kit";
 import {
   EarlyChip,
   RepoCard,
@@ -687,20 +687,8 @@ function Screener() {
         sortLabel={(k) => tr(ALL_SORT_LABELS[k] ?? msg("Momentum"))}
       />
       {search.q ? <OwnerMatches q={search.q} /> : null}
-      <div
-        ref={resultsRef}
-        className="mt-2 flex scroll-mt-[calc(var(--header-h)+0.75rem)] flex-wrap items-center justify-between gap-3"
-      >
-        <p className="label-mono text-muted-foreground" aria-live="polite">
-          {num(data.total)} {tr("matches · page {page} of {pages}", { page: data.page, pages })}
-          {activeFilters > 0 ? (
-            <span className="md:hidden">
-              {" "}
-              · {[search.sector, search.lang].filter(Boolean).join(" · ")}
-            </span>
-          ) : null}
-        </p>
-        <div className="hidden items-center gap-3 md:inline-flex">
+      <div ref={resultsRef} className="mt-2 scroll-mt-[calc(var(--header-h)+0.75rem)]">
+        <div className={cn(T.bar, "hidden md:flex lg:justify-end")}>
           <label className="inline-flex items-center gap-2">
             <span className="label-mono text-muted-foreground">{tr("Sort")}</span>
             <select
@@ -757,25 +745,34 @@ function Screener() {
                 className={cn(
                   "label-mono inline-flex min-h-9 items-center gap-1.5 border px-3 transition-colors",
                   view === v
-                    ? "border-signal text-signal"
+                    ? "is-on border-signal"
                     : "border-border/60 text-muted-foreground hover:text-foreground",
                 )}
               >
-                <Icon className="size-3.5" aria-hidden="true" /> {label}
+                <Icon className="size-3.5" aria-hidden="true" /> {tr(label)}
               </Link>
             ))}
           </div>
         </div>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+          <p className="label-mono text-muted-foreground" aria-live="polite">
+            {num(data.total)} {tr("matches · page {page} of {pages}", { page: data.page, pages })}
+            {activeFilters > 0 ? (
+              <span className="md:hidden">
+                {" "}
+                · {[search.sector, search.lang].filter(Boolean).join(" · ")}
+              </span>
+            ) : null}
+          </p>
+          <Pager
+            page={data.page}
+            pages={pages}
+            onPage={goPage}
+            label={tr("Pagination, top")}
+            compact
+          />
+        </div>
       </div>
-
-      <Pager
-        page={data.page}
-        pages={pages}
-        onPage={goPage}
-        label={tr("Pagination, top")}
-        className="mt-3"
-        compact
-      />
 
       <OpenRepoRow q={search.q} rows={data.rows} />
 
@@ -814,7 +811,7 @@ function Screener() {
                 </caption>
                 <thead className={T.head}>
                   <tr className={T.headRow}>
-                    <th scope="col" className={cn(T.th, "w-10")}>
+                    <th scope="col" className={cn(T.th, "w-14")}>
                       #
                     </th>
                     <th scope="col" className={T.th}>
@@ -906,9 +903,7 @@ function Screener() {
                     const hot = classifySignal(r) === "BREAKOUT";
                     return (
                       <tr key={r.id} className={cn(T.row, hot && "hot-row")}>
-                        <td className={cn(T.td, "font-mono tabular-nums text-muted-foreground")}>
-                          {String((data.page - 1) * data.size + i + 1).padStart(2, "0")}
-                        </td>
+                        <td className={T.rank}>{rank2((data.page - 1) * data.size + i + 1)}</td>
                         <td
                           className={cn(
                             T.td,
@@ -933,8 +928,9 @@ function Screener() {
                                     className="avatar size-5 shrink-0"
                                   />
                                 ) : null}
-                                <span className="truncate font-mono text-[0.95rem] group-hover:text-signal">
+                                <span className="min-w-0 break-words font-mono text-[0.95rem] group-hover:text-signal">
                                   <span className="text-muted-foreground">{r.owner}/</span>
+                                  <wbr />
                                   {r.name}
                                 </span>
                                 {search.adult ? <AdultTag repo={r} /> : null}
@@ -951,7 +947,7 @@ function Screener() {
                               {r.description ? (
                                 <span
                                   dir="auto"
-                                  className="mt-1.5 hidden truncate text-xs text-muted-foreground xl:block"
+                                  className="mt-1.5 hidden line-clamp-2 text-xs text-muted-foreground xl:[display:-webkit-box]"
                                 >
                                   {r.description}
                                 </span>

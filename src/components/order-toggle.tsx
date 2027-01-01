@@ -28,7 +28,7 @@ export function OrderToggle({
           className={cn(
             "label-mono inline-flex min-h-11 items-center gap-1.5 border px-3 transition-colors md:min-h-9",
             asc === up
-              ? "border-signal text-signal"
+              ? "is-on border-signal"
               : "border-border text-muted-foreground hover:border-signal hover:text-foreground",
           )}
         >

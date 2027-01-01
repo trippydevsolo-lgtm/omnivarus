@@ -307,8 +307,12 @@ export function StateBox({
   );
 }
 
-/** Table styles shared by every data table. */
+/** Table styles shared by every data table. The Call board is the reference: sort and filter
+ * controls sit in one `bar` card above the table, the count and a compact pager share the row under
+ * it, ranks are two-digit display numbers, and 0-100 readings get a Meter with their line. */
 export const T = {
+  bar: "card flex flex-col gap-3 p-3 lg:flex-row lg:flex-wrap lg:items-center",
+  rank: "px-3 py-3 num text-muted-foreground",
   wrap: "relative overflow-x-auto border-t border-border",
   table: "w-full text-sm",
   head: "",
@@ -364,5 +368,30 @@ export function SwipeRow({ children }: { children: ReactNode }) {
     <div className="flex flex-col gap-10 sm:block sm:columns-2 sm:gap-x-10 [&>*]:min-w-0 sm:[&>*]:mb-12 sm:[&>*]:break-inside-avoid sm:[&>*:last-child]:mb-0">
       {children}
     </div>
+  );
+}
+
+/** Two-digit rank, as the Call board shows it. */
+export const rank2 = (n: number) => String(n).padStart(2, "0");
+
+/** A 0-100 bar with a thin line at the threshold that matters for the reading. */
+export function Meter({ value, line, label }: { value: number; line: number; label: string }) {
+  const over = value >= line;
+  return (
+    <span
+      className="relative block h-1.5 w-full min-w-16 bg-border/60"
+      role="img"
+      aria-label={label}
+    >
+      <span
+        className={cn("absolute inset-y-0 left-0", over ? "bg-signal" : "bg-foreground/45")}
+        style={{ width: `${Math.max(2, Math.min(100, value))}%` }}
+      />
+      <span
+        className="absolute -inset-y-1 w-px bg-hot"
+        style={{ left: `${line}%` }}
+        aria-hidden="true"
+      />
+    </span>
   );
 }
