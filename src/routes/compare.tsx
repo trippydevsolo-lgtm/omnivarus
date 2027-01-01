@@ -461,7 +461,7 @@ function OverlayChart({ items }: { items: Derived[] }) {
         </div>
       </div>
       {drawn ? (
-        <div className="panel mt-4 p-3">
+        <div className="card mt-4 p-3">
           <svg
             viewBox={`0 0 ${W} ${H}`}
             className="h-auto w-full"
@@ -525,7 +525,7 @@ function OverlayChart({ items }: { items: Derived[] }) {
                   className={SERIES[i]?.stroke}
                 />
               </svg>
-              <span className="truncate">{d.repo.full_name}</span>
+              <span className="min-w-0 break-words">{d.repo.full_name}</span>
               <span className="text-muted-foreground">
                 {last
                   ? `${last.pct >= 0 ? "+" : "−"}${Math.abs(last.pct).toFixed(1)}%`
@@ -602,10 +602,10 @@ function Compare() {
       : null;
   const verdictList = v
     ? ([
-        ["Speed", v.speed],
-        ["Stability", v.stability],
-        ["Safety", v.safety],
-        ["Setup", v.setup],
+        [msg("Speed"), v.speed],
+        [msg("Stability"), v.stability],
+        [msg("Safety"), v.safety],
+        [msg("Setup"), v.setup],
       ] as const)
     : [];
   const groups = items.length >= 2 ? buildRows(items, pickedVotes, num) : [];
@@ -642,7 +642,7 @@ function Compare() {
             ],
           ],
         })),
-        verdictList.map(([title, verdict]) => `${title}: ${tr(verdict.text)}`),
+        verdictList.map(([title, verdict]) => `${tr(title)}: ${tr(verdict.text)}`),
         window.location.href,
       );
       const url = URL.createObjectURL(blob);
@@ -747,8 +747,8 @@ function Compare() {
           )}
         >
           {items.map(({ repo }, i) => (
-            <li key={repo.id} className="panel flex min-w-0 flex-col p-4">
-              <p className={cn("label-mono flex items-center gap-2", SERIES[i]?.text)}>
+            <li key={repo.id} className="card min-w-0">
+              <p className={cn("card-tab", SERIES[i]?.text)}>
                 <svg viewBox="0 0 28 4" className="h-1 w-7 shrink-0" aria-hidden="true">
                   <line
                     x1="0"
@@ -765,7 +765,7 @@ function Compare() {
               <Link
                 to="/repo/$owner/$name"
                 params={{ owner: repo.owner, name: repo.name }}
-                className="mt-2 flex min-w-0 items-center gap-3 hover:text-signal"
+                className="group mx-4 mt-3 flex min-w-0 items-start gap-3"
               >
                 {repo.avatar_url ? (
                   <img
@@ -776,16 +776,18 @@ function Compare() {
                     className="avatar size-9 shrink-0"
                   />
                 ) : null}
-                <span className="min-w-0 break-words font-sans text-base font-bold">
-                  {repo.full_name}
+                <span className="min-w-0 break-words font-mono text-sm font-bold group-hover:text-signal">
+                  <span className="font-normal text-muted-foreground">{repo.owner}/</span>
+                  <wbr />
+                  {repo.name}
                 </span>
               </Link>
-              <p dir="auto" className="mt-2 line-clamp-2 text-sm text-muted-foreground">
+              <p dir="auto" className="mx-4 mt-2 mb-4 line-clamp-2 text-sm text-muted-foreground">
                 {repo.description ?? tr("No description provided.")}
               </p>
-              <div className="mt-auto flex flex-wrap items-center gap-2 pt-3">
+              <div className="card-foot flex-wrap px-4 py-3">
                 <SignalBadge repo={repo} />
-                <span className="ml-auto flex gap-1">
+                <span className="flex gap-1">
                   {i > 0 ? (
                     <button
                       type="button"
@@ -795,7 +797,7 @@ function Compare() {
                         [next[i - 1], next[i]] = [next[i] ?? "", next[i - 1] ?? ""];
                         go(next);
                       }}
-                      className="inline-flex size-9 items-center justify-center bg-foreground/[0.06] text-muted-foreground transition-colors hover:bg-signal/10 hover:text-signal"
+                      className="inline-flex size-11 items-center justify-center bg-foreground/[0.06] text-muted-foreground transition-colors hover:bg-signal/10 hover:text-signal md:pointer-fine:size-9"
                     >
                       <ArrowLeft className="size-4" aria-hidden="true" />
                     </button>
@@ -804,7 +806,7 @@ function Compare() {
                     type="button"
                     aria-label={tr("Remove {fullName}", { fullName: repo.full_name })}
                     onClick={() => go(current.filter((_, j) => j !== i))}
-                    className="inline-flex size-9 items-center justify-center bg-foreground/[0.06] text-muted-foreground transition-colors hover:bg-signal/10 hover:text-signal"
+                    className="inline-flex size-11 items-center justify-center bg-foreground/[0.06] text-muted-foreground transition-colors hover:bg-signal/10 hover:text-signal md:pointer-fine:size-9"
                   >
                     <X className="size-4" aria-hidden="true" />
                   </button>
@@ -845,19 +847,21 @@ function Compare() {
             <h2 id="verdict-heading" className="display-md uppercase">
               {tr("Verdicts")}
             </h2>
-            <ul className="panel mt-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
+            <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
               {verdictList.map(([title, verdict]) => (
-                <li key={title} className="p-5 shadow-[-1px_-1px_0_0_var(--border)]">
-                  <p className="label-mono text-muted-foreground">{title}</p>
+                <li key={title} className="card min-w-0">
+                  <p className="card-tab" data-tone={verdict.winner ? "signal" : undefined}>
+                    {tr(title)}
+                  </p>
                   <p
                     className={cn(
-                      "display-sm mt-2 break-words",
+                      "display-sm mx-5 mt-3 break-words",
                       !verdict.winner && "text-muted-foreground",
                     )}
                   >
                     {verdict.winner ?? tr("No clear leader")}
                   </p>
-                  <p className="mt-2 text-sm text-muted-foreground">{tr(verdict.text)}</p>
+                  <p className="mx-5 mt-2 mb-5 text-sm text-muted-foreground">{tr(verdict.text)}</p>
                 </li>
               ))}
             </ul>
@@ -877,21 +881,21 @@ function Compare() {
                 {g.rows.map((row) => {
                   const win = winners(row);
                   return (
-                    <li key={tr(row.label)} className="panel p-4">
-                      <p className="label-mono flex items-center gap-1 text-muted-foreground">
-                        {tr(row.label)}
-                        {row.info ? <InfoTip term={row.info} className="-my-1" /> : null}
-                      </p>
+                    <li key={tr(row.label)} className="card min-w-0 pb-4">
+                      <span className="flex items-start gap-1.5">
+                        <span className="card-tab">{tr(row.label)}</span>
+                        {row.info ? <InfoTip term={row.info} /> : null}
+                      </span>
                       {row.note ? (
-                        <p className="text-xs text-muted-foreground">{tr(row.note)}</p>
+                        <p className="mx-4 mt-2 text-xs text-muted-foreground">{tr(row.note)}</p>
                       ) : null}
-                      <dl className="mt-3 space-y-2">
+                      <dl className="mx-4 mt-3 space-y-2">
                         {row.cells.map((c, i) => (
                           <div
                             key={items[i]?.repo.id ?? i}
                             className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-3"
                           >
-                            <dt className="truncate font-mono text-xs text-muted-foreground">
+                            <dt className="min-w-0 break-words font-mono text-xs text-muted-foreground">
                               {items[i]?.repo.name}
                             </dt>
                             <dd
@@ -912,7 +916,7 @@ function Compare() {
               </ul>
 
               {/* Tablet and up: table */}
-              <div className={cn(T.wrap, "mt-4 hidden md:block")}>
+              <div className="card mt-4 hidden overflow-x-auto md:block">
                 <table className={cn(T.table, "table-fixed")}>
                   <caption className="sr-only">
                     {tr("Side-by-side comparison of the chosen repositories")}
@@ -926,7 +930,7 @@ function Compare() {
                         <th
                           key={repo.id}
                           scope="col"
-                          className={cn(T.thNum, "truncate", SERIES[i]?.text)}
+                          className={cn(T.thNum, "break-words", SERIES[i]?.text)}
                         >
                           {repo.name}
                         </th>
@@ -955,9 +959,7 @@ function Compare() {
                               className={cn(
                                 T.tdNum,
                                 "break-words align-top",
-                                win[i]
-                                  ? "bg-signal/10 font-bold text-signal"
-                                  : "text-foreground/90",
+                                win[i] ? "font-bold text-signal" : "text-foreground/90",
                               )}
                             >
                               {typeof c.text === "string" ? tr(c.text) : c.text}

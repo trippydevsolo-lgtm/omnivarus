@@ -4562,5 +4562,9 @@
   "Weekly movers is now a grid of cards: the rank in the tab, a Called #n tab when the repo has a Call, the full name wrapping at the slash instead of being cut off, Watch and Add to compare on every card, then stars gained, % growth and the stars a week ago and now side by side, with the trend line and Open in the footer. The figure the list is sorted by has a green label, and the selected sort and sector now use the underline like the rest of the site. Display only: no database, score, label, flag or Call changes.": "每周涨星榜现在是卡片网格：标签中显示排名，仓库有 Call 时显示 Called #n 标签，完整名称在斜杠处换行而不是被截断，每张卡片都有关注和加入对比，然后并排显示新增星标、% 增长以及一周前和现在的星标，底部栏有趋势线和打开。列表排序所依据的数字标签为绿色，选中的排序和板块现在像网站其他部分一样使用下划线。仅显示变化：数据库、分数、标签、标记和 Calls 均未改变。",
   "Week ago": "一周前",
   "Stars gained": "新增星标",
-  "% growth": "% 增长"
+  "% growth": "% 增长",
+  "Compare on the card design": "对比页改用卡片设计",
+  "Compare moves to the card design. Each chosen repository is a card with its chart line in the tab, the full name wrapping at the slash instead of being cut off, and Move left and Remove in the footer, now 44px on touch screens. Each verdict is a card with its title in the tab, green when it has a leader. The star growth chart, the phone metric cards and the tablet and desktop table sit on the same matte surface, and a winning value is marked by green bold text without a tinted cell. The verdict titles Speed, Stability, Safety and Setup are now translated. Display only: no database, score, label, flag or Call changes.": "对比页改用卡片设计。每个选中的仓库都是一张卡片，标签里是它的图表线条，完整名称在斜杠处换行而不是被截断，左移和移除按钮在底部，触屏上现在为 44px。每条结论都是一张卡片，标题在标签里，有领先者时显示为绿色。星标增长图、手机上的指标卡片以及平板和桌面上的表格都使用同样的哑光表面，胜出的数值用绿色粗体标出，不再给单元格着色。结论标题速度、稳定性、安全性和设置现已翻译。仅显示变化：数据库、分数、标签、标记和 Calls 均未改变。",
+  "Speed": "速度",
+  "Stability": "稳定性"
 }
