@@ -4601,5 +4601,22 @@
   "Start with key exchange protecting data that must stay secret for years.": "Empieza por el intercambio de claves que protege datos que deben seguir en secreto durante años.",
   "Upgrade to libraries that already ship ML-KEM and ML-DSA, hybrid first where offered.": "Pásate a bibliotecas que ya incluyen ML-KEM y ML-DSA, primero en modo híbrido cuando se ofrezca.",
   "Q-Day on the card design": "Q-Day con el diseño de tarjetas",
-  "The Q-Day clock and the readiness leaderboard move to the card design. The December 2026 curve watch, ML-KEM, ML-DSA and the three steps to take are cards, and the steps are now translated. On phones each library on the leaderboard is a card with its rank in the tab, green from a reading of 80, and Open scan in the footer. Library names wrap instead of being cut off. Display only: no database, score, label or scan changes.": "El reloj de Q-Day y la tabla de preparación pasan al diseño de tarjetas. La vigilancia de curvas de diciembre de 2026, ML-KEM, ML-DSA y los tres pasos a seguir son tarjetas, y los pasos ya están traducidos. En el móvil, cada biblioteca de la tabla es una tarjeta con su puesto en la pestaña, en verde desde una lectura de 80, y Abrir escaneo en el pie. Los nombres de las bibliotecas pasan de línea en lugar de cortarse. Solo visual: sin cambios en la base de datos, puntuaciones, etiquetas ni escaneos."
+  "The Q-Day clock and the readiness leaderboard move to the card design. The December 2026 curve watch, ML-KEM, ML-DSA and the three steps to take are cards, and the steps are now translated. On phones each library on the leaderboard is a card with its rank in the tab, green from a reading of 80, and Open scan in the footer. Library names wrap instead of being cut off. Display only: no database, score, label or scan changes.": "El reloj de Q-Day y la tabla de preparación pasan al diseño de tarjetas. La vigilancia de curvas de diciembre de 2026, ML-KEM, ML-DSA y los tres pasos a seguir son tarjetas, y los pasos ya están traducidos. En el móvil, cada biblioteca de la tabla es una tarjeta con su puesto en la pestaña, en verde desde una lectura de 80, y Abrir escaneo en el pie. Los nombres de las bibliotecas pasan de línea en lugar de cortarse. Solo visual: sin cambios en la base de datos, puntuaciones, etiquetas ni escaneos.",
+  "1 day ago": "hace 1 día",
+  "None published": "Ninguna publicada",
+  "Unavailable": "No disponible",
+  "today": "hoy",
+  "{affected} of {checked} checked": "{affected} de {checked} revisadas",
+  "{n} files": "{n} archivos",
+  "{n} in all": "{n} en total",
+  "{n} published": "{n} publicadas",
+  "Reached": "Alcanzado",
+  "Reached · known post-quantum library": "Alcanzado · biblioteca poscuántica conocida",
+  "No independent test yet": "Aún no hay prueba independiente",
+  "Mentioned": "Mencionado",
+  "Implemented": "Implementado",
+  "Verified": "Verificado",
+  "Adopted": "Adoptado",
+  "Watchlist, Status, Badge and Scanner on the card design": "Watchlist, Estado, Insignia y Escáner con el diseño de tarjetas",
+  "The last pages on the old design move to cards. Your watchlist shows each repo as the Screener's card, with saved repos Omnivarus doesn't track yet on their own card, and builders you follow as cards with their picture. Status puts the headline, each part, uptime and answer times on cards. The Scanner's latest reports are cards with the grade in the tab and the score out of 100, and a scan report's evidence steps, crypto libraries and other risks are cards. The report's readings, evidence steps and migration guide are now translated. Display only: no database, score, label or scan changes.": "Las últimas páginas con el diseño antiguo pasan a tarjetas. Tu watchlist muestra cada repo con la tarjeta del Screener, los repos guardados que Omnivarus aún no sigue en su propia tarjeta y los builders que sigues como tarjetas con su foto. Estado pone el titular, cada parte, la disponibilidad y los tiempos de respuesta en tarjetas. Los últimos informes del Escáner son tarjetas con la calificación en la pestaña y la puntuación sobre 100, y los pasos de evidencia, las bibliotecas criptográficas y los demás riesgos de un informe son tarjetas. Las lecturas, los pasos de evidencia y la guía de migración del informe ya están traducidos. Solo visual: sin cambios en la base de datos, las puntuaciones, las etiquetas ni los escaneos."
 }

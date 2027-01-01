@@ -4601,5 +4601,22 @@
   "Start with key exchange protecting data that must stay secret for years.": "Начните с обмена ключами, который защищает данные, которые должны оставаться тайной годами.",
   "Upgrade to libraries that already ship ML-KEM and ML-DSA, hybrid first where offered.": "Переходите на библиотеки, где уже есть ML-KEM и ML-DSA, сначала в гибридном режиме, если он есть.",
   "Q-Day on the card design": "Q-Day в дизайне карточек",
-  "The Q-Day clock and the readiness leaderboard move to the card design. The December 2026 curve watch, ML-KEM, ML-DSA and the three steps to take are cards, and the steps are now translated. On phones each library on the leaderboard is a card with its rank in the tab, green from a reading of 80, and Open scan in the footer. Library names wrap instead of being cut off. Display only: no database, score, label or scan changes.": "Часы Q-Day и таблица готовности переходят на дизайн карточек. Наблюдение за кривыми с декабря 2026 года, ML-KEM, ML-DSA и три шага стали карточками, а шаги теперь переведены. На телефоне каждая библиотека в таблице — карточка с местом во вкладке, зелёной от оценки 80, и кнопкой «Открыть сканирование» внизу. Названия библиотек переносятся, а не обрезаются. Только отображение: без изменений базы данных, баллов, меток и сканирования."
+  "The Q-Day clock and the readiness leaderboard move to the card design. The December 2026 curve watch, ML-KEM, ML-DSA and the three steps to take are cards, and the steps are now translated. On phones each library on the leaderboard is a card with its rank in the tab, green from a reading of 80, and Open scan in the footer. Library names wrap instead of being cut off. Display only: no database, score, label or scan changes.": "Часы Q-Day и таблица готовности переходят на дизайн карточек. Наблюдение за кривыми с декабря 2026 года, ML-KEM, ML-DSA и три шага стали карточками, а шаги теперь переведены. На телефоне каждая библиотека в таблице — карточка с местом во вкладке, зелёной от оценки 80, и кнопкой «Открыть сканирование» внизу. Названия библиотек переносятся, а не обрезаются. Только отображение: без изменений базы данных, баллов, меток и сканирования.",
+  "1 day ago": "1 день назад",
+  "None published": "Ничего не опубликовано",
+  "Unavailable": "Недоступно",
+  "today": "сегодня",
+  "{affected} of {checked} checked": "{affected} из {checked} проверенных",
+  "{n} files": "Файлов: {n}",
+  "{n} in all": "Всего: {n}",
+  "{n} published": "Опубликовано: {n}",
+  "Reached": "Достигнуто",
+  "Reached · known post-quantum library": "Достигнуто · известная постквантовая библиотека",
+  "No independent test yet": "Независимой проверки пока нет",
+  "Mentioned": "Упомянуто",
+  "Implemented": "Внедрено",
+  "Verified": "Проверено",
+  "Adopted": "Принято",
+  "Watchlist, Status, Badge and Scanner on the card design": "Список наблюдения, Статус, Бейдж и Сканер в дизайне карточек",
+  "The last pages on the old design move to cards. Your watchlist shows each repo as the Screener's card, with saved repos Omnivarus doesn't track yet on their own card, and builders you follow as cards with their picture. Status puts the headline, each part, uptime and answer times on cards. The Scanner's latest reports are cards with the grade in the tab and the score out of 100, and a scan report's evidence steps, crypto libraries and other risks are cards. The report's readings, evidence steps and migration guide are now translated. Display only: no database, score, label or scan changes.": "Последние страницы в старом дизайне переходят на карточки. Список наблюдения показывает каждый репозиторий карточкой Скринера, сохранённые репозитории, которые Omnivarus ещё не отслеживает, — отдельной карточкой, а разработчиков, на которых вы подписаны, — карточками с их фото. Статус показывает сводку, каждую часть, доступность и время ответа на карточках. Последние отчёты Сканера — карточки с оценкой на вкладке и баллом из 100, а этапы доказательств, криптобиблиотеки и прочие риски в отчёте сканирования тоже стали карточками. Показатели, этапы доказательств и руководство по миграции в отчёте теперь переведены. Только отображение: база данных, баллы, метки и сканирование не изменились."
 }

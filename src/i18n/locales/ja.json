@@ -4601,5 +4601,22 @@
   "Start with key exchange protecting data that must stay secret for years.": "何年も秘密にしておく必要があるデータを守る鍵交換から始めます。",
   "Upgrade to libraries that already ship ML-KEM and ML-DSA, hybrid first where offered.": "ML-KEM と ML-DSA をすでに提供しているライブラリへ移行します。選べる場合はまずハイブリッドで。",
   "Q-Day on the card design": "Q-Day をカードデザインに",
-  "The Q-Day clock and the readiness leaderboard move to the card design. The December 2026 curve watch, ML-KEM, ML-DSA and the three steps to take are cards, and the steps are now translated. On phones each library on the leaderboard is a card with its rank in the tab, green from a reading of 80, and Open scan in the footer. Library names wrap instead of being cut off. Display only: no database, score, label or scan changes.": "Q-Dayクロックと対応状況リーダーボードがカードデザインになりました。2026年12月の曲線ウォッチ、ML-KEM、ML-DSA、取るべき3つのステップはカードになり、ステップは翻訳されました。スマートフォンでは、リーダーボードの各ライブラリが1枚のカードになり、タブに順位（評価80以上は緑）、フッターに「スキャンを開く」があります。ライブラリ名は切れずに折り返します。表示のみの変更で、データベース、スコア、ラベル、スキャンは変わりません。"
+  "The Q-Day clock and the readiness leaderboard move to the card design. The December 2026 curve watch, ML-KEM, ML-DSA and the three steps to take are cards, and the steps are now translated. On phones each library on the leaderboard is a card with its rank in the tab, green from a reading of 80, and Open scan in the footer. Library names wrap instead of being cut off. Display only: no database, score, label or scan changes.": "Q-Dayクロックと対応状況リーダーボードがカードデザインになりました。2026年12月の曲線ウォッチ、ML-KEM、ML-DSA、取るべき3つのステップはカードになり、ステップは翻訳されました。スマートフォンでは、リーダーボードの各ライブラリが1枚のカードになり、タブに順位（評価80以上は緑）、フッターに「スキャンを開く」があります。ライブラリ名は切れずに折り返します。表示のみの変更で、データベース、スコア、ラベル、スキャンは変わりません。",
+  "1 day ago": "1日前",
+  "None published": "公開なし",
+  "Unavailable": "利用できません",
+  "today": "今日",
+  "{affected} of {checked} checked": "{checked}件中{affected}件",
+  "{n} files": "{n}ファイル",
+  "{n} in all": "合計{n}件",
+  "{n} published": "{n}件公開",
+  "Reached": "到達",
+  "Reached · known post-quantum library": "到達 · 既知のポスト量子ライブラリ",
+  "No independent test yet": "独立したテストはまだありません",
+  "Mentioned": "言及",
+  "Implemented": "実装",
+  "Verified": "検証",
+  "Adopted": "普及",
+  "Watchlist, Status, Badge and Scanner on the card design": "ウォッチリスト、ステータス、バッジ、スキャナーをカードデザインに",
+  "The last pages on the old design move to cards. Your watchlist shows each repo as the Screener's card, with saved repos Omnivarus doesn't track yet on their own card, and builders you follow as cards with their picture. Status puts the headline, each part, uptime and answer times on cards. The Scanner's latest reports are cards with the grade in the tab and the score out of 100, and a scan report's evidence steps, crypto libraries and other risks are cards. The report's readings, evidence steps and migration guide are now translated. Display only: no database, score, label or scan changes.": "古いデザインのまま残っていた最後のページがカードになりました。ウォッチリストは各リポジトリをスクリーナーと同じカードで表示し、Omnivarus がまだ追跡していない保存済みリポジトリは専用のカードに、フォロー中のビルダーは画像付きのカードになります。ステータスは概要、各部分、稼働率、応答時間をカードで表示します。スキャナーの最新レポートはタブに評価、100点満点のスコアを載せたカードになり、スキャンレポートの証拠ステップ、暗号ライブラリ、その他のリスクもカードになりました。レポートの読み取り値、証拠ステップ、移行ガイドは翻訳済みです。表示のみの変更で、データベース、スコア、ラベル、スキャンは変わりません。"
 }

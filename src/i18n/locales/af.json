@@ -4601,5 +4601,22 @@
   "Start with key exchange protecting data that must stay secret for years.": "Begin met sleuteluitruiling wat data beskerm wat jare lank geheim moet bly.",
   "Upgrade to libraries that already ship ML-KEM and ML-DSA, hybrid first where offered.": "Gradeer op na biblioteke wat reeds ML-KEM en ML-DSA lewer, eers hibried waar dit aangebied word.",
   "Q-Day on the card design": "Q-Day op die kaartontwerp",
-  "The Q-Day clock and the readiness leaderboard move to the card design. The December 2026 curve watch, ML-KEM, ML-DSA and the three steps to take are cards, and the steps are now translated. On phones each library on the leaderboard is a card with its rank in the tab, green from a reading of 80, and Open scan in the footer. Library names wrap instead of being cut off. Display only: no database, score, label or scan changes.": "Die Q-Day-horlosie en die gereedheidsranglys skuif na die kaartontwerp. Die Desember 2026-krommewaak, ML-KEM, ML-DSA en die drie stappe om te neem is kaarte, en die stappe is nou vertaal. Op fone is elke biblioteek op die ranglys 'n kaart met sy rang in die oortjie, groen vanaf 'n lesing van 80, en Maak skandering oop in die voetstuk. Biblioteekname vou om in plaas daarvan om afgesny te word. Slegs vertoning: geen databasis-, telling-, etiket- of skanderingveranderinge nie."
+  "The Q-Day clock and the readiness leaderboard move to the card design. The December 2026 curve watch, ML-KEM, ML-DSA and the three steps to take are cards, and the steps are now translated. On phones each library on the leaderboard is a card with its rank in the tab, green from a reading of 80, and Open scan in the footer. Library names wrap instead of being cut off. Display only: no database, score, label or scan changes.": "Die Q-Day-horlosie en die gereedheidsranglys skuif na die kaartontwerp. Die Desember 2026-krommewaak, ML-KEM, ML-DSA en die drie stappe om te neem is kaarte, en die stappe is nou vertaal. Op fone is elke biblioteek op die ranglys 'n kaart met sy rang in die oortjie, groen vanaf 'n lesing van 80, en Maak skandering oop in die voetstuk. Biblioteekname vou om in plaas daarvan om afgesny te word. Slegs vertoning: geen databasis-, telling-, etiket- of skanderingveranderinge nie.",
+  "1 day ago": "1 dag gelede",
+  "None published": "Niks gepubliseer nie",
+  "Unavailable": "Nie beskikbaar nie",
+  "today": "vandag",
+  "{affected} of {checked} checked": "{affected} van {checked} nagegaan",
+  "{n} files": "{n} lêers",
+  "{n} in all": "{n} in totaal",
+  "{n} published": "{n} gepubliseer",
+  "Reached": "Bereik",
+  "Reached · known post-quantum library": "Bereik · bekende post-kwantum-biblioteek",
+  "No independent test yet": "Nog geen onafhanklike toets nie",
+  "Mentioned": "Genoem",
+  "Implemented": "Geïmplementeer",
+  "Verified": "Geverifieer",
+  "Adopted": "Aangeneem",
+  "Watchlist, Status, Badge and Scanner on the card design": "Volglys, Status, Kenteken en Skandeerder op die kaartontwerp",
+  "The last pages on the old design move to cards. Your watchlist shows each repo as the Screener's card, with saved repos Omnivarus doesn't track yet on their own card, and builders you follow as cards with their picture. Status puts the headline, each part, uptime and answer times on cards. The Scanner's latest reports are cards with the grade in the tab and the score out of 100, and a scan report's evidence steps, crypto libraries and other risks are cards. The report's readings, evidence steps and migration guide are now translated. Display only: no database, score, label or scan changes.": "Die laaste bladsye op die ou ontwerp skuif na kaarte. Jou volglys wys elke repo as die Sifter se kaart, met gestoorde repos wat Omnivarus nog nie volg nie op hul eie kaart, en bouers wat jy volg as kaarte met hul prentjie. Status sit die opskrif, elke deel, beskikbaarheid en antwoordtye op kaarte. Die Skandeerder se jongste verslae is kaarte met die graad in die oortjie en die telling uit 100, en 'n skanderingverslag se bewysstappe, kripto-biblioteke en ander risiko's is kaarte. Die verslag se lesings, bewysstappe en migrasiegids is nou vertaal. Slegs vertoning: geen databasis-, telling-, etiket- of skanderingveranderinge nie."
 }

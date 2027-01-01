@@ -129,11 +129,11 @@ function BadgePage() {
             {tr("Couldn't look that repo up right now.")}
           </StateBox>
         ) : lookup.data.state === "invalid" ? (
-          <p className="panel p-3 text-sm text-muted-foreground">
+          <p className="card block p-4 text-sm text-muted-foreground">
             {tr("That doesn't look like a GitHub repo. Try owner/name, like tiann/iDroid.")}
           </p>
         ) : lookup.data.state === "untracked" ? (
-          <p className="panel p-3 text-sm text-muted-foreground">
+          <p className="card block p-4 text-sm text-muted-foreground">
             {tr("Omnivarus doesn't track this repo yet, so there are no readings for a badge.")}{" "}
             <Link
               to="/repo/$owner/$name"
@@ -144,7 +144,7 @@ function BadgePage() {
             </Link>
           </p>
         ) : lookup.data.state === "hidden" ? (
-          <p className="panel p-3 text-sm text-muted-foreground">
+          <p className="card block p-4 text-sm text-muted-foreground">
             {tr(
               "This repo is hidden by the malware rules, so its badge shows its name only. If the flag looks wrong, you can appeal it from its dossier.",
             )}
@@ -237,13 +237,15 @@ function FeaturedList({
   const tr = useT();
   if (loading && !rows) return <StateBox kind="loading">{tr("Loading…")}</StateBox>;
   if (!rows || rows.length === 0)
-    return <p className="panel p-3 text-sm text-muted-foreground">{empty}</p>;
+    return <p className="card block p-4 text-sm text-muted-foreground">{empty}</p>;
   return (
-    <ul className="panel divide-y divide-border">
+    <ul className="card divide-y divide-border">
       {rows.map((r) => (
-        <li key={r.full_name} className="flex flex-wrap items-center gap-x-3 gap-y-1 p-3">
+        <li key={r.full_name} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
           <span className="min-w-0 basis-full sm:basis-auto sm:flex-1">
-            <span className="block truncate font-mono text-sm">{r.full_name}</span>
+            <span className="block font-mono text-sm break-words [overflow-wrap:anywhere]">
+              {r.full_name}
+            </span>
             <span className="label-mono text-muted-foreground">{r.meta}</span>
           </span>
           <img
@@ -256,9 +258,10 @@ function FeaturedList({
           <Link
             to="/badge"
             search={{ repo: r.full_name }}
-            className="label-mono inline-flex min-h-11 items-center text-signal hover:underline"
+            className="btn-cut ms-auto min-h-11 md:pointer-fine:min-h-9"
           >
             {tr("Get it")}
+            <span className="sr-only"> {r.full_name}</span>
           </Link>
         </li>
       ))}

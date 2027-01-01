@@ -145,7 +145,7 @@ export function Board({ view }: { view: StatusView }) {
         {view.components.length === 0 ? (
           <StateBox>{tr("No parts could be read right now.")}</StateBox>
         ) : (
-          <ul className="panel divide-y divide-border">
+          <ul className="card divide-y divide-border">
             {view.components.map((c) => (
               <PartRow key={c.id} part={c} now={Date.parse(view.checkedAt)} />
             ))}
@@ -162,7 +162,7 @@ export function Board({ view }: { view: StatusView }) {
           >
             <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               {UPTIME_WINDOWS.map((w) => (
-                <li key={w} className="panel p-4">
+                <li key={w} className="card p-4">
                   <p className="label-mono text-muted-foreground">{tr(WINDOW_LABEL[w])}</p>
                   <p className="display-lg mt-1 tabular-nums">
                     {view.uptime[w] === null ? "—" : `${view.uptime[w]}%`}
@@ -194,7 +194,10 @@ export function Board({ view }: { view: StatusView }) {
             {view.errorsByDay.length === 0 ? (
               <StateBox>{tr("No error counts yet.")}</StateBox>
             ) : (
-              <ol className="flex h-40 items-end gap-1" aria-label={tr("Errors caught per day")}>
+              <ol
+                className="card h-48 flex-row items-end gap-1 p-4"
+                aria-label={tr("Errors caught per day")}
+              >
                 {view.errorsByDay.map((d) => (
                   <li key={d.day} className="flex h-full min-w-0 flex-1 flex-col justify-end">
                     <span className="sr-only">
@@ -287,9 +290,9 @@ function PartRow({ part, now }: { part: Component; now: number }) {
           : ago(part.at, now, tr)
         : "—";
   return (
-    <li className="flex flex-col gap-1 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+    <li className="flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
       <div className="min-w-0">
-        <p className="font-semibold">{tr(PART_NAME[part.id])}</p>
+        <p className="font-semibold break-words">{tr(PART_NAME[part.id])}</p>
         <p className="text-sm text-muted-foreground">{tr(PART_WHAT[part.id])}</p>
         <ScanQueueNote part={part} />
       </div>
@@ -319,7 +322,7 @@ function DayBars({ days }: { days: DayBar[] }) {
   if (days.length === 0) return null;
   const measured = days.filter((d) => d.state !== "none").length;
   return (
-    <figure className="mt-6">
+    <figure className="card mt-4 p-4">
       <figcaption className="label-mono flex flex-wrap justify-between gap-2 text-muted-foreground">
         <span>{tr("Each bar is one UTC day, last {n} days", { n: BAR_DAYS })}</span>
         <span>{tr("{n} days measured", { n: measured })}</span>
@@ -367,20 +370,23 @@ function Answer({ response }: { response: ResponseTimes | null }) {
   return (
     <>
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <li className="panel p-4">
+        <li className="card p-4">
           <p className="label-mono text-muted-foreground">{tr("Typical")}</p>
           <p className="display-lg mt-1 tabular-nums">{sec(response.p50)}</p>
         </li>
-        <li className="panel p-4">
+        <li className="card p-4">
           <p className="label-mono text-muted-foreground">{tr("Slowest 5%")}</p>
           <p className="display-lg mt-1 tabular-nums">{sec(response.p95)}</p>
         </li>
-        <li className="panel p-4">
+        <li className="card p-4">
           <p className="label-mono text-muted-foreground">{tr("Checks counted")}</p>
           <p className="display-lg mt-1 tabular-nums">{response.checks}</p>
         </li>
       </ul>
-      <ol className="mt-4 flex h-16 items-end gap-px" aria-label={tr("Latest answer times")}>
+      <ol
+        className="card mt-4 h-24 flex-row items-end gap-px p-4"
+        aria-label={tr("Latest answer times")}
+      >
         {response.recent.map((ms, i) => (
           <li key={i} className="flex h-full min-w-0 flex-1 flex-col justify-end">
             <span className="sr-only">{sec(ms)}</span>
@@ -401,10 +407,12 @@ function Maintenance() {
   const q = useQuery(siteStatusQuery);
   if (!q.data?.on) return null;
   return (
-    <p role="status" className="mt-4 max-w-3xl border border-warn bg-warn/10 p-4 text-sm">
-      <span className="label-mono mr-2 text-warn">{tr("Maintenance")}</span>
-      {q.data.message}
-    </p>
+    <div role="status" className="card mt-4 max-w-3xl">
+      <p className="card-tab" data-tone="warn">
+        {tr("Maintenance")}
+      </p>
+      <p className="px-5 pt-3 pb-5 text-sm">{q.data.message}</p>
+    </div>
   );
 }
 
@@ -446,42 +454,39 @@ function Headline({
     unknown: msg("Status unknown right now"),
   };
   return (
-    <section
-      role="status"
-      className={cn(
-        "mt-8 border-2 p-5",
-        behind
-          ? "border-warn"
-          : overall === "up"
-            ? "border-signal"
-            : overall === "down"
-              ? "border-warn bg-warn/10"
-              : "border-border",
-      )}
-    >
-      <p className="display-md flex items-center gap-3">
-        <span
-          aria-hidden="true"
-          className={cn(
-            "inline-block size-3 rounded-full",
-            behind
-              ? "bg-warn"
-              : overall === "up"
-                ? "bg-signal"
-                : overall === "down"
-                  ? "bg-warn"
-                  : "bg-muted-foreground",
-          )}
-        />
-        {behind
-          ? late === 1
-            ? tr("Site up, 1 part running late")
-            : tr("Site up, {n} parts running late", { n: late })
-          : tr(text[overall])}
+    <section role="status" className="card card-wide mt-8">
+      {/* Green only when everything is normal; amber when the site is down or a part runs late. */}
+      <p
+        className="card-tab"
+        data-tone={behind || overall === "down" ? "warn" : overall === "up" ? "signal" : undefined}
+      >
+        {tr("Status")}
       </p>
-      <p className="label-mono mt-2 text-muted-foreground">
-        {tr("Updated {time}. Refreshes every five minutes.", { time: time(checkedAt, tag) })}
-      </p>
+      <div className="px-5 pt-4 pb-5">
+        <p className="display-md flex items-center gap-3">
+          <span
+            aria-hidden="true"
+            className={cn(
+              "inline-block size-3 rounded-full",
+              behind
+                ? "bg-warn"
+                : overall === "up"
+                  ? "bg-signal"
+                  : overall === "down"
+                    ? "bg-warn"
+                    : "bg-muted-foreground",
+            )}
+          />
+          {behind
+            ? late === 1
+              ? tr("Site up, 1 part running late")
+              : tr("Site up, {n} parts running late", { n: late })
+            : tr(text[overall])}
+        </p>
+        <p className="label-mono mt-2 text-muted-foreground">
+          {tr("Updated {time}. Refreshes every five minutes.", { time: time(checkedAt, tag) })}
+        </p>
+      </div>
     </section>
   );
 }

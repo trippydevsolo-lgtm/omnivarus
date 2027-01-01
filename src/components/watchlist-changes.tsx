@@ -46,11 +46,11 @@ function ChangeRow({ c }: { c: RepoChange }) {
   const tr = useT();
   const [owner = "", name = ""] = c.full_name.split("/");
   return (
-    <li className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-border px-3 py-2.5 last:border-b-0">
+    <li className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-border px-4 py-3 last:border-b-0">
       <Link
         to="/repo/$owner/$name"
         params={{ owner, name }}
-        className="min-w-0 truncate font-mono text-sm hover:text-signal"
+        className="min-w-0 font-mono text-sm break-words [overflow-wrap:anywhere] hover:text-signal"
       >
         {c.full_name}
       </Link>
@@ -145,7 +145,7 @@ export function WatchlistChanges({ repos }: { repos: RepoRow[] }) {
               </>
             ) : null}
           </p>
-          <ul className="well mt-3">
+          <ul className="card mt-3">
             {changes.slice(0, 12).map((c) => (
               <ChangeRow key={c.full_name} c={c} />
             ))}

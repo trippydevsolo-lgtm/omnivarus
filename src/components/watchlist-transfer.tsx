@@ -98,7 +98,7 @@ export function WatchlistTransfer({ className }: { className?: string }) {
   }
 
   return (
-    <section aria-labelledby="transfer-title" className={cn("well p-4", className)}>
+    <section aria-labelledby="transfer-title" className={cn("card block p-4", className)}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0">
           <h2 id="transfer-title" className="label-mono text-foreground">

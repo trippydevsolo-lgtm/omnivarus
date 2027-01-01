@@ -4601,5 +4601,22 @@
   "Start with key exchange protecting data that must stay secret for years.": "ابدأ بتبادل المفاتيح الذي يحمي بيانات يجب أن تبقى سرية لسنوات.",
   "Upgrade to libraries that already ship ML-KEM and ML-DSA, hybrid first where offered.": "انتقل إلى مكتبات تدعم ML-KEM وML-DSA بالفعل، مع البدء بالوضع الهجين حيث يتوفر.",
   "Q-Day on the card design": "Q-Day بتصميم البطاقات",
-  "The Q-Day clock and the readiness leaderboard move to the card design. The December 2026 curve watch, ML-KEM, ML-DSA and the three steps to take are cards, and the steps are now translated. On phones each library on the leaderboard is a card with its rank in the tab, green from a reading of 80, and Open scan in the footer. Library names wrap instead of being cut off. Display only: no database, score, label or scan changes.": "تنتقل ساعة Q-Day ولوحة صدارة الجاهزية إلى تصميم البطاقات. أصبحت مراقبة المنحنيات في ديسمبر 2026 وML-KEM وML-DSA والخطوات الثلاث بطاقات، وصارت الخطوات مترجمة الآن. على الهواتف، كل مكتبة في لوحة الصدارة بطاقة تحمل ترتيبها في اللسان، بالأخضر بدءًا من قراءة 80، وزر افتح الفحص في التذييل. تلتف أسماء المكتبات بدلًا من قصّها. عرض فقط: لا تغييرات في قاعدة البيانات أو الدرجات أو التسميات أو الفحص."
+  "The Q-Day clock and the readiness leaderboard move to the card design. The December 2026 curve watch, ML-KEM, ML-DSA and the three steps to take are cards, and the steps are now translated. On phones each library on the leaderboard is a card with its rank in the tab, green from a reading of 80, and Open scan in the footer. Library names wrap instead of being cut off. Display only: no database, score, label or scan changes.": "تنتقل ساعة Q-Day ولوحة صدارة الجاهزية إلى تصميم البطاقات. أصبحت مراقبة المنحنيات في ديسمبر 2026 وML-KEM وML-DSA والخطوات الثلاث بطاقات، وصارت الخطوات مترجمة الآن. على الهواتف، كل مكتبة في لوحة الصدارة بطاقة تحمل ترتيبها في اللسان، بالأخضر بدءًا من قراءة 80، وزر افتح الفحص في التذييل. تلتف أسماء المكتبات بدلًا من قصّها. عرض فقط: لا تغييرات في قاعدة البيانات أو الدرجات أو التسميات أو الفحص.",
+  "1 day ago": "منذ يوم واحد",
+  "None published": "لا شيء منشور",
+  "Unavailable": "غير متاح",
+  "today": "اليوم",
+  "{affected} of {checked} checked": "{affected} من {checked} تم فحصها",
+  "{n} files": "{n} ملفات",
+  "{n} in all": "{n} إجمالًا",
+  "{n} published": "{n} منشورة",
+  "Reached": "تحقّق",
+  "Reached · known post-quantum library": "تحقّق · مكتبة ما بعد الكم معروفة",
+  "No independent test yet": "لا يوجد اختبار مستقل بعد",
+  "Mentioned": "مذكور",
+  "Implemented": "مُنفَّذ",
+  "Verified": "مُتحقَّق منه",
+  "Adopted": "مُعتمَد",
+  "Watchlist, Status, Badge and Scanner on the card design": "قائمة المتابعة والحالة والشارة والفاحص بتصميم البطاقات",
+  "The last pages on the old design move to cards. Your watchlist shows each repo as the Screener's card, with saved repos Omnivarus doesn't track yet on their own card, and builders you follow as cards with their picture. Status puts the headline, each part, uptime and answer times on cards. The Scanner's latest reports are cards with the grade in the tab and the score out of 100, and a scan report's evidence steps, crypto libraries and other risks are cards. The report's readings, evidence steps and migration guide are now translated. Display only: no database, score, label or scan changes.": "تنتقل آخر الصفحات ذات التصميم القديم إلى البطاقات. تعرض قائمة متابعتك كل مستودع ببطاقة المصفّي، مع المستودعات المحفوظة التي لا يتتبعها Omnivarus بعد في بطاقة خاصة بها، والمطوّرين الذين تتابعهم كبطاقات مع صورهم. تضع صفحة الحالة العنوان وكل جزء ونسبة التشغيل وأوقات الاستجابة في بطاقات. أحدث تقارير الفاحص بطاقات تحمل التقدير في اللسان والدرجة من 100، وخطوات الأدلة ومكتبات التشفير والمخاطر الأخرى في تقرير الفحص بطاقات. صارت قراءات التقرير وخطوات الأدلة ودليل الترحيل مترجمة الآن. عرض فقط: لا تغييرات في قاعدة البيانات أو الدرجات أو التسميات أو الفحص."
 }

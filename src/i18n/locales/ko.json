@@ -4601,5 +4601,22 @@
   "Start with key exchange protecting data that must stay secret for years.": "수년간 비밀로 지켜야 하는 데이터를 보호하는 키 교환부터 시작하세요.",
   "Upgrade to libraries that already ship ML-KEM and ML-DSA, hybrid first where offered.": "ML-KEM과 ML-DSA를 이미 제공하는 라이브러리로 옮기세요. 가능하면 하이브리드부터 시작하세요.",
   "Q-Day on the card design": "Q-Day 카드 디자인 적용",
-  "The Q-Day clock and the readiness leaderboard move to the card design. The December 2026 curve watch, ML-KEM, ML-DSA and the three steps to take are cards, and the steps are now translated. On phones each library on the leaderboard is a card with its rank in the tab, green from a reading of 80, and Open scan in the footer. Library names wrap instead of being cut off. Display only: no database, score, label or scan changes.": "Q-Day 시계와 준비 현황 리더보드가 카드 디자인으로 바뀌었습니다. 2026년 12월 곡선 주의, ML-KEM, ML-DSA, 취해야 할 세 단계가 카드가 되었고, 단계는 이제 번역됩니다. 휴대폰에서는 리더보드의 각 라이브러리가 카드이며, 탭에 순위(판독 결과 80부터 초록색)가, 바닥글에 검사 열기가 있습니다. 라이브러리 이름은 잘리지 않고 줄바꿈됩니다. 표시만 바뀌며 데이터베이스, 점수, 라벨, 검사는 바뀌지 않습니다."
+  "The Q-Day clock and the readiness leaderboard move to the card design. The December 2026 curve watch, ML-KEM, ML-DSA and the three steps to take are cards, and the steps are now translated. On phones each library on the leaderboard is a card with its rank in the tab, green from a reading of 80, and Open scan in the footer. Library names wrap instead of being cut off. Display only: no database, score, label or scan changes.": "Q-Day 시계와 준비 현황 리더보드가 카드 디자인으로 바뀌었습니다. 2026년 12월 곡선 주의, ML-KEM, ML-DSA, 취해야 할 세 단계가 카드가 되었고, 단계는 이제 번역됩니다. 휴대폰에서는 리더보드의 각 라이브러리가 카드이며, 탭에 순위(판독 결과 80부터 초록색)가, 바닥글에 검사 열기가 있습니다. 라이브러리 이름은 잘리지 않고 줄바꿈됩니다. 표시만 바뀌며 데이터베이스, 점수, 라벨, 검사는 바뀌지 않습니다.",
+  "1 day ago": "1일 전",
+  "None published": "공개된 항목 없음",
+  "Unavailable": "사용할 수 없음",
+  "today": "오늘",
+  "{affected} of {checked} checked": "{checked}개 중 {affected}개 확인",
+  "{n} files": "파일 {n}개",
+  "{n} in all": "총 {n}개",
+  "{n} published": "{n}개 공개",
+  "Reached": "도달",
+  "Reached · known post-quantum library": "도달 · 알려진 포스트 양자 라이브러리",
+  "No independent test yet": "아직 독립 테스트 없음",
+  "Mentioned": "언급",
+  "Implemented": "구현",
+  "Verified": "검증",
+  "Adopted": "채택",
+  "Watchlist, Status, Badge and Scanner on the card design": "관심 목록, 상태, 배지, 스캐너를 카드 디자인으로",
+  "The last pages on the old design move to cards. Your watchlist shows each repo as the Screener's card, with saved repos Omnivarus doesn't track yet on their own card, and builders you follow as cards with their picture. Status puts the headline, each part, uptime and answer times on cards. The Scanner's latest reports are cards with the grade in the tab and the score out of 100, and a scan report's evidence steps, crypto libraries and other risks are cards. The report's readings, evidence steps and migration guide are now translated. Display only: no database, score, label or scan changes.": "옛 디자인으로 남아 있던 마지막 페이지들이 카드로 바뀝니다. 관심 목록은 각 저장소를 스크리너 카드로 보여 주고, Omnivarus가 아직 추적하지 않는 저장된 저장소는 별도 카드에, 팔로우하는 빌더는 사진이 있는 카드로 보여 줍니다. 상태 페이지는 요약, 각 구성 요소, 가동률, 응답 시간을 카드로 보여 줍니다. 스캐너의 최신 보고서는 탭에 등급, 100점 만점 점수가 있는 카드이며, 스캔 보고서의 증거 단계, 암호 라이브러리, 기타 위험도 카드입니다. 보고서의 측정값, 증거 단계, 마이그레이션 가이드가 이제 번역됩니다. 표시만 바뀌며 데이터베이스, 점수, 라벨, 스캔은 바뀌지 않습니다."
 }

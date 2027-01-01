@@ -4601,5 +4601,22 @@
   "Start with key exchange protecting data that must stay secret for years.": "先处理保护需要保密多年的数据的密钥交换。",
   "Upgrade to libraries that already ship ML-KEM and ML-DSA, hybrid first where offered.": "升级到已经提供 ML-KEM 和 ML-DSA 的库，若有提供，先用混合模式。",
   "Q-Day on the card design": "Q-Day 采用卡片设计",
-  "The Q-Day clock and the readiness leaderboard move to the card design. The December 2026 curve watch, ML-KEM, ML-DSA and the three steps to take are cards, and the steps are now translated. On phones each library on the leaderboard is a card with its rank in the tab, green from a reading of 80, and Open scan in the footer. Library names wrap instead of being cut off. Display only: no database, score, label or scan changes.": "Q-Day 倒计时和就绪度排行榜改为卡片设计。2026 年 12 月的曲线观察、ML-KEM、ML-DSA 以及要做的三个步骤都成了卡片，步骤现在也有了翻译。在手机上，排行榜里的每个库都是一张卡片，标签显示排名（评估达到 80 起为绿色），底部有“打开扫描”。库名会换行，不再被截断。仅改动显示：数据库、分数、标签和扫描都不变。"
+  "The Q-Day clock and the readiness leaderboard move to the card design. The December 2026 curve watch, ML-KEM, ML-DSA and the three steps to take are cards, and the steps are now translated. On phones each library on the leaderboard is a card with its rank in the tab, green from a reading of 80, and Open scan in the footer. Library names wrap instead of being cut off. Display only: no database, score, label or scan changes.": "Q-Day 倒计时和就绪度排行榜改为卡片设计。2026 年 12 月的曲线观察、ML-KEM、ML-DSA 以及要做的三个步骤都成了卡片，步骤现在也有了翻译。在手机上，排行榜里的每个库都是一张卡片，标签显示排名（评估达到 80 起为绿色），底部有“打开扫描”。库名会换行，不再被截断。仅改动显示：数据库、分数、标签和扫描都不变。",
+  "1 day ago": "1 天前",
+  "None published": "未发布",
+  "Unavailable": "不可用",
+  "today": "今天",
+  "{affected} of {checked} checked": "已检查 {checked} 个，其中 {affected} 个",
+  "{n} files": "{n} 个文件",
+  "{n} in all": "共 {n} 个",
+  "{n} published": "已发布 {n} 个",
+  "Reached": "已达到",
+  "Reached · known post-quantum library": "已达到 · 已知的后量子库",
+  "No independent test yet": "尚无独立测试",
+  "Mentioned": "已提及",
+  "Implemented": "已实现",
+  "Verified": "已验证",
+  "Adopted": "已采用",
+  "Watchlist, Status, Badge and Scanner on the card design": "关注列表、状态、徽章和扫描器改用卡片设计",
+  "The last pages on the old design move to cards. Your watchlist shows each repo as the Screener's card, with saved repos Omnivarus doesn't track yet on their own card, and builders you follow as cards with their picture. Status puts the headline, each part, uptime and answer times on cards. The Scanner's latest reports are cards with the grade in the tab and the score out of 100, and a scan report's evidence steps, crypto libraries and other risks are cards. The report's readings, evidence steps and migration guide are now translated. Display only: no database, score, label or scan changes.": "最后几个仍是旧设计的页面改用卡片。关注列表用筛选器的卡片显示每个仓库，Omnivarus 尚未跟踪的已保存仓库有自己的卡片，你关注的开发者显示为带头像的卡片。状态页把总体情况、各个部分、可用率和响应时间放在卡片上。扫描器的最新报告是卡片，标签中显示评级，并显示满分 100 的分数；扫描报告的证据步骤、加密库和其他风险也是卡片。报告的读数、证据步骤和迁移指南现已翻译。仅改显示：数据库、分数、标签和扫描均无变化。"
 }

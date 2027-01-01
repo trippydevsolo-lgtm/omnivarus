@@ -4601,5 +4601,22 @@
   "Start with key exchange protecting data that must stay secret for years.": "Commencez par l'échange de clés qui protège des données devant rester secrètes pendant des années.",
   "Upgrade to libraries that already ship ML-KEM and ML-DSA, hybrid first where offered.": "Passez à des bibliothèques qui intègrent déjà ML-KEM et ML-DSA, d'abord en hybride quand c'est proposé.",
   "Q-Day on the card design": "Q-Day au design en cartes",
-  "The Q-Day clock and the readiness leaderboard move to the card design. The December 2026 curve watch, ML-KEM, ML-DSA and the three steps to take are cards, and the steps are now translated. On phones each library on the leaderboard is a card with its rank in the tab, green from a reading of 80, and Open scan in the footer. Library names wrap instead of being cut off. Display only: no database, score, label or scan changes.": "L'horloge Q-Day et le classement de préparation passent au design en cartes. La surveillance des courbes de décembre 2026, ML-KEM, ML-DSA et les trois étapes à suivre sont des cartes, et les étapes sont désormais traduites. Sur téléphone, chaque bibliothèque du classement est une carte avec son rang dans l'onglet, en vert à partir d'un diagnostic de 80, et Ouvrir l'analyse en pied de carte. Les noms de bibliothèques passent à la ligne au lieu d'être coupés. Affichage seulement : aucun changement de base de données, de score, de label ou d'analyse."
+  "The Q-Day clock and the readiness leaderboard move to the card design. The December 2026 curve watch, ML-KEM, ML-DSA and the three steps to take are cards, and the steps are now translated. On phones each library on the leaderboard is a card with its rank in the tab, green from a reading of 80, and Open scan in the footer. Library names wrap instead of being cut off. Display only: no database, score, label or scan changes.": "L'horloge Q-Day et le classement de préparation passent au design en cartes. La surveillance des courbes de décembre 2026, ML-KEM, ML-DSA et les trois étapes à suivre sont des cartes, et les étapes sont désormais traduites. Sur téléphone, chaque bibliothèque du classement est une carte avec son rang dans l'onglet, en vert à partir d'un diagnostic de 80, et Ouvrir l'analyse en pied de carte. Les noms de bibliothèques passent à la ligne au lieu d'être coupés. Affichage seulement : aucun changement de base de données, de score, de label ou d'analyse.",
+  "1 day ago": "il y a 1 jour",
+  "None published": "Aucune publiée",
+  "Unavailable": "Indisponible",
+  "today": "aujourd'hui",
+  "{affected} of {checked} checked": "{affected} sur {checked} vérifiées",
+  "{n} files": "{n} fichiers",
+  "{n} in all": "{n} au total",
+  "{n} published": "{n} publiées",
+  "Reached": "Atteint",
+  "Reached · known post-quantum library": "Atteint · bibliothèque post-quantique connue",
+  "No independent test yet": "Pas encore de test indépendant",
+  "Mentioned": "Mentionné",
+  "Implemented": "Implémenté",
+  "Verified": "Vérifié",
+  "Adopted": "Adopté",
+  "Watchlist, Status, Badge and Scanner on the card design": "Watchlist, Statut, Badge et Scanner au design en cartes",
+  "The last pages on the old design move to cards. Your watchlist shows each repo as the Screener's card, with saved repos Omnivarus doesn't track yet on their own card, and builders you follow as cards with their picture. Status puts the headline, each part, uptime and answer times on cards. The Scanner's latest reports are cards with the grade in the tab and the score out of 100, and a scan report's evidence steps, crypto libraries and other risks are cards. The report's readings, evidence steps and migration guide are now translated. Display only: no database, score, label or scan changes.": "Les dernières pages à l'ancien design passent aux cartes. Ta watchlist affiche chaque repo avec la carte du Screener, les repos enregistrés qu'Omnivarus ne suit pas encore sur leur propre carte, et les builders que tu suis en cartes avec leur photo. Statut place le titre, chaque composant, la disponibilité et les temps de réponse sur des cartes. Les derniers rapports du Scanner sont des cartes avec la note dans l'onglet et le score sur 100, et les étapes de preuve, les bibliothèques crypto et les autres risques d'un rapport sont des cartes. Les relevés, les étapes de preuve et le guide de migration du rapport sont désormais traduits. Affichage uniquement : aucun changement de base de données, de scores, de labels ou de scans."
 }
