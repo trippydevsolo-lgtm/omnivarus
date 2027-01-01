@@ -114,9 +114,9 @@ function FitBlock({
       ) : (
         <div className="space-y-4">
           {matched.length ? (
-            <ul className="well divide-y divide-border">
+            <ul className="card block divide-y divide-border">
               {matched.map((r) => (
-                <li key={r.id} className="bg-background p-3">
+                <li key={r.id} className="p-3">
                   <a
                     href={`#panel-${r.id}`}
                     className="flex min-h-11 items-center justify-between gap-3 hover:text-signal"
@@ -168,7 +168,7 @@ function FitBlock({
             </Link>
           ) : null}
           {none.length ? (
-            <details className="well group">
+            <details className="card block group">
               <summary className="flex min-h-11 cursor-pointer list-none items-center gap-3 p-3 text-sm [&::-webkit-details-marker]:hidden">
                 <span className="min-w-0 flex-1">
                   {tr("Checked, doesn't apply here ({n})", { n: none.length })}

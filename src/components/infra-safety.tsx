@@ -12,7 +12,7 @@ function Row({ c }: { c: InfraCheck }) {
   const tr = useT();
   const Icon = ICON[c.state];
   return (
-    <li className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 bg-background p-3">
+    <li className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 p-3">
       <Icon
         className={`mt-0.5 size-4 ${c.state === "good" ? "text-signal" : c.state === "review" ? "text-warn" : "text-muted-foreground"}`}
         aria-hidden="true"
@@ -64,13 +64,13 @@ export function InfraSafetyPanel({ owner, name }: { owner: string; name: string 
         </StateBox>
       ) : (
         <>
-          <TileGrid className="grid-cols-2 sm:grid-cols-4">
+          <TileGrid card className="grid-cols-2 sm:grid-cols-4">
             <Tile label={tr("Dockerfiles")} value={String(data.read.docker)} />
             <Tile label={tr("Compose files")} value={String(data.read.compose)} />
             <Tile label={tr("Kubernetes workloads")} value={String(data.read.k8s)} />
             <Tile label={tr("Terraform files")} value={String(data.read.terraform)} />
           </TileGrid>
-          <ul className="well mt-4 divide-y divide-border">
+          <ul className="card block mt-4 divide-y divide-border">
             {data.checks.map((c) => (
               <Row key={c.id} c={c} />
             ))}

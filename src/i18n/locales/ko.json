@@ -4480,5 +4480,7 @@
   "Show details": "자세히 보기",
   "Hide details": "자세히 숨기기",
   "Sectors: cards say they open": "섹터: 카드가 열린다는 표시",
-  "On phones and tablets each card in the Sectors table now says Show details under its figures, and Hide details once it is open, so it is clear the card opens. Opening one card still leaves the cards next to it unchanged. Display only: no database, score, label, flag or Call changes.": "휴대폰과 태블릿에서 섹터 표의 각 카드 숫자 아래에 이제 자세히 보기가, 열면 자세히 숨기기가 표시되어 카드가 열린다는 것을 알 수 있습니다. 카드를 열어도 옆 카드는 바뀌지 않습니다. 표시만 바뀌었습니다. 데이터베이스, 점수, 라벨, 플래그, Call은 바뀌지 않았습니다."
+  "On phones and tablets each card in the Sectors table now says Show details under its figures, and Hide details once it is open, so it is clear the card opens. Opening one card still leaves the cards next to it unchanged. Display only: no database, score, label, flag or Call changes.": "휴대폰과 태블릿에서 섹터 표의 각 카드 숫자 아래에 이제 자세히 보기가, 열면 자세히 숨기기가 표시되어 카드가 열린다는 것을 알 수 있습니다. 카드를 열어도 옆 카드는 바뀌지 않습니다. 표시만 바뀌었습니다. 데이터베이스, 점수, 라벨, 플래그, Call은 바뀌지 않았습니다.",
+  "Dossier: the new card design": "도시에: 새 카드 디자인",
+  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "이제 모든 도시에 탭의 상자가 새 Omnivarus 카드 디자인을 사용합니다. 빛나는 테두리와 잘린 모서리가 있는 무광 검정 카드입니다. 모멘텀 점수와 Early Signal 상자에는 위쪽 가장자리에 탭이 붙으며, Breakout이면 마젠타, Strong Early Signal이면 초록색입니다. Strong 주위의 초록색 빛은 없어졌습니다. 표시만 바뀝니다. 데이터베이스, 점수, 라벨, 플래그, Calls는 바뀌지 않습니다."
 }

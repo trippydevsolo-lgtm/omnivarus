@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-01",
+    title: msg("Dossier: the new card design"),
+    body: msg(
+      "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-01",
     title: msg("Sectors: cards say they open"),
     body: msg(
       "On phones and tablets each card in the Sectors table now says Show details under its figures, and Hide details once it is open, so it is clear the card opens. Opening one card still leaves the cards next to it unchanged. Display only: no database, score, label, flag or Call changes.",

@@ -4263,7 +4263,9 @@
   "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e",
   "Rising 24h": "1e7828934f",
   "Sectors: a new card design": "577871434d",
-  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d"
+  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d",
+  "Dossier: the new card design": "dab26fa457",
+  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -8547,7 +8549,9 @@
   "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e",
   "Rising 24h": "1e7828934f",
   "Sectors: a new card design": "577871434d",
-  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d"
+  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d",
+  "Dossier: the new card design": "dab26fa457",
+  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -12831,7 +12835,9 @@
   "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e",
   "Rising 24h": "1e7828934f",
   "Sectors: a new card design": "577871434d",
-  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d"
+  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d",
+  "Dossier: the new card design": "dab26fa457",
+  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -17115,7 +17121,9 @@
   "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e",
   "Rising 24h": "1e7828934f",
   "Sectors: a new card design": "577871434d",
-  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d"
+  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d",
+  "Dossier: the new card design": "dab26fa457",
+  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -21399,7 +21407,9 @@
   "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e",
   "Rising 24h": "1e7828934f",
   "Sectors: a new card design": "577871434d",
-  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d"
+  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d",
+  "Dossier: the new card design": "dab26fa457",
+  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -25685,7 +25695,9 @@
   "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e",
   "Rising 24h": "1e7828934f",
   "Sectors: a new card design": "577871434d",
-  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d"
+  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d",
+  "Dossier: the new card design": "dab26fa457",
+  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -29949,7 +29961,9 @@
   "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e",
   "Rising 24h": "1e7828934f",
   "Sectors: a new card design": "577871434d",
-  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d"
+  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d",
+  "Dossier: the new card design": "dab26fa457",
+  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -34213,7 +34227,9 @@
   "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e",
   "Rising 24h": "1e7828934f",
   "Sectors: a new card design": "577871434d",
-  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d"
+  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d",
+  "Dossier: the new card design": "dab26fa457",
+  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -38478,7 +38494,9 @@
   "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e",
   "Rising 24h": "1e7828934f",
   "Sectors: a new card design": "577871434d",
-  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d"
+  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d",
+  "Dossier: the new card design": "dab26fa457",
+  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -42764,7 +42782,9 @@
   "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e",
   "Rising 24h": "1e7828934f",
   "Sectors: a new card design": "577871434d",
-  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d"
+  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d",
+  "Dossier: the new card design": "dab26fa457",
+  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -47048,6 +47068,8 @@
   "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e",
   "Rising 24h": "1e7828934f",
   "Sectors: a new card design": "577871434d",
-  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d"
+  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d",
+  "Dossier: the new card design": "dab26fa457",
+  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "4c1c7ccc91"
  }
 }

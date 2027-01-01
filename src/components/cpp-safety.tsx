@@ -13,7 +13,7 @@ function Row({ c }: { c: CppCheck }) {
   const tr = useT();
   const Icon = ICON[c.state];
   return (
-    <li className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 bg-background p-3">
+    <li className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 p-3">
       <Icon
         className={`mt-0.5 size-4 ${c.state === "good" ? "text-signal" : c.state === "review" ? "text-warn" : "text-muted-foreground"}`}
         aria-hidden="true"
@@ -72,13 +72,13 @@ export function CppSafetyPanel({ owner, name }: { owner: string; name: string })
         </StateBox>
       ) : (
         <>
-          <TileGrid className="grid-cols-2 sm:grid-cols-4">
+          <TileGrid card className="grid-cols-2 sm:grid-cols-4">
             <Tile label={tr("C/C++ source files")} value={String(data.sources)} />
             <Tile label={tr("Build files read")} value={String(data.read.build)} />
             <Tile label={tr("Workflows read")} value={String(data.read.workflow)} />
             <Tile label={tr("Source files sampled")} value={String(data.read.source)} />
           </TileGrid>
-          <ul className="well mt-4 divide-y divide-border">
+          <ul className="card block mt-4 divide-y divide-border">
             {data.checks.map((c) => (
               <Row key={c.id} c={c} />
             ))}

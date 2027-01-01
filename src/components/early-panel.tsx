@@ -58,31 +58,32 @@ export function EarlyPanel({
           )}
         </StateBox>
       ) : (
-        <div
-          className={cn(
-            "grid grid-cols-[auto_minmax(0,1fr)] items-center gap-6 border bg-background p-5",
-            view.band === "Strong" ? "border-signal glow-signal" : "border-border",
-          )}
-        >
-          <p
-            className={cn(
-              "num-display text-5xl leading-none min-[360px]:text-6xl",
-              view.band === "Strong" ? "text-signal" : "text-foreground",
-            )}
-          >
-            {view.score}
-            <span className="text-xl text-muted-foreground">/100</span>
+        <div className="card">
+          {/* The band sits in the notched tab; green marks Strong without a glow, which the card
+              system keeps for hover and focus. */}
+          <p className="card-tab" data-tone={view.band === "Strong" ? "signal" : undefined}>
+            {view.band}
           </p>
-          <div className="min-w-0">
-            <p className="display-sm uppercase">{view.band}</p>
-            <p className="label-mono mt-1 flex items-center gap-1.5 text-foreground/85">
-              {d?.icon ? <d.icon className="size-3.5 shrink-0" aria-hidden="true" /> : null}
-              {d ? tr(d.text) : null}
+          <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-6 p-5">
+            <p
+              className={cn(
+                "num-display text-5xl leading-none min-[360px]:text-6xl",
+                view.band === "Strong" ? "text-signal" : "text-foreground",
+              )}
+            >
+              {view.score}
+              <span className="text-xl text-muted-foreground">/100</span>
             </p>
-            <p className="label-mono mt-1 flex items-center gap-1 text-muted-foreground">
-              {tr("Confidence {confidence}", { confidence: view.confidence })}%{" "}
-              <InfoTip term="confidence" className="-my-1" />
-            </p>
+            <div className="min-w-0">
+              <p className="label-mono flex items-center gap-1.5 text-foreground/85">
+                {d?.icon ? <d.icon className="size-3.5 shrink-0" aria-hidden="true" /> : null}
+                {d ? tr(d.text) : null}
+              </p>
+              <p className="label-mono mt-1 flex items-center gap-1 text-muted-foreground">
+                {tr("Confidence {confidence}", { confidence: view.confidence })}%{" "}
+                <InfoTip term="confidence" className="-my-1" />
+              </p>
+            </div>
           </div>
         </div>
       )}
@@ -106,7 +107,7 @@ export function EarlyPanel({
       <p className="label-mono mt-5 text-muted-foreground">
         {view.state !== "ready" ? tr("Evidence so far") : tr("What the score is made of")}
       </p>
-      <ul className="panel mt-2 divide-y divide-border">
+      <ul className="card block mt-2 divide-y divide-border">
         {PARTS.map((p) => {
           const v = parts ? parts[p.key] : null;
           return (

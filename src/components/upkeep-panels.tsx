@@ -201,7 +201,7 @@ export function AdoptPanel({
         "Read from GitHub: pushes, commits, releases, the license and Omnivarus checks. Not legal advice, an audit or a recommendation.",
       )}
     >
-      <ul className="panel">
+      <ul className="card block">
         {rows.map((r) => {
           const dot =
             r.tone === "good" ? "bg-signal" : r.tone === "warn" ? "bg-warn" : "bg-muted-foreground";
@@ -284,7 +284,7 @@ export function PullsIssuesPanel({
         </StateBox>
       ) : (
         <>
-          <TileGrid className="grid-cols-2">
+          <TileGrid card className="grid-cols-2">
             <Tile
               label={tr("Typical time to merge")}
               value={p?.mergeHours != null ? span(p.mergeHours) : "—"}

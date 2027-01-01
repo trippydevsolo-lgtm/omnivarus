@@ -12,7 +12,7 @@ function Row({ m }: { m: PasskeyView }) {
   const tr = useT();
   const Icon = ICON[m.level];
   return (
-    <li className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 bg-background p-3">
+    <li className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 p-3">
       <Icon
         className={`mt-0.5 size-4 ${m.level === "implemented" ? "text-signal" : "text-muted-foreground"}`}
         aria-hidden="true"
@@ -100,7 +100,7 @@ export function IdentityPasskeysPanel({ owner, name }: { owner: string; name: st
               .
             </p>
           ) : null}
-          <ul className="well mt-4 divide-y divide-border">
+          <ul className="card block mt-4 divide-y divide-border">
             {data.result.methods.map((m) => (
               <Row key={m.id} m={m} />
             ))}
