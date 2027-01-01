@@ -103,7 +103,7 @@ const WRAP = "mx-auto max-w-[100rem] px-4 sm:px-6";
 const H2 = "display-xl mt-2 uppercase";
 const H2_SPLIT = "display-lg mt-2 uppercase";
 // No rules or bands between chapters (1 Jan 2027 V3 pass): space alone separates them.
-const PAD = "py-14 sm:py-24";
+const PAD = "py-16 sm:py-28 lg:py-36";
 const LEAD = "mt-4 max-w-2xl text-muted-foreground";
 
 const SIGNALS = [
@@ -584,11 +584,8 @@ function Index() {
         {...chapter("radar", "ping")}
         className="relative scroll-mt-(--header-h) overflow-hidden"
       >
-        <div
-          className={`relative ${WRAP} grid grid-cols-1 gap-10 ${PAD} lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-center`}
-        >
+        <div className={`relative ${WRAP} flex flex-col gap-10 ${PAD}`}>
           <CenterHead
-            className="col-span-full"
             title={
               <Title2
                 text={tr("Every blip, on one scope")}
@@ -600,11 +597,22 @@ function Index() {
               "The top movers right now, plotted by sector. The closer a blip sits to the centre, the more momentum it has. Filter by sector, switch to a list, or freeze the sweep to read it.",
             )}
           </CenterHead>
-          <div className="min-w-0">
+          <div className="mx-auto w-full min-w-0 max-w-[44rem]">
+            {top.length === 0 ? (
+              <StateBox kind="warming">
+                {tr("First sweep in progress — contacts appear within a minute.")}
+              </StateBox>
+            ) : (
+              <LazyInView fallback={<div className="aspect-square w-full" aria-hidden="true" />}>
+                <RadarScope repos={top} />
+              </LazyInView>
+            )}
+          </div>
+          <div className="mx-auto w-full min-w-0 max-w-6xl">
             {/* The four signal labels, counted live across every tracked repo */}
             <ol
               aria-label={tr("Signal labels across every tracked repo")}
-              className="panel grid grid-cols-2"
+              className="panel grid grid-cols-2 lg:grid-cols-4"
             >
               {SIGNALS.map(([label, rule]) => (
                 <li
@@ -628,17 +636,6 @@ function Index() {
               {tr("How labels work / why Breakout can be 0")}
             </DocsLink>
           </div>
-          <div className="mx-auto w-full min-w-0 max-w-[44rem]">
-            {top.length === 0 ? (
-              <StateBox kind="warming">
-                {tr("First sweep in progress — contacts appear within a minute.")}
-              </StateBox>
-            ) : (
-              <LazyInView fallback={<div className="aspect-square w-full" aria-hidden="true" />}>
-                <RadarScope repos={top} />
-              </LazyInView>
-            )}
-          </div>
         </div>
       </section>
 
@@ -660,9 +657,9 @@ function Index() {
               { CALL_THRESHOLD, CALL_MIN_CONFIDENCE },
             )}
           </CenterHead>
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <div className="flex flex-col gap-16 sm:gap-20">
             <div className="min-w-0">
-              <ol className="panel grid grid-cols-1 sm:grid-cols-2">
+              <ol className="panel grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                 {PARTS.map((p, i) => (
                   <li key={p.key} className="fx-spot p-4 shadow-[-1px_-1px_0_0_var(--border)]">
                     <p className="flex items-baseline justify-between gap-3">
@@ -694,10 +691,12 @@ function Index() {
                 <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </Link>
             </div>
-            <div className="min-w-0">
-              <SectionLabel>{tr("Top 5 right now")}</SectionLabel>
-              <h3 className="display-sm mt-2">{tr("Highest Early Signals on the radar now")}</h3>
-              <p className="mt-3 text-sm text-muted-foreground">
+            <div className="mx-auto w-full min-w-0 max-w-4xl">
+              <div className="flex flex-col items-center text-center text-balance">
+                <SectionLabel>{tr("Top 5 right now")}</SectionLabel>
+                <h3 className="display-sm mt-2">{tr("Highest Early Signals on the radar now")}</h3>
+              </div>
+              <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-muted-foreground">
                 {tr(
                   "Among the repos on the radar now, ranked by Early Signal score. Warming-up scores sit after ready ones.",
                 )}
@@ -768,9 +767,9 @@ function Index() {
             "Stars are easy to count and easy to misread. A dossier puts them next to the things that should move with them.",
           )}
         </CenterHead>
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-center">
+        <div className="mx-auto flex max-w-5xl flex-col gap-10">
           <div className="min-w-0">
-            <ul className="space-y-3">
+            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-x-8">
               {DOSSIER.map((line) => (
                 <li key={line} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 text-sm">
                   <Check className="mt-0.5 size-4 text-signal" aria-hidden="true" />
@@ -782,7 +781,7 @@ function Index() {
               <Link
                 to="/repo/$owner/$name"
                 params={{ owner: dossierLink.owner, name: dossierLink.name }}
-                className="btn-line btn-lg mt-8"
+                className="btn-line btn-lg mx-auto mt-8 flex w-fit"
               >
                 {tr("Open a live dossier")} <ArrowRight className="size-4" />
               </Link>
@@ -798,7 +797,9 @@ function Index() {
             )}
           </div>
         </div>
-        <SafeChecklist repo={safeRepo} />
+        <div className="mx-auto max-w-5xl">
+          <SafeChecklist repo={safeRepo} />
+        </div>
       </section>
 
       {/* Scanner */}
@@ -871,77 +872,81 @@ function Index() {
       {/* Formulas + FAQ */}
       <section {...chapter("method")} className="relative scroll-mt-(--header-h) overflow-hidden">
         <div className="fx-bg fx-blueprint" aria-hidden="true" />
-        <div className={`relative ${WRAP} grid grid-cols-1 gap-12 ${PAD} md:grid-cols-2`}>
-          <div className="min-w-0">
-            <h2 className={H2_SPLIT}>{tr("Formulas, in the open")}</h2>
-            <div className="panel mt-6 divide-y divide-border">
-              {[
-                {
-                  name: "Momentum",
-                  formula: "3·min(v_1h, 100) + 1.5·min(v_24h, 100) + 0.5·min(v_7d, 100)",
-                  note: msg(
-                    "Measured windows only: an ≈ estimate adds 0. Each window adds at most +100%.",
-                  ),
-                  docs: "momentum",
-                },
-                {
-                  name: "Velocity",
-                  formula: "(stars_now − stars_snapshot) / stars_snapshot × 100",
-                  note: msg(
-                    "Compared with the latest snapshot old enough for that window. Until then a ≈ estimate is shown.",
-                  ),
-                  docs: "velocity",
-                },
-                {
-                  name: "Builder ratio",
-                  formula: "forks / stars × 100",
-                  note: msg("0 when the repo has no stars."),
-                  docs: "builder-ratio",
-                },
-                {
-                  name: "PQC readiness",
-                  formula:
-                    "100 − 20·vulnerable families − min(20, 5·classical libraries) + 25·ML-KEM + 25·ML-DSA + min(20, 10·PQC libraries)",
-                  note: msg(
-                    "Then capped at 50 with no post-quantum evidence, or 79 when that evidence is thin. Full rules in Docs.",
-                  ),
-                  docs: "post-quantum",
-                },
-              ].map((row) => (
-                <div key={row.name} className="p-4">
-                  <p className="label-mono text-foreground">{row.name}</p>
-                  <code className="mt-1 block break-words font-mono text-sm">{row.formula}</code>
-                  <p className="mt-2 text-sm text-muted-foreground">{tr(row.note)}</p>
-                  <DocsLink to={row.docs} className="mt-2">
-                    {tr("Full formula in Docs")}
-                  </DocsLink>
-                </div>
-              ))}
+        <div className={`relative ${WRAP} ${PAD}`}>
+          <div className="mx-auto flex max-w-5xl flex-col gap-20">
+            <div className="min-w-0">
+              <h2 className={`${H2_SPLIT} text-center text-balance`}>
+                {tr("Formulas, in the open")}
+              </h2>
+              <div className="panel mt-6 divide-y divide-border">
+                {[
+                  {
+                    name: "Momentum",
+                    formula: "3·min(v_1h, 100) + 1.5·min(v_24h, 100) + 0.5·min(v_7d, 100)",
+                    note: msg(
+                      "Measured windows only: an ≈ estimate adds 0. Each window adds at most +100%.",
+                    ),
+                    docs: "momentum",
+                  },
+                  {
+                    name: "Velocity",
+                    formula: "(stars_now − stars_snapshot) / stars_snapshot × 100",
+                    note: msg(
+                      "Compared with the latest snapshot old enough for that window. Until then a ≈ estimate is shown.",
+                    ),
+                    docs: "velocity",
+                  },
+                  {
+                    name: "Builder ratio",
+                    formula: "forks / stars × 100",
+                    note: msg("0 when the repo has no stars."),
+                    docs: "builder-ratio",
+                  },
+                  {
+                    name: "PQC readiness",
+                    formula:
+                      "100 − 20·vulnerable families − min(20, 5·classical libraries) + 25·ML-KEM + 25·ML-DSA + min(20, 10·PQC libraries)",
+                    note: msg(
+                      "Then capped at 50 with no post-quantum evidence, or 79 when that evidence is thin. Full rules in Docs.",
+                    ),
+                    docs: "post-quantum",
+                  },
+                ].map((row) => (
+                  <div key={row.name} className="p-4">
+                    <p className="label-mono text-foreground">{row.name}</p>
+                    <code className="mt-1 block break-words font-mono text-sm">{row.formula}</code>
+                    <p className="mt-2 text-sm text-muted-foreground">{tr(row.note)}</p>
+                    <DocsLink to={row.docs} className="mt-2">
+                      {tr("Full formula in Docs")}
+                    </DocsLink>
+                  </div>
+                ))}
+              </div>
+              <Link
+                to="/docs"
+                className="label-mono mt-4 inline-flex min-h-6 items-center gap-2 text-signal hover:text-foreground"
+              >
+                {tr("Full methodology")} <ArrowUpRight className="size-3.5" />
+              </Link>
             </div>
-            <Link
-              to="/docs"
-              className="label-mono mt-4 inline-flex min-h-6 items-center gap-2 text-signal hover:text-foreground"
-            >
-              {tr("Full methodology")} <ArrowUpRight className="size-3.5" />
-            </Link>
-          </div>
-          <div className="min-w-0">
-            <h2 className={H2_SPLIT}>{tr("Honest answers")}</h2>
-            <Accordion type="single" collapsible className="mt-4">
-              {FAQ.map(([q, a]) => (
-                <AccordionItem key={q} value={q}>
-                  <AccordionTrigger className="py-3 text-left font-sans text-sm font-medium">
-                    {tr(q)}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground">
-                    <LandingFaqAnswer q={q} />
-                    {q === LANDING_FAQ_FAKE.q || q === LANDING_FAQ_ADVICE.q
-                      ? null
-                      : tr(a, { sectors: SECTOR_COUNT })}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
+            <div className="min-w-0">
+              <h2 className={`${H2_SPLIT} text-center text-balance`}>{tr("Honest answers")}</h2>
+              <Accordion type="single" collapsible className="mt-4">
+                {FAQ.map(([q, a]) => (
+                  <AccordionItem key={q} value={q}>
+                    <AccordionTrigger className="py-3 text-left font-sans text-sm font-medium">
+                      {tr(q)}
+                    </AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground">
+                      <LandingFaqAnswer q={q} />
+                      {q === LANDING_FAQ_FAKE.q || q === LANDING_FAQ_ADVICE.q
+                        ? null
+                        : tr(a, { sectors: SECTOR_COUNT })}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </div>
           </div>
         </div>
       </section>

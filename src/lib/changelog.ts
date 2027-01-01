@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-01",
+    title: msg("Home page: sections stacked, more room between them"),
+    body: msg(
+      "Home page sections now run top to bottom instead of side by side: the live radar, the Early Signal parts and its Top 5, the dossier, the open-source box and the formulas and answers each sit below their heading, and there is more space between sections. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-01",
     title: msg("Home page: one heading per section"),
     body: msg(
       "Each home page section now opens with its heading alone. The small number and label above every heading, which often repeated the same name twice, are gone. Display only: no database, score, label, flag or Call changes.",
