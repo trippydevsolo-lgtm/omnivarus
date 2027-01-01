@@ -343,31 +343,36 @@ function Screener() {
       />
 
       {leader ? (
-        <div
-          className={cn(
-            "panel mt-8 grid grid-cols-1 gap-6 p-6 md:grid-cols-[minmax(0,1fr)_auto]",
-            // Pink edge only when the leader really is a Breakout.
-            classifySignal(leader) === "BREAKOUT" && "hot-row",
-          )}
-        >
-          <div className="min-w-0">
-            <p className="label-mono text-muted-foreground">{tr("Current signal leader")}</p>
-            <Link
-              to="/repo/$owner/$name"
-              params={{ owner: leader.owner, name: leader.name }}
-              className="display-md mt-2 block truncate hover:text-signal"
+        <div className="card card-wide mt-8">
+          <span className="flex h-6 items-start">
+            {/* Magenta only when the leader really is a Breakout. */}
+            <span
+              className="card-tab"
+              data-tone={classifySignal(leader) === "BREAKOUT" ? "hot" : "signal"}
             >
-              {leader.full_name}
-            </Link>
-            <p dir="auto" className="mt-2 line-clamp-2 max-w-2xl text-sm text-muted-foreground">
-              {leader.description}
-            </p>
-          </div>
-          <div className="md:text-right">
-            <p className="label-mono text-muted-foreground">{tr("Momentum")}</p>
-            <p className="num-display text-5xl">
-              <Momentum repo={leader} />
-            </p>
+              {tr("Current signal leader")}
+            </span>
+          </span>
+          <div className="grid grid-cols-1 gap-6 px-6 pt-4 pb-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+            <div className="min-w-0">
+              <Link
+                to="/repo/$owner/$name"
+                params={{ owner: leader.owner, name: leader.name }}
+                className="display-md block break-words hover:text-signal"
+              >
+                {leader.owner}/<wbr />
+                {leader.name}
+              </Link>
+              <p dir="auto" className="mt-2 line-clamp-2 max-w-2xl text-sm text-muted-foreground">
+                {leader.description}
+              </p>
+            </div>
+            <div className="md:text-right">
+              <p className="label-mono text-muted-foreground">{tr("Momentum")}</p>
+              <p className="num-display text-5xl">
+                <Momentum repo={leader} />
+              </p>
+            </div>
           </div>
         </div>
       ) : null}
@@ -832,7 +837,7 @@ function Screener() {
 
           {/* Tablet and up in list view: table */}
           {layout !== "cards" ? (
-            <div className={cn(T.wrap, "mt-3 hidden", !grid && "md:block")}>
+            <div className={cn("card mt-3 hidden overflow-x-auto", !grid && "md:block")}>
               <table className={T.table}>
                 <caption className="sr-only">
                   {tr("Repositories matching your filters; column headers sort the list")}
@@ -1083,7 +1088,7 @@ function OpenRepoRow({ q, rows }: { q: string; rows: readonly { full_name: strin
   const full = `${ref.owner}/${ref.name}`.toLowerCase();
   if (rows.some((r) => r.full_name.toLowerCase() === full)) return null;
   return (
-    <div className="panel mt-3 flex flex-wrap items-center justify-between gap-3 p-4">
+    <div className="card mt-3 flex-row flex-wrap items-center justify-between gap-3 p-4">
       <p className="min-w-0 text-sm">
         <span className="font-mono font-bold">
           {ref.owner}/{ref.name}
