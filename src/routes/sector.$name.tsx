@@ -16,8 +16,9 @@ import { SectorNewcomers } from "@/components/sector-newcomers";
 import { SectorBuilders } from "@/components/sector-builders";
 import { SectorBreadth } from "@/components/sector-breadth";
 import { SectorHistory } from "@/components/sector-history";
-import { Bars, Breadcrumbs, PageHeader, StateBox, Tile, TileGrid } from "@/components/kit";
+import { Bars, Breadcrumbs, PageHeader, StateBox, Tile } from "@/components/kit";
 import { hueStyle, RepoLine, SectionLabel } from "@/components/repo-bits";
+import { SectorRing } from "@/components/sector-icon";
 import { sectorHistoryForQuery, sectorQuery } from "@/lib/radar.queries";
 import { matchSectorName, SECTOR_NAMES } from "@/lib/sectors";
 import { LICENSE_TIERS, licenseTier, fixed1 } from "@/lib/signals";
@@ -158,20 +159,26 @@ function SectorPage() {
         </Link>
       </div>
 
-      {/* Labels wrap to different line counts, so each figure sits at the bottom of its tile and a row
-          of figures reads on one line. */}
-      <TileGrid className="mt-10 grid-cols-2 md:grid-cols-5 [&>div]:flex [&>div]:flex-col [&>div>dt]:mb-auto">
-        <Tile label={tr("Repos tracked")} value={num(b.repos)} />
-        <Tile label={tr("Total stars")} value={<Count n={b.stars} />} />
-        <Tile label={tr("Total forks")} value={<Count n={b.forks} />} />
-        <Tile
-          label={tr("Median momentum")}
-          info="avgMomentum"
-          value={b.median_momentum === null ? "—" : fixed1(b.median_momentum)}
-          pending={b.repos > 0 && (b.median_momentum ?? 0) < 0.05}
-        />
-        <Tile label={tr("Launched < 30 days")} value={num(b.fresh)} />
-      </TileGrid>
+      {/* Wide card (card system, 1 Jan 2027): the sector's icon, then its five figures
+          with hairlines between them. Labels wrap to different line counts, so each figure sits at
+          the bottom of its column and a row of figures reads on one line. */}
+      <div className="card card-wide mt-10">
+        <div className="flex flex-col gap-5 p-4 sm:p-5 md:flex-row md:items-center">
+          <SectorRing sector={name} className="size-12" />
+          <dl className="card-stats min-w-0 flex-1 max-md:grid-flow-row max-md:grid-cols-2 max-md:gap-y-4 max-md:[&>:nth-child(odd)]:pl-0 max-md:[&>:nth-child(odd)]:shadow-none [&>div]:flex [&>div]:flex-col [&>div]:px-3 [&>div]:py-0 [&>div>dt]:mb-auto max-md:[&>div:nth-child(odd)]:pl-0 [&>div:first-child]:pl-0">
+            <Tile label={tr("Repos tracked")} value={num(b.repos)} />
+            <Tile label={tr("Total stars")} value={<Count n={b.stars} />} />
+            <Tile label={tr("Total forks")} value={<Count n={b.forks} />} />
+            <Tile
+              label={tr("Median momentum")}
+              info="avgMomentum"
+              value={b.median_momentum === null ? "—" : fixed1(b.median_momentum)}
+              pending={b.repos > 0 && (b.median_momentum ?? 0) < 0.05}
+            />
+            <Tile label={tr("Launched < 30 days")} value={num(b.fresh)} />
+          </dl>
+        </div>
+      </div>
 
       <SectorJumpRow />
 

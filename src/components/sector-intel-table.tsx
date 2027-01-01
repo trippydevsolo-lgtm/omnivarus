@@ -6,6 +6,7 @@ import { Fragment, useMemo, useState } from "react";
 
 import { StateBox, T } from "@/components/kit";
 import { NewTag } from "@/components/new-tag";
+import { SectorRing } from "@/components/sector-icon";
 import { hueStyle } from "@/components/repo-bits";
 import { useNum, useT } from "@/i18n";
 import { LEVEL_LABEL, sectorCoverage } from "@/lib/sector-coverage";
@@ -309,11 +310,24 @@ export function SectorIntelTable({
                 <li
                   key={s.sector}
                   style={hueStyle(s.sector)}
-                  className="panel grid min-w-0 grid-cols-[minmax(0,1fr)] gap-1.5 p-3"
+                  className="card grid min-w-0 grid-cols-[minmax(0,1fr)] gap-1.5 px-3 pb-3"
                 >
-                  <div className="flex items-start gap-1">
+                  <span className="-mx-3 flex items-start justify-between gap-2">
+                    <span
+                      className="card-tab"
+                      data-tone={ranks.get(s.sector) === 1 ? "signal" : undefined}
+                    >
+                      #{ranks.get(s.sector)}
+                    </span>
+                    {cov ? (
+                      <span className="label-mono mt-1 mr-5 text-muted-foreground">
+                        {tr(LEVEL_LABEL[cov.level])}
+                      </span>
+                    ) : null}
+                  </span>
+                  <div className="flex items-center gap-1">
                     {/* The tick is 20px; its label is the 44px tap area around it. */}
-                    <label className="-mt-1 -ml-3 grid size-11 shrink-0 cursor-pointer place-items-center">
+                    <label className="-ml-3 grid size-11 shrink-0 cursor-pointer place-items-center">
                       <input
                         type="checkbox"
                         checked={checked}
@@ -324,11 +338,9 @@ export function SectorIntelTable({
                         className="size-5 accent-(--color-signal)"
                       />
                     </label>
+                    <SectorRing sector={s.sector} className="mr-2" />
                     <div className="min-w-0 flex-1">
                       <span className="flex flex-wrap items-center gap-x-2">
-                        <span className="label-mono text-muted-foreground">
-                          #{ranks.get(s.sector)}
-                        </span>
                         <Link
                           to="/sector/$name"
                           params={{ name: s.sector }}
@@ -339,11 +351,6 @@ export function SectorIntelTable({
                           <span className="sr-only"> {tr("sector")}</span>
                         </Link>
                         <NewTag sector={s.sector} className="text-signal" />
-                        {cov ? (
-                          <span className="label-mono text-muted-foreground">
-                            {tr(LEVEL_LABEL[cov.level])}
-                          </span>
-                        ) : null}
                       </span>
                     </div>
                   </div>
@@ -353,7 +360,7 @@ export function SectorIntelTable({
                     aria-expanded={isOpen}
                     aria-controls={detailId}
                     onClick={() => setOpen(isOpen ? null : s.sector)}
-                    className="-mx-1 grid min-h-11 grid-cols-[repeat(3,minmax(0,1fr))_1.25rem] items-end gap-x-3 px-1 py-1 text-left hover:bg-accent"
+                    className="card-stats -mx-1 min-h-11 grid-cols-[repeat(3,minmax(0,1fr))_1.25rem] items-end border-t border-border/60 px-1 pt-3 pb-1 text-left hover:bg-accent [&>:last-child]:shadow-none [&>:nth-child(2)]:pl-0 [&>:nth-child(2)]:shadow-none"
                   >
                     <span className="sr-only">
                       {tr("Details for {sector}", { sector: s.sector })}

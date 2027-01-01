@@ -1316,3 +1316,131 @@ main section[data-chapter] {
     bottom: calc(0.5rem + env(safe-area-inset-bottom));
   }
 }
+
+/* Card system (1 Jan 2027, from the owner's matte-black card references). Three layouts share one
+   surface: `card` (Panel: any box), `card card-wide` (a header row, a stat row, a footer) and
+   `card card-feature` (one highlight, taller). The surface is matte: a near-black fill, a hairline
+   rim lit brighter along the top, and the cut top-right corner. Colour stays off the surface; the
+   sector hue lives in the icon ring and the name. Linked cards light their rim on hover and
+   keyboard focus only, so a page of cards stays quiet. No blur: cards sit on the page, not over it. */
+@layer components {
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--panel-top) 88%, black),
+      color-mix(in oklab, var(--panel-bottom) 80%, black)
+    );
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, var(--foreground) 9%, transparent),
+      inset 0 1px 0 color-mix(in oklab, white 14%, transparent),
+      inset 0 24px 32px -28px color-mix(in oklab, white 10%, transparent);
+    clip-path: polygon(0 0, calc(100% - 0.875rem) 0, 100% 0.875rem, 100% 100%, 0 100%);
+    transition: box-shadow var(--dur-fast) var(--ease-out);
+  }
+  /* The cut corner gets its own hairline, so the rim reads as one unbroken edge. */
+  .card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 1.25rem;
+    height: 1px;
+    background: color-mix(in oklab, white 14%, transparent);
+    transform: translate(0.25rem, 0.44rem) rotate(45deg);
+    pointer-events: none;
+  }
+  .card:is(a, .row-tap):is(:hover, :focus-visible, :focus-within) {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, var(--signal) 50%, transparent),
+      inset 0 1px 0 color-mix(in oklab, var(--signal) 70%, transparent),
+      inset 0 24px 32px -26px color-mix(in oklab, var(--signal) 22%, transparent);
+  }
+  .card-feature {
+    min-height: 16rem;
+  }
+  /* Status tab notched into the top edge: a mono label with its own cut corner. */
+  .card-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    align-self: flex-start;
+    min-height: 1.5rem;
+    padding: 0 0.75rem 0 0.625rem;
+    background: color-mix(in oklab, var(--foreground) 7%, transparent);
+    box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--foreground) 10%, transparent);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.5rem), calc(100% - 0.5rem) 100%, 0 100%);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  .card-tab[data-tone="signal"] {
+    background: color-mix(in oklab, var(--signal) 14%, transparent);
+    color: var(--signal);
+  }
+  /* Line icon in a cut-corner ring tinted with the sector hue. */
+  .card-ring {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    color: oklch(0.85 0.17 var(--hue, 152));
+    background: oklch(0.85 0.17 var(--hue, 152) / 0.07);
+    box-shadow: inset 0 0 0 1px oklch(0.85 0.17 var(--hue, 152) / 0.38);
+    clip-path: polygon(0 0, calc(100% - 0.5rem) 0, 100% 0.5rem, 100% 100%, 0 100%);
+  }
+  /* Figures side by side with thin rules between them, no boxes. */
+  .card-stats {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
+  .card-stats > * {
+    min-width: 0;
+    padding: 0 0.75rem;
+    box-shadow: -1px 0 0 0 color-mix(in oklab, var(--foreground) 10%, transparent);
+  }
+  .card-stats > :first-child {
+    padding-left: 0;
+    box-shadow: none;
+  }
+  /* Footer bar: a status line on the left, the card's one action on the right. */
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: auto;
+    border-top: 1px solid color-mix(in oklab, var(--foreground) 9%, transparent);
+  }
+  /* Outlined action with a cut corner, for the one thing a card opens. */
+  .btn-cut {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2rem;
+    padding: 0 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--signal);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--signal) 45%, transparent);
+    clip-path: polygon(0 0, calc(100% - 0.5rem) 0, 100% 0.5rem, 100% 100%, 0 100%);
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+  :is(a, .row-tap):is(:hover, :focus-visible, :focus-within) .btn-cut,
+  .btn-cut:is(:hover, :focus-visible) {
+    background: var(--signal);
+    color: var(--primary-foreground);
+  }
+}
