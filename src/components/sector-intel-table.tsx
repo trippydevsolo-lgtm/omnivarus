@@ -360,42 +360,52 @@ export function SectorIntelTable({
                     aria-expanded={isOpen}
                     aria-controls={detailId}
                     onClick={() => setOpen(isOpen ? null : s.sector)}
-                    className="card-stats -mx-1 min-h-11 grid-cols-[repeat(3,minmax(0,1fr))_1.25rem] items-end border-t border-border/60 px-1 pt-3 pb-1 text-left hover:bg-accent [&>:last-child]:shadow-none [&>:nth-child(2)]:pl-0 [&>:nth-child(2)]:shadow-none"
+                    className="-mx-1 grid min-h-11 gap-2 border-t border-border/60 px-1 pt-3 pb-1 text-left hover:bg-accent"
                   >
                     <span className="sr-only">
                       {tr("Details for {sector}", { sector: s.sector })}
                     </span>
-                    <span className="grid min-w-0">
-                      <span className="label-mono text-muted-foreground">
-                        <span className="sr-only">{tr("Median momentum")}</span>
-                        <span aria-hidden="true">{tr("Momentum")}</span>
+                    <span className="card-stats items-end">
+                      <span className="grid min-w-0">
+                        <span className="label-mono text-muted-foreground">
+                          <span className="sr-only">{tr("Median momentum")}</span>
+                          <span aria-hidden="true">{tr("Momentum")}</span>
+                        </span>
+                        <span className="num">
+                          {s.medianState === "estimated" ? "≈" : ""}
+                          {s.median.toFixed(1)}
+                        </span>
                       </span>
-                      <span className="num">
-                        {s.medianState === "estimated" ? "≈" : ""}
-                        {s.median.toFixed(1)}
+                      <span className="grid min-w-0 [&>span:last-child]:justify-start">
+                        <span className="label-mono text-muted-foreground">{tr("24h move")}</span>
+                        <Movement w={s.windows["24h"]} window="24h" />
+                      </span>
+                      <span className="grid min-w-0">
+                        <span className="label-mono text-muted-foreground">{tr("24h stars")}</span>
+                        <span className="num">
+                          {s.windows["24h"].measured > 0 ? (
+                            `+${num(s.gained24h)}`
+                          ) : (
+                            <span className="label-mono text-muted-foreground">
+                              {tr("Not yet")}
+                            </span>
+                          )}
+                        </span>
                       </span>
                     </span>
-                    <span className="grid min-w-0 [&>span:last-child]:justify-start">
-                      <span className="label-mono text-muted-foreground">{tr("24h move")}</span>
-                      <Movement w={s.windows["24h"]} window="24h" />
-                    </span>
-                    <span className="grid min-w-0">
-                      <span className="label-mono text-muted-foreground">{tr("24h stars")}</span>
-                      <span className="num">
-                        {s.windows["24h"].measured > 0 ? (
-                          `+${num(s.gained24h)}`
-                        ) : (
-                          <span className="label-mono text-muted-foreground">{tr("Not yet")}</span>
-                        )}
-                      </span>
-                    </span>
-                    <ChevronDown
-                      className={cn(
-                        "mb-1 size-4 text-muted-foreground transition-transform motion-reduce:transition-none",
-                        isOpen && "rotate-180",
-                      )}
+                    {/* A visible hint that the card opens: the arrow alone was easy to miss. */}
+                    <span
+                      className="label-mono flex items-center justify-end gap-1 text-muted-foreground"
                       aria-hidden="true"
-                    />
+                    >
+                      {isOpen ? tr("Hide details") : tr("Show details")}
+                      <ChevronDown
+                        className={cn(
+                          "size-4 transition-transform motion-reduce:transition-none",
+                          isOpen && "rotate-180",
+                        )}
+                      />
+                    </span>
                   </button>
                   {isOpen ? (
                     <div id={detailId} className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3">
