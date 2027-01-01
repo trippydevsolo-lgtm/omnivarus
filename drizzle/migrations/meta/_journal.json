@@ -393,6 +393,13 @@
       "when": 1798650018771,
       "tag": "0055_keep_repo_daily_closes",
       "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1798797042301,
+      "tag": "0056_0056_record_evidence_daily",
+      "breakpoints": true
     }
   ]
 }

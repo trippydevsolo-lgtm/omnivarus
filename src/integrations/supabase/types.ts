@@ -203,6 +203,37 @@ export type Database = {
           },
         ]
       }
+      evidence_daily: {
+        Row: {
+          checked_at: string
+          day: string
+          ext: NonNullable<Json>
+          hn_points: number
+          notable_count: number
+          recorded_at: string
+          repo_id: number
+        }
+        ComputedFields: never
+        Insert: {
+          checked_at: string
+          day: string
+          ext: NonNullable<Json>
+          hn_points?: number
+          notable_count?: number
+          recorded_at?: string
+          repo_id: number
+        }
+        Update: {
+          checked_at?: string
+          day?: string
+          ext?: NonNullable<Json>
+          hn_points?: number
+          notable_count?: number
+          recorded_at?: string
+          repo_id?: number
+        }
+        Relationships: []
+      }
       feature_requests: {
         Row: {
           auto: boolean
