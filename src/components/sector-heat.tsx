@@ -12,7 +12,8 @@ import { useT } from "@/i18n";
 import { fixed1 } from "@/lib/signals";
 type Fallback = { sector: string; count: number }[];
 
-const GRID = "mt-8 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 lg:grid-cols-4";
+// Hairlines between tiles only, from the gap over the well-grid fill (V3, no outer outline).
+const GRID = "well-grid mt-8 grid grid-cols-1 gap-px sm:grid-cols-2 lg:grid-cols-4";
 
 export function HeatTile({
   s,
@@ -30,7 +31,7 @@ export function HeatTile({
   // Square root so a quiet sector still shows a little colour next to a loud one.
   const heat = 0.25 + 0.75 * Math.sqrt(maxMedian > 0 ? s.median / maxMedian : 0);
   return (
-    <li className={cn("relative border-b border-r border-border bg-background", className)}>
+    <li className={cn("relative bg-background", className)}>
       <Link
         to="/sector/$name"
         params={{ name: s.sector }}
@@ -93,7 +94,7 @@ function CountTile({
 }) {
   const tr = useT();
   return (
-    <li className={cn("relative border-b border-r border-border bg-background", className)}>
+    <li className={cn("relative bg-background", className)}>
       <Link
         to="/sector/$name"
         params={{ name: sector }}

@@ -44,7 +44,7 @@ export function OpenSource() {
               "Every rule, score and threshold you see on Omnivarus is in this repository, with its tests. AGPL-3.0, so anyone can read it, run it and check our work.",
             )}
           </p>
-          <dl className="mt-6 grid grid-cols-3 border-l border-border">
+          <dl className="well-grid mt-6 grid grid-cols-3 gap-px">
             {(
               [
                 ["Stars", <Star key="s" className="size-3.5" />, stats.data?.stars],
@@ -52,7 +52,7 @@ export function OpenSource() {
                 ["Open issues", null, stats.data?.issues],
               ] as const
             ).map(([label, icon, value]) => (
-              <div key={label} className="border-r border-border px-3 first:pl-4">
+              <div key={label} className="bg-background px-3 py-2">
                 <dt className="label-mono flex items-center gap-1.5 text-muted-foreground">
                   {icon}
                   {label}
@@ -108,7 +108,7 @@ export function OpenSource() {
                   href={`${REPO_URL}/blob/main/CONTRIBUTING.md`}
                   target="_blank"
                   rel="noreferrer"
-                  className="label-mono flex size-10 items-center justify-center border border-dashed border-signal text-signal hover:bg-signal hover:text-primary-foreground"
+                  className="avatar label-mono flex size-10 items-center justify-center text-signal hover:bg-signal hover:text-primary-foreground"
                   aria-label={tr("Become a contributor")}
                 >
                   {tr("+you")}
@@ -132,7 +132,7 @@ export function OpenSource() {
         </div>
       </div>
 
-      <ol className="grid grid-cols-1 border-l border-t border-border sm:grid-cols-2">
+      <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {HELP_WAYS.map((w, i) => {
           const inner = (
             <>
@@ -146,8 +146,7 @@ export function OpenSource() {
               <p className="mt-1.5 text-sm text-muted-foreground">{tr(w.text)}</p>
             </>
           );
-          const cls =
-            "fx-spot block h-full border-b border-r border-border bg-background p-6 transition-colors hover:bg-surface";
+          const cls = "panel row-tap fx-spot block h-full p-6";
           return (
             <li key={w.title} style={stagger(i)}>
               {w.href === "/roadmap" ? (

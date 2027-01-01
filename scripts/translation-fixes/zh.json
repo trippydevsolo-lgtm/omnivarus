@@ -151,5 +151,17 @@
   "Trust & security: star integrity, anomaly radar, malware guard and supply-chain checks": "信任与安全：星标真实性、异常雷达、恶意软件防护和供应链检查",
   "Rivals that share its topics, and a discussion for every repo": "共享主题的竞品，以及每个项目的讨论区",
   "Home page: honest examples and wording": "首页：更诚实的示例和措辞",
-  "The home page no longer shows your recently viewed repos (they are still in search, press /). The Early Signal text now says a Call needs a confidence of 60 as well as a score of 70. The example dossier is the loudest repo past its 7-day warm-up instead of a day-old spike, and its \"Is it safe?\" list now shows the stored security policy and Dependabot checks instead of \"Not read yet\". The dossier list names the current tabs, the sector tiles fill two full rows on wide screens, \"0 days since last push\" reads \"Pushed today\", the hero's Calls count is translated, and the Q-Day top 3 explains \"256-bit curve: under watch\". Display only: no database, score, label, flag or Call changes.": "首页不再显示你最近浏览的项目（它们仍在搜索中，按 / 打开）。Early Signal 说明现在写明，预测除了需要 70 分外，还需要 60 的置信度。示例档案改为已度过 7 天预热期的最活跃项目，而不是刚出现一天的峰值，其“是否安全？”列表现在显示已存储的安全策略和 Dependabot 检查结果，而不是“尚未读取”。档案列表列出了当前的标签页，宽屏上的板块卡片填满两整行，“距上次推送 0 天”改为“今天有推送”，首页的预测数量已翻译，Q-Day 前三名解释了“256 位曲线：观察中”。仅影响显示：数据库、分数、标签、标记和预测均无变化。"
+  "The home page no longer shows your recently viewed repos (they are still in search, press /). The Early Signal text now says a Call needs a confidence of 60 as well as a score of 70. The example dossier is the loudest repo past its 7-day warm-up instead of a day-old spike, and its \"Is it safe?\" list now shows the stored security policy and Dependabot checks instead of \"Not read yet\". The dossier list names the current tabs, the sector tiles fill two full rows on wide screens, \"0 days since last push\" reads \"Pushed today\", the hero's Calls count is translated, and the Q-Day top 3 explains \"256-bit curve: under watch\". Display only: no database, score, label, flag or Call changes.": "首页不再显示你最近浏览的项目（它们仍在搜索中，按 / 打开）。Early Signal 说明现在写明，预测除了需要 70 分外，还需要 60 的置信度。示例档案改为已度过 7 天预热期的最活跃项目，而不是刚出现一天的峰值，其“是否安全？”列表现在显示已存储的安全策略和 Dependabot 检查结果，而不是“尚未读取”。档案列表列出了当前的标签页，宽屏上的板块卡片填满两整行，“距上次推送 0 天”改为“今天有推送”，首页的预测数量已翻译，Q-Day 前三名解释了“256 位曲线：观察中”。仅影响显示：数据库、分数、标签、标记和预测均无变化。",
+  "Dossier": "档案",
+  "Launches": "新发布",
+  "Call #{n} graded: +{pct}% in 7 days": "Call #{n} 已评定：7 天 +{pct}%",
+  "Call #{n} graded: missed the 7-day bar": "Call #{n} 已评定：未达 7 天标准",
+  "to search": "搜索",
+  "Measured, not guessed.": "靠测量，不靠猜。",
+  "Closer to the centre, faster.": "越靠近中心，越快。",
+  "Graded in public.": "公开评定。",
+  "The typical repo, not the loudest.": "看典型仓库，而不是最吵的那个。",
+  "And what should move with it.": "以及应当随之变化的指标。",
+  "Home page: a new look with a live product window": "首页：带实时产品窗口的新外观",
+  "The home page has a new look. There are no lines or bands between sections, titles have a quieter second half, and the top of the page is a product window with tabs for the live dossier, top movers, new launches and the Call record, with the radar's live numbers in its status bar. It replaces the separate live feed. A chip above the title links the latest graded Call, hit or miss, and a key hint shows that / opens search. The offer cards show small live pictures, and the sector tiles, Q-Day top 3, contributor cards and closing panel use the same card style as the rest of the site. Display only: no database, score, label, flag or Call changes.": "首页换了新外观。各部分之间不再有分隔线或色带，标题的后半句改用较淡的颜色，页面顶部是一个产品窗口，可用标签切换实时档案、涨势最猛、新发布和 Call 战绩，状态栏显示雷达的实时数字。它取代了原来单独的实时动态。标题上方的标签链接到最近一次评定的 Call，无论命中还是未中；按键提示说明 / 可以打开搜索。功能卡片带有小型实时图示，板块卡片、Q-Day top 3、贡献卡片和结尾面板都改用与网站其他部分相同的卡片样式。仅为显示变化：数据库、分数、标签、标记和 Call 均未改变。"
 }

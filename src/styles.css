@@ -639,15 +639,6 @@ main section[data-chapter] {
     transform: translateY(18px);
   }
 
-  /* Chapter rule draws left to right. */
-  [data-reveal] .fx-rule {
-    transform-origin: left;
-    transition: transform 0.9s var(--ease-out) 0.1s;
-  }
-  [data-reveal][data-shown="false"] .fx-rule {
-    transform: scaleX(0);
-  }
-
   /* Early Signal: weight bars fill (numbers count up in JS). */
   .fx-bar {
     transform-origin: left;
@@ -1188,15 +1179,18 @@ main section[data-chapter] {
   right: 4%;
   bottom: 12%;
 }
+/* V3 (1 Jan 2027): card fill with a hairline drawn inside, no outer glow. No clip-path, so the
+   first card's crown can sit above its edge. */
 .top3-card {
+  background: linear-gradient(180deg, var(--panel-top), var(--panel-bottom));
   box-shadow:
-    0 0 24px color-mix(in oklab, var(--signal) 14%, transparent) inset,
-    0 0 28px color-mix(in oklab, var(--signal) 14%, transparent);
+    inset 0 0 0 1px color-mix(in oklab, var(--signal) 28%, transparent),
+    inset 0 1px 0 color-mix(in oklab, white 7%, transparent);
 }
 .top3-first {
   box-shadow:
-    0 0 28px color-mix(in oklab, var(--signal) 18%, transparent) inset,
-    var(--glow-signal);
+    inset 0 0 0 1px var(--signal),
+    inset 0 1px 0 color-mix(in oklab, white 7%, transparent);
 }
 .top3-crown {
   position: absolute;

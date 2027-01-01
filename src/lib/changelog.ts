@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-01",
+    title: msg("Home page: a new look with a live product window"),
+    body: msg(
+      "The home page has a new look. There are no lines or bands between sections, titles have a quieter second half, and the top of the page is a product window with tabs for the live dossier, top movers, new launches and the Call record, with the radar's live numbers in its status bar. It replaces the separate live feed. A chip above the title links the latest graded Call, hit or miss, and a key hint shows that / opens search. The offer cards show small live pictures, and the sector tiles, Q-Day top 3, contributor cards and closing panel use the same card style as the rest of the site. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-01",
     title: msg("Home page: honest examples and wording"),
     body: msg(
       'The home page no longer shows your recently viewed repos (they are still in search, press /). The Early Signal text now says a Call needs a confidence of 60 as well as a score of 70. The example dossier is the loudest repo past its 7-day warm-up instead of a day-old spike, and its "Is it safe?" list now shows the stored security policy and Dependabot checks instead of "Not read yet". The dossier list names the current tabs, the sector tiles fill two full rows on wide screens, "0 days since last push" reads "Pushed today", the hero\'s Calls count is translated, and the Q-Day top 3 explains "256-bit curve: under watch". Display only: no database, score, label, flag or Call changes.',
