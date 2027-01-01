@@ -1161,7 +1161,7 @@
   "Evidence": "Доказательства",
   "Scanned {when}": "Сканированный {when}",
   "Open scan for {full}": "Открытое сканирование {full}",
-  "Open scan": "Открытое сканирование",
+  "Open scan": "Открыть сканирование",
   "carousel": "карусель",
   "{n} of {total}": "{n}{total}[править править код]",
   "Previous library": "Предыдущая библиотека",
@@ -4592,5 +4592,14 @@
   "Rising builders now compares the stars a builder's newest repo gained over the last 7 days with the usual pace of their older repos, instead of the repo's lifetime average. A big launch months ago no longer keeps a builder on the list. Rising shows 12 builders a page, and a Day picker opens Rising history: the list as it stood on each UTC day, kept from 1 Jan 2027 and never changed. Builder moves now lists every move on file, 24 a page, with a page box and newest or oldest first. Display only: no score, label, flag or Call changes.": "«Растущие создатели» теперь сравнивает звёзды, которые новейший репозиторий создателя набрал за последние 7 дней, с обычным темпом его более старых репозиториев, а не со средним за всё время. Крупный запуск несколько месяцев назад больше не удерживает создателя в списке. «На подъёме» показывает 12 создателей на странице, а выбор дня открывает историю: список таким, каким он был в каждые сутки UTC, сохранённый с 1 января 2027 г. и никогда не изменяемый. «Действия создателей» теперь показывает все сохранённые действия, по 24 на странице, с полем номера страницы и порядком сначала новые или сначала старые. Только для отображения: без изменений оценки, меток, флагов или Call.",
   "Rising builders measured over the last 7 days": "Растущие создатели измеряются за последние 7 дней",
   "Rising compared a newest repo's lifetime stars a day with the builder's older repos, so a launch with a big first month stayed on the list for months after it went quiet. It now uses the stars gained over the last 7 days, from the daily star closes, against the same usual pace. The lines are unchanged: 2× the usual pace, at least 3 stars a day, at least two older repos. On 1 Jan 7 builders qualified. Rising never fed Early Signal, Calls or a label, and still does not.": "Раньше «На подъёме» сравнивал звёзды в день за всё время новейшего репозитория с более старыми репозиториями создателя, поэтому запуск с сильным первым месяцем оставался в списке месяцами после затишья. Теперь используются звёзды за последние 7 дней по дневным закрытиям звёзд против того же обычного темпа. Пороги не изменились: 2× обычного темпа, не менее 3 звёзд в день, не менее двух более старых репозиториев. 1 января условиям соответствовали 7 создателей. «На подъёме» никогда не влиял на Early Signal, Calls или метки и по-прежнему не влияет.",
-  "Since 1 Jan 2027 the copy also holds the daily Rising builders history.": "С 1 января 2027 г. копия также содержит ежедневную историю растущих создателей."
+  "Since 1 Jan 2027 the copy also holds the daily Rising builders history.": "С 1 января 2027 г. копия также содержит ежедневную историю растущих создателей.",
+  "Find it": "Найдите",
+  "Rank it": "Расставьте приоритеты",
+  "Move it": "Перейдите",
+  "Step": "Шаг",
+  "List where your project uses RSA or elliptic curves, in its own code and in what it depends on.": "Составьте список мест, где проект использует RSA или эллиптические кривые, в своём коде и в зависимостях.",
+  "Start with key exchange protecting data that must stay secret for years.": "Начните с обмена ключами, который защищает данные, которые должны оставаться тайной годами.",
+  "Upgrade to libraries that already ship ML-KEM and ML-DSA, hybrid first where offered.": "Переходите на библиотеки, где уже есть ML-KEM и ML-DSA, сначала в гибридном режиме, если он есть.",
+  "Q-Day on the card design": "Q-Day в дизайне карточек",
+  "The Q-Day clock and the readiness leaderboard move to the card design. The December 2026 curve watch, ML-KEM, ML-DSA and the three steps to take are cards, and the steps are now translated. On phones each library on the leaderboard is a card with its rank in the tab, green from a reading of 80, and Open scan in the footer. Library names wrap instead of being cut off. Display only: no database, score, label or scan changes.": "Часы Q-Day и таблица готовности переходят на дизайн карточек. Наблюдение за кривыми с декабря 2026 года, ML-KEM, ML-DSA и три шага стали карточками, а шаги теперь переведены. На телефоне каждая библиотека в таблице — карточка с местом во вкладке, зелёной от оценки 80, и кнопкой «Открыть сканирование» внизу. Названия библиотек переносятся, а не обрезаются. Только отображение: без изменений базы данных, баллов, меток и сканирования."
 }

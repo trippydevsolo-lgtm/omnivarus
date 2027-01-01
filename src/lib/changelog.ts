@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-01",
+    title: msg("Q-Day on the card design"),
+    body: msg(
+      "The Q-Day clock and the readiness leaderboard move to the card design. The December 2026 curve watch, ML-KEM, ML-DSA and the three steps to take are cards, and the steps are now translated. On phones each library on the leaderboard is a card with its rank in the tab, green from a reading of 80, and Open scan in the footer. Library names wrap instead of being cut off. Display only: no database, score, label or scan changes.",
+    ),
+  },
+  {
+    date: "2027-01-01",
     title: msg("Rising counts this week, with daily history; every builder move on pages"),
     body: msg(
       "Rising builders now compares the stars a builder's newest repo gained over the last 7 days with the usual pace of their older repos, instead of the repo's lifetime average. A big launch months ago no longer keeps a builder on the list. Rising shows 12 builders a page, and a Day picker opens Rising history: the list as it stood on each UTC day, kept from 1 Jan 2027 and never changed. Builder moves now lists every move on file, 24 a page, with a page box and newest or oldest first. Display only: no score, label, flag or Call changes.",

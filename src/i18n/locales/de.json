@@ -1161,7 +1161,7 @@
   "Evidence": "Nachweise",
   "Scanned {when}": "Scannen {when}",
   "Open scan for {full}": "Offener Scan für {full}",
-  "Open scan": "Offener Scan",
+  "Open scan": "Scan öffnen",
   "carousel": "Karussell",
   "{n} of {total}": "{n} von {total}",
   "Previous library": "Vorherige Bibliothek",
@@ -4592,5 +4592,14 @@
   "Rising builders now compares the stars a builder's newest repo gained over the last 7 days with the usual pace of their older repos, instead of the repo's lifetime average. A big launch months ago no longer keeps a builder on the list. Rising shows 12 builders a page, and a Day picker opens Rising history: the list as it stood on each UTC day, kept from 1 Jan 2027 and never changed. Builder moves now lists every move on file, 24 a page, with a page box and newest or oldest first. Display only: no score, label, flag or Call changes.": "Aufstrebende Builder vergleicht jetzt die Sterne, die das neueste Repo eines Builders in den letzten 7 Tagen gewonnen hat, mit dem üblichen Tempo seiner älteren Repos, statt mit dem Lebenszeit-Durchschnitt des Repos. Ein großer Start vor Monaten hält einen Builder nicht mehr auf der Liste. Rising zeigt 12 Builder pro Seite, und eine Tagesauswahl öffnet den Rising-Verlauf: die Liste, wie sie an jedem UTC-Tag stand, gespeichert ab dem 1. Jan. 2027 und nie geändert. Builder-Aktivitäten listet jetzt jede gespeicherte Aktivität, 24 pro Seite, mit Seitenfeld und neueste oder älteste zuerst. Nur zur Anzeige: keine Änderungen an Score, Label, Markierung oder Call.",
   "Rising builders measured over the last 7 days": "Aufstrebende Builder über die letzten 7 Tage gemessen",
   "Rising compared a newest repo's lifetime stars a day with the builder's older repos, so a launch with a big first month stayed on the list for months after it went quiet. It now uses the stars gained over the last 7 days, from the daily star closes, against the same usual pace. The lines are unchanged: 2× the usual pace, at least 3 stars a day, at least two older repos. On 1 Jan 7 builders qualified. Rising never fed Early Signal, Calls or a label, and still does not.": "Rising verglich die Lebenszeit-Sterne pro Tag eines neuesten Repos mit den älteren Repos des Builders, sodass ein Start mit einem großen ersten Monat noch Monate auf der Liste blieb, nachdem es ruhig geworden war. Jetzt zählen die in den letzten 7 Tagen gewonnenen Sterne aus den täglichen Sterne-Schlussständen, gegen dasselbe übliche Tempo. Die Grenzen sind unverändert: 2× das übliche Tempo, mindestens 3 Sterne pro Tag, mindestens zwei ältere Repos. Am 1. Jan. qualifizierten sich 7 Builder. Rising floss nie in Early Signal, Calls oder ein Label ein und tut es weiterhin nicht.",
-  "Since 1 Jan 2027 the copy also holds the daily Rising builders history.": "Seit dem 1. Jan. 2027 enthält die Kopie auch den täglichen Verlauf der aufstrebenden Builder."
+  "Since 1 Jan 2027 the copy also holds the daily Rising builders history.": "Seit dem 1. Jan. 2027 enthält die Kopie auch den täglichen Verlauf der aufstrebenden Builder.",
+  "Find it": "Finden",
+  "Rank it": "Einordnen",
+  "Move it": "Umstellen",
+  "Step": "Schritt",
+  "List where your project uses RSA or elliptic curves, in its own code and in what it depends on.": "Liste auf, wo dein Projekt RSA oder elliptische Kurven nutzt, im eigenen Code und in seinen Abhängigkeiten.",
+  "Start with key exchange protecting data that must stay secret for years.": "Fang mit dem Schlüsselaustausch an, der Daten schützt, die jahrelang geheim bleiben müssen.",
+  "Upgrade to libraries that already ship ML-KEM and ML-DSA, hybrid first where offered.": "Steig auf Bibliotheken um, die ML-KEM und ML-DSA schon liefern, zuerst hybrid, wo das angeboten wird.",
+  "Q-Day on the card design": "Q-Day im Kartendesign",
+  "The Q-Day clock and the readiness leaderboard move to the card design. The December 2026 curve watch, ML-KEM, ML-DSA and the three steps to take are cards, and the steps are now translated. On phones each library on the leaderboard is a card with its rank in the tab, green from a reading of 80, and Open scan in the footer. Library names wrap instead of being cut off. Display only: no database, score, label or scan changes.": "Die Q-Day-Uhr und die Readiness-Bestenliste wechseln ins Kartendesign. Die Kurvenbeobachtung vom Dezember 2026, ML-KEM, ML-DSA und die drei Schritte sind Karten, und die Schritte sind jetzt übersetzt. Auf dem Handy ist jede Bibliothek der Bestenliste eine Karte mit ihrem Rang im Reiter, grün ab einer Einstufung von 80, und Scan öffnen in der Fußzeile. Bibliotheksnamen brechen um, statt abgeschnitten zu werden. Nur Anzeige: keine Änderungen an Datenbank, Scores, Labels oder Scans."
 }

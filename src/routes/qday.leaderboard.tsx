@@ -2,6 +2,7 @@ import { RouteError } from "@/components/route-states";
 import { previewText } from "@/lib/feeds";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
 import { useRef } from "react";
 import { z } from "zod";
 
@@ -78,14 +79,14 @@ const tone = (score: number | null) =>
 function Groups({ rows }: { rows: { key: string; scored: number; average: number | null }[] }) {
   const tr = useT();
   return (
-    <ul className="panel">
+    <ul className="card mt-3">
       {rows.map((g) => (
         <li
           key={g.key}
-          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border p-3 last:border-b-0"
+          className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border px-4 py-3 last:border-b-0"
         >
           <div className="min-w-0">
-            <p className="truncate font-mono text-sm">{g.key}</p>
+            <p className="break-words font-mono text-sm">{g.key}</p>
             <div className="mt-2 h-1 bg-surface" aria-hidden="true">
               {g.average !== null ? (
                 <div className="h-1 bg-signal" style={{ width: `${g.average}%` }} />
@@ -190,20 +191,22 @@ function Leaderboard() {
           { n: data.length },
         )}
       />
-      <p className="mt-6 border border-warn/50 p-4 text-sm text-muted-foreground">
-        <span className="label-mono text-warn">
-          {tr("First-pass reading, not a security audit.")}{" "}
-        </span>
-        {tr(
-          "The scanner looks for algorithm names in public code and dependency lists. A low score can mean a library supports old algorithms on purpose; a high score does not prove it is used safely.",
-        )}{" "}
-        <Link to="/qday" className="text-signal underline underline-offset-4">
-          {tr("What Q-Day means")}
-        </Link>
-        . <DocsLink to="qday" />
-      </p>
+      <div className="card mt-6">
+        <p className="card-tab" data-tone="warn">
+          {tr("First-pass reading, not a security audit.")}
+        </p>
+        <p className="px-5 pb-5 pt-3 text-sm text-muted-foreground">
+          {tr(
+            "The scanner looks for algorithm names in public code and dependency lists. A low score can mean a library supports old algorithms on purpose; a high score does not prove it is used safely.",
+          )}{" "}
+          <Link to="/qday" className="text-signal underline underline-offset-4">
+            {tr("What Q-Day means")}
+          </Link>
+          . <DocsLink to="qday" />
+        </p>
+      </div>
 
-      <TileGrid className="mt-8 grid-cols-2 md:grid-cols-4">
+      <TileGrid card className="mt-8 grid-cols-2 md:grid-cols-4">
         <Tile label={tr("Libraries scanned")} value={`${scanned.length}/${data.length}`} />
         <Tile
           label={tr("Average reading")}
@@ -276,41 +279,69 @@ function Leaderboard() {
 
       {/* Phone: cards */}
       <ol className="mt-4 grid grid-cols-1 gap-3 md:hidden">
-        {shown.map((r) => (
-          <li key={r.repo} className="panel row-tap p-4">
-            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
-              <Link
-                to="/scanner"
-                search={{ repo: r.repo }}
-                className="row-link min-w-0 hover:text-signal"
-              >
-                <span className="num mr-2 text-sm text-muted-foreground">
-                  {String(rankOf(r.repo)).padStart(2, "0")}
+        {shown.map((r) => {
+          const rank = rankOf(r.repo);
+          const [owner, name] = r.repo.split("/");
+          const readyTone = r.scannedAt && (r.score ?? 0) >= 80;
+          return (
+            <li key={r.repo} className="card row-tap">
+              <div className="flex items-center justify-between gap-3">
+                <span className="card-tab num" data-tone={readyTone ? "signal" : undefined}>
+                  <span className="sr-only">{tr("Rank")} </span>#{String(rank).padStart(2, "0")}
                 </span>
-                <span className="break-words font-mono text-sm">{r.repo}</span>
-              </Link>
+                <span className="label-mono min-w-0 break-words px-4 text-end text-muted-foreground">
+                  {r.language} · {KIND_LABEL[r.kind]}
+                </span>
+              </div>
+              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 px-4 pt-3">
+                <Link
+                  to="/scanner"
+                  search={{ repo: r.repo }}
+                  className="row-link min-w-0 font-mono text-sm hover:text-signal"
+                >
+                  <span className="text-muted-foreground">
+                    {owner}/<wbr />
+                  </span>
+                  <span className="break-words font-bold">{name}</span>
+                </Link>
+                {r.scannedAt ? (
+                  <span className={cn("num-display text-2xl", tone(r.score))}>
+                    {r.score ?? "—"}
+                    <span className="text-xs text-muted-foreground">/100</span>
+                  </span>
+                ) : (
+                  <span className="label-mono text-muted-foreground">{tr("Queued")}</span>
+                )}
+              </div>
               {r.scannedAt ? (
-                <span className={cn("num-display text-xl", tone(r.score))}>{r.score ?? "—"}</span>
-              ) : (
-                <span className="label-mono text-muted-foreground">{tr("Queued")}</span>
-              )}
-            </div>
-            <p className="label-mono mt-2 text-muted-foreground">
-              {r.language} · {KIND_LABEL[r.kind]}
-            </p>
-            {r.scannedAt ? (
-              <p className="row-above mt-2 text-xs">
-                {scanGrade(r.score, r.codeSearched)} ·{" "}
-                <Pqc mlkem={r.mlkem} mldsa={r.mldsa} evidence={r.evidence} />
-                <Curve curve={r.curve} />
-              </p>
-            ) : null}
-          </li>
-        ))}
+                <dl className="card-stats mt-3 px-4">
+                  <div>
+                    <dt className="label-mono text-muted-foreground">{tr("Reading")}</dt>
+                    <dd className="mt-0.5 text-xs">{scanGrade(r.score, r.codeSearched)}</dd>
+                  </div>
+                  <div>
+                    <dt className="label-mono text-muted-foreground">{tr("New standards")}</dt>
+                    <dd className="mt-0.5 text-xs">
+                      <Pqc mlkem={r.mlkem} mldsa={r.mldsa} evidence={r.evidence} />
+                    </dd>
+                  </div>
+                </dl>
+              ) : null}
+              <div className="card-foot mt-3 px-4 py-2">
+                <span className="min-w-0 text-xs">
+                  {r.scannedAt ? <Curve curve={r.curve} /> : null}
+                </span>
+                <span aria-hidden="true" className="btn-cut min-h-11">
+                  {tr("Open scan")} <ArrowUpRight className="size-3" />
+                </span>
+              </div>
+            </li>
+          );
+        })}
       </ol>
 
       {/* Tablet and up: table */}
-      <div className={`${T.wrap} mt-4 hidden md:block`}>
+      <div className="card mt-4 hidden overflow-x-auto md:block">
         <table className={T.table}>
           <caption className="sr-only">{tr("Libraries ranked by post-quantum readiness")}</caption>
           <thead className={T.head}>
@@ -348,9 +379,10 @@ function Leaderboard() {
                   <Link
                     to="/scanner"
                     search={{ repo: r.repo }}
-                    className="block truncate font-mono hover:text-signal"
+                    className="block break-words font-mono hover:text-signal"
                   >
-                    {r.repo}
+                    {r.repo.split("/")[0]}/<wbr />
+                    {r.repo.split("/")[1]}
                   </Link>
                 </td>
                 <td className={`${T.td} text-muted-foreground`}>{r.language}</td>

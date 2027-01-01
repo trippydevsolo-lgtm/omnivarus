@@ -1161,7 +1161,7 @@
   "Evidence": "근거",
   "Scanned {when}": "스캔된 {when}",
   "Open scan for {full}": "{full}에 대한 스캔을 엽니 다",
-  "Open scan": "열린 검사",
+  "Open scan": "검사 열기",
   "carousel": "캐러셀",
   "{n} of {total}": "{n} 의 {total}",
   "Previous library": "이전 도서관",
@@ -4592,5 +4592,14 @@
   "Rising builders now compares the stars a builder's newest repo gained over the last 7 days with the usual pace of their older repos, instead of the repo's lifetime average. A big launch months ago no longer keeps a builder on the list. Rising shows 12 builders a page, and a Day picker opens Rising history: the list as it stood on each UTC day, kept from 1 Jan 2027 and never changed. Builder moves now lists every move on file, 24 a page, with a page box and newest or oldest first. Display only: no score, label, flag or Call changes.": "떠오르는 빌더는 이제 리포지토리의 전체 기간 평균 대신, 빌더의 최신 리포지토리가 지난 7일 동안 얻은 스타를 이전 리포지토리의 평소 속도와 비교합니다. 몇 달 전의 큰 출시가 더 이상 빌더를 목록에 붙잡아 두지 않습니다. 떠오르는 빌더는 페이지당 12명을 보여주고, 날짜 선택으로 기록을 엽니다. 각 UTC 날짜의 목록 그대로이며, 2027년 1월 1일부터 저장되고 바뀌지 않습니다. 빌더 활동은 이제 기록된 모든 활동을 페이지당 24건으로, 페이지 입력과 최신순 또는 오래된 순으로 보여줍니다. 표시 전용: 점수, 라벨, 플래그, Call 변경은 없습니다.",
   "Rising builders measured over the last 7 days": "떠오르는 빌더를 지난 7일 기준으로 측정",
   "Rising compared a newest repo's lifetime stars a day with the builder's older repos, so a launch with a big first month stayed on the list for months after it went quiet. It now uses the stars gained over the last 7 days, from the daily star closes, against the same usual pace. The lines are unchanged: 2× the usual pace, at least 3 stars a day, at least two older repos. On 1 Jan 7 builders qualified. Rising never fed Early Signal, Calls or a label, and still does not.": "떠오르는 빌더는 최신 리포지토리의 전체 기간 하루 스타를 빌더의 이전 리포지토리와 비교했기 때문에, 첫 달이 컸던 출시는 잠잠해진 뒤에도 몇 달 동안 목록에 남았습니다. 이제 일일 스타 종가에서 지난 7일 동안 얻은 스타를 같은 평소 속도와 비교합니다. 기준은 그대로입니다: 평소 속도의 2×, 하루 최소 3개, 이전 리포지토리 최소 2개. 1월 1일에는 7명이 기준을 충족했습니다. 떠오르는 빌더는 Early Signal, Calls, 라벨에 반영된 적이 없으며 지금도 그렇습니다.",
-  "Since 1 Jan 2027 the copy also holds the daily Rising builders history.": "2027년 1월 1일부터 사본에는 떠오르는 빌더의 일일 기록도 포함됩니다."
+  "Since 1 Jan 2027 the copy also holds the daily Rising builders history.": "2027년 1월 1일부터 사본에는 떠오르는 빌더의 일일 기록도 포함됩니다.",
+  "Find it": "찾기",
+  "Rank it": "순위 정하기",
+  "Move it": "옮기기",
+  "Step": "단계",
+  "List where your project uses RSA or elliptic curves, in its own code and in what it depends on.": "프로젝트가 RSA나 타원곡선을 쓰는 곳을 자체 코드와 의존하는 것 모두에서 목록으로 만드세요.",
+  "Start with key exchange protecting data that must stay secret for years.": "수년간 비밀로 지켜야 하는 데이터를 보호하는 키 교환부터 시작하세요.",
+  "Upgrade to libraries that already ship ML-KEM and ML-DSA, hybrid first where offered.": "ML-KEM과 ML-DSA를 이미 제공하는 라이브러리로 옮기세요. 가능하면 하이브리드부터 시작하세요.",
+  "Q-Day on the card design": "Q-Day 카드 디자인 적용",
+  "The Q-Day clock and the readiness leaderboard move to the card design. The December 2026 curve watch, ML-KEM, ML-DSA and the three steps to take are cards, and the steps are now translated. On phones each library on the leaderboard is a card with its rank in the tab, green from a reading of 80, and Open scan in the footer. Library names wrap instead of being cut off. Display only: no database, score, label or scan changes.": "Q-Day 시계와 준비 현황 리더보드가 카드 디자인으로 바뀌었습니다. 2026년 12월 곡선 주의, ML-KEM, ML-DSA, 취해야 할 세 단계가 카드가 되었고, 단계는 이제 번역됩니다. 휴대폰에서는 리더보드의 각 라이브러리가 카드이며, 탭에 순위(판독 결과 80부터 초록색)가, 바닥글에 검사 열기가 있습니다. 라이브러리 이름은 잘리지 않고 줄바꿈됩니다. 표시만 바뀌며 데이터베이스, 점수, 라벨, 검사는 바뀌지 않습니다."
 }
