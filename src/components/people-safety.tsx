@@ -3,6 +3,8 @@ import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, Check, Minus } from "lucide-react";
 import { FoldChevron } from "@/components/fold";
+import { hueStyle } from "@/components/repo-bits";
+import { SectorRing } from "@/components/sector-icon";
 
 import { Panel, StateBox } from "@/components/kit";
 import { AgentSecurityPanel } from "@/components/agent-security";
@@ -224,43 +226,50 @@ function SectorCoverageBlock({
       docsLabel={tr("Coverage by sector")}
     >
       {!sector || !c ? (
-        <p className="well p-3 text-sm text-muted-foreground">
+        <p className="card p-4 text-sm text-muted-foreground">
           {tr(
             "This repo isn't in a sector yet, so it has no coverage label. The checks every repo gets still apply, and the panels below are matched to its own files.",
           )}
         </p>
       ) : (
-        <div className="well space-y-3 p-3 text-sm">
-          <div className="flex flex-wrap items-center gap-2">
-            <Link
-              to="/sector/$name"
-              params={{ name: sector }}
-              className="label-mono inline-flex min-h-11 items-center text-foreground hover:text-signal"
-            >
-              {sector}
-            </Link>
+        <div className="card card-wide text-sm" data-testid="coverage-card">
+          <span className="flex h-6 items-start">
             <span
-              className={cn(
-                "tag",
-                c.level === "deep" && "border-signal text-signal",
-                c.level === "standard" && "border-border text-foreground",
-                c.level === "basic" && "border-warn text-warn",
-              )}
+              className="card-tab"
+              data-tone={c.level === "deep" ? "signal" : c.level === "basic" ? "warn" : undefined}
             >
               {tr(LEVEL_LABEL[c.level])}
             </span>
+          </span>
+          <div className="flex items-start gap-3 px-4 pt-4" style={hueStyle(sector)}>
+            <SectorRing sector={sector} />
+            <div className="min-w-0">
+              <Link
+                to="/sector/$name"
+                params={{ name: sector }}
+                className="label-mono inline-flex min-h-6 items-center text-foreground hover:text-signal"
+              >
+                {sector}
+              </Link>
+              <p className="mt-1 text-muted-foreground">{tr(LEVEL_MEANS[c.level])}</p>
+            </div>
           </div>
-          <p className="text-muted-foreground">{tr(LEVEL_MEANS[c.level])}</p>
-          {c.adds ? (
-            <p>
-              <span className="label-mono text-foreground">
-                {c.level === "deep" ? tr("Goes deeper") : tr("Also checks")}
-              </span>{" "}
-              <span className="text-muted-foreground">{tr(c.adds)}</span>
-            </p>
-          ) : null}
+          <dl className="mt-4 divide-y divide-border border-t border-border px-4">
+            {c.adds ? (
+              <div className="grid gap-1 py-3 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4">
+                <dt className="label-mono text-signal">
+                  {c.level === "deep" ? tr("Goes deeper") : tr("Also checks")}
+                </dt>
+                <dd className="text-muted-foreground">{tr(c.adds)}</dd>
+              </div>
+            ) : null}
+            <div className="grid gap-1 py-3 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4">
+              <dt className="label-mono text-warn">{tr("Not checked")}</dt>
+              <dd className="text-muted-foreground">{tr(c.notChecked)}</dd>
+            </div>
+          </dl>
           {c.panels.length ? (
-            <ul className="flex flex-wrap gap-1.5">
+            <ul className="flex flex-wrap gap-1.5 border-t border-border px-4 py-3">
               {c.panels.map((p) => (
                 <li key={p}>
                   {p === "qday" ? (
@@ -282,11 +291,9 @@ function SectorCoverageBlock({
               ))}
             </ul>
           ) : null}
-          <p>
-            <span className="label-mono text-warn">{tr("Not checked")}</span>{" "}
-            <span className="text-muted-foreground">{tr(c.notChecked)}</span>
-          </p>
-          <p className="text-xs text-muted-foreground">{tr(UNIVERSAL)}</p>
+          <div className="card-foot px-4 py-3">
+            <p className="text-xs text-muted-foreground">{tr(UNIVERSAL)}</p>
+          </div>
         </div>
       )}
     </Panel>

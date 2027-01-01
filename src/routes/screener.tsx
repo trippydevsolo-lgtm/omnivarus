@@ -11,6 +11,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { z } from "zod";
 
 import { Pager } from "@/components/pager";
+import { ScreenerSpotlight } from "@/components/screener-spotlight";
 import { clampPage } from "@/lib/pager";
 import { ScreenerViews } from "@/components/screener-views";
 import { OwnerMatches } from "@/components/owner-matches";
@@ -177,7 +178,9 @@ const EXTRA_SORT_COLUMN: Record<string, string> = {
   repo_created_at: msg("Created"),
 };
 
-const SORTED_CELL = "bg-signal/5";
+// The sorted column is marked by its green header and arrow only: a tint on every cell read as
+// every figure being highlighted.
+const SORTED_CELL = "";
 
 const ALL_SORT_LABELS: Record<string, string> = { ...SORT_LABELS, ...COMMUNITY_SORT_LABELS };
 
@@ -211,7 +214,7 @@ function Screener() {
   // Vote sorts run highest first only; lowest first would put every repo with no votes on top.
   const order = effectiveAsc(search.sort, !!search.asc);
   const ascLocked = isVoteSort(search.sort);
-  // The sorted column is never hidden on narrower tables, and its cells get a light tint.
+  // The sorted column is never hidden on narrower tables.
   const cell = (key: string, hidden: string) =>
     search.sort === key ? SORTED_CELL : colHidden(key, hidden);
   // An extra sort column (Stars/day, Created) would push the table past a 1280px laptop: drop 1H there.
@@ -342,40 +345,7 @@ function Screener() {
         )}
       />
 
-      {leader ? (
-        <div className="card card-wide mt-8">
-          <span className="flex h-6 items-start">
-            {/* Magenta only when the leader really is a Breakout. */}
-            <span
-              className="card-tab"
-              data-tone={classifySignal(leader) === "BREAKOUT" ? "hot" : "signal"}
-            >
-              {tr("Current signal leader")}
-            </span>
-          </span>
-          <div className="grid grid-cols-1 gap-6 px-6 pt-4 pb-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
-            <div className="min-w-0">
-              <Link
-                to="/repo/$owner/$name"
-                params={{ owner: leader.owner, name: leader.name }}
-                className="display-md block break-words hover:text-signal"
-              >
-                {leader.owner}/<wbr />
-                {leader.name}
-              </Link>
-              <p dir="auto" className="mt-2 line-clamp-2 max-w-2xl text-sm text-muted-foreground">
-                {leader.description}
-              </p>
-            </div>
-            <div className="md:text-right">
-              <p className="label-mono text-muted-foreground">{tr("Momentum")}</p>
-              <p className="num-display text-5xl">
-                <Momentum repo={leader} />
-              </p>
-            </div>
-          </div>
-        </div>
-      ) : null}
+      {leader ? <ScreenerSpotlight repo={leader} /> : null}
 
       <form
         className="mt-8 grid grid-cols-[minmax(0,1fr)_auto] gap-3 lg:grid-cols-[minmax(0,1fr)_14rem_auto]"

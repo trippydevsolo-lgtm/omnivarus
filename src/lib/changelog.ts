@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-01",
+    title: msg("Screener spotlight, a calmer sorted column, and the sector coverage card"),
+    body: msg(
+      "The Current signal leader at the top of the Screener is now a spotlight card: the owner's avatar in a lit frame, the name, sector and labels, a bigger momentum figure with its trend line, stars, 24h, 7d and stars per day side by side, and Watch, Add to compare and Open dossier in the footer. Its light is one gradient, magenta only when the leader is a Breakout. In the Screener table, the sorted column no longer tints every cell green: its green header and arrow mark it. On a dossier's Trust & security tab, Coverage for this sector moves to the card design, with the coverage level in the tab and the sector's icon. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-01",
     title: msg("Screener: repos on the new cards"),
     body: msg(
       "Repo cards on the Screener, shown on phones and in Grid view, move to the matte card design used on Sectors and Calls: the rank sits in a tab notched into the top edge, magenta only when the repo is a Breakout, the three figures sit side by side with thin rules between them, and a footer bar holds the trend line and an Open button. The Current signal leader box becomes a wide card with its label in the tab, and a long repo name now wraps at the slash instead of being cut off. The table view and the Open repo box sit on the same card surface. In right-to-left languages such as Arabic, the thin rules between a card's figures now sit on the correct side, on the Screener and on every other card. Display only: no database, score, label, flag or Call changes.",
