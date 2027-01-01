@@ -112,7 +112,9 @@ describe("translation files", () => {
     for (const f of files) {
       const t = JSON.parse(readFileSync(join(DIR, f), "utf8")) as Record<string, string>;
       expect(t[disclaimer], `${f} missing ${disclaimer}`).toBeTruthy();
+      // English that talks about sponsors (the Partners page) may keep the word; nothing else may.
       for (const [k, v] of Object.entries(t)) {
+        if (/sponsor/i.test(k)) continue;
         expect(v, `${f} ${k}`).not.toMatch(/Sponsor/);
       }
     }

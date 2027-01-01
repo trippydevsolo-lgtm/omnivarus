@@ -49,6 +49,11 @@ export const NAV_GROUPS: NavGroup[] = [
       { label: "Already called", hint: "Every Call so far, sortable", to: "/calls/called" },
       { label: "Results", hint: "Every grade, and how each Call did since", to: "/calls/results" },
       { label: "Sweep finds", hint: "What each sweep found, by date", to: "/calls/finds" },
+      {
+        label: "Early evidence",
+        hint: "Every repo checked, with its evidence",
+        to: "/calls/evidence",
+      },
       { label: "Tamper-proof record", hint: "The signed, dated log", to: "/calls/record" },
       { label: "How it works", hint: "How Calls are made and graded", to: "/calls/method" },
     ],
@@ -69,6 +74,18 @@ export const NAV_GROUPS: NavGroup[] = [
         to: "/authors",
         search: { tab: "followers" },
       },
+      {
+        label: "Rising",
+        hint: "Most stars gained in the last 7 days",
+        to: "/authors",
+        search: { tab: "rising" },
+      },
+      {
+        label: "Builder moves",
+        hint: "Who joined, left or moved up",
+        to: "/authors",
+        search: { tab: "moves" },
+      },
       { label: "footer.graph", hint: "How builders and repos connect", to: "/graph" },
     ],
   },
@@ -88,6 +105,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { label: "Latest", hint: "New posts from the community", to: "/community", exact: true },
       { label: "Rooms", hint: "Talk by topic", to: "/community/rooms" },
       { label: "nav.roadmap", hint: "What's planned and in progress", to: "/roadmap", exact: true },
+      { label: "Ideas", hint: "Ideas we're weighing up", to: "/roadmap/ideas" },
       { label: "footer.suggest", hint: "Ask for a feature", to: "/roadmap/requests" },
     ],
   },
@@ -95,10 +113,16 @@ export const NAV_GROUPS: NavGroup[] = [
     id: "about",
     label: "About",
     pages: [
+      { label: "About Omnivarus", hint: "Who runs it and the rules it keeps", to: "/about" },
       { label: "Method & docs", hint: "How every number is worked out", to: "/docs" },
-      { label: "footer.changelog", hint: "What changed and when", to: "/changelog" },
-      { label: "footer.status", hint: "Live health of every part", to: "/status" },
+      { label: "Public API", hint: "Free JSON, CSV and feeds, no key", to: "/developers" },
       { label: "footer.badge", hint: "Show your repo's badge", to: "/badge" },
+      { label: "footer.changelog", hint: "What changed and when", to: "/changelog", exact: true },
+      { label: "Method changes", hint: "Every change to how scores work", to: "/changelog/method" },
+      { label: "footer.status", hint: "Live health of every part", to: "/status" },
+      { label: "Pricing", hint: "Free, and what isn't for sale", to: "/pricing" },
+      { label: "Support & FAQ", hint: "Quick answers and how to reach us", to: "/support" },
+      { label: "Partners", hint: "Sponsors, partners and investors", to: "/partners" },
       { label: "footer.contact", hint: "Reach the team", to: "/contact" },
     ],
   },
@@ -108,7 +132,8 @@ export const NAV_GROUPS: NavGroup[] = [
 export function isCurrent(p: NavPage, pathname: string, tab: string | undefined): boolean {
   const path = pathname.replace(/\/+$/, "") || "/";
   if (p.search?.tab) return path === p.to && tab === p.search.tab;
-  if (p.to === "/authors" && tab === "followers") return false;
+  if (p.to === "/authors" && (tab === "followers" || tab === "rising" || tab === "moves"))
+    return false;
   if (p.exact) return path === p.to;
   return path === p.to || path.startsWith(`${p.to}/`);
 }

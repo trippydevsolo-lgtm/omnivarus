@@ -434,7 +434,12 @@ export function BackToTop() {
   );
 }
 
-type FooterLink = { label: MessageKey; to: string; hash?: string; search?: Record<string, string> };
+type FooterLink = {
+  label: MessageKey | string;
+  to: string;
+  hash?: string;
+  search?: Record<string, string>;
+};
 
 // Three groups: the same links on every screen. Phones fold each group; wider screens show columns.
 const FOOTER: { title: MessageKey; links: FooterLink[] }[] = [
@@ -443,13 +448,17 @@ const FOOTER: { title: MessageKey; links: FooterLink[] }[] = [
     links: [
       { label: "footer.screener", to: "/screener" },
       { label: "footer.calls", to: "/calls" },
+      { label: "Early evidence", to: "/calls/evidence" },
       { label: "footer.builders", to: "/authors" },
       { label: "footer.graph", to: "/graph" },
       { label: "footer.followers", to: "/authors", search: { tab: "followers" } },
+      { label: "Rising", to: "/authors", search: { tab: "rising" } },
+      { label: "Builder moves", to: "/authors", search: { tab: "moves" } },
       { label: "footer.scanner", to: "/scanner" },
       { label: "footer.qdayClock", to: "/qday" },
       { label: "footer.qdayBoard", to: "/qday/leaderboard" },
       { label: "footer.community", to: "/community" },
+      { label: "Rooms", to: "/community/rooms" },
       { label: "footer.movers", to: "/movers" },
       { label: "footer.sectors", to: "/sectors" },
       { label: "footer.compare", to: "/compare" },
@@ -459,13 +468,20 @@ const FOOTER: { title: MessageKey; links: FooterLink[] }[] = [
   {
     title: "footer.learn",
     links: [
+      { label: "About Omnivarus", to: "/about" },
       { label: "footer.method", to: "/docs" },
+      { label: "Public API", to: "/developers" },
       { label: "footer.analytics", to: "/github-repository-analytics" },
       { label: "footer.roadmap", to: "/roadmap" },
       { label: "footer.changelog", to: "/changelog" },
+      { label: "Method changes", to: "/changelog/method" },
       { label: "footer.status", to: "/status" },
       { label: "footer.badge", to: "/badge" },
       { label: "footer.suggest", to: "/roadmap/requests" },
+      { label: "Ideas", to: "/roadmap/ideas" },
+      { label: "Pricing", to: "/pricing" },
+      { label: "Support & FAQ", to: "/support" },
+      { label: "Partners", to: "/partners" },
       { label: "footer.limitations", to: "/docs", hash: "limitations" },
       { label: "footer.profile", to: "/profile" },
     ],
