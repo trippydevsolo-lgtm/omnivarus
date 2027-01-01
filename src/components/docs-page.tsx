@@ -78,7 +78,7 @@ const SECTIONS: {
         "This is a broad discovery catalogue, not every repository on GitHub. Signed-in members can add any other public repository by opening its dossier and pressing Add; signed-out visitors see a Sign in to add page instead. Each account can add up to 20 new repos an hour, counting repos first added by a Q-Day scan. Stored data stays available if GitHub is slow or unreachable.",
       ),
       msg(
-        "The home page reuses a completed public catalogue result for up to 90 seconds between visits. Its trend lines are loaded together, and the opening image is preloaded. These loading optimisations do not change rankings, signals or reading times, and do not guarantee a particular load time on every connection.",
+        "The home page reuses a completed public catalogue result for up to 90 seconds between visits. Its trend lines are loaded together, and its radar backdrop is drawn in code, so there is no opening image to download. These loading optimisations do not change rankings, signals or reading times, and do not guarantee a particular load time on every connection.",
       ),
       msg(
         "Only public repositories are tracked. A repository GitHub marks private is skipped by every sweep, by discovery and when a page is opened by name, and a tracked repository that turns private is removed with its readings, snapshots, scans and calls at the next hourly check.",

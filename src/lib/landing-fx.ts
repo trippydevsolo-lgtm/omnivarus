@@ -19,7 +19,18 @@ export type ChapterId = (typeof CHAPTERS)[number]["id"];
 
 /** How each chapter arrives on screen; styles.css has one rule set per kind. */
 export type RevealKind =
-  "rise" | "early" | "ping" | "feed" | "unfold" | "scan" | "graph" | "steps" | "fight";
+  | "rise"
+  | "early"
+  | "ping"
+  | "feed"
+  | "unfold"
+  | "scan"
+  | "graph"
+  | "steps"
+  | "fight"
+  | "deal"
+  | "heat"
+  | "type";
 
 /** "01" to "08", in page order. */
 export function chapterNumber(id: ChapterId): string {

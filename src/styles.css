@@ -883,6 +883,124 @@ main section[data-chapter] {
   }
 }
 
+/* Radar backdrop for the hero and the closing section (RadarBackdrop): one colour, drawn in code. */
+.fx-radar {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 38%, #000 30%, transparent 75%);
+}
+.fx-radar[data-place="end"] {
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 25%, transparent 72%);
+}
+.fx-radar-scope {
+  position: absolute;
+  left: 50%;
+  top: 34%;
+  width: min(86rem, 190vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  color: color-mix(in oklab, var(--signal) 16%, transparent);
+}
+.fx-radar[data-place="end"] .fx-radar-scope {
+  top: 50%;
+  width: min(70rem, 170vw);
+}
+.fx-radar-scope svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.fx-radar-sweep {
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  opacity: 0;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0 300deg,
+    color-mix(in oklab, var(--signal) 14%, transparent) 360deg
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Each animation plays once: transform and opacity only, so it never moves the layout. */
+  [data-hero] .fx-radar-sweep,
+  [data-shown="true"] .fx-radar-sweep {
+    animation: fx-radar-turn 2.8s var(--ease-out) 0.3s 1 both;
+  }
+
+  /* What it is: the four cards are dealt in one by one and their number tab lights up. */
+  .fx-deal {
+    transition:
+      transform 0.6s var(--ease-out) calc(var(--i, 0) * 110ms + 0.1s),
+      opacity 0.45s ease calc(var(--i, 0) * 110ms + 0.1s);
+  }
+  [data-shown="false"] .fx-deal {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+  [data-shown="true"] .fx-deal .card-tab {
+    animation: fx-flash 1s var(--ease-out) calc(var(--i, 0) * 110ms + 0.5s) 1 both;
+  }
+
+  /* Sectors: the tiles arrive in rank order, the hottest sector first. */
+  [data-reveal="heat"] #sector-grid > li {
+    transition:
+      transform 0.5s var(--ease-out),
+      opacity 0.4s ease;
+  }
+  [data-reveal="heat"][data-shown="false"] #sector-grid > li {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  [data-reveal="heat"] #sector-grid > li:nth-child(1) {
+    transition-delay: 100ms;
+  }
+  [data-reveal="heat"] #sector-grid > li:nth-child(2) {
+    transition-delay: 180ms;
+  }
+  [data-reveal="heat"] #sector-grid > li:nth-child(3) {
+    transition-delay: 260ms;
+  }
+  [data-reveal="heat"] #sector-grid > li:nth-child(4) {
+    transition-delay: 340ms;
+  }
+  [data-reveal="heat"] #sector-grid > li:nth-child(5) {
+    transition-delay: 420ms;
+  }
+  [data-reveal="heat"] #sector-grid > li:nth-child(6) {
+    transition-delay: 500ms;
+  }
+  [data-reveal="heat"] #sector-grid > li:nth-child(7) {
+    transition-delay: 580ms;
+  }
+  [data-reveal="heat"] #sector-grid > li:nth-child(8) {
+    transition-delay: 660ms;
+  }
+
+  /* Method: each formula is typed out, left to right, one after another. */
+  .fx-type {
+    transition: clip-path 0.9s steps(28, end) calc(var(--i, 0) * 350ms + 0.2s);
+  }
+  [data-shown="false"] .fx-type {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@keyframes fx-radar-turn {
+  0% {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(360deg);
+  }
+}
+
 @media print {
   [data-reveal],
   [data-reveal] * {
@@ -892,6 +1010,7 @@ main section[data-chapter] {
     animation: none !important;
   }
   .fx-bg,
+  .fx-radar,
   .fx-scanline {
     display: none;
   }
@@ -1464,4 +1583,9 @@ main section[data-chapter] {
     background: var(--signal);
     color: var(--primary-foreground);
   }
+}
+
+/* Closing call to action: a see-through panel so the radar drawn behind it shows. */
+.card.fx-cta-open {
+  background: color-mix(in oklab, var(--background) 45%, transparent);
 }

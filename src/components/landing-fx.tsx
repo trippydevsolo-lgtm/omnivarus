@@ -164,3 +164,39 @@ export function GraphSketch({ className = "" }: { className?: string }) {
     </svg>
   );
 }
+
+const RINGS = [90, 180, 270, 360, 450, 540];
+const TICKS = Array.from({ length: 72 }, (_, i) => i * 5);
+
+/**
+ * The hero's and the closing section's backdrop: radar rings, a crosshair and bearing ticks drawn
+ * in one colour, with one sweep that turns once and fades. Under 2 KB of markup, no image to
+ * download, no script; the sweep is a transform only and is left out when motion is reduced.
+ */
+export function RadarBackdrop({ placement = "top" }: { placement?: "top" | "end" }) {
+  return (
+    <div className="fx-radar" data-place={placement} aria-hidden="true">
+      <div className="fx-radar-scope">
+        <svg viewBox="-600 -600 1200 1200" fill="none" stroke="currentColor">
+          {RINGS.map((r, i) => (
+            <circle key={r} r={r} strokeWidth={i === RINGS.length - 1 ? 1.5 : 1} />
+          ))}
+          <path d="M-600 0H600M0 -600V600" strokeWidth={1} />
+          <path
+            d={TICKS.map((a) => {
+              const rad = (a * Math.PI) / 180;
+              const inner = a % 30 === 0 ? 520 : 532;
+              const x1 = Math.round(Math.cos(rad) * inner);
+              const y1 = Math.round(Math.sin(rad) * inner);
+              const x2 = Math.round(Math.cos(rad) * 540);
+              const y2 = Math.round(Math.sin(rad) * 540);
+              return `M${x1} ${y1}L${x2} ${y2}`;
+            }).join("")}
+            strokeWidth={1}
+          />
+        </svg>
+        <span className="fx-radar-sweep" />
+      </div>
+    </div>
+  );
+}

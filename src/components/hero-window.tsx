@@ -1,5 +1,6 @@
 // The home hero's product window: real, live Omnivarus views behind tabs, with the radar's live
 // numbers in its status bar. Replaces the separate live-feed rail (1 Jan 2027 landing V3 pass).
+import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 
@@ -9,16 +10,17 @@ import { StateBox, Tile, TileGrid } from "@/components/kit";
 import type { HitRecord } from "@/components/landing-called";
 import { RepoLine } from "@/components/repo-bits";
 import { rateText } from "@/lib/early";
-import type { RepoRow } from "@/lib/radar.queries";
-import { formatCompact } from "@/lib/signals";
+import { buildersQuery, type RepoRow } from "@/lib/radar.queries";
 
 import { msg, useI18n, useNum, useT } from "@/i18n";
 import { LOCALES } from "@/i18n/locales";
 
+const round1 = (n: number) => Math.round(n * 10) / 10;
+
 const TABS = [
   { id: "dossier", label: msg("Dossier") },
   { id: "movers", label: msg("Movers") },
-  { id: "launches", label: msg("Launches") },
+  { id: "builders", label: msg("Builders") },
   { id: "calls", label: msg("Calls") },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
@@ -26,14 +28,12 @@ type TabId = (typeof TABS)[number]["id"];
 export function HeroWindow({
   leader,
   top,
-  fresh,
   record,
   callsNote,
   stats,
 }: {
   leader: RepoRow | undefined;
   top: RepoRow[];
-  fresh: RepoRow[];
   record: HitRecord;
   callsNote: string;
   stats: ReactNode;
@@ -45,13 +45,15 @@ export function HeroWindow({
   const base = useId();
   const [tab, setTab] = useState<TabId>("dossier");
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  // Builders are read only when their tab is opened, so the home page loads nothing extra.
+  const builders = useQuery({ ...buildersQuery, enabled: tab === "builders" });
   const path =
     tab === "dossier" && leader
       ? `omnivarus.dev/repo/${leader.owner}/${leader.name}`
       : tab === "calls"
         ? "omnivarus.dev/calls"
-        : tab === "launches"
-          ? "omnivarus.dev/screener?sort=new"
+        : tab === "builders"
+          ? "omnivarus.dev/authors?tab=rising"
           : "omnivarus.dev/screener";
 
   // Arrow keys move between tabs (mirrored in right-to-left pages), Home and End jump to the ends.
@@ -124,39 +126,86 @@ export function HeroWindow({
               {tr("First sweep in progress — the loudest blip appears here within a minute.")}
             </StateBox>
           )
-        ) : tab === "movers" || tab === "launches" ? (
+        ) : tab === "movers" ? (
           <div className="p-2 sm:p-3">
             <p className="label-mono px-2 pb-2 pt-1 text-muted-foreground">
-              {tab === "movers" ? tr("Top movers · momentum") : tr("New launches · stars")}
+              {tr("Top movers · momentum")}
             </p>
-            {(tab === "movers" ? top.slice(0, 6) : fresh.slice(0, 6)).length === 0 ? (
+            {top.length === 0 ? (
               <StateBox kind="warming">
                 {tr("First sweep in progress — contacts appear within a minute.")}
               </StateBox>
             ) : (
               <div className="well">
-                {(tab === "movers" ? top.slice(0, 6) : fresh.slice(0, 6)).map((r, i) => (
-                  <RepoLine
-                    key={r.id}
-                    repo={r}
-                    rank={i + 1}
-                    tag={
-                      tab === "launches" ? (
-                        <span className="label-mono text-muted-foreground">
-                          ★ {formatCompact(r.stars)}
-                        </span>
-                      ) : undefined
-                    }
-                  />
+                {top.slice(0, 6).map((r, i) => (
+                  <RepoLine key={r.id} repo={r} rank={i + 1} />
                 ))}
               </div>
             )}
             <Link
               to="/screener"
-              search={tab === "launches" ? { sort: "repo_created_at" } : {}}
               className="label-mono mt-2 inline-flex min-h-11 items-center px-2 text-signal hover:text-foreground"
             >
               {tr("View full screener")}
+            </Link>
+          </div>
+        ) : tab === "builders" ? (
+          <div className="p-2 sm:p-3">
+            <p className="label-mono px-2 pb-2 pt-1 text-muted-foreground">
+              {tr("Rising builders")}
+            </p>
+            {builders.isPending ? (
+              <StateBox kind="loading">{tr("Loading…")}</StateBox>
+            ) : builders.isError ? (
+              <StateBox kind="error" onRetry={() => void builders.refetch()}>
+                {tr("Couldn't load builders.")}
+              </StateBox>
+            ) : builders.data.rising.length === 0 ? (
+              <StateBox>
+                {tr("No builder's newest repo is outrunning their own history right now.")}
+              </StateBox>
+            ) : (
+              <ul className="well">
+                {builders.data.rising.slice(0, 6).map((r, i) => (
+                  <li
+                    key={r.owner}
+                    className="grid grid-cols-[1.5rem_minmax(0,1fr)_auto] items-center gap-3 border-b border-border px-3 py-2 last:border-b-0"
+                  >
+                    <span className="num label-mono text-muted-foreground">{i + 1}</span>
+                    <span className="min-w-0">
+                      <Link
+                        to="/author/$login"
+                        params={{ login: r.owner }}
+                        className="block truncate font-mono text-sm hover:text-signal"
+                      >
+                        {r.owner}
+                      </Link>
+                      <Link
+                        to="/repo/$owner/$name"
+                        params={{ owner: r.owner, name: r.name }}
+                        className="block truncate text-xs text-muted-foreground hover:text-signal"
+                      >
+                        {tr("Newest: {name}", { name: r.name })}
+                        {" · "}
+                        <span className="num">
+                          {tr("{rate} stars/day vs {usual} usual", {
+                            rate: num(round1(r.rate)),
+                            usual: num(round1(r.median)),
+                          })}
+                        </span>
+                      </Link>
+                    </span>
+                    <span className="num-display text-lg text-signal">×{num(round1(r.ratio))}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <Link
+              to="/authors"
+              search={{ tab: "rising" }}
+              className="label-mono mt-2 inline-flex min-h-11 items-center px-2 text-signal hover:text-foreground"
+            >
+              {tr("See all rising builders")}
             </Link>
           </div>
         ) : (
