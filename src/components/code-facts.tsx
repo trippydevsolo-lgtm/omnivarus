@@ -162,7 +162,7 @@ export function SizePanel({ owner, name, gh }: { owner: string; name: string; gh
         </StateBox>
       ) : (
         <>
-          <TileGrid className="grid-cols-2">
+          <TileGrid card className="grid-cols-2">
             <Tile
               label={tr("Files")}
               value={`${num(data.tree.files)}${data.tree.truncated ? "+" : ""}`}

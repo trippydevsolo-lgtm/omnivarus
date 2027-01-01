@@ -4480,5 +4480,7 @@
   "Show details": "詳細を表示",
   "Hide details": "詳細を隠す",
   "Sectors: cards say they open": "セクター：カードが開けることを表示",
-  "On phones and tablets each card in the Sectors table now says Show details under its figures, and Hide details once it is open, so it is clear the card opens. Opening one card still leaves the cards next to it unchanged. Display only: no database, score, label, flag or Call changes.": "スマートフォンとタブレットでは、セクター表の各カードの数字の下に「詳細を表示」、開くと「詳細を隠す」と表示され、カードが開けることがわかるようになりました。カードを開いても隣のカードは変わりません。表示のみの変更です。データベース、スコア、ラベル、フラグ、Call は変わりません。"
+  "On phones and tablets each card in the Sectors table now says Show details under its figures, and Hide details once it is open, so it is clear the card opens. Opening one card still leaves the cards next to it unchanged. Display only: no database, score, label, flag or Call changes.": "スマートフォンとタブレットでは、セクター表の各カードの数字の下に「詳細を表示」、開くと「詳細を隠す」と表示され、カードが開けることがわかるようになりました。カードを開いても隣のカードは変わりません。表示のみの変更です。データベース、スコア、ラベル、フラグ、Call は変わりません。",
+  "Dossier: the new card design": "ドシエ: 新しいカードデザイン",
+  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "ドシエの各タブのボックスが、新しい Omnivarus のカードデザインになりました。縁が光り、角を切り落としたマットブラックのカードです。モメンタムスコアと Early Signal のボックスには上端にタブが付き、Breakout ならマゼンタ、Strong の Early Signal なら緑で表示されます。Strong の周りの緑の光はなくなりました。表示のみの変更です。データベース、スコア、ラベル、フラグ、Calls は変わりません。"
 }

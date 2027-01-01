@@ -4480,5 +4480,7 @@
   "Show details": "显示详情",
   "Hide details": "隐藏详情",
   "Sectors: cards say they open": "板块：卡片提示可以展开",
-  "On phones and tablets each card in the Sectors table now says Show details under its figures, and Hide details once it is open, so it is clear the card opens. Opening one card still leaves the cards next to it unchanged. Display only: no database, score, label, flag or Call changes.": "在手机和平板上，板块表中每张卡片的数字下方现在显示“显示详情”，展开后显示“隐藏详情”，让人知道卡片可以展开。展开一张卡片不会改变旁边的卡片。仅为显示改动：数据库、分数、标签、标记和 Call 均未改变。"
+  "On phones and tablets each card in the Sectors table now says Show details under its figures, and Hide details once it is open, so it is clear the card opens. Opening one card still leaves the cards next to it unchanged. Display only: no database, score, label, flag or Call changes.": "在手机和平板上，板块表中每张卡片的数字下方现在显示“显示详情”，展开后显示“隐藏详情”，让人知道卡片可以展开。展开一张卡片不会改变旁边的卡片。仅为显示改动：数据库、分数、标签、标记和 Call 均未改变。",
+  "Dossier: the new card design": "档案：新的卡片设计",
+  "Boxes on every dossier tab now use the new Omnivarus card design: a matte black card with a lit edge and a cut corner. The Momentum score and Early Signal boxes get a tab on their top edge, magenta for Breakout and green for a Strong Early Signal, and the green glow around Strong is gone. Display only: no database, score, label, flag or Call changes.": "档案每个标签页中的方框现在都使用新的 Omnivarus 卡片设计：带发光边缘和切角的哑光黑色卡片。动量分数和 Early Signal 方框的上边缘新增一个标签，Breakout 为洋红色，Strong 级 Early Signal 为绿色，Strong 周围的绿色光晕已去掉。仅显示变化：数据库、分数、标签、标记和 Calls 均不变。"
 }

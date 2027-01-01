@@ -22,7 +22,7 @@ function Row({ c }: { c: Check }) {
   const tr = useT();
   const Icon = ICON[c.state];
   return (
-    <li className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 bg-background p-3">
+    <li className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 p-3">
       <Icon
         className={`mt-0.5 size-4 ${c.state === "good" ? "text-signal" : c.state === "review" ? "text-warn" : "text-muted-foreground"}`}
         aria-hidden="true"
@@ -89,13 +89,13 @@ export function ModelSafetyPanel({ owner, name }: { owner: string; name: string 
         </StateBox>
       ) : (
         <>
-          <TileGrid className="grid-cols-2 sm:grid-cols-4">
+          <TileGrid card className="grid-cols-2 sm:grid-cols-4">
             <Tile label={tr("Pickle-based files")} value={String(data.counts.pickleFiles)} />
             <Tile label={tr("Safer-format files")} value={String(data.counts.safeFiles)} />
             <Tile label={tr("Notebooks")} value={String(data.counts.notebooks)} />
             <Tile label={tr("Python files read")} value={String(data.counts.sourcesRead)} />
           </TileGrid>
-          <ul className="well mt-4 divide-y divide-border">
+          <ul className="card block mt-4 divide-y divide-border">
             {data.checks.map((c) => (
               <Row key={c.id} c={c} />
             ))}
@@ -154,12 +154,12 @@ export function ContractSafetyPanel({ owner, name }: { owner: string; name: stri
         </StateBox>
       ) : (
         <>
-          <TileGrid className="grid-cols-2 sm:grid-cols-3">
+          <TileGrid card className="grid-cols-2 sm:grid-cols-3">
             <Tile label={tr("Contract files")} value={String(data.counts.contracts)} />
             <Tile label={tr("Framework files")} value={String(data.counts.frameworks)} />
             <Tile label={tr("CI workflows read")} value={String(data.counts.workflowsRead)} />
           </TileGrid>
-          <ul className="well mt-4 divide-y divide-border">
+          <ul className="card block mt-4 divide-y divide-border">
             {data.checks.map((c) => (
               <Row key={c.id} c={c} />
             ))}

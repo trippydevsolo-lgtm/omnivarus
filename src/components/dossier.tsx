@@ -622,7 +622,7 @@ export function Dossier({
           <h2 id="glance-h" className="sr-only">
             {tr("At a glance")}
           </h2>
-          <ul className="panel grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 [&>li]:shadow-[-1px_-1px_0_0_var(--border)]">
+          <ul className="card grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 [&>li]:shadow-[-1px_-1px_0_0_var(--border)]">
             <Glance
               owner={repo.owner}
               name={repo.name}
@@ -750,12 +750,15 @@ export function Dossier({
           flagged={repo.flagged}
           review={repo.flag_reasons.length > 0}
         />
-        <div className="panel grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-          <div
-            className={`p-6 ${signal === "BREAKOUT" ? "shadow-[-1px_-1px_0_0_var(--border),inset_3px_0_0_var(--hot),inset_56px_0_48px_-40px_color-mix(in_oklab,var(--hot)_32%,transparent)]" : "shadow-[-1px_-1px_0_0_var(--border)]"}`}
-          >
-            <p className="label-mono text-muted-foreground">{tr("Momentum score")}</p>
-            <p className="num-display mt-2 text-6xl sm:text-7xl">
+        <div className="card mt-6 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+          <div className="flex flex-col px-6 pb-6 shadow-[-1px_-1px_0_0_var(--border)]">
+            {/* Notched status tab on the card's top edge; magenta only when the repo is in Breakout. */}
+            <p className="card-tab -ml-6" data-tone={signal === "BREAKOUT" ? "hot" : undefined}>
+              {tr("Momentum score")}
+              {signal === "BREAKOUT" ? <span aria-hidden="true">·</span> : null}
+              {signal === "BREAKOUT" ? tr("Breakout") : null}
+            </p>
+            <p className="num-display mt-4 text-6xl sm:text-7xl">
               <Momentum repo={repo} />
             </p>
             <p className="mt-3 text-sm text-muted-foreground">
@@ -783,7 +786,7 @@ export function Dossier({
           </dl>
         </div>
 
-        <TileGrid className="mt-6 grid-cols-2 md:grid-cols-4">
+        <TileGrid card className="mt-6 grid-cols-2 md:grid-cols-4">
           <Tile
             label={tr("Stars")}
             value={num(repo.stars)}
@@ -857,7 +860,7 @@ export function Dossier({
               )}
             >
               {about ? (
-                <div className="panel p-4 text-sm leading-relaxed">
+                <div className="card block p-4 text-sm leading-relaxed">
                   <p>
                     <span className="label-mono mb-1 block text-muted-foreground">
                       {tr("What it is")}
@@ -874,7 +877,7 @@ export function Dossier({
                   )}
                 </StateBox>
               ) : (
-                <ul className="panel mt-3 divide-y divide-border">
+                <ul className="card block mt-3 divide-y divide-border">
                   {why.map(([title, text]) => (
                     <li key={title} className="p-4">
                       <p className="label-mono text-foreground">{tr(title)}</p>
@@ -923,7 +926,7 @@ export function Dossier({
                 "Filled = stars gained that day. Outlined = observed, no gain. Days before tracking began aren't shown.",
               )}
             >
-              <TileGrid className="grid-cols-3">
+              <TileGrid card className="grid-cols-3">
                 <Tile label={tr("Current streak")} value={`${streak.streak}d`} />
                 <Tile label={tr("Active days")} value={streak.activeDays} />
                 <Tile label={tr("Observed days")} value={streak.observedDays} />
@@ -974,7 +977,7 @@ export function Dossier({
               "Low corroboration only means the star gain lacks a commit heartbeat or fork follow-through. It is not evidence of manipulation, quality or security.",
             )}
           >
-            <div className="panel grid grid-cols-1 sm:grid-cols-[10rem_minmax(0,1fr)]">
+            <div className="card grid grid-cols-1 sm:grid-cols-[10rem_minmax(0,1fr)]">
               <div className="p-4 shadow-[-1px_-1px_0_0_var(--border)]">
                 <p className="num-display text-5xl">
                   {passed}
@@ -1004,7 +1007,7 @@ export function Dossier({
             )}
           >
             {flags.length === 0 ? (
-              <div className="panel grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 p-5">
+              <div className="card grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 p-5">
                 <span className="relative flex size-12 items-center justify-center rounded-full border border-signal">
                   <span className="size-2 rounded-full bg-signal" />
                 </span>
@@ -1036,7 +1039,7 @@ export function Dossier({
               "Heartbeat rule: measured ≥10% 7-day or ≥5% 24-hour star growth with no pushes for 90+ days. Only root files are checked for binaries.",
             )}
           >
-            <TileGrid className="grid-cols-1">
+            <TileGrid card className="grid-cols-1">
               <Tile
                 label={tr("Audience · forks ÷ stars {ratio}%", { ratio: ratio.toFixed(1) })}
                 value={<span className="text-xl">{audienceShape(ratio)}</span>}
@@ -1099,7 +1102,7 @@ export function Dossier({
               "Other tracked repos are the ones Omnivarus follows, not the owner's full GitHub profile.",
             )}
           >
-            <div className="panel grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 p-4">
+            <div className="card grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 p-4">
               {repo.avatar_url ? (
                 <img
                   src={`${repo.avatar_url}&s=96`}
@@ -1127,7 +1130,7 @@ export function Dossier({
                 </p>
               </div>
             </div>
-            <TileGrid className="grid-cols-2">
+            <TileGrid card className="grid-cols-2">
               <Tile label={tr("Other tracked repos")} value={repo.ownerRepos.count} />
               <Tile label={tr("Their tracked stars")} value={num(repo.ownerRepos.stars)} />
             </TileGrid>
@@ -1166,7 +1169,7 @@ export function Dossier({
               </StateBox>
             ) : (
               <>
-                <TileGrid className="grid-cols-2">
+                <TileGrid card className="grid-cols-2">
                   <Tile label={tr("Top author")} value={`${topShare}%`} />
                   <Tile label={tr("Top two")} value={`${topTwo}%`} />
                 </TileGrid>
@@ -1199,7 +1202,7 @@ export function Dossier({
               "Read from public metadata. Not a security audit, reliability guarantee or legal opinion.",
             )}
           >
-            <div className="panel">
+            <div className="card block">
               <div className="p-4">
                 <p className="num-display text-2xl">{tier}</p>
                 <p className="label-mono mt-1 text-muted-foreground">
@@ -1261,7 +1264,7 @@ export function Dossier({
             <Link
               to="/scanner"
               search={{ repo: repo.full_name }}
-              className="panel row-tap mt-4 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 p-4"
+              className="card row-tap mt-4 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 p-4"
             >
               <ShieldCheck className="size-6 text-signal" aria-hidden="true" />
               <span className="min-w-0">
@@ -1358,7 +1361,7 @@ export function Dossier({
               "Commands are generated from root files — not tested runs. Read the project's own instructions before running anything.",
             )}
           >
-            <TileGrid className="grid-cols-2">
+            <TileGrid card className="grid-cols-2">
               <Tile
                 label={tr(setup.label)}
                 value={setup.time}

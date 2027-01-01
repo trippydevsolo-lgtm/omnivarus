@@ -12,7 +12,7 @@ function Row({ c }: { c: DepCheck }) {
   const tr = useT();
   const Icon = ICON[c.state];
   return (
-    <li className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 bg-background p-3">
+    <li className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 p-3">
       <Icon
         className={`mt-0.5 size-4 ${c.state === "good" ? "text-signal" : c.state === "review" ? "text-warn" : "text-muted-foreground"}`}
         aria-hidden="true"
@@ -62,7 +62,7 @@ export function DependencySafetyPanel({ owner, name }: { owner: string; name: st
       ) : (
         <>
           {data.listed !== null ? (
-            <TileGrid className="grid-cols-2">
+            <TileGrid card className="grid-cols-2">
               <Tile label={tr("Dependencies listed")} value={num(data.listed)} />
               <Tile
                 label={tr("Exact versions checked")}
@@ -78,7 +78,7 @@ export function DependencySafetyPanel({ owner, name }: { owner: string; name: st
               />
             </TileGrid>
           ) : null}
-          <ul className={`${data.listed !== null ? "mt-4 " : ""}well divide-y divide-border`}>
+          <ul className={`${data.listed !== null ? "mt-4 " : ""}card block divide-y divide-border`}>
             {data.checks.map((c) => (
               <Row key={c.id} c={c} />
             ))}

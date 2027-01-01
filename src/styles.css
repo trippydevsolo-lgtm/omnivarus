@@ -1383,6 +1383,11 @@ main section[data-chapter] {
     background: color-mix(in oklab, var(--signal) 14%, transparent);
     color: var(--signal);
   }
+  /* Magenta is kept for Breakout and Q-Day, so a hot tab only ever means one of those. */
+  .card-tab[data-tone="hot"] {
+    background: color-mix(in oklab, var(--hot) 14%, transparent);
+    color: var(--hot);
+  }
   /* Line icon in a cut-corner ring tinted with the sector hue. */
   .card-ring {
     display: grid;

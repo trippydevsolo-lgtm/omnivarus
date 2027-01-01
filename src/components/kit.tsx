@@ -126,13 +126,23 @@ export function DocsLink({
 
 /** Grid of tiles: one filled, notched box with hairlines between the tiles (the Calls scoreboard
  * look, used site-wide since the 28 Dec 2026 card pass). Empty trailing cells stay blank. */
-export function TileGrid({ className, children }: { className?: string; children: ReactNode }) {
+export function TileGrid({
+  className,
+  card,
+  children,
+}: {
+  className?: string;
+  /** Use the matte card surface (the 1 Jan 2027 card system) instead of the flat notched fill. */
+  card?: boolean;
+  children: ReactNode;
+}) {
   // Each tile draws a hairline on its top and left edge as a shadow; the notch clips the ones on
   // the outer edge, so only the lines between tiles show and a blank trailing cell stays filled.
   return (
     <dl
       className={cn(
-        "notch grid bg-surface [&>*]:py-3 [&>*]:shadow-[-1px_-1px_0_0_var(--border)]",
+        card ? "card grid" : "notch grid bg-surface",
+        "[&>*]:py-3 [&>*]:shadow-[-1px_-1px_0_0_var(--border)]",
         className,
       )}
     >

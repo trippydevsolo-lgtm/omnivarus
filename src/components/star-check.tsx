@@ -38,7 +38,7 @@ export function StarCheckPanel({ owner, name }: { owner: string; name: string })
         <StateBox>{tr("No stars in GitHub's recent activity feed for this repo.")}</StateBox>
       ) : (
         <>
-          <TileGrid className="grid-cols-2 sm:grid-cols-3">
+          <TileGrid card className="grid-cols-2 sm:grid-cols-3">
             <Tile label={tr("Stargazers looked at")} value={data.result.sampled} />
             <Tile
               label={tr("New accounts (under {n} days)", { n: NEW_ACCOUNT_DAYS })}

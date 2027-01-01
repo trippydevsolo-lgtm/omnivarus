@@ -55,7 +55,7 @@ function BasicChecks({ checks }: { checks: BasicCheck[] }) {
       <p className="label-mono text-muted-foreground">
         {tr("Basic checks instead")} · {tr(BASIC_SOURCE)}
       </p>
-      <ul className="panel mt-2 divide-y divide-border">
+      <ul className="card block mt-2 divide-y divide-border">
         {checks.map((c) => {
           const Icon = icon[c.state];
           return (
@@ -135,7 +135,7 @@ export function SupplyChainPanel({
         </div>
       ) : (
         <>
-          <TileGrid className="grid-cols-2">
+          <TileGrid card className="grid-cols-2">
             <Tile
               label={tr("Scorecard · {score}", { score: scorecardBand(data.score) })}
               value={`${data.score.toFixed(1)}/10`}
@@ -157,7 +157,7 @@ export function SupplyChainPanel({
               {tr("Older than 30 days: the repo may have changed since.")}
             </p>
           ) : null}
-          <ul className="panel mt-4 divide-y divide-border">
+          <ul className="card block mt-4 divide-y divide-border">
             {supplyChecks(data).map((c) => (
               <Row key={c.name} c={c} />
             ))}

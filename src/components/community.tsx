@@ -161,7 +161,7 @@ export function Discussion({ room, title, intro }: { room: string; title: string
           </div>
         </form>
       ) : (
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 panel p-4 text-sm text-muted-foreground">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 card flex-row p-4 text-sm text-muted-foreground">
           <span>{tr("Reading is open to everyone. Sign in to join the conversation.")}</span>
           <Link to="/auth" className="btn-line">
             {tr("Sign in to post")}
@@ -322,7 +322,7 @@ export function CommunitySignals({ fullName }: { fullName: string }) {
   return (
     <section>
       <SectionLabel>{tr("Community signals · last 7 days")}</SectionLabel>
-      <ul className="panel mt-4 grid grid-cols-2 sm:grid-cols-5">
+      <ul className="card mt-4 grid grid-cols-2 sm:grid-cols-5">
         {KINDS.map(([kind, label]) => {
           const votes = counts?.find((c) => c.kind === kind)?.votes ?? 0;
           const on = mine?.includes(kind) ?? false;

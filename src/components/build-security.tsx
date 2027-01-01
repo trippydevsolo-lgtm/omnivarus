@@ -12,7 +12,7 @@ function Row({ c }: { c: BuildCheck }) {
   const tr = useT();
   const Icon = ICON[c.state];
   return (
-    <li className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 bg-background p-3">
+    <li className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 p-3">
       <Icon
         className={`mt-0.5 size-4 ${c.state === "good" ? "text-signal" : c.state === "review" ? "text-warn" : "text-muted-foreground"}`}
         aria-hidden="true"
@@ -75,7 +75,7 @@ export function BuildIntegrityPanel({ owner, name }: { owner: string; name: stri
               {!b.hasWorkflows ? (
                 <StateBox>{tr("No GitHub Actions workflows found.")}</StateBox>
               ) : (
-                <TileGrid className="grid-cols-2">
+                <TileGrid card className="grid-cols-2">
                   <Tile
                     label={tr("Workflows read")}
                     value={`${b.read}`}
@@ -88,7 +88,7 @@ export function BuildIntegrityPanel({ owner, name }: { owner: string; name: stri
                   />
                 </TileGrid>
               )}
-              <ul className="well mt-4 divide-y divide-border">
+              <ul className="card block mt-4 divide-y divide-border">
                 {b.checks.map((c) => (
                   <Row key={c.id} c={c} />
                 ))}
@@ -96,7 +96,7 @@ export function BuildIntegrityPanel({ owner, name }: { owner: string; name: stri
               <p className="label-mono mt-4 text-muted-foreground">
                 {tr("Cloud identity, partly visible")}
               </p>
-              <ul className="well mt-2 divide-y divide-border">
+              <ul className="card block mt-2 divide-y divide-border">
                 <Row c={b.cloud} />
               </ul>
               <p className="mt-2 text-xs text-muted-foreground">
@@ -138,7 +138,7 @@ export function SecretsHygienePanel({ owner, name }: { owner: string; name: stri
         </StateBox>
       ) : (
         <>
-          <ul className="well divide-y divide-border">
+          <ul className="card block divide-y divide-border">
             {data.secrets.checks.map((c) => (
               <Row key={c.id} c={c} />
             ))}
