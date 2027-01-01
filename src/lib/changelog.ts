@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-01",
+    title: msg("Sectors: a new card design"),
+    body: msg(
+      "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-01",
     title: msg("Home page: sections stacked, more room between them"),
     body: msg(
       "Home page sections now run top to bottom instead of side by side: the live radar, the Early Signal parts and its Top 5, the dossier, the open-source box and the formulas and answers each sit below their heading, and there is more space between sections. Display only: no database, score, label, flag or Call changes.",

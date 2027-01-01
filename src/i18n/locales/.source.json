@@ -4260,7 +4260,10 @@
   "npm install scripts and npm lookalike names in the root package.json, on top of advisories": "f2bd865f5a",
   "npm install scripts and lookalike names when the root package.json has them.": "4fd06ece8e",
   "Clearer translations on the main pages": "071a4c1250",
-  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e"
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e",
+  "Rising 24h": "1e7828934f",
+  "Sectors: a new card design": "577871434d",
+  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -8541,7 +8544,10 @@
   "npm install scripts and npm lookalike names in the root package.json, on top of advisories": "f2bd865f5a",
   "npm install scripts and lookalike names when the root package.json has them.": "4fd06ece8e",
   "Clearer translations on the main pages": "071a4c1250",
-  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e"
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e",
+  "Rising 24h": "1e7828934f",
+  "Sectors: a new card design": "577871434d",
+  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -12822,7 +12828,10 @@
   "npm install scripts and npm lookalike names in the root package.json, on top of advisories": "f2bd865f5a",
   "npm install scripts and lookalike names when the root package.json has them.": "4fd06ece8e",
   "Clearer translations on the main pages": "071a4c1250",
-  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e"
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e",
+  "Rising 24h": "1e7828934f",
+  "Sectors: a new card design": "577871434d",
+  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -17103,7 +17112,10 @@
   "npm install scripts and npm lookalike names in the root package.json, on top of advisories": "f2bd865f5a",
   "npm install scripts and lookalike names when the root package.json has them.": "4fd06ece8e",
   "Clearer translations on the main pages": "071a4c1250",
-  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e"
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e",
+  "Rising 24h": "1e7828934f",
+  "Sectors: a new card design": "577871434d",
+  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -21384,7 +21396,10 @@
   "npm install scripts and npm lookalike names in the root package.json, on top of advisories": "f2bd865f5a",
   "npm install scripts and lookalike names when the root package.json has them.": "4fd06ece8e",
   "Clearer translations on the main pages": "071a4c1250",
-  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e"
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e",
+  "Rising 24h": "1e7828934f",
+  "Sectors: a new card design": "577871434d",
+  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -25667,7 +25682,10 @@
   "{n} binary or minified files": "c3dee535cb",
   "npm install scripts and npm lookalike names in the root package.json, on top of advisories": "f2bd865f5a",
   "Clearer translations on the main pages": "071a4c1250",
-  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e"
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e",
+  "Rising 24h": "1e7828934f",
+  "Sectors: a new card design": "577871434d",
+  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -29928,7 +29946,10 @@
   "npm install scripts and npm lookalike names in the root package.json, on top of advisories": "f2bd865f5a",
   "npm install scripts and lookalike names when the root package.json has them.": "4fd06ece8e",
   "Clearer translations on the main pages": "071a4c1250",
-  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e"
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e",
+  "Rising 24h": "1e7828934f",
+  "Sectors: a new card design": "577871434d",
+  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -34189,7 +34210,10 @@
   "npm install scripts and npm lookalike names in the root package.json, on top of advisories": "f2bd865f5a",
   "npm install scripts and lookalike names when the root package.json has them.": "4fd06ece8e",
   "Clearer translations on the main pages": "071a4c1250",
-  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e"
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e",
+  "Rising 24h": "1e7828934f",
+  "Sectors: a new card design": "577871434d",
+  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -38451,7 +38475,10 @@
   "npm install scripts and lookalike names when the root package.json has them.": "4fd06ece8e",
   "Signals": "2346a18ea3",
   "Clearer translations on the main pages": "071a4c1250",
-  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e"
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e",
+  "Rising 24h": "1e7828934f",
+  "Sectors: a new card design": "577871434d",
+  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -42734,7 +42761,10 @@
   "{n} binary or minified files": "c3dee535cb",
   "npm install scripts and npm lookalike names in the root package.json, on top of advisories": "f2bd865f5a",
   "Clearer translations on the main pages": "071a4c1250",
-  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e"
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e",
+  "Rising 24h": "1e7828934f",
+  "Sectors: a new card design": "577871434d",
+  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -47015,6 +47045,9 @@
   "{n} binary or minified files": "c3dee535cb",
   "npm install scripts and npm lookalike names in the root package.json, on top of advisories": "f2bd865f5a",
   "Clearer translations on the main pages": "071a4c1250",
-  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e"
+  "Hand-checked fixes across the 10 other languages on the home page, menus, footer, Docs index and every Called it page. Arabic had 177 lines still in English, a stray English “s” followed the binary file count in every language, some Hindi buttons had lost their words (Follow showed only the name), and machine-garbled lines such as the Call board's warm-up count were rewritten. Words only: no database, score, label, flag or Call changes.": "07369c967e",
+  "Rising 24h": "1e7828934f",
+  "Sectors: a new card design": "577871434d",
+  "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.": "e32b847e7d"
  }
 }
