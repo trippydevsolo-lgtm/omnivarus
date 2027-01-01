@@ -207,7 +207,7 @@ export function Receipt({
           </div>
           <div>
             <dt className="label-mono text-muted-foreground">{tr("Stars now")}</dt>
-            <dd className="mt-1 flex items-baseline gap-2">
+            <dd className="mt-1 flex flex-wrap items-baseline gap-x-2">
               <span className="num-display text-2xl">
                 {c.stars_now === null ? "—" : num(c.stars_now)}
               </span>
