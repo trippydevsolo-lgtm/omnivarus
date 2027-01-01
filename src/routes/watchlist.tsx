@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { ArrowUpRight } from "lucide-react";
 import { previewText } from "@/lib/feeds";
 import { useEffect } from "react";
 import { toast } from "sonner";
@@ -6,7 +7,7 @@ import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
 
 import { FollowButton } from "@/components/follow-button";
 import { Breadcrumbs, PageHeader, StateBox } from "@/components/kit";
-import { RepoLine, SectionLabel, WatchButton } from "@/components/repo-bits";
+import { RepoCard, SectionLabel, WatchButton } from "@/components/repo-bits";
 import { useFollows } from "@/hooks/use-follows";
 import { WatchlistChanges } from "@/components/watchlist-changes";
 import { WatchlistTransfer } from "@/components/watchlist-transfer";
@@ -46,6 +47,15 @@ function Watchlist() {
     ...namesQuery(sorted),
     enabled: hydrated && sorted.length > 0,
   });
+  // Saved names Omnivarus doesn't track yet: no reading, so a plain card with the GitHub link.
+  const untracked = sorted.filter(
+    (n) =>
+      !(data ?? []).some(
+        (r) =>
+          r.full_name.toLowerCase() === n.toLowerCase() ||
+          r.savedAs.some((s) => s.toLowerCase() === n.toLowerCase()),
+      ),
+  );
   // A saved repo that moved or was renamed on GitHub is kept under its current name.
   const moved = (data ?? []).flatMap((r) => r.savedAs.map((from) => ({ from, to: r.full_name })));
   const movedKey = moved.map((m) => `${m.from}>${m.to}`).join("|");
@@ -95,14 +105,14 @@ function Watchlist() {
             {tr("Loading watchlist…")}
           </StateBox>
         ) : sorted.length === 0 ? (
-          <div className="panel mt-10 p-10 text-center">
+          <div className="card mt-10 items-center p-10 text-center">
             <p className="display-sm">{tr("Nothing on watch yet")}</p>
             <p className="mt-2 text-sm text-muted-foreground">
               {tr("Tap the bookmark on any repository to track it here.")}
             </p>
             <Link
               to="/screener"
-              className="label-mono mt-6 inline-block bg-signal px-5 py-3 font-bold text-primary-foreground"
+              className="label-mono mt-6 inline-flex min-h-11 items-center bg-signal px-5 py-3 font-bold text-primary-foreground"
             >
               {tr("Open the screener")}
             </Link>
@@ -114,51 +124,41 @@ function Watchlist() {
         ) : (
           <>
             <WatchlistChanges repos={data ?? []} />
-            <div className="well mt-10">
+            {/* One card per repo, the Screener's card, so a watched repo looks the same everywhere. */}
+            <ul className="list-fade mt-10 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
               {(data ?? []).map((repo, i) => (
-                <div
-                  key={repo.id}
-                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center border-b border-border last:border-b-0 [&>div:first-child]:border-b-0"
-                >
-                  <RepoLine repo={repo} rank={i + 1} />
-                  <div className="px-3">
-                    <WatchButton fullName={repo.full_name} />
-                  </div>
-                </div>
+                <li key={repo.id} className="min-w-0">
+                  <RepoCard repo={repo} rank={i + 1} description />
+                </li>
               ))}
-              {sorted
-                .filter(
-                  (n) =>
-                    !(data ?? []).some(
-                      (r) =>
-                        r.full_name.toLowerCase() === n.toLowerCase() ||
-                        r.savedAs.some((s) => s.toLowerCase() === n.toLowerCase()),
-                    ),
-                )
-                .map((n) => (
-                  <div
-                    key={n}
-                    className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border p-3 last:border-b-0"
-                  >
-                    <div className="min-w-0">
-                      <a
-                        href={`https://github.com/${n}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="block truncate font-mono text-sm hover:text-signal"
-                      >
-                        {n}
-                      </a>
-                      <p className="label-mono mt-1 text-muted-foreground">
-                        {tr("Saved, not tracked by Omnivarus yet, so no momentum reading")}
-                      </p>
-                    </div>
-                    <div className="px-3">
-                      <WatchButton fullName={n} />
-                    </div>
+              {untracked.map((n) => (
+                <li key={n} className="card min-w-0">
+                  <span className="flex h-6 items-start">
+                    <span className="card-tab">{tr("Not tracked yet")}</span>
+                  </span>
+                  <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 px-4 pt-3">
+                    <p className="font-mono text-sm break-words [overflow-wrap:anywhere]">{n}</p>
+                    <WatchButton fullName={n} />
                   </div>
-                ))}
-            </div>
+                  <p className="mt-3 px-4 pb-4 text-sm text-muted-foreground">
+                    {tr("Saved, not tracked by Omnivarus yet, so no momentum reading")}
+                  </p>
+                  <div className="card-foot px-4 py-3">
+                    <span className="label-mono text-muted-foreground">GitHub</span>
+                    <a
+                      href={`https://github.com/${n}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn-cut min-h-11 md:pointer-fine:min-h-9"
+                    >
+                      {tr("See it on GitHub")}{" "}
+                      <ArrowUpRight className="size-3" aria-hidden="true" />
+                      <span className="sr-only"> {n}</span>
+                    </a>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </>
         )}
 
@@ -180,28 +180,29 @@ function Watchlist() {
               {tr("to keep them here.")}
             </StateBox>
           ) : (
-            <ul className="well mt-4">
+            <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {follows.list.map((login) => (
-                <li
-                  key={login}
-                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border p-3 last:border-b-0"
-                >
-                  <Link
-                    to="/author/$login"
-                    params={{ login }}
-                    className="flex min-w-0 items-center gap-3 hover:text-signal"
-                  >
-                    <img
-                      src={`https://github.com/${login}.png?size=64`}
-                      alt=""
-                      width={28}
-                      height={28}
-                      loading="lazy"
-                      className="avatar size-7 shrink-0"
-                    />
-                    <span className="truncate font-mono text-sm">{login}</span>
-                  </Link>
-                  <FollowButton login={login} />
+                <li key={login} className="card min-w-0">
+                  <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 p-4">
+                    <Link
+                      to="/author/$login"
+                      params={{ login }}
+                      className="flex min-w-0 items-center gap-3 hover:text-signal"
+                    >
+                      <img
+                        src={`https://github.com/${login}.png?size=80`}
+                        alt=""
+                        width={40}
+                        height={40}
+                        loading="lazy"
+                        className="avatar size-10 shrink-0"
+                      />
+                      <span className="font-mono text-sm break-words [overflow-wrap:anywhere]">
+                        {login}
+                      </span>
+                    </Link>
+                    <FollowButton login={login} />
+                  </div>
                 </li>
               ))}
             </ul>

@@ -4601,5 +4601,22 @@
   "Start with key exchange protecting data that must stay secret for years.": "उस की एक्सचेंज से शुरू करें जो ऐसे डेटा की रक्षा करता है जिसे सालों तक गुप्त रहना है।",
   "Upgrade to libraries that already ship ML-KEM and ML-DSA, hybrid first where offered.": "उन लाइब्रेरी पर जाएँ जो पहले से ML-KEM और ML-DSA देती हैं, जहाँ उपलब्ध हो पहले हाइब्रिड।",
   "Q-Day on the card design": "Q-Day कार्ड डिज़ाइन पर",
-  "The Q-Day clock and the readiness leaderboard move to the card design. The December 2026 curve watch, ML-KEM, ML-DSA and the three steps to take are cards, and the steps are now translated. On phones each library on the leaderboard is a card with its rank in the tab, green from a reading of 80, and Open scan in the footer. Library names wrap instead of being cut off. Display only: no database, score, label or scan changes.": "Q-Day घड़ी और तैयारी का लीडरबोर्ड कार्ड डिज़ाइन पर आ गए हैं। दिसंबर 2026 की कर्व निगरानी, ML-KEM, ML-DSA और उठाने के तीन कदम अब कार्ड हैं, और कदमों का अनुवाद भी हो गया है। फ़ोन पर लीडरबोर्ड की हर लाइब्रेरी एक कार्ड है, जिसके टैब में उसकी रैंक है, 80 की रीडिंग से हरी, और फ़ुटर में स्कैन खोलें। लाइब्रेरी के नाम कटने के बजाय अगली पंक्ति में जाते हैं। केवल दिखावट: डेटाबेस, स्कोर, लेबल या स्कैन में कोई बदलाव नहीं।"
+  "The Q-Day clock and the readiness leaderboard move to the card design. The December 2026 curve watch, ML-KEM, ML-DSA and the three steps to take are cards, and the steps are now translated. On phones each library on the leaderboard is a card with its rank in the tab, green from a reading of 80, and Open scan in the footer. Library names wrap instead of being cut off. Display only: no database, score, label or scan changes.": "Q-Day घड़ी और तैयारी का लीडरबोर्ड कार्ड डिज़ाइन पर आ गए हैं। दिसंबर 2026 की कर्व निगरानी, ML-KEM, ML-DSA और उठाने के तीन कदम अब कार्ड हैं, और कदमों का अनुवाद भी हो गया है। फ़ोन पर लीडरबोर्ड की हर लाइब्रेरी एक कार्ड है, जिसके टैब में उसकी रैंक है, 80 की रीडिंग से हरी, और फ़ुटर में स्कैन खोलें। लाइब्रेरी के नाम कटने के बजाय अगली पंक्ति में जाते हैं। केवल दिखावट: डेटाबेस, स्कोर, लेबल या स्कैन में कोई बदलाव नहीं।",
+  "1 day ago": "1 दिन पहले",
+  "None published": "कोई प्रकाशित नहीं",
+  "Unavailable": "उपलब्ध नहीं",
+  "today": "आज",
+  "{affected} of {checked} checked": "{checked} में से {affected} जाँचे गए",
+  "{n} files": "{n} फ़ाइलें",
+  "{n} in all": "कुल {n}",
+  "{n} published": "{n} प्रकाशित",
+  "Reached": "पहुँच गया",
+  "Reached · known post-quantum library": "पहुँच गया · जानी-मानी पोस्ट-क्वांटम लाइब्रेरी",
+  "No independent test yet": "अभी कोई स्वतंत्र परीक्षण नहीं",
+  "Mentioned": "उल्लेख",
+  "Implemented": "लागू",
+  "Verified": "सत्यापित",
+  "Adopted": "अपनाया गया",
+  "Watchlist, Status, Badge and Scanner on the card design": "वॉचलिस्ट, स्टेटस, बैज और स्कैनर कार्ड डिज़ाइन पर",
+  "The last pages on the old design move to cards. Your watchlist shows each repo as the Screener's card, with saved repos Omnivarus doesn't track yet on their own card, and builders you follow as cards with their picture. Status puts the headline, each part, uptime and answer times on cards. The Scanner's latest reports are cards with the grade in the tab and the score out of 100, and a scan report's evidence steps, crypto libraries and other risks are cards. The report's readings, evidence steps and migration guide are now translated. Display only: no database, score, label or scan changes.": "पुराने डिज़ाइन वाले आख़िरी पेज कार्ड पर आ गए हैं। आपकी वॉचलिस्ट हर रेपो को स्क्रीनर के कार्ड की तरह दिखाती है, सहेजे गए वे रेपो जिन्हें Omnivarus अभी ट्रैक नहीं करता उनके अपने कार्ड पर, और जिन बिल्डरों को आप फ़ॉलो करते हैं वे उनकी तस्वीर के साथ कार्ड पर। स्टेटस पेज मुख्य स्थिति, हर हिस्सा, अपटाइम और जवाब के समय को कार्ड पर रखता है। स्कैनर की ताज़ा रिपोर्टें कार्ड हैं, टैब में ग्रेड और 100 में से स्कोर के साथ, और स्कैन रिपोर्ट के साक्ष्य चरण, क्रिप्टो लाइब्रेरी और अन्य जोखिम कार्ड हैं। रिपोर्ट की रीडिंग, साक्ष्य चरण और माइग्रेशन गाइड अब अनुवादित हैं। केवल दिखावट: डेटाबेस, स्कोर, लेबल या स्कैन में कोई बदलाव नहीं।"
 }

@@ -4601,5 +4601,22 @@
   "Start with key exchange protecting data that must stay secret for years.": "Fang mit dem Schlüsselaustausch an, der Daten schützt, die jahrelang geheim bleiben müssen.",
   "Upgrade to libraries that already ship ML-KEM and ML-DSA, hybrid first where offered.": "Steig auf Bibliotheken um, die ML-KEM und ML-DSA schon liefern, zuerst hybrid, wo das angeboten wird.",
   "Q-Day on the card design": "Q-Day im Kartendesign",
-  "The Q-Day clock and the readiness leaderboard move to the card design. The December 2026 curve watch, ML-KEM, ML-DSA and the three steps to take are cards, and the steps are now translated. On phones each library on the leaderboard is a card with its rank in the tab, green from a reading of 80, and Open scan in the footer. Library names wrap instead of being cut off. Display only: no database, score, label or scan changes.": "Die Q-Day-Uhr und die Readiness-Bestenliste wechseln ins Kartendesign. Die Kurvenbeobachtung vom Dezember 2026, ML-KEM, ML-DSA und die drei Schritte sind Karten, und die Schritte sind jetzt übersetzt. Auf dem Handy ist jede Bibliothek der Bestenliste eine Karte mit ihrem Rang im Reiter, grün ab einer Einstufung von 80, und Scan öffnen in der Fußzeile. Bibliotheksnamen brechen um, statt abgeschnitten zu werden. Nur Anzeige: keine Änderungen an Datenbank, Scores, Labels oder Scans."
+  "The Q-Day clock and the readiness leaderboard move to the card design. The December 2026 curve watch, ML-KEM, ML-DSA and the three steps to take are cards, and the steps are now translated. On phones each library on the leaderboard is a card with its rank in the tab, green from a reading of 80, and Open scan in the footer. Library names wrap instead of being cut off. Display only: no database, score, label or scan changes.": "Die Q-Day-Uhr und die Readiness-Bestenliste wechseln ins Kartendesign. Die Kurvenbeobachtung vom Dezember 2026, ML-KEM, ML-DSA und die drei Schritte sind Karten, und die Schritte sind jetzt übersetzt. Auf dem Handy ist jede Bibliothek der Bestenliste eine Karte mit ihrem Rang im Reiter, grün ab einer Einstufung von 80, und Scan öffnen in der Fußzeile. Bibliotheksnamen brechen um, statt abgeschnitten zu werden. Nur Anzeige: keine Änderungen an Datenbank, Scores, Labels oder Scans.",
+  "1 day ago": "vor 1 Tag",
+  "None published": "Keine veröffentlicht",
+  "Unavailable": "Nicht verfügbar",
+  "today": "heute",
+  "{affected} of {checked} checked": "{affected} von {checked} geprüft",
+  "{n} files": "{n} Dateien",
+  "{n} in all": "{n} insgesamt",
+  "{n} published": "{n} veröffentlicht",
+  "Reached": "Erreicht",
+  "Reached · known post-quantum library": "Erreicht · bekannte Post-Quanten-Bibliothek",
+  "No independent test yet": "Noch kein unabhängiger Test",
+  "Mentioned": "Erwähnt",
+  "Implemented": "Umgesetzt",
+  "Verified": "Verifiziert",
+  "Adopted": "Verbreitet",
+  "Watchlist, Status, Badge and Scanner on the card design": "Watchlist, Status, Badge und Scanner im Kartendesign",
+  "The last pages on the old design move to cards. Your watchlist shows each repo as the Screener's card, with saved repos Omnivarus doesn't track yet on their own card, and builders you follow as cards with their picture. Status puts the headline, each part, uptime and answer times on cards. The Scanner's latest reports are cards with the grade in the tab and the score out of 100, and a scan report's evidence steps, crypto libraries and other risks are cards. The report's readings, evidence steps and migration guide are now translated. Display only: no database, score, label or scan changes.": "Die letzten Seiten im alten Design wechseln zu Karten. Deine Watchlist zeigt jedes Repo als Screener-Karte, gespeicherte Repos, die Omnivarus noch nicht verfolgt, auf einer eigenen Karte, und Builder, denen du folgst, als Karten mit ihrem Bild. Status zeigt die Übersicht, jeden Teil, die Verfügbarkeit und die Antwortzeiten auf Karten. Die neuesten Berichte des Scanners sind Karten mit der Einstufung im Reiter und dem Score von 100, und Nachweisstufen, Krypto-Bibliotheken und weitere Risiken eines Scanberichts sind Karten. Die Werte, Nachweisstufen und der Migrationsleitfaden des Berichts sind jetzt übersetzt. Nur Anzeige: keine Änderungen an Datenbank, Scores, Labels oder Scans."
 }

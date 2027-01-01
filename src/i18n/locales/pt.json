@@ -4601,5 +4601,22 @@
   "Start with key exchange protecting data that must stay secret for years.": "Comece pela troca de chaves que protege dados que precisam ficar em segredo por anos.",
   "Upgrade to libraries that already ship ML-KEM and ML-DSA, hybrid first where offered.": "Migre para bibliotecas que já trazem ML-KEM e ML-DSA, primeiro no modo híbrido quando houver.",
   "Q-Day on the card design": "Q-Day no design de cartões",
-  "The Q-Day clock and the readiness leaderboard move to the card design. The December 2026 curve watch, ML-KEM, ML-DSA and the three steps to take are cards, and the steps are now translated. On phones each library on the leaderboard is a card with its rank in the tab, green from a reading of 80, and Open scan in the footer. Library names wrap instead of being cut off. Display only: no database, score, label or scan changes.": "O relógio do Q-Day e o ranking de prontidão passam para o design de cartões. A vigilância de curvas de dezembro de 2026, ML-KEM, ML-DSA e os três passos a seguir são cartões, e os passos agora estão traduzidos. No celular, cada biblioteca do ranking é um cartão com a posição na aba, em verde a partir de uma leitura de 80, e Abrir varredura no rodapé. Os nomes das bibliotecas quebram de linha em vez de serem cortados. Só visual: nenhuma mudança em banco de dados, pontuações, rótulos ou varreduras."
+  "The Q-Day clock and the readiness leaderboard move to the card design. The December 2026 curve watch, ML-KEM, ML-DSA and the three steps to take are cards, and the steps are now translated. On phones each library on the leaderboard is a card with its rank in the tab, green from a reading of 80, and Open scan in the footer. Library names wrap instead of being cut off. Display only: no database, score, label or scan changes.": "O relógio do Q-Day e o ranking de prontidão passam para o design de cartões. A vigilância de curvas de dezembro de 2026, ML-KEM, ML-DSA e os três passos a seguir são cartões, e os passos agora estão traduzidos. No celular, cada biblioteca do ranking é um cartão com a posição na aba, em verde a partir de uma leitura de 80, e Abrir varredura no rodapé. Os nomes das bibliotecas quebram de linha em vez de serem cortados. Só visual: nenhuma mudança em banco de dados, pontuações, rótulos ou varreduras.",
+  "1 day ago": "há 1 dia",
+  "None published": "Nenhuma publicada",
+  "Unavailable": "Indisponível",
+  "today": "hoje",
+  "{affected} of {checked} checked": "{affected} de {checked} verificadas",
+  "{n} files": "{n} arquivos",
+  "{n} in all": "{n} no total",
+  "{n} published": "{n} publicadas",
+  "Reached": "Alcançado",
+  "Reached · known post-quantum library": "Alcançado · biblioteca pós-quântica conhecida",
+  "No independent test yet": "Ainda sem teste independente",
+  "Mentioned": "Mencionado",
+  "Implemented": "Implementado",
+  "Verified": "Verificado",
+  "Adopted": "Adotado",
+  "Watchlist, Status, Badge and Scanner on the card design": "Watchlist, Status, Selo e Scanner com o design de cartões",
+  "The last pages on the old design move to cards. Your watchlist shows each repo as the Screener's card, with saved repos Omnivarus doesn't track yet on their own card, and builders you follow as cards with their picture. Status puts the headline, each part, uptime and answer times on cards. The Scanner's latest reports are cards with the grade in the tab and the score out of 100, and a scan report's evidence steps, crypto libraries and other risks are cards. The report's readings, evidence steps and migration guide are now translated. Display only: no database, score, label or scan changes.": "As últimas páginas com o design antigo passam para cartões. Sua watchlist mostra cada repo com o cartão do Screener, os repos salvos que o Omnivarus ainda não acompanha em um cartão próprio e os builders que você segue como cartões com a foto deles. Status coloca o resumo, cada parte, a disponibilidade e os tempos de resposta em cartões. Os relatórios mais recentes do Scanner são cartões com a nota na aba e a pontuação de 100, e as etapas de evidência, as bibliotecas de criptografia e os outros riscos de um relatório são cartões. As leituras, as etapas de evidência e o guia de migração do relatório agora estão traduzidos. Só visual: sem mudanças no banco de dados, nas pontuações, nos rótulos ou nas varreduras."
 }

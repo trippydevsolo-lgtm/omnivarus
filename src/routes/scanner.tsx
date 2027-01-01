@@ -3,7 +3,7 @@ import { previewText } from "@/lib/feeds";
 import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { ShieldCheck } from "lucide-react";
+import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -298,9 +298,9 @@ function ScannerPage() {
               />
             </>
           ) : (
-            <div className="panel p-6 sm:p-10">
+            <div className="card items-start p-6 sm:p-10">
               <ShieldCheck className="size-10 text-signal" aria-hidden="true" />
-              <h2 className="display-md mt-4 break-words">
+              <h2 className="display-md mt-4 max-w-full break-words [overflow-wrap:anywhere]">
                 {target.owner}/{target.name}
               </h2>
               <p className="mt-2 max-w-xl text-muted-foreground">
@@ -311,7 +311,7 @@ function ScannerPage() {
                   type="button"
                   disabled={start.isPending}
                   onClick={() => start.mutate(target)}
-                  className="label-mono mt-6 bg-signal px-6 py-3 font-bold text-primary-foreground disabled:opacity-60"
+                  className="label-mono mt-6 min-h-11 bg-signal px-6 py-3 font-bold text-primary-foreground disabled:opacity-60"
                 >
                   {start.isPending ? tr("Scanning…") : tr("Run scan")}
                 </button>
@@ -334,12 +334,14 @@ function ScannerPage() {
           )}
         </div>
       ) : (
-        <ul className="panel mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {CHECKS.map(([title, text], i) => (
-            <li key={title} className="p-6 shadow-[-1px_-1px_0_0_var(--border)]">
-              <p className="label-mono text-muted-foreground">{String(i + 1).padStart(2, "0")}</p>
-              <h2 className="display-sm mt-2">{tr(title)}</h2>
-              <p className="mt-2 text-sm text-muted-foreground">{tr(text)}</p>
+            <li key={title} className="card">
+              <p className="card-tab num">{String(i + 1).padStart(2, "0")}</p>
+              <div className="px-6 pt-4 pb-6">
+                <h2 className="display-sm">{tr(title)}</h2>
+                <p className="mt-2 text-sm text-muted-foreground">{tr(text)}</p>
+              </div>
             </li>
           ))}
         </ul>
@@ -352,30 +354,43 @@ function ScannerPage() {
       >
         <SectionLabel>
           {tr("Latest reports")}
-          {recentPage.total > 0 ? ` · ${num(recentPage.total)} in all` : ""}
+          {recentPage.total > 0 ? ` · ${tr("{n} in all", { n: num(recentPage.total) })}` : ""}
         </SectionLabel>
         {recent.length === 0 ? (
           <StateBox className="mt-4">{tr("No reports yet. Yours could be the first.")}</StateBox>
         ) : (
-          <ul className="panel mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {recent.map((r) => (
-              <li key={r.full_name} className="shadow-[-1px_-1px_0_0_var(--border)]">
-                <Link
-                  to="/scanner"
-                  search={{ repo: r.full_name }}
-                  className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 p-4 hover:bg-accent"
-                >
-                  <span className="min-w-0">
-                    <span className="block truncate font-mono text-sm">{r.full_name}</span>
-                    <span className="label-mono text-muted-foreground">
-                      {scanGrade(r.score, r.codeSearched)} {tr("· scanned")}{" "}
-                      {r.scanned_at.slice(0, 10)}
+              <li key={r.full_name} className="min-w-0">
+                {/* The whole card opens the report; the Open label in the footer is decoration. */}
+                <Link to="/scanner" search={{ repo: r.full_name }} className="card h-full">
+                  <span
+                    className="card-tab"
+                    data-tone={r.score !== null && r.score >= 80 ? "signal" : undefined}
+                  >
+                    {tr(scanGrade(r.score, r.codeSearched))}
+                  </span>
+                  <span className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 px-4 pt-3 pb-4">
+                    <span className="min-w-0 font-mono text-sm break-words [overflow-wrap:anywhere]">
+                      <span className="text-muted-foreground">{r.full_name.split("/")[0]}/</span>
+                      {r.full_name.split("/").slice(1).join("/")}
+                    </span>
+                    <span
+                      className={`num-display text-3xl ${r.score === null ? "text-muted-foreground" : r.score >= 80 ? "text-signal" : r.score >= 55 ? "text-warn" : "text-hot"}`}
+                    >
+                      {r.score ?? "—"}
+                      {r.score === null ? null : (
+                        <span className="text-sm text-muted-foreground">/100</span>
+                      )}
                     </span>
                   </span>
-                  <span
-                    className={`num-display text-2xl ${r.score === null ? "text-muted-foreground" : r.score >= 80 ? "text-signal" : r.score >= 55 ? "text-warn" : "text-hot"}`}
-                  >
-                    {r.score ?? "—"}
+                  <span className="card-foot px-4 py-3">
+                    <span className="label-mono text-muted-foreground">
+                      {tr("Scanned")} {r.scanned_at.slice(0, 10)}
+                    </span>
+                    <span aria-hidden="true" className="btn-cut min-h-11 md:pointer-fine:min-h-9">
+                      {tr("Open")} <ArrowUpRight className="size-3" />
+                    </span>
                   </span>
                 </Link>
               </li>

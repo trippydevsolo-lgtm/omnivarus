@@ -11,7 +11,6 @@ import {
   pqcEvidence,
 } from "@/lib/evidence";
 import {
-  daysAgoLabel,
   migrationGuide,
   MIN_PQC_FILES,
   NO_PQC_CAP,
@@ -25,6 +24,7 @@ import {
 } from "@/lib/pq";
 
 import { useT, useNum } from "@/i18n";
+import { msg } from "@/i18n/messages";
 const gradeColour = (score: number | null) =>
   score === null
     ? "text-muted-foreground"
@@ -50,9 +50,9 @@ function Row({
     muted: "text-muted-foreground",
   }[tone];
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 bg-background p-4">
-      <dt className="label-mono min-w-0 text-muted-foreground">{label}</dt>
-      <dd className={`label-mono text-right ${colour}`}>{value}</dd>
+    <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 p-4 shadow-[-1px_-1px_0_0_var(--border)]">
+      <dt className="label-mono min-w-0 break-words text-muted-foreground">{label}</dt>
+      <dd className={`label-mono text-end ${colour}`}>{value}</dd>
     </div>
   );
 }
@@ -85,8 +85,16 @@ export function PqReport({
 
   return (
     <div className="space-y-12">
-      <div className="well-grid grid grid-cols-1 gap-px md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-        <div className="bg-surface p-6">
+      <div className="card grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+        <div className="px-6 pb-6">
+          <p
+            className="card-tab -mx-6 mb-4"
+            data-tone={
+              score === null ? undefined : score >= 80 ? "signal" : score >= 55 ? "warn" : "hot"
+            }
+          >
+            {tr(scanGrade(score, result.codeSearched))}
+          </p>
           <p className="label-mono flex items-center gap-1 text-muted-foreground">
             <span className="min-w-0 break-words">
               {tr("PQC readiness · {fullName}", { fullName })}
@@ -95,9 +103,6 @@ export function PqReport({
           </p>
           <p className={`num-display mt-2 text-6xl sm:text-7xl ${gradeColour(score)}`}>
             {score ?? "—"}
-          </p>
-          <p className={`label-mono mt-2 ${gradeColour(score)}`}>
-            {tr(scanGrade(score, result.codeSearched))}
           </p>
           {cap === "no-pqc" ? (
             <p className="mt-3 text-xs text-muted-foreground">
@@ -137,20 +142,20 @@ export function PqReport({
             </p>
           ) : null}
         </div>
-        <dl className="grid grid-cols-1 gap-px bg-border sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2">
+        <dl className="grid grid-cols-1 content-start sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2">
           {[...result.families, ...result.pqc].map((f) => {
             const isPqc = result.pqc.includes(f);
             return (
               <Row
                 key={f.id}
                 label={tr(f.label)}
-                value={f.hits === 0 ? "Not found" : `${num(f.hits)} files`}
+                value={f.hits === 0 ? tr("Not found") : tr("{n} files", { n: num(f.hits) })}
                 tone={f.hits === 0 ? "muted" : isPqc ? "ok" : "bad"}
               />
             );
           })}
           {result.codeSearched ? null : (
-            <Row label={tr("Code search")} value="Partly unavailable" tone="warn" />
+            <Row label={tr("Code search")} value={tr("Partly unavailable")} tone="warn" />
           )}
         </dl>
       </div>
@@ -159,7 +164,7 @@ export function PqReport({
         <SectionLabel>
           <span id="pq-evidence">{tr("Post-quantum evidence")}</span>
         </SectionLabel>
-        <ol className="well-grid mt-4 grid grid-cols-1 gap-px sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {EVIDENCE_STEPS.map((step, i) => {
             const reached =
               step.id === "mentioned"
@@ -169,25 +174,25 @@ export function PqReport({
                   : false;
             const status = reached
               ? step.id === "implemented" && evidence.knownLibrary
-                ? "Reached · known post-quantum library"
-                : "Reached"
+                ? msg("Reached · known post-quantum library")
+                : msg("Reached")
               : step.id === "verified"
-                ? "No independent test yet"
+                ? msg("No independent test yet")
                 : step.id === "adopted"
-                  ? "Not measured yet"
-                  : "Not found";
+                  ? msg("Not measured yet")
+                  : msg("Not found");
             return (
-              <li key={step.id} className="bg-background p-4">
-                <p className="label-mono text-muted-foreground">
+              <li key={step.id} className="card">
+                <p className="card-tab num" data-tone={reached ? "signal" : undefined}>
                   {String(i + 1).padStart(2, "0")} · {tr(step.label)}
                 </p>
-                <p
-                  className={`label-mono mt-2 ${reached ? "text-signal" : "text-muted-foreground"}`}
-                >
-                  <span aria-hidden="true">{reached ? "● " : "○ "}</span>
-                  {status}
-                </p>
-                <p className="mt-2 text-xs text-muted-foreground">{step.rule}</p>
+                <div className="px-4 pt-3 pb-4">
+                  <p className={`label-mono ${reached ? "text-signal" : "text-muted-foreground"}`}>
+                    <span aria-hidden="true">{reached ? "● " : "○ "}</span>
+                    {tr(status)}
+                  </p>
+                  <p className="mt-2 text-xs text-muted-foreground">{tr(step.rule)}</p>
+                </div>
               </li>
             );
           })}
@@ -199,28 +204,30 @@ export function PqReport({
       </section>
 
       {curve ? (
-        <section aria-labelledby="pq-curve" className="border border-warn/50 p-4">
-          <p id="pq-curve" className="label-mono text-warn">
-            {CURVE_WATCH_LABEL[curve]}
+        <section aria-labelledby="pq-curve" className="card">
+          <p id="pq-curve" className="card-tab" data-tone="warn">
+            {tr(CURVE_WATCH_LABEL[curve])}
           </p>
-          <p className="mt-2 text-sm text-muted-foreground">
-            {curve === "256"
-              ? tr("This scan found Ed25519 / X25519 or a library built on a 256-bit curve.")
-              : tr(
-                  "This scan found ECDSA / ECDH or a multi-curve library; the curve size could not be told from names.",
-                )}{" "}
-            {tr(
-              "{CURVE_WATCH_NOTE} Chrome stops trusting certificate chains with a P-256 CA key on",
-              { CURVE_WATCH_NOTE },
-            )}{" "}
-            <time dateTime={new Date(CHROME_P256_CUTOFF).toISOString().slice(0, 10)}>
-              {tr("15 March 2027")}
-            </time>
-            .
-          </p>
-          <p className="mt-2">
-            <DocsLink to="december-2026">{tr("What changed in December 2026")}</DocsLink>
-          </p>
+          <div className="px-5 pt-3 pb-5">
+            <p className="text-sm text-muted-foreground">
+              {curve === "256"
+                ? tr("This scan found Ed25519 / X25519 or a library built on a 256-bit curve.")
+                : tr(
+                    "This scan found ECDSA / ECDH or a multi-curve library; the curve size could not be told from names.",
+                  )}{" "}
+              {tr(
+                "{CURVE_WATCH_NOTE} Chrome stops trusting certificate chains with a P-256 CA key on",
+                { CURVE_WATCH_NOTE: tr(CURVE_WATCH_NOTE) },
+              )}{" "}
+              <time dateTime={new Date(CHROME_P256_CUTOFF).toISOString().slice(0, 10)}>
+                {tr("15 March 2027")}
+              </time>
+              .
+            </p>
+            <p className="mt-2">
+              <DocsLink to="december-2026">{tr("What changed in December 2026")}</DocsLink>
+            </p>
+          </div>
         </section>
       ) : null}
 
@@ -242,15 +249,10 @@ export function PqReport({
             {/* Phone: cards */}
             <ul className="mt-4 grid grid-cols-1 gap-3 md:hidden">
               {[...classical, ...pqcDeps].map((d) => (
-                <li key={`${d.ecosystem}:${d.name}`} className="well p-4">
-                  <p className="break-all font-mono text-sm">
-                    {d.name}{" "}
-                    <span className="text-muted-foreground">
-                      · {d.ecosystem} {d.version ?? ""}
-                    </span>
-                  </p>
+                <li key={`${d.ecosystem}:${d.name}`} className="card">
                   <p
-                    className={`label-mono mt-1 ${d.kind === "pqc" ? "text-signal" : d.kind === "mixed" ? "text-warn" : "text-hot"}`}
+                    className="card-tab"
+                    data-tone={d.kind === "pqc" ? "signal" : d.kind === "mixed" ? "warn" : "hot"}
                   >
                     {d.kind === "pqc"
                       ? tr("Post-quantum")
@@ -258,11 +260,19 @@ export function PqReport({
                         ? tr("Upgradeable")
                         : tr("Quantum-vulnerable")}
                   </p>
-                  <p className="mt-2 text-sm text-muted-foreground">{tr(d.note)}</p>
+                  <div className="px-4 pt-3 pb-4">
+                    <p className="break-all font-mono text-sm">
+                      {d.name}{" "}
+                      <span className="text-muted-foreground">
+                        · {d.ecosystem} {d.version ?? ""}
+                      </span>
+                    </p>
+                    <p className="mt-2 text-sm text-muted-foreground">{tr(d.note)}</p>
+                  </div>
                 </li>
               ))}
             </ul>
-            <div className={`${T.wrap} mt-4 hidden md:block`}>
+            <div className="card mt-4 hidden overflow-x-auto md:block">
               <table className={T.table}>
                 <caption className="sr-only">
                   {tr("Dependencies with their version and post-quantum reading")}
@@ -318,17 +328,24 @@ export function PqReport({
             {tr("Nothing to migrate from what this scan could see.")}
           </StateBox>
         ) : (
-          <ol className="well mt-4 divide-y divide-border">
+          <ol className="card mt-4 divide-y divide-border">
             {guide.map((g, i) => (
               <li
                 key={`${g.finding}-${i}`}
-                className="grid grid-cols-1 gap-2 bg-background p-4 md:grid-cols-[2rem_minmax(0,1fr)_minmax(0,2fr)_auto] md:items-baseline md:gap-4"
+                className="grid grid-cols-1 gap-2 p-4 md:grid-cols-[2rem_minmax(0,1fr)_minmax(0,2fr)_auto] md:items-baseline md:gap-4"
               >
                 <span className="label-mono text-muted-foreground">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="min-w-0 break-words font-mono text-sm text-hot">{g.finding}</span>
-                <span className="min-w-0 text-sm">→ {g.replacement}</span>
+                <span className="min-w-0 break-words font-mono text-sm text-hot">
+                  {tr(g.finding)}
+                </span>
+                <span className="min-w-0 text-sm">
+                  <span aria-hidden="true" className="inline-block rtl:-scale-x-100">
+                    →
+                  </span>{" "}
+                  {tr(g.replacement)}
+                </span>
                 <span className="label-mono text-ice">{g.standard}</span>
               </li>
             ))}
@@ -343,15 +360,15 @@ export function PqReport({
 
       <section>
         <SectionLabel>{tr("Other security risks")}</SectionLabel>
-        <dl className="well-grid mt-4 grid grid-cols-1 gap-px md:grid-cols-2">
+        <dl className="card mt-4 grid grid-cols-1 md:grid-cols-2">
           <Row
             label={tr("Published security advisories")}
             value={
               advisories === null
-                ? "Unavailable"
+                ? tr("Unavailable")
                 : advisories.length === 0
-                  ? "None published"
-                  : `${advisories.length} published`
+                  ? tr("None published")
+                  : tr("{n} published", { n: advisories.length })
             }
             tone={advisories === null ? "muted" : advisories.length === 0 ? "ok" : "warn"}
           />
@@ -359,24 +376,31 @@ export function PqReport({
             label={tr("Dependencies with known vulnerabilities")}
             value={
               affected === null
-                ? "Not checked"
-                : `${affected.affected} of ${affected.checked} checked`
+                ? tr("Not checked")
+                : tr("{affected} of {checked} checked", {
+                    affected: affected.affected,
+                    checked: affected.checked,
+                  })
             }
             tone={affected === null ? "muted" : affected.affected === 0 ? "ok" : "bad"}
           />
           <Row
             label={tr("Security policy")}
-            value={result.securityPolicy ? "Present" : "Not found"}
+            value={result.securityPolicy ? tr("Present") : tr("Not found")}
             tone={result.securityPolicy ? "ok" : "warn"}
           />
           <Row
             label={tr("Last push")}
             value={
               result.archived
-                ? "Archived"
+                ? tr("Archived")
                 : result.lastPushDays === null
-                  ? "Unknown"
-                  : daysAgoLabel(result.lastPushDays)
+                  ? tr("Unknown")
+                  : result.lastPushDays <= 0
+                    ? tr("today")
+                    : result.lastPushDays === 1
+                      ? tr("1 day ago")
+                      : tr("{n} days ago", { n: result.lastPushDays })
             }
             tone={
               result.archived || (result.lastPushDays ?? 0) > 365
@@ -394,12 +418,17 @@ export function PqReport({
         </p>
       </section>
 
-      <p className="border-l-2 border-warn pl-4 text-sm text-muted-foreground">
-        {tr(
-          "This is a name-based reading of GitHub's code index and dependency list, not an audit. A match can be a test, a comment or documentation; a miss can hide in vendored code or a dependency's own dependencies. Dependency vulnerabilities come from the OSV database for the pinned versions GitHub reports and may not affect how this project uses them.",
-        )}
-        <DocsLink to="post-quantum" />
-      </p>
+      <div className="card">
+        <p className="card-tab" data-tone="warn">
+          {tr("First-pass reading, not a security audit.")}
+        </p>
+        <p className="px-5 pt-3 pb-5 text-sm text-muted-foreground">
+          {tr(
+            "This is a name-based reading of GitHub's code index and dependency list, not an audit. A match can be a test, a comment or documentation; a miss can hide in vendored code or a dependency's own dependencies. Dependency vulnerabilities come from the OSV database for the pinned versions GitHub reports and may not affect how this project uses them.",
+          )}
+          <DocsLink to="post-quantum" />
+        </p>
+      </div>
     </div>
   );
 }

@@ -9,28 +9,28 @@ export type EvidenceLevel = "none" | "mentioned" | "implemented" | "verified" | 
 export const EVIDENCE_STEPS = [
   {
     id: "mentioned",
-    label: "Mentioned",
+    label: msg("Mentioned"),
     rule: msg(
       "ML-KEM, ML-DSA, Kyber or Dilithium appear in the repo's files. Docs, comments and tests count, so this alone proves nothing about use.",
     ),
   },
   {
     id: "implemented",
-    label: "Implemented",
+    label: msg("Implemented"),
     rule: msg(
       "The repo depends on a known post-quantum library, read from GitHub's dependency list, or is one of those known libraries itself (a short curated list). Any other library that writes its own ML-KEM stays at Mentioned here, because Omnivarus does not read source code.",
     ),
   },
   {
     id: "verified",
-    label: "Verified",
+    label: msg("Verified"),
     rule: msg(
       "Independently tested. Omnivarus has no independent test source yet, so nothing reaches this step.",
     ),
   },
   {
     id: "adopted",
-    label: "Adopted",
+    label: msg("Adopted"),
     rule: msg("Measurable use across the ecosystem. Not measured yet."),
   },
 ] as const;
