@@ -77,7 +77,7 @@ function BadgePage() {
 
   return (
     <div className={WRAP}>
-      <div className="max-w-3xl">
+      <div className="mx-auto max-w-3xl">
         <PageHeader
           crumbs={
             <Breadcrumbs>

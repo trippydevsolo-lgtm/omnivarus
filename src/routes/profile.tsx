@@ -78,7 +78,7 @@ function Profile() {
 
   return (
     <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
-      <div className="max-w-4xl">
+      <div className="mx-auto max-w-4xl">
         <PageHeader
           crumbs={
             <Breadcrumbs>
