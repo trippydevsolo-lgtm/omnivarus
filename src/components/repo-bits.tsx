@@ -157,6 +157,7 @@ export function WatchButton({ fullName, withLabel }: { fullName: string; withLab
     <button
       type="button"
       aria-pressed={watched}
+      title={watched ? tr("Watching") : tr("Watch")}
       aria-label={
         watched
           ? tr("Stop watching {fullName}", { fullName })
@@ -170,13 +171,13 @@ export function WatchButton({ fullName, withLabel }: { fullName: string; withLab
       }}
       className={cn(
         "inline-flex shrink-0 items-center justify-center gap-2 border px-2 py-1.5 transition-colors hover:border-signal hover:text-signal",
-        withLabel ? "min-h-11 px-3" : "min-h-9 min-w-9",
+        withLabel ? "min-h-11 min-w-11 px-3" : "min-h-9 min-w-9",
         watched ? "border-signal text-signal" : "border-border text-muted-foreground",
       )}
     >
       <Icon className="size-4" aria-hidden="true" />
       {withLabel ? (
-        <span className="label-mono">{watched ? tr("Watching") : tr("Watch")}</span>
+        <span className="label-mono max-sm:sr-only">{watched ? tr("Watching") : tr("Watch")}</span>
       ) : null}
     </button>
   );

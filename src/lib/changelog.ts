@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-01",
+    title: msg("Home page: calmer section endings"),
+    body: msg(
+      "Each home page section now ends in the middle, under its heading, with its last link or note centred, and the faint backgrounds fade out at the top and bottom of every section instead of stopping at a hard line. Desktop and wide screens get more space between sections; phones keep the tighter spacing. On phones, the Watch and Add to compare buttons on the dossier and home page show only their icon, with the words kept for screen readers and as a tooltip. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-01",
     title: msg("Home page: every box is a card"),
     body: msg(
       "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.",
