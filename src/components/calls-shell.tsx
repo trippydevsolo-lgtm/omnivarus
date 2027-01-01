@@ -1,5 +1,5 @@
 // The frame every Called it page shares: the header, the four track-record tiles and the tabs
-// between /calls, /calls/board, /calls/called, /calls/results, /calls/finds, /calls/record and /calls/method. Each tab is its
+// between /calls, /calls/board, /calls/called, /calls/results, /calls/finds, /calls/record, /calls/evidence and /calls/method. Each tab is its
 // own page, so each part gets the whole screen instead of one long scroll.
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, type ReactNode } from "react";
@@ -24,7 +24,8 @@ import {
 
 import { useT, useNum } from "@/i18n";
 
-export type CallsTab = "calls" | "board" | "called" | "results" | "finds" | "record" | "method";
+export type CallsTab =
+  "calls" | "board" | "called" | "results" | "finds" | "record" | "evidence" | "method";
 
 export type CallsData = {
   calls: unknown[];
@@ -40,6 +41,7 @@ const TABS = [
   ["results", "/calls/results", "Results"],
   ["finds", "/calls/finds", "Sweep finds"],
   ["record", "/calls/record", "Tamper-proof record"],
+  ["evidence", "/calls/evidence", "Early evidence"],
   ["method", "/calls/method", "How it works"],
 ] as const;
 
