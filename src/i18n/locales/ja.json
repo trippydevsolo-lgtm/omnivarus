@@ -1161,7 +1161,7 @@
   "Evidence": "エイビデンス",
   "Scanned {when}": "スキャン {when}",
   "Open scan for {full}": "{full} のためのオープン スキャン",
-  "Open scan": "開いたスキャン",
+  "Open scan": "スキャンを開く",
   "carousel": "カルーセル",
   "{n} of {total}": "{n} の {total}",
   "Previous library": "以前のライブラリ",
@@ -4592,5 +4592,14 @@
   "Rising builders now compares the stars a builder's newest repo gained over the last 7 days with the usual pace of their older repos, instead of the repo's lifetime average. A big launch months ago no longer keeps a builder on the list. Rising shows 12 builders a page, and a Day picker opens Rising history: the list as it stood on each UTC day, kept from 1 Jan 2027 and never changed. Builder moves now lists every move on file, 24 a page, with a page box and newest or oldest first. Display only: no score, label, flag or Call changes.": "注目の開発者は、リポジトリの通算平均ではなく、最新リポジトリが直近7日間に獲得したスターを古いリポジトリの普段のペースと比べるようになりました。数か月前の大きなローンチで開発者がリストに残り続けることはもうありません。上昇中は1ページ12人を表示し、日付の選択で上昇中の履歴を開けます。UTCの各日時点のリストで、2027年1月1日から保存され、変更されません。開発者の動きは記録済みのすべての動きを1ページ24件で表示し、ページ番号入力と新しい順・古い順に対応します。表示のみ: スコア、ラベル、フラグ、Callの変更はありません。",
   "Rising builders measured over the last 7 days": "注目の開発者を直近7日間で測定",
   "Rising compared a newest repo's lifetime stars a day with the builder's older repos, so a launch with a big first month stayed on the list for months after it went quiet. It now uses the stars gained over the last 7 days, from the daily star closes, against the same usual pace. The lines are unchanged: 2× the usual pace, at least 3 stars a day, at least two older repos. On 1 Jan 7 builders qualified. Rising never fed Early Signal, Calls or a label, and still does not.": "上昇中は最新リポジトリの通算1日あたりスター数を開発者の古いリポジトリと比べていたため、最初の1か月が大きかったローンチは落ち着いた後も数か月リストに残っていました。今は日次スター終値から直近7日間に獲得したスターを使い、同じ普段のペースと比べます。基準は変わりません: 普段のペースの2×、1日3スター以上、古いリポジトリ2つ以上。1月1日には7人が条件を満たしました。上昇中はEarly Signal、Calls、ラベルに影響したことはなく、今後もありません。",
-  "Since 1 Jan 2027 the copy also holds the daily Rising builders history.": "2027年1月1日から、コピーには注目の開発者の日次履歴も含まれます。"
+  "Since 1 Jan 2027 the copy also holds the daily Rising builders history.": "2027年1月1日から、コピーには注目の開発者の日次履歴も含まれます。",
+  "Find it": "見つける",
+  "Rank it": "優先順位をつける",
+  "Move it": "移行する",
+  "Step": "ステップ",
+  "List where your project uses RSA or elliptic curves, in its own code and in what it depends on.": "プロジェクトが RSA や楕円曲線を使っている箇所を、自身のコードと依存先の両方で洗い出します。",
+  "Start with key exchange protecting data that must stay secret for years.": "何年も秘密にしておく必要があるデータを守る鍵交換から始めます。",
+  "Upgrade to libraries that already ship ML-KEM and ML-DSA, hybrid first where offered.": "ML-KEM と ML-DSA をすでに提供しているライブラリへ移行します。選べる場合はまずハイブリッドで。",
+  "Q-Day on the card design": "Q-Day をカードデザインに",
+  "The Q-Day clock and the readiness leaderboard move to the card design. The December 2026 curve watch, ML-KEM, ML-DSA and the three steps to take are cards, and the steps are now translated. On phones each library on the leaderboard is a card with its rank in the tab, green from a reading of 80, and Open scan in the footer. Library names wrap instead of being cut off. Display only: no database, score, label or scan changes.": "Q-Dayクロックと対応状況リーダーボードがカードデザインになりました。2026年12月の曲線ウォッチ、ML-KEM、ML-DSA、取るべき3つのステップはカードになり、ステップは翻訳されました。スマートフォンでは、リーダーボードの各ライブラリが1枚のカードになり、タブに順位（評価80以上は緑）、フッターに「スキャンを開く」があります。ライブラリ名は切れずに折り返します。表示のみの変更で、データベース、スコア、ラベル、スキャンは変わりません。"
 }

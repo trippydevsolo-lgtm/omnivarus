@@ -81,7 +81,7 @@ function QDayClock() {
           </Link>
         </PageHeader>
 
-        <TileGrid className="mt-10 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+        <TileGrid card className="mt-10 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           <Tile
             label={tr("Q-Day itself")}
             info="qday"
@@ -114,57 +114,59 @@ function QDayClock() {
           )}
         </p>
 
-        <section
-          aria-labelledby="second-clock"
-          className="mt-14 grid grid-cols-1 gap-8 border border-warn/50 p-6 md:grid-cols-[minmax(0,1fr)_16rem]"
-        >
-          <div>
-            <p className="label-mono text-warn">{tr("December 2026 · a second clock")}</p>
-            <h2 id="second-clock" className="display-md mt-2">
-              {tr("256-bit elliptic curves are now under watch")}
-            </h2>
-            <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
-              <p>
-                {tr(
-                  "On 2 December the NSA told national security systems to speed up their move to post-quantum cryptography, citing discoveries that AI labs had disclosed privately, and asked for an inventory of every elliptic curve other than P-384 and P-521. Anthropic and OpenAI said the new standards ML-KEM and ML-DSA are not affected.",
-                )}
-              </p>
-              <p>
-                <span className="text-foreground">
+        <section aria-labelledby="second-clock" className="card card-wide mt-14">
+          <p className="card-tab" data-tone="warn">
+            {tr("December 2026 · a second clock")}
+          </p>
+          <div className="grid grid-cols-1 gap-8 p-6 pt-4 md:grid-cols-[minmax(0,1fr)_16rem]">
+            <div>
+              <h2 id="second-clock" className="display-md">
+                {tr("256-bit elliptic curves are now under watch")}
+              </h2>
+              <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
+                <p>
                   {tr(
-                    "Chrome stops trusting certificate chains that include a P-256 CA key on 15 March 2027.",
+                    "On 2 December the NSA told national security systems to speed up their move to post-quantum cryptography, citing discoveries that AI labs had disclosed privately, and asked for an inventory of every elliptic curve other than P-384 and P-521. Anthropic and OpenAI said the new standards ML-KEM and ML-DSA are not affected.",
                   )}
-                </span>{" "}
-                {tr(
-                  "Germany's BSI advised on 18 December moving 256-bit curves to at least 384 bits as a precaution.",
-                )}
-              </p>
-              <p>
-                {tr(
-                  'What is not known: nothing public shows a 256-bit curve broken, and no attack has been published. Omnivarus marks these curves "under watch", never "broken", and the label does not change any score.',
-                )}
-              </p>
+                </p>
+                <p>
+                  <span className="text-foreground">
+                    {tr(
+                      "Chrome stops trusting certificate chains that include a P-256 CA key on 15 March 2027.",
+                    )}
+                  </span>{" "}
+                  {tr(
+                    "Germany's BSI advised on 18 December moving 256-bit curves to at least 384 bits as a precaution.",
+                  )}
+                </p>
+                <p>
+                  {tr(
+                    'What is not known: nothing public shows a 256-bit curve broken, and no attack has been published. Omnivarus marks these curves "under watch", never "broken", and the label does not change any score.',
+                  )}
+                </p>
+              </div>
+              <div className="mt-4">
+                <DocsLink to="december-2026">
+                  {tr("What changed in December 2026, with sources")}
+                </DocsLink>
+              </div>
             </div>
-            <div className="mt-4">
-              <DocsLink to="december-2026">
-                {tr("What changed in December 2026, with sources")}
-              </DocsLink>
-            </div>
+            <dl className="self-start border-t border-border pt-4 md:border-t-0 md:border-s md:ps-6 md:pt-0">
+              <Tile
+                className="px-0"
+                label={tr("Days to Chrome's P-256 cut-off")}
+                value={<span suppressHydrationWarning>{days(CHROME_P256_CUTOFF - now)}</span>}
+                tone="signal"
+                hint={tr("15 Mar 2027, 00:00 UTC. Chrome Root Program announcement, 3 Dec 2026.")}
+              />
+            </dl>
           </div>
-          <TileGrid className="grid-cols-1 self-start">
-            <Tile
-              label={tr("Days to Chrome's P-256 cut-off")}
-              value={<span suppressHydrationWarning>{days(CHROME_P256_CUTOFF - now)}</span>}
-              tone="signal"
-              hint={tr("15 Mar 2027, 00:00 UTC. Chrome Root Program announcement, 3 Dec 2026.")}
-            />
-          </TileGrid>
         </section>
 
         <h2 className="sr-only">{tr("Why it matters")}</h2>
         <div className="mt-14 grid grid-cols-1 gap-12 md:grid-cols-2">
           <Panel title={tr("Harvest now, decrypt later")} info="hndl">
-            <div className="space-y-4 text-sm leading-relaxed text-muted-foreground">
+            <div className="card mt-3 space-y-4 p-5 text-sm leading-relaxed text-muted-foreground">
               <p>
                 {tr("An attacker does not need a quantum computer today. They can")}{" "}
                 <span className="text-foreground">
@@ -189,7 +191,7 @@ function QDayClock() {
             </div>
           </Panel>
           <Panel title={tr("What breaks, what holds")}>
-            <ul className="space-y-3 text-sm leading-relaxed text-muted-foreground">
+            <ul className="card mt-3 space-y-3 p-5 text-sm leading-relaxed text-muted-foreground">
               <li>
                 <span className="text-warn">{tr("Breaks:")}</span>{" "}
                 {tr(
@@ -212,24 +214,30 @@ function QDayClock() {
 
         <div className="mt-14">
           <h2 className="label-mono text-muted-foreground">{tr("// The two standards to know")}</h2>
-          <div className="panel mt-4 grid grid-cols-1 md:grid-cols-2">
+          <ul className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
             {STANDARDS.map((s) => (
-              <div key={s.name} className="p-6 shadow-[-1px_-1px_0_0_var(--border)]">
-                <p className="display-lg text-signal">{s.name}</p>
-                <p className="label-mono mt-1 text-muted-foreground">
+              <li key={s.name} className="card">
+                <p className="card-tab" data-tone="hot">
                   {tr("{fips} · formerly {was}", { fips: s.fips, was: s.was })}
                 </p>
-                <p className="mt-4 text-sm">
-                  <span className="text-muted-foreground">{tr("What it does:")} </span>
-                  {tr(s.does)}
-                </p>
-                <p className="mt-2 text-sm">
-                  <span className="text-muted-foreground">{tr("What it replaces:")} </span>
-                  {tr(s.replaces)}
-                </p>
-              </div>
+                <div className="px-6 pb-6 pt-4">
+                  <p className="display-lg text-signal">{s.name}</p>
+                  <dl className="mt-4 space-y-3 text-sm">
+                    <div>
+                      <dt className="label-mono text-muted-foreground">{tr("What it does:")}</dt>
+                      <dd className="mt-1">{tr(s.does)}</dd>
+                    </div>
+                    <div className="border-t border-border pt-3">
+                      <dt className="label-mono text-muted-foreground">
+                        {tr("What it replaces:")}
+                      </dt>
+                      <dd className="mt-1">{tr(s.replaces)}</dd>
+                    </div>
+                  </dl>
+                </div>
+              </li>
             ))}
-          </div>
+          </ul>
           <p className="mt-3 text-xs text-muted-foreground">
             {tr(
               "A third standard, SLH-DSA (FIPS 205), is a slower backup signature scheme built only on hashes. Many projects first ship a hybrid: an old algorithm and a new one together, so breaking one is not enough.",
@@ -239,28 +247,39 @@ function QDayClock() {
 
         <div className="mt-14">
           <h2 className="label-mono text-muted-foreground">{tr("// What to do about it")}</h2>
-          <ol className="panel mt-4 grid grid-cols-1 md:grid-cols-3">
-            {[
+          <ol className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+            {(
               [
-                "01",
-                "Find it",
-                "List where your project uses RSA or elliptic curves, in its own code and in what it depends on.",
-              ],
-              [
-                "02",
-                "Rank it",
-                "Start with key exchange protecting data that must stay secret for years.",
-              ],
-              [
-                "03",
-                "Move it",
-                "Upgrade to libraries that already ship ML-KEM and ML-DSA, hybrid first where offered.",
-              ],
-            ].map(([n, title, text]) => (
-              <li key={n} className="p-6 shadow-[-1px_-1px_0_0_var(--border)]">
-                <p className="font-display text-4xl font-black text-outline">{n}</p>
-                <p className="display-sm mt-3">{title}</p>
-                <p className="mt-2 text-sm text-muted-foreground">{text}</p>
+                [
+                  "01",
+                  msg("Find it"),
+                  msg(
+                    "List where your project uses RSA or elliptic curves, in its own code and in what it depends on.",
+                  ),
+                ],
+                [
+                  "02",
+                  msg("Rank it"),
+                  msg("Start with key exchange protecting data that must stay secret for years."),
+                ],
+                [
+                  "03",
+                  msg("Move it"),
+                  msg(
+                    "Upgrade to libraries that already ship ML-KEM and ML-DSA, hybrid first where offered.",
+                  ),
+                ],
+              ] as const
+            ).map(([n, title, text]) => (
+              <li key={n} className="card">
+                <p className="card-tab num">
+                  <span className="sr-only">{tr("Step")} </span>
+                  {n}
+                </p>
+                <div className="px-6 pb-6 pt-4">
+                  <p className="display-sm">{tr(title)}</p>
+                  <p className="mt-2 text-sm text-muted-foreground">{tr(text)}</p>
+                </div>
               </li>
             ))}
           </ol>

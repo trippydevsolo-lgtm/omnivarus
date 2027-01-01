@@ -1161,7 +1161,7 @@
   "Evidence": "साक्ष्य",
   "Scanned {when}": "स्कैन किया गया {when}",
   "Open scan for {full}": "{full} के लिए ओपन स्कैन",
-  "Open scan": "ओपन स्कैन",
+  "Open scan": "स्कैन खोलें",
   "carousel": "कारूसेल",
   "{n} of {total}": "{total} में से {n}",
   "Previous library": "पिछला पुस्तकालय",
@@ -4592,5 +4592,14 @@
   "Rising builders now compares the stars a builder's newest repo gained over the last 7 days with the usual pace of their older repos, instead of the repo's lifetime average. A big launch months ago no longer keeps a builder on the list. Rising shows 12 builders a page, and a Day picker opens Rising history: the list as it stood on each UTC day, kept from 1 Jan 2027 and never changed. Builder moves now lists every move on file, 24 a page, with a page box and newest or oldest first. Display only: no score, label, flag or Call changes.": "उभरते बिल्डर्स अब किसी बिल्डर के सबसे नए रेपो द्वारा पिछले 7 दिनों में पाए गए स्टार की तुलना उसके पुराने रेपो की सामान्य रफ़्तार से करता है, रेपो के जीवनकाल औसत के बजाय। महीनों पहले का बड़ा लॉन्च अब किसी बिल्डर को सूची में नहीं रखता। उभरते में प्रति पेज 12 बिल्डर दिखते हैं, और दिन चुनने वाला उभरते इतिहास खोलता है: हर UTC दिन की सूची जैसी थी, 1 जनवरी 2027 से सहेजी गई और कभी न बदली गई। बिल्डर गतिविधियाँ अब हर सहेजी गई गतिविधि दिखाती हैं, प्रति पेज 24, पेज बॉक्स और नवीनतम या सबसे पुराने पहले के साथ। केवल दिखाने के लिए: स्कोर, लेबल, फ़्लैग या Call में कोई बदलाव नहीं।",
   "Rising builders measured over the last 7 days": "उभरते बिल्डर्स पिछले 7 दिनों पर मापे गए",
   "Rising compared a newest repo's lifetime stars a day with the builder's older repos, so a launch with a big first month stayed on the list for months after it went quiet. It now uses the stars gained over the last 7 days, from the daily star closes, against the same usual pace. The lines are unchanged: 2× the usual pace, at least 3 stars a day, at least two older repos. On 1 Jan 7 builders qualified. Rising never fed Early Signal, Calls or a label, and still does not.": "उभरते पहले सबसे नए रेपो के जीवनकाल के प्रति दिन स्टार की तुलना बिल्डर के पुराने रेपो से करता था, इसलिए बड़े पहले महीने वाला लॉन्च शांत होने के महीनों बाद भी सूची में रहता था। अब यह पिछले 7 दिनों में पाए गए स्टार का उपयोग करता है, दैनिक स्टार क्लोज़ से, उसी सामान्य रफ़्तार के मुकाबले। सीमाएँ वही हैं: सामान्य रफ़्तार का 2×, प्रति दिन कम से कम 3 स्टार, कम से कम दो पुराने रेपो। 1 जनवरी को 7 बिल्डर योग्य हुए। उभरते कभी Early Signal, Calls या किसी लेबल में नहीं जुड़ा, और अब भी नहीं जुड़ता।",
-  "Since 1 Jan 2027 the copy also holds the daily Rising builders history.": "1 जनवरी 2027 से इस कॉपी में उभरते बिल्डर्स का दैनिक इतिहास भी शामिल है।"
+  "Since 1 Jan 2027 the copy also holds the daily Rising builders history.": "1 जनवरी 2027 से इस कॉपी में उभरते बिल्डर्स का दैनिक इतिहास भी शामिल है।",
+  "Find it": "पता लगाएँ",
+  "Rank it": "क्रम तय करें",
+  "Move it": "बदलें",
+  "Step": "चरण",
+  "List where your project uses RSA or elliptic curves, in its own code and in what it depends on.": "सूची बनाएँ कि आपका प्रोजेक्ट RSA या एलिप्टिक कर्व कहाँ इस्तेमाल करता है, अपने कोड में और जिन पर वह निर्भर है उनमें।",
+  "Start with key exchange protecting data that must stay secret for years.": "उस की एक्सचेंज से शुरू करें जो ऐसे डेटा की रक्षा करता है जिसे सालों तक गुप्त रहना है।",
+  "Upgrade to libraries that already ship ML-KEM and ML-DSA, hybrid first where offered.": "उन लाइब्रेरी पर जाएँ जो पहले से ML-KEM और ML-DSA देती हैं, जहाँ उपलब्ध हो पहले हाइब्रिड।",
+  "Q-Day on the card design": "Q-Day कार्ड डिज़ाइन पर",
+  "The Q-Day clock and the readiness leaderboard move to the card design. The December 2026 curve watch, ML-KEM, ML-DSA and the three steps to take are cards, and the steps are now translated. On phones each library on the leaderboard is a card with its rank in the tab, green from a reading of 80, and Open scan in the footer. Library names wrap instead of being cut off. Display only: no database, score, label or scan changes.": "Q-Day घड़ी और तैयारी का लीडरबोर्ड कार्ड डिज़ाइन पर आ गए हैं। दिसंबर 2026 की कर्व निगरानी, ML-KEM, ML-DSA और उठाने के तीन कदम अब कार्ड हैं, और कदमों का अनुवाद भी हो गया है। फ़ोन पर लीडरबोर्ड की हर लाइब्रेरी एक कार्ड है, जिसके टैब में उसकी रैंक है, 80 की रीडिंग से हरी, और फ़ुटर में स्कैन खोलें। लाइब्रेरी के नाम कटने के बजाय अगली पंक्ति में जाते हैं। केवल दिखावट: डेटाबेस, स्कोर, लेबल या स्कैन में कोई बदलाव नहीं।"
 }
