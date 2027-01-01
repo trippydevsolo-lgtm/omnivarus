@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthorsRouteImport } from './routes/authors'
 import { Route as BadgeRouteImport } from './routes/badge'
@@ -20,12 +21,15 @@ import { Route as CommunityRouteImport } from './routes/community'
 import { Route as CompareRouteImport } from './routes/compare'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CookiesRouteImport } from './routes/cookies'
+import { Route as DevelopersRouteImport } from './routes/developers'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as DocsRouteImport } from './routes/docs'
 import { Route as FollowersRouteImport } from './routes/followers'
 import { Route as GithubRepositoryAnalyticsRouteImport } from './routes/github-repository-analytics'
 import { Route as GraphRouteImport } from './routes/graph'
 import { Route as MoversRouteImport } from './routes/movers'
+import { Route as PartnersRouteImport } from './routes/partners'
+import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as RoadmapRouteImport } from './routes/roadmap'
@@ -34,6 +38,7 @@ import { Route as ScreenerRouteImport } from './routes/screener'
 import { Route as SectorsRouteImport } from './routes/sectors'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as StatusRouteImport } from './routes/status'
+import { Route as SupportRouteImport } from './routes/support'
 import { Route as TakedownRouteImport } from './routes/takedown'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as WatchlistRouteImport } from './routes/watchlist'
@@ -91,6 +96,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
@@ -141,6 +151,11 @@ const CookiesRoute = CookiesRouteImport.update({
   path: '/cookies',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DevelopersRoute = DevelopersRouteImport.update({
+  id: '/developers',
+  path: '/developers',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DisclaimerRoute = DisclaimerRouteImport.update({
   id: '/disclaimer',
   path: '/disclaimer',
@@ -170,6 +185,16 @@ const GraphRoute = GraphRouteImport.update({
 const MoversRoute = MoversRouteImport.update({
   id: '/movers',
   path: '/movers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnersRoute = PartnersRouteImport.update({
+  id: '/partners',
+  path: '/partners',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -210,6 +235,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const StatusRoute = StatusRouteImport.update({
   id: '/status',
   path: '/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportRoute = SupportRouteImport.update({
+  id: '/support',
+  path: '/support',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TakedownRoute = TakedownRouteImport.update({
@@ -474,6 +504,7 @@ const ApiPublicV1ReposOwnerNameRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/authors': typeof AuthorsRoute
   '/badge': typeof BadgeRoute
@@ -484,12 +515,15 @@ export interface FileRoutesByFullPath {
   '/compare': typeof CompareRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
+  '/developers': typeof DevelopersRoute
   '/disclaimer': typeof DisclaimerRoute
   '/docs': typeof DocsRoute
   '/followers': typeof FollowersRoute
   '/github-repository-analytics': typeof GithubRepositoryAnalyticsRoute
   '/graph': typeof GraphRoute
   '/movers': typeof MoversRoute
+  '/partners': typeof PartnersRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/roadmap': typeof RoadmapRoute
@@ -498,6 +532,7 @@ export interface FileRoutesByFullPath {
   '/sectors': typeof SectorsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/status': typeof StatusRoute
+  '/support': typeof SupportRoute
   '/takedown': typeof TakedownRoute
   '/terms': typeof TermsRoute
   '/watchlist': typeof WatchlistRoute
@@ -552,6 +587,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/authors': typeof AuthorsRoute
   '/badge': typeof BadgeRoute
@@ -562,12 +598,15 @@ export interface FileRoutesByTo {
   '/compare': typeof CompareRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
+  '/developers': typeof DevelopersRoute
   '/disclaimer': typeof DisclaimerRoute
   '/docs': typeof DocsRoute
   '/followers': typeof FollowersRoute
   '/github-repository-analytics': typeof GithubRepositoryAnalyticsRoute
   '/graph': typeof GraphRoute
   '/movers': typeof MoversRoute
+  '/partners': typeof PartnersRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/roadmap': typeof RoadmapRoute
@@ -576,6 +615,7 @@ export interface FileRoutesByTo {
   '/sectors': typeof SectorsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/status': typeof StatusRoute
+  '/support': typeof SupportRoute
   '/takedown': typeof TakedownRoute
   '/terms': typeof TermsRoute
   '/watchlist': typeof WatchlistRoute
@@ -631,6 +671,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/authors': typeof AuthorsRoute
   '/badge': typeof BadgeRoute
@@ -641,12 +682,15 @@ export interface FileRoutesById {
   '/compare': typeof CompareRoute
   '/contact': typeof ContactRoute
   '/cookies': typeof CookiesRoute
+  '/developers': typeof DevelopersRoute
   '/disclaimer': typeof DisclaimerRoute
   '/docs': typeof DocsRoute
   '/followers': typeof FollowersRoute
   '/github-repository-analytics': typeof GithubRepositoryAnalyticsRoute
   '/graph': typeof GraphRoute
   '/movers': typeof MoversRoute
+  '/partners': typeof PartnersRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
   '/roadmap': typeof RoadmapRoute
@@ -655,6 +699,7 @@ export interface FileRoutesById {
   '/sectors': typeof SectorsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/status': typeof StatusRoute
+  '/support': typeof SupportRoute
   '/takedown': typeof TakedownRoute
   '/terms': typeof TermsRoute
   '/watchlist': typeof WatchlistRoute
@@ -711,6 +756,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
     | '/auth'
     | '/authors'
     | '/badge'
@@ -721,12 +767,15 @@ export interface FileRouteTypes {
     | '/compare'
     | '/contact'
     | '/cookies'
+    | '/developers'
     | '/disclaimer'
     | '/docs'
     | '/followers'
     | '/github-repository-analytics'
     | '/graph'
     | '/movers'
+    | '/partners'
+    | '/pricing'
     | '/privacy'
     | '/profile'
     | '/roadmap'
@@ -735,6 +784,7 @@ export interface FileRouteTypes {
     | '/sectors'
     | '/sitemap.xml'
     | '/status'
+    | '/support'
     | '/takedown'
     | '/terms'
     | '/watchlist'
@@ -789,6 +839,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
     | '/auth'
     | '/authors'
     | '/badge'
@@ -799,12 +850,15 @@ export interface FileRouteTypes {
     | '/compare'
     | '/contact'
     | '/cookies'
+    | '/developers'
     | '/disclaimer'
     | '/docs'
     | '/followers'
     | '/github-repository-analytics'
     | '/graph'
     | '/movers'
+    | '/partners'
+    | '/pricing'
     | '/privacy'
     | '/profile'
     | '/roadmap'
@@ -813,6 +867,7 @@ export interface FileRouteTypes {
     | '/sectors'
     | '/sitemap.xml'
     | '/status'
+    | '/support'
     | '/takedown'
     | '/terms'
     | '/watchlist'
@@ -867,6 +922,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/about'
     | '/auth'
     | '/authors'
     | '/badge'
@@ -877,12 +933,15 @@ export interface FileRouteTypes {
     | '/compare'
     | '/contact'
     | '/cookies'
+    | '/developers'
     | '/disclaimer'
     | '/docs'
     | '/followers'
     | '/github-repository-analytics'
     | '/graph'
     | '/movers'
+    | '/partners'
+    | '/pricing'
     | '/privacy'
     | '/profile'
     | '/roadmap'
@@ -891,6 +950,7 @@ export interface FileRouteTypes {
     | '/sectors'
     | '/sitemap.xml'
     | '/status'
+    | '/support'
     | '/takedown'
     | '/terms'
     | '/watchlist'
@@ -946,6 +1006,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
   AuthRoute: typeof AuthRoute
   AuthorsRoute: typeof AuthorsRoute
   BadgeRoute: typeof BadgeRoute
@@ -956,12 +1017,15 @@ export interface RootRouteChildren {
   CompareRoute: typeof CompareRoute
   ContactRoute: typeof ContactRoute
   CookiesRoute: typeof CookiesRoute
+  DevelopersRoute: typeof DevelopersRoute
   DisclaimerRoute: typeof DisclaimerRoute
   DocsRoute: typeof DocsRoute
   FollowersRoute: typeof FollowersRoute
   GithubRepositoryAnalyticsRoute: typeof GithubRepositoryAnalyticsRoute
   GraphRoute: typeof GraphRoute
   MoversRoute: typeof MoversRoute
+  PartnersRoute: typeof PartnersRoute
+  PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   ProfileRoute: typeof ProfileRoute
   RoadmapRoute: typeof RoadmapRoute
@@ -970,6 +1034,7 @@ export interface RootRouteChildren {
   SectorsRoute: typeof SectorsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   StatusRoute: typeof StatusRoute
+  SupportRoute: typeof SupportRoute
   TakedownRoute: typeof TakedownRoute
   TermsRoute: typeof TermsRoute
   WatchlistRoute: typeof WatchlistRoute
@@ -1030,6 +1095,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -1102,6 +1174,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CookiesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/developers': {
+      id: '/developers'
+      path: '/developers'
+      fullPath: '/developers'
+      preLoaderRoute: typeof DevelopersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/disclaimer': {
       id: '/disclaimer'
       path: '/disclaimer'
@@ -1142,6 +1221,20 @@ declare module '@tanstack/react-router' {
       path: '/movers'
       fullPath: '/movers'
       preLoaderRoute: typeof MoversRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/partners': {
+      id: '/partners'
+      path: '/partners'
+      fullPath: '/partners'
+      preLoaderRoute: typeof PartnersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -1198,6 +1291,13 @@ declare module '@tanstack/react-router' {
       path: '/status'
       fullPath: '/status'
       preLoaderRoute: typeof StatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support': {
+      id: '/support'
+      path: '/support'
+      fullPath: '/support'
+      preLoaderRoute: typeof SupportRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/takedown': {
@@ -1562,6 +1662,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
   AuthRoute: AuthRoute,
   AuthorsRoute: AuthorsRoute,
   BadgeRoute: BadgeRoute,
@@ -1572,12 +1673,15 @@ const rootRouteChildren: RootRouteChildren = {
   CompareRoute: CompareRoute,
   ContactRoute: ContactRoute,
   CookiesRoute: CookiesRoute,
+  DevelopersRoute: DevelopersRoute,
   DisclaimerRoute: DisclaimerRoute,
   DocsRoute: DocsRoute,
   FollowersRoute: FollowersRoute,
   GithubRepositoryAnalyticsRoute: GithubRepositoryAnalyticsRoute,
   GraphRoute: GraphRoute,
   MoversRoute: MoversRoute,
+  PartnersRoute: PartnersRoute,
+  PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   ProfileRoute: ProfileRoute,
   RoadmapRoute: RoadmapRoute,
@@ -1586,6 +1690,7 @@ const rootRouteChildren: RootRouteChildren = {
   SectorsRoute: SectorsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   StatusRoute: StatusRoute,
+  SupportRoute: SupportRoute,
   TakedownRoute: TakedownRoute,
   TermsRoute: TermsRoute,
   WatchlistRoute: WatchlistRoute,

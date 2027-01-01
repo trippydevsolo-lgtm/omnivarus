@@ -6,6 +6,15 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-01",
+    title: msg(
+      "About, Public API, Support, Pricing and Partners pages, and every page in the menus",
+    ),
+    body: msg(
+      "Five new pages. About says what Omnivarus is, who runs it and the rules it keeps. Public API lists every free endpoint with an example request, the fields to read carefully, caching, the CSV download, RSS feeds and badges. Support and FAQ gathers the common questions in one searchable page, with Status, Contact, Corrections and Security at the bottom. Pricing says it plainly: everything is free, nothing is for sale today, and what money can never buy. Partners covers sponsors, data partners and investors, under the same rule. The menus and footer now also link Early evidence, Rising, Builder moves, Method changes and Ideas. Display only: no database, score, label or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-01",
     title: msg("Watchlist, Status, Badge and Scanner on the card design"),
     body: msg(
       "The last pages on the old design move to cards. Your watchlist shows each repo as the Screener's card, with saved repos Omnivarus doesn't track yet on their own card, and builders you follow as cards with their picture. Status puts the headline, each part, uptime and answer times on cards. The Scanner's latest reports are cards with the grade in the tab and the score out of 100, and a scan report's evidence steps, crypto libraries and other risks are cards. The report's readings, evidence steps and migration guide are now translated. Display only: no database, score, label or scan changes.",

@@ -51,6 +51,11 @@ export const SITEMAP_PAGES = [
   "/disclaimer",
   "/takedown",
   "/contact",
+  "/about",
+  "/developers",
+  "/support",
+  "/pricing",
+  "/partners",
 ] as const;
 
 /** How many /sitemaps/repos/<n>.xml files the index should list. */
