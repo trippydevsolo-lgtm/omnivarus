@@ -555,17 +555,20 @@ function Index() {
         </CenterHead>
         <ol className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {OFFERS.map((o, i) => (
-            <li key={o.title} className="panel fx-spot flex flex-col p-5">
-              <OfferVisual kind={o.to} leader={leader} record={record} />
-              <p className="num mt-5 text-sm text-signal">{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="display-sm mt-2">{tr(o.title)}</h3>
-              <p className="mt-2 flex-1 text-sm text-muted-foreground">{tr(o.text)}</p>
-              <Link
-                to={o.to}
-                className="label-mono mt-3 inline-flex min-h-11 items-center gap-2 text-signal hover:text-foreground"
-              >
-                {tr(o.cta)} <ArrowUpRight className="size-3.5" aria-hidden="true" />
-              </Link>
+            <li key={o.title} className="card fx-spot">
+              <span className="card-tab num" data-tone={i === 0 ? "signal" : undefined}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div className="flex flex-1 flex-col px-5 pt-4 pb-5">
+                <OfferVisual kind={o.to} leader={leader} record={record} />
+                <h3 className="display-sm mt-5">{tr(o.title)}</h3>
+                <p className="mt-2 flex-1 text-sm text-muted-foreground">{tr(o.text)}</p>
+              </div>
+              <span className="card-foot justify-end px-5 py-3">
+                <Link to={o.to} className="btn-cut min-h-11">
+                  {tr(o.cta)} <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </Link>
+              </span>
             </li>
           ))}
         </ol>
@@ -612,7 +615,7 @@ function Index() {
             {/* The four signal labels, counted live across every tracked repo */}
             <ol
               aria-label={tr("Signal labels across every tracked repo")}
-              className="panel grid grid-cols-2 lg:grid-cols-4"
+              className="card grid grid-cols-2 lg:grid-cols-4"
             >
               {SIGNALS.map(([label, rule]) => (
                 <li
@@ -659,7 +662,7 @@ function Index() {
           </CenterHead>
           <div className="flex flex-col gap-16 sm:gap-20">
             <div className="min-w-0">
-              <ol className="panel grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+              <ol className="card grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                 {PARTS.map((p, i) => (
                   <li key={p.key} className="fx-spot p-4 shadow-[-1px_-1px_0_0_var(--border)]">
                     <p className="flex items-baseline justify-between gap-3">
@@ -701,7 +704,7 @@ function Index() {
                   "Among the repos on the radar now, ranked by Early Signal score. Warming-up scores sit after ready ones.",
                 )}
               </p>
-              <div className="panel mt-6">
+              <div className="card mt-6">
                 {earlyTop.length === 0 ? (
                   <StateBox kind="warming" className="border-0">
                     {tr("First sweep in progress — contacts appear within a minute.")}
@@ -821,9 +824,9 @@ function Index() {
               "Quantum computers will break RSA and elliptic-curve cryptography. Point the scanner at any public repository and see where it is exposed and what to swap in.",
             )}
           </CenterHead>
-          <ol className="well-grid mt-10 grid grid-cols-1 gap-px sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="card mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
             {SCAN_CHECKS.map(([title, text], i) => (
-              <li key={title} className="fx-spot bg-background p-6">
+              <li key={title} className="fx-spot p-6 shadow-[-1px_-1px_0_0_var(--border)]">
                 <p className="font-display text-4xl font-black text-outline">
                   {String(i + 1).padStart(2, "0")}
                 </p>
@@ -878,7 +881,7 @@ function Index() {
               <h2 className={`${H2_SPLIT} text-center text-balance`}>
                 {tr("Formulas, in the open")}
               </h2>
-              <div className="panel mt-6 divide-y divide-border">
+              <div className="card mt-6 divide-y divide-border">
                 {[
                   {
                     name: "Momentum",
@@ -953,7 +956,7 @@ function Index() {
 
       {/* CTA */}
       <section data-reveal="rise" className={WRAP}>
-        <div className="panel panel-hit mb-14 flex flex-col items-center p-8 text-center sm:mb-24 sm:p-14">
+        <div className="card card-feature mb-14 items-center justify-center p-8 text-center sm:mb-24 sm:p-14">
           <h2 className="display-xl max-w-5xl text-balance uppercase">
             {tr("Catch it while it's a blip.")}{" "}
             <span className="text-muted-foreground">

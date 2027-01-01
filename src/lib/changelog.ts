@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-01",
+    title: msg("Home page: every box is a card"),
+    body: msg(
+      "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-01",
     title: msg("Dossier: the repo header is a card"),
     body: msg(
       "The top of every dossier, with the repo name, description, tags and actions, is now a wide card in the new design, with the last reading and the actions in its footer bar. The second Compare button is gone: Add to compare does the same job, and the compare tray opens the comparison. The GitHub link is now an outline button, and a long repo name breaks after the slash on phones instead of mid-word. Display only: no database, score, label, flag or Call changes.",

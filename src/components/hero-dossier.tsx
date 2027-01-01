@@ -58,11 +58,7 @@ export function HeroDossier({
   return (
     <article
       aria-labelledby={nameId}
-      className={
-        variant === "window"
-          ? "relative min-w-0"
-          : `hero-dossier panel min-w-0 ${hot ? "shadow-[inset_2px_0_0_var(--hot)]" : "shadow-[inset_2px_0_0_var(--signal)]"}`
-      }
+      className={variant === "window" ? "relative min-w-0" : "hero-dossier card card-wide min-w-0"}
     >
       <header className="flex items-center justify-between gap-3 border-b border-border px-5 py-3">
         <span className={`label-mono flex items-center gap-2 ${accent}`}>

@@ -31,45 +31,50 @@ export function OpenSource() {
           href={REPO_URL}
           target="_blank"
           rel="noreferrer"
-          className="panel row-tap fx-spot group block p-6 sm:p-8"
+          className="card card-wide row-tap fx-spot group"
         >
-          <div className="flex items-center gap-3">
-            <Github className="size-7 text-signal" aria-hidden="true" />
-            <p className="min-w-0 truncate font-mono text-sm">
-              {REPO_OWNER}/<span className="font-bold text-foreground">{REPO_NAME}</span>
+          <div className="p-6 pb-5 sm:p-8 sm:pb-6">
+            <div className="flex items-center gap-3">
+              <Github className="size-7 text-signal" aria-hidden="true" />
+              <p className="min-w-0 truncate font-mono text-sm">
+                {REPO_OWNER}/<span className="font-bold text-foreground">{REPO_NAME}</span>
+              </p>
+            </div>
+            <p className="mt-4 text-muted-foreground">
+              {tr(
+                "Every rule, score and threshold you see on Omnivarus is in this repository, with its tests. AGPL-3.0, so anyone can read it, run it and check our work.",
+              )}
             </p>
+            <dl className="card-stats mt-6">
+              {(
+                [
+                  ["Stars", <Star key="s" className="size-3.5" />, stats.data?.stars],
+                  ["Forks", <GitFork key="f" className="size-3.5" />, stats.data?.forks],
+                  ["Open issues", null, stats.data?.issues],
+                ] as const
+              ).map(([label, icon, value]) => (
+                <div key={label} className="py-1">
+                  <dt className="label-mono flex items-center gap-1.5 text-muted-foreground">
+                    {icon}
+                    {label}
+                  </dt>
+                  <dd className="num-display mt-1 text-2xl font-bold">
+                    {value === undefined ? "–" : <Count n={value} />}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            {q.data?.statsFrom === "reading" ? (
+              <p className="mt-2 text-xs text-muted-foreground">
+                {tr("GitHub didn't answer, so these are from our last hourly reading.")}
+              </p>
+            ) : null}
           </div>
-          <p className="mt-4 text-muted-foreground">
-            {tr(
-              "Every rule, score and threshold you see on Omnivarus is in this repository, with its tests. AGPL-3.0, so anyone can read it, run it and check our work.",
-            )}
-          </p>
-          <dl className="well-grid mt-6 grid grid-cols-3 gap-px">
-            {(
-              [
-                ["Stars", <Star key="s" className="size-3.5" />, stats.data?.stars],
-                ["Forks", <GitFork key="f" className="size-3.5" />, stats.data?.forks],
-                ["Open issues", null, stats.data?.issues],
-              ] as const
-            ).map(([label, icon, value]) => (
-              <div key={label} className="bg-background px-3 py-2">
-                <dt className="label-mono flex items-center gap-1.5 text-muted-foreground">
-                  {icon}
-                  {label}
-                </dt>
-                <dd className="num-display mt-1 text-2xl font-bold">
-                  {value === undefined ? "–" : <Count n={value} />}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          {q.data?.statsFrom === "reading" ? (
-            <p className="mt-2 text-xs text-muted-foreground">
-              {tr("GitHub didn't answer, so these are from our last hourly reading.")}
-            </p>
-          ) : null}
-          <span className="label-mono mt-6 inline-flex items-center gap-2 text-signal">
-            {tr("Star or fork on GitHub")} <ArrowUpRight className="size-3.5" />
+          <span className="card-foot justify-end px-6 py-3 sm:px-8">
+            <span className="btn-cut">
+              {tr("Star or fork on GitHub")}{" "}
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </span>
           </span>
         </a>
 
@@ -89,7 +94,7 @@ export function OpenSource() {
                     href={p.url}
                     target="_blank"
                     rel="noreferrer"
-                    title={`${p.login} · ${p.commits} commit${p.commits === 1 ? "" : "s"}`}
+                    title={`${p.login} · ${tr(p.commits === 1 ? "{n} commit" : "{n} commits", { n: p.commits })}`}
                     className="panel row-tap block"
                   >
                     <img
@@ -146,7 +151,7 @@ export function OpenSource() {
               <p className="mt-1.5 text-sm text-muted-foreground">{tr(w.text)}</p>
             </>
           );
-          const cls = "panel row-tap fx-spot block h-full p-6";
+          const cls = "card row-tap fx-spot h-full p-6";
           return (
             <li key={w.title} style={stagger(i)}>
               {w.href === "/roadmap" ? (

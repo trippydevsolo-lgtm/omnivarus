@@ -45,11 +45,11 @@ export function SafeChecklist({
           {repo.owner}/{repo.name}
         </Link>
       </p>
-      <ul className="well mt-3 divide-y divide-border">
+      <ul className="card mt-3 divide-y divide-border">
         {checks.map((c) => (
           <li
             key={c.id}
-            className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-0.5 bg-background px-3 py-2 text-sm"
+            className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-0.5 px-3 py-2 text-sm"
           >
             <span>{tr(c.label)}</span>
             <span className="label-mono text-foreground">{tr(safeStateLabel(c.state))}</span>
