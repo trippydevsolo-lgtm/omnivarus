@@ -2887,7 +2887,7 @@
   "Risk and setup": "المخاطر والإنشاءات",
   "Licence": "الترخيص",
   "Not scanned": "لم يتم مسحها",
-  "Setup": "الإنشاء",
+  "Setup": "الإعداد",
   "Star growth, overlaid": "نمو النجوم، متراكب",
   "Percentage change since the start of the window, so big and small repos share one scale.": "النسبة المئوية للتغير منذ بداية الفترة، لتشترك المستودعات الكبيرة والصغيرة في مقياس واحد.",
   "Warming up — the chart appears once these repos have a full day of readings.": "قيد الإحماء — يظهر الرسم البياني بمجرد حصول هذه المستودعات على قراءات يوم كامل.",
@@ -4562,5 +4562,9 @@
   "Weekly movers is now a grid of cards: the rank in the tab, a Called #n tab when the repo has a Call, the full name wrapping at the slash instead of being cut off, Watch and Add to compare on every card, then stars gained, % growth and the stars a week ago and now side by side, with the trend line and Open in the footer. The figure the list is sorted by has a green label, and the selected sort and sector now use the underline like the rest of the site. Display only: no database, score, label, flag or Call changes.": "أصبحت صفحة الأكثر صعودًا هذا الأسبوع شبكة من البطاقات: الترتيب في اللسان، ولسان Called #n عندما يكون للمستودع Call، والاسم الكامل ينكسر عند الشرطة المائلة بدل أن يُقطع، وزرا المتابعة والإضافة إلى المقارنة في كل بطاقة، ثم النجوم المكتسبة ونسبة النمو والنجوم قبل أسبوع والآن جنبًا إلى جنب، مع خط الاتجاه وزر الفتح في الشريط السفلي. الرقم الذي تُرتَّب به القائمة تسميته خضراء، ويظهر الترتيب والقطاع المختاران الآن بخط سفلي مثل بقية الموقع. عرض فقط: لا تغييرات على قاعدة البيانات أو الدرجات أو التصنيفات أو العلامات أو Calls.",
   "Week ago": "قبل أسبوع",
   "Stars gained": "النجوم المكتسبة",
-  "% growth": "نسبة النمو"
+  "% growth": "نسبة النمو",
+  "Compare on the card design": "المقارنة بتصميم البطاقات",
+  "Compare moves to the card design. Each chosen repository is a card with its chart line in the tab, the full name wrapping at the slash instead of being cut off, and Move left and Remove in the footer, now 44px on touch screens. Each verdict is a card with its title in the tab, green when it has a leader. The star growth chart, the phone metric cards and the tablet and desktop table sit on the same matte surface, and a winning value is marked by green bold text without a tinted cell. The verdict titles Speed, Stability, Safety and Setup are now translated. Display only: no database, score, label, flag or Call changes.": "تنتقل صفحة المقارنة إلى تصميم البطاقات. كل مستودع مختار بطاقة يظهر خط رسمه البياني في اللسان، ويلتف اسمه الكامل عند الشرطة المائلة بدل أن يُقطع، ويظهر زرا التحريك لليسار والإزالة في التذييل، بحجم 44 بكسل على شاشات اللمس. كل حكم بطاقة يظهر عنوانه في اللسان، باللون الأخضر حين يوجد متصدر. يقع رسم نمو النجوم وبطاقات المقاييس على الهاتف والجدول على الجهاز اللوحي والحاسوب على السطح المطفأ نفسه، وتُميَّز القيمة الفائزة بنص أخضر عريض دون تلوين الخلية. أصبحت عناوين الأحكام السرعة والاستقرار والسلامة والإعداد مترجمة الآن. عرض فقط: لا تغييرات على قاعدة البيانات أو الدرجات أو التصنيفات أو العلامات أو Calls.",
+  "Speed": "السرعة",
+  "Stability": "الاستقرار"
 }

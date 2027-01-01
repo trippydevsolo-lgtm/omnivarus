@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-01",
+    title: msg("Compare on the card design"),
+    body: msg(
+      "Compare moves to the card design. Each chosen repository is a card with its chart line in the tab, the full name wrapping at the slash instead of being cut off, and Move left and Remove in the footer, now 44px on touch screens. Each verdict is a card with its title in the tab, green when it has a leader. The star growth chart, the phone metric cards and the tablet and desktop table sit on the same matte surface, and a winning value is marked by green bold text without a tinted cell. The verdict titles Speed, Stability, Safety and Setup are now translated. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-01",
     title: msg("Weekly movers on the card design"),
     body: msg(
       "Weekly movers is now a grid of cards: the rank in the tab, a Called #n tab when the repo has a Call, the full name wrapping at the slash instead of being cut off, Watch and Add to compare on every card, then stars gained, % growth and the stars a week ago and now side by side, with the trend line and Open in the footer. The figure the list is sorted by has a green label, and the selected sort and sector now use the underline like the rest of the site. Display only: no database, score, label, flag or Call changes.",

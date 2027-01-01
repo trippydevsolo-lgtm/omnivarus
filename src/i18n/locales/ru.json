@@ -2887,7 +2887,7 @@
   "Risk and setup": "Риск и установка",
   "Licence": "Лицензия",
   "Not scanned": "Не сканируется",
-  "Setup": "настройка",
+  "Setup": "Настройка",
   "Star growth, overlaid": "Рост звёзд, наложение",
   "Percentage change since the start of the window, so big and small repos share one scale.": "Изменение в процентах с начала периода: крупные и малые проекты на одной шкале.",
   "Warming up — the chart appears once these repos have a full day of readings.": "Разогрев — график появится, когда у репозиториев будут замеры за полные сутки.",
@@ -4562,5 +4562,9 @@
   "Weekly movers is now a grid of cards: the rank in the tab, a Called #n tab when the repo has a Call, the full name wrapping at the slash instead of being cut off, Watch and Add to compare on every card, then stars gained, % growth and the stars a week ago and now side by side, with the trend line and Open in the footer. The figure the list is sorted by has a green label, and the selected sort and sector now use the underline like the rest of the site. Display only: no database, score, label, flag or Call changes.": "«Лидеры недели» теперь сетка карточек: место во вкладке, вкладка Called #n, если у репозитория есть Call, полное имя с переносом по косой черте вместо обрезки, «Следить» и «Добавить в сравнение» на каждой карточке, затем набранные звёзды, % роста и звёзды неделю назад и сейчас рядом, а внизу линия тренда и «Открыть». Число, по которому отсортирован список, подписано зелёным, а выбранная сортировка и сектор теперь подчёркиваются, как на остальном сайте. Только отображение: без изменений в базе данных, оценках, метках, флагах и Calls.",
   "Week ago": "Неделю назад",
   "Stars gained": "Набрано звёзд",
-  "% growth": "% роста"
+  "% growth": "% роста",
+  "Compare on the card design": "Сравнение в дизайне карточек",
+  "Compare moves to the card design. Each chosen repository is a card with its chart line in the tab, the full name wrapping at the slash instead of being cut off, and Move left and Remove in the footer, now 44px on touch screens. Each verdict is a card with its title in the tab, green when it has a leader. The star growth chart, the phone metric cards and the tablet and desktop table sit on the same matte surface, and a winning value is marked by green bold text without a tinted cell. The verdict titles Speed, Stability, Safety and Setup are now translated. Display only: no database, score, label, flag or Call changes.": "Сравнение переходит на дизайн карточек. Каждый выбранный репозиторий — карточка с линией графика на вкладке; полное имя переносится после косой черты, а не обрезается; кнопки «Сдвинуть влево» и «Убрать» внизу карточки, теперь 44 px на сенсорных экранах. Каждый вердикт — карточка с заголовком на вкладке, зелёной, когда есть лидер. График роста звёзд, карточки показателей на телефоне и таблица на планшете и компьютере лежат на той же матовой поверхности, а лучшее значение отмечено зелёным жирным текстом без закрашенной ячейки. Заголовки вердиктов «Скорость», «Стабильность», «Безопасность» и «Настройка» теперь переведены. Только отображение: без изменений в базе данных, оценках, метках, флагах и Calls.",
+  "Speed": "Скорость",
+  "Stability": "Стабильность"
 }
