@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-01",
+    title: msg("Home page: one heading per section"),
+    body: msg(
+      "Each home page section now opens with its heading alone. The small number and label above every heading, which often repeated the same name twice, are gone. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-01",
     title: msg("Home page: centered titles"),
     body: msg(
       "The home page's top section and section titles are now centered. The headline, search and jump links sit in the middle, the product window runs full width underneath, and each title's quieter second half starts on its own line. Paragraphs, cards, lists and FAQ answers stay left-aligned so they are easy to read. Display only: no database, score, label, flag or Call changes.",

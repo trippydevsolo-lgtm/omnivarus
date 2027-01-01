@@ -1,8 +1,14 @@
 import { RouteError } from "@/components/route-states";
 import { parseRepoRef } from "@/lib/repo-ref";
-import { ChapterHead, ChapterRail, CountUp } from "@/components/landing-fx";
+import { ChapterRail, CountUp } from "@/components/landing-fx";
 import { useLandingFx } from "@/hooks/use-landing-fx";
-import { chapter, rankByEarlySignal, stagger } from "@/lib/landing-fx";
+import {
+  chapter,
+  chapterNumber,
+  rankByEarlySignal,
+  stagger,
+  type ChapterId,
+} from "@/lib/landing-fx";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Check, Search, ShieldCheck } from "lucide-react";
@@ -250,15 +256,13 @@ function Title2({
   );
 }
 
-/** Centered section heading (1 Jan 2027): label, two-tone title and a short lead, in the middle
+/** Centered section heading (1 Jan 2027): two-tone title, no label above it (the heading names the section) and a short lead, in the middle
  * of the page like the hero. Cards, lists and long text below it stay start-aligned. */
 function CenterHead({
-  label,
   title,
   children,
   className = "",
 }: {
-  label: ReactNode;
   title: ReactNode;
   children?: ReactNode;
   className?: string;
@@ -267,7 +271,6 @@ function CenterHead({
     <div
       className={`mx-auto flex max-w-5xl flex-col items-center text-center text-balance ${className}`}
     >
-      <SectionLabel>{label}</SectionLabel>
       {title}
       {children ? <p className="mt-4 max-w-2xl text-muted-foreground">{children}</p> : null}
     </div>
@@ -537,9 +540,7 @@ function Index() {
 
       {/* What Omnivarus is, in plain words */}
       <section {...chapter("what")} className={`scroll-mt-(--header-h) ${WRAP} ${PAD}`}>
-        <ChapterHead id="what" />
         <CenterHead
-          label={tr("What is Omnivarus")}
           title={
             <Title2
               text={tr("A radar for open-source code")}
@@ -586,10 +587,8 @@ function Index() {
         <div
           className={`relative ${WRAP} grid grid-cols-1 gap-10 ${PAD} lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-center`}
         >
-          <ChapterHead id="radar" />
           <CenterHead
             className="col-span-full"
-            label={tr("Live radar")}
             title={
               <Title2
                 text={tr("Every blip, on one scope")}
@@ -650,10 +649,8 @@ function Index() {
       >
         <div className="fx-bg fx-rings" aria-hidden="true" />
         <div className={`relative ${WRAP} ${PAD}`}>
-          <ChapterHead id="early" />
           <CenterHead
             className="mb-10"
-            label={tr("Early Signal")}
             title={
               <Title2 text={tr("Flagged before it trended")} muted={tr("Graded in public.")} />
             }
@@ -729,9 +726,7 @@ function Index() {
       {/* Sectors */}
       <section {...chapter("sectors")} className="scroll-mt-(--header-h)">
         <div className={`${WRAP} ${PAD}`}>
-          <ChapterHead id="sectors" />
           <CenterHead
-            label={tr("Sector heat · {SECTOR_COUNT} sectors", { SECTOR_COUNT })}
             title={
               <Title2
                 text={tr("Where it's moving")}
@@ -763,10 +758,8 @@ function Index() {
         {...chapter("dossier", "unfold")}
         className={`scroll-mt-(--header-h) ${WRAP} ${PAD}`}
       >
-        <ChapterHead id="dossier" />
         <CenterHead
           className="mb-10"
-          label={tr("Every repo gets a dossier")}
           title={
             <Title2 text={tr("Past the star count")} muted={tr("And what should move with it.")} />
           }
@@ -816,9 +809,7 @@ function Index() {
         <div className="fx-bg fx-lattice" aria-hidden="true" />
         <span className="fx-scanline" aria-hidden="true" />
         <div className={`fx-scan-body relative ${WRAP} ${PAD}`}>
-          <ChapterHead id="qday" />
           <CenterHead
-            label={tr("Post-quantum scanner · free")}
             title={
               <h2 className={H2}>
                 {tr("Will your stack survive")} <span className="text-hot">{tr("Q-day?")}</span>
@@ -858,10 +849,8 @@ function Index() {
       >
         <div className="fx-bg fx-nodes" aria-hidden="true" />
         <div className={`relative ${WRAP} ${PAD}`}>
-          <ChapterHead id="open" />
           <CenterHead
             className="mb-10"
-            label={tr("Open source · AGPL-3.0")}
             title={
               <h2 className={H2}>
                 {tr("Built in the open.")}{" "}
@@ -883,9 +872,7 @@ function Index() {
       <section {...chapter("method")} className="relative scroll-mt-(--header-h) overflow-hidden">
         <div className="fx-bg fx-blueprint" aria-hidden="true" />
         <div className={`relative ${WRAP} grid grid-cols-1 gap-12 ${PAD} md:grid-cols-2`}>
-          <ChapterHead id="method" />
           <div className="min-w-0">
-            <SectionLabel>{tr("Transparent methodology")}</SectionLabel>
             <h2 className={H2_SPLIT}>{tr("Formulas, in the open")}</h2>
             <div className="panel mt-6 divide-y divide-border">
               {[
@@ -939,7 +926,6 @@ function Index() {
             </Link>
           </div>
           <div className="min-w-0">
-            <SectionLabel>{tr("Developer FAQ")}</SectionLabel>
             <h2 className={H2_SPLIT}>{tr("Honest answers")}</h2>
             <Accordion type="single" collapsible className="mt-4">
               {FAQ.map(([q, a]) => (

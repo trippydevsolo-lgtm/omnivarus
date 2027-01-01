@@ -5,7 +5,6 @@ import { useEffect, useRef, useState } from "react";
 
 import {
   chapterAnchor,
-  chapterLabel,
   chapterNumber,
   CHAPTERS,
   countAt,
@@ -17,19 +16,6 @@ import { useT } from "@/i18n";
 const REDUCE = "(prefers-reduced-motion: reduce)";
 const reduced = () => typeof window !== "undefined" && window.matchMedia(REDUCE).matches;
 const canObserve = () => typeof window !== "undefined" && "IntersectionObserver" in window;
-
-/** "02 Early Signal": the chapter marker at the top of a section. No rule line: sections run on without dividers. */
-export function ChapterHead({ id }: { id: ChapterId }) {
-  return (
-    <div
-      className="col-span-full mb-6 flex items-center justify-center gap-3 sm:mb-8"
-      aria-hidden="true"
-    >
-      <span className="num text-sm text-signal">{chapterNumber(id)}</span>
-      <span className="label-mono text-muted-foreground">{chapterLabel(id)}</span>
-    </div>
-  );
-}
 
 /** A number that counts up from 0 the first time it scrolls into view. Screen readers get the final value. */
 export function CountUp({ value, duration = 900 }: { value: number; duration?: number }) {
