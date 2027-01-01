@@ -1,6 +1,6 @@
 import { RouteError } from "@/components/route-states";
 import { parseRepoRef } from "@/lib/repo-ref";
-import { ChapterRail, CountUp } from "@/components/landing-fx";
+import { ChapterRail, CountUp, RadarBackdrop } from "@/components/landing-fx";
 import { useLandingFx } from "@/hooks/use-landing-fx";
 import {
   chapter,
@@ -14,7 +14,6 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Check, Search, ShieldCheck } from "lucide-react";
 import { lazy, useState, type ReactNode } from "react";
 
-import heroImage from "@/assets/hero-monolith.webp";
 import { firstCallDay, rateText } from "@/lib/early";
 import { starPath } from "@/lib/hero-dossier";
 import type { RepoRow } from "@/lib/radar.queries";
@@ -67,7 +66,6 @@ const EARLY_COPY: Record<PartKey, string> = {
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(overviewQuery),
   head: () => ({
-    links: [{ rel: "preload", as: "image", href: heroImage, fetchPriority: "high" }],
     meta: [
       { title: "Omnivarus — the intelligence behind what's next" },
       {
@@ -384,7 +382,7 @@ function Index() {
   const num = useNum();
   const tr = useT();
   const { data } = useSuspenseQuery({ ...overviewQuery, initialData: Route.useLoaderData() });
-  const { overview, top, fresh, record } = data;
+  const { overview, top, record } = data;
   // Older saved home snapshots have no news field until the next refresh.
   const news = data.news ?? null;
   // Once the site-wide warm-up has passed, the date is history: say Calls are open instead.
@@ -422,18 +420,10 @@ function Index() {
       <ChapterRail />
       {/* Hero: news chip, the promise, one search box, and a product window of live views */}
       <section data-hero="" className="relative overflow-hidden">
-        <img
-          src={heroImage}
-          alt=""
-          width={1280}
-          height={720}
-          fetchPriority="high"
-          className="absolute inset-0 size-full object-cover object-right opacity-15"
-        />
-        <div className="absolute inset-0 bg-linear-to-b from-background/80 via-background/95 to-background" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-background to-transparent" />
+        {/* Drawn in code, one colour: no image to download, so the headline paints first. */}
+        <RadarBackdrop />
         <div
-          className={`relative ${WRAP} flex flex-col items-center gap-y-10 pb-12 pt-10 md:gap-y-14 md:pb-16 md:pt-14`}
+          className={`relative ${WRAP} flex flex-col items-center pb-10 pt-10 md:pb-14 md:pt-14 lg:pb-20 lg:pt-24`}
         >
           <div className="flex w-full min-w-0 max-w-6xl flex-col items-center text-center">
             {news ? (
@@ -511,12 +501,13 @@ function Index() {
               </Link>
             </p>
           </div>
-
-          <div className="w-full min-w-0 max-w-6xl text-start">
+        </div>
+        {/* On desktop the window sits in a full-width band whose top and bottom lines end the hero. */}
+        <div className="relative lg:border-y lg:border-border lg:bg-background/70 lg:py-14">
+          <div className="mx-auto w-full min-w-0 max-w-7xl px-4 pb-12 text-start sm:px-6 md:pb-16 lg:pb-0">
             <HeroWindow
               leader={leader}
               top={top}
-              fresh={fresh}
               record={record}
               callsNote={
                 warmupOver
@@ -540,7 +531,7 @@ function Index() {
       </section>
 
       {/* What Omnivarus is, in plain words */}
-      <section {...chapter("what")} className={`scroll-mt-(--header-h) ${WRAP} ${PAD}`}>
+      <section {...chapter("what", "deal")} className={`scroll-mt-(--header-h) ${WRAP} ${PAD}`}>
         <CenterHead
           title={
             <Title2
@@ -556,7 +547,7 @@ function Index() {
         </CenterHead>
         <ol className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {OFFERS.map((o, i) => (
-            <li key={o.title} className="card fx-spot">
+            <li key={o.title} className="card fx-spot fx-deal" style={stagger(i)}>
               <span className="card-tab num" data-tone={i === 0 ? "signal" : undefined}>
                 {String(i + 1).padStart(2, "0")}
               </span>
@@ -727,7 +718,7 @@ function Index() {
       </section>
 
       {/* Sectors */}
-      <section {...chapter("sectors")} className="scroll-mt-(--header-h)">
+      <section {...chapter("sectors", "heat")} className="scroll-mt-(--header-h)">
         <div className={`${WRAP} ${PAD}`}>
           <CenterHead
             title={
@@ -876,7 +867,10 @@ function Index() {
       </section>
 
       {/* Formulas + FAQ */}
-      <section {...chapter("method")} className="relative scroll-mt-(--header-h) overflow-hidden">
+      <section
+        {...chapter("method", "type")}
+        className="relative scroll-mt-(--header-h) overflow-hidden"
+      >
         <div className="fx-bg fx-blueprint" aria-hidden="true" />
         <div className={`relative ${WRAP} ${PAD}`}>
           <div className="mx-auto flex max-w-5xl flex-col gap-20">
@@ -917,10 +911,16 @@ function Index() {
                     ),
                     docs: "post-quantum",
                   },
-                ].map((row) => (
+                ].map((row, i) => (
                   <div key={row.name} className="p-4">
                     <p className="label-mono text-foreground">{row.name}</p>
-                    <code className="mt-1 block break-words font-mono text-sm">{row.formula}</code>
+                    <code
+                      dir="ltr"
+                      className="fx-type mt-1 block break-words text-start font-mono text-sm"
+                      style={stagger(i)}
+                    >
+                      {row.formula}
+                    </code>
                     <p className="mt-2 text-sm text-muted-foreground">{tr(row.note)}</p>
                     <DocsLink to={row.docs} className="mt-2">
                       {tr("Full formula in Docs")}
@@ -958,17 +958,20 @@ function Index() {
       </section>
 
       {/* CTA */}
-      <section data-reveal="rise" className={WRAP}>
-        <div className="card card-feature mb-14 items-center justify-center p-8 text-center sm:mb-24 sm:p-14">
-          <h2 className="display-xl max-w-5xl text-balance uppercase">
-            {tr("Catch it while it's a blip.")}{" "}
-            <span className="text-muted-foreground">
-              {tr("Measured signals, honest history, no hype.")}
-            </span>
-          </h2>
-          <Link to="/screener" className="btn-solid btn-lg mt-8 gap-2">
-            {tr("Explore the radar")} <ArrowUpRight className="size-4" aria-hidden="true" />
-          </Link>
+      <section data-reveal="rise" className="relative overflow-hidden">
+        <RadarBackdrop placement="end" />
+        <div className={`relative ${WRAP}`}>
+          <div className="card card-feature fx-cta-open mb-14 items-center justify-center p-8 text-center sm:mb-24 sm:p-14">
+            <h2 className="display-xl max-w-5xl text-balance uppercase">
+              {tr("Catch it while it's a blip.")}{" "}
+              <span className="text-muted-foreground">
+                {tr("Measured signals, honest history, no hype.")}
+              </span>
+            </h2>
+            <Link to="/screener" className="btn-solid btn-lg mt-8 gap-2">
+              {tr("Explore the radar")} <ArrowUpRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
     </>

@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-01",
+    title: msg("Home page: radar backdrop, a wider product window and a Builders tab"),
+    body: msg(
+      "The photo behind the home page's opening is replaced by radar rings drawn in code, in one colour, with a single sweep that turns once when the page opens; the same radar returns behind the closing call to action. With no image to download, the headline is the first thing to paint on phones. On desktop the product window now sits in a full-width band, with a line above and below it, and the opening has more room. The window's Launches tab is replaced by Builders: the six builders whose newest repo is outrunning their own history the most, read only when you open the tab. Three more sections get an entrance that plays once: the What it is cards are dealt in one by one, the sector tiles arrive in rank order, and each formula in Method is typed out. Every animation uses only transform, opacity or clip-path and is off when your device asks for reduced motion. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-01",
     title: msg("Calls: why each Call was made, and evidence history"),
     body: msg(
       "Every Call receipt now has a Why it was called section: the readings saved with the Call at the moment it was made, with the Hacker News post and the score parts, never today's figures. They are part of the Call's fingerprint in the daily record, so they cannot change unnoticed. Every outside-evidence check is now also kept in an add-only evidence history, one row per repo per day, shown on each dossier under Evidence history and copied in the weekly backup. History starts on 1 Jan 2027; earlier checks were not kept.",
