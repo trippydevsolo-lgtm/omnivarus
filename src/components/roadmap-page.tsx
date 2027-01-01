@@ -7,8 +7,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { sendLivePing } from "@/hooks/use-live";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { ChevronUp } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { ChevronDown, ChevronUp } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 
 import { Breadcrumbs, PageHeader, Panel, StateBox, Tile, TileGrid } from "@/components/kit";
@@ -36,7 +36,7 @@ import {
 import { useSessionUser } from "@/lib/session";
 import { timeAgo } from "@/lib/signals";
 import { cn } from "@/lib/utils";
-import { useT, useTimeAgo } from "@/i18n";
+import { useI18n, useT, useTimeAgo } from "@/i18n";
 
 const WRAP = "mx-auto max-w-[100rem] px-4 sm:px-6";
 const ANCHOR = "scroll-mt-[calc(var(--header-h)+1.5rem)]";
@@ -314,7 +314,7 @@ export function RoadmapPage({ tab }: { tab: RoadmapTab }) {
               parts={[]}
             />
           </p>
-          <PhaseTabs totals={totals} />
+          <RoadmapGraph totals={totals} />
         </section>
       ) : null}
 
@@ -424,113 +424,352 @@ export function RoadmapPage({ tab }: { tab: RoadmapTab }) {
 }
 
 /** The phase to open first: the earliest one with work not yet shipped. */
-const currentPhase = () =>
-  Math.max(
-    0,
-    PHASES.findIndex((p) => p.items.some((it) => (it.status ?? "planned") !== "shipped")),
-  );
+type Row = { item: RoadmapItem; phase: number };
 
-/** The five phases as tabs, one shown at a time. A link to a phase id (#phase-…) opens its tab. */
-function PhaseTabs({ totals }: { totals: Totals }) {
+/** Shipped items of a phase keep their written order, dated ones after undated ones, oldest first;
+ * then the open work, then the planned work. Dates only come from our own records. */
+function ordered(items: RoadmapItem[]): RoadmapItem[] {
+  const rank = (i: RoadmapItem) => (i.status === "shipped" ? 0 : i.status === "progress" ? 1 : 2);
+  return items
+    .map((item, n) => ({ item, n }))
+    .sort(
+      (a, b) =>
+        rank(a.item) - rank(b.item) ||
+        (a.item.date ?? "").localeCompare(b.item.date ?? "") ||
+        a.n - b.n,
+    )
+    .map((x) => x.item);
+}
+
+/** Shipped rows of the first phase shown before the rest fold away. */
+const SHOW_SHIPPED = 6;
+
+// English reads "19 Dec 2026" across the site, not the US order.
+const fmtDay = (day: string, tag: string) =>
+  new Date(`${day}T00:00:00Z`).toLocaleDateString(tag.startsWith("en") ? "en-GB" : tag, {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+
+/** The node on the rail: a filled square for shipped, a ring on its own branch lane for work in
+ * progress, a dashed square for planned. Decorative: the status is also written in words. */
+function Node({ status }: { status: ItemStatus }) {
+  if (status === "progress") {
+    return (
+      <>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 28"
+          className="absolute start-[11px] top-0 h-7 w-6 text-signal rtl:-scale-x-100"
+        >
+          <path d="M1 0 C1 14, 17 8, 17 22" fill="none" stroke="currentColor" strokeWidth="2" />
+        </svg>
+        <span
+          aria-hidden="true"
+          className="absolute start-[22px] top-[22px] size-3 border-2 border-signal bg-background"
+        />
+      </>
+    );
+  }
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "absolute start-[6px] size-3",
+        status === "shipped"
+          ? "top-[15px] bg-signal"
+          : "top-[22px] border-2 border-dashed border-muted-foreground bg-background",
+      )}
+    />
+  );
+}
+
+/** One stretch of the rail: solid green up to today, dashed after it. */
+function Rail({ live, last }: { live: boolean; last?: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "absolute start-[11px] top-0 w-0 border-s-2",
+        last ? "h-6" : "bottom-0",
+        live ? "border-signal" : "border-dashed border-border",
+      )}
+    />
+  );
+}
+
+/**
+ * The main roadmap as a commit graph: one rail from the first shipped item to the last planned one.
+ * Shipped items sit on the solid part as one-line commits you can open; a HEAD marker shows today;
+ * work in progress branches off; planned work sits on the dashed part as cards. Old #phase and
+ * #item links still land on the right row.
+ */
+function RoadmapGraph({ totals }: { totals: Totals }) {
   const tr = useT();
-  const [selected, setSelected] = useState(currentPhase);
-  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const { tag } = useI18n();
+  const [more, setMore] = useState(false);
+  const [target, setTarget] = useState<string | null>(null);
+  const phases = useMemo(() => PHASES.map((p) => ({ ...p, items: ordered(p.items) })), []);
+  const firstShipped = (phases[0]?.items ?? []).filter((i) => i.status === "shipped");
+  const hidden = more ? 0 : Math.max(0, firstShipped.length - SHOW_SHIPPED);
+  const folded = new Set(firstShipped.slice(0, hidden).map((i) => i.id));
+  // HEAD sits after the last shipped row of the whole roadmap.
+  const rows: Row[] = phases.flatMap((p, phase) => p.items.map((item) => ({ item, phase })));
+  const lastShipped = rows.map((r) => r.item.status).lastIndexOf("shipped");
+  const headAfter = rows[lastShipped]?.item.id;
+  const headPhase = rows[lastShipped]?.phase ?? 0;
+
   useEffect(() => {
     const open = () => {
-      const id = decodeURIComponent(window.location.hash.slice(1));
-      const i = PHASES.findIndex((p) => p.id === id || p.items.some((it) => it.id === id));
-      if (i < 0) return;
-      setSelected(i);
-      requestAnimationFrame(() =>
-        document.getElementById("phase-tabs")?.scrollIntoView({ block: "start" }),
-      );
+      const id = decodeURIComponent(window.location.hash.slice(1)).replace(/^item-/, "");
+      if (!firstShipped.some((i) => i.id === id)) return;
+      setMore(true);
+      setTarget(id);
     };
     open();
     window.addEventListener("hashchange", open);
     return () => window.removeEventListener("hashchange", open);
+    // firstShipped is built from constant data.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const choose = (i: number, focus = false) => {
-    const n = (i + PHASES.length) % PHASES.length;
-    setSelected(n);
-    if (focus) tabs.current[n]?.focus();
-  };
+
+  // Open and scroll to a linked row once the folded rows are on the page.
+  useEffect(() => {
+    if (!target || !more) return;
+    const el = document.getElementById(`item-${target}`);
+    el?.querySelector("details")?.setAttribute("open", "");
+    el?.scrollIntoView({ block: "start" });
+    setTarget(null);
+  }, [target, more]);
+
   return (
-    <div id="phase-tabs" className={cn(ANCHOR, "mt-8")}>
-      <div
-        role="tablist"
-        aria-label={tr("Roadmap phases")}
-        className="no-scrollbar flex gap-1 overflow-x-auto border-b border-border"
-        onKeyDown={(e) => {
-          if (e.key === "ArrowRight") choose(selected + 1, true);
-          else if (e.key === "ArrowLeft") choose(selected - 1, true);
-          else if (e.key === "Home") choose(0, true);
-          else if (e.key === "End") choose(PHASES.length - 1, true);
-          else return;
-          e.preventDefault();
-        }}
-      >
-        {PHASES.map((phase, i) => {
-          const on = i === selected;
+    <div className="mt-8 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12">
+      <aside className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:self-start">
+        <nav
+          aria-label={tr("Jump to a phase")}
+          className="no-scrollbar -mx-1 overflow-x-auto lg:mx-0 lg:overflow-visible"
+        >
+          <ol className="flex min-w-max gap-1 px-1 lg:min-w-0 lg:flex-col lg:gap-0 lg:border-s lg:border-border lg:px-0">
+            {phases.map((p, i) => {
+              const done = p.items.filter((it) => it.status === "shipped").length;
+              return (
+                <li key={p.id}>
+                  <a
+                    href={`#${p.id}`}
+                    className="flex min-h-11 flex-col justify-center border-b-2 border-transparent px-3 py-1.5 hover:border-signal hover:text-signal lg:-ms-px lg:border-b-0 lg:border-s-2 lg:py-2.5"
+                  >
+                    <span className="num text-xs text-muted-foreground">
+                      {tr("Phase {n}", { n: i + 1 })}
+                    </span>
+                    <span className="label-mono">{p.name}</span>
+                    <span className="num text-xs text-muted-foreground">
+                      {tr("{done}/{total} shipped", { done, total: p.items.length })}
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
+
+        <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground lg:mt-8 lg:flex-col">
+          {(["shipped", "progress", "planned"] as const).map((s) => (
+            <li key={s} className="relative min-h-6 ps-8">
+              <span aria-hidden="true" className="absolute inset-y-0 start-0 w-7">
+                {s === "progress" ? (
+                  <span className="absolute start-[6px] top-[6px] size-3 border-2 border-signal" />
+                ) : (
+                  <span
+                    className={cn(
+                      "absolute start-[6px] top-[6px] size-3",
+                      s === "shipped"
+                        ? "bg-signal"
+                        : "border-2 border-dashed border-muted-foreground",
+                    )}
+                  />
+                )}
+              </span>
+              {tr(STATUS_LABEL[s])}
+            </li>
+          ))}
+        </ul>
+      </aside>
+
+      <ol aria-label={tr("Roadmap timeline")} className="mt-6 min-w-0 max-w-5xl lg:mt-0">
+        {phases.map((phase, pi) => {
+          const live = pi <= headPhase;
           const done = phase.items.filter((it) => it.status === "shipped").length;
           return (
-            <button
-              key={phase.id}
-              ref={(el) => {
-                tabs.current[i] = el;
-              }}
-              type="button"
-              role="tab"
-              id={`tab-${phase.id}`}
-              aria-selected={on}
-              aria-controls={`panel-${phase.id}`}
-              tabIndex={on ? 0 : -1}
-              onClick={() => choose(i)}
-              className={cn(
-                "-mb-px min-h-11 shrink-0 border-b-2 px-4 py-2 text-left",
-                on
-                  ? "border-signal text-signal"
-                  : "border-transparent text-foreground/80 hover:text-signal",
-              )}
-            >
-              <span className="num block text-xs">{tr("Phase {n}", { n: i + 1 })}</span>
-              <span className="label-mono block">{phase.name}</span>
-              <span className="label-mono block text-muted-foreground">
-                {tr("{done}/{total} shipped", { done, total: phase.items.length })}
-              </span>
-            </button>
+            <li key={phase.id}>
+              {/* Phase header: the branch name, the aim and how much of it is live. */}
+              <div id={phase.id} className={cn(ANCHOR, "relative ps-12 pb-6 pt-2")}>
+                <Rail live={live} />
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "num absolute start-0 top-3 grid size-6 place-items-center text-[0.625rem] font-bold",
+                    live
+                      ? "bg-signal text-primary-foreground"
+                      : "border-2 border-border bg-background text-muted-foreground",
+                  )}
+                >
+                  {pi + 1}
+                </span>
+                <p className="num text-xs text-muted-foreground" dir="ltr">
+                  phase-{pi + 1}/{phase.id}
+                </p>
+                <h3 className="display-md mt-1 uppercase">{phase.name}</h3>
+                <p className="label-mono mt-2 text-foreground/80">
+                  {phase.when} ·{" "}
+                  <span className={done === phase.items.length ? "text-signal" : undefined}>
+                    {tr("{done}/{total} shipped", { done, total: phase.items.length })}
+                  </span>
+                </p>
+                <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{phase.aim}</p>
+              </div>
+
+              <ol>
+                {pi === 0 && hidden > 0 ? (
+                  <li className="relative ps-12 pb-3">
+                    <Rail live />
+                    <button
+                      type="button"
+                      onClick={() => setMore(true)}
+                      className={cn(
+                        BTN,
+                        "border-border text-foreground/85 hover:border-signal hover:text-signal",
+                      )}
+                    >
+                      {tr("Show {n} earlier", { n: hidden })}
+                    </button>
+                  </li>
+                ) : null}
+                {phase.items
+                  .filter((item) => !folded.has(item.id))
+                  .map((item, n, list) => {
+                    const status = item.status ?? "planned";
+                    const lastRow = pi === phases.length - 1 && n === list.length - 1;
+                    return (
+                      <GraphRow
+                        key={item.id}
+                        item={item}
+                        status={status}
+                        live={status === "shipped"}
+                        last={lastRow}
+                        totals={totals}
+                        tag={tag}
+                        head={item.id === headAfter}
+                      />
+                    );
+                  })}
+              </ol>
+            </li>
           );
         })}
-      </div>
-      {PHASES.map((phase, i) => (
-        <div
-          key={phase.id}
-          role="tabpanel"
-          id={`panel-${phase.id}`}
-          aria-labelledby={`tab-${phase.id}`}
-          hidden={i !== selected}
-          className="grid grid-cols-1 gap-4 pt-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-8"
-        >
-          {/* Keeps the old #phase links working: the id sits on the panel heading. */}
-          <div id={phase.id} className={cn(ANCHOR, "min-w-0")}>
-            <p className="num text-sm text-signal">{tr("Phase {n}", { n: i + 1 })}</p>
-            <h3 className="display-md mt-1 uppercase">{phase.name}</h3>
-            <p className="label-mono mt-2 text-foreground/80">{phase.when}</p>
-            <p className="mt-3 text-sm text-muted-foreground">{phase.aim}</p>
-          </div>
-          <ul className="grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 xl:grid-cols-3">
-            {phase.items.map((item) => (
-              <ItemCard
-                key={item.id}
-                item={item}
-                chip={item.status ?? "planned"}
-                chipLabel={STATUS_LABEL[item.status ?? "planned"]}
-                totals={totals}
-              />
-            ))}
-          </ul>
-        </div>
-      ))}
+      </ol>
     </div>
+  );
+}
+
+function GraphRow({
+  item,
+  status,
+  live,
+  last,
+  head,
+  totals,
+  tag,
+}: {
+  item: RoadmapItem;
+  status: ItemStatus;
+  live: boolean;
+  last: boolean;
+  head: boolean;
+  totals: Totals;
+  tag: string;
+}) {
+  const tr = useT();
+  return (
+    <>
+      <li
+        id={`item-${item.id}`}
+        className={cn(
+          ANCHOR,
+          "relative pb-3 target:[&>div]:bg-surface",
+          status === "progress" ? "ps-14" : "ps-12",
+        )}
+      >
+        <Rail live={live} last={last} />
+        <Node status={status} />
+        {status === "shipped" ? (
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 border-b border-border py-2">
+            <details className="group min-w-0">
+              <summary className="flex min-h-9 cursor-pointer list-none flex-wrap items-baseline gap-x-3 gap-y-0.5 [&::-webkit-details-marker]:hidden">
+                <span className="min-w-0 break-words font-sans text-base font-bold">
+                  {tr(item.title)}
+                </span>
+                {item.date ? (
+                  <time dateTime={item.date} className="num text-xs text-signal">
+                    {fmtDay(item.date, tag)}
+                  </time>
+                ) : null}
+                <span className="num text-xs text-muted-foreground" dir="ltr">
+                  {item.id}
+                </span>
+                <ChevronDown
+                  aria-hidden="true"
+                  className="size-3.5 self-center text-muted-foreground transition-transform group-open:rotate-180"
+                />
+              </summary>
+              <p className="mt-1 pb-1 text-sm text-muted-foreground">{tr(item.text)}</p>
+            </details>
+            <VoteButton target={`item:${item.id}`} totals={totals} label={item.title} />
+          </div>
+        ) : (
+          <div className="card p-0">
+            <span className="card-tab" data-tone={status === "progress" ? "signal" : undefined}>
+              {tr(STATUS_LABEL[status])}
+            </span>
+            <div className="flex flex-col gap-2 p-4 pt-3">
+              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
+                <h4 className="min-w-0 break-words font-sans text-base font-bold leading-snug">
+                  {tr(item.title)}
+                </h4>
+                <VoteButton target={`item:${item.id}`} totals={totals} label={item.title} />
+              </div>
+              <p className="text-sm text-muted-foreground">{tr(item.text)}</p>
+            </div>
+          </div>
+        )}
+      </li>
+      {head ? (
+        <li className="relative ps-12 pb-6 pt-3">
+          <span
+            aria-hidden="true"
+            className="absolute start-[11px] top-0 h-1/2 w-0 border-s-2 border-signal"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute start-[11px] bottom-0 top-1/2 w-0 border-s-2 border-dashed border-border"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute start-[3px] top-1/2 size-[1.125rem] -translate-y-1/2 border-2 border-signal bg-background"
+          />
+          <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span className="card-tab" data-tone="signal" dir="ltr">
+              HEAD → main
+            </span>
+            <span className="label-mono text-signal">{tr("You are here")}</span>
+          </p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            {tr("Above this line is live and checked. Below it is not built yet.")}
+          </p>
+        </li>
+      ) : null}
+    </>
   );
 }
 
