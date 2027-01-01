@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-01",
+    title: msg("Site menu: a floating bar on wide screens"),
+    body: msg(
+      "On wide screens the menu bar now floats just below the top of the page as a panel with a cut corner, and pages scroll underneath it. On phones the bottom tab bar stays out of the way while the home page's top section fills the screen, and slides back in once you scroll past it. Every other page shows it as before. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-01",
     title: msg("Home page: a new look with a live product window"),
     body: msg(
       "The home page has a new look. There are no lines or bands between sections, titles have a quieter second half, and the top of the page is a product window with tabs for the live dossier, top movers, new launches and the Call record, with the radar's live numbers in its status bar. It replaces the separate live feed. A chip above the title links the latest graded Call, hit or miss, and a key hint shows that / opens search. The offer cards show small live pictures, and the sector tiles, Q-Day top 3, contributor cards and closing panel use the same card style as the rest of the site. Display only: no database, score, label, flag or Call changes.",

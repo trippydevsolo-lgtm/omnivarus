@@ -35,6 +35,7 @@ export function PrivacyNotice() {
   return (
     <section
       aria-label={t("notice.label")}
+      data-above-tabbar=""
       className="fixed bottom-[calc(4.25rem+env(safe-area-inset-bottom))] left-2 right-2 z-40 overlay px-3 py-2.5 backdrop-blur-md md:bottom-6 md:left-6 md:right-auto md:max-w-md md:p-4"
     >
       <div className="flex items-center gap-3 md:block">
