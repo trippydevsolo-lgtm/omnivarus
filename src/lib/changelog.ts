@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-01",
+    title: msg("Calls: the new card design"),
+    body: msg(
+      "Call receipts, the Top 5 on the Calls page and the links to the other Calls pages now use the new Omnivarus card design: a matte black card with a lit edge and a tab with the Call number, green when the 7-day grade was a hit. Each receipt ends with its Early Signal score and an Open receipt and share button. The Open button on sector cards now works too. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-01",
     title: msg("Sectors: a new card design"),
     body: msg(
       "Sector cards on the home page, the Sectors list on phones and tablets, and the figures at the top of each sector page now use the new Omnivarus card design: a matte black card with a lit edge, the sector's own line icon, a rank tab, and figures side by side with thin rules between them. Home page cards show median momentum, how many measured repos rose in 24 hours and the repo count, with the loudest repo at the bottom. Display only: no database, score, label, flag or Call changes.",
