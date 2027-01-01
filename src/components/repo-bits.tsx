@@ -424,8 +424,21 @@ export function RepoCard({
   const mid = sortStat(repo, sort, hideEstimates, ago);
   const statLabel = (on: boolean) => cn("label-mono", on ? "text-signal" : "text-muted-foreground");
   return (
-    <article className={cn("panel row-tap flex h-full flex-col p-4", hot && "hot-row")}>
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
+    <article className="card row-tap h-full">
+      {rank !== undefined ? (
+        <span className="flex h-6 items-start">
+          {/* Magenta only when the repo really is a Breakout, as everywhere else. */}
+          <span className="card-tab num" data-tone={hot ? "hot" : undefined}>
+            #{String(rank).padStart(2, "0")}
+          </span>
+        </span>
+      ) : null}
+      <div
+        className={cn(
+          "grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 px-4",
+          rank !== undefined ? "pt-3" : "pt-4",
+        )}
+      >
         <RepoHover repo={repo}>
           <Link
             to="/repo/$owner/$name"
@@ -433,11 +446,6 @@ export function RepoCard({
             className="group min-w-0"
           >
             <span className="flex min-w-0 items-center gap-2">
-              {rank !== undefined ? (
-                <span className="num text-sm text-muted-foreground">
-                  {String(rank).padStart(2, "0")}
-                </span>
-              ) : null}
               {repo.avatar_url ? (
                 <img
                   src={`${repo.avatar_url}&s=48`}
@@ -469,36 +477,46 @@ export function RepoCard({
         </span>
       </div>
       {description && repo.description ? (
-        <p dir="auto" className="mt-3 line-clamp-2 text-sm text-muted-foreground">
+        <p dir="auto" className="mt-3 line-clamp-2 px-4 text-sm text-muted-foreground">
           {repo.description}
         </p>
       ) : null}
-      {footer ? <div className="mt-3">{footer}</div> : null}
-      <div className="mt-auto pt-3" />
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3 border-t border-border/60 pt-3">
-        <dl className="grid grid-cols-3 gap-3">
-          <div>
-            <dt className={statLabel(sort === "stars")}>{tr("Stars")}</dt>
-            <dd className="font-mono text-sm tabular-nums">
-              <Count n={repo.stars} />
-            </dd>
-          </div>
-          <div>
-            <dt className={statLabel(mid.active)}>
-              {mid.label === "24h" || mid.label === "1h" || mid.label === "7d"
-                ? mid.label
-                : tr(mid.label)}
-            </dt>
-            <dd className="text-sm">{mid.value}</dd>
-          </div>
-          <div>
-            <dt className={statLabel(sort === "momentum")}>{tr("Momentum")}</dt>
-            <dd className="text-sm">
-              <Momentum repo={repo} />
-            </dd>
-          </div>
-        </dl>
+      {footer ? <div className="mt-3 px-4">{footer}</div> : null}
+      <dl className="card-stats mt-auto px-4 pt-4 pb-4">
+        <div>
+          <dt className={statLabel(sort === "stars")}>{tr("Stars")}</dt>
+          <dd className="mt-1 font-mono text-sm tabular-nums">
+            <Count n={repo.stars} />
+          </dd>
+        </div>
+        <div>
+          <dt className={statLabel(mid.active)}>
+            {mid.label === "24h" || mid.label === "1h" || mid.label === "7d"
+              ? mid.label
+              : tr(mid.label)}
+          </dt>
+          <dd className="mt-1 text-sm">{mid.value}</dd>
+        </div>
+        <div>
+          <dt className={statLabel(sort === "momentum")}>{tr("Momentum")}</dt>
+          <dd className="mt-1 text-sm">
+            <Momentum repo={repo} />
+          </dd>
+        </div>
+      </dl>
+      <div className="card-foot px-4 py-3">
         <Spark points={repo.spark} hot={hot} />
+        {/* The name above is the card's link for keyboards and screen readers; this is a bigger
+            target for a mouse or a thumb, so it stays out of the tab order. */}
+        <Link
+          to="/repo/$owner/$name"
+          params={{ owner: repo.owner, name: repo.name }}
+          tabIndex={-1}
+          className="btn-cut min-h-11 md:pointer-fine:min-h-9"
+        >
+          {tr("Open")} <ArrowUpRight className="size-3" aria-hidden="true" />
+          <span className="sr-only"> {repo.full_name}</span>
+        </Link>
       </div>
     </article>
   );

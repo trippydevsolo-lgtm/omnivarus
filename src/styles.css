@@ -1542,7 +1542,14 @@ main section[data-chapter] {
     box-shadow: -1px 0 0 0 color-mix(in oklab, var(--foreground) 10%, transparent);
   }
   .card-stats > :first-child {
-    padding-left: 0;
+    padding-inline-start: 0;
+    box-shadow: none;
+  }
+  /* Right-to-left: the rule sits on each figure's starting (right) edge instead. */
+  [dir="rtl"] .card-stats > * {
+    box-shadow: 1px 0 0 0 color-mix(in oklab, var(--foreground) 10%, transparent);
+  }
+  [dir="rtl"] .card-stats > :first-child {
     box-shadow: none;
   }
   /* Footer bar: a status line on the left, the card's one action on the right. */
