@@ -21,7 +21,10 @@ const canObserve = () => typeof window !== "undefined" && "IntersectionObserver"
 /** "02 Early Signal": the chapter marker at the top of a section. No rule line: sections run on without dividers. */
 export function ChapterHead({ id }: { id: ChapterId }) {
   return (
-    <div className="col-span-full mb-6 flex items-center gap-3 sm:mb-8" aria-hidden="true">
+    <div
+      className="col-span-full mb-6 flex items-center justify-center gap-3 sm:mb-8"
+      aria-hidden="true"
+    >
       <span className="num text-sm text-signal">{chapterNumber(id)}</span>
       <span className="label-mono text-muted-foreground">{chapterLabel(id)}</span>
     </div>
