@@ -24,8 +24,8 @@ describe("Screener cards", () => {
     expect(card).toContain("min-h-11 md:pointer-fine:min-h-9");
   });
   it("signal leader is a wide card whose name wraps at the slash", () => {
-    const lead = screener.slice(screener.indexOf("{leader ? ("), screener.indexOf("<form"));
-    expect(lead).toContain('className="card card-wide mt-8"');
+    const lead = readFileSync("src/components/screener-spotlight.tsx", "utf8");
+    expect(lead).toContain('className="card card-wide card-spot mt-8"');
     expect(lead).toContain("<wbr />");
     expect(lead).not.toContain("truncate");
   });

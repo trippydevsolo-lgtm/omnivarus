@@ -1510,10 +1510,58 @@ main section[data-chapter] {
     background: color-mix(in oklab, var(--signal) 14%, transparent);
     color: var(--signal);
   }
+  .card-tab[data-tone="warn"] {
+    background: color-mix(in oklab, var(--warn) 14%, transparent);
+    color: var(--warn);
+  }
   /* Magenta is kept for Breakout and Q-Day, so a hot tab only ever means one of those. */
   .card-tab[data-tone="hot"] {
     background: color-mix(in oklab, var(--hot) 14%, transparent);
     color: var(--hot);
+  }
+  /* Screener spotlight: one soft light from the top corner behind the leader, a gradient only. */
+  .card-spot {
+    --spot: var(--signal);
+  }
+  .card-spot[data-tone="hot"] {
+    --spot: var(--hot);
+  }
+  .spot-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        60% 90% at 0% 0%,
+        color-mix(in oklab, var(--spot) 16%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        40% 70% at 100% 100%,
+        color-mix(in oklab, var(--spot) 7%, transparent),
+        transparent 70%
+      );
+  }
+  .card-spot {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, var(--spot) 30%, transparent),
+      inset 0 1px 0 color-mix(in oklab, var(--spot) 55%, transparent),
+      inset 0 24px 32px -28px color-mix(in oklab, var(--spot) 20%, transparent);
+  }
+  /* Owner avatar in a cut-corner frame lit in the spotlight's colour. */
+  .spot-avatar {
+    flex-shrink: 0;
+    padding: 3px;
+    background: color-mix(in oklab, var(--spot) 35%, transparent);
+    clip-path: polygon(0 0, calc(100% - 0.75rem) 0, 100% 0.75rem, 100% 100%, 0 100%);
+  }
+  .spot-avatar img {
+    display: block;
+    background: color-mix(in oklab, var(--foreground) 8%, transparent);
+    clip-path: polygon(0 0, calc(100% - 0.625rem) 0, 100% 0.625rem, 100% 100%, 0 100%);
+  }
+  .spot-num {
+    color: color-mix(in oklab, var(--spot) 30%, var(--foreground));
   }
   /* Line icon in a cut-corner ring tinted with the sector hue. */
   .card-ring {
