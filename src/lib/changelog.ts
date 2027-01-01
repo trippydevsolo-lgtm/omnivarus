@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-01",
+    title: msg("Home page: centered titles"),
+    body: msg(
+      "The home page's top section and section titles are now centered. The headline, search and jump links sit in the middle, the product window runs full width underneath, and each title's quieter second half starts on its own line. Paragraphs, cards, lists and FAQ answers stay left-aligned so they are easy to read. Display only: no database, score, label, flag or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-01",
     title: msg("Site menu: a floating bar on wide screens"),
     body: msg(
       "On wide screens the menu bar now floats just below the top of the page as a panel with a cut corner, and pages scroll underneath it. On phones the bottom tab bar stays out of the way while the home page's top section fills the screen, and slides back in once you scroll past it. Every other page shows it as before. Display only: no database, score, label, flag or Call changes.",

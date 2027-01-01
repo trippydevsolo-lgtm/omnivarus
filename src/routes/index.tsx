@@ -192,7 +192,7 @@ function HeroSearch() {
   return (
     <form
       role="search"
-      className="mt-8 grid max-w-2xl grid-cols-[minmax(0,1fr)_auto] border border-signal bg-background/90 backdrop-blur-sm focus-within:glow-signal"
+      className="mt-8 grid w-full max-w-2xl grid-cols-[minmax(0,1fr)_auto] text-start border border-signal bg-background/90 backdrop-blur-sm focus-within:glow-signal"
       onSubmit={(e) => {
         e.preventDefault();
         const q = value.trim();
@@ -227,7 +227,7 @@ function HeroSearch() {
   );
 }
 
-/** Two-tone chapter title: the claim in full white, a quieter second line in grey. */
+/** Two-tone chapter title: the claim in full white, a quieter second line in grey on its own line. */
 function Title2({
   text,
   muted,
@@ -243,32 +243,33 @@ function Title2({
       {muted ? (
         <>
           {" "}
-          <span className="text-muted-foreground">{muted}</span>
+          <span className="block text-muted-foreground">{muted}</span>
         </>
       ) : null}
     </h2>
   );
 }
 
-/** Section heading that uses the full width on desktop: title left, lead right. */
-function Head({
+/** Centered section heading (1 Jan 2027): label, two-tone title and a short lead, in the middle
+ * of the page like the hero. Cards, lists and long text below it stay start-aligned. */
+function CenterHead({
   label,
   title,
-  muted,
   children,
+  className = "",
 }: {
-  label: string;
-  title: string;
-  muted?: string;
-  children: ReactNode;
+  label: ReactNode;
+  title: ReactNode;
+  children?: ReactNode;
+  className?: string;
 }) {
   return (
-    <div className="grid grid-cols-1 gap-x-12 lg:grid-cols-2 lg:items-end">
-      <div className="min-w-0">
-        <SectionLabel>{label}</SectionLabel>
-        <Title2 text={title} muted={muted} />
-      </div>
-      <p className="mt-4 text-muted-foreground lg:mt-0">{children}</p>
+    <div
+      className={`mx-auto flex max-w-5xl flex-col items-center text-center text-balance ${className}`}
+    >
+      <SectionLabel>{label}</SectionLabel>
+      {title}
+      {children ? <p className="mt-4 max-w-2xl text-muted-foreground">{children}</p> : null}
     </div>
   );
 }
@@ -425,12 +426,12 @@ function Index() {
           fetchPriority="high"
           className="absolute inset-0 size-full object-cover object-right opacity-15"
         />
-        <div className="absolute inset-0 bg-linear-to-r from-background via-background/95 to-background/80" />
+        <div className="absolute inset-0 bg-linear-to-b from-background/80 via-background/95 to-background" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-t from-background to-transparent" />
         <div
-          className={`relative ${WRAP} grid grid-cols-1 gap-x-12 gap-y-10 pb-12 pt-10 md:pb-16 md:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)] lg:items-start xl:grid-cols-[minmax(0,1fr)_minmax(0,38rem)] 2xl:grid-cols-[minmax(0,1fr)_minmax(0,42rem)] 2xl:gap-x-20`}
+          className={`relative ${WRAP} flex flex-col items-center gap-y-10 pb-12 pt-10 md:gap-y-14 md:pb-16 md:pt-14`}
         >
-          <div className="min-w-0 lg:pt-6">
+          <div className="flex w-full min-w-0 max-w-6xl flex-col items-center text-center">
             {news ? (
               <Link
                 to="/calls/$n"
@@ -458,7 +459,7 @@ function Index() {
                 {tr("The intelligence behind what's next · free · no account needed")}
               </p>
             )}
-            <h1 className="mt-5 max-w-4xl font-display text-[clamp(1.5rem,9.2vw,2.25rem)] font-black uppercase leading-[0.95] tracking-tight sm:text-[clamp(2.25rem,6vw,4.5rem)] lg:text-[clamp(2.25rem,4vw,3.75rem)]">
+            <h1 className="mt-5 max-w-6xl text-balance font-display text-[clamp(1.5rem,9.2vw,2.25rem)] font-black uppercase leading-[0.95] tracking-tight sm:text-[clamp(2.25rem,6vw,4.5rem)] lg:text-[clamp(2.5rem,4vw,4.5rem)]">
               {tr("See the next breakout repo")}{" "}
               <span className="text-signal">{tr("before everyone else.")}</span>
             </h1>
@@ -466,7 +467,7 @@ function Index() {
               {tr("Rising GitHub projects, measured every hour.")}
             </p>
             <HeroSearch />
-            <p className="label-mono mt-3 hidden flex-wrap items-center gap-x-4 gap-y-0 text-muted-foreground sm:flex">
+            <p className="label-mono mt-3 hidden flex-wrap items-center justify-center gap-x-4 gap-y-0 text-muted-foreground sm:flex">
               <span className="inline-flex min-h-8 items-center gap-1.5 pe-2">
                 <kbd className="kbd">/</kbd>
                 {tr("to search")}
@@ -507,44 +508,50 @@ function Index() {
             </p>
           </div>
 
-          <HeroWindow
-            leader={leader}
-            top={top}
-            fresh={fresh}
-            record={record}
-            callsNote={
-              warmupOver
-                ? tr("Calls open · none yet")
-                : firstCall
-                  ? tr("First call possible {firstCall}", { firstCall })
-                  : tr("First call after 7 days")
-            }
-            stats={
-              <HeroStats
-                repos={overview.repos}
-                stars={overview.stars}
-                sectors={SECTOR_COUNT}
-                measuredShare={measuredShare}
-                empty={empty}
-              />
-            }
-          />
+          <div className="w-full min-w-0 max-w-6xl text-start">
+            <HeroWindow
+              leader={leader}
+              top={top}
+              fresh={fresh}
+              record={record}
+              callsNote={
+                warmupOver
+                  ? tr("Calls open · none yet")
+                  : firstCall
+                    ? tr("First call possible {firstCall}", { firstCall })
+                    : tr("First call after 7 days")
+              }
+              stats={
+                <HeroStats
+                  repos={overview.repos}
+                  stars={overview.stars}
+                  sectors={SECTOR_COUNT}
+                  measuredShare={measuredShare}
+                  empty={empty}
+                />
+              }
+            />
+          </div>
         </div>
       </section>
 
       {/* What Omnivarus is, in plain words */}
       <section {...chapter("what")} className={`scroll-mt-(--header-h) ${WRAP} ${PAD}`}>
         <ChapterHead id="what" />
-        <Head
+        <CenterHead
           label={tr("What is Omnivarus")}
-          title={tr("A radar for open-source code")}
-          muted={tr("Measured, not guessed.")}
+          title={
+            <Title2
+              text={tr("A radar for open-source code")}
+              muted={tr("Measured, not guessed.")}
+            />
+          }
         >
           {tr(
             "Omnivarus is a free website that watches public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, not just already popular. It is made for developers and writers who want to know what is rising while it is still small.",
             { SECTOR_COUNT },
           )}
-        </Head>
+        </CenterHead>
         <ol className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {OFFERS.map((o, i) => (
             <li key={o.title} className="panel fx-spot flex flex-col p-5">
@@ -580,21 +587,25 @@ function Index() {
           className={`relative ${WRAP} grid grid-cols-1 gap-10 ${PAD} lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-center`}
         >
           <ChapterHead id="radar" />
+          <CenterHead
+            className="col-span-full"
+            label={tr("Live radar")}
+            title={
+              <Title2
+                text={tr("Every blip, on one scope")}
+                muted={tr("Closer to the centre, faster.")}
+              />
+            }
+          >
+            {tr(
+              "The top movers right now, plotted by sector. The closer a blip sits to the centre, the more momentum it has. Filter by sector, switch to a list, or freeze the sweep to read it.",
+            )}
+          </CenterHead>
           <div className="min-w-0">
-            <SectionLabel>{tr("Live radar")}</SectionLabel>
-            <Title2
-              text={tr("Every blip, on one scope")}
-              muted={tr("Closer to the centre, faster.")}
-            />
-            <p className={LEAD}>
-              {tr(
-                "The top movers right now, plotted by sector. The closer a blip sits to the centre, the more momentum it has. Filter by sector, switch to a list, or freeze the sweep to read it.",
-              )}
-            </p>
             {/* The four signal labels, counted live across every tracked repo */}
             <ol
               aria-label={tr("Signal labels across every tracked repo")}
-              className="panel mt-8 grid grid-cols-2"
+              className="panel grid grid-cols-2"
             >
               {SIGNALS.map(([label, rule]) => (
                 <li
@@ -640,17 +651,21 @@ function Index() {
         <div className="fx-bg fx-rings" aria-hidden="true" />
         <div className={`relative ${WRAP} ${PAD}`}>
           <ChapterHead id="early" />
+          <CenterHead
+            className="mb-10"
+            label={tr("Early Signal")}
+            title={
+              <Title2 text={tr("Flagged before it trended")} muted={tr("Graded in public.")} />
+            }
+          >
+            {tr(
+              "Every tracked repo gets an Early Signal from 0 to 100, with a direction and a confidence. When one reaches {CALL_THRESHOLD} with a confidence of {CALL_MIN_CONFIDENCE} or more, Omnivarus logs a dated call in public, then shows what happened 7 and 30 days later, hits and misses alike.",
+              { CALL_THRESHOLD, CALL_MIN_CONFIDENCE },
+            )}
+          </CenterHead>
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <div className="min-w-0">
-              <SectionLabel>{tr("Early Signal")}</SectionLabel>
-              <Title2 text={tr("Flagged before it trended")} muted={tr("Graded in public.")} />
-              <p className={LEAD}>
-                {tr(
-                  "Every tracked repo gets an Early Signal from 0 to 100, with a direction and a confidence. When one reaches {CALL_THRESHOLD} with a confidence of {CALL_MIN_CONFIDENCE} or more, Omnivarus logs a dated call in public, then shows what happened 7 and 30 days later, hits and misses alike.",
-                  { CALL_THRESHOLD, CALL_MIN_CONFIDENCE },
-                )}
-              </p>
-              <ol className="panel mt-8 grid grid-cols-1 sm:grid-cols-2">
+              <ol className="panel grid grid-cols-1 sm:grid-cols-2">
                 {PARTS.map((p, i) => (
                   <li key={p.key} className="fx-spot p-4 shadow-[-1px_-1px_0_0_var(--border)]">
                     <p className="flex items-baseline justify-between gap-3">
@@ -684,7 +699,7 @@ function Index() {
             </div>
             <div className="min-w-0">
               <SectionLabel>{tr("Top 5 right now")}</SectionLabel>
-              <h2 className={H2}>{tr("Highest Early Signals on the radar now")}</h2>
+              <h3 className="display-sm mt-2">{tr("Highest Early Signals on the radar now")}</h3>
               <p className="mt-3 text-sm text-muted-foreground">
                 {tr(
                   "Among the repos on the radar now, ranked by Early Signal score. Warming-up scores sit after ready ones.",
@@ -715,24 +730,21 @@ function Index() {
       <section {...chapter("sectors")} className="scroll-mt-(--header-h)">
         <div className={`${WRAP} ${PAD}`}>
           <ChapterHead id="sectors" />
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <SectionLabel>
-                {tr("Sector heat · {SECTOR_COUNT} sectors", { SECTOR_COUNT })}
-              </SectionLabel>
+          <CenterHead
+            label={tr("Sector heat · {SECTOR_COUNT} sectors", { SECTOR_COUNT })}
+            title={
               <Title2
                 text={tr("Where it's moving")}
                 muted={tr("The typical repo, not the loudest.")}
               />
-            </div>
-            <p className="label-mono text-muted-foreground">
-              {num(overview.repos)} {tr("repos tracked")}
-            </p>
-          </div>
-          <p className={LEAD}>
+            }
+          >
             {tr(
               "Sectors ranked by their median momentum, the typical repo rather than the loudest one, so a single breakout can't carry a whole sector. Each tile names its loudest repo and opens the sector's own page. Flagged repos are left out.",
             )}
+          </CenterHead>
+          <p className="label-mono mt-4 text-center text-muted-foreground">
+            {num(overview.repos)} {tr("repos tracked")}
           </p>
           <LazyInView
             fallback={<SectorHeatGrid heat={[]} fallback={countSectors} showAll={false} />}
@@ -752,16 +764,20 @@ function Index() {
         className={`scroll-mt-(--header-h) ${WRAP} ${PAD}`}
       >
         <ChapterHead id="dossier" />
+        <CenterHead
+          className="mb-10"
+          label={tr("Every repo gets a dossier")}
+          title={
+            <Title2 text={tr("Past the star count")} muted={tr("And what should move with it.")} />
+          }
+        >
+          {tr(
+            "Stars are easy to count and easy to misread. A dossier puts them next to the things that should move with them.",
+          )}
+        </CenterHead>
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-center">
           <div className="min-w-0">
-            <SectionLabel>{tr("Every repo gets a dossier")}</SectionLabel>
-            <Title2 text={tr("Past the star count")} muted={tr("And what should move with it.")} />
-            <p className={LEAD}>
-              {tr(
-                "Stars are easy to count and easy to misread. A dossier puts them next to the things that should move with them.",
-              )}
-            </p>
-            <ul className="mt-8 space-y-3">
+            <ul className="space-y-3">
               {DOSSIER.map((line) => (
                 <li key={line} className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 text-sm">
                   <Check className="mt-0.5 size-4 text-signal" aria-hidden="true" />
@@ -801,15 +817,18 @@ function Index() {
         <span className="fx-scanline" aria-hidden="true" />
         <div className={`fx-scan-body relative ${WRAP} ${PAD}`}>
           <ChapterHead id="qday" />
-          <SectionLabel>{tr("Post-quantum scanner · free")}</SectionLabel>
-          <h2 className="display-xl mt-2 max-w-4xl uppercase">
-            {tr("Will your stack survive")} <span className="text-hot">{tr("Q-day?")}</span>
-          </h2>
-          <p className={LEAD}>
+          <CenterHead
+            label={tr("Post-quantum scanner · free")}
+            title={
+              <h2 className={H2}>
+                {tr("Will your stack survive")} <span className="text-hot">{tr("Q-day?")}</span>
+              </h2>
+            }
+          >
             {tr(
               "Quantum computers will break RSA and elliptic-curve cryptography. Point the scanner at any public repository and see where it is exposed and what to swap in.",
             )}
-          </p>
+          </CenterHead>
           <ol className="well-grid mt-10 grid grid-cols-1 gap-px sm:grid-cols-2 lg:grid-cols-4">
             {SCAN_CHECKS.map(([title, text], i) => (
               <li key={title} className="fx-spot bg-background p-6">
@@ -821,9 +840,11 @@ function Index() {
               </li>
             ))}
           </ol>
-          <Link to="/scanner" className="btn-solid btn-lg mt-8 min-h-14 px-6">
-            <ShieldCheck className="size-4" /> {tr("Open the scanner")}
-          </Link>
+          <div className="mt-8 flex justify-center">
+            <Link to="/scanner" className="btn-solid btn-lg min-h-14 px-6">
+              <ShieldCheck className="size-4" /> {tr("Open the scanner")}
+            </Link>
+          </div>
           <LazyInView fallback={<div className="mt-16 min-h-[44rem]" aria-hidden="true" />}>
             <QdayTopThree />
           </LazyInView>
@@ -838,16 +859,20 @@ function Index() {
         <div className="fx-bg fx-nodes" aria-hidden="true" />
         <div className={`relative ${WRAP} ${PAD}`}>
           <ChapterHead id="open" />
-          <SectionLabel>{tr("Open source · AGPL-3.0")}</SectionLabel>
-          <h2 className={H2}>
-            {tr("Built in the open.")}{" "}
-            <span className="text-signal">{tr("Build it with us.")}</span>
-          </h2>
-          <p className={`${LEAD} mb-10`}>
+          <CenterHead
+            className="mb-10"
+            label={tr("Open source · AGPL-3.0")}
+            title={
+              <h2 className={H2}>
+                {tr("Built in the open.")}{" "}
+                <span className="text-signal">{tr("Build it with us.")}</span>
+              </h2>
+            }
+          >
             {tr(
               "Omnivarus is one person's project with the code on GitHub. Bug reports, docs fixes, feature ideas and pull requests all make it better.",
             )}
-          </p>
+          </CenterHead>
           <LazyInView fallback={<div className="min-h-[34rem]" aria-hidden="true" />}>
             <OpenSource />
           </LazyInView>
@@ -937,8 +962,8 @@ function Index() {
 
       {/* CTA */}
       <section data-reveal="rise" className={WRAP}>
-        <div className="panel panel-hit mb-14 p-8 sm:mb-24 sm:p-14">
-          <h2 className="display-xl uppercase">
+        <div className="panel panel-hit mb-14 flex flex-col items-center p-8 text-center sm:mb-24 sm:p-14">
+          <h2 className="display-xl max-w-5xl text-balance uppercase">
             {tr("Catch it while it's a blip.")}{" "}
             <span className="text-muted-foreground">
               {tr("Measured signals, honest history, no hype.")}
