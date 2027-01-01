@@ -2,7 +2,8 @@
 import { Link } from "@tanstack/react-router";
 
 import { Count } from "@/components/count";
-import { Panel, Tile } from "@/components/kit";
+import { Panel, T, Tile } from "@/components/kit";
+import { cn } from "@/lib/utils";
 import { SectorChip } from "@/components/repo-bits";
 import {
   builderConcentration,
@@ -69,28 +70,28 @@ export function SectorFootprint({ repos }: { repos: PortfolioInput[] }) {
       }
       className="mt-12"
     >
-      <div className="panel mt-4 overflow-x-auto">
-        <table className="w-full min-w-[22rem] text-sm">
+      <div className="card mt-4 overflow-x-auto">
+        <table className={cn(T.table, "min-w-[22rem]")}>
           <thead>
-            <tr className="label-mono text-left text-muted-foreground">
-              <th scope="col" className="px-4 py-2 font-normal">
+            <tr className={T.headRow}>
+              <th scope="col" className={T.th}>
                 {tr("Sector")}
               </th>
-              <th scope="col" className="px-4 py-2 text-right font-normal">
+              <th scope="col" className={T.thNum}>
                 {tr("Repos")}
               </th>
-              <th scope="col" className="px-4 py-2 text-right font-normal">
+              <th scope="col" className={T.thNum}>
                 {tr("Stars")}
               </th>
-              <th scope="col" className="px-4 py-2 text-right font-normal">
+              <th scope="col" className={T.thNum}>
                 {tr("7-day stars")}
               </th>
             </tr>
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.sector} className="border-t border-border">
-                <th scope="row" className="px-4 py-2 text-left font-normal">
+              <tr key={r.sector} className={T.row}>
+                <th scope="row" className={cn(T.td, "text-left font-normal")}>
                   <Link
                     to="/sector/$name"
                     params={{ name: r.sector }}
@@ -99,11 +100,11 @@ export function SectorFootprint({ repos }: { repos: PortfolioInput[] }) {
                     <SectorChip sector={r.sector} />
                   </Link>
                 </th>
-                <td className="num-display px-4 py-2 text-right tabular-nums">{r.repos}</td>
-                <td className="num-display px-4 py-2 text-right tabular-nums">
+                <td className={cn(T.tdNum, "num-display")}>{r.repos}</td>
+                <td className={cn(T.tdNum, "num-display")}>
                   <Count n={r.stars} />
                 </td>
-                <td className="num-display px-4 py-2 text-right tabular-nums">
+                <td className={cn(T.tdNum, "num-display")}>
                   {r.measured === 0 ? (
                     <span className="text-muted-foreground" title={tr("Not measured yet")}>
                       —

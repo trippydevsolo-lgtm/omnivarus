@@ -10,7 +10,8 @@ import type { CallRow } from "@/components/call-receipt";
 import { CallsShell } from "@/components/calls-shell";
 import { Pager } from "@/components/pager";
 import { RouteError } from "@/components/route-states";
-import { StateBox } from "@/components/kit";
+import { StateBox, T } from "@/components/kit";
+import { cn } from "@/lib/utils";
 import {
   CALLED_PAGE_SORTS,
   coolingDown,
@@ -124,42 +125,46 @@ function CalledPage() {
           <StateBox className="mt-6">{tr("No calls yet. The first one shows here.")}</StateBox>
         ) : (
           <>
-            <div
-              id="called-list"
-              className="mt-6 flex scroll-mt-[calc(var(--header-h)+5.375rem)] flex-wrap items-center justify-between gap-3"
-            >
-              <label htmlFor={sortId} className="inline-flex items-center gap-2">
-                <span className="label-mono text-muted-foreground">{tr("Sort")}</span>
-                <select
-                  id={sortId}
-                  value={sort}
-                  onChange={(e) =>
-                    void navigate({
-                      search: {
-                        sort:
-                          e.target.value === "newest"
-                            ? undefined
-                            : (e.target.value as (typeof CALLED_PAGE_SORTS)[number]),
-                      },
-                      resetScroll: false,
-                    })
-                  }
-                  className="field label-mono h-11 px-3 text-foreground md:h-9"
+            <div id="called-list" className="mt-6 scroll-mt-[calc(var(--header-h)+5.375rem)]">
+              <div className={cn(T.bar, "flex-row items-center")}>
+                <label
+                  htmlFor={sortId}
+                  className="flex min-w-0 flex-1 items-center gap-2 lg:flex-none"
                 >
-                  {CALLED_PAGE_SORTS.map((k) => (
-                    <option key={k} value={k}>
-                      {tr(SORT_LABELS[k])}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <Pager
-                page={view.page}
-                pages={view.pages}
-                onPage={go}
-                label={tr("Already called pages, top")}
-                compact
-              />
+                  <span className="label-mono text-muted-foreground">{tr("Sort")}</span>
+                  <select
+                    id={sortId}
+                    value={sort}
+                    onChange={(e) =>
+                      void navigate({
+                        search: {
+                          sort:
+                            e.target.value === "newest"
+                              ? undefined
+                              : (e.target.value as (typeof CALLED_PAGE_SORTS)[number]),
+                        },
+                        resetScroll: false,
+                      })
+                    }
+                    className="field label-mono h-11 min-w-0 flex-1 px-3 text-foreground md:h-9 lg:flex-none"
+                  >
+                    {CALLED_PAGE_SORTS.map((k) => (
+                      <option key={k} value={k}>
+                        {tr(SORT_LABELS[k])}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+              <div className="mt-3 flex justify-end">
+                <Pager
+                  page={view.page}
+                  pages={view.pages}
+                  onPage={go}
+                  label={tr("Already called pages, top")}
+                  compact
+                />
+              </div>
             </div>
             {sort === "progress" ? (
               <p className="mt-2 text-xs text-muted-foreground">

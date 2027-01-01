@@ -4,7 +4,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowDown, ArrowUp, ChevronDown, Download, Minus } from "lucide-react";
 import { Fragment, useMemo, useState } from "react";
 
-import { StateBox, T } from "@/components/kit";
+import { StateBox, T, rank2 } from "@/components/kit";
 import { NewTag } from "@/components/new-tag";
 import { SectorRing } from "@/components/sector-icon";
 import { hueStyle } from "@/components/repo-bits";
@@ -216,14 +216,14 @@ export function SectorIntelTable({
 
   return (
     <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-4">
-      <div className="flex flex-wrap items-end gap-3">
+      <div className={cn(T.bar, "lg:items-end")}>
         <label className="grid gap-1">
           <span className="label-mono text-muted-foreground">{tr("Find a sector")}</span>
           <input
             type="search"
             defaultValue={search.q ?? ""}
             onChange={(e) => setSearch({ q: e.target.value.slice(0, 60) || undefined })}
-            className="field min-h-10 w-56 max-w-full"
+            className="field min-h-11 w-full lg:min-h-9 lg:w-56"
             placeholder={tr("Rust, AI, DevOps…")}
           />
         </label>
@@ -234,17 +234,56 @@ export function SectorIntelTable({
               type="button"
               aria-pressed={search.has === f}
               onClick={() => setSearch({ has: search.has === f ? undefined : f })}
-              className={cn("chip min-h-9", search.has === f && "border-signal text-signal")}
+              className={cn("chip min-h-11 lg:min-h-9", search.has === f && "is-on border-signal")}
             >
               {tr(FILTER_LABELS[f])}
             </button>
           ))}
         </div>
+        <div className="grid gap-1 lg:hidden">
+          <span id="intel-sort-label" className="label-mono text-muted-foreground">
+            {tr("Sort by")}
+          </span>
+          <div className="flex gap-2">
+            <select
+              aria-labelledby="intel-sort-label"
+              value={sort}
+              onChange={(e) => {
+                const id = e.target.value as IntelSort;
+                setSearch({ sort: id === "median" ? undefined : id, asc: undefined });
+              }}
+              className="field min-h-11 min-w-0 flex-1 sm:w-72 sm:flex-none"
+            >
+              {INTEL_SORTS.map((id) => (
+                <option key={id} value={id}>
+                  {tr(SORT_LABELS[id])}
+                </option>
+              ))}
+            </select>
+            <button
+              type="button"
+              onClick={() => setSearch({ asc: asc ? undefined : true })}
+              aria-label={
+                asc
+                  ? tr("Low: sorted lowest first. Switch to highest first")
+                  : tr("High: sorted highest first. Switch to lowest first")
+              }
+              className="btn-ghost min-h-11 shrink-0 gap-1.5"
+            >
+              {asc ? (
+                <ArrowUp className="size-4" aria-hidden="true" />
+              ) : (
+                <ArrowDown className="size-4" aria-hidden="true" />
+              )}
+              {asc ? tr("Low") : tr("High")}
+            </button>
+          </div>
+        </div>
         <button
           type="button"
           onClick={() => downloadCsv(rows, readAt)}
           disabled={rows.length === 0}
-          className="btn-line ml-auto inline-flex min-h-10 items-center gap-2"
+          className="btn-line inline-flex min-h-11 items-center justify-center gap-2 lg:ms-auto lg:min-h-9"
         >
           <Download className="size-4" aria-hidden="true" />
           {tr("Download CSV ({n} rows)", { n: num(rows.length) })}
@@ -257,45 +296,6 @@ export function SectorIntelTable({
         <StateBox kind="empty">{tr("No sector matches. Clear the search or the filter.")}</StateBox>
       ) : (
         <>
-          <div className="grid gap-1 lg:hidden">
-            <span id="intel-sort-label" className="label-mono text-muted-foreground">
-              {tr("Sort by")}
-            </span>
-            <div className="flex gap-2">
-              <select
-                aria-labelledby="intel-sort-label"
-                value={sort}
-                onChange={(e) => {
-                  const id = e.target.value as IntelSort;
-                  setSearch({ sort: id === "median" ? undefined : id, asc: undefined });
-                }}
-                className="field min-h-10 min-w-0 flex-1 sm:w-72 sm:flex-none"
-              >
-                {INTEL_SORTS.map((id) => (
-                  <option key={id} value={id}>
-                    {tr(SORT_LABELS[id])}
-                  </option>
-                ))}
-              </select>
-              <button
-                type="button"
-                onClick={() => setSearch({ asc: asc ? undefined : true })}
-                aria-label={
-                  asc
-                    ? tr("Low: sorted lowest first. Switch to highest first")
-                    : tr("High: sorted highest first. Switch to lowest first")
-                }
-                className="btn-ghost min-h-10 shrink-0 gap-1.5"
-              >
-                {asc ? (
-                  <ArrowUp className="size-4" aria-hidden="true" />
-                ) : (
-                  <ArrowDown className="size-4" aria-hidden="true" />
-                )}
-                {asc ? tr("Low") : tr("High")}
-              </button>
-            </div>
-          </div>
           <ul
             aria-label={tr("Sectors")}
             className="grid items-start gap-2 md:grid-cols-2 lg:hidden"
@@ -437,7 +437,7 @@ export function SectorIntelTable({
             })}
           </ul>
           {/* No sideways scroll box here: it would stop the header row sticking to the page. */}
-          <div className="panel max-lg:hidden">
+          <div className="card max-lg:hidden">
             <table className="w-full text-sm">
               <caption className="sr-only">
                 {tr(
@@ -493,9 +493,7 @@ export function SectorIntelTable({
                             />
                           </label>
                         </td>
-                        <td className="label-mono px-3 py-2 text-muted-foreground">
-                          {ranks.get(s.sector)}
-                        </td>
+                        <td className={T.rank}>{rank2(ranks.get(s.sector) ?? 0)}</td>
                         <td className="px-3 py-2">
                           <span className="flex flex-wrap items-center gap-2">
                             <Link

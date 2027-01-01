@@ -438,7 +438,7 @@ function Authors() {
                   { risingRatio: RISING_RATIO },
                 )}
               >
-                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <div className={cn(T.bar, "mb-4 flex-row flex-wrap items-center justify-between")}>
                   <label className="flex flex-wrap items-center gap-2">
                     <span className="label-mono text-muted-foreground">{tr("Day")}</span>
                     <select
@@ -453,7 +453,7 @@ function Authors() {
                           resetScroll: false,
                         })
                       }
-                      className="label-mono min-h-11 border border-border bg-background px-3 md:pointer-fine:min-h-9"
+                      className="field label-mono min-h-11 px-3 md:pointer-fine:min-h-9"
                       data-testid="rising-day"
                     >
                       <option value="">{tr("Today, live")}</option>
@@ -523,7 +523,10 @@ function Authors() {
                   <>
                     <div
                       ref={listTop}
-                      className="mb-4 flex scroll-mt-[calc(var(--header-h)+1.375rem)] flex-wrap items-center justify-between gap-3"
+                      className={cn(
+                        T.bar,
+                        "mb-3 scroll-mt-[calc(var(--header-h)+1.375rem)] flex-row flex-wrap items-center justify-between",
+                      )}
                     >
                       <span className="label-mono text-muted-foreground">
                         {tr("Moves on file: {n}, since {day}", {
@@ -547,7 +550,7 @@ function Authors() {
                       pages={moves.pages}
                       onPage={goPage}
                       label={tr("Builder moves pages, top")}
-                      className="mb-4"
+                      className="mb-4 justify-end"
                       compact
                     />
                     <ul className="grid grid-cols-1 gap-3" data-testid="moves-cards">

@@ -12,7 +12,7 @@ import {
 } from "react";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 
-import { StateBox } from "@/components/kit";
+import { StateBox, T } from "@/components/kit";
 import { SectionLabel } from "@/components/repo-bits";
 import { useI18n, useNum, useT } from "@/i18n";
 import { formatNumber } from "@/i18n/number";
@@ -416,15 +416,15 @@ export function SectorHistoryChart({
           <summary className="label-mono cursor-pointer py-3.5 text-muted-foreground hover:text-foreground">
             {tr("Show as numbers")}
           </summary>
-          <div className="mt-2 overflow-x-auto">
-            <table className="w-full text-sm">
+          <div className="card mt-2 overflow-x-auto">
+            <table className={T.table}>
               <thead>
-                <tr>
-                  <th scope="col" className="text-left">
+                <tr className={T.headRow}>
+                  <th scope="col" className={T.th}>
                     {tr("Day")}
                   </th>
                   {sectors.map((s) => (
-                    <th key={s} scope="col" className="text-right">
+                    <th key={s} scope="col" className={T.thNum}>
                       {s}
                     </th>
                   ))}
@@ -434,14 +434,17 @@ export function SectorHistoryChart({
                 {[...days].reverse().map((d) => {
                   const i = days.indexOf(d);
                   return (
-                    <tr key={d}>
-                      <th scope="row" className="text-left font-normal">
+                    <tr key={d} className={T.row}>
+                      <th
+                        scope="row"
+                        className={cn(T.td, "whitespace-nowrap text-left font-normal")}
+                      >
                         {dayLabel(d, tag)}
                       </th>
                       {lines.map((l) => {
                         const p = l.points[i];
                         return (
-                          <td key={l.sector} className="num text-right">
+                          <td key={l.sector} className={T.tdNum}>
                             {valueText(p?.value ?? null, metric, tag)}
                             {metric === "gained" && p?.row ? (
                               <span className="ml-1 text-muted-foreground">

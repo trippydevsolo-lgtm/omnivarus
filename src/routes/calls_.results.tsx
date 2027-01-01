@@ -9,7 +9,7 @@ import { z } from "zod";
 
 import { DAY, Outcome, dayTime, growth, type CallRow } from "@/components/call-receipt";
 import { CallsShell } from "@/components/calls-shell";
-import { StateBox, Tile, TileGrid } from "@/components/kit";
+import { StateBox, T, Tile, TileGrid } from "@/components/kit";
 import { Pager } from "@/components/pager";
 import { RouteError } from "@/components/route-states";
 import {
@@ -207,11 +207,8 @@ function ResultsPage() {
           </StateBox>
         ) : (
           <>
-            <div
-              id="results-list"
-              className="mt-10 flex scroll-mt-[calc(var(--header-h)+5.375rem)] flex-wrap items-center justify-between gap-3"
-            >
-              <div className="flex min-w-0 max-w-full flex-wrap items-center gap-3">
+            <div id="results-list" className="mt-10 scroll-mt-[calc(var(--header-h)+5.375rem)]">
+              <div className={T.bar}>
                 <div role="group" aria-label={tr("Show")} className="flex flex-wrap gap-1">
                   {RESULT_SHOWS.map((k) => (
                     <button
@@ -272,13 +269,15 @@ function ResultsPage() {
                   </select>
                 </label>
               </div>
-              <Pager
-                page={view.page}
-                pages={view.pages}
-                onPage={go}
-                label={tr("Results pages, top")}
-                compact
-              />
+              <div className="mt-3 flex justify-end">
+                <Pager
+                  page={view.page}
+                  pages={view.pages}
+                  onPage={go}
+                  label={tr("Results pages, top")}
+                  compact
+                />
+              </div>
             </div>
 
             {view.rows.length === 0 ? (

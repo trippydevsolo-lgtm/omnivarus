@@ -145,7 +145,7 @@ function EvidencePage() {
 
         <div
           id="evidence-list"
-          className="mt-6 grid scroll-mt-[calc(var(--header-h)+5.375rem)] grid-cols-2 gap-2 sm:grid-cols-3"
+          className="card mt-6 grid scroll-mt-[calc(var(--header-h)+5.375rem)] grid-cols-1 gap-2 p-3 sm:grid-cols-3"
         >
           <label className="flex flex-col gap-1">
             <span className="label-mono text-muted-foreground">{tr("Sort")}</span>
@@ -178,7 +178,7 @@ function EvidencePage() {
               ))}
             </select>
           </label>
-          <label className="col-span-2 flex flex-col gap-1 sm:col-span-1">
+          <label className="flex flex-col gap-1">
             <span className="label-mono text-muted-foreground">{tr("Sector")}</span>
             <select
               id={`${ids}-sector`}
