@@ -12,6 +12,7 @@ import { allowRepoAdd } from "./repo-add-limit";
 import { sweepIsDue } from "./sweep-gate";
 
 import { hitRecord } from "./early";
+import { latestGraded } from "./landing-news";
 import { loadCall, loadCallBoard, loadSweepFinds, loadCalls, runSignals } from "./early.server";
 import { loadBuilder } from "./builders.server";
 import {
@@ -100,7 +101,9 @@ export async function loadOverview() {
       .limit(6),
     db
       .from("calls")
-      .select("stars_at_call, stars_7d, stars_30d, checked_7d_at, checked_30d_at")
+      .select(
+        "id, full_name, called_at, stars_at_call, stars_7d, stars_30d, checked_7d_at, checked_30d_at",
+      )
       .order("called_at", { ascending: false })
       .limit(1000),
     db.from("repo_snapshots").select("taken_at").order("taken_at", { ascending: true }).limit(1),
@@ -121,6 +124,7 @@ export async function loadOverview() {
     fresh: sparked.slice(topRows.length),
     signals: signals.error ? null : (signals.data as unknown as SignalCounts),
     record: hitRecord(calls.data ?? []),
+    news: latestGraded(calls.data ?? []),
     since: first.data?.[0]?.taken_at ?? null,
     example,
   };

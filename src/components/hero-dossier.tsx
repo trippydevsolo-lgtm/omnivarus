@@ -19,7 +19,7 @@ export function HeroDossier({
   nameId = "hero-dossier-name",
 }: {
   repo: RepoRow;
-  variant?: "hero" | "chapter";
+  variant?: "hero" | "chapter" | "window";
   nameId?: string;
 }) {
   const num = useNum();
@@ -58,7 +58,11 @@ export function HeroDossier({
   return (
     <article
       aria-labelledby={nameId}
-      className={`hero-dossier relative min-w-0 border bg-background/95 backdrop-blur-md ${hot ? "border-hot glow-hot" : "border-signal glow-signal"}`}
+      className={
+        variant === "window"
+          ? "relative min-w-0"
+          : `hero-dossier panel min-w-0 ${hot ? "shadow-[inset_2px_0_0_var(--hot)]" : "shadow-[inset_2px_0_0_var(--signal)]"}`
+      }
     >
       <header className="flex items-center justify-between gap-3 border-b border-border px-5 py-3">
         <span className={`label-mono flex items-center gap-2 ${accent}`}>
@@ -87,7 +91,7 @@ export function HeroDossier({
           </p>
         ) : null}
 
-        <dl className="panel mt-4 grid grid-cols-2 sm:grid-cols-3">
+        <dl className="well mt-4 grid grid-cols-2 sm:grid-cols-3">
           {facts.map(([label, value]) => (
             <div key={label} className="min-w-0 px-3 py-2.5 shadow-[-1px_-1px_0_0_var(--border)]">
               <dt className="label-mono text-muted-foreground">{label}</dt>
@@ -155,7 +159,7 @@ export function HeroDossier({
         <Link
           to="/repo/$owner/$name"
           params={{ owner: repo.owner, name: repo.name }}
-          className="btn-solid btn-lg"
+          className={variant === "window" ? "btn-line btn-lg" : "btn-solid btn-lg"}
         >
           {tr("Open dossier")} <ArrowUpRight className="size-4" aria-hidden="true" />
         </Link>

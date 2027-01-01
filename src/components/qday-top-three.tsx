@@ -44,8 +44,8 @@ function QdayCard({ row, rank, now }: { row: QdayTopRow; rank: number; now: numb
     <article
       aria-labelledby={id}
       className={cn(
-        "top3-card relative flex h-full min-w-0 flex-col border bg-background/95 px-5 pb-5 pt-5 text-center backdrop-blur-sm",
-        first ? "top3-first border-signal lg:pt-8 lg:pb-7" : "border-signal/45",
+        "top3-card relative flex h-full min-w-0 flex-col px-5 pb-5 pt-5 text-center",
+        first ? "top3-first lg:pt-8 lg:pb-7" : "",
       )}
     >
       {first ? <span className="top3-crown" aria-hidden="true" /> : null}
@@ -71,7 +71,7 @@ function QdayCard({ row, rank, now }: { row: QdayTopRow; rank: number; now: numb
       </p>
       <p className="label-mono mt-1 text-foreground">{pqGrade(row.score)}</p>
 
-      <dl className="mt-4 grid grid-cols-2 border-y border-border py-2.5">
+      <dl className="well mt-4 grid grid-cols-2 py-2.5">
         <div>
           <dt className="label-mono text-muted-foreground">{tr("New standards")}</dt>
           <dd className="mt-0.5 text-sm text-signal">{standards || tr("None found")}</dd>
@@ -156,7 +156,7 @@ export function QdayTopThree() {
   const { data, isPending } = useQuery(boardTopQuery);
   if (!isPending && (!data || data.length === 0)) return null;
   return (
-    <div className="mt-16 border-t border-border pt-12">
+    <div className="mt-20 sm:mt-28">
       <p className="label-mono text-center text-muted-foreground">
         {tr("First-pass readings · not a security audit")}
       </p>
