@@ -65,13 +65,15 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <header>
+    // Centered like the landing page (1 Jan 2027): breadcrumbs, label, h1, intro and any links or
+    // buttons passed in. Section headings further down each page stay aligned with their content.
+    <header className="text-center [&_.flex]:justify-center [&_nav_ol]:justify-center">
       {crumbs}
       <p className="label-mono text-muted-foreground">
         <span className="text-signal">//</span> {label}
       </p>
       <h1 className="display-xl mt-2 break-words uppercase">{title}</h1>
-      {intro ? <p className="mt-4 max-w-2xl text-muted-foreground">{intro}</p> : null}
+      {intro ? <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">{intro}</p> : null}
       {children}
     </header>
   );

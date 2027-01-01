@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-01",
+    title: msg("Page titles are centered"),
+    body: msg(
+      "The title at the top of every page is now centered like the landing page: the breadcrumbs, the small label, the big heading, the intro and the buttons right under it. Section headings further down stay lined up with the tables and text they belong to, so pages still read left to right, and right to left in Arabic. Display only: no database, score, label or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-01",
     title: msg("The Roadmap as a commit graph"),
     body: msg(
       "The main roadmap now reads like a git log: one line from the first shipped item to the last planned one. Shipped items sit on the solid green part as one-line commits with their date where our records give one, and open to show the details. A HEAD marker shows where we are today, work in progress branches off, and planned work sits on the dashed part. The Speed pass item now says later lab runs vary (46 to 67 on 30 Dec 2026) instead of implying the 100 still holds, and the Shipped, In progress and Planned labels are fixed in several languages. Display only: no database, score, label or Call changes.",

@@ -113,7 +113,7 @@ function AuthorPage() {
   return (
     <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
       <div>
-        <div className="max-w-5xl">
+        <div className="mx-auto max-w-5xl">
           <PageHeader
             crumbs={
               <Breadcrumbs>

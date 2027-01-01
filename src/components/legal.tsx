@@ -30,7 +30,7 @@ export function LegalPage({
   const { t: tr, locale } = useI18n();
   return (
     <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
-      <div className="max-w-3xl">
+      <div className="mx-auto max-w-3xl">
         <PageHeader
           crumbs={
             <Breadcrumbs>

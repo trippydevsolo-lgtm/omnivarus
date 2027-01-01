@@ -159,37 +159,40 @@ function ScannerPage() {
 
   return (
     <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
-      <Breadcrumbs>
-        <Link to="/">{tr("Radar")}</Link>
-        {target ? <Link to="/scanner">{tr("Scanner")}</Link> : <span>{tr("Scanner")}</span>}
-        {target ? (
-          <span>
-            {target.owner}/{target.name}
-          </span>
-        ) : null}
-      </Breadcrumbs>
-      <p className="label-mono mt-4 flex flex-wrap gap-x-5 gap-y-2">
-        <Link to="/qday" className="text-signal underline underline-offset-4">
-          {tr("Q-Day clock: what this is about")}
-        </Link>
-        <Link to="/qday/leaderboard" className="text-signal underline underline-offset-4">
-          {tr("Readiness leaderboard")}
-        </Link>
-      </p>
-      <div className="mt-6">
-        <SectionLabel>{tr("Post-quantum scanner · free")}</SectionLabel>
-      </div>
-      <h1 className="display-xl mt-2 max-w-4xl uppercase">
-        {tr("Will this repo survive")} <span className="text-hot">{tr("Q-day?")}</span>
-      </h1>
-      <p className="mt-4 max-w-2xl text-muted-foreground">
-        {tr(
-          "Quantum computers will break RSA and elliptic-curve cryptography. Point the scanner at any public repository to see where those algorithms appear, whether it already speaks ML-KEM or ML-DSA, and what to swap in.",
-        )}
-      </p>
-      <DocsLink to="post-quantum" className="mt-3">
-        {tr("How the scan works and what it doesn't check")}
-      </DocsLink>
+      {/* Title block centered like every PageHeader; the steps and form below stay left. */}
+      <header className="text-center [&_.flex]:justify-center [&_nav_ol]:justify-center">
+        <Breadcrumbs>
+          <Link to="/">{tr("Radar")}</Link>
+          {target ? <Link to="/scanner">{tr("Scanner")}</Link> : <span>{tr("Scanner")}</span>}
+          {target ? (
+            <span>
+              {target.owner}/{target.name}
+            </span>
+          ) : null}
+        </Breadcrumbs>
+        <p className="label-mono mt-4 flex flex-wrap gap-x-5 gap-y-2">
+          <Link to="/qday" className="text-signal underline underline-offset-4">
+            {tr("Q-Day clock: what this is about")}
+          </Link>
+          <Link to="/qday/leaderboard" className="text-signal underline underline-offset-4">
+            {tr("Readiness leaderboard")}
+          </Link>
+        </p>
+        <div className="mt-6">
+          <SectionLabel>{tr("Post-quantum scanner · free")}</SectionLabel>
+        </div>
+        <h1 className="display-xl mx-auto mt-2 max-w-4xl uppercase">
+          {tr("Will this repo survive")} <span className="text-hot">{tr("Q-day?")}</span>
+        </h1>
+        <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
+          {tr(
+            "Quantum computers will break RSA and elliptic-curve cryptography. Point the scanner at any public repository to see where those algorithms appear, whether it already speaks ML-KEM or ML-DSA, and what to swap in.",
+          )}
+        </p>
+        <DocsLink to="post-quantum" className="mt-3">
+          {tr("How the scan works and what it doesn't check")}
+        </DocsLink>
+      </header>
 
       <StepTrail now={currentStep(target !== null, Boolean(scan))} />
 
