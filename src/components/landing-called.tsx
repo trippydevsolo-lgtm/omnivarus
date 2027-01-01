@@ -140,7 +140,7 @@ export function CalledItView({
           ))}
         </ol>
       )}
-      <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
+      <p className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
         <Link
           to="/calls"
           className="label-mono inline-flex min-h-8 items-center text-signal hover:text-foreground"

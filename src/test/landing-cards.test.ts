@@ -35,3 +35,21 @@ describe("landing card system", () => {
     expect(src).toContain('"{n} commits"');
   });
 });
+
+describe("section endings and phone action buttons", () => {
+  it("fades the node backdrop through its parent mask instead of replacing it", () => {
+    expect(read("routes/index.tsx")).toContain('<div className="fx-nodes absolute inset-0" />');
+  });
+
+  it("keeps wide-screen spacing larger than phones", () => {
+    expect(read("routes/index.tsx")).toContain('const PAD = "py-16 sm:py-28 lg:py-40 2xl:py-48";');
+  });
+
+  it("shows Watch and Add to compare as icons on phones, words kept for screen readers", () => {
+    for (const f of ["components/repo-bits.tsx", "components/compare-tray.tsx"]) {
+      const src = read(f);
+      expect(src, f).toContain('className="label-mono max-sm:sr-only"');
+      expect(src, f).toContain("title={");
+    }
+  });
+});

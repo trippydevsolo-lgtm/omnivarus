@@ -13,7 +13,7 @@ export function LandingTools() {
   const tr = useT();
   return (
     <nav aria-label={tr("Public tools")} className="mt-4">
-      <ul className="flex flex-wrap gap-2">
+      <ul className="flex flex-wrap justify-center gap-2">
         {LANDING_TOOLS.map((tool) => (
           <li key={tool.label}>
             {tool.docs ? (

@@ -21,6 +21,7 @@ export function CompareButton({ fullName, withLabel }: { fullName: string; withL
     <button
       type="button"
       aria-pressed={inTray}
+      title={inTray ? tr("In compare") : tr("Add to compare")}
       aria-label={
         withLabel
           ? undefined
@@ -39,13 +40,14 @@ export function CompareButton({ fullName, withLabel }: { fullName: string; withL
       }}
       className={cn(
         "inline-flex shrink-0 items-center justify-center gap-2 border px-2 py-1.5 transition-colors hover:border-signal hover:text-signal",
-        withLabel ? "min-h-11 px-3" : "min-h-9 min-w-9",
+        withLabel ? "min-h-11 min-w-11 px-3" : "min-h-9 min-w-9",
         inTray ? "border-signal text-signal" : "border-border text-muted-foreground",
       )}
     >
       <GitCompareArrows className="size-4" aria-hidden="true" />
       {withLabel ? (
-        <span className="label-mono">
+        // Phones show the icon only; the words stay for screen readers and wider screens.
+        <span className="label-mono max-sm:sr-only">
           {inTray ? tr("In compare") : tr("Add to compare")}
           <span className="sr-only"> {fullName}</span>
         </span>

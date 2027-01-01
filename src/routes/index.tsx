@@ -103,7 +103,8 @@ const WRAP = "mx-auto max-w-[100rem] px-4 sm:px-6";
 const H2 = "display-xl mt-2 uppercase";
 const H2_SPLIT = "display-lg mt-2 uppercase";
 // No rules or bands between chapters (1 Jan 2027 V3 pass): space alone separates them.
-const PAD = "py-16 sm:py-28 lg:py-36";
+// Phones keep tight gaps; wide screens get more air between chapters.
+const PAD = "py-16 sm:py-28 lg:py-40 2xl:py-48";
 const LEAD = "mt-4 max-w-2xl text-muted-foreground";
 
 const SIGNALS = [
@@ -573,7 +574,7 @@ function Index() {
           ))}
         </ol>
         <LandingTools />
-        <p className="mt-3 text-sm text-muted-foreground">
+        <p className="mt-4 text-center text-sm text-muted-foreground">
           {tr("Signals are not advice and scans are not security audits.")}{" "}
           <Link to="/disclaimer" className="text-signal underline underline-offset-4">
             {tr("Read the disclaimer")}
@@ -632,12 +633,12 @@ function Index() {
                 </li>
               ))}
             </ol>
-            <p className="mt-3 text-xs text-muted-foreground">
-              {tr("Counted across every tracked repo, updated as readings come in.")}
-            </p>
-            <DocsLink to="labels" className="mt-4">
-              {tr("How labels work / why Breakout can be 0")}
-            </DocsLink>
+            <div className="mt-4 flex flex-col items-center gap-3 text-center">
+              <p className="text-xs text-muted-foreground">
+                {tr("Counted across every tracked repo, updated as readings come in.")}
+              </p>
+              <DocsLink to="labels">{tr("How labels work / why Breakout can be 0")}</DocsLink>
+            </div>
           </div>
         </div>
       </section>
@@ -715,7 +716,7 @@ function Index() {
               </div>
               <Link
                 to="/screener"
-                className="label-mono mt-4 inline-flex min-h-11 items-center gap-2 text-signal hover:text-foreground"
+                className="label-mono mx-auto mt-4 flex min-h-11 w-fit items-center gap-2 text-signal hover:text-foreground"
               >
                 {tr("View full screener")} <ArrowUpRight className="size-3.5" />
               </Link>
@@ -748,7 +749,7 @@ function Index() {
           >
             <SectorHeatBoard fallback={countSectors} showAll={false} />
           </LazyInView>
-          <Link to="/sectors" className="btn-line mt-6 gap-2">
+          <Link to="/sectors" className="btn-line mx-auto mt-8 flex w-fit gap-2">
             {tr("All {sectorCount} sectors", { sectorCount: SECTOR_COUNT })}{" "}
             <ArrowRight className="size-3.5" aria-hidden="true" />
           </Link>
@@ -851,7 +852,9 @@ function Index() {
         {...chapter("open", "steps")}
         className="relative scroll-mt-(--header-h) overflow-hidden"
       >
-        <div className="fx-bg fx-nodes" aria-hidden="true" />
+        <div className="fx-bg" aria-hidden="true">
+          <div className="fx-nodes absolute inset-0" />
+        </div>
         <div className={`relative ${WRAP} ${PAD}`}>
           <CenterHead
             className="mb-10"

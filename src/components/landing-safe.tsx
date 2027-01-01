@@ -64,7 +64,7 @@ export function SafeChecklist({
           "What we don't check: no code execution, no smart-contract audits, no runtime behaviour.",
         )}
       </p>
-      <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+      <p className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
         <DocsLink to="malware-guard">{tr("Malware guard")}</DocsLink>
         <DocsLink to="limitations">{tr("Known limits")}</DocsLink>
         <DocsLink to="star-check">{tr("Star check")}</DocsLink>

@@ -4271,7 +4271,9 @@
   "Home page: every box is a card": "bf4e8cb0a2",
   "{n} commit": "7f84d95cec",
   "{n} commits": "23c25594de",
-  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206"
+  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206",
+  "Home page: calmer section endings": "0ad691429e",
+  "Each home page section now ends in the middle, under its heading, with its last link or note centred, and the faint backgrounds fade out at the top and bottom of every section instead of stopping at a hard line. Desktop and wide screens get more space between sections; phones keep the tighter spacing. On phones, the Watch and Add to compare buttons on the dossier and home page show only their icon, with the words kept for screen readers and as a tooltip. Display only: no database, score, label, flag or Call changes.": "6be20ceac1"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -8563,7 +8565,9 @@
   "Home page: every box is a card": "bf4e8cb0a2",
   "{n} commit": "7f84d95cec",
   "{n} commits": "23c25594de",
-  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206"
+  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206",
+  "Home page: calmer section endings": "0ad691429e",
+  "Each home page section now ends in the middle, under its heading, with its last link or note centred, and the faint backgrounds fade out at the top and bottom of every section instead of stopping at a hard line. Desktop and wide screens get more space between sections; phones keep the tighter spacing. On phones, the Watch and Add to compare buttons on the dossier and home page show only their icon, with the words kept for screen readers and as a tooltip. Display only: no database, score, label, flag or Call changes.": "6be20ceac1"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -12855,7 +12859,9 @@
   "Home page: every box is a card": "bf4e8cb0a2",
   "{n} commit": "7f84d95cec",
   "{n} commits": "23c25594de",
-  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206"
+  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206",
+  "Home page: calmer section endings": "0ad691429e",
+  "Each home page section now ends in the middle, under its heading, with its last link or note centred, and the faint backgrounds fade out at the top and bottom of every section instead of stopping at a hard line. Desktop and wide screens get more space between sections; phones keep the tighter spacing. On phones, the Watch and Add to compare buttons on the dossier and home page show only their icon, with the words kept for screen readers and as a tooltip. Display only: no database, score, label, flag or Call changes.": "6be20ceac1"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -17147,7 +17153,9 @@
   "Home page: every box is a card": "bf4e8cb0a2",
   "{n} commit": "7f84d95cec",
   "{n} commits": "23c25594de",
-  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206"
+  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206",
+  "Home page: calmer section endings": "0ad691429e",
+  "Each home page section now ends in the middle, under its heading, with its last link or note centred, and the faint backgrounds fade out at the top and bottom of every section instead of stopping at a hard line. Desktop and wide screens get more space between sections; phones keep the tighter spacing. On phones, the Watch and Add to compare buttons on the dossier and home page show only their icon, with the words kept for screen readers and as a tooltip. Display only: no database, score, label, flag or Call changes.": "6be20ceac1"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -21439,7 +21447,9 @@
   "Home page: every box is a card": "bf4e8cb0a2",
   "{n} commit": "7f84d95cec",
   "{n} commits": "23c25594de",
-  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206"
+  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206",
+  "Home page: calmer section endings": "0ad691429e",
+  "Each home page section now ends in the middle, under its heading, with its last link or note centred, and the faint backgrounds fade out at the top and bottom of every section instead of stopping at a hard line. Desktop and wide screens get more space between sections; phones keep the tighter spacing. On phones, the Watch and Add to compare buttons on the dossier and home page show only their icon, with the words kept for screen readers and as a tooltip. Display only: no database, score, label, flag or Call changes.": "6be20ceac1"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -25733,7 +25743,9 @@
   "Home page: every box is a card": "bf4e8cb0a2",
   "{n} commit": "7f84d95cec",
   "{n} commits": "23c25594de",
-  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206"
+  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206",
+  "Home page: calmer section endings": "0ad691429e",
+  "Each home page section now ends in the middle, under its heading, with its last link or note centred, and the faint backgrounds fade out at the top and bottom of every section instead of stopping at a hard line. Desktop and wide screens get more space between sections; phones keep the tighter spacing. On phones, the Watch and Add to compare buttons on the dossier and home page show only their icon, with the words kept for screen readers and as a tooltip. Display only: no database, score, label, flag or Call changes.": "6be20ceac1"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -30005,7 +30017,9 @@
   "Home page: every box is a card": "bf4e8cb0a2",
   "{n} commit": "7f84d95cec",
   "{n} commits": "23c25594de",
-  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206"
+  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206",
+  "Home page: calmer section endings": "0ad691429e",
+  "Each home page section now ends in the middle, under its heading, with its last link or note centred, and the faint backgrounds fade out at the top and bottom of every section instead of stopping at a hard line. Desktop and wide screens get more space between sections; phones keep the tighter spacing. On phones, the Watch and Add to compare buttons on the dossier and home page show only their icon, with the words kept for screen readers and as a tooltip. Display only: no database, score, label, flag or Call changes.": "6be20ceac1"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -34277,7 +34291,9 @@
   "Home page: every box is a card": "bf4e8cb0a2",
   "{n} commit": "7f84d95cec",
   "{n} commits": "23c25594de",
-  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206"
+  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206",
+  "Home page: calmer section endings": "0ad691429e",
+  "Each home page section now ends in the middle, under its heading, with its last link or note centred, and the faint backgrounds fade out at the top and bottom of every section instead of stopping at a hard line. Desktop and wide screens get more space between sections; phones keep the tighter spacing. On phones, the Watch and Add to compare buttons on the dossier and home page show only their icon, with the words kept for screen readers and as a tooltip. Display only: no database, score, label, flag or Call changes.": "6be20ceac1"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -38550,7 +38566,9 @@
   "Home page: every box is a card": "bf4e8cb0a2",
   "{n} commit": "7f84d95cec",
   "{n} commits": "23c25594de",
-  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206"
+  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206",
+  "Home page: calmer section endings": "0ad691429e",
+  "Each home page section now ends in the middle, under its heading, with its last link or note centred, and the faint backgrounds fade out at the top and bottom of every section instead of stopping at a hard line. Desktop and wide screens get more space between sections; phones keep the tighter spacing. On phones, the Watch and Add to compare buttons on the dossier and home page show only their icon, with the words kept for screen readers and as a tooltip. Display only: no database, score, label, flag or Call changes.": "6be20ceac1"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -42844,7 +42862,9 @@
   "Home page: every box is a card": "bf4e8cb0a2",
   "{n} commit": "7f84d95cec",
   "{n} commits": "23c25594de",
-  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206"
+  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206",
+  "Home page: calmer section endings": "0ad691429e",
+  "Each home page section now ends in the middle, under its heading, with its last link or note centred, and the faint backgrounds fade out at the top and bottom of every section instead of stopping at a hard line. Desktop and wide screens get more space between sections; phones keep the tighter spacing. On phones, the Watch and Add to compare buttons on the dossier and home page show only their icon, with the words kept for screen readers and as a tooltip. Display only: no database, score, label, flag or Call changes.": "6be20ceac1"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -47136,6 +47156,8 @@
   "Home page: every box is a card": "bf4e8cb0a2",
   "{n} commit": "7f84d95cec",
   "{n} commits": "23c25594de",
-  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206"
+  "The rest of the home page now uses the new card design: the four things Omnivarus does, the signal-label counts, the Early Signal parts and Top 5, the latest Calls, the safety checklist, the Q-Day checks and Top 3, the formulas, the Omnivarus repo card and the closing call to action. Each of the four offers has a numbered tab and an outlined action in its footer. The hover text on a contributor now says “1 commit” instead of “1 commits”, in every language. Display only: no database, score, label, flag or Call changes.": "eb3de16206",
+  "Home page: calmer section endings": "0ad691429e",
+  "Each home page section now ends in the middle, under its heading, with its last link or note centred, and the faint backgrounds fade out at the top and bottom of every section instead of stopping at a hard line. Desktop and wide screens get more space between sections; phones keep the tighter spacing. On phones, the Watch and Add to compare buttons on the dossier and home page show only their icon, with the words kept for screen readers and as a tooltip. Display only: no database, score, label, flag or Call changes.": "6be20ceac1"
  }
 }
