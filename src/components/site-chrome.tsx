@@ -43,6 +43,7 @@ import { formatCompact, timeAgo } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 import { LanguagePicker } from "@/components/language-picker";
 import { useWatchlistAlerts } from "@/hooks/use-watchlist-alerts";
+import { useTabBarHidden } from "@/lib/use-tabbar-hidden";
 import { useI18n, useT, type MessageKey, useTimeAgo } from "@/i18n";
 
 /** Small count on the Watchlist link when watched repos changed signal label (Docs #watchlist-alerts). */
@@ -220,12 +221,18 @@ function useHeaderHeight(ref: RefObject<HTMLElement | null>) {
     const el = ref.current;
     if (!el || typeof ResizeObserver === "undefined") return;
     const root = document.documentElement;
-    const set = () => root.style.setProperty("--header-h", `${Math.round(el.offsetHeight)}px`);
+    // On wide screens the header floats below the top edge, so its sticky `top` counts too.
+    const set = () => {
+      const top = parseFloat(getComputedStyle(el).top) || 0;
+      root.style.setProperty("--header-h", `${Math.round(el.offsetHeight + top)}px`);
+    };
     set();
     const ro = new ResizeObserver(set);
     ro.observe(el);
+    window.addEventListener("resize", set);
     return () => {
       ro.disconnect();
+      window.removeEventListener("resize", set);
       root.style.removeProperty("--header-h");
     };
   }, [ref]);
@@ -238,41 +245,43 @@ export function SiteHeader() {
   return (
     <header
       ref={ref}
-      className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md"
+      className="nav-float sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md"
     >
-      <div className="mx-auto flex max-w-[100rem] items-center gap-2 px-3 py-3 min-[24rem]:gap-4 min-[24rem]:px-4 sm:px-6">
-        <Link to="/" className="flex shrink-0 items-center gap-2.5 text-signal">
-          <BrandMark className="size-8" />
-          <span className="font-display text-base font-bold tracking-tight text-foreground max-[30rem]:sr-only">
-            OMNI<span className="text-signal">VARUS</span>
-          </span>
-        </Link>
-        <nav aria-label={t("Main")} className="hidden xl:block">
-          <GroupMenus alert={<WatchlistAlertDot />} />
-        </nav>
-        <div className="ml-auto flex shrink-0 items-center gap-1.5 min-[24rem]:gap-2">
-          <LanguagePicker />
-          <HelpButton />
-          <button
-            type="button"
-            onClick={openPalette}
-            className="btn-ghost btn-sm shrink-0 text-muted-foreground"
-          >
-            <Search className="size-3.5" />
-            <span className="hidden whitespace-nowrap sm:inline">
-              {t("search.label")}
-              <span className="xl:hidden 2xl:inline">{t("search.repos")}</span>
+      <div className="nav-float-panel">
+        <div className="mx-auto flex max-w-[100rem] items-center gap-2 px-3 py-3 min-[24rem]:gap-4 min-[24rem]:px-4 sm:px-6">
+          <Link to="/" className="flex shrink-0 items-center gap-2.5 text-signal">
+            <BrandMark className="size-8" />
+            <span className="font-display text-base font-bold tracking-tight text-foreground max-[30rem]:sr-only">
+              OMNI<span className="text-signal">VARUS</span>
             </span>
-            <span className="sr-only sm:hidden">{t("search.full")}</span>
-            <kbd className="kbd hidden sm:inline-block">/</kbd>
-          </button>
+          </Link>
+          <nav aria-label={t("Main")} className="hidden xl:block">
+            <GroupMenus alert={<WatchlistAlertDot />} />
+          </nav>
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 min-[24rem]:gap-2">
+            <LanguagePicker />
+            <HelpButton />
+            <button
+              type="button"
+              onClick={openPalette}
+              className="btn-ghost btn-sm shrink-0 text-muted-foreground"
+            >
+              <Search className="size-3.5" />
+              <span className="hidden whitespace-nowrap sm:inline">
+                {t("search.label")}
+                <span className="xl:hidden 2xl:inline">{t("search.repos")}</span>
+              </span>
+              <span className="sr-only sm:hidden">{t("search.full")}</span>
+              <kbd className="kbd hidden sm:inline-block">/</kbd>
+            </button>
+          </div>
+          <AccountControl />
         </div>
-        <AccountControl />
-      </div>
-      <TabletNav />
-      <div className="border-t border-border bg-surface">
-        <div className="mx-auto max-w-[100rem] px-4 py-1.5 sm:px-6">
-          <StatusStrip />
+        <TabletNav />
+        <div className="nav-float-strip border-t border-border bg-surface">
+          <div className="mx-auto max-w-[100rem] px-4 py-1.5 sm:px-6">
+            <StatusStrip />
+          </div>
         </div>
       </div>
     </header>
@@ -300,12 +309,20 @@ const TABS = [
 export function MobileTabBar() {
   const t = useT();
   const [open, setOpen] = useState(false);
+  const { pathname } = useNavLocation();
+  const hidden = useTabBarHidden(pathname) && !open;
   const tab =
     "flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 px-0.5 py-2 font-mono text-[0.625rem] uppercase tracking-tight min-[340px]:text-[0.6875rem] min-[340px]:tracking-normal min-[360px]:text-xs min-[420px]:tracking-wider";
   return (
     <nav
       aria-label={t("Main")}
-      className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+      aria-hidden={hidden || undefined}
+      inert={hidden || undefined}
+      data-hidden={hidden || undefined}
+      className={cn(
+        "fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md transition-transform duration-200 ease-out motion-reduce:transition-none md:hidden",
+        hidden && "translate-y-full",
+      )}
     >
       {TABS.map((tb) => (
         <Link
@@ -409,6 +426,7 @@ export function BackToTop() {
         window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" });
         document.getElementById("main-content")?.focus({ preventScroll: true });
       }}
+      data-above-tabbar=""
       className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] right-4 z-30 inline-flex size-11 items-center justify-center border border-signal/60 bg-background/90 text-signal backdrop-blur-sm transition-colors hover:bg-signal hover:text-primary-foreground md:bottom-6 md:right-6"
     >
       <ArrowUp className="size-5" aria-hidden="true" />

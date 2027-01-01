@@ -1272,3 +1272,47 @@ main section[data-chapter] {
     animation: none;
   }
 }
+
+/* Floating nav (1 Jan 2027): on wide screens the header detaches from the top edge and becomes a
+   cut-corner panel in the content column, like the overlays. Phone and tablet keep the full-width bar. */
+@media (min-width: 80rem) {
+  .nav-float {
+    top: 0.75rem;
+    margin-top: 0.75rem;
+    padding-inline: 1.5rem;
+    border-bottom: 0;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .nav-float-panel {
+    max-width: calc(100rem - 3rem);
+    margin-inline: auto;
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--panel-top) 92%, transparent),
+      color-mix(in oklab, var(--panel-bottom) 92%, transparent)
+    );
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, var(--foreground) 16%, transparent),
+      inset 0 1px 0 color-mix(in oklab, white 9%, transparent);
+    clip-path: polygon(0 0, calc(100% - 0.625rem) 0, 100% 0.625rem, 100% 100%, 0 100%);
+  }
+  .nav-float-panel > div:first-child,
+  .nav-float-strip > div {
+    padding-inline: 1rem;
+  }
+  .nav-float-strip {
+    background: transparent;
+    border-color: color-mix(in oklab, var(--foreground) 10%, transparent);
+  }
+}
+
+/* While the phone tab bar is tucked away over the landing hero, things that sit above it drop down. */
+@media (max-width: 47.99rem) {
+  html[data-tabbar="hidden"] [data-above-tabbar] {
+    bottom: calc(0.5rem + env(safe-area-inset-bottom));
+  }
+}

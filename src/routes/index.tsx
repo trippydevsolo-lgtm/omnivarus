@@ -416,7 +416,7 @@ function Index() {
     <>
       <ChapterRail />
       {/* Hero: news chip, the promise, one search box, and a product window of live views */}
-      <section className="relative overflow-hidden">
+      <section data-hero="" className="relative overflow-hidden">
         <img
           src={heroImage}
           alt=""
@@ -444,6 +444,9 @@ function Index() {
                         pct: num(news.pct),
                       })
                     : tr("Call #{n} graded: missed the 7-day bar", { n: news.n })}
+                </span>
+                <span aria-hidden="true" className="text-muted-foreground">
+                  ·
                 </span>
                 <span className={news.hit ? "text-signal" : "text-foreground"}>
                   {news.hit ? tr("Hit") : tr("Miss")}
