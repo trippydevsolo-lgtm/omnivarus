@@ -25,7 +25,7 @@ import {
   type SinceGrade,
 } from "@/lib/call-results";
 import { CALLED_PAGE_SIZE, pageOf } from "@/lib/called-list";
-import { HIT_30D, HIT_7D, MIN_RATE_CALLS, rateText } from "@/lib/early";
+import { HIT_30D, HIT_7D, MIN_RATE_CALLS, callOutcome, rateText } from "@/lib/early";
 import { shareImage, previewText } from "@/lib/feeds";
 import { callsQuery } from "@/lib/radar.queries";
 import { cn } from "@/lib/utils";
@@ -154,7 +154,7 @@ function ResultsPage() {
           )}
         </p>
 
-        <TileGrid className="mt-8 grid-cols-2 md:grid-cols-4">
+        <TileGrid card className="mt-8 grid-cols-2 md:grid-cols-4">
           <Tile
             label={tr("7-day hit rate")}
             info="hitRate"
@@ -231,8 +231,8 @@ function ResultsPage() {
                       className={cn(
                         "label-mono inline-flex min-h-11 items-center border px-3 md:min-h-9",
                         k === show
-                          ? "border-signal text-signal"
-                          : "border-border text-muted-foreground hover:border-signal hover:text-signal",
+                          ? "is-on border-signal"
+                          : "border-border text-muted-foreground hover:border-signal hover:text-foreground",
                       )}
                     >
                       {tr(SHOW_LABELS[k])}
@@ -284,7 +284,7 @@ function ResultsPage() {
             {view.rows.length === 0 ? (
               <StateBox className="mt-4">{tr("No calls match. Try All.")}</StateBox>
             ) : (
-              <ol className="mt-4 grid gap-2">
+              <ol className="mt-4 grid grid-cols-1 gap-3 xl:grid-cols-2">
                 {view.rows.map((r) => (
                   <ResultItem key={r.c.id} r={r} />
                 ))}
@@ -318,121 +318,134 @@ function ResultItem({ r }: { r: ResultRow<CallRow> }) {
   const num = useNum();
   const { c, n } = r;
   const [owner = "", name = ""] = c.full_name.split("/");
+  // The tab shows the latest final grade: red only for a Miss, green for a Hit.
+  const g7 = callOutcome(c.stars_at_call, c.stars_7d, HIT_7D, c.checked_7d_at ?? null);
+  const g30 = callOutcome(c.stars_at_call, c.stars_30d, HIT_30D, c.checked_30d_at ?? null);
+  const latest = g30 !== "pending" ? g30 : g7;
+  const tone = latest === "hit" ? "signal" : latest === "pending" ? undefined : "miss";
   return (
-    <li
-      className="panel grid grid-cols-1 gap-4 p-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,2.4fr)_minmax(0,1fr)] lg:items-center"
-      data-testid="result-row"
-    >
-      <div className="min-w-0">
-        <p className="label-mono text-muted-foreground">
-          {tr("Call #{n}", { n })} · {dayTime(c.called_at)}
-        </p>
-        <Link
-          to="/repo/$owner/$name"
-          params={{ owner, name }}
-          className="mt-1 inline-flex min-h-11 items-center break-all font-mono text-base hover:text-signal"
-        >
-          <span className="text-muted-foreground">{owner}/</span>
-          {name}
-        </Link>
-      </div>
-      <dl className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
-        <div>
-          <dt className="label-mono text-muted-foreground">{tr("Stars at call")}</dt>
-          <dd className="mt-1 font-mono tabular-nums">{num(c.stars_at_call)}</dd>
-        </div>
-        <div>
-          <dt className="label-mono text-muted-foreground">{tr("7 days later")}</dt>
-          <dd className="mt-1 [&>span]:items-start [&>span]:justify-start [&>span]:text-left">
-            <Outcome
-              at={c.stars_at_call}
-              later={c.stars_7d}
-              checkedAt={c.checked_7d_at ?? null}
-              stamp
-              needed={HIT_7D}
-              calledAt={c.called_at}
-              afterDays={7}
-            />
-          </dd>
-        </div>
-        <div>
-          <dt className="label-mono text-muted-foreground">{tr("30 days later")}</dt>
-          <dd className="mt-1 [&>span]:items-start [&>span]:justify-start [&>span]:text-left">
-            <Outcome
-              at={c.stars_at_call}
-              later={c.stars_30d}
-              checkedAt={c.checked_30d_at ?? null}
-              stamp
-              needed={HIT_30D}
-              calledAt={c.called_at}
-              afterDays={30}
-            />
-          </dd>
-        </div>
-        <div>
-          <dt className="label-mono text-muted-foreground">{tr("Stars now")}</dt>
-          <dd className="mt-1 font-mono tabular-nums">
-            {c.stars_now === null ? (
-              "—"
-            ) : (
-              <>
-                {num(c.stars_now)}{" "}
-                <span className="text-muted-foreground">
-                  ({growth(c.stars_at_call, c.stars_now)})
-                </span>
-              </>
-            )}
-          </dd>
-          {c.stars_now !== null && c.stars_now_at ? (
-            <dd className="label-mono mt-1 text-muted-foreground">
-              {tr("Stars read {when}", { when: dayTime(c.stars_now_at) })}
-            </dd>
-          ) : null}
-        </div>
-      </dl>
-      <div className="flex flex-wrap items-center justify-between gap-3 lg:flex-col lg:items-end">
-        {r.since ? (
-          <span className="flex flex-col gap-1 lg:items-end">
-            <span className="label-mono text-muted-foreground">{tr("Since the grade")}</span>
-            <span
-              className={cn(
-                "tag",
-                r.since === "holding" || r.since === "late"
-                  ? "border-signal text-signal"
-                  : "border-foreground text-foreground",
-              )}
-              data-testid="since-grade"
-            >
-              {tr(SINCE_LABELS[r.since])}
+    <li className="min-w-0" data-testid="result-row">
+      <article className="card row-tap h-full">
+        <span className="flex h-6 items-start gap-1">
+          <Link
+            to="/calls/$n"
+            params={{ n: String(n) }}
+            className="card-tab num hover:brightness-125"
+            data-tone={tone}
+          >
+            {tr("Call #{n}", { n })}
+          </Link>
+        </span>
+        <div className="px-4 pt-3">
+          <p className="label-mono text-muted-foreground">{dayTime(c.called_at)}</p>
+          <Link
+            to="/repo/$owner/$name"
+            params={{ owner, name }}
+            className="mt-1 inline-flex min-h-11 min-w-0 items-center break-words font-mono text-base hover:text-signal"
+          >
+            <span className="min-w-0">
+              <span className="text-muted-foreground">{owner}/</span>
+              <wbr />
+              {name}
             </span>
-            {r.pctSince !== null && c.stars_now !== null ? (
-              <span
-                className="font-mono text-xs tabular-nums text-muted-foreground"
-                data-testid="growth-since-reading"
-              >
-                {r.latest === 30
-                  ? tr("{pct} since the 30-day reading", {
-                      pct: growth(c.stars_30d ?? 0, c.stars_now),
-                    })
-                  : tr("{pct} since the 7-day reading", {
-                      pct: growth(c.stars_7d ?? 0, c.stars_now),
-                    })}
-              </span>
+          </Link>
+        </div>
+        <dl className="card-stats mt-2 px-4">
+          <div>
+            <dt className="label-mono text-muted-foreground">{tr("Stars at call")}</dt>
+            <dd className="mt-1 font-mono text-sm tabular-nums">{num(c.stars_at_call)}</dd>
+          </div>
+          <div>
+            <dt className="label-mono text-muted-foreground">{tr("Stars now")}</dt>
+            <dd className="mt-1 font-mono text-sm tabular-nums">
+              {c.stars_now === null ? "—" : num(c.stars_now)}
+            </dd>
+            {c.stars_now !== null ? (
+              <dd className="label-mono mt-0.5 text-signal">
+                {growth(c.stars_at_call, c.stars_now)}
+              </dd>
             ) : null}
-          </span>
-        ) : (
-          <span className="label-mono text-muted-foreground">{tr("Not graded yet")}</span>
-        )}
-        <Link
-          to="/calls/$n"
-          params={{ n: String(n) }}
-          className="btn-line inline-flex min-h-11 items-center gap-1.5 md:min-h-9"
-          aria-label={tr("Open the receipt for Call #{n}", { n })}
-        >
-          {tr("Receipt")}
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </Link>
-      </div>
+          </div>
+        </dl>
+        {c.stars_now !== null && c.stars_now_at ? (
+          <p className="label-mono mt-2 px-4 text-muted-foreground">
+            {tr("Stars read {when}", { when: dayTime(c.stars_now_at) })}
+          </p>
+        ) : null}
+        <dl className="mx-4 mt-4 grid grid-cols-1 gap-4 border-t border-border/60 pt-4 text-sm sm:grid-cols-2">
+          <div className="min-w-0">
+            <dt className="label-mono text-muted-foreground">{tr("7 days later")}</dt>
+            <dd className="mt-1 [&>span]:items-start [&>span]:justify-start [&>span]:text-left">
+              <Outcome
+                at={c.stars_at_call}
+                later={c.stars_7d}
+                checkedAt={c.checked_7d_at ?? null}
+                stamp
+                needed={HIT_7D}
+                calledAt={c.called_at}
+                afterDays={7}
+              />
+            </dd>
+          </div>
+          <div className="min-w-0">
+            <dt className="label-mono text-muted-foreground">{tr("30 days later")}</dt>
+            <dd className="mt-1 [&>span]:items-start [&>span]:justify-start [&>span]:text-left">
+              <Outcome
+                at={c.stars_at_call}
+                later={c.stars_30d}
+                checkedAt={c.checked_30d_at ?? null}
+                stamp
+                needed={HIT_30D}
+                calledAt={c.called_at}
+                afterDays={30}
+              />
+            </dd>
+          </div>
+        </dl>
+        <div className="card-foot mt-4 px-4 py-3">
+          {r.since ? (
+            <span className="flex min-w-0 flex-col items-start gap-1">
+              <span className="label-mono text-muted-foreground">{tr("Since the grade")}</span>
+              <span
+                className={cn(
+                  "tag",
+                  r.since === "holding" || r.since === "late"
+                    ? "border-signal text-signal"
+                    : "border-foreground text-foreground",
+                )}
+                data-testid="since-grade"
+              >
+                {tr(SINCE_LABELS[r.since])}
+              </span>
+              {r.pctSince !== null && c.stars_now !== null ? (
+                <span
+                  className="font-mono text-xs tabular-nums text-muted-foreground"
+                  data-testid="growth-since-reading"
+                >
+                  {r.latest === 30
+                    ? tr("{pct} since the 30-day reading", {
+                        pct: growth(c.stars_30d ?? 0, c.stars_now),
+                      })
+                    : tr("{pct} since the 7-day reading", {
+                        pct: growth(c.stars_7d ?? 0, c.stars_now),
+                      })}
+                </span>
+              ) : null}
+            </span>
+          ) : (
+            <span className="label-mono text-muted-foreground">{tr("Not graded yet")}</span>
+          )}
+          <Link
+            to="/calls/$n"
+            params={{ n: String(n) }}
+            className="btn-cut min-h-11 self-end md:pointer-fine:min-h-9"
+            aria-label={tr("Open the receipt for Call #{n}", { n })}
+          >
+            {tr("Receipt")}
+            <ArrowRight className="size-3" aria-hidden="true" />
+          </Link>
+        </div>
+      </article>
     </li>
   );
 }

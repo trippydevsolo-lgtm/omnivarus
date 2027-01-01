@@ -169,7 +169,7 @@ function CalledPage() {
                 )}
               </p>
             ) : null}
-            <ol className="mt-3 grid gap-2">
+            <ol className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
               {view.rows.map(({ c, n }) => (
                 <CalledRow key={c.id} c={c} n={n} now={now} />
               ))}

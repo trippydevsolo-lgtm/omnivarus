@@ -43,140 +43,144 @@ export function CalledRow({ c, n, now }: { c: CallRow; n: number; now: number })
   // After the 7-day grade, progress toward +25% by day 30, from the same start point.
   const p30 = latest === 7 ? callProgress(c.stars_at_call, c.stars_now, HIT_30D) : null;
   const pct30 = p30 ? Math.round(p30.toTarget * 100) : 0;
+  const tone = latest === null ? undefined : grade === "hit" ? "signal" : "miss";
   return (
-    <li className="panel grid grid-cols-1 gap-4 p-4 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1.2fr)_auto] md:items-center">
-      <div className="min-w-0">
-        <p className="label-mono text-muted-foreground">
+    <li className="min-w-0">
+      <article className="card row-tap h-full" data-testid="called-card">
+        <span className="flex h-6 flex-wrap items-start gap-1">
           <Link
             to="/calls/$n"
             params={{ n: String(n) }}
-            className="underline decoration-border underline-offset-4 hover:text-signal"
+            className="card-tab num hover:brightness-125"
+            data-tone={tone}
           >
             {tr("Call #{n}", { n })}
-          </Link>{" "}
-          · {dayTime(c.called_at)}
-          {coolingDown(c, now) ? (
-            <>
-              {" · "}
-              {tr("callable again {date}", { date: day(calledAt + NO_REPEAT_DAYS * DAY) })}
-            </>
-          ) : null}
-        </p>
-        <Link
-          to="/repo/$owner/$name"
-          params={{ owner, name }}
-          className="mt-1 inline-flex min-h-11 items-center break-all font-mono text-base hover:text-signal"
-        >
-          <span className="text-muted-foreground">{owner}/</span>
-          {name}
-        </Link>
-      </div>
-      <dl className="grid grid-cols-2 gap-3 text-sm">
-        <div>
-          <dt className="label-mono text-muted-foreground">{tr("Score at call")}</dt>
-          <dd className="num-display mt-1 text-xl text-foreground">{c.score}</dd>
-        </div>
-        <div>
-          <dt className="label-mono text-muted-foreground">{tr("Score now")}</dt>
-          <dd className="num-display mt-1 text-xl">{c.score_now ?? "—"}</dd>
-        </div>
-      </dl>
-      <div className="min-w-0 text-sm">
-        <p className="flex flex-wrap items-baseline justify-between gap-x-3 font-mono tabular-nums">
-          <span>
-            {num(c.stars_at_call)} → {c.stars_now === null ? "—" : num(c.stars_now)} ⭐
-          </span>
-          {c.stars_now !== null ? (
-            <span className="text-xs text-muted-foreground">
-              {growth(c.stars_at_call, c.stars_now)}
+          </Link>
+          {latest !== null ? (
+            <span className="card-tab" data-tone={tone}>
+              <span>{grade === "hit" ? tr("Hit") : tr("Miss")}</span>
+              <span aria-hidden="true"> · </span>
+              <span>{latest === 30 ? tr("30 days later") : tr("7 days later")}</span>
             </span>
           ) : null}
-        </p>
-        {latest !== null ? (
-          <div className="mt-2 flex flex-col gap-1" data-testid="called-status">
-            <span className="flex flex-wrap items-center gap-2">
-              <span
-                className={cn(
-                  "tag",
-                  grade === "hit"
-                    ? "border-signal text-signal"
-                    : "border-destructive text-destructive",
-                )}
-              >
-                {grade === "hit" ? tr("Hit") : tr("Miss")}
-              </span>
-              <span className="label-mono text-muted-foreground">
-                {latest === 30 ? tr("30 days later") : tr("7 days later")}
-              </span>
+        </span>
+        <div className="px-4 pt-3">
+          <p className="label-mono text-muted-foreground">{dayTime(c.called_at)}</p>
+          <Link
+            to="/repo/$owner/$name"
+            params={{ owner, name }}
+            className="mt-1 inline-flex min-h-11 min-w-0 items-center break-words font-mono text-base hover:text-signal"
+          >
+            <span className="min-w-0">
+              <span className="text-muted-foreground">{owner}/</span>
+              <wbr />
+              {name}
             </span>
-            {readAt ? (
-              <span className="label-mono text-muted-foreground">
-                {tr("Stars read {when}", { when: dayTime(readAt) })}
+          </Link>
+        </div>
+        <dl className="card-stats mt-2 px-4">
+          <div>
+            <dt className="label-mono text-muted-foreground">{tr("Score at call")}</dt>
+            <dd className="num-display mt-1 text-xl text-foreground">{c.score}</dd>
+          </div>
+          <div>
+            <dt className="label-mono text-muted-foreground">{tr("Score now")}</dt>
+            <dd className="num-display mt-1 text-xl">{c.score_now ?? "—"}</dd>
+          </div>
+          <div>
+            <dt className="label-mono text-muted-foreground">{tr("Stars")}</dt>
+            <dd className="mt-1 font-mono text-sm tabular-nums">
+              <span className="whitespace-nowrap">{num(c.stars_at_call)} →</span>{" "}
+              <span className="whitespace-nowrap">
+                {c.stars_now === null ? "—" : num(c.stars_now)}
               </span>
-            ) : null}
-            {latest === 7 && p30 ? (
-              <>
-                <span
-                  className="mt-1 block h-1.5 track"
-                  role="img"
-                  aria-label={tr("{pct}% of the way to the 30-day target", { pct: pct30 })}
-                >
-                  <span
-                    className={cn(
-                      "block h-full",
-                      p30.toTarget >= 1 ? "bg-signal bar-tip" : "bg-foreground/60",
-                    )}
-                    style={{ width: `${Math.min(100, Math.max(2, pct30))}%` }}
-                  />
-                </span>
-                <span className="flex flex-wrap items-center gap-2">
-                  <TargetTag reached={p30.toTarget >= 1} />
-                  <span className="text-xs text-muted-foreground">
-                    {tr("{pct}% toward +{need}%", { pct: pct30, need: HIT_30D * 100 })}
-                  </span>
-                </span>
-              </>
-            ) : null}
-            {latest === 7 ? (
-              <GradeCountdown due={calledAt + 30 * DAY} start={calledAt + 7 * DAY} />
+            </dd>
+            {c.stars_now !== null ? (
+              <dd className="label-mono mt-0.5 text-signal">
+                {growth(c.stars_at_call, c.stars_now)}
+              </dd>
             ) : null}
           </div>
-        ) : progress ? (
-          <>
-            <span
-              className="mt-2 block h-1.5 track"
-              role="img"
-              aria-label={tr("{pct}% of the way to the 7-day target", { pct })}
-            >
-              <span
-                className={cn(
-                  "block h-full",
-                  progress.toTarget >= 1 ? "bg-signal bar-tip" : "bg-foreground/60",
-                )}
-                style={{ width: `${Math.min(100, Math.max(2, pct))}%` }}
-              />
-            </span>
-            <div className="mt-1.5 flex flex-wrap items-center gap-2">
-              <TargetTag reached={progress.toTarget >= 1} />
-              <p className="text-xs text-muted-foreground">
-                {tr("{pct}% toward +{need}%", { pct, need: HIT_7D * 100 })}
-              </p>
+        </dl>
+        <div className="min-w-0 px-4 pt-4 pb-4 text-sm">
+          {latest !== null ? (
+            <div className="flex flex-col gap-1" data-testid="called-status">
+              {readAt ? (
+                <span className="label-mono text-muted-foreground">
+                  {tr("Stars read {when}", { when: dayTime(readAt) })}
+                </span>
+              ) : null}
+              {latest === 7 && p30 ? (
+                <>
+                  <span
+                    className="mt-1 block h-1.5 track"
+                    role="img"
+                    aria-label={tr("{pct}% of the way to the 30-day target", { pct: pct30 })}
+                  >
+                    <span
+                      className={cn(
+                        "block h-full",
+                        p30.toTarget >= 1 ? "bg-signal bar-tip" : "bg-foreground/60",
+                      )}
+                      style={{ width: `${Math.min(100, Math.max(2, pct30))}%` }}
+                    />
+                  </span>
+                  <span className="flex flex-wrap items-center gap-2">
+                    <TargetTag reached={p30.toTarget >= 1} />
+                    <span className="text-xs text-muted-foreground">
+                      {tr("{pct}% toward +{need}%", { pct: pct30, need: HIT_30D * 100 })}
+                    </span>
+                  </span>
+                </>
+              ) : null}
+              {latest === 7 ? (
+                <GradeCountdown due={calledAt + 30 * DAY} start={calledAt + 7 * DAY} />
+              ) : null}
             </div>
+          ) : progress ? (
+            <>
+              <span
+                className="block h-1.5 track"
+                role="img"
+                aria-label={tr("{pct}% of the way to the 7-day target", { pct })}
+              >
+                <span
+                  className={cn(
+                    "block h-full",
+                    progress.toTarget >= 1 ? "bg-signal bar-tip" : "bg-foreground/60",
+                  )}
+                  style={{ width: `${Math.min(100, Math.max(2, pct))}%` }}
+                />
+              </span>
+              <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                <TargetTag reached={progress.toTarget >= 1} />
+                <p className="text-xs text-muted-foreground">
+                  {tr("{pct}% toward +{need}%", { pct, need: HIT_7D * 100 })}
+                </p>
+              </div>
+              <GradeCountdown due={calledAt + 7 * DAY} />
+            </>
+          ) : (
             <GradeCountdown due={calledAt + 7 * DAY} />
-          </>
-        ) : (
-          <GradeCountdown due={calledAt + 7 * DAY} />
-        )}
-      </div>
-      <Link
-        to="/calls/$n"
-        params={{ n: String(n) }}
-        className="btn-line inline-flex min-h-11 items-center justify-center gap-1.5 self-start md:self-center"
-        aria-label={tr("Open the receipt for Call #{n}", { n })}
-      >
-        {tr("Receipt")}
-        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-      </Link>
+          )}
+        </div>
+        <div className="card-foot px-4 py-3">
+          <span className="label-mono min-w-0 text-muted-foreground">
+            {coolingDown(c, now)
+              ? tr("callable again {date}", { date: day(calledAt + NO_REPEAT_DAYS * DAY) })
+              : null}
+          </span>
+          <Link
+            to="/calls/$n"
+            params={{ n: String(n) }}
+            className="btn-cut min-h-11 md:pointer-fine:min-h-9"
+            aria-label={tr("Open the receipt for Call #{n}", { n })}
+          >
+            {tr("Receipt")}
+            <ArrowRight className="size-3" aria-hidden="true" />
+          </Link>
+        </div>
+      </article>
     </li>
   );
 }
