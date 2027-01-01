@@ -171,152 +171,157 @@ export function Receipt({
   const progress = next ? callProgress(c.stars_at_call, c.stars_now, next.needed) : null;
   const left = daysUntil(due, Date.now());
   const [owner = "", name = ""] = c.full_name.split("/");
+  const hit = callOutcome(c.stars_at_call, c.stars_7d, HIT_7D, c.checked_7d_at ?? null) === "hit";
   return (
-    <li
-      className={cn(
-        "panel row-tap flex flex-col p-5",
-        callOutcome(c.stars_at_call, c.stars_7d, HIT_7D, c.checked_7d_at ?? null) === "hit" &&
-          "panel-hit",
-      )}
-    >
-      <div className="flex items-center justify-between gap-3">
-        <p className="label-mono text-muted-foreground">
+    <li className="card row-tap">
+      <span className="flex h-6 items-start justify-between gap-2">
+        <span className="card-tab" data-tone={hit ? "signal" : undefined}>
           {standalone ? (
             tr("Call #{n}", { n })
           ) : (
             <Link
               to="/calls/$n"
               params={{ n: String(n) }}
-              className="row-above underline decoration-border underline-offset-4 hover:text-signal"
+              className="row-above hover:text-foreground"
               aria-label={tr("Open the receipt for Call #{n}", { n })}
             >
               {tr("Call #{n}", { n })}
             </Link>
-          )}{" "}
-          · {dayTime(c.called_at)}
-        </p>
-        <span className="tag border-signal text-signal">
+          )}
+        </span>
+      </span>
+      <div className="flex flex-1 flex-col px-5 pt-3 pb-5">
+        <p className="label-mono text-muted-foreground">{dayTime(c.called_at)}</p>
+        <Link
+          to="/repo/$owner/$name"
+          params={{ owner, name }}
+          className="row-link mt-2 block break-words font-mono text-lg hover:text-signal"
+        >
+          <span className="text-muted-foreground">{owner}/</span>
+          {name}
+        </Link>
+        <dl className="card-stats mt-4 border-t border-border pt-4 text-sm">
+          <div>
+            <dt className="label-mono text-muted-foreground">{tr("Stars at call")}</dt>
+            <dd className="num-display mt-1 text-2xl">{num(c.stars_at_call)}</dd>
+          </div>
+          <div>
+            <dt className="label-mono text-muted-foreground">{tr("Stars now")}</dt>
+            <dd className="mt-1 flex items-baseline gap-2">
+              <span className="num-display text-2xl">
+                {c.stars_now === null ? "—" : num(c.stars_now)}
+              </span>
+              {c.stars_now !== null ? (
+                <span className="font-mono text-xs text-muted-foreground">
+                  {growth(c.stars_at_call, c.stars_now)}
+                </span>
+              ) : null}
+            </dd>
+            {c.stars_now !== null && c.stars_now_at ? (
+              <dd className="label-mono mt-1 text-muted-foreground">
+                {tr("Stars read {when}", { when: dayTime(c.stars_now_at) })}
+              </dd>
+            ) : null}
+          </div>
+        </dl>
+        {progress && next ? (
+          <div className="mt-4" data-testid="call-progress">
+            <div className="flex items-center justify-between gap-3">
+              <p className="label-mono text-muted-foreground">
+                {next.days === 7
+                  ? tr("Toward the 7-day target (+{pct}%)", { pct: HIT_7D * 100 })
+                  : tr("Toward the 30-day target (+{pct}%)", { pct: HIT_30D * 100 })}
+              </p>
+              <p className="label-mono text-foreground/85">
+                {Math.round(progress.toTarget * 100)}%
+              </p>
+            </div>
+            <span
+              className="mt-2 block h-1.5 track"
+              role="img"
+              aria-label={
+                next.days === 7
+                  ? tr("{pct}% of the way to the 7-day target", {
+                      pct: Math.round(progress.toTarget * 100),
+                    })
+                  : tr("{pct}% of the way to the 30-day target", {
+                      pct: Math.round(progress.toTarget * 100),
+                    })
+              }
+            >
+              <span
+                className={cn(
+                  "block h-full",
+                  progress.toTarget >= 1 ? "bg-signal bar-tip" : "bg-foreground/60",
+                )}
+                style={{ width: `${Math.min(100, Math.max(2, progress.toTarget * 100))}%` }}
+              />
+            </span>
+            <div className="mt-2 flex flex-col items-start gap-2">
+              <TargetTag reached={progress.toTarget >= 1} />
+              <p className="text-xs text-muted-foreground">
+                {progress.toTarget >= 1
+                  ? tr(
+                      "Target reached early. This is progress, not a hit: the grade is the reading on {d}, and it can still fall below the target before then.",
+                      { d: day(due) },
+                    )
+                  : left > 1
+                    ? tr("So far, not a grade. Graded on {d}.", { d: day(due) })
+                    : left === 1
+                      ? tr("So far, not a grade. Graded tomorrow, {d}.", { d: day(due) })
+                      : due > Date.now()
+                        ? tr("So far, not a grade. Graded later today.")
+                        : tr("So far, not a grade. Graded at the next reading.")}
+              </p>
+            </div>
+          </div>
+        ) : null}
+        <dl className="mt-auto grid grid-cols-1 gap-2 border-t border-border pt-4 text-sm [&:not(:first-child)]:mt-4">
+          <div className="flex items-center justify-between gap-3">
+            <dt className="label-mono text-muted-foreground">{tr("7 days later")}</dt>
+            <dd>
+              <Outcome
+                at={c.stars_at_call}
+                later={c.stars_7d}
+                checkedAt={c.checked_7d_at ?? null}
+                stamp
+                needed={HIT_7D}
+                calledAt={c.called_at}
+                afterDays={7}
+              />
+            </dd>
+          </div>
+          <div className="flex items-center justify-between gap-3">
+            <dt className="label-mono text-muted-foreground">{tr("30 days later")}</dt>
+            <dd>
+              <Outcome
+                at={c.stars_at_call}
+                later={c.stars_30d}
+                checkedAt={c.checked_30d_at ?? null}
+                stamp
+                needed={HIT_30D}
+                calledAt={c.called_at}
+                afterDays={30}
+              />
+            </dd>
+          </div>
+        </dl>
+      </div>
+      <span className="card-foot px-5 py-3">
+        <span className="label-mono min-w-0 text-signal">
           {tr("Early {score}", { score: c.score })}
         </span>
-      </div>
-      <Link
-        to="/repo/$owner/$name"
-        params={{ owner, name }}
-        className="row-link mt-3 block break-words font-mono text-lg hover:text-signal"
-      >
-        <span className="text-muted-foreground">{owner}/</span>
-        {name}
-      </Link>
-      <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-border pt-4 text-sm">
-        <div>
-          <dt className="label-mono text-muted-foreground">{tr("Stars at call")}</dt>
-          <dd className="num-display mt-1 text-2xl">{num(c.stars_at_call)}</dd>
-        </div>
-        <div>
-          <dt className="label-mono text-muted-foreground">{tr("Stars now")}</dt>
-          <dd className="mt-1 flex items-baseline gap-2">
-            <span className="num-display text-2xl">
-              {c.stars_now === null ? "—" : num(c.stars_now)}
-            </span>
-            {c.stars_now !== null ? (
-              <span className="font-mono text-xs text-muted-foreground">
-                {growth(c.stars_at_call, c.stars_now)}
-              </span>
-            ) : null}
-          </dd>
-          {c.stars_now !== null && c.stars_now_at ? (
-            <dd className="label-mono mt-1 text-muted-foreground">
-              {tr("Stars read {when}", { when: dayTime(c.stars_now_at) })}
-            </dd>
-          ) : null}
-        </div>
-      </dl>
-      {progress && next ? (
-        <div className="mt-4" data-testid="call-progress">
-          <div className="flex items-center justify-between gap-3">
-            <p className="label-mono text-muted-foreground">
-              {next.days === 7
-                ? tr("Toward the 7-day target (+{pct}%)", { pct: HIT_7D * 100 })
-                : tr("Toward the 30-day target (+{pct}%)", { pct: HIT_30D * 100 })}
-            </p>
-            <p className="label-mono text-foreground/85">{Math.round(progress.toTarget * 100)}%</p>
-          </div>
-          <span
-            className="mt-2 block h-1.5 track"
-            role="img"
-            aria-label={
-              next.days === 7
-                ? tr("{pct}% of the way to the 7-day target", {
-                    pct: Math.round(progress.toTarget * 100),
-                  })
-                : tr("{pct}% of the way to the 30-day target", {
-                    pct: Math.round(progress.toTarget * 100),
-                  })
-            }
+        {standalone ? null : (
+          <Link
+            to="/calls/$n"
+            params={{ n: String(n) }}
+            className="btn-cut row-above min-h-11 md:min-h-8"
           >
-            <span
-              className={cn(
-                "block h-full",
-                progress.toTarget >= 1 ? "bg-signal bar-tip" : "bg-foreground/60",
-              )}
-              style={{ width: `${Math.min(100, Math.max(2, progress.toTarget * 100))}%` }}
-            />
-          </span>
-          <div className="mt-2 flex flex-wrap items-start gap-2">
-            <TargetTag reached={progress.toTarget >= 1} />
-            <p className="min-w-0 flex-1 text-xs text-muted-foreground">
-              {progress.toTarget >= 1
-                ? tr(
-                    "Target reached early. This is progress, not a hit: the grade is the reading on {d}, and it can still fall below the target before then.",
-                    { d: day(due) },
-                  )
-                : left > 1
-                  ? tr("So far, not a grade. Graded on {d}.", { d: day(due) })
-                  : left === 1
-                    ? tr("So far, not a grade. Graded tomorrow, {d}.", { d: day(due) })
-                    : due > Date.now()
-                      ? tr("So far, not a grade. Graded later today.")
-                      : tr("So far, not a grade. Graded at the next reading.")}
-            </p>
-          </div>
-        </div>
-      ) : null}
-      <dl className="mt-auto grid grid-cols-1 gap-2 border-t border-border pt-4 text-sm [&:not(:first-child)]:mt-4">
-        <div className="flex items-center justify-between gap-3">
-          <dt className="label-mono text-muted-foreground">{tr("7 days later")}</dt>
-          <dd>
-            <Outcome
-              at={c.stars_at_call}
-              later={c.stars_7d}
-              checkedAt={c.checked_7d_at ?? null}
-              stamp
-              needed={HIT_7D}
-              calledAt={c.called_at}
-              afterDays={7}
-            />
-          </dd>
-        </div>
-        <div className="flex items-center justify-between gap-3">
-          <dt className="label-mono text-muted-foreground">{tr("30 days later")}</dt>
-          <dd>
-            <Outcome
-              at={c.stars_at_call}
-              later={c.stars_30d}
-              checkedAt={c.checked_30d_at ?? null}
-              stamp
-              needed={HIT_30D}
-              calledAt={c.called_at}
-              afterDays={30}
-            />
-          </dd>
-        </div>
-      </dl>
-      {standalone ? null : (
-        <Link to="/calls/$n" params={{ n: String(n) }} className="btn-line row-above mt-4">
-          {tr("Open receipt and share")}
-          <ArrowRight className="h-4 w-4" aria-hidden />
-        </Link>
-      )}
+            {tr("Open receipt and share")}
+            <ArrowRight className="size-3" aria-hidden />
+          </Link>
+        )}
+      </span>
     </li>
   );
 }

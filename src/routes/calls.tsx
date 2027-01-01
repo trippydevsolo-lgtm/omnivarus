@@ -393,11 +393,15 @@ function TopCalls({ calls }: { calls: CallRow[] }) {
             <li
               key={c.id}
               className={cn(
-                "panel row-tap grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 p-4 md:grid-cols-[auto_minmax(0,1.4fr)_minmax(0,1fr)_auto]",
-                graded && outcome === "hit" && "panel-hit",
+                "card row-tap grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 p-4 md:grid-cols-[auto_minmax(0,1.4fr)_minmax(0,1fr)_auto]",
               )}
             >
-              <span className="num-display w-8 text-2xl text-muted-foreground">
+              <span
+                className={cn(
+                  "num-display w-8 text-2xl",
+                  graded && outcome === "hit" ? "text-signal" : "text-muted-foreground",
+                )}
+              >
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div className="min-w-0">
