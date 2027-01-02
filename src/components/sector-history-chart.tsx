@@ -189,75 +189,81 @@ export function SectorHistoryChart({
           {tr("Sector history")}
         </h2>
       )}
-      <nav aria-label={tr("History reading")} className="mt-3">
-        <ul className="flex flex-wrap gap-1.5">
-          {HISTORY_METRICS.map((m) => (
-            <li key={m}>
-              {only ? (
-                <button
-                  type="button"
-                  onClick={() => onMetric?.(m)}
-                  aria-pressed={metric === m}
-                  className={cn(
-                    "chip min-h-11 md:min-h-9",
-                    metric === m && "border-signal text-signal",
-                  )}
-                >
-                  {tr(HISTORY_LABELS[m])}
-                </button>
-              ) : (
-                <Link
-                  to="/sectors"
-                  search={{ ...cur, view: "chart", hm: m === "gained" ? undefined : m }}
-                  replace
-                  resetScroll={false}
-                  aria-current={metric === m ? "true" : undefined}
-                  className={cn("chip min-h-9", metric === m && "border-signal text-signal")}
-                >
-                  {tr(HISTORY_LABELS[m])}
-                </Link>
-              )}
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <div className={cn(T.bar, "mt-3")}>
+        <nav aria-label={tr("History reading")}>
+          <ul className="flex flex-wrap gap-1.5">
+            {HISTORY_METRICS.map((m) => (
+              <li key={m}>
+                {only ? (
+                  <button
+                    type="button"
+                    onClick={() => onMetric?.(m)}
+                    aria-pressed={metric === m}
+                    className={cn(
+                      "chip min-h-11 md:min-h-9",
+                      metric === m && "is-on border-signal",
+                    )}
+                  >
+                    {tr(HISTORY_LABELS[m])}
+                  </button>
+                ) : (
+                  <Link
+                    to="/sectors"
+                    search={{ ...cur, view: "chart", hm: m === "gained" ? undefined : m }}
+                    replace
+                    resetScroll={false}
+                    aria-current={metric === m ? "true" : undefined}
+                    className={cn("chip min-h-9", metric === m && "is-on border-signal")}
+                  >
+                    {tr(HISTORY_LABELS[m])}
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-      {only ? null : (
-        <div className="mt-3 flex flex-wrap items-center gap-1.5">
-          <span className="label-mono text-muted-foreground">
-            {picked ? tr("Comparing") : tr("Most stars gained, last 7 days")}
-          </span>
-          {sectors.map((s, i) => (
-            <span key={s} className="chip min-h-9 gap-2">
-              <svg width="18" height="6" aria-hidden="true">
-                <line
-                  x1="0"
-                  y1="3"
-                  x2="18"
-                  y2="3"
-                  stroke={COLORS[i]}
-                  strokeWidth="2.5"
-                  strokeDasharray={DASH[i]}
-                />
-              </svg>
-              <span>{s}</span>
-              {sectors.length > 1 ? (
-                <Link
-                  to="/sectors"
-                  search={{ ...cur, view: "chart", sel: selParam(sectors.filter((o) => o !== s)) }}
-                  replace
-                  resetScroll={false}
-                  aria-label={tr("Remove {sector}", { sector: s })}
-                  className="-mr-1 inline-flex min-h-6 min-w-6 items-center justify-center text-muted-foreground hover:text-foreground"
-                >
-                  ×
-                </Link>
-              ) : null}
+        {only ? null : (
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="label-mono text-muted-foreground">
+              {picked ? tr("Comparing") : tr("Most stars gained, last 7 days")}
             </span>
-          ))}
-          {sectors.length < MAX_COMPARE ? <AddSector others={others} sectors={sectors} /> : null}
-        </div>
-      )}
+            {sectors.map((s, i) => (
+              <span key={s} className="chip min-h-9 gap-2">
+                <svg width="18" height="6" aria-hidden="true">
+                  <line
+                    x1="0"
+                    y1="3"
+                    x2="18"
+                    y2="3"
+                    stroke={COLORS[i]}
+                    strokeWidth="2.5"
+                    strokeDasharray={DASH[i]}
+                  />
+                </svg>
+                <span>{s}</span>
+                {sectors.length > 1 ? (
+                  <Link
+                    to="/sectors"
+                    search={{
+                      ...cur,
+                      view: "chart",
+                      sel: selParam(sectors.filter((o) => o !== s)),
+                    }}
+                    replace
+                    resetScroll={false}
+                    aria-label={tr("Remove {sector}", { sector: s })}
+                    className="-mr-1 inline-flex min-h-6 min-w-6 items-center justify-center text-muted-foreground hover:text-foreground"
+                  >
+                    ×
+                  </Link>
+                ) : null}
+              </span>
+            ))}
+            {sectors.length < MAX_COMPARE ? <AddSector others={others} sectors={sectors} /> : null}
+          </div>
+        )}
+      </div>
 
       {!hasData ? (
         <StateBox kind="warming" className="mt-4">
@@ -270,7 +276,7 @@ export function SectorHistoryChart({
             : tr("No readings for these sectors yet.")}
         </StateBox>
       ) : (
-        <div className="panel mt-4 p-3 sm:p-4">
+        <div className="card mt-4 p-3 sm:p-4">
           <p className="label-mono text-muted-foreground" aria-live="polite">
             {readDay ? dayLabel(readDay, tag) : null}
             {lines.map((l, i) => (
