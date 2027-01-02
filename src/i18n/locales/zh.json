@@ -3541,7 +3541,6 @@
   "Omnivarus is a free website that watches public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, before they reach the trending lists. It is made for developers and writers who want to know what is rising while it is still small.": "Omnivarus 是一个免费网站，在 GitHub 的 {SECTOR_COUNT} 个领域中关注公开代码项目（仓库）。它每小时记录星标、复刻和提交，从而在项目登上趋势榜之前，显示哪些项目正在真正加速。它面向希望在项目还小时就了解正在上升内容的开发者和写作者。",
   "Live dossier": "实时档案",
   "Why it stands out": "为何突出",
-  "A second live dossier appears here once two repos are on the radar.": "雷达上有两个仓库后，这里会显示第二个实时档案。",
   "Measured windows only: an ≈ estimate adds 0. Each window adds at most +100%.": "仅计入已测量窗口：≈ 估算计为 0。每个窗口最多计入 +100%。",
   "Compared with the latest snapshot old enough for that window. Until then a ≈ estimate is shown.": "与该窗口足够早的最新快照比较。在此之前显示 ≈ 估算。",
   "0 when the repo has no stars.": "仓库没有星标时为 0。",
@@ -4853,7 +4852,6 @@
   "{hits} of {checked} hit at day 30": "第 30 天 {checked} 个中命中 {hits} 个",
   "30-day grades after the first month": "30 天评分在第一个月之后",
   "Radar legend": "雷达图例",
-  "Colour = sector": "颜色 = 板块",
   "Pulsing glow = top 5 by momentum": "脉动光晕 = 动量前 5",
   "Smaller = lower rank (6–15, then 16+)": "越小排名越低（6–15，然后 16+）",
   "Spotted before it trended": "在走红之前发现",
@@ -4873,5 +4871,10 @@
   "Offers a PC version of a game that has none": "提供一款并无 PC 版的游戏的 PC 版",
   "Part of a same-day star batch": "属于同日星标批次",
   "Activity check: made the same day as repos from {owners} other owners that all sit at nearly the same star count ({stars}), with only a few commits, and one of them is already flagged. Lure networks star a whole batch at once.": "活动检查：与另外 {owners} 个所有者的仓库在同一天创建，星标数几乎相同（{stars}），提交很少，且其中一个已被标记。诱饵网络会一次性给整批仓库刷星。",
-  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "隐藏被恶意软件防护标记的仓库。它可能漏掉一些：<0>举报一个</0>，我们会核查。"
+  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "隐藏被恶意软件防护标记的仓库。它可能漏掉一些：<0>举报一个</0>，我们会核查。",
+  "Colour = sector group, as on the chips above": "颜色 = 领域分组,与上方筛选标签一致",
+  "Sectors, swipe for more": "领域,滑动查看更多",
+  "Show the formulas": "显示公式",
+  "A shorter, clearer home page": "更短、更清晰的首页",
+  "The home page is shorter: the space between sections is trimmed, the second live dossier in the Dossier section is gone (the one at the top stays), and the formulas fold behind one Show the formulas button above Honest answers. Radar dots are now coloured by sector group, and each filter chip shows its colour, so the chips are the key. The Early Signal weights show their final numbers at once instead of counting up. In Built in the open, stars and forks appear once they reach 10. On phones, the six ways to contribute are short rows and the sectors are one swipe row. Display only: no database, score, label or Call changes.": "首页变短了:缩小了各部分之间的空白,去掉了 Dossier 部分中的第二个实时档案(顶部那个保留),公式折叠在“坦诚解答”上方的“显示公式”按钮后面。雷达上的点现在按领域分组着色,每个筛选标签都显示对应颜色,标签本身就是图例。Early Signal 的权重直接显示最终数值,不再从零计数。在“公开构建”中,星标和 Fork 达到 10 后才显示。在手机上,六种参与方式变为简短的行,领域变为一行可横向滑动的卡片。仅为显示调整:数据库、分数、标签和 Call 均无变化。"
 }

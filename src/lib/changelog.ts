@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-02",
+    title: msg("A shorter, clearer home page"),
+    body: msg(
+      "The home page is shorter: the space between sections is trimmed, the second live dossier in the Dossier section is gone (the one at the top stays), and the formulas fold behind one Show the formulas button above Honest answers. Radar dots are now coloured by sector group, and each filter chip shows its colour, so the chips are the key. The Early Signal weights show their final numbers at once instead of counting up. In Built in the open, stars and forks appear once they reach 10. On phones, the six ways to contribute are short rows and the sectors are one swipe row. Display only: no database, score, label or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-02",
     title: msg("The malware guard catches game-cheat lures and star batches"),
     body: msg(
       'The wording check now also catches cheat, trainer and mod-menu offers for popular games, fake PC versions of GTA 6 and "patched" paid apps offered for download. A new same-day star batch check flags young repos with only a few commits when five or more owners\' repos made the same day sit at nearly the same star count and one of them is already flagged. Flagged repos leave the lists as before, and their dossier keeps "This flag looks wrong". Under "Hide flagged repos", the Screener now says the guard can miss some and links to a report form. No score, label or Call changes.',

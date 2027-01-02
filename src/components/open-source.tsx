@@ -9,6 +9,9 @@ import { stagger } from "@/lib/landing-fx";
 import { getOpenSource } from "@/lib/open-source.functions";
 import { HELP_WAYS, REPO_NAME, REPO_OWNER, REPO_URL } from "@/lib/open-source";
 
+/** Stars and forks show once they reach this many. */
+const SHOW_FROM = 10;
+
 import { useT } from "@/i18n";
 const TEN_MIN = 600_000;
 
@@ -53,17 +56,21 @@ export function OpenSource() {
                   ["Forks", <GitFork key="f" className="size-3.5" />, stats.data?.forks],
                   ["Open issues", null, stats.data?.issues],
                 ] as const
-              ).map(([label, icon, value]) => (
-                <div key={label} className="py-1">
-                  <dt className="label-mono flex items-center gap-1.5 text-muted-foreground">
-                    {icon}
-                    {label}
-                  </dt>
-                  <dd className="num-display mt-1 text-2xl font-bold">
-                    {value === undefined ? "–" : <Count n={value} />}
-                  </dd>
-                </div>
-              ))}
+              )
+                // Stars and forks stay hidden until they are real numbers: "Stars 1, Forks 0" on
+                // the landing read as a dead project (1 Jan 2027 landing review).
+                .filter(([label, , value]) => label === "Open issues" || (value ?? 0) >= SHOW_FROM)
+                .map(([label, icon, value]) => (
+                  <div key={label} className="py-1">
+                    <dt className="label-mono flex items-center gap-1.5 text-muted-foreground">
+                      {icon}
+                      {label}
+                    </dt>
+                    <dd className="num-display mt-1 text-2xl font-bold">
+                      {value === undefined ? "–" : <Count n={value} />}
+                    </dd>
+                  </div>
+                ))}
             </dl>
             {q.data?.statsFrom === "reading" ? (
               <p className="mt-2 text-xs text-muted-foreground">
@@ -138,21 +145,23 @@ export function OpenSource() {
         </div>
       </div>
 
-      <ol className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
         {HELP_WAYS.map((w, i) => {
           const inner = (
             <>
-              <p className="font-display text-3xl font-black text-outline">
+              <p className="font-display text-3xl font-black text-outline max-sm:row-span-2 max-sm:text-xl">
                 {String(i + 1).padStart(2, "0")}
               </p>
-              <h3 className="display-sm mt-3 flex items-center gap-2">
+              <h3 className="display-sm mt-3 flex items-center gap-2 max-sm:mt-0">
                 {w.title}
                 <ArrowUpRight className="size-4 text-signal" aria-hidden="true" />
               </h3>
-              <p className="mt-1.5 text-sm text-muted-foreground">{tr(w.text)}</p>
+              <p className="mt-1.5 text-sm text-muted-foreground max-sm:mt-0.5">{tr(w.text)}</p>
             </>
           );
-          const cls = "card row-tap fx-spot h-full p-6";
+          // Phones get short rows (number beside the title), not six tall cards.
+          const cls =
+            "card row-tap fx-spot h-full p-6 max-sm:grid max-sm:grid-cols-[2.25rem_minmax(0,1fr)] max-sm:gap-x-3 max-sm:px-4 max-sm:py-3";
           return (
             <li key={w.title} style={stagger(i)}>
               {w.href === "/roadmap" ? (

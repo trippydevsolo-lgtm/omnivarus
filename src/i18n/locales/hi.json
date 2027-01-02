@@ -3541,7 +3541,6 @@
   "Omnivarus is a free website that watches public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, before they reach the trending lists. It is made for developers and writers who want to know what is rising while it is still small.": "Omnivarus एक मुफ़्त वेबसाइट है जो GitHub पर {SECTOR_COUNT} क्षेत्रों में सार्वजनिक कोड परियोजनाओं (रिपॉज़िटरी) को देखती है। यह हर घंटे उनके स्टार, फ़ॉर्क और कमिट दर्ज करती है, ताकि ट्रेंड सूची में आने से पहले दिखा सके कि कौन सी परियोजनाएँ सच में तेज़ हो रही हैं। यह उन डेवलपर और लेखकों के लिए है जो जानना चाहते हैं कि अभी छोटी रहते हुए क्या ऊपर आ रहा है।",
   "Live dossier": "लाइव डोजियर",
   "Why it stands out": "यह क्यों अलग दिखता है",
-  "A second live dossier appears here once two repos are on the radar.": "रडार पर दो रिपॉज़िटरी आने पर यहाँ दूसरा लाइव डोजियर दिखता है।",
   "Measured windows only: an ≈ estimate adds 0. Each window adds at most +100%.": "केवल मापी गई खिड़कियाँ: ≈ अनुमान 0 जोड़ता है। हर खिड़की अधिकतम +100% जोड़ती है।",
   "Compared with the latest snapshot old enough for that window. Until then a ≈ estimate is shown.": "उस खिड़की के लिए काफ़ी पुराने नवीनतम स्नैपशॉट से तुलना। तब तक ≈ अनुमान दिखता है।",
   "0 when the repo has no stars.": "रिपॉज़िटरी में कोई स्टार न हो तो 0।",
@@ -4853,7 +4852,6 @@
   "{hits} of {checked} hit at day 30": "दिन 30 पर {checked} में से {hits} हिट",
   "30-day grades after the first month": "30-दिन के ग्रेड पहले महीने के बाद",
   "Radar legend": "रडार लेजेंड",
-  "Colour = sector": "रंग = सेक्टर",
   "Pulsing glow = top 5 by momentum": "धड़कती चमक = मोमेंटम में टॉप 5",
   "Smaller = lower rank (6–15, then 16+)": "छोटा = निचली रैंक (6–15, फिर 16+)",
   "Spotted before it trended": "ट्रेंड होने से पहले पहचाना",
@@ -4873,5 +4871,10 @@
   "Offers a PC version of a game that has none": "ऐसे गेम का PC संस्करण देता है जिसका कोई PC संस्करण नहीं है",
   "Part of a same-day star batch": "एक ही दिन के स्टार बैच का हिस्सा",
   "Activity check: made the same day as repos from {owners} other owners that all sit at nearly the same star count ({stars}), with only a few commits, and one of them is already flagged. Lure networks star a whole batch at once.": "गतिविधि जाँच: उसी दिन बना जिस दिन {owners} अन्य मालिकों के रिपो बने, जिनके स्टार लगभग बराबर हैं ({stars}), कुछ ही कमिट के साथ, और उनमें से एक पहले से चिह्नित है। लालच नेटवर्क पूरे बैच को एक साथ स्टार देते हैं।",
-  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "मैलवेयर गार्ड के चिह्नित रिपो छिपाता है। यह कुछ चूक सकता है: <0>एक रिपोर्ट करें</0> और हम जाँच करेंगे।"
+  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "मैलवेयर गार्ड के चिह्नित रिपो छिपाता है। यह कुछ चूक सकता है: <0>एक रिपोर्ट करें</0> और हम जाँच करेंगे।",
+  "Colour = sector group, as on the chips above": "रंग = सेक्टर समूह, ऊपर के चिप्स की तरह",
+  "Sectors, swipe for more": "सेक्टर, और देखने के लिए स्वाइप करें",
+  "Show the formulas": "फ़ॉर्मूले दिखाएँ",
+  "A shorter, clearer home page": "छोटा और साफ़ होम पेज",
+  "The home page is shorter: the space between sections is trimmed, the second live dossier in the Dossier section is gone (the one at the top stays), and the formulas fold behind one Show the formulas button above Honest answers. Radar dots are now coloured by sector group, and each filter chip shows its colour, so the chips are the key. The Early Signal weights show their final numbers at once instead of counting up. In Built in the open, stars and forks appear once they reach 10. On phones, the six ways to contribute are short rows and the sectors are one swipe row. Display only: no database, score, label or Call changes.": "होम पेज अब छोटा है: सेक्शनों के बीच की जगह घटाई गई, Dossier सेक्शन का दूसरा लाइव डोज़ियर हटाया गया (ऊपर वाला बना रहता है), और फ़ॉर्मूले ईमानदार जवाब के ऊपर एक फ़ॉर्मूले दिखाएँ बटन के पीछे मुड़े रहते हैं। रडार के बिंदु अब सेक्टर समूह के हिसाब से रंगे हैं, और हर फ़िल्टर चिप अपना रंग दिखाता है, इसलिए चिप्स ही कुंजी हैं। Early Signal के भार गिनती करने के बजाय तुरंत अपने अंतिम अंक दिखाते हैं। खुले तौर पर निर्मित में, स्टार और फ़ोर्क 10 तक पहुँचने पर दिखते हैं। फ़ोन पर योगदान के छह तरीके छोटी पंक्तियाँ हैं और सेक्टर एक स्वाइप पंक्ति। केवल दिखावट: डेटाबेस, स्कोर, लेबल या Call में कोई बदलाव नहीं।"
 }

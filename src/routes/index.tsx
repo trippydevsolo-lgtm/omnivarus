@@ -1,6 +1,6 @@
 import { RouteError } from "@/components/route-states";
 import { parseRepoRef } from "@/lib/repo-ref";
-import { ChapterRail, CountUp, RadarBackdrop } from "@/components/landing-fx";
+import { ChapterRail, RadarBackdrop } from "@/components/landing-fx";
 import { useLandingFx } from "@/hooks/use-landing-fx";
 import {
   chapter,
@@ -27,7 +27,6 @@ import { HeroStats, HeroWindow } from "@/components/hero-window";
 import { LazyInView } from "@/components/lazy-in-view";
 import { QdayTopThree } from "@/components/qday-top-three";
 import { SectorHeatBoard, SectorHeatGrid } from "@/components/sector-heat";
-import { HeroDossier } from "@/components/hero-dossier";
 import { SectionLabel } from "@/components/repo-bits";
 import { EarlyTopRow } from "@/components/landing-top";
 import { tagFor } from "@/lib/landing-top";
@@ -106,8 +105,9 @@ const WRAP = "mx-auto max-w-[100rem] px-4 sm:px-6";
 const H2 = "display-xl mt-2 uppercase max-sm:text-[1.75rem]";
 const H2_SPLIT = "display-lg mt-2 uppercase";
 // No rules or bands between chapters (1 Jan 2027 V3 pass): space alone separates them.
-// Phones keep tight gaps; wide screens get more air between chapters.
-const PAD = "py-16 sm:py-28 lg:py-40 2xl:py-48";
+// Phones keep tight gaps; wide screens get a little more air. Trimmed 2 Jan 2027: at lg:py-40 two
+// chapters sat 320px apart, most of a laptop screen of empty black.
+const PAD = "py-12 sm:py-16 lg:py-16 2xl:py-20";
 const LEAD = "mt-4 max-w-2xl text-muted-foreground";
 
 const SIGNALS = [
@@ -709,9 +709,7 @@ function Index() {
                   <li key={p.key} className="fx-spot p-4 shadow-[-1px_-1px_0_0_var(--border)]">
                     <p className="flex items-baseline justify-between gap-3">
                       <span className="font-sans text-sm font-bold uppercase">{p.label}</span>
-                      <span className="num-display text-lg text-signal">
-                        <CountUp value={p.weight} />
-                      </span>
+                      <span className="num-display text-lg text-signal">{p.weight}</span>
                     </p>
                     <span className="mt-3 block h-1 bg-muted" aria-hidden="true">
                       <span
@@ -844,15 +842,6 @@ function Index() {
               </Link>
             ) : null}
           </div>
-          <div className="fx-unfold min-w-0">
-            {dossierRepo ? (
-              <HeroDossier repo={dossierRepo} variant="chapter" nameId="chapter-dossier-name" />
-            ) : (
-              <StateBox kind="warming">
-                {tr("A second live dossier appears here once two repos are on the radar.")}
-              </StateBox>
-            )}
-          </div>
         </div>
         <div className="mx-auto max-w-5xl">
           <SafeChecklist repo={safeRepo} />
@@ -935,79 +924,90 @@ function Index() {
       >
         <div className="fx-bg fx-blueprint" aria-hidden="true" />
         <div className={`relative ${WRAP} ${PAD}`}>
-          <div className="mx-auto flex max-w-5xl flex-col gap-20">
+          <div className="mx-auto flex max-w-5xl flex-col gap-12">
             <div className="min-w-0">
               <h2 className={`${H2_SPLIT} text-center text-balance`}>
                 {tr("Formulas, in the open")}
               </h2>
-              {/* Landing only: a ghost spec sheet. Solid notched edge on the start side, fading out. */}
-              <div className="card-ghost mt-6">
-                <span className="card-tab">{tr("Transparent methodology")}</span>
-                {[
-                  {
-                    name: "Momentum",
-                    formula: "3·min(v_1h, 100) + 1.5·min(v_24h, 100) + 0.5·min(v_7d, 100)",
-                    note: msg(
-                      "Measured windows only: an ≈ estimate adds 0. Each window adds at most +100%.",
-                    ),
-                    docs: "momentum",
-                  },
-                  {
-                    name: "Velocity",
-                    formula: "(stars_now − stars_snapshot) / stars_snapshot × 100",
-                    note: msg(
-                      "Compared with the latest snapshot old enough for that window. Until then a ≈ estimate is shown.",
-                    ),
-                    docs: "velocity",
-                  },
-                  {
-                    name: "Builder ratio",
-                    formula: "forks / stars × 100",
-                    note: msg("0 when the repo has no stars."),
-                    docs: "builder-ratio",
-                  },
-                  {
-                    name: "PQC readiness",
-                    formula:
-                      "100 − 20·vulnerable families − min(20, 5·classical libraries) + 25·ML-KEM + 25·ML-DSA + min(20, 10·PQC libraries)",
-                    note: msg(
-                      "Then capped at 50 with no post-quantum evidence, or 79 when that evidence is thin. Full rules in Docs.",
-                    ),
-                    docs: "post-quantum",
-                  },
-                ].map((row, i) => (
-                  <div
-                    key={row.name}
-                    className="spec-row grid gap-x-8 gap-y-2 p-4 md:grid-cols-[11rem_minmax(0,1fr)] md:px-6 md:py-5"
-                  >
-                    <p className="flex items-baseline gap-3 md:flex-col md:gap-1">
-                      <span className="label-mono text-muted-foreground" aria-hidden="true">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span className="label-mono text-foreground">{row.name}</span>
-                    </p>
-                    <div className="min-w-0">
-                      <code
-                        dir="ltr"
-                        className="fx-type block break-words text-start font-mono text-sm"
-                        style={stagger(i)}
-                      >
-                        {row.formula}
-                      </code>
-                      <p className="mt-2 text-sm text-muted-foreground">{tr(row.note)}</p>
-                      <DocsLink to={row.docs} className="mt-2">
-                        {tr("Full formula in Docs")}
-                      </DocsLink>
+              {/* Folded by default (2 Jan 2027): the Method chapter already shows the Early Signal
+                  weights, so the formulas wait behind one button for those who want them. */}
+              <Accordion type="single" collapsible className="mt-6">
+                <AccordionItem value="formulas" className="border-b-0">
+                  <AccordionTrigger className="btn-line mx-auto w-fit flex-none gap-2 px-4 py-2 font-sans text-sm font-medium hover:no-underline">
+                    {tr("Show the formulas")}
+                  </AccordionTrigger>
+                  <AccordionContent className="pb-0">
+                    {/* Landing only: a ghost spec sheet. Solid notched edge on the start side, fading out. */}
+                    <div className="card-ghost mt-6">
+                      <span className="card-tab">{tr("Transparent methodology")}</span>
+                      {[
+                        {
+                          name: "Momentum",
+                          formula: "3·min(v_1h, 100) + 1.5·min(v_24h, 100) + 0.5·min(v_7d, 100)",
+                          note: msg(
+                            "Measured windows only: an ≈ estimate adds 0. Each window adds at most +100%.",
+                          ),
+                          docs: "momentum",
+                        },
+                        {
+                          name: "Velocity",
+                          formula: "(stars_now − stars_snapshot) / stars_snapshot × 100",
+                          note: msg(
+                            "Compared with the latest snapshot old enough for that window. Until then a ≈ estimate is shown.",
+                          ),
+                          docs: "velocity",
+                        },
+                        {
+                          name: "Builder ratio",
+                          formula: "forks / stars × 100",
+                          note: msg("0 when the repo has no stars."),
+                          docs: "builder-ratio",
+                        },
+                        {
+                          name: "PQC readiness",
+                          formula:
+                            "100 − 20·vulnerable families − min(20, 5·classical libraries) + 25·ML-KEM + 25·ML-DSA + min(20, 10·PQC libraries)",
+                          note: msg(
+                            "Then capped at 50 with no post-quantum evidence, or 79 when that evidence is thin. Full rules in Docs.",
+                          ),
+                          docs: "post-quantum",
+                        },
+                      ].map((row, i) => (
+                        <div
+                          key={row.name}
+                          className="spec-row grid gap-x-8 gap-y-2 p-4 md:grid-cols-[11rem_minmax(0,1fr)] md:px-6 md:py-5"
+                        >
+                          <p className="flex items-baseline gap-3 md:flex-col md:gap-1">
+                            <span className="label-mono text-muted-foreground" aria-hidden="true">
+                              {String(i + 1).padStart(2, "0")}
+                            </span>
+                            <span className="label-mono text-foreground">{row.name}</span>
+                          </p>
+                          <div className="min-w-0">
+                            <code
+                              dir="ltr"
+                              className="fx-type block break-words text-start font-mono text-sm"
+                              style={stagger(i)}
+                            >
+                              {row.formula}
+                            </code>
+                            <p className="mt-2 text-sm text-muted-foreground">{tr(row.note)}</p>
+                            <DocsLink to={row.docs} className="mt-2">
+                              {tr("Full formula in Docs")}
+                            </DocsLink>
+                          </div>
+                        </div>
+                      ))}
                     </div>
-                  </div>
-                ))}
-              </div>
-              <Link
-                to="/docs"
-                className="label-mono mt-4 inline-flex min-h-6 items-center gap-2 text-signal hover:text-foreground"
-              >
-                {tr("Full methodology")} <ArrowUpRight className="size-3.5" />
-              </Link>
+                    <Link
+                      to="/docs"
+                      className="label-mono mt-4 inline-flex min-h-6 items-center gap-2 text-signal hover:text-foreground"
+                    >
+                      {tr("Full methodology")} <ArrowUpRight className="size-3.5" />
+                    </Link>
+                  </AccordionContent>
+                </AccordionItem>
+              </Accordion>
             </div>
             <div className="min-w-0">
               <h2 className={`${H2_SPLIT} text-center text-balance`}>{tr("Honest answers")}</h2>
