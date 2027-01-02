@@ -693,11 +693,11 @@ function Index() {
             <div className="mx-auto w-full min-w-0 max-w-4xl">
               <div className="flex flex-col items-center text-center text-balance">
                 <SectionLabel>{tr("Top 5 right now")}</SectionLabel>
-                <h3 className="display-sm mt-2">{tr("Highest Early Signals on the radar now")}</h3>
+                <h3 className="display-sm mt-2">{tr("Next up on the Call board")}</h3>
               </div>
               <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-muted-foreground">
                 {tr(
-                  "Every repo past its 7-day warm-up, ranked by Early Signal score. The big number is the score; momentum is how fast stars are arriving right now.",
+                  "The first five rows of the Call board: repos past their 7-day warm-up, ranked by Early Signal score. Each shows what it still needs for a Call. Repos called in the last 30 days sit in Called it below.",
                 )}
               </p>
               <div className="card mt-6">
@@ -706,21 +706,14 @@ function Index() {
                     {tr("First sweep in progress — contacts appear within a minute.")}
                   </StateBox>
                 ) : (
-                  earlyTop.map((repo, i) => (
-                    <EarlyTopRow
-                      key={repo.id}
-                      repo={repo}
-                      rank={i + 1}
-                      call={tagFor(earlyCalls, repo.full_name)}
-                    />
-                  ))
+                  earlyTop.map((repo, i) => <EarlyTopRow key={repo.id} repo={repo} rank={i + 1} />)
                 )}
               </div>
               <Link
-                to="/screener"
+                to="/calls/board"
                 className="label-mono mx-auto mt-4 flex min-h-11 w-fit items-center gap-2 text-signal hover:text-foreground"
               >
-                {tr("View full screener")} <ArrowUpRight className="size-3.5" />
+                {tr("See the repos closest to a call")} <ArrowUpRight className="size-3.5" />
               </Link>
             </div>
           </div>
@@ -889,7 +882,9 @@ function Index() {
               <h2 className={`${H2_SPLIT} text-center text-balance`}>
                 {tr("Formulas, in the open")}
               </h2>
-              <div className="card mt-6 divide-y divide-border">
+              {/* Landing only: a ghost spec sheet. Solid notched edge on the start side, fading out. */}
+              <div className="card-ghost mt-6">
+                <span className="card-tab">{tr("Transparent methodology")}</span>
                 {[
                   {
                     name: "Momentum",
@@ -923,19 +918,29 @@ function Index() {
                     docs: "post-quantum",
                   },
                 ].map((row, i) => (
-                  <div key={row.name} className="p-4">
-                    <p className="label-mono text-foreground">{row.name}</p>
-                    <code
-                      dir="ltr"
-                      className="fx-type mt-1 block break-words text-start font-mono text-sm"
-                      style={stagger(i)}
-                    >
-                      {row.formula}
-                    </code>
-                    <p className="mt-2 text-sm text-muted-foreground">{tr(row.note)}</p>
-                    <DocsLink to={row.docs} className="mt-2">
-                      {tr("Full formula in Docs")}
-                    </DocsLink>
+                  <div
+                    key={row.name}
+                    className="spec-row grid gap-x-8 gap-y-2 p-4 md:grid-cols-[11rem_minmax(0,1fr)] md:px-6 md:py-5"
+                  >
+                    <p className="flex items-baseline gap-3 md:flex-col md:gap-1">
+                      <span className="label-mono text-muted-foreground" aria-hidden="true">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="label-mono text-foreground">{row.name}</span>
+                    </p>
+                    <div className="min-w-0">
+                      <code
+                        dir="ltr"
+                        className="fx-type block break-words text-start font-mono text-sm"
+                        style={stagger(i)}
+                      >
+                        {row.formula}
+                      </code>
+                      <p className="mt-2 text-sm text-muted-foreground">{tr(row.note)}</p>
+                      <DocsLink to={row.docs} className="mt-2">
+                        {tr("Full formula in Docs")}
+                      </DocsLink>
+                    </div>
                   </div>
                 ))}
               </div>

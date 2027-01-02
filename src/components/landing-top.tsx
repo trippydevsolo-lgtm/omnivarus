@@ -1,19 +1,13 @@
-// One row of the home "Top 5 right now": the Early Signal score is the big number it is ranked by,
-// momentum sits small and labelled, and a repo that is a Call says so instead of a repeated Breakout
-// badge. Display only: nothing here feeds a score, label, grade or Call.
+// One row of the home "Next up on the Call board": the board's own row, with the Early Signal score
+// as the big number it is ranked by, momentum small and labelled, and the same score and confidence
+// gaps the board shows. Display only: nothing here feeds a score, label, grade or Call.
 import { Link } from "@tanstack/react-router";
 
 import { AdultTag } from "@/components/adult-gate";
+import { StatusTag } from "@/components/call-board";
 import { Count } from "@/components/count";
-import {
-  Momentum,
-  OursTag,
-  RepoHover,
-  SectorChip,
-  SignalBadge,
-  Spark,
-} from "@/components/repo-bits";
-import { earlyView } from "@/lib/early";
+import { Momentum, OursTag, RepoHover, SectorChip, Spark } from "@/components/repo-bits";
+import { boardStatus } from "@/lib/early";
 import type { CallTag } from "@/lib/landing-top";
 import type { RepoLike } from "@/lib/radar.queries";
 import { classifySignal } from "@/lib/signals";
@@ -48,17 +42,10 @@ export const callLabel = (tr: ReturnType<typeof useT>, call: CallTag) =>
       ? tr("Call #{n} · Hit", { n: call.n })
       : tr("Call #{n} · Miss", { n: call.n });
 
-export function EarlyTopRow({
-  repo,
-  rank,
-  call,
-}: {
-  repo: RepoLike;
-  rank: number;
-  call: CallTag | null;
-}) {
+export function EarlyTopRow({ repo, rank }: { repo: RepoLike; rank: number }) {
   const tr = useT();
-  const view = earlyView(repo);
+  // Rows come from the Call board, which already leaves out repos called in the last 30 days.
+  const status = boardStatus(repo, null, 0);
   const hot = classifySignal(repo) === "BREAKOUT";
   return (
     <div
@@ -111,11 +98,9 @@ export function EarlyTopRow({
           <span className="label-mono text-muted-foreground max-sm:sr-only">
             {tr("Early Signal")}
           </span>
-          <span className="num-display text-2xl text-signal">
-            {view.state === "ready" ? view.score : "—"}
-          </span>
+          <span className="num-display text-2xl text-signal">{repo.early_score ?? "—"}</span>
         </span>
-        {call ? <CallTagLink call={call} /> : <SignalBadge repo={repo} />}
+        <StatusTag s={status} />
       </span>
     </div>
   );

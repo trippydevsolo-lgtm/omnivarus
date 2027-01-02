@@ -4366,7 +4366,11 @@
   "Open Calls": "6bd3e7a4f9",
   "Latest results": "dd2b86e7da",
   "Home Top 5 and Called it, clearer": "db4b8f45f0",
-  "On the home page, Top 5 right now is now ranked from every repo past its 7-day warm-up, not only the loudest ones, and the big number on each row is the Early Signal score it is ranked by. Momentum sits smaller with its label. A repo that is a Call shows its Call number and Open, Hit or Miss instead of the same Breakout badge. Called it shows the open Calls as cards with stars now against the 7-day hit line and a bar, the last three graded Calls with their results, and the date the first 30-day grade lands instead of Warming up. Display only: no database, score, label, threshold or Call changes.": "d9d89b9b12"
+  "On the home page, Top 5 right now is now ranked from every repo past its 7-day warm-up, not only the loudest ones, and the big number on each row is the Early Signal score it is ranked by. Momentum sits smaller with its label. A repo that is a Call shows its Call number and Open, Hit or Miss instead of the same Breakout badge. Called it shows the open Calls as cards with stars now against the 7-day hit line and a bar, the last three graded Calls with their results, and the date the first 30-day grade lands instead of Warming up. Display only: no database, score, label, threshold or Call changes.": "d9d89b9b12",
+  "Next up on the Call board": "f9a29de17f",
+  "The first five rows of the Call board: repos past their 7-day warm-up, ranked by Early Signal score. Each shows what it still needs for a Call. Repos called in the last 30 days sit in Called it below.": "a4042ed65d",
+  "Home Top 5 is the Call board's next five": "c9a4d0d453",
+  "On the home page, Top 5 is now the first five rows of the Call board, titled Next up on the Call board, in the board's own order. Repos called in the last 30 days are left off, as on the board, and show in Called it right below. Each row shows the points and confidence it still needs for a Call, and the link goes to the Call board. The Method formulas sit on a lighter spec sheet that fades out to one side. Display only: no database, score, label, threshold or Call changes.": "9702c04826"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -8753,7 +8757,11 @@
   "Open Calls": "6bd3e7a4f9",
   "Latest results": "dd2b86e7da",
   "Home Top 5 and Called it, clearer": "db4b8f45f0",
-  "On the home page, Top 5 right now is now ranked from every repo past its 7-day warm-up, not only the loudest ones, and the big number on each row is the Early Signal score it is ranked by. Momentum sits smaller with its label. A repo that is a Call shows its Call number and Open, Hit or Miss instead of the same Breakout badge. Called it shows the open Calls as cards with stars now against the 7-day hit line and a bar, the last three graded Calls with their results, and the date the first 30-day grade lands instead of Warming up. Display only: no database, score, label, threshold or Call changes.": "d9d89b9b12"
+  "On the home page, Top 5 right now is now ranked from every repo past its 7-day warm-up, not only the loudest ones, and the big number on each row is the Early Signal score it is ranked by. Momentum sits smaller with its label. A repo that is a Call shows its Call number and Open, Hit or Miss instead of the same Breakout badge. Called it shows the open Calls as cards with stars now against the 7-day hit line and a bar, the last three graded Calls with their results, and the date the first 30-day grade lands instead of Warming up. Display only: no database, score, label, threshold or Call changes.": "d9d89b9b12",
+  "Next up on the Call board": "f9a29de17f",
+  "The first five rows of the Call board: repos past their 7-day warm-up, ranked by Early Signal score. Each shows what it still needs for a Call. Repos called in the last 30 days sit in Called it below.": "a4042ed65d",
+  "Home Top 5 is the Call board's next five": "c9a4d0d453",
+  "On the home page, Top 5 is now the first five rows of the Call board, titled Next up on the Call board, in the board's own order. Repos called in the last 30 days are left off, as on the board, and show in Called it right below. Each row shows the points and confidence it still needs for a Call, and the link goes to the Call board. The Method formulas sit on a lighter spec sheet that fades out to one side. Display only: no database, score, label, threshold or Call changes.": "9702c04826"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -13140,7 +13148,11 @@
   "Open Calls": "6bd3e7a4f9",
   "Latest results": "dd2b86e7da",
   "Home Top 5 and Called it, clearer": "db4b8f45f0",
-  "On the home page, Top 5 right now is now ranked from every repo past its 7-day warm-up, not only the loudest ones, and the big number on each row is the Early Signal score it is ranked by. Momentum sits smaller with its label. A repo that is a Call shows its Call number and Open, Hit or Miss instead of the same Breakout badge. Called it shows the open Calls as cards with stars now against the 7-day hit line and a bar, the last three graded Calls with their results, and the date the first 30-day grade lands instead of Warming up. Display only: no database, score, label, threshold or Call changes.": "d9d89b9b12"
+  "On the home page, Top 5 right now is now ranked from every repo past its 7-day warm-up, not only the loudest ones, and the big number on each row is the Early Signal score it is ranked by. Momentum sits smaller with its label. A repo that is a Call shows its Call number and Open, Hit or Miss instead of the same Breakout badge. Called it shows the open Calls as cards with stars now against the 7-day hit line and a bar, the last three graded Calls with their results, and the date the first 30-day grade lands instead of Warming up. Display only: no database, score, label, threshold or Call changes.": "d9d89b9b12",
+  "Next up on the Call board": "f9a29de17f",
+  "The first five rows of the Call board: repos past their 7-day warm-up, ranked by Early Signal score. Each shows what it still needs for a Call. Repos called in the last 30 days sit in Called it below.": "a4042ed65d",
+  "Home Top 5 is the Call board's next five": "c9a4d0d453",
+  "On the home page, Top 5 is now the first five rows of the Call board, titled Next up on the Call board, in the board's own order. Repos called in the last 30 days are left off, as on the board, and show in Called it right below. Each row shows the points and confidence it still needs for a Call, and the link goes to the Call board. The Method formulas sit on a lighter spec sheet that fades out to one side. Display only: no database, score, label, threshold or Call changes.": "9702c04826"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -17527,7 +17539,11 @@
   "Open Calls": "6bd3e7a4f9",
   "Latest results": "dd2b86e7da",
   "Home Top 5 and Called it, clearer": "db4b8f45f0",
-  "On the home page, Top 5 right now is now ranked from every repo past its 7-day warm-up, not only the loudest ones, and the big number on each row is the Early Signal score it is ranked by. Momentum sits smaller with its label. A repo that is a Call shows its Call number and Open, Hit or Miss instead of the same Breakout badge. Called it shows the open Calls as cards with stars now against the 7-day hit line and a bar, the last three graded Calls with their results, and the date the first 30-day grade lands instead of Warming up. Display only: no database, score, label, threshold or Call changes.": "d9d89b9b12"
+  "On the home page, Top 5 right now is now ranked from every repo past its 7-day warm-up, not only the loudest ones, and the big number on each row is the Early Signal score it is ranked by. Momentum sits smaller with its label. A repo that is a Call shows its Call number and Open, Hit or Miss instead of the same Breakout badge. Called it shows the open Calls as cards with stars now against the 7-day hit line and a bar, the last three graded Calls with their results, and the date the first 30-day grade lands instead of Warming up. Display only: no database, score, label, threshold or Call changes.": "d9d89b9b12",
+  "Next up on the Call board": "f9a29de17f",
+  "The first five rows of the Call board: repos past their 7-day warm-up, ranked by Early Signal score. Each shows what it still needs for a Call. Repos called in the last 30 days sit in Called it below.": "a4042ed65d",
+  "Home Top 5 is the Call board's next five": "c9a4d0d453",
+  "On the home page, Top 5 is now the first five rows of the Call board, titled Next up on the Call board, in the board's own order. Repos called in the last 30 days are left off, as on the board, and show in Called it right below. Each row shows the points and confidence it still needs for a Call, and the link goes to the Call board. The Method formulas sit on a lighter spec sheet that fades out to one side. Display only: no database, score, label, threshold or Call changes.": "9702c04826"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -21914,7 +21930,11 @@
   "Open Calls": "6bd3e7a4f9",
   "Latest results": "dd2b86e7da",
   "Home Top 5 and Called it, clearer": "db4b8f45f0",
-  "On the home page, Top 5 right now is now ranked from every repo past its 7-day warm-up, not only the loudest ones, and the big number on each row is the Early Signal score it is ranked by. Momentum sits smaller with its label. A repo that is a Call shows its Call number and Open, Hit or Miss instead of the same Breakout badge. Called it shows the open Calls as cards with stars now against the 7-day hit line and a bar, the last three graded Calls with their results, and the date the first 30-day grade lands instead of Warming up. Display only: no database, score, label, threshold or Call changes.": "d9d89b9b12"
+  "On the home page, Top 5 right now is now ranked from every repo past its 7-day warm-up, not only the loudest ones, and the big number on each row is the Early Signal score it is ranked by. Momentum sits smaller with its label. A repo that is a Call shows its Call number and Open, Hit or Miss instead of the same Breakout badge. Called it shows the open Calls as cards with stars now against the 7-day hit line and a bar, the last three graded Calls with their results, and the date the first 30-day grade lands instead of Warming up. Display only: no database, score, label, threshold or Call changes.": "d9d89b9b12",
+  "Next up on the Call board": "f9a29de17f",
+  "The first five rows of the Call board: repos past their 7-day warm-up, ranked by Early Signal score. Each shows what it still needs for a Call. Repos called in the last 30 days sit in Called it below.": "a4042ed65d",
+  "Home Top 5 is the Call board's next five": "c9a4d0d453",
+  "On the home page, Top 5 is now the first five rows of the Call board, titled Next up on the Call board, in the board's own order. Repos called in the last 30 days are left off, as on the board, and show in Called it right below. Each row shows the points and confidence it still needs for a Call, and the link goes to the Call board. The Method formulas sit on a lighter spec sheet that fades out to one side. Display only: no database, score, label, threshold or Call changes.": "9702c04826"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -26303,7 +26323,11 @@
   "Open Calls": "6bd3e7a4f9",
   "Latest results": "dd2b86e7da",
   "Home Top 5 and Called it, clearer": "db4b8f45f0",
-  "On the home page, Top 5 right now is now ranked from every repo past its 7-day warm-up, not only the loudest ones, and the big number on each row is the Early Signal score it is ranked by. Momentum sits smaller with its label. A repo that is a Call shows its Call number and Open, Hit or Miss instead of the same Breakout badge. Called it shows the open Calls as cards with stars now against the 7-day hit line and a bar, the last three graded Calls with their results, and the date the first 30-day grade lands instead of Warming up. Display only: no database, score, label, threshold or Call changes.": "d9d89b9b12"
+  "On the home page, Top 5 right now is now ranked from every repo past its 7-day warm-up, not only the loudest ones, and the big number on each row is the Early Signal score it is ranked by. Momentum sits smaller with its label. A repo that is a Call shows its Call number and Open, Hit or Miss instead of the same Breakout badge. Called it shows the open Calls as cards with stars now against the 7-day hit line and a bar, the last three graded Calls with their results, and the date the first 30-day grade lands instead of Warming up. Display only: no database, score, label, threshold or Call changes.": "d9d89b9b12",
+  "Next up on the Call board": "f9a29de17f",
+  "The first five rows of the Call board: repos past their 7-day warm-up, ranked by Early Signal score. Each shows what it still needs for a Call. Repos called in the last 30 days sit in Called it below.": "a4042ed65d",
+  "Home Top 5 is the Call board's next five": "c9a4d0d453",
+  "On the home page, Top 5 is now the first five rows of the Call board, titled Next up on the Call board, in the board's own order. Repos called in the last 30 days are left off, as on the board, and show in Called it right below. Each row shows the points and confidence it still needs for a Call, and the link goes to the Call board. The Method formulas sit on a lighter spec sheet that fades out to one side. Display only: no database, score, label, threshold or Call changes.": "9702c04826"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -30670,7 +30694,11 @@
   "Open Calls": "6bd3e7a4f9",
   "Latest results": "dd2b86e7da",
   "Home Top 5 and Called it, clearer": "db4b8f45f0",
-  "On the home page, Top 5 right now is now ranked from every repo past its 7-day warm-up, not only the loudest ones, and the big number on each row is the Early Signal score it is ranked by. Momentum sits smaller with its label. A repo that is a Call shows its Call number and Open, Hit or Miss instead of the same Breakout badge. Called it shows the open Calls as cards with stars now against the 7-day hit line and a bar, the last three graded Calls with their results, and the date the first 30-day grade lands instead of Warming up. Display only: no database, score, label, threshold or Call changes.": "d9d89b9b12"
+  "On the home page, Top 5 right now is now ranked from every repo past its 7-day warm-up, not only the loudest ones, and the big number on each row is the Early Signal score it is ranked by. Momentum sits smaller with its label. A repo that is a Call shows its Call number and Open, Hit or Miss instead of the same Breakout badge. Called it shows the open Calls as cards with stars now against the 7-day hit line and a bar, the last three graded Calls with their results, and the date the first 30-day grade lands instead of Warming up. Display only: no database, score, label, threshold or Call changes.": "d9d89b9b12",
+  "Next up on the Call board": "f9a29de17f",
+  "The first five rows of the Call board: repos past their 7-day warm-up, ranked by Early Signal score. Each shows what it still needs for a Call. Repos called in the last 30 days sit in Called it below.": "a4042ed65d",
+  "Home Top 5 is the Call board's next five": "c9a4d0d453",
+  "On the home page, Top 5 is now the first five rows of the Call board, titled Next up on the Call board, in the board's own order. Repos called in the last 30 days are left off, as on the board, and show in Called it right below. Each row shows the points and confidence it still needs for a Call, and the link goes to the Call board. The Method formulas sit on a lighter spec sheet that fades out to one side. Display only: no database, score, label, threshold or Call changes.": "9702c04826"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -35037,7 +35065,11 @@
   "Open Calls": "6bd3e7a4f9",
   "Latest results": "dd2b86e7da",
   "Home Top 5 and Called it, clearer": "db4b8f45f0",
-  "On the home page, Top 5 right now is now ranked from every repo past its 7-day warm-up, not only the loudest ones, and the big number on each row is the Early Signal score it is ranked by. Momentum sits smaller with its label. A repo that is a Call shows its Call number and Open, Hit or Miss instead of the same Breakout badge. Called it shows the open Calls as cards with stars now against the 7-day hit line and a bar, the last three graded Calls with their results, and the date the first 30-day grade lands instead of Warming up. Display only: no database, score, label, threshold or Call changes.": "d9d89b9b12"
+  "On the home page, Top 5 right now is now ranked from every repo past its 7-day warm-up, not only the loudest ones, and the big number on each row is the Early Signal score it is ranked by. Momentum sits smaller with its label. A repo that is a Call shows its Call number and Open, Hit or Miss instead of the same Breakout badge. Called it shows the open Calls as cards with stars now against the 7-day hit line and a bar, the last three graded Calls with their results, and the date the first 30-day grade lands instead of Warming up. Display only: no database, score, label, threshold or Call changes.": "d9d89b9b12",
+  "Next up on the Call board": "f9a29de17f",
+  "The first five rows of the Call board: repos past their 7-day warm-up, ranked by Early Signal score. Each shows what it still needs for a Call. Repos called in the last 30 days sit in Called it below.": "a4042ed65d",
+  "Home Top 5 is the Call board's next five": "c9a4d0d453",
+  "On the home page, Top 5 is now the first five rows of the Call board, titled Next up on the Call board, in the board's own order. Repos called in the last 30 days are left off, as on the board, and show in Called it right below. Each row shows the points and confidence it still needs for a Call, and the link goes to the Call board. The Method formulas sit on a lighter spec sheet that fades out to one side. Display only: no database, score, label, threshold or Call changes.": "9702c04826"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -39405,7 +39437,11 @@
   "Open Calls": "6bd3e7a4f9",
   "Latest results": "dd2b86e7da",
   "Home Top 5 and Called it, clearer": "db4b8f45f0",
-  "On the home page, Top 5 right now is now ranked from every repo past its 7-day warm-up, not only the loudest ones, and the big number on each row is the Early Signal score it is ranked by. Momentum sits smaller with its label. A repo that is a Call shows its Call number and Open, Hit or Miss instead of the same Breakout badge. Called it shows the open Calls as cards with stars now against the 7-day hit line and a bar, the last three graded Calls with their results, and the date the first 30-day grade lands instead of Warming up. Display only: no database, score, label, threshold or Call changes.": "d9d89b9b12"
+  "On the home page, Top 5 right now is now ranked from every repo past its 7-day warm-up, not only the loudest ones, and the big number on each row is the Early Signal score it is ranked by. Momentum sits smaller with its label. A repo that is a Call shows its Call number and Open, Hit or Miss instead of the same Breakout badge. Called it shows the open Calls as cards with stars now against the 7-day hit line and a bar, the last three graded Calls with their results, and the date the first 30-day grade lands instead of Warming up. Display only: no database, score, label, threshold or Call changes.": "d9d89b9b12",
+  "Next up on the Call board": "f9a29de17f",
+  "The first five rows of the Call board: repos past their 7-day warm-up, ranked by Early Signal score. Each shows what it still needs for a Call. Repos called in the last 30 days sit in Called it below.": "a4042ed65d",
+  "Home Top 5 is the Call board's next five": "c9a4d0d453",
+  "On the home page, Top 5 is now the first five rows of the Call board, titled Next up on the Call board, in the board's own order. Repos called in the last 30 days are left off, as on the board, and show in Called it right below. Each row shows the points and confidence it still needs for a Call, and the link goes to the Call board. The Method formulas sit on a lighter spec sheet that fades out to one side. Display only: no database, score, label, threshold or Call changes.": "9702c04826"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -43794,7 +43830,11 @@
   "Open Calls": "6bd3e7a4f9",
   "Latest results": "dd2b86e7da",
   "Home Top 5 and Called it, clearer": "db4b8f45f0",
-  "On the home page, Top 5 right now is now ranked from every repo past its 7-day warm-up, not only the loudest ones, and the big number on each row is the Early Signal score it is ranked by. Momentum sits smaller with its label. A repo that is a Call shows its Call number and Open, Hit or Miss instead of the same Breakout badge. Called it shows the open Calls as cards with stars now against the 7-day hit line and a bar, the last three graded Calls with their results, and the date the first 30-day grade lands instead of Warming up. Display only: no database, score, label, threshold or Call changes.": "d9d89b9b12"
+  "On the home page, Top 5 right now is now ranked from every repo past its 7-day warm-up, not only the loudest ones, and the big number on each row is the Early Signal score it is ranked by. Momentum sits smaller with its label. A repo that is a Call shows its Call number and Open, Hit or Miss instead of the same Breakout badge. Called it shows the open Calls as cards with stars now against the 7-day hit line and a bar, the last three graded Calls with their results, and the date the first 30-day grade lands instead of Warming up. Display only: no database, score, label, threshold or Call changes.": "d9d89b9b12",
+  "Next up on the Call board": "f9a29de17f",
+  "The first five rows of the Call board: repos past their 7-day warm-up, ranked by Early Signal score. Each shows what it still needs for a Call. Repos called in the last 30 days sit in Called it below.": "a4042ed65d",
+  "Home Top 5 is the Call board's next five": "c9a4d0d453",
+  "On the home page, Top 5 is now the first five rows of the Call board, titled Next up on the Call board, in the board's own order. Repos called in the last 30 days are left off, as on the board, and show in Called it right below. Each row shows the points and confidence it still needs for a Call, and the link goes to the Call board. The Method formulas sit on a lighter spec sheet that fades out to one side. Display only: no database, score, label, threshold or Call changes.": "9702c04826"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -48181,6 +48221,10 @@
   "Open Calls": "6bd3e7a4f9",
   "Latest results": "dd2b86e7da",
   "Home Top 5 and Called it, clearer": "db4b8f45f0",
-  "On the home page, Top 5 right now is now ranked from every repo past its 7-day warm-up, not only the loudest ones, and the big number on each row is the Early Signal score it is ranked by. Momentum sits smaller with its label. A repo that is a Call shows its Call number and Open, Hit or Miss instead of the same Breakout badge. Called it shows the open Calls as cards with stars now against the 7-day hit line and a bar, the last three graded Calls with their results, and the date the first 30-day grade lands instead of Warming up. Display only: no database, score, label, threshold or Call changes.": "d9d89b9b12"
+  "On the home page, Top 5 right now is now ranked from every repo past its 7-day warm-up, not only the loudest ones, and the big number on each row is the Early Signal score it is ranked by. Momentum sits smaller with its label. A repo that is a Call shows its Call number and Open, Hit or Miss instead of the same Breakout badge. Called it shows the open Calls as cards with stars now against the 7-day hit line and a bar, the last three graded Calls with their results, and the date the first 30-day grade lands instead of Warming up. Display only: no database, score, label, threshold or Call changes.": "d9d89b9b12",
+  "Next up on the Call board": "f9a29de17f",
+  "The first five rows of the Call board: repos past their 7-day warm-up, ranked by Early Signal score. Each shows what it still needs for a Call. Repos called in the last 30 days sit in Called it below.": "a4042ed65d",
+  "Home Top 5 is the Call board's next five": "c9a4d0d453",
+  "On the home page, Top 5 is now the first five rows of the Call board, titled Next up on the Call board, in the board's own order. Repos called in the last 30 days are left off, as on the board, and show in Called it right below. Each row shows the points and confidence it still needs for a Call, and the link goes to the Call board. The Method formulas sit on a lighter spec sheet that fades out to one side. Display only: no database, score, label, threshold or Call changes.": "9702c04826"
  }
 }
