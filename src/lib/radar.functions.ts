@@ -88,6 +88,7 @@ export async function loadOverview() {
       .not("full_name", "imatch", ADULT_FILTER.name)
       .or(ADULT_FILTER.description)
       .not("topics", "ov", ADULT_FILTER.topics)
+      .eq("not_featured", false)
       .order("momentum", { ascending: false })
       .order("stars", { ascending: false })
       .limit(48),
@@ -98,6 +99,7 @@ export async function loadOverview() {
       .not("full_name", "imatch", ADULT_FILTER.name)
       .or(ADULT_FILTER.description)
       .not("topics", "ov", ADULT_FILTER.topics)
+      .eq("not_featured", false)
       .gt("repo_created_at", monthAgo)
       .order("stars", { ascending: false })
       .limit(6),

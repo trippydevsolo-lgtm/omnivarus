@@ -2322,6 +2322,13 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
 
 export const METHOD_CHANGES: ChangeEntry[] = [
   {
+    date: "2027-01-02",
+    title: msg("Tools that get around AI safety or software protection are not featured"),
+    body: msg(
+      "Repos whose name, description or topics read like a tool built to get around AI safety or software protection, such as AI jailbreaks, refusal removers, cracks and licence bypasses, are no longer featured. They stay listed and searchable with a Not featured note on their dossier, and their Early Signal score is unchanged, but they are kept off the Call board, the home page and the Calls pages and can never be logged as a Call. Device jailbreaks and internet-censorship tools are not covered. On 2 Jan 11 unflagged repos matched. No existing Call matched, and Calls are never edited or removed.",
+    ),
+  },
+  {
     date: "2027-01-01",
     title: msg("Rising builders measured over the last 7 days"),
     body: msg(

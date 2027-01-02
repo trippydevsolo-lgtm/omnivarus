@@ -1481,6 +1481,7 @@ export async function loadCalls() {
       .not("full_name", "imatch", ADULT_FILTER.name)
       .or(ADULT_FILTER.description)
       .not("topics", "ov", ADULT_FILTER.topics)
+      .eq("not_featured", false)
       .not("ext", "is", null)
       .order("ext_at", { ascending: false })
       .limit(60),
@@ -1492,6 +1493,7 @@ export async function loadCalls() {
       .not("full_name", "imatch", ADULT_FILTER.name)
       .or(ADULT_FILTER.description)
       .not("topics", "ov", ADULT_FILTER.topics)
+      .eq("not_featured", false)
       .gte("early_days", 7)
       .not("early_score", "is", null),
     loadLedgerRows(),
@@ -1504,6 +1506,7 @@ export async function loadCalls() {
       .not("full_name", "imatch", ADULT_FILTER.name)
       .or(ADULT_FILTER.description)
       .not("topics", "ov", ADULT_FILTER.topics)
+      .eq("not_featured", false)
       .gte("early_score", CALL_THRESHOLD)
       .lt("early_days", 7)
       .order("early_days", { ascending: false })
@@ -1599,6 +1602,8 @@ export async function loadCallBoard(input: BoardInput) {
     .not("full_name", "imatch", ADULT_FILTER.name)
     .or(ADULT_FILTER.description)
     .not("topics", "ov", ADULT_FILTER.topics)
+    // Tools built to get around AI safety or software protection are never featured (0058).
+    .eq("not_featured", false)
     .gte("early_days", 7)
     .not("early_score", "is", null);
   if (input.sector) q = q.eq("sector", input.sector);

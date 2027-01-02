@@ -22,7 +22,7 @@ import { forgetRepoCaches } from "./memo-cache";
 import { matchTopics, pickRivals } from "./rivals";
 
 export const LIST_COLS =
-  "id, full_name, owner, name, avatar_url, description, language, topics, license, sector, stars, forks, open_issues, repo_created_at, pushed_at, fetched_at, v1h, v24h, v7d, v1h_measured, v24h_measured, v7d_measured, gain_24h, momentum, stars_per_day, early_score, early_prev, early_days, early_conf, flagged" as const;
+  "id, full_name, owner, name, avatar_url, description, language, topics, license, sector, stars, forks, open_issues, repo_created_at, pushed_at, fetched_at, v1h, v24h, v7d, v1h_measured, v24h_measured, v7d_measured, gain_24h, momentum, stars_per_day, early_score, early_prev, early_days, early_conf, flagged, not_featured" as const;
 
 type Estimable = {
   stars: number;

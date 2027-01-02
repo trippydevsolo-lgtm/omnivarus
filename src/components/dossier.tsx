@@ -19,7 +19,7 @@ import { readingStale } from "@/lib/freshness";
 import { toast } from "sonner";
 
 import { CommunitySignals, Discussion, repoRoom } from "@/components/community";
-import { GuardBanner, ReportRepo } from "@/components/guard-banner";
+import { GuardBanner, NotFeaturedNote, ReportRepo } from "@/components/guard-banner";
 import { publicFindings } from "@/lib/guard";
 import {
   Bars,
@@ -468,6 +468,7 @@ export function Dossier({
       </Breadcrumbs>
 
       <GuardBanner flags={repo.flag_reasons} />
+      {repo.not_featured ? <NotFeaturedNote /> : null}
 
       {/* Wide card: who and what on top, the reading and the actions in the footer bar. */}
       <section data-testid="dossier-head" aria-label={repo.full_name} className="card card-wide">
@@ -555,8 +556,11 @@ export function Dossier({
           </div>
           <div id="dossier-head-more" className={fold}>
             <FoundLine repo={repo} />
-            {/* Flagged and adult repos get no share row: Omnivarus doesn't help spread them. */}
-            {!repo.flagged && repo.flag_reasons.length === 0 && !isAdult(repo) ? (
+            {/* Flagged, adult and not-featured repos get no share row: Omnivarus doesn't help spread them. */}
+            {!repo.flagged &&
+            repo.flag_reasons.length === 0 &&
+            !isAdult(repo) &&
+            !repo.not_featured ? (
               <div className="mt-4">
                 <ShareRow
                   url={`${SITE_ORIGIN}${repoPath(repo.full_name)}`}

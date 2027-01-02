@@ -369,6 +369,21 @@ const SECTIONS: {
     ],
   },
   {
+    id: "not-featured",
+    title: msg("Not featured: AI safety and software-protection bypasses"),
+    body: [
+      msg(
+        "Some repos stay listed and searchable but are never featured: their name, description or GitHub topics read like a tool built to get around AI safety or software protection. They are kept off the Call board, the home page lists and the Calls pages, are never logged as a Call, and their dossier shows a Not featured note with no share row. Their Early Signal score, labels and readings are unchanged, and a Call made before this rule stays on the record, because Calls are never edited or removed.",
+      ),
+      msg(
+        "The check is rule-based, like the adult-content filter, and never reads or runs code. It matches jailbreak wording only next to AI words (AI, LLM, GPT, Claude, Gemini, Antigravity, Copilot, Cursor, DeepSeek, prompts, models or agents, and the Chinese words for jailbreak and armor-breaking), wording about removing AI safety, refusals or guardrails, abliterated models, and software-protection bypasses such as cracked software, licence bypasses, Windows or Office activators, DRM removal and anti-cheat bypasses. Device jailbreaks and internet-censorship tools such as VPNs are not covered. Repos about defending against jailbreaks, such as jailbreak benchmarks, detectors and datasets, stay featured.",
+      ),
+      msg(
+        "It is a featuring rule, not a malware verdict or a safety rating. It can miss tools that use other words, and it can hold back a repo that only mentions one of the terms.",
+      ),
+    ],
+  },
+  {
     id: "warming",
     title: msg("Warming up and ≈ estimates"),
     body: [
