@@ -1,4 +1,5 @@
 import { AdultTag } from "@/components/adult-gate";
+import { TapTip } from "@/components/kit";
 import { Count } from "@/components/count";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card";
 import { CompareButton } from "@/components/compare-tray";
@@ -105,20 +106,17 @@ export function Velocity({
   // An estimate of exactly zero only comes from a repo with no growth evidence yet.
   if (!measured && (estimate === "hide" || value === 0)) {
     return (
-      <span
-        title={tr("Not measured yet: Omnivarus needs its own readings for this window")}
+      <TapTip
+        note={tr("Not measured yet: Omnivarus needs its own readings for this window")}
         className="label-mono text-muted-foreground"
       >
         {tr("warming")}
         <span className="sr-only"> {tr("up, not measured yet")}</span>
-      </span>
+      </TapTip>
     );
   }
   return (
     <span
-      title={
-        measured ? tr("Measured from stored snapshots") : tr("Estimate from lifetime star rate")
-      }
       className={cn(
         "font-mono tabular-nums",
         !measured

@@ -4,7 +4,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowDown, ArrowUp, ChevronDown, Download, Minus } from "lucide-react";
 import { Fragment, useMemo, useState } from "react";
 
-import { StateBox, T, rank2 } from "@/components/kit";
+import { TapTip, StateBox, T, rank2 } from "@/components/kit";
 import { NewTag } from "@/components/new-tag";
 import { SectorRing } from "@/components/sector-icon";
 import { hueStyle } from "@/components/repo-bits";
@@ -514,18 +514,17 @@ export function SectorIntelTable({
                         </td>
                         <td className="num px-3 py-2 text-right">{num(s.count)}</td>
                         <td className="num px-3 py-2 text-right">
-                          <span
-                            title={
-                              s.medianState === "estimated"
-                                ? tr(
-                                    "Estimated: fewer than half these repos have all three windows measured",
-                                  )
-                                : undefined
-                            }
-                          >
-                            {s.medianState === "estimated" ? "≈" : ""}
-                            {s.median.toFixed(1)}
-                          </span>
+                          {s.medianState === "estimated" ? (
+                            <TapTip
+                              note={tr(
+                                "Estimated: fewer than half these repos have all three windows measured",
+                              )}
+                            >
+                              ≈{s.median.toFixed(1)}
+                            </TapTip>
+                          ) : (
+                            s.median.toFixed(1)
+                          )}
                         </td>
                         <td className="px-3 py-2 text-right">
                           <Movement w={s.windows["24h"]} window="24h" />

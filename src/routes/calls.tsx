@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { z } from "zod";
 
-import { T } from "@/components/kit";
+import { TapTip, T } from "@/components/kit";
 import { CallsNextCard, CallsShell } from "@/components/calls-shell";
 import {
   CALL_MIN_CONFIDENCE,
@@ -461,25 +461,18 @@ function TopCalls({ calls }: { calls: CallRow[] }) {
                   >
                     {outcome === "hit" ? tr("7-day hit") : tr("7-day miss")}
                   </span>
-                ) : (
-                  <span
-                    className={cn(
-                      "tag max-w-full whitespace-normal",
-                      p >= 1
-                        ? "tip-dot border-signal/60 text-signal"
-                        : "border-foreground text-foreground",
+                ) : p >= 1 ? (
+                  <TapTip
+                    note={tr(
+                      "Past the target before grade day. Counts as progress only: the grade is the day-7 reading, which can still fall below.",
                     )}
-                    title={
-                      p >= 1
-                        ? tr(
-                            "Past the target before grade day. Counts as progress only: the grade is the day-7 reading, which can still fall below.",
-                          )
-                        : undefined
-                    }
+                    className="tag tip-dot max-w-full whitespace-normal border-signal/60 text-signal"
                   >
-                    {p >= 1
-                      ? tr("Above target · not graded yet")
-                      : tr("Behind target · not graded yet")}
+                    {tr("Above target · not graded yet")}
+                  </TapTip>
+                ) : (
+                  <span className="tag max-w-full whitespace-normal border-foreground text-foreground">
+                    {tr("Behind target · not graded yet")}
                   </span>
                 )}
                 {due !== null ? (

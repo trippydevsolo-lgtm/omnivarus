@@ -843,6 +843,8 @@ function Screener() {
                           </Link>
                           {c.key === "momentum" ? (
                             <InfoTip term="momentum" className="ml-1" />
+                          ) : c.key === "v1h" ? (
+                            <InfoTip term="velocity" className="ml-1" />
                           ) : c.key === "v24h" ? (
                             <InfoTip term="estimate" className="ml-1" />
                           ) : null}
