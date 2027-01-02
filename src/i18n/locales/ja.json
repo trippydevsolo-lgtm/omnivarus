@@ -4876,5 +4876,14 @@
   "Sectors, swipe for more": "セクター(スワイプでさらに表示)",
   "Show the formulas": "計算式を表示",
   "A shorter, clearer home page": "短く、わかりやすくなったホーム",
-  "The home page is shorter: the space between sections is trimmed, the second live dossier in the Dossier section is gone (the one at the top stays), and the formulas fold behind one Show the formulas button above Honest answers. Radar dots are now coloured by sector group, and each filter chip shows its colour, so the chips are the key. The Early Signal weights show their final numbers at once instead of counting up. In Built in the open, stars and forks appear once they reach 10. On phones, the six ways to contribute are short rows and the sectors are one swipe row. Display only: no database, score, label or Call changes.": "ホームページが短くなりました。セクション間の余白を詰め、Dossier セクションの2つ目のライブ Dossier を外し(上部のものは残ります)、計算式は「率直な回答」の上にある「計算式を表示」ボタンの中に折りたたみました。レーダーの点はセクターグループごとに色分けされ、各フィルターチップにその色が付くので、チップが凡例になります。Early Signal の重みはカウントアップせず、最初から最終値を表示します。「オープンに開発中」では、スターとフォークは10に達すると表示されます。スマートフォンでは、6つの貢献方法が短い行になり、セクターは横スワイプの1列になります。表示のみの変更で、データベース、スコア、ラベル、Call は変わりません。"
+  "The home page is shorter: the space between sections is trimmed, the second live dossier in the Dossier section is gone (the one at the top stays), and the formulas fold behind one Show the formulas button above Honest answers. Radar dots are now coloured by sector group, and each filter chip shows its colour, so the chips are the key. The Early Signal weights show their final numbers at once instead of counting up. In Built in the open, stars and forks appear once they reach 10. On phones, the six ways to contribute are short rows and the sectors are one swipe row. Display only: no database, score, label or Call changes.": "ホームページが短くなりました。セクション間の余白を詰め、Dossier セクションの2つ目のライブ Dossier を外し(上部のものは残ります)、計算式は「率直な回答」の上にある「計算式を表示」ボタンの中に折りたたみました。レーダーの点はセクターグループごとに色分けされ、各フィルターチップにその色が付くので、チップが凡例になります。Early Signal の重みはカウントアップせず、最初から最終値を表示します。「オープンに開発中」では、スターとフォークは10に達すると表示されます。スマートフォンでは、6つの貢献方法が短い行になり、セクターは横スワイプの1列になります。表示のみの変更で、データベース、スコア、ラベル、Call は変わりません。",
+  "Sectors ranked by median momentum": "中央値モメンタム順のセクター",
+  "Bars are relative to the top sector ({value} of 100).": "バーは首位セクター（100中{value}）に対する相対値です。",
+  "Step {n}": "ステップ {n}",
+  "Report a bug": "バグを報告",
+  "Star acceleration": "スター加速",
+  "Fork jumps": "フォーク急増",
+  "New contributors": "新しいコントリビューター",
+  "Commit heartbeat": "コミットの鼓動",
+  "Notable builders": "注目のビルダー"
 }

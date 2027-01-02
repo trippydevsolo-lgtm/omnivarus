@@ -4876,5 +4876,14 @@
   "Sectors, swipe for more": "섹터, 밀어서 더 보기",
   "Show the formulas": "공식 보기",
   "A shorter, clearer home page": "더 짧고 명확해진 홈",
-  "The home page is shorter: the space between sections is trimmed, the second live dossier in the Dossier section is gone (the one at the top stays), and the formulas fold behind one Show the formulas button above Honest answers. Radar dots are now coloured by sector group, and each filter chip shows its colour, so the chips are the key. The Early Signal weights show their final numbers at once instead of counting up. In Built in the open, stars and forks appear once they reach 10. On phones, the six ways to contribute are short rows and the sectors are one swipe row. Display only: no database, score, label or Call changes.": "홈 페이지가 짧아졌습니다. 섹션 사이 여백을 줄이고, Dossier 섹션의 두 번째 라이브 Dossier를 뺐으며(위쪽 것은 그대로), 공식은 솔직한 답변 위의 공식 보기 버튼 안에 접어 두었습니다. 레이더 점은 이제 섹터 그룹별로 색이 칠해지고 각 필터 칩에 그 색이 표시되어 칩이 범례 역할을 합니다. Early Signal 가중치는 숫자가 올라가는 대신 바로 최종 값을 보여 줍니다. 공개 개발 방식에서는 스타와 포크가 10에 도달하면 표시됩니다. 휴대폰에서는 기여하는 6가지 방법이 짧은 줄로, 섹터는 밀어서 보는 한 줄로 바뀌었습니다. 표시만 바뀌며 데이터베이스, 점수, 라벨, Call은 변경되지 않습니다."
+  "The home page is shorter: the space between sections is trimmed, the second live dossier in the Dossier section is gone (the one at the top stays), and the formulas fold behind one Show the formulas button above Honest answers. Radar dots are now coloured by sector group, and each filter chip shows its colour, so the chips are the key. The Early Signal weights show their final numbers at once instead of counting up. In Built in the open, stars and forks appear once they reach 10. On phones, the six ways to contribute are short rows and the sectors are one swipe row. Display only: no database, score, label or Call changes.": "홈 페이지가 짧아졌습니다. 섹션 사이 여백을 줄이고, Dossier 섹션의 두 번째 라이브 Dossier를 뺐으며(위쪽 것은 그대로), 공식은 솔직한 답변 위의 공식 보기 버튼 안에 접어 두었습니다. 레이더 점은 이제 섹터 그룹별로 색이 칠해지고 각 필터 칩에 그 색이 표시되어 칩이 범례 역할을 합니다. Early Signal 가중치는 숫자가 올라가는 대신 바로 최종 값을 보여 줍니다. 공개 개발 방식에서는 스타와 포크가 10에 도달하면 표시됩니다. 휴대폰에서는 기여하는 6가지 방법이 짧은 줄로, 섹터는 밀어서 보는 한 줄로 바뀌었습니다. 표시만 바뀌며 데이터베이스, 점수, 라벨, Call은 변경되지 않습니다.",
+  "Sectors ranked by median momentum": "중앙값 모멘텀 순 섹터",
+  "Bars are relative to the top sector ({value} of 100).": "막대는 1위 섹터(100 중 {value}) 기준 상대값입니다.",
+  "Step {n}": "{n}단계",
+  "Report a bug": "버그 신고",
+  "Star acceleration": "스타 가속",
+  "Fork jumps": "포크 급증",
+  "New contributors": "새 기여자",
+  "Commit heartbeat": "커밋 심박",
+  "Notable builders": "주목할 빌더"
 }

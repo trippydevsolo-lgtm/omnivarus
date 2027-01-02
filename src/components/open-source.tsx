@@ -7,7 +7,8 @@ import { GitHubMark } from "@/components/github-mark";
 
 import { stagger } from "@/lib/landing-fx";
 import { getOpenSource } from "@/lib/open-source.functions";
-import { HELP_WAYS, REPO_NAME, REPO_OWNER, REPO_URL } from "@/lib/open-source";
+import { HelpLog } from "@/components/landing-looks";
+import { REPO_NAME, REPO_OWNER, REPO_URL } from "@/lib/open-source";
 
 /** Stars and forks show once they reach this many. */
 const SHOW_FROM = 10;
@@ -145,38 +146,9 @@ export function OpenSource() {
         </div>
       </div>
 
-      <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-        {HELP_WAYS.map((w, i) => {
-          const inner = (
-            <>
-              <p className="font-display text-3xl font-black text-outline max-sm:row-span-2 max-sm:text-xl">
-                {String(i + 1).padStart(2, "0")}
-              </p>
-              <h3 className="display-sm mt-3 flex items-center gap-2 max-sm:mt-0">
-                {w.title}
-                <ArrowUpRight className="size-4 text-signal" aria-hidden="true" />
-              </h3>
-              <p className="mt-1.5 text-sm text-muted-foreground max-sm:mt-0.5">{tr(w.text)}</p>
-            </>
-          );
-          // Phones get short rows (number beside the title), not six tall cards.
-          const cls =
-            "card row-tap fx-spot h-full p-6 max-sm:grid max-sm:grid-cols-[2.25rem_minmax(0,1fr)] max-sm:gap-x-3 max-sm:px-4 max-sm:py-3";
-          return (
-            <li key={w.title} style={stagger(i)}>
-              {w.href === "/roadmap" ? (
-                <Link to="/roadmap" className={cls}>
-                  {inner}
-                </Link>
-              ) : (
-                <a href={w.href} target="_blank" rel="noreferrer" className={cls}>
-                  {inner}
-                </a>
-              )}
-            </li>
-          );
-        })}
-      </ol>
+      <div className="mx-auto w-full max-w-3xl">
+        <HelpLog />
+      </div>
     </div>
   );
 }

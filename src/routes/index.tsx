@@ -1,6 +1,7 @@
 import { RouteError } from "@/components/route-states";
 import { parseRepoRef } from "@/lib/repo-ref";
 import { ChapterRail, RadarBackdrop } from "@/components/landing-fx";
+import { ScanPipeline, SectorLeague, WeightBar } from "@/components/landing-looks";
 import { useLandingFx } from "@/hooks/use-landing-fx";
 import {
   chapter,
@@ -101,6 +102,9 @@ const WRAP = "mx-auto max-w-[100rem] px-4 sm:px-6";
 // Phones get a step smaller than display-xl so most section titles fit in 3 to 4 lines, not 5 to 8.
 const H2 = "display-xl mt-2 uppercase max-sm:text-[1.75rem]";
 const H2_SPLIT = "display-lg mt-2 uppercase";
+// Heading sizes vary (2 Jan 2027): chapter sections keep display-xl; Sectors and Dossier step down
+// to display-lg and Method to display-md, so the big headings read as chapter breaks.
+const H2_SMALL = "display-md mt-2 uppercase";
 // No rules or bands between chapters (1 Jan 2027 V3 pass): space alone separates them.
 // Phones keep tight gaps; wide screens get a little more air. Trimmed 2 Jan 2027: at lg:py-40 two
 // chapters sat 320px apart, most of a laptop screen of empty black.
@@ -545,25 +549,7 @@ function Index() {
           </CenterHead>
           <div className="flex flex-col gap-16 sm:gap-20">
             <div className="min-w-0">
-              <ol className="card grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-                {PARTS.map((p, i) => (
-                  <li key={p.key} className="fx-spot p-4 shadow-[-1px_-1px_0_0_var(--border)]">
-                    <p className="flex items-baseline justify-between gap-3">
-                      <span className="font-sans text-sm font-bold uppercase">{p.label}</span>
-                      <span className="num-display text-lg text-signal">{p.weight}</span>
-                    </p>
-                    <span className="mt-3 block h-1 bg-muted" aria-hidden="true">
-                      <span
-                        className="fx-bar block h-full bg-signal"
-                        style={{ ...stagger(i), width: `${p.weight}%` }}
-                      />
-                    </span>
-                    <p className="mt-1 hidden text-sm text-muted-foreground sm:block">
-                      {tr(EARLY_COPY[p.key])}
-                    </p>
-                  </li>
-                ))}
-              </ol>
+              <WeightBar copy={EARLY_COPY} />
               <p className="mt-4 text-sm text-muted-foreground">
                 {tr(
                   "A signal, not advice. A score stays “warming up” until a repo has {WARMUP_DAYS} days of readings.",
@@ -624,6 +610,7 @@ function Index() {
           <CenterHead
             title={
               <Title2
+                className={H2_SPLIT}
                 text={tr("Where it's moving")}
                 muted={tr("The typical repo, not the loudest.")}
               />
@@ -639,7 +626,9 @@ function Index() {
           <LazyInView
             fallback={<SectorHeatGrid heat={[]} fallback={countSectors} showAll={false} />}
           >
-            <SectorHeatBoard fallback={countSectors} showAll={false} />
+            <SectorLeague
+              fallback={<SectorHeatGrid heat={[]} fallback={countSectors} showAll={false} />}
+            />
           </LazyInView>
           <Link to="/sectors" className="btn-line mx-auto mt-8 flex w-fit gap-2">
             {tr("All {sectorCount} sectors", { sectorCount: SECTOR_COUNT })}{" "}
@@ -656,7 +645,11 @@ function Index() {
         <CenterHead
           className="mb-10"
           title={
-            <Title2 text={tr("Past the star count")} muted={tr("And what should move with it.")} />
+            <Title2
+              className={H2_SPLIT}
+              text={tr("Past the star count")}
+              muted={tr("And what should move with it.")}
+            />
           }
         >
           {tr(
@@ -708,17 +701,7 @@ function Index() {
               "Quantum computers will break RSA and elliptic-curve cryptography. Point the scanner at any public repository and see where it is exposed and what to swap in.",
             )}
           </CenterHead>
-          <ol className="card mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-            {SCAN_CHECKS.map(([title, text], i) => (
-              <li key={title} className="fx-spot p-6 shadow-[-1px_-1px_0_0_var(--border)]">
-                <p className="font-display text-4xl font-black text-outline">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
-                <h3 className="display-sm mt-4">{tr(title)}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{tr(text)}</p>
-              </li>
-            ))}
-          </ol>
+          <ScanPipeline steps={SCAN_CHECKS} />
           <div className="mt-8 flex justify-center">
             <Link to="/scanner" className="btn-solid btn-lg min-h-14 px-6">
               <ShieldCheck className="size-4" /> {tr("Open the scanner")}
@@ -767,7 +750,7 @@ function Index() {
         <div className={`relative ${WRAP} ${PAD}`}>
           <div className="mx-auto flex max-w-5xl flex-col gap-12">
             <div className="min-w-0">
-              <h2 className={`${H2_SPLIT} text-center text-balance`}>
+              <h2 className={`${H2_SMALL} text-center text-balance`}>
                 {tr("Formulas, in the open")}
               </h2>
               {/* Folded by default (2 Jan 2027): the Method chapter already shows the Early Signal
