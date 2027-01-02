@@ -6,7 +6,7 @@ import { Link, useHydrated } from "@tanstack/react-router";
 import { ArrowUpRight, Search, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 
-import { Meter, StateBox, T } from "@/components/kit";
+import { InfoTip, Meter, StateBox, T } from "@/components/kit";
 import { Pager } from "@/components/pager";
 import { SectorChip } from "@/components/repo-bits";
 import { CALL_MIN_CONFIDENCE, CALL_THRESHOLD, boardStatus, type BoardStatus } from "@/lib/early";
@@ -360,10 +360,16 @@ export function CallBoard({
                     {tr("Repository")}
                   </th>
                   <th scope="col" className={cn(T.th, "w-[22%]")}>
-                    {tr("Early Signal · line {n}", { n: CALL_THRESHOLD })}
+                    <span className="inline-flex items-center gap-1">
+                      {tr("Early Signal · line {n}", { n: CALL_THRESHOLD })}
+                      <InfoTip term="early" className="-my-1" />
+                    </span>
                   </th>
                   <th scope="col" className={cn(T.th, "w-[18%]")}>
-                    {tr("Confidence · line {n}%", { n: CALL_MIN_CONFIDENCE })}
+                    <span className="inline-flex items-center gap-1">
+                      {tr("Confidence · line {n}%", { n: CALL_MIN_CONFIDENCE })}
+                      <InfoTip term="confidence" className="-my-1" />
+                    </span>
                   </th>
                   <th scope="col" className={T.thNum}>
                     {tr("Stars")}

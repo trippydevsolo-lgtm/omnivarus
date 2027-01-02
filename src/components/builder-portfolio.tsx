@@ -2,7 +2,7 @@
 import { Link } from "@tanstack/react-router";
 
 import { Count } from "@/components/count";
-import { Panel, T, Tile } from "@/components/kit";
+import { TapTip, Panel, T, Tile } from "@/components/kit";
 import { cn } from "@/lib/utils";
 import { SectorChip } from "@/components/repo-bits";
 import {
@@ -106,9 +106,9 @@ export function SectorFootprint({ repos }: { repos: PortfolioInput[] }) {
                 </td>
                 <td className={cn(T.tdNum, "num-display")}>
                   {r.measured === 0 ? (
-                    <span className="text-muted-foreground" title={tr("Not measured yet")}>
-                      —
-                    </span>
+                    <TapTip note={tr("Not measured yet")} className="text-muted-foreground">
+                      —<span className="sr-only">{tr("Not measured yet")}</span>
+                    </TapTip>
                   ) : (
                     `+${r.gained.toLocaleString("en-US")}`
                   )}

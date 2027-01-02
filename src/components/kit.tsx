@@ -50,6 +50,41 @@ export function InfoTip({ term, className }: { term: GlossaryKey; className?: st
   );
 }
 
+/**
+ * An explanation that used to live in a mouse-only title attribute. The visible value is the
+ * trigger, so a tap, a click or Enter opens the note on phones and keyboards too; it is marked
+ * with a dotted underline so people can tell it explains something.
+ */
+export function TapTip({
+  note,
+  children,
+  className,
+}: {
+  note: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <Popover>
+      <PopoverTrigger
+        className={cn(
+          "relative inline cursor-help underline decoration-dotted decoration-muted-foreground/60 underline-offset-4 after:absolute after:-inset-1.5 hover:decoration-signal data-[state=open]:decoration-signal",
+          className,
+        )}
+      >
+        {children}
+      </PopoverTrigger>
+      <PopoverContent
+        align="start"
+        collisionPadding={12}
+        className="w-64 max-w-[calc(100vw-1.5rem)] rounded-none border-border bg-popover p-3 text-left font-sans text-sm normal-case leading-relaxed tracking-normal text-popover-foreground"
+      >
+        {note}
+      </PopoverContent>
+    </Popover>
+  );
+}
+
 /** Page title block: optional breadcrumbs, a small label, the h1 and an intro. */
 export function PageHeader({
   label,
