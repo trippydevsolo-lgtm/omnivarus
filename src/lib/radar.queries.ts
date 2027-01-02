@@ -1,3 +1,4 @@
+import type { SignalLabel } from "./signal-labels";
 import {
   getBuilders,
   getFollowTotals,
@@ -61,6 +62,8 @@ export type ListParams = {
   size?: number;
   flagged?: boolean;
   adult?: boolean;
+  /** Signal label filter: breakout, climbing, steady or cooling; empty for all. */
+  label?: "" | SignalLabel;
 };
 
 export const listQuery = (p: ListParams) =>

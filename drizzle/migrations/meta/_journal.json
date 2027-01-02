@@ -421,6 +421,13 @@
       "when": 1798882161635,
       "tag": "0059_0059_not_featured_without_keygen",
       "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "7",
+      "when": 1798882221635,
+      "tag": "0060_signal_label_column",
+      "breakpoints": true
     }
   ]
 }

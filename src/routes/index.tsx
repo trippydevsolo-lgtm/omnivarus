@@ -44,6 +44,7 @@ import { SECTOR_NAMES } from "@/lib/sectors";
 import { msg, useT, useNum } from "@/i18n";
 import { day } from "@/components/call-receipt";
 import { formatMomentum } from "@/lib/signals";
+import type { SignalLabel } from "@/lib/signal-labels";
 const SECTOR_COUNT = SECTOR_NAMES.length;
 
 // The open-source section is near the foot of the page: its code loads only when it is near.
@@ -660,15 +661,28 @@ function Index() {
               {SIGNALS.map(([label, rule]) => (
                 <li
                   key={label}
-                  className={`p-4 ${label === "BREAKOUT" ? "shadow-[-1px_-1px_0_0_var(--border),inset_3px_0_0_var(--hot),inset_56px_0_48px_-40px_color-mix(in_oklab,var(--hot)_32%,transparent)]" : "shadow-[-1px_-1px_0_0_var(--border)]"}`}
+                  className={`${label === "BREAKOUT" ? "shadow-[-1px_-1px_0_0_var(--border),inset_3px_0_0_var(--hot),inset_56px_0_48px_-40px_color-mix(in_oklab,var(--hot)_32%,transparent)]" : "shadow-[-1px_-1px_0_0_var(--border)]"}`}
                 >
-                  <p
-                    className={`num-display text-3xl ${label === "BREAKOUT" ? "text-hot" : label === "CLIMBING" ? "text-signal" : "text-foreground"}`}
+                  {/* Each label opens the Screener filtered to it (stored signal_label, same rule). */}
+                  <Link
+                    to="/screener"
+                    search={{ label: label.toLowerCase() as SignalLabel }}
+                    className="group block h-full p-4 hover:bg-accent focus-visible:bg-accent"
                   >
-                    {signalCount(label)}
-                  </p>
-                  <h3 className="mt-2 font-sans text-sm font-bold">{label}</h3>
-                  <p className="label-mono mt-1 text-muted-foreground">{tr(rule)}</p>
+                    <p
+                      className={`num-display text-3xl ${label === "BREAKOUT" ? "text-hot" : label === "CLIMBING" ? "text-signal" : "text-foreground"}`}
+                    >
+                      {signalCount(label)}
+                    </p>
+                    <h3 className="mt-2 flex items-center gap-1 font-sans text-sm font-bold">
+                      {label}
+                      <ArrowUpRight
+                        className="size-3.5 text-muted-foreground group-hover:text-signal rtl:-scale-x-100"
+                        aria-hidden="true"
+                      />
+                    </h3>
+                    <p className="label-mono mt-1 text-muted-foreground">{tr(rule)}</p>
+                  </Link>
                 </li>
               ))}
             </ol>

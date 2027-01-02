@@ -103,8 +103,13 @@ describe("parseCsvParams", () => {
       asc: true,
       flagged: false,
       adult: true,
+      label: "",
     });
     expect(parseCsvParams(new URLSearchParams("")).sort).toBe("momentum");
+    // The radar tiles' label filter: the four labels pass, anything else is dropped.
+    expect(parseCsvParams(new URLSearchParams('label="breakout"')).label).toBe("breakout");
+    expect(parseCsvParams(new URLSearchParams("label=cooling")).label).toBe("cooling");
+    expect(parseCsvParams(new URLSearchParams("label=hot")).label).toBe("");
     expect(parseCsvParams(new URLSearchParams(`q=${"x".repeat(200)}`)).q).toHaveLength(80);
   });
 });

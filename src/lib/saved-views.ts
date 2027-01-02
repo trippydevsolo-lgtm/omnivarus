@@ -1,3 +1,4 @@
+import type { SignalLabel } from "./signal-labels";
 // Saved Screener views: filter sets kept in this browser only (key below, listed on the Cookies
 // page). A view is just the Screener's own link, so it can be shared as a link too.
 import { useCallback, useSyncExternalStore } from "react";
@@ -14,6 +15,8 @@ export type ScreenerFilters = {
   asc: boolean;
   flagged: boolean;
   adult: boolean;
+  /** Signal label filter (breakout, climbing, steady, cooling); missing in views saved before it. */
+  label?: "" | SignalLabel;
 };
 
 export type SavedView = ScreenerFilters & { id: string; name: string; at: string };
@@ -85,7 +88,8 @@ export function sameFilters(a: ScreenerFilters, b: ScreenerFilters): boolean {
     a.sort === b.sort &&
     a.asc === b.asc &&
     a.flagged === b.flagged &&
-    a.adult === b.adult
+    a.adult === b.adult &&
+    (a.label ?? "") === (b.label ?? "")
   );
 }
 
@@ -93,6 +97,7 @@ export function sameFilters(a: ScreenerFilters, b: ScreenerFilters): boolean {
 export function viewName(f: ScreenerFilters, sortLabel: (k: string) => string): string {
   const parts = [
     f.q && `"${f.q}"`,
+    f.label && f.label.toUpperCase(),
     f.sector,
     f.lang,
     `${sortLabel(f.sort)}${f.asc ? " ↑" : ""}`,
