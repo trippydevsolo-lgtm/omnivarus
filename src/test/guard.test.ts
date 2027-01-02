@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
 
 import { firstCallDay, hitRecord } from "@/lib/early";
-import { guardFlags, publicFindings, textHits } from "@/lib/guard";
+import {
+  BATCH_ID,
+  batchFlags,
+  guardFlags,
+  publicFindings,
+  textHits,
+  type BatchRepo,
+} from "@/lib/guard";
 
 const clean = { description: "A fast HTTP router for Go", topics: ["go", "http"] };
 const ids = (input: Parameters<typeof guardFlags>[0]) => guardFlags(input).map((f) => f.id);
@@ -230,5 +237,108 @@ describe("private repos", () => {
     expect(isPublicRepo({ private: false, visibility: "internal" })).toBe(false);
     expect(isPublicRepo({})).toBe(false);
     expect(isPublicRepo(null)).toBe(false);
+  });
+});
+
+describe("game-cheat and fake PC port wording", () => {
+  const hits = (t: string) => textHits(t);
+  it("matches cheat, trainer and mod-menu offers for popular games", () => {
+    expect(hits("Free, open-source, fan-made VALORANT trainer with its own engine.")).toContain(
+      "text-cheat",
+    );
+    expect(hits("Mark enemies through walls and filter valuable loot with PUBG PC Hack")).toContain(
+      "text-cheat",
+    );
+    expect(hits("Enshrouded Cheats overlays names, health bars, distance markers")).toContain(
+      "text-cheat",
+    );
+    expect(hits("Extend 8BP guidelines, project ghost balls 8bp modmenu")).toContain("text-cheat");
+  });
+  it("matches fake GTA 6 PC versions", () => {
+    expect(hits("GTA 6 Launcher & GTA 6 PC Port Launcher")).toContain("text-fakeport");
+    expect(hits("gta-6-for-pc gta6-pc-port-windows")).toContain("text-fakeport");
+  });
+  it("matches patched paid apps offered for download, not patched fonts", () => {
+    expect(
+      hits(
+        "lossless-scal-download lossless-scaling-3-dlss4-unl-2026 lossless-scaling-git-version lossless-scaling-patched",
+      ),
+    ).toContain("text-crack");
+    expect(hits("Patched fonts with icons, free download")).not.toContain("text-crack");
+  });
+  it("leaves ordinary and defensive text alone", () => {
+    expect(hits("SDR receiver for the ESP32-C6")).toEqual([]);
+    expect(hits("Rust game engine with a launcher and hot reload")).toEqual([]);
+    expect(hits("Anti-cheat research: detect aimbots in Valorant replays")).toEqual([]);
+    expect(hits("Minecraft server written in Rust")).toEqual([]);
+  });
+});
+
+describe("same-day star batch", () => {
+  const now = Date.parse("2027-01-02T12:00:00Z");
+  const flagged = [{ id: "text-cheat", label: "x", detail: "y" }];
+  const repo = (
+    id: number,
+    owner: string,
+    stars: number,
+    extra: Partial<BatchRepo> = {},
+  ): BatchRepo => ({
+    id,
+    full_name: `${owner}/r${id}`,
+    stars,
+    repo_created_at: "2026-12-24T10:00:00Z",
+    flag_reasons: [],
+    details: { commits: { sampled: 7 } },
+    ...extra,
+  });
+  const batch = [
+    repo(1, "a", 284, { flag_reasons: flagged }),
+    repo(2, "b", 285),
+    repo(3, "c", 284),
+    repo(4, "d", 286),
+    repo(5, "e", 285),
+  ];
+  it("flags thin repos in a 5-owner batch with a member already hidden", () => {
+    const out = batchFlags(batch, now);
+    expect(out.get(2)?.id).toBe(BATCH_ID);
+    expect(out.get(5)?.id).toBe(BATCH_ID);
+  });
+  it("never flags a repo with a real history", () => {
+    const out = batchFlags(
+      [...batch.slice(0, 4), repo(5, "e", 285, { details: { commits: { sampled: 100 } } })],
+      now,
+    );
+    expect(out.get(5)).toBeNull();
+  });
+  it("waits when commits were not read, and needs a member hidden by another check", () => {
+    expect(
+      batchFlags([...batch.slice(0, 4), repo(5, "e", 285, { details: null })], now).get(5),
+    ).toBeNull();
+    const none = batch.map((r) => ({ ...r, flag_reasons: [] }));
+    expect([...batchFlags(none, now).values()].every((f) => f === null)).toBe(true);
+    const onlyBatch = batch.map((r) => ({
+      ...r,
+      flag_reasons: [{ id: BATCH_ID, label: "x", detail: "y" }],
+    }));
+    expect([...batchFlags(onlyBatch, now).values()].every((f) => f === null)).toBe(true);
+  });
+  it("needs five different owners and the same day", () => {
+    expect(batchFlags(batch.slice(0, 4), now).get(2)).toBeNull();
+    const otherDay = [
+      ...batch.slice(0, 4),
+      repo(5, "e", 285, { repo_created_at: "2026-12-25T01:00:00Z" }),
+    ];
+    expect(batchFlags(otherDay, now).get(2)).toBeNull();
+  });
+  it("sets, clears and keeps the stored batch flag in the hourly merge", () => {
+    const f = { id: BATCH_ID, label: "x", detail: "y" };
+    const text = { description: null, topics: [] };
+    expect(mergeHourlyFlags([], text, undefined, undefined, f).map((x) => x.id)).toEqual([
+      BATCH_ID,
+    ]);
+    expect(mergeHourlyFlags([f], text, undefined, undefined, null)).toEqual([]);
+    expect(mergeHourlyFlags([f], text, undefined, undefined, undefined).map((x) => x.id)).toEqual([
+      BATCH_ID,
+    ]);
   });
 });

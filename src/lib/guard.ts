@@ -46,16 +46,29 @@ const KEY_TOOLS =
 const DEFENSIVE =
   /\b(detect(ion|or|s)?|analy[sz](is|er|e)|defen[cs]e|research|removal|remover|protect(ion)?|awesome|yara|honeypot|sandbox|anti-?(cheat|malware|virus)|forensic|threat intel|cheat ?sheet)/i;
 
+// Games whose cheat, trainer and mod-menu repos are a common malware lure. Rust, Minecraft's "scripts" and similar
+// words that also name ordinary code are left out on purpose.
+const GAMES =
+  "roblox|fortnite|valorant|cs2|csgo|gta ?v?|minecraft|warzone|apex|pubg|palworld|enshrouded|tarkov|dayz|overwatch|marvel rivals|deadlock|delta force|arc raiders|battlefield|warframe|8 ?ball pool|8bp|blox fruits|da hood|limbus company|rainbow six|r6 siege|rivals";
+
 const TEXT_CHECKS: { id: string; label: string; re: RegExp }[] = [
   {
     id: "text-crack",
     label: msg("Offers cracked or pirated software"),
-    re: /\b(cracked|keygen|key generator|activator|nulled|warez|pre-?activated|license bypass|serial key|crack (download|free|latest|full|20\d\d))\b/i,
+    re: /\b(cracked|keygen|key generator|activator|nulled|warez|pre-?activated|license bypass|serial key|crack (download|free|latest|full|20\d\d)|patched(?![ -]?fonts?)\b.{0,120}\b(download|free|full version|unlocked)|(download|free)\b.{0,120}\bpatched(?![ -]?fonts?))\b/i,
   },
   {
     id: "text-cheat",
     label: msg("Offers game cheats or hacks"),
-    re: /\b(aimbot|wallhack|esp hack|mod menu|hwid spoofer|undetected (cheat|hack)|(roblox|fortnite|valorant|cs2|csgo|gta ?v?|minecraft|warzone|apex)\b.{0,40}\b(executor|cheat|hack|injector))\b/i,
+    re: new RegExp(
+      String.raw`\b(aimbot|wall ?hack|esp (hack|cheat|overlay)|triggerbot|no ?recoil|mod ?menu|hwid spoofer|(undetected|external|internal) (cheats?|hacks?)|(${GAMES})\b.{0,40}\b(executor|cheats?|hacks?|injector|trainer|mod ?menu|esp|aimbot)|(cheats?|hacks?|trainer)\b.{0,20}\b(${GAMES}))\b`,
+      "i",
+    ),
+  },
+  {
+    id: "text-fakeport",
+    label: msg("Offers a PC version of a game that has none"),
+    re: /\b(gta ?(6|vi)|gta6|gtavi)\b.{0,60}\b(pc|windows|launcher|port|download|installer|crack|fps boost)\b|\b(pc|windows|launcher|port|download|installer)\b.{0,30}\b(gta ?(6|vi)|gta6)\b/i,
   },
   {
     id: "text-premium",
@@ -225,7 +238,8 @@ export function readmeDownload(
 export const isListFlag = (id: string) => id.startsWith("text-");
 
 /**
- * Hourly pass: refresh wording flags, and add a star-spike or fresh-account lure from stored details.
+ * Hourly pass: refresh wording flags, add a star-spike or fresh-account lure from stored details, and set or clear
+ * the same-day star batch flag (`batch`: a flag sets it, null clears it, undefined leaves it as stored).
  * A stored activity-spike is never cleared here: the spike needs 50+ stars in a day, so dropping it
  * the next day would put a fake-star repo back on the lists.
  */
@@ -234,9 +248,13 @@ export function mergeHourlyFlags(
   text: { description: string | null; topics: string[] },
   spike: GuardFlag | null | undefined,
   lure: GuardFlag | null | undefined,
+  batch?: GuardFlag | null,
 ): GuardFlag[] {
   const kept = stored.filter(
-    (f) => !isListFlag(f.id) && !(f.id === "activity-lure" && lure !== undefined),
+    (f) =>
+      !isListFlag(f.id) &&
+      !(f.id === "activity-lure" && lure !== undefined) &&
+      !(f.id === BATCH_ID && batch !== undefined),
   );
   return [
     ...guardFlags(text),
@@ -245,7 +263,86 @@ export function mergeHourlyFlags(
     ...(lure && !kept.some((f) => f.id === "activity-lure" || f.id === "activity-spike")
       ? [lure]
       : []),
+    ...(batch ? [batch] : []),
   ];
+}
+
+export const BATCH_ID = "activity-batch";
+/** A batch needs repos from at least this many different owners, this one included. */
+export const BATCH_MIN_OWNERS = 5;
+/** Only repos younger than this are compared. */
+export const BATCH_MAX_AGE_DAYS = 30;
+/** Stars within 1% (or 3 stars) of each other count as the same count. */
+export const batchTwins = (a: number, b: number) =>
+  Math.min(a, b) >= 50 && Math.abs(a - b) <= Math.max(3, Math.max(a, b) * 0.01);
+
+export type BatchRepo = {
+  id: number;
+  full_name: string;
+  stars: number | null;
+  repo_created_at: string | null;
+  flag_reasons: unknown;
+  /** Stored dossier details; only `commits.sampled` is read. */
+  details?: unknown;
+};
+
+const sampledCommits = (details: unknown): number | null => {
+  const n = (details as { commits?: { sampled?: unknown } } | null)?.commits?.sampled;
+  return typeof n === "number" ? n : null;
+};
+
+/**
+ * Same-day star batch: repos made on the same UTC day by different owners that all sit at nearly the same star count.
+ * Lure networks star their whole batch at once (ten cheat repos made on 24 Dec 2026 sat at 284 to 286 stars), while
+ * real repos made the same day rarely land within 1% of each other five times over. A repo with a real history (more
+ * than LURE_MAX_COMMITS commits read) is never flagged this way: real projects can fall inside a big network's star
+ * band. A repo with a handful of commits is flagged only when another repo in its batch is already hidden by a
+ * different check; a repo whose commits were not read yet is left alone until they are.
+ * Returns the flag for every repo in a batch, and null for every other young repo, so a batch that drifts apart clears.
+ */
+export function batchFlags<T extends BatchRepo>(
+  repos: T[],
+  now: number,
+): Map<number, GuardFlag | null> {
+  const out = new Map<number, GuardFlag | null>();
+  const byDay = new Map<string, T[]>();
+  for (const r of repos) {
+    const made = r.repo_created_at ? Date.parse(r.repo_created_at) : Number.NaN;
+    if (!Number.isFinite(made) || now - made >= BATCH_MAX_AGE_DAYS * 86_400_000) continue;
+    out.set(r.id, null);
+    if ((r.stars ?? 0) < 50) continue;
+    const day = new Date(made).toISOString().slice(0, 10);
+    byDay.set(day, [...(byDay.get(day) ?? []), r]);
+  }
+  const owner = (r: T) => (r.full_name.split("/")[0] ?? "").toLowerCase();
+  const hiddenElsewhere = (r: T) =>
+    isHidden(
+      (Array.isArray(r.flag_reasons) ? (r.flag_reasons as GuardFlag[]) : []).filter(
+        (f) => f.id !== BATCH_ID,
+      ),
+    );
+  for (const group of byDay.values()) {
+    for (const r of group) {
+      const twins = group.filter(
+        (o) => o.id !== r.id && owner(o) !== owner(r) && batchTwins(o.stars ?? 0, r.stars ?? 0),
+      );
+      const owners = new Set([owner(r), ...twins.map(owner)]);
+      if (owners.size < BATCH_MIN_OWNERS) continue;
+      const commits = sampledCommits(r.details);
+      if (commits == null || commits > LURE_MAX_COMMITS || !twins.some(hiddenElsewhere)) continue;
+      out.set(r.id, {
+        id: BATCH_ID,
+        label: msg("Part of a same-day star batch"),
+        detail: interpolate(
+          msg(
+            "Activity check: made the same day as repos from {owners} other owners that all sit at nearly the same star count ({stars}), with only a few commits, and one of them is already flagged. Lure networks star a whole batch at once.",
+          ),
+          { owners: owners.size - 1, stars: r.stars ?? 0 },
+        ),
+      });
+    }
+  }
+  return out;
 }
 
 const BINARY = /\.(exe|scr|msi|pif|com)$/i;

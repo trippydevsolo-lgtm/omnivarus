@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-02",
+    title: msg("The malware guard catches game-cheat lures and star batches"),
+    body: msg(
+      'The wording check now also catches cheat, trainer and mod-menu offers for popular games, fake PC versions of GTA 6 and "patched" paid apps offered for download. A new same-day star batch check flags young repos with only a few commits when five or more owners\' repos made the same day sit at nearly the same star count and one of them is already flagged. Flagged repos leave the lists as before, and their dossier keeps "This flag looks wrong". Under "Hide flagged repos", the Screener now says the guard can miss some and links to a report form. No score, label or Call changes.',
+    ),
+  },
+  {
+    date: "2027-01-02",
     title: msg("Steadier home page, smaller phone headings, tab bar steps aside"),
     body: msg(
       "On a first visit the home page no longer jumps while its fonts load: the stand-in fonts now take up the same width, so the headline wraps the same way before and after. The Q-Day scan line moves without shifting the page. On phones, section headings are a step smaller, so most fit in three or four lines, and the bottom tab bar slides away with the top bar while you scroll down and comes back when you scroll up. The top bar also keeps tucking away after you open another page, not only on the first page you load. Display only: no database, score, label or Call changes.",
