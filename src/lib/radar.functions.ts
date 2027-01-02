@@ -106,7 +106,9 @@ export async function loadOverview() {
       .select(
         "id, full_name, called_at, stars_at_call, stars_7d, stars_30d, checked_7d_at, checked_30d_at",
       )
+      // Same order as /calls/<n>: time, then id for Calls made at the same reading.
       .order("called_at", { ascending: false })
+      .order("id", { ascending: false })
       .limit(1000),
     db.from("repo_snapshots").select("taken_at").order("taken_at", { ascending: true }).limit(1),
     // Top 5 right now: the highest ready Early Signal scores across the whole catalogue, not only
