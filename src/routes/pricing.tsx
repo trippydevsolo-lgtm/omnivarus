@@ -47,6 +47,7 @@ function Pricing() {
     >
       <div className="grid max-w-5xl grid-cols-1 gap-3 md:grid-cols-2">
         <InfoCard
+          level={2}
           tab={tr("Free")}
           tone="signal"
           title={<span className="num-display text-4xl">$0</span>}
@@ -68,7 +69,7 @@ function Pricing() {
             ))}
           </ul>
         </InfoCard>
-        <InfoCard tab={tr("Paid plans")} title={tr("None today")}>
+        <InfoCard level={2} tab={tr("Paid plans")} title={tr("None today")}>
           <p>
             {tr(
               "Nothing is for sale on Omnivarus, and no page asks for card details. Paid tools may come later, most likely for deeper security checks.",

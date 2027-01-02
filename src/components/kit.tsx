@@ -27,7 +27,7 @@ export function InfoTip({ term, className }: { term: GlossaryKey; className?: st
       >
         <span
           aria-hidden="true"
-          className="well inline-flex size-[1.125rem] items-center justify-center font-mono text-[0.625rem] leading-none font-medium"
+          className="well inline-flex size-[1.125rem] items-center justify-center font-mono text-[0.6875rem] leading-none font-medium"
         >
           ?
         </span>

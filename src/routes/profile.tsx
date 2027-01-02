@@ -78,7 +78,8 @@ function Profile() {
 
   return (
     <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
-      <div className="mx-auto max-w-4xl">
+      {/* min-height keeps the footer below the fold while the account loads, so nothing jumps. */}
+      <div className="mx-auto min-h-[80svh] max-w-4xl">
         <PageHeader
           crumbs={
             <Breadcrumbs>

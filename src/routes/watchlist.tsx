@@ -163,7 +163,13 @@ function Watchlist() {
         )}
 
         {/* Export and import sit under the list: it appears after loading, so above the list it pushed everything down. */}
-        {hydrated && !loading && !follows.loading ? <WatchlistTransfer className="mt-10" /> : null}
+        {/* Always laid out, hidden until the lists load, so the sections below don't jump. */}
+        <WatchlistTransfer
+          className={cn(
+            "mt-10",
+            !(hydrated && !loading && !follows.loading) && "pointer-events-none invisible",
+          )}
+        />
 
         <div className="mt-14">
           <SectionLabel>{tr("Builders you follow")}</SectionLabel>

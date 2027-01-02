@@ -544,7 +544,7 @@ function RoadmapGraph({ totals }: { totals: Totals }) {
 
   return (
     <div className="mt-8 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-12">
-      <aside className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:self-start">
+      <div className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:self-start">
         <nav
           aria-label={tr("Jump to a phase")}
           className="no-scrollbar -mx-1 overflow-x-auto lg:mx-0 lg:overflow-visible"
@@ -593,7 +593,7 @@ function RoadmapGraph({ totals }: { totals: Totals }) {
             </li>
           ))}
         </ul>
-      </aside>
+      </div>
 
       <ol aria-label={tr("Roadmap timeline")} className="mt-6 min-w-0 max-w-5xl lg:mt-0">
         {phases.map((phase, pi) => {
@@ -607,7 +607,7 @@ function RoadmapGraph({ totals }: { totals: Totals }) {
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "num absolute start-0 top-3 grid size-6 place-items-center text-[0.625rem] font-bold",
+                    "num absolute start-0 top-3 grid size-6 place-items-center text-[0.6875rem] font-bold",
                     live
                       ? "bg-signal text-primary-foreground"
                       : "border-2 border-border bg-background text-muted-foreground",
