@@ -1,6 +1,7 @@
 version: 2
 updates:
-  - package-ecosystem: "npm"
+  # The repo uses Bun (bun.lock, no package-lock.json), so Dependabot's npm updater fails on it.
+  - package-ecosystem: "bun"
     directory: "/"
     schedule:
       interval: "weekly"
