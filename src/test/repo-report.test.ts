@@ -5,9 +5,9 @@ import {
   MAX_REASON,
   buildReportEmail,
   readReason,
-  reportInput,
   storedReason,
 } from "@/lib/repo-report";
+import { reportInput } from "@/lib/repo-report.schema";
 
 describe("repo reports", () => {
   it("stores an appeal with its prefix and reads it back", () => {

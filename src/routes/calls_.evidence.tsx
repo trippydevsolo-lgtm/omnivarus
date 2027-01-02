@@ -5,7 +5,7 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowUpRight } from "lucide-react";
 import { createFileRoute, Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect, useId, useState } from "react";
-import { z } from "zod";
+import { int, oneOf, searchRules, str, type SearchFrom } from "@/lib/search-params";
 
 import { CallsShell } from "@/components/calls-shell";
 import { DocsLink, StateBox } from "@/components/kit";
@@ -28,21 +28,19 @@ import { SECTOR_NAMES } from "@/lib/sectors";
 
 import { msg, useNum, useT, useTimeAgo } from "@/i18n";
 
-const searchSchema = z.object({
+const pageOf = int({ min: 1 });
+const searchSchema = searchRules({
   // A page past the end goes to the last page the server has, not back to page 1.
-  page: z
-    .number()
-    .int()
-    .min(1)
-    .transform((n) => Math.min(n, EVIDENCE_MAX_PAGE))
-    .optional()
-    .catch(undefined),
-  sort: z.enum(EVIDENCE_SORTS).optional().catch(undefined),
-  has: z.enum(EVIDENCE_HAS).optional().catch(undefined),
-  sector: z.string().max(60).optional().catch(undefined),
+  page: (v: unknown) => {
+    const n = pageOf(v);
+    return n === undefined ? undefined : Math.min(n, EVIDENCE_MAX_PAGE);
+  },
+  sort: oneOf(EVIDENCE_SORTS),
+  has: oneOf(EVIDENCE_HAS),
+  sector: str({ max: 60 }),
 });
 
-type Search = z.infer<typeof searchSchema>;
+type Search = SearchFrom<typeof searchSchema>;
 
 const toQuery = (s: Search): EvidenceQuery => ({
   page: s.page ?? 1,

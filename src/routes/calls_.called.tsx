@@ -3,7 +3,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useId, useMemo } from "react";
-import { z } from "zod";
+import { int, oneOf, searchRules } from "@/lib/search-params";
 
 import { CalledRow } from "@/components/already-called";
 import type { CallRow } from "@/components/call-receipt";
@@ -26,9 +26,9 @@ import { callsQuery } from "@/lib/radar.queries";
 
 import { msg, useT, useNum } from "@/i18n";
 
-const searchSchema = z.object({
-  page: z.number().int().min(1).max(2000).optional().catch(undefined),
-  sort: z.enum(CALLED_PAGE_SORTS).optional().catch(undefined),
+const searchSchema = searchRules({
+  page: int({ min: 1, max: 2000 }),
+  sort: oneOf(CALLED_PAGE_SORTS),
 });
 
 const SORT_LABELS: Record<(typeof CALLED_PAGE_SORTS)[number], string> = {

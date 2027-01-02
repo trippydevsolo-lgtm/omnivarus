@@ -4,7 +4,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useCallback, useMemo } from "react";
-import { z } from "zod";
+import { int, oneOf, searchRules, str, type SearchFrom } from "@/lib/search-params";
 
 import { recentCalls } from "@/components/already-called";
 import { CallBoard, type BoardSearch } from "@/components/call-board";
@@ -18,19 +18,14 @@ import { callBoardQuery, callsQuery } from "@/lib/radar.queries";
 
 import { msg, useT } from "@/i18n";
 
-const searchSchema = z.object({
-  page: z.number().int().min(1).max(2000).optional().catch(undefined),
-  sector: z.string().max(40).optional().catch(undefined),
-  q: z
-    .string()
-    .max(80)
-    .regex(/^[A-Za-z0-9._/-]*$/)
-    .optional()
-    .catch(undefined),
-  view: z.enum(["all", "near", "over"]).optional().catch(undefined),
+const searchSchema = searchRules({
+  page: int({ min: 1, max: 2000 }),
+  sector: str({ max: 40 }),
+  q: str({ max: 80, re: /^[A-Za-z0-9._/-]*$/ }),
+  view: oneOf(["all", "near", "over"]),
 });
 
-const boardFrom = (s: z.infer<typeof searchSchema>): BoardSearch => ({
+const boardFrom = (s: SearchFrom<typeof searchSchema>): BoardSearch => ({
   page: s.page ?? 1,
   sector: s.sector ?? "",
   q: s.q ?? "",

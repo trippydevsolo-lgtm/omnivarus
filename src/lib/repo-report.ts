@@ -1,8 +1,6 @@
 // Repo reports: the two kinds, their limits and the email the admin inbox gets. Pure and tested.
 // A report is stored in repo_reports (reviewed on /admin/reports); the email is only a heads-up.
 // It never carries the reporter's name, email or account id.
-import { z } from "zod";
-
 import { CONTACT_TO, escapeHtml, oneLine } from "./contact";
 
 export const REPORT_FROM = "Omnivarus reports <reports@omnivarus.dev>";
@@ -14,12 +12,8 @@ export const MIN_REASON = 3;
 /** repo_reports.reason allows 500 characters; the prefix needs room. */
 export const MAX_REASON = 500 - APPEAL_PREFIX.length;
 
-export const reportInput = z.object({
-  repoId: z.number().int().positive(),
-  kind: z.enum(REPORT_KINDS).default("problem"),
-  reason: z.string().trim().min(MIN_REASON).max(MAX_REASON),
-});
-export type ReportInput = z.infer<typeof reportInput>;
+/** The report form's rules live in repo-report.schema.ts, so zod stays out of the dossier script. */
+export type { ReportInput } from "./repo-report.schema";
 export type ReportResult =
   | { ok: true; duplicate: boolean }
   | { ok: false; reason: "invalid" | "rate-limited" | "unavailable" };

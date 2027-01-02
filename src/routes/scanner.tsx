@@ -6,7 +6,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
-import { z } from "zod";
+import { int, searchRules, str } from "@/lib/search-params";
 
 import { PqReport } from "@/components/pq-report";
 import { ScanTimer, SharePanel, StepTrail } from "@/components/scan-flow";
@@ -32,10 +32,10 @@ const parseRepo = (value: string | undefined) => {
 };
 
 export const Route = createFileRoute("/scanner")({
-  validateSearch: z.object({
-    repo: z.string().optional(),
+  validateSearch: searchRules({
+    repo: str(),
     /** Page of the "Latest reports" list. */
-    reports: z.number().int().min(1).optional().catch(undefined),
+    reports: int({ min: 1 }),
   }),
   loaderDeps: ({ search }) => ({ repo: search.repo, reports: search.reports ?? 1 }),
   loader: async ({ context, deps }) => {

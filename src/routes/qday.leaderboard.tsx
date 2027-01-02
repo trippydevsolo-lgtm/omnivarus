@@ -4,7 +4,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { useRef } from "react";
-import { z } from "zod";
+import { bool, int, searchRules } from "@/lib/search-params";
 
 import { OrderToggle } from "@/components/order-toggle";
 import { Pager } from "@/components/pager";
@@ -36,9 +36,9 @@ import { msg, useT } from "@/i18n";
 const PAGE_SIZE = 25;
 
 export const Route = createFileRoute("/qday/leaderboard")({
-  validateSearch: z.object({
-    page: z.number().int().min(1).optional().catch(undefined),
-    asc: z.boolean().optional().catch(undefined),
+  validateSearch: searchRules({
+    page: int({ min: 1 }),
+    asc: bool(),
   }),
   loader: ({ context }) => context.queryClient.ensureQueryData(boardQuery),
   head: () => ({

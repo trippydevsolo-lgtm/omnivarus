@@ -39,7 +39,7 @@ describe("Rising history", () => {
   it("shows 12 rising builders a page with a day picker kept in the address", () => {
     expect(RISING_PAGE).toBe(12);
     expect(page).toContain('data-testid="rising-day"');
-    expect(page).toMatch(/day: z\s*\.string\(\)/);
+    expect(page).toMatch(/day: str\(\{ re: /);
   });
   it("is copied in the Sunday Drive backup", () => {
     expect(BACKUP_TABLES.map((t) => t.table)).toContain("rising_daily");

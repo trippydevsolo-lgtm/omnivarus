@@ -8,7 +8,7 @@ import { createFileRoute, Link, redirect, stripSearchParams } from "@tanstack/re
 import { ArrowDown, ArrowUp, LayoutGrid, List, Search, SlidersHorizontal, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { z } from "zod";
+import { bool, int, oneOf, searchRules, str, withDefault } from "@/lib/search-params";
 
 import { Pager } from "@/components/pager";
 import { ScreenerSpotlight } from "@/components/screener-spotlight";
@@ -60,19 +60,19 @@ const defaults = {
   view: "list" as const,
 };
 
-const searchSchema = z.object({
-  q: z.string().default("").catch(""),
-  sector: z.string().default("").catch(""),
-  lang: z.string().default("").catch(""),
-  sort: z.string().default("momentum").catch("momentum"),
-  asc: z.boolean().default(false).catch(false),
-  page: z.number().int().default(1).catch(1),
+const searchSchema = searchRules({
+  q: withDefault(str(), ""),
+  sector: withDefault(str(), ""),
+  lang: withDefault(str(), ""),
+  sort: withDefault(str(), "momentum"),
+  asc: withDefault(bool(), false),
+  page: withDefault(int(), 1),
   /** True shows repos the malware guard flagged; they are hidden by default. */
-  flagged: z.boolean().default(false).catch(false),
+  flagged: withDefault(bool(), false),
   /** True shows adult-content repos; they are hidden by default. */
-  adult: z.boolean().default(false).catch(false),
+  adult: withDefault(bool(), false),
   /** list = table on tablet and up; grid = cards on every screen. Display only, not sent to the server. */
-  view: z.enum(["list", "grid"]).default("list").catch("list"),
+  view: withDefault(oneOf(["list", "grid"]), "list"),
 });
 
 export const Route = createFileRoute("/screener")({

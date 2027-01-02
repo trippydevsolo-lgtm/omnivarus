@@ -4,7 +4,7 @@ import { createFileRoute, Link, stripSearchParams } from "@tanstack/react-router
 import { ArrowLeft, Check, Download, Link2, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { toast } from "sonner";
-import { z } from "zod";
+import { searchRules, str, withDefault } from "@/lib/search-params";
 
 import { Breadcrumbs, InfoTip, PageHeader, StateBox, T } from "@/components/kit";
 import { SignalBadge } from "@/components/repo-bits";
@@ -57,10 +57,10 @@ const split = (full: string) => {
   const m = /^([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)$/.exec(full.trim());
   return m ? { owner: m[1] ?? "", name: m[2] ?? "" } : null;
 };
-const slot = z.string().default("").catch("");
+const slot = withDefault(str(), "");
 
 export const Route = createFileRoute("/compare")({
-  validateSearch: z.object({ a: slot, b: slot, c: slot, d: slot }),
+  validateSearch: searchRules({ a: slot, b: slot, c: slot, d: slot }),
   // Empty slots stay out of the address: /compare, not /compare?a=&b=&c=&d=.
   search: { middlewares: [stripSearchParams({ a: "", b: "", c: "", d: "" })] },
   loaderDeps: ({ search }) => ({ a: search.a, b: search.b, c: search.c, d: search.d }),
