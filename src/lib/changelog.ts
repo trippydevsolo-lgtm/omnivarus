@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-02",
+    title: msg("Docs, Community and Roadmap on the card design"),
+    body: msg(
+      "On the Docs, search and Open all sections share one card above the folded sections, each page's sections sit on one card, and the Other Docs pages links are cards with a tab. On Community, the live counts, the latest posts, How rooms work, Busiest rooms and the sector room list sit on cards. On the Roadmap, each future idea is a card with an Idea tab, approved requests and the Suggest a feature form sit on cards, and an upvote you gave is outlined instead of solid green. Empty and loading notes across the site use the same card. Display only: no database, score, label or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-02",
     title: msg("Sector pages on the card design"),
     body: msg(
       "On each sector's page, the five questions (is growth broad or one hit, is it alive or stale, who builds it, are newcomers winning, is it speeding up) now sit on cards, with their figures side by side and thin rules between them. The three weekly ones carry a Last 7 days tab. Loudest signals, Signal mix, Languages, License tiers and Common topics each sit on their own card, and long repo and builder names wrap instead of being cut off. Display only: no database, score, label or Call changes.",

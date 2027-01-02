@@ -105,7 +105,7 @@ function VoteButton({ target, totals, label }: { target: string; totals: Totals;
     BTN,
     "num shrink-0 gap-1.5 px-2.5",
     state.voted
-      ? "border-signal bg-signal text-primary-foreground"
+      ? "border-signal bg-signal/10 text-signal"
       : "border-border text-foreground/85 hover:border-signal hover:text-signal",
   );
   const inner = (
@@ -157,19 +157,17 @@ function ItemCard({
   return (
     <li
       id={`item-${item.id}`}
-      className={cn(
-        ANCHOR,
-        "flex min-w-0 flex-col gap-3 border-b border-r border-border bg-background p-4 target:bg-surface sm:p-5",
-      )}
+      className={cn(ANCHOR, "card min-w-0 gap-3 p-4 pt-0 target:bg-surface sm:p-5 sm:pt-0")}
+      data-chip={chip}
     >
+      <span className="card-tab -ms-4 sm:-ms-5">{tr(chipLabel)}</span>
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
-        <h4 className="min-w-0 font-sans text-base font-bold leading-snug">{tr(item.title)}</h4>
+        <h4 className="min-w-0 break-words font-sans text-base font-bold leading-snug">
+          {tr(item.title)}
+        </h4>
         <VoteButton target={`item:${item.id}`} totals={totals} label={item.title} />
       </div>
       <p className="text-sm text-muted-foreground">{tr(item.text)}</p>
-      <p className="mt-auto">
-        <Chip kind={chip}>{chipLabel}</Chip>
-      </p>
     </li>
   );
 }
@@ -335,7 +333,7 @@ export function RoadmapPage({ tab }: { tab: RoadmapTab }) {
               />
             </p>
             <h3 className="sr-only">{tr("Idea list")}</h3>
-            <ul className="mt-8 grid grid-cols-1 border-l border-t border-border sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {IDEAS.map((item) => (
                 <ItemCard key={item.id} item={item} chip="idea" chipLabel="Idea" totals={totals} />
               ))}
@@ -370,7 +368,7 @@ export function RoadmapPage({ tab }: { tab: RoadmapTab }) {
               ) : shown.length === 0 ? (
                 <StateBox>{tr("No approved requests yet. Yours could be the first.")}</StateBox>
               ) : (
-                <ul className="border-t border-border">
+                <ul className="card divide-y divide-border px-4 sm:px-5">
                   {shown.map((r) => (
                     <RequestRow key={r.id} r={r} totals={totals} />
                   ))}
@@ -382,7 +380,7 @@ export function RoadmapPage({ tab }: { tab: RoadmapTab }) {
                   note="Only you and the admins can see these."
                   className="mt-10"
                 >
-                  <ul className="border-t border-border">
+                  <ul className="card divide-y divide-border px-4 sm:px-5">
                     {waiting.map((r) => (
                       <RequestRow key={r.id} r={r} totals={totals} own />
                     ))}
@@ -779,10 +777,7 @@ function RequestRow({ r, totals, own }: { r: Request; totals: Totals; own?: bool
   return (
     <li
       id={`req-${r.id}`}
-      className={cn(
-        ANCHOR,
-        "grid grid-cols-[auto_minmax(0,1fr)] gap-4 border-b border-border py-4 target:bg-surface",
-      )}
+      className={cn(ANCHOR, "grid grid-cols-[auto_minmax(0,1fr)] gap-4 py-4 target:bg-surface")}
     >
       {own ? (
         <span aria-hidden="true" className="w-12" />
@@ -857,7 +852,7 @@ function SuggestForm({ requests, totals }: { requests: Request[]; totals: Totals
   return (
     <aside
       aria-labelledby="suggest-title"
-      className="min-w-0 self-start border border-signal bg-background p-5 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]"
+      className="card min-w-0 self-start p-5 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]"
     >
       <h3 id="suggest-title" className="display-sm uppercase">
         <Rich text={msg("Suggest a feature")} parts={[]} />
@@ -1106,7 +1101,7 @@ function AdminPanel() {
             className={cn(
               BTN,
               filter === f
-                ? "border-signal bg-signal text-primary-foreground"
+                ? "is-on border-signal"
                 : "border-border text-foreground/85 hover:border-signal",
             )}
           >
