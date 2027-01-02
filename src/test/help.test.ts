@@ -16,6 +16,7 @@ const ANCHORS = [
   "post-quantum",
   "malware-guard",
   "adult-content",
+  "not-featured",
   "warming",
   "roadmap",
   "status",
@@ -92,5 +93,11 @@ describe("quick answers", () => {
     expect(matchesPage("/screener", "/")).toBe(false);
     expect(matchesPage("/qday/leaderboard", "/qday")).toBe(true);
     expect(matchesPage("/qdayx", "/qday")).toBe(false);
+  });
+});
+
+describe("not featured", () => {
+  it("answers why a repo is missing from the Call board", () => {
+    expect(searchHelp("why is a repo missing from the call board")[0]?.anchor).toBe("not-featured");
   });
 });

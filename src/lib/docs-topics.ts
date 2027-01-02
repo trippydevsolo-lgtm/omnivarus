@@ -68,6 +68,7 @@ export const DOCS_TOPICS: { slug: DocsTopic; title: string; text: string; ids: s
       "disclosure",
       "malware-guard",
       "adult-content",
+      "not-featured",
     ],
   },
   {

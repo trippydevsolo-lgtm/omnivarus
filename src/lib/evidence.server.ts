@@ -57,6 +57,7 @@ async function readEvidencePage(q: EvidenceQuery): Promise<EvidencePage> {
       .not("full_name", "imatch", ADULT_FILTER.name)
       .or(ADULT_FILTER.description)
       .not("topics", "ov", ADULT_FILTER.topics)
+      .eq("not_featured", false)
       .not("ext", "is", null);
     if (q.has === "hn") b = b.gt("ext->hn->points", 0);
     else if (q.has === "notable") b = b.gt("ext->notable->count", 0);

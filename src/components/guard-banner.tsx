@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { Flag, ShieldAlert } from "lucide-react";
+import { EyeOff, Flag, ShieldAlert } from "lucide-react";
 import { useState } from "react";
 
 import { DocsLink, InfoTip } from "@/components/kit";
@@ -218,5 +218,32 @@ export function ReportRepo({
         </button>
       </div>
     </form>
+  );
+}
+
+/** Dossier note for a repo kept off the Call board, the landing page and Calls (migration 0058). */
+export function NotFeaturedNote() {
+  const tr = useT();
+  return (
+    <section
+      role="note"
+      aria-labelledby="not-featured-title"
+      data-testid="not-featured"
+      className="mb-8 border border-border p-4 sm:p-5"
+    >
+      <h2 id="not-featured-title" className="display-sm flex items-center gap-2 uppercase">
+        <EyeOff className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />{" "}
+        {tr("Not featured")}
+      </h2>
+      <p className="mt-2 max-w-3xl text-sm">
+        {tr(
+          "Its name, description or topics read like a tool built to get around AI safety or software protection, so Omnivarus keeps it off the Call board, the home page and Calls, and never makes it a Call. It stays searchable and its score is unchanged.",
+        )}
+      </p>
+      <p className="mt-3 text-xs text-muted-foreground">
+        {tr("This is a wording check, not a malware verdict. It does not read or run the code.")}{" "}
+        <DocsLink to="not-featured" />
+      </p>
+    </section>
   );
 }

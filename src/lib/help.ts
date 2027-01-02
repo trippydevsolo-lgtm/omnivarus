@@ -185,6 +185,14 @@ export const FAQ: HelpEntry[] = [
     pages: ["/screener"],
   },
   {
+    q: msg("Why is a repo missing from the Call board or the home page?"),
+    a: msg(
+      "It may be not featured: repos whose name, description or topics read like a tool built to get around AI safety or software protection stay searchable, with their score unchanged, but are kept off the Call board, the home page and Calls, and are never made a Call. Its dossier says so.",
+    ),
+    anchor: "not-featured",
+    pages: ["/calls", "/"],
+  },
+  {
     q: msg("Does no flag mean a repo is safe?"),
     a: msg(
       "No. The guard is a warning system with narrow checks. A repo with no flag is not proven safe, and a flag is not proof of malware.",
