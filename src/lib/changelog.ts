@@ -5,6 +5,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
+    date: "2027-01-02",
+    title: msg("The sector map on the card design"),
+    body: msg(
+      "On Sectors, the Heat and Chart views now follow the Call board: the 1h, 24h and 7d windows and the chart readings sit in one card above the map or chart, the selected one uses the underline, and the heat map, its legend, the sector history chart and the Today, by sector bars each sit on their own card. Display only: no database, score, label or Call changes.",
+    ),
+  },
+  {
     date: "2027-01-01",
     title: msg("Legal pages on the card design"),
     body: msg(

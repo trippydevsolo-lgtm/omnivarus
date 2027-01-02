@@ -246,7 +246,7 @@ function SectorChart({ heat, metric }: { heat: SectorHeat[]; metric: SectorMetri
   return (
     <div className="mt-10">
       <h2 className="font-sans text-base font-bold uppercase">{tr("Today, by sector")}</h2>
-      <nav aria-label={tr("Chart reading")} className="mt-3">
+      <nav aria-label={tr("Chart reading")} className={cn(T.bar, "mt-3")}>
         <ul className="flex flex-wrap gap-1.5">
           {SECTOR_METRICS.map((m) => (
             <li key={m}>
@@ -256,7 +256,7 @@ function SectorChart({ heat, metric }: { heat: SectorHeat[]; metric: SectorMetri
                 replace
                 resetScroll={false}
                 aria-current={metric === m ? "true" : undefined}
-                className={cn("chip min-h-9", metric === m && "border-signal text-signal")}
+                className={cn("chip min-h-9", metric === m && "is-on border-signal")}
               >
                 {tr(METRIC_LABELS[m])}
               </Link>
@@ -264,7 +264,7 @@ function SectorChart({ heat, metric }: { heat: SectorHeat[]; metric: SectorMetri
           ))}
         </ul>
       </nav>
-      <div className="panel mt-6 p-3 sm:p-4">
+      <div className="card mt-4 p-3 sm:p-4">
         <SectorBars
           heat={heat}
           metric={metric}
