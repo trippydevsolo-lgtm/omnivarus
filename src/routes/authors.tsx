@@ -184,7 +184,7 @@ function RisingCard({ row: r }: { row: RisingView }) {
       <span className="card-tab num" data-tone="signal">
         ×{num(round1(r.ratio))}
       </span>
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 px-4 pt-3">
+      <div className="px-4 pt-3">
         <div className="min-w-0">
           <Link
             to="/author/$login"
@@ -207,11 +207,8 @@ function RisingCard({ row: r }: { row: RisingView }) {
             {tr("Newest: {name}", { name: r.name })}
           </p>
         </div>
-        <span className="row-above">
-          <FollowButton login={r.owner} />
-        </span>
       </div>
-      <p className="num mt-4 px-4 text-sm break-words">
+      <p className="num mt-3 px-4 text-sm break-words">
         {r.days >= 7
           ? tr("Stars in the last 7 days: {gain}", { gain: num(r.gain) })
           : tr("Stars since it was made this week: {gain}", { gain: num(r.gain) })}
@@ -222,7 +219,10 @@ function RisingCard({ row: r }: { row: RisingView }) {
           usual: num(round1(r.median)),
         })}
       </p>
-      <div className="card-foot mt-4 justify-end px-4 py-3">
+      <div className="card-foot mt-3 px-4 py-2.5">
+        <span className="row-above">
+          <FollowButton login={r.owner} />
+        </span>
         <Link
           to="/repo/$owner/$name"
           params={{ owner: r.owner, name: r.name }}
@@ -250,40 +250,42 @@ function MoveCard({ move: m }: { move: Move }) {
       <span className="card-tab num">
         {tr("seen")} {m.moved_at.slice(0, 10)}
       </span>
-      <p className="min-w-0 px-4 pt-3 text-sm break-words">
-        <Link
-          to="/author/$login"
-          params={{ login: m.login }}
-          className="inline-flex min-h-11 items-center break-all font-mono text-signal hover:underline md:pointer-fine:min-h-0"
-        >
-          {m.login}
-        </Link>{" "}
-        {m.move}{" "}
-        <Link
-          to="/repo/$owner/$name"
-          params={{ owner: m.repo.owner, name: m.repo.name }}
-          className="inline-flex min-h-11 items-center break-all font-mono underline underline-offset-4 hover:text-signal md:pointer-fine:min-h-0"
-        >
-          <span className="text-muted-foreground">{m.repo.owner}/</span>
-          <wbr />
-          {m.repo.name}
-        </Link>
-      </p>
-      <div className="card-foot mt-3 px-4 py-3">
-        <span className="label-mono text-muted-foreground">
-          {m.followers !== null
-            ? tr("{followers} GitHub followers", { followers: num(m.followers) })
-            : null}
-        </span>
-        <Link
-          to="/repo/$owner/$name"
-          params={{ owner: m.repo.owner, name: m.repo.name }}
-          tabIndex={-1}
-          className="btn-cut min-h-11 md:pointer-fine:min-h-9"
-        >
-          {tr("Open")} <ArrowUpRight className="size-3" aria-hidden="true" />
-          <span className="sr-only"> {m.repo.full_name}</span>
-        </Link>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 pt-2.5 pb-2.5">
+        <p className="min-w-0 flex-1 basis-64 text-sm break-words">
+          <Link
+            to="/author/$login"
+            params={{ login: m.login }}
+            className="inline-flex min-h-11 items-center break-all font-mono text-signal hover:underline md:pointer-fine:min-h-0"
+          >
+            {m.login}
+          </Link>{" "}
+          {m.move}{" "}
+          <Link
+            to="/repo/$owner/$name"
+            params={{ owner: m.repo.owner, name: m.repo.name }}
+            className="inline-flex min-h-11 items-center break-all font-mono underline underline-offset-4 hover:text-signal md:pointer-fine:min-h-0"
+          >
+            <span className="text-muted-foreground">{m.repo.owner}/</span>
+            <wbr />
+            {m.repo.name}
+          </Link>
+        </p>
+        <div className="flex items-center gap-4 max-sm:w-full max-sm:justify-between">
+          <span className="label-mono text-muted-foreground">
+            {m.followers !== null
+              ? tr("{followers} GitHub followers", { followers: num(m.followers) })
+              : null}
+          </span>
+          <Link
+            to="/repo/$owner/$name"
+            params={{ owner: m.repo.owner, name: m.repo.name }}
+            tabIndex={-1}
+            className="btn-cut min-h-11 md:pointer-fine:min-h-9"
+          >
+            {tr("Open")} <ArrowUpRight className="size-3" aria-hidden="true" />
+            <span className="sr-only"> {m.repo.full_name}</span>
+          </Link>
+        </div>
       </div>
     </article>
   );
@@ -309,7 +311,7 @@ function BuilderSearch() {
     }
   };
   return (
-    <form role="search" className="mt-8 max-w-2xl" onSubmit={onSubmit}>
+    <form role="search" className="mt-8" onSubmit={onSubmit}>
       <label className="block">
         <span className="label-mono mb-1 block text-muted-foreground">{tr("Find a builder")}</span>
         <span className="flex min-h-11 items-center gap-3 border border-border bg-background px-3 focus-within:border-signal">
@@ -423,7 +425,7 @@ function Authors() {
         </div>
       ) : (
         <>
-          <div className="mt-10 max-w-5xl">
+          <div className="mt-10">
             {tab === "rising" ? (
               <Panel
                 level={2}
@@ -477,7 +479,7 @@ function Authors() {
                 ) : (
                   <>
                     <ul
-                      className="grid grid-cols-1 gap-3 md:grid-cols-2"
+                      className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3"
                       data-testid="rising-cards"
                     >
                       {risingShown.map((r) => (
@@ -530,26 +532,31 @@ function Authors() {
                           day: (moves.first ?? "").slice(0, 10),
                         })}
                       </span>
-                      <OrderToggle
-                        asc={asc}
-                        labels={["Newest first", "Oldest first"]}
-                        onChange={(up) =>
-                          void navigate({
-                            search: (prev) => ({ ...prev, asc: up || undefined, page: undefined }),
-                            resetScroll: false,
-                          })
-                        }
-                      />
+                      <div className="flex flex-wrap items-center gap-3">
+                        <OrderToggle
+                          asc={asc}
+                          labels={["Newest first", "Oldest first"]}
+                          onChange={(up) =>
+                            void navigate({
+                              search: (prev) => ({
+                                ...prev,
+                                asc: up || undefined,
+                                page: undefined,
+                              }),
+                              resetScroll: false,
+                            })
+                          }
+                        />
+                        <Pager
+                          page={moves.page}
+                          pages={moves.pages}
+                          onPage={goPage}
+                          label={tr("Builder moves pages, top")}
+                          compact
+                        />
+                      </div>
                     </div>
-                    <Pager
-                      page={moves.page}
-                      pages={moves.pages}
-                      onPage={goPage}
-                      label={tr("Builder moves pages, top")}
-                      className="mb-4 justify-end"
-                      compact
-                    />
-                    <ul className="grid grid-cols-1 gap-3" data-testid="moves-cards">
+                    <ul className="grid grid-cols-1 gap-2" data-testid="moves-cards">
                       {moves.rows.map((m) => (
                         <li key={`${m.login}/${m.repo.full_name}`} className="min-w-0">
                           <MoveCard move={m} />

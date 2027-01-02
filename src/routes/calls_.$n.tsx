@@ -94,16 +94,13 @@ function CallPage() {
           { threshold: CALL_THRESHOLD },
         )}
       />
-      {/* Desktop: receipt on the left at reading width, share and navigation beside it. */}
-      <div className="mt-8 lg:grid lg:grid-cols-[minmax(0,44rem)_minmax(0,1fr)] lg:items-start lg:gap-10">
+      {/* Desktop: the receipt and its share row on the left, why it was called on the right. */}
+      <div className="mt-8 lg:grid lg:grid-cols-2 lg:items-start lg:gap-10">
         <div className="min-w-0">
           <ol>
             <Receipt c={c} n={num} standalone />
           </ol>
-          <CallWhy reasons={c.reasons} calledAt={c.called_at} confidence={c.confidence} />
-        </div>
-        <div className="lg:sticky lg:top-24">
-          <div className="mt-6 flex flex-wrap items-center gap-3 lg:mt-0">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <button type="button" onClick={copy} className="btn-line">
               {copied ? (
                 <Check className="size-4" aria-hidden="true" />
@@ -131,44 +128,54 @@ function CallPage() {
               {tr("Open the dossier")}
             </Link>
           </div>
-          <nav
-            className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6"
-            aria-label={tr("Other calls")}
-          >
-            {num > 1 ? (
-              <Link
-                to="/calls/$n"
-                params={{ n: String(num - 1) }}
-                className="label-mono inline-flex min-h-6 items-center hover:text-signal"
-              >
-                ← {tr("Call #{n}", { n: num - 1 })}
-              </Link>
-            ) : (
-              <span />
-            )}
-            <Link
-              to="/calls"
-              className="label-mono inline-flex min-h-6 items-center text-muted-foreground hover:text-signal"
-            >
-              {tr("All calls ({n})", { n: numFmt(data.total) })}
-            </Link>
-            {num < data.total ? (
-              <Link
-                to="/calls/$n"
-                params={{ n: String(num + 1) }}
-                className="label-mono inline-flex min-h-6 items-center hover:text-signal"
-              >
-                {tr("Call #{n}", { n: num + 1 })} →
-              </Link>
-            ) : (
-              <span />
-            )}
-          </nav>
-          <p className="mt-6 text-xs text-muted-foreground">
-            {tr("A call is a dated signal, not advice or a forecast.")}{" "}
-            <DocsLink to="called-it">{tr("What a call does and doesn't prove")}</DocsLink>
-          </p>
         </div>
+        <div className="min-w-0">
+          <CallWhy
+            reasons={c.reasons}
+            calledAt={c.called_at}
+            confidence={c.confidence}
+            className="mt-10 lg:mt-0"
+          />
+        </div>
+      </div>
+      <div>
+        <nav
+          className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6"
+          aria-label={tr("Other calls")}
+        >
+          {num > 1 ? (
+            <Link
+              to="/calls/$n"
+              params={{ n: String(num - 1) }}
+              className="label-mono inline-flex min-h-6 items-center hover:text-signal"
+            >
+              ← {tr("Call #{n}", { n: num - 1 })}
+            </Link>
+          ) : (
+            <span />
+          )}
+          <Link
+            to="/calls"
+            className="label-mono inline-flex min-h-6 items-center text-muted-foreground hover:text-signal"
+          >
+            {tr("All calls ({n})", { n: numFmt(data.total) })}
+          </Link>
+          {num < data.total ? (
+            <Link
+              to="/calls/$n"
+              params={{ n: String(num + 1) }}
+              className="label-mono inline-flex min-h-6 items-center hover:text-signal"
+            >
+              {tr("Call #{n}", { n: num + 1 })} →
+            </Link>
+          ) : (
+            <span />
+          )}
+        </nav>
+        <p className="mt-6 text-xs text-muted-foreground">
+          {tr("A call is a dated signal, not advice or a forecast.")}{" "}
+          <DocsLink to="called-it">{tr("What a call does and doesn't prove")}</DocsLink>
+        </p>
       </div>
     </div>
   );

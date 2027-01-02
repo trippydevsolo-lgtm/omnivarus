@@ -109,6 +109,8 @@ function AuthorPage() {
   if (!author) return null;
   const stars = author.repos.reduce((sum, r) => sum + r.stars, 0);
   const sectors = [...new Set(author.repos.map((r) => r.sector))];
+  // Enough repos to fill the main column beside a side rail of panels.
+  const railed = author.repos.length >= 10;
   const record = author.record;
   return (
     <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
@@ -213,111 +215,214 @@ function AuthorPage() {
           {tr("How follower counts work / why the two numbers differ")}
         </DocsLink>
 
-        {/* Wide screens: the repo list takes the main column and the footprint and people panels sit in a
-            rail beside it, instead of everything stopping at 1,024px. Below xl the order is unchanged. */}
-        <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_26rem] xl:grid-rows-[auto_1fr] xl:items-start xl:gap-x-12 2xl:grid-cols-[minmax(0,1fr)_30rem]">
-          <div className="xl:col-start-2 xl:row-start-1">
-            <BuilderCalls calls={author.calls} />
-            <BuilderGrowth growth={author.growth} />
-            <SectorFootprint repos={author.repos} />
-            <BuilderUpkeep upkeep={author.upkeep} />
-            <BuilderMoves moves={author.moves} />
-            <BuilderFollowers history={author.followerHistory} />
-            <BuilderLicences licences={author.licences} />
-            <BuilderCommitters committers={author.committers} />
-            <BuilderSectorRank rank={author.sectorRank} />
-          </div>
-
-          <div className="mt-12 xl:col-start-1 xl:row-span-2 xl:row-start-1">
-            <SectionLabel>{tr("Repositories on the radar")}</SectionLabel>
-            {author.repos.length === 0 ? (
-              <StateBox className="mt-4">
-                {tr(
-                  "None of this builder's own repositories is tracked. They show up here through their commits to tracked repos.",
-                )}
-              </StateBox>
-            ) : (
-              <BuilderRepoList repos={author.repos} />
-            )}
-            <p className="mt-3 text-xs text-muted-foreground">
-              {author.repos.some((r) => isNewRepo(r.repo_created_at))
-                ? tr(
-                    "Only repositories Omnivarus tracks are listed, not the builder's full GitHub profile. New repo means created on GitHub in the last 90 days.",
-                  )
-                : tr(
-                    "Only repositories Omnivarus tracks are listed, not the builder's full GitHub profile.",
+        {/* Wide screens with a long repo list: the list takes the main column and the footprint and
+            people panels sit in a rail beside it. With only a few repos the rail would tower over an
+            empty left side, so the list runs full width and the panels follow in a three-column grid. */}
+        {railed ? (
+          <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_26rem] xl:grid-rows-[auto_1fr] xl:items-start xl:gap-x-12 2xl:grid-cols-[minmax(0,1fr)_30rem]">
+            <div className="xl:col-start-2 xl:row-start-1">
+              <BuilderCalls calls={author.calls} />
+              <BuilderGrowth growth={author.growth} />
+              <SectorFootprint repos={author.repos} />
+              <BuilderUpkeep upkeep={author.upkeep} />
+              <BuilderMoves moves={author.moves} />
+              <BuilderFollowers history={author.followerHistory} />
+              <BuilderLicences licences={author.licences} />
+              <BuilderCommitters committers={author.committers} />
+              <BuilderSectorRank rank={author.sectorRank} />
+            </div>
+            <div className="mt-12 xl:col-start-1 xl:row-span-2 xl:row-start-1">
+              <SectionLabel>{tr("Repositories on the radar")}</SectionLabel>
+              {author.repos.length === 0 ? (
+                <StateBox className="mt-4">
+                  {tr(
+                    "None of this builder's own repositories is tracked. They show up here through their commits to tracked repos.",
                   )}
-            </p>
-          </div>
-
-          <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-2 xl:col-start-2 xl:row-start-2 xl:grid-cols-1">
-            <Panel
-              level={2}
-              title={tr("Also commits to")}
-              note={tr(
-                "Tracked repos they don't own, from the last 90 days of commits Omnivarus has read.",
-              )}
-            >
-              {author.contributes.length === 0 ? (
-                <StateBox>{tr("No commits to other tracked repos seen yet.")}</StateBox>
+                </StateBox>
               ) : (
-                <ul className="card divide-y divide-border">
-                  {author.contributes.map((c) => (
-                    <li
-                      key={c.full_name}
-                      className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3"
-                    >
-                      <Link
-                        to="/repo/$owner/$name"
-                        params={{ owner: c.owner, name: c.name }}
-                        className="font-mono text-sm break-all hover:text-signal"
-                      >
-                        {c.full_name}
-                      </Link>
-                      <span className="label-mono text-muted-foreground">
-                        {c.commits === 1
-                          ? tr("1 commit")
-                          : tr("{count} commits", { count: c.commits })}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+                <BuilderRepoList repos={author.repos} />
               )}
-            </Panel>
-            <Panel
-              level={2}
-              title={tr("Builds with")}
-              note={tr("People seen committing to the same tracked repos.")}
-            >
-              {author.collaborators.length === 0 ? (
-                <StateBox>{tr("No shared repos seen yet.")}</StateBox>
-              ) : (
-                <ul className="flex flex-wrap gap-2">
-                  {author.collaborators.map((c) => (
-                    <li key={c.login}>
-                      <Link
-                        to="/author/$login"
-                        params={{ login: c.login }}
-                        className="btn-ghost gap-2"
-                      >
-                        {c.login}
-                        {c.shared > 1 ? (
-                          <span className="text-muted-foreground">×{c.shared}</span>
-                        ) : null}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <Link
-                to="/graph"
-                className="label-mono mt-2 inline-flex min-h-11 items-center text-signal underline underline-offset-4"
+              <p className="mt-3 text-xs text-muted-foreground">
+                {author.repos.some((r) => isNewRepo(r.repo_created_at))
+                  ? tr(
+                      "Only repositories Omnivarus tracks are listed, not the builder's full GitHub profile. New repo means created on GitHub in the last 90 days.",
+                    )
+                  : tr(
+                      "Only repositories Omnivarus tracks are listed, not the builder's full GitHub profile.",
+                    )}
+              </p>
+            </div>
+            <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-2 xl:col-start-2 xl:row-start-2 xl:grid-cols-1">
+              <Panel
+                level={2}
+                title={tr("Also commits to")}
+                note={tr(
+                  "Tracked repos they don't own, from the last 90 days of commits Omnivarus has read.",
+                )}
               >
-                {tr("See the builder graph")}
-              </Link>
-            </Panel>
+                {author.contributes.length === 0 ? (
+                  <StateBox>{tr("No commits to other tracked repos seen yet.")}</StateBox>
+                ) : (
+                  <ul className="card divide-y divide-border">
+                    {author.contributes.map((c) => (
+                      <li
+                        key={c.full_name}
+                        className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3"
+                      >
+                        <Link
+                          to="/repo/$owner/$name"
+                          params={{ owner: c.owner, name: c.name }}
+                          className="font-mono text-sm break-all hover:text-signal"
+                        >
+                          {c.full_name}
+                        </Link>
+                        <span className="label-mono text-muted-foreground">
+                          {c.commits === 1
+                            ? tr("1 commit")
+                            : tr("{count} commits", { count: c.commits })}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </Panel>
+              <Panel
+                level={2}
+                title={tr("Builds with")}
+                note={tr("People seen committing to the same tracked repos.")}
+              >
+                {author.collaborators.length === 0 ? (
+                  <StateBox>{tr("No shared repos seen yet.")}</StateBox>
+                ) : (
+                  <ul className="flex flex-wrap gap-2">
+                    {author.collaborators.map((c) => (
+                      <li key={c.login}>
+                        <Link
+                          to="/author/$login"
+                          params={{ login: c.login }}
+                          className="btn-ghost gap-2"
+                        >
+                          {c.login}
+                          {c.shared > 1 ? (
+                            <span className="text-muted-foreground">×{c.shared}</span>
+                          ) : null}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <Link
+                  to="/graph"
+                  className="label-mono mt-2 inline-flex min-h-11 items-center text-signal underline underline-offset-4"
+                >
+                  {tr("See the builder graph")}
+                </Link>
+              </Panel>
+            </div>
           </div>
-        </div>
+        ) : (
+          <>
+            <div className="mt-12">
+              <SectionLabel>{tr("Repositories on the radar")}</SectionLabel>
+              {author.repos.length === 0 ? (
+                <StateBox className="mt-4">
+                  {tr(
+                    "None of this builder's own repositories is tracked. They show up here through their commits to tracked repos.",
+                  )}
+                </StateBox>
+              ) : (
+                <BuilderRepoList repos={author.repos} />
+              )}
+              <p className="mt-3 text-xs text-muted-foreground">
+                {author.repos.some((r) => isNewRepo(r.repo_created_at))
+                  ? tr(
+                      "Only repositories Omnivarus tracks are listed, not the builder's full GitHub profile. New repo means created on GitHub in the last 90 days.",
+                    )
+                  : tr(
+                      "Only repositories Omnivarus tracks are listed, not the builder's full GitHub profile.",
+                    )}
+              </p>
+            </div>
+            <div className="grid grid-cols-1 items-start md:grid-cols-2 md:gap-x-10 xl:grid-cols-3">
+              <BuilderCalls calls={author.calls} />
+              <BuilderGrowth growth={author.growth} />
+              <SectorFootprint repos={author.repos} />
+              <BuilderUpkeep upkeep={author.upkeep} />
+              <BuilderMoves moves={author.moves} />
+              <BuilderFollowers history={author.followerHistory} />
+              <BuilderLicences licences={author.licences} />
+              <BuilderCommitters committers={author.committers} />
+              <BuilderSectorRank rank={author.sectorRank} />
+            </div>
+            <div className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-2">
+              <Panel
+                level={2}
+                title={tr("Also commits to")}
+                note={tr(
+                  "Tracked repos they don't own, from the last 90 days of commits Omnivarus has read.",
+                )}
+              >
+                {author.contributes.length === 0 ? (
+                  <StateBox>{tr("No commits to other tracked repos seen yet.")}</StateBox>
+                ) : (
+                  <ul className="card divide-y divide-border">
+                    {author.contributes.map((c) => (
+                      <li
+                        key={c.full_name}
+                        className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3"
+                      >
+                        <Link
+                          to="/repo/$owner/$name"
+                          params={{ owner: c.owner, name: c.name }}
+                          className="font-mono text-sm break-all hover:text-signal"
+                        >
+                          {c.full_name}
+                        </Link>
+                        <span className="label-mono text-muted-foreground">
+                          {c.commits === 1
+                            ? tr("1 commit")
+                            : tr("{count} commits", { count: c.commits })}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </Panel>
+              <Panel
+                level={2}
+                title={tr("Builds with")}
+                note={tr("People seen committing to the same tracked repos.")}
+              >
+                {author.collaborators.length === 0 ? (
+                  <StateBox>{tr("No shared repos seen yet.")}</StateBox>
+                ) : (
+                  <ul className="flex flex-wrap gap-2">
+                    {author.collaborators.map((c) => (
+                      <li key={c.login}>
+                        <Link
+                          to="/author/$login"
+                          params={{ login: c.login }}
+                          className="btn-ghost gap-2"
+                        >
+                          {c.login}
+                          {c.shared > 1 ? (
+                            <span className="text-muted-foreground">×{c.shared}</span>
+                          ) : null}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <Link
+                  to="/graph"
+                  className="label-mono mt-2 inline-flex min-h-11 items-center text-signal underline underline-offset-4"
+                >
+                  {tr("See the builder graph")}
+                </Link>
+              </Panel>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

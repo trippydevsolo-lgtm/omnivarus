@@ -11,7 +11,8 @@ import type { CallRow } from "@/components/call-receipt";
 import { HIT_7D, rateText } from "@/lib/early";
 import { callState, first30dGrade, gradedCalls, hitLine, openCalls } from "@/lib/landing-top";
 import { cn } from "@/lib/utils";
-import { callsQuery } from "@/lib/radar.queries";
+import { callsQuery, namesQuery, type RepoLike } from "@/lib/radar.queries";
+import { RepoHover } from "@/components/repo-bits";
 
 import { useNum, useT, useI18n } from "@/i18n";
 
@@ -23,7 +24,33 @@ export type HitRecord = {
   hits30: number;
 };
 
-function OpenCard({ c, n }: { c: CallRow; n: number }) {
+/** The repo name on a Call card, with the same peek pop-up as the Top 5 once the repo's row is in. */
+function RepoName({
+  owner,
+  name,
+  repo,
+}: {
+  owner: string;
+  name: string;
+  repo?: RepoLike | undefined;
+}) {
+  const link = (
+    <Link
+      to="/repo/$owner/$name"
+      params={{ owner, name }}
+      className="row-link block break-all font-mono text-sm hover:text-signal"
+    >
+      <span className="text-muted-foreground">{owner}/</span>
+      {name}
+    </Link>
+  );
+  return repo ? <RepoHover repo={repo}>{link}</RepoHover> : link;
+}
+
+type Repos = Map<string, RepoLike>;
+const key = (fullName: string) => fullName.toLowerCase();
+
+function OpenCard({ c, n, repo }: { c: CallRow; n: number; repo?: RepoLike | undefined }) {
   const tr = useT();
   const { tag } = useI18n();
   const num = useNum();
@@ -44,14 +71,7 @@ function OpenCard({ c, n }: { c: CallRow; n: number }) {
         </span>
       </span>
       <div className="flex flex-1 flex-col px-4 pt-3 pb-4">
-        <Link
-          to="/repo/$owner/$name"
-          params={{ owner, name }}
-          className="row-link block break-all font-mono text-sm hover:text-signal"
-        >
-          <span className="text-muted-foreground">{owner}/</span>
-          {name}
-        </Link>
+        <RepoName owner={owner} name={name} repo={repo} />
         <p className="label-mono mt-1 text-muted-foreground">
           {day(c.called_at, tag)} · {tr("Stars at call")} {num(c.stars_at_call)}
         </p>
@@ -96,7 +116,7 @@ function OpenCard({ c, n }: { c: CallRow; n: number }) {
   );
 }
 
-function GradedCard({ c, n }: { c: CallRow; n: number }) {
+function GradedCard({ c, n, repo }: { c: CallRow; n: number; repo?: RepoLike | undefined }) {
   const tr = useT();
   const { tag } = useI18n();
   const num = useNum();
@@ -118,14 +138,7 @@ function GradedCard({ c, n }: { c: CallRow; n: number }) {
         </span>
       </span>
       <div className="flex flex-1 flex-col px-4 pt-3 pb-4">
-        <Link
-          to="/repo/$owner/$name"
-          params={{ owner, name }}
-          className="row-link block break-all font-mono text-sm hover:text-signal"
-        >
-          <span className="text-muted-foreground">{owner}/</span>
-          {name}
-        </Link>
+        <RepoName owner={owner} name={name} repo={repo} />
         <p className="mt-3 mb-3 flex flex-wrap items-baseline gap-x-2">
           {gone ? (
             <span className="text-sm text-foreground">{tr("Repo gone")}</span>
@@ -161,6 +174,7 @@ export function CalledItView({
   calls,
   error = false,
   loading = false,
+  repos,
 }: {
   record: HitRecord;
   warmupOver: boolean;
@@ -168,6 +182,8 @@ export function CalledItView({
   calls: CallRow[] | null;
   error?: boolean;
   loading?: boolean;
+  /** Tracked rows for the Calls shown, keyed by lower-case full name, for the peek pop-up. */
+  repos?: Repos | undefined;
 }) {
   const tr = useT();
   const { tag } = useI18n();
@@ -237,7 +253,7 @@ export function CalledItView({
               <p className="label-mono mt-6 text-muted-foreground">{tr("Open Calls")}</p>
               <ol className="mt-2 grid gap-3 sm:grid-cols-3">
                 {open.map(({ c, n }) => (
-                  <OpenCard key={c.id} c={c} n={n} />
+                  <OpenCard key={c.id} c={c} n={n} repo={repos?.get(key(c.full_name))} />
                 ))}
               </ol>
             </>
@@ -247,7 +263,7 @@ export function CalledItView({
               <p className="label-mono mt-6 text-muted-foreground">{tr("Latest results")}</p>
               <ol className="mt-2 grid gap-3 sm:grid-cols-3">
                 {graded.map(({ c, n }) => (
-                  <GradedCard key={c.id} c={c} n={n} />
+                  <GradedCard key={c.id} c={c} n={n} repo={repos?.get(key(c.full_name))} />
                 ))}
               </ol>
             </>
@@ -283,14 +299,21 @@ function CalledItLoader({
   firstCall: string | null;
 }) {
   const q = useQuery(callsQuery);
+  const calls = q.data?.calls ?? null;
+  const shown = calls
+    ? [...openCalls(calls), ...gradedCalls(calls)].map(({ c }) => c.full_name).sort()
+    : [];
+  const r = useQuery({ ...namesQuery(shown), enabled: shown.length > 0 });
+  const repos: Repos = new Map((r.data ?? []).map((row) => [key(row.full_name), row]));
   return (
     <CalledItView
       record={record}
       warmupOver={warmupOver}
       firstCall={firstCall}
-      calls={q.data?.calls ?? null}
+      calls={calls}
       error={q.isError}
       loading={q.isPending}
+      repos={repos}
     />
   );
 }
