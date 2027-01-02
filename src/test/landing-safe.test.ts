@@ -35,3 +35,16 @@ describe("landing Is it safe? list", () => {
     expect(old?.days).toBe("12");
   });
 });
+
+describe("malware guard wording", () => {
+  it("says No flags or Flagged, never Not found", async () => {
+    const { landingSafeChecks, safeCheckStateLabel } = await import("@/lib/landing-safe");
+    const clean = landingSafeChecks({ ...base }, Date.parse("2027-01-02T00:00:00Z"))[0]!;
+    const hit = landingSafeChecks(
+      { ...base, flagged: true },
+      Date.parse("2027-01-02T00:00:00Z"),
+    )[0]!;
+    expect(safeCheckStateLabel(clean)).toBe("No flags");
+    expect(safeCheckStateLabel(hit)).toBe("Flagged");
+  });
+});

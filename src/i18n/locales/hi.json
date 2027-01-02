@@ -4885,5 +4885,9 @@
   "Fork jumps": "फ़ोर्क उछाल",
   "New contributors": "नए योगदानकर्ता",
   "Commit heartbeat": "कमिट धड़कन",
-  "Notable builders": "उल्लेखनीय बिल्डर"
+  "Notable builders": "उल्लेखनीय बिल्डर",
+  "Build with us": "हमारे साथ बनाएँ",
+  "Method & FAQ": "विधि और सामान्य प्रश्न",
+  "Home page polish: clearer safety check, tidier phone swipes": "होम पेज सुधार: साफ़ सुरक्षा जाँच, फ़ोन पर बेहतर स्वाइप",
+  "In the home page's \"Is it safe?\" list, the malware guard now says No flags or Flagged instead of Not found, which read as if there were no guard. On phones, the Call tags on Called it have a bigger tap area, and the cards at the edges of the Q-Day top 3 fade out instead of showing cut-off words. The chapter rail on desktop is now translated and sits on the right in Arabic, and the Arabic text for the Sectors section and the Calls cards was rewritten by hand. Display only: no database, score, label or Call changes.": "होम पेज की \"क्या यह सुरक्षित है?\" सूची में मैलवेयर गार्ड अब \"नहीं मिला\" की जगह \"कोई फ़्लैग नहीं\" या \"फ़्लैग किया गया\" दिखाता है, क्योंकि पहले ऐसा लगता था कि कोई गार्ड ही नहीं है। फ़ोन पर Called it के Call टैग का टैप क्षेत्र बड़ा है, और Q-Day टॉप 3 के किनारों वाले कार्ड कटे शब्द दिखाने के बजाय धुंधले हो जाते हैं। डेस्कटॉप पर अध्याय पट्टी अब अनूदित है और अरबी में दाईं ओर रहती है, और सेक्टर अनुभाग व Calls कार्डों का अरबी पाठ हाथ से दोबारा लिखा गया। केवल प्रदर्शन: डेटाबेस, स्कोर, लेबल या Call में कोई बदलाव नहीं।"
 }

@@ -4885,5 +4885,9 @@
   "Fork jumps": "Fork-spronge",
   "New contributors": "Nuwe bydraers",
   "Commit heartbeat": "Commit-hartklop",
-  "Notable builders": "Bekende bouers"
+  "Notable builders": "Bekende bouers",
+  "Build with us": "Bou saam met ons",
+  "Method & FAQ": "Metode en vrae",
+  "Home page polish: clearer safety check, tidier phone swipes": "Tuisblad-afronding: duideliker veiligheidstoets, netjieser veeg op fone",
+  "In the home page's \"Is it safe?\" list, the malware guard now says No flags or Flagged instead of Not found, which read as if there were no guard. On phones, the Call tags on Called it have a bigger tap area, and the cards at the edges of the Q-Day top 3 fade out instead of showing cut-off words. The chapter rail on desktop is now translated and sits on the right in Arabic, and the Arabic text for the Sectors section and the Calls cards was rewritten by hand. Display only: no database, score, label or Call changes.": "In die tuisblad se \"Is dit veilig?\"-lys sê die wanwarewag nou Geen merke of Gemerk in plaas van Nie gevind nie, wat gelees het asof daar geen wag is nie. Op fone het die Call-etikette by Called it 'n groter tikarea, en die kaarte aan die kante van die Q-Day top 3 vervaag in plaas daarvan om afgesnyde woorde te wys. Die hoofstukrelling op rekenaars is nou vertaal en staan regs in Arabies, en die Arabiese teks vir die Sektore-afdeling en die Calls-kaarte is met die hand herskryf. Net vertoning: geen databasis-, telling-, etiket- of Call-veranderinge nie."
 }

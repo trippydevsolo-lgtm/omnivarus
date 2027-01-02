@@ -79,8 +79,10 @@ export function usePodiumSlider(count: number) {
 }
 
 /** Track classes for a podium row: slider with end spacers below lg, 2 · 1 · 3 grid from lg. */
+// Below lg the neighbours peek in at the edges; the mask fades them out so their cut-off text
+// ("/liboqs", "plemented") doesn't read, while the peek still says "swipe". Symmetric, so RTL is fine.
 export const PODIUM_TRACK =
-  "no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pt-7 before:shrink-0 before:content-[''] before:w-[calc(7%-1rem)] after:order-last after:shrink-0 after:content-[''] after:w-[calc(7%-1rem)] sm:before:w-[calc(20%-1rem)] sm:after:w-[calc(20%-1rem)] lg:pt-0 lg:before:hidden lg:after:hidden lg:grid lg:snap-none lg:grid-cols-[1fr_1.12fr_1fr] lg:items-end lg:gap-7 lg:overflow-visible";
+  "[mask-image:linear-gradient(to_right,transparent_1%,#000_7%,#000_93%,transparent_99%)] sm:[mask-image:linear-gradient(to_right,transparent_4%,#000_20%,#000_80%,transparent_96%)] lg:[mask-image:none] no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pt-7 before:shrink-0 before:content-[''] before:w-[calc(7%-1rem)] after:order-last after:shrink-0 after:content-[''] after:w-[calc(7%-1rem)] sm:before:w-[calc(20%-1rem)] sm:after:w-[calc(20%-1rem)] lg:pt-0 lg:before:hidden lg:after:hidden lg:grid lg:snap-none lg:grid-cols-[1fr_1.12fr_1fr] lg:items-end lg:gap-7 lg:overflow-visible";
 
 export function podiumItemClass(i: number) {
   return cn(

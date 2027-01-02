@@ -58,18 +58,16 @@ function OpenCard({ c, n, repo }: { c: CallRow; n: number; repo?: RepoLike | und
   const h = hitLine(c);
   return (
     <li className="card row-tap h-full" data-testid="open-call">
-      <span className="flex h-6 items-start">
-        <span className="card-tab">
-          <Link
-            to="/calls/$n"
-            params={{ n: String(n) }}
-            className="row-above hover:text-foreground"
-            aria-label={tr("Open the receipt for Call #{n}", { n })}
-          >
-            {callLabel(tr, { n, state: "open" })}
-          </Link>
-        </span>
-      </span>
+      {/* The tab's clip-path makes its own stacking context, so a link inside it sat under the
+          card's row-link overlay and a tap on "Call #n" opened the dossier. The link wraps the tab. */}
+      <Link
+        to="/calls/$n"
+        params={{ n: String(n) }}
+        className="row-above flex h-6 w-fit items-start hover:text-foreground"
+        aria-label={tr("Open the receipt for Call #{n}", { n })}
+      >
+        <span className="card-tab">{callLabel(tr, { n, state: "open" })}</span>
+      </Link>
       <div className="flex flex-1 flex-col px-4 pt-3 pb-4">
         <RepoName owner={owner} name={name} repo={repo} />
         <p className="label-mono mt-1 text-muted-foreground">
@@ -125,18 +123,18 @@ function GradedCard({ c, n, repo }: { c: CallRow; n: number; repo?: RepoLike | u
   const gone = c.stars_7d === null;
   return (
     <li className="card row-tap h-full" data-testid="graded-call">
-      <span className="flex h-6 items-start">
+      {/* The tab's clip-path makes its own stacking context, so a link inside it sat under the
+          card's row-link overlay and a tap on "Call #n" opened the dossier. The link wraps the tab. */}
+      <Link
+        to="/calls/$n"
+        params={{ n: String(n) }}
+        className="row-above flex h-6 w-fit items-start hover:text-foreground"
+        aria-label={tr("Open the receipt for Call #{n}", { n })}
+      >
         <span className="card-tab" data-tone={state === "hit" ? "signal" : "miss"}>
-          <Link
-            to="/calls/$n"
-            params={{ n: String(n) }}
-            className="row-above hover:text-foreground"
-            aria-label={tr("Open the receipt for Call #{n}", { n })}
-          >
-            {callLabel(tr, { n, state })}
-          </Link>
+          {callLabel(tr, { n, state })}
         </span>
-      </span>
+      </Link>
       <div className="flex flex-1 flex-col px-4 pt-3 pb-4">
         <RepoName owner={owner} name={name} repo={repo} />
         <p className="mt-3 mb-3 flex flex-wrap items-baseline gap-x-2">
