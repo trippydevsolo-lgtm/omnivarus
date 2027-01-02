@@ -288,7 +288,7 @@ export function StateBox({
     <p
       role={kind === "error" ? "alert" : kind === "loading" ? "status" : undefined}
       className={cn(
-        "panel label-mono flex items-center gap-2.5 p-6",
+        "card label-mono flex-row items-center gap-2.5 p-6",
         kind === "error" ? "text-warn" : "text-muted-foreground",
         className,
       )}

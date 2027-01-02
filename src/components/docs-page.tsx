@@ -1409,7 +1409,7 @@ function DocsSearch({ q, setQ }: { q: string; setQ: (q: string) => void }) {
   const tr = useT();
   const id = useId();
   return (
-    <form role="search" className="mt-6" onSubmit={(e) => e.preventDefault()}>
+    <form role="search" onSubmit={(e) => e.preventDefault()}>
       <label htmlFor={id} className="label-mono text-muted-foreground">
         {tr("Search all Docs")}
       </label>
@@ -1444,9 +1444,9 @@ function DocsResults({ q, onPick }: { q: string; onPick: () => void }) {
           {tr("Try fewer or shorter words, or browse the contents.")}
         </p>
       ) : (
-        <ol className="mt-3 border-t border-border">
+        <ol className="card mt-3 divide-y divide-border px-4 sm:px-5">
           {hits.map((h) => (
-            <li key={h.id} className="border-b border-border">
+            <li key={h.id}>
               <Link {...docsTo(h.id)} onClick={onPick} className="group block py-4">
                 <span className="label-mono text-muted-foreground">
                   {tr(topicTitle.get(h.id) ?? "")}
@@ -1526,18 +1526,26 @@ export function DocsPage({ topic }: { topic: DocsTopic }) {
           }
         />
         <PageTabs label={tr("Docs pages")} tabs={tabs} current={topic} className="mt-6" />
-        <DocsSearch q={q} setQ={setQ} />
+        {/* Search and Open all share one card above the sections, as the Call board's sort card does. */}
+        <div className="card mt-6 gap-3 p-4">
+          <DocsSearch q={q} setQ={setQ} />
+          <div
+            hidden={searching}
+            className="flex flex-col gap-3 border-t border-border pt-3 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <p className="text-sm text-muted-foreground">
+              {tr(
+                "{sections} sections on this page, {all} across the Docs. Each one is folded: open the ones you need or use Open all sections. The contents list every section on every page.",
+                { sections: group.sections.length, all: SECTIONS.length },
+              )}
+            </p>
+            <div className="shrink-0">
+              <OpenAll group="docs" />
+            </div>
+          </div>
+        </div>
         {searching ? <DocsResults q={q.trim()} onPick={() => setQ("")} /> : null}
         <div hidden={searching}>
-          <p className="mt-6 text-sm text-muted-foreground">
-            {tr(
-              "{sections} sections on this page, {all} across the Docs. Each one is folded: open the ones you need or use Open all sections. The contents list every section on every page.",
-              { sections: group.sections.length, all: SECTIONS.length },
-            )}
-          </p>
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            <OpenAll group="docs" />
-          </div>
           <Fold
             summary={<span className="label-mono text-muted-foreground">{tr("Contents")}</span>}
             hint={tr("Every section on every Docs page")}
@@ -1550,13 +1558,13 @@ export function DocsPage({ topic }: { topic: DocsTopic }) {
           </Fold>
           <section aria-label={tr(group.title)} className="mt-10">
             <h2 className="label-mono text-muted-foreground">// {tr(group.title)}</h2>
-            <div className="mt-3 border-t border-border">
+            <div className="card mt-3 divide-y divide-border px-4 sm:px-5">
               {group.sections.map((s) => (
                 <Fold
                   key={s.id}
                   id={s.id}
                   group="docs"
-                  className="border-b border-border"
+                  className="py-1"
                   summary={<h3 className="display-sm">{tr(s.title)}</h3>}
                   hint={teaser(s, tr)}
                 >

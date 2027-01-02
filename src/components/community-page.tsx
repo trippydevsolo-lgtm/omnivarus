@@ -150,7 +150,7 @@ export function CommunityPage({ tab }: { tab: CommunityTab }) {
 
       <section
         aria-label={tr("Community pulse")}
-        className="mt-10 grid grid-cols-2 gap-px bg-border sm:grid-cols-4"
+        className="card mt-10 grid grid-cols-2 sm:grid-cols-4 [&>*]:shadow-[-1px_-1px_0_0_var(--border)]"
       >
         {[
           [tr("Posts · 24h"), isPending ? "…" : num(stats.day)],
@@ -158,9 +158,9 @@ export function CommunityPage({ tab }: { tab: CommunityTab }) {
           [tr("Active rooms · 24h"), isPending ? "…" : num(stats.active24)],
           [tr("Sector rooms · plus one per repo"), num(SECTOR_NAMES.length)],
         ].map(([label, value]) => (
-          <div key={label} className="bg-background p-4">
+          <div key={label} className="min-w-0 p-4">
             <p className="num-display text-2xl text-foreground">{value}</p>
-            <p className="label-mono mt-1 text-muted-foreground">{label}</p>
+            <p className="label-mono mt-1 break-words text-muted-foreground">{label}</p>
           </div>
         ))}
       </section>
@@ -224,12 +224,12 @@ export function CommunityPage({ tab }: { tab: CommunityTab }) {
                     : tr("No posts here yet. Pick a sector room and be the first blip.")}
                 </StateBox>
               ) : (
-                <ol className="relative space-y-1 border-l border-border pl-5">
+                <ol className="card relative space-y-1 py-2 ps-10 pe-5 before:absolute before:inset-y-4 before:start-5 before:w-px before:bg-border">
                   {feed.map((p) => (
                     <li key={p.id} className="relative py-3">
                       <span
                         aria-hidden="true"
-                        className="absolute -left-[1.6rem] top-5 size-2 rounded-full bg-signal/70"
+                        className="absolute -start-[1.5625rem] top-5 size-2 rounded-full bg-signal/70"
                       />
                       <div className="flex items-start gap-3">
                         <Avatar name={p.author_name} src={p.author_avatar} />
@@ -260,11 +260,11 @@ export function CommunityPage({ tab }: { tab: CommunityTab }) {
           </section>
 
           <aside>
-            <section className="text-sm text-muted-foreground">
+            <section className="card p-5 text-sm text-muted-foreground">
               <h2 className="label-mono text-muted-foreground">
                 <Rich text={msg("// How rooms work")} parts={[]} />
               </h2>
-              <ul className="mt-3 list-disc space-y-1 pl-5">
+              <ul className="mt-3 list-disc space-y-1 ps-5">
                 <li>{tr("Anyone can read. Sign in to post.")}</li>
                 <li>{tr("Posts are up to 1,000 characters, and you can delete your own.")}</li>
                 <li>
@@ -296,13 +296,15 @@ export function CommunityPage({ tab }: { tab: CommunityTab }) {
               <Rich text={msg("// Busiest rooms · 24h")} parts={[]} />
             </h2>
             {stats.hot.length === 0 || stats.hot.every(([, r]) => r.day === 0) ? (
-              <p className="mt-4 text-sm text-muted-foreground">
+              <StateBox kind={isPending ? "loading" : "empty"} className="mt-4">
                 {isPending
-                  ? "Reading the rooms…"
-                  : "Every room has been quiet for a day. A good moment to start the conversation."}
-              </p>
+                  ? tr("Reading the rooms…")
+                  : tr(
+                      "Every room has been quiet for a day. A good moment to start the conversation.",
+                    )}
+              </StateBox>
             ) : (
-              <ol className="mt-4 space-y-3">
+              <ol className="card mt-4 space-y-3 p-5">
                 {stats.hot
                   .filter(([, r]) => r.day > 0)
                   .map(([room, r], i) => (
@@ -310,7 +312,7 @@ export function CommunityPage({ tab }: { tab: CommunityTab }) {
                       <span className="num w-5 text-muted-foreground">{i + 1}</span>
                       <RoomLink
                         room={room}
-                        className="min-w-0 flex-1 truncate text-foreground hover:text-signal"
+                        className="min-w-0 flex-1 break-words text-foreground hover:text-signal"
                       />
                       <span className="label-mono shrink-0 text-muted-foreground">
                         <span className="text-signal">{r.day}</span>{" "}
@@ -326,21 +328,21 @@ export function CommunityPage({ tab }: { tab: CommunityTab }) {
             <h2 id="rooms-title" className="label-mono text-muted-foreground">
               <Rich text={msg("// Sector rooms")} parts={[]} />
             </h2>
-            <ul className="mt-4 grid grid-cols-1 gap-px bg-border sm:grid-cols-2">
+            <ul className="card mt-4 grid grid-cols-1 sm:grid-cols-2 [&>*]:shadow-[-1px_-1px_0_0_var(--border)]">
               {SECTOR_NAMES.map((name) => {
                 const r = stats.rooms.get(`sector:${name}`);
                 return (
-                  <li key={name} className="bg-background" style={hueStyle(name)}>
+                  <li key={name} className="min-w-0" style={hueStyle(name)}>
                     <Link
                       to="/sector/$name"
                       params={{ name }}
                       hash="discussion"
                       className="group flex items-center justify-between gap-3 p-4 hover:bg-accent focus-visible:bg-accent"
                     >
-                      <span className="hue-text label-mono truncate">
+                      <span className="hue-text label-mono min-w-0 break-words">
                         {name}
                         <span className="sr-only">
-                          {r && r.day === 0 ? " room, last post" : " room,"}
+                          {r && r.day === 0 ? tr(" room, last post") : tr(" room,")}
                         </span>
                       </span>
                       <span className="label-mono shrink-0 text-muted-foreground group-hover:text-foreground">
@@ -353,7 +355,7 @@ export function CommunityPage({ tab }: { tab: CommunityTab }) {
                             ago(r.last, now)
                           )
                         ) : (
-                          "quiet"
+                          tr("quiet")
                         )}
                       </span>
                     </Link>
