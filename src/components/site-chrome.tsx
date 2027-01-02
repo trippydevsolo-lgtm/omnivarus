@@ -223,17 +223,64 @@ function useHeaderHeight(ref: RefObject<HTMLElement | null>) {
     const root = document.documentElement;
     // On wide screens the header floats below the top edge, so its sticky `top` counts too.
     const set = () => {
+      // Tucked away while scrolling down: sticky tab bars move up to the top edge with it.
+      if (el.dataset["tucked"] === "true") {
+        root.style.setProperty("--header-h", "0px");
+        return;
+      }
       const top = parseFloat(getComputedStyle(el).top) || 0;
       root.style.setProperty("--header-h", `${Math.round(el.offsetHeight + top)}px`);
     };
+    const mo = new MutationObserver(set);
+    mo.observe(el, { attributes: true, attributeFilter: ["data-tucked"] });
     set();
     const ro = new ResizeObserver(set);
     ro.observe(el);
     window.addEventListener("resize", set);
     return () => {
       ro.disconnect();
+      mo.disconnect();
       window.removeEventListener("resize", set);
       root.style.removeProperty("--header-h");
+    };
+  }, [ref]);
+}
+
+/**
+ * Tuck the header away while the reader scrolls down a page and bring it back as soon as they
+ * scroll up, so it stops covering content on long pages but is one flick away. It stays put near
+ * the top, while a menu or field in it has focus, and while the pointer is over it.
+ */
+function useTuckOnScroll(ref: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let last = window.scrollY;
+    let frame = 0;
+    const tuck = (on: boolean) => {
+      if ((el.dataset["tucked"] === "true") !== on) el.dataset["tucked"] = on ? "true" : "false";
+    };
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const y = window.scrollY;
+        const dy = y - last;
+        if (Math.abs(dy) < 8) return;
+        last = y;
+        const busy =
+          el.matches(":focus-within, :hover") || !!el.querySelector("[aria-expanded='true']");
+        tuck(dy > 0 && y > el.offsetHeight * 2 && !busy);
+      });
+    };
+    const show = () => tuck(false);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    el.addEventListener("focusin", show);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      el.removeEventListener("focusin", show);
+      cancelAnimationFrame(frame);
+      delete el.dataset["tucked"];
     };
   }, [ref]);
 }
@@ -242,6 +289,7 @@ export function SiteHeader() {
   const t = useT();
   const ref = useRef<HTMLElement>(null);
   useHeaderHeight(ref);
+  useTuckOnScroll(ref);
   return (
     <header
       ref={ref}

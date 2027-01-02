@@ -1443,6 +1443,24 @@ main section[data-chapter] {
   }
 }
 
+/* Tucked header (2 Jan 2027): slides up out of view while scrolling down, back on scroll up. */
+.nav-float {
+  transition: transform 200ms ease;
+}
+.nav-float[data-tucked="true"] {
+  transform: translateY(calc(-100% - 1.5rem));
+}
+/* Sticky tab bars follow the header up and down instead of jumping. */
+.sticky.top-\(--header-h\) {
+  transition: top 200ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-float,
+  .sticky.top-\(--header-h\) {
+    transition: none;
+  }
+}
+
 /* While the phone tab bar is tucked away over the landing hero, things that sit above it drop down. */
 @media (max-width: 47.99rem) {
   html[data-tabbar="hidden"] [data-above-tabbar] {

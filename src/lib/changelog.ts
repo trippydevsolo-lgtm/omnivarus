@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-02",
+    title: msg("Wider desktop pages, a header that steps aside, peeks on Called it"),
+    body: msg(
+      "On wide screens, Builders Rising and Builder moves use the full width: Rising shows three cards per row with Follow and Open together, and moves are slim rows with the pager inside the sort card. A Call page puts why it was called beside the receipt, and a builder with fewer than 10 repos gets their charts in a row under the repos instead of a sparse side column. The top bar slides away while you scroll down and comes back as soon as you scroll up. On the home page, the open Calls and latest results show the same repo peek as the Call board's next five. Display only: no database, score, label or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-02",
     title: msg("Arabic dates and counts, wider info pages, compact Calls headers"),
     body: msg(
       "In Arabic, Hindi and Spanish, counts like 8 of 9 are translated and keep their numbers in place, and dates on Calls, Results and the Changelog use month names in the reader's language. The Scanner title is fixed in six languages. Pricing, Support & FAQ, About, Partners and Public API sit in a centred column on desktop, the Roadmap numbers sit in one row, and the Docs side menu starts level with the content. On phones the Calls subpages have a smaller header, so their own content starts higher. Display only: no database, score, label, threshold or Call changes.",

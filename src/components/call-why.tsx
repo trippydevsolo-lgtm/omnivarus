@@ -26,16 +26,18 @@ export function CallWhy({
   reasons,
   calledAt,
   confidence,
+  className = "mt-10",
 }: {
   reasons: unknown;
   calledAt: string;
   confidence: number;
+  className?: string;
 }) {
   const tr = useT();
   const saved = readReasons(reasons);
   const when = new Date(calledAt).toISOString().slice(0, 16).replace("T", " ");
   return (
-    <Panel title={tr("Why it was called")} level={2} className="mt-10">
+    <Panel title={tr("Why it was called")} level={2} className={className}>
       <p className="text-sm text-muted-foreground">
         {tr(
           "These are the readings saved with the Call at {when} UTC, not today's. They have never been edited: they are part of this Call's fingerprint in the daily record.",
