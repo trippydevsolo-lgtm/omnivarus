@@ -3118,7 +3118,7 @@
   "Open a live dossier": "ライブレポートを開く",
   "Post-quantum scanner · free": "耐量子Scanner · 無料",
   "Will your stack survive": "あなたの技術スタックは生き残れるか？",
-  "Q-day?": "Q-Day",
+  "Q-day?": "Q-Dayを乗り切れるか？",
   "Quantum computers will break RSA and elliptic-curve cryptography. Point the scanner at any public repository and see where it is exposed and what to swap in.": "量子コンピュータはRSAや楕円曲線暗号を解読します。公開リポジトリをScannerでチェックし、脆弱な箇所と推奨される代替暗号を確認しましょう。",
   "Open source · AGPL-3.0": "オープンソース · AGPL-3.0",
   "Built in the open.": "オープンに開発中。",
@@ -3290,7 +3290,7 @@
   "A suggested replacement for every finding, in the order worth doing them.": "それらをやって価値のある順序で、すべての発見のための提案された取り替え。",
   "Published advisories, dependencies with known vulnerabilities, missing security policy, stale code.": "公開アドバイザリー、既知の脆弱性、欠落したセキュリティポリシー、ステープルコードの依存関係。",
   "Q-Day clock: what this is about": "Q-Day 時計: これが何であるか",
-  "Will this repo survive": "このレポが生き生き生き生き残る",
+  "Will this repo survive": "このリポジトリは",
   "Quantum computers will break RSA and elliptic-curve cryptography. Point the scanner at any public repository to see where those algorithms appear, whether it already speaks ML-KEM or ML-DSA, and what to swap in.": "Quantum コンピューターは RSA と elliptic-curve 暗号化を破ります。 パブリックリポジトリのスキャナをポイントし、これらのアルゴリズムが表示されるか、既に ML-KEM または ML-DSA を話しているか、スワップするのかを確認します。",
   "How the scan works and what it doesn't check": "スキャンの仕組みとチェックしないもの",
   "Repository (owner/name)": "リポジトリ(所有者/名前)",
@@ -4859,5 +4859,7 @@
   "Spotted before it trended": "トレンドになる前に見つける",
   "Closest to a Call.": "Call にいちばん近い。",
   "Home page: clearer tiles, a radar legend, and Call board on its own": "ホーム：わかりやすいタイル、レーダーの凡例、Call ボードを独立",
-  "On the home page, the first feature tile shows the top riser with its momentum, and the Calls tile shows how many Calls hit at day 7 and when the first 30-day grade lands. The list of tools under the tiles is now a compact index. The radar has a legend: colour is the sector, the pulsing glow marks the top 5 by momentum, and smaller dots rank lower. Next up on the Call board and Called it now have their own section, and the Early Signal heading reads Spotted before it trended. Display only: no database, score, label, threshold or Call changes.": "ホームの最初の機能タイルは今いちばん上昇中のリポジトリとそのモメンタムを、Calls タイルは7日目にヒットした Call の数と最初の30日評価の日付を表示します。タイルの下のツール一覧はコンパクトな索引になりました。レーダーに凡例が付きました：色はセクター、脈打つ光はモメンタム上位5件、小さい点ほど下位です。Next up on the Call board と Called it は独立したセクションになり、Early Signal の見出しは「トレンドになる前に見つける」になりました。表示のみ：データベース、スコア、ラベル、しきい値、Call は変わりません。"
+  "On the home page, the first feature tile shows the top riser with its momentum, and the Calls tile shows how many Calls hit at day 7 and when the first 30-day grade lands. The list of tools under the tiles is now a compact index. The radar has a legend: colour is the sector, the pulsing glow marks the top 5 by momentum, and smaller dots rank lower. Next up on the Call board and Called it now have their own section, and the Early Signal heading reads Spotted before it trended. Display only: no database, score, label, threshold or Call changes.": "ホームの最初の機能タイルは今いちばん上昇中のリポジトリとそのモメンタムを、Calls タイルは7日目にヒットした Call の数と最初の30日評価の日付を表示します。タイルの下のツール一覧はコンパクトな索引になりました。レーダーに凡例が付きました：色はセクター、脈打つ光はモメンタム上位5件、小さい点ほど下位です。Next up on the Call board と Called it は独立したセクションになり、Early Signal の見出しは「トレンドになる前に見つける」になりました。表示のみ：データベース、スコア、ラベル、しきい値、Call は変わりません。",
+  "Arabic dates and counts, wider info pages, compact Calls headers": "アラビア語の日付と件数、広い情報ページ、コンパクトなCallsヘッダー",
+  "In Arabic, Hindi and Spanish, counts like 8 of 9 are translated and keep their numbers in place, and dates on Calls, Results and the Changelog use month names in the reader's language. The Scanner title is fixed in six languages. Pricing, Support & FAQ, About, Partners and Public API sit in a centred column on desktop, the Roadmap numbers sit in one row, and the Docs side menu starts level with the content. On phones the Calls subpages have a smaller header, so their own content starts higher. Display only: no database, score, label, threshold or Call changes.": "アラビア語、ヒンディー語、スペイン語で「9件中8件」などの件数が翻訳され、数字の位置がずれなくなりました。Calls、Results、変更履歴の日付は読者の言語の月名で表示されます。Scannerの見出しを6言語で修正しました。デスクトップでは料金、サポートとFAQ、概要、パートナー、Public APIが中央の列に並び、Roadmapの数字は1行に並び、Docsのサイドメニューは本文の高さから始まります。スマートフォンではCallsのサブページのヘッダーを小さくし、本文がより上から始まります。表示のみ：データベース、スコア、ラベル、しきい値、Callの変更はありません。"
 }

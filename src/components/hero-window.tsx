@@ -216,7 +216,7 @@ export function HeroWindow({
             ) : (
               <>
                 <p className="num-display mt-2 text-5xl text-signal">
-                  {rateText(record.hits7, record.checked7) ?? tr("Warming up")}
+                  {rateText(record.hits7, record.checked7, tr) ?? tr("Warming up")}
                 </p>
                 <p className="label-mono mt-2 text-muted-foreground">
                   {tr("7-day · {checked7} checked", { checked7: num(record.checked7) })}
@@ -228,7 +228,7 @@ export function HeroWindow({
                 <p className="label-mono mt-1 text-muted-foreground">
                   {tr("30-day · {checked30} checked", { checked30: num(record.checked30) })}
                   {record.checked30 > 0
-                    ? ` · ${rateText(record.hits30, record.checked30) ?? ""}`
+                    ? ` · ${rateText(record.hits30, record.checked30, tr) ?? ""}`
                     : null}
                 </p>
               </>

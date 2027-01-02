@@ -1,3 +1,4 @@
+import { dateTag } from "@/i18n/date";
 // The Changelog pages: What's new at /changelog and Method changes at /changelog/method.
 import { msg } from "@/i18n/messages";
 import { Rich } from "@/i18n/rich";
@@ -24,20 +25,23 @@ import {
   type ChangelogTopic,
 } from "@/lib/changelog-filter";
 import { cn } from "@/lib/utils";
-import { useT } from "@/i18n";
+import { useT, useI18n } from "@/i18n";
 
 const A = "text-signal underline underline-offset-4";
 
-const day = (iso: string) =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
+const day = (iso: string, tag?: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString(dateTag(tag), {
     day: "numeric",
     month: "short",
     year: "numeric",
     timeZone: "UTC",
   });
 
-const weekday = (iso: string) =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", { weekday: "long", timeZone: "UTC" });
+const weekday = (iso: string, tag?: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString(dateTag(tag), {
+    weekday: "long",
+    timeZone: "UTC",
+  });
 
 const slug = (s: string) =>
   s
@@ -95,8 +99,8 @@ export type ChangelogSearch = {
   page?: number | undefined;
 };
 
-const monthName = (ym: string) =>
-  new Date(`${ym}-01T00:00:00Z`).toLocaleDateString("en-GB", {
+const monthName = (ym: string, tag?: string) =>
+  new Date(`${ym}-01T00:00:00Z`).toLocaleDateString(dateTag(tag), {
     month: "long",
     year: "numeric",
     timeZone: "UTC",
@@ -114,6 +118,7 @@ function Changes({
   heading: string;
 }) {
   const tr = useT();
+  const { tag } = useI18n();
   const inputId = useId();
   const sortId = useId();
   const whenId = useId();
@@ -223,7 +228,7 @@ function Changes({
             <option value="30d">{tr("Last 30 days")}</option>
             {months.map((m) => (
               <option key={m.month} value={m.month}>
-                {monthName(m.month)} ({m.count})
+                {monthName(m.month, tag)} ({m.count})
               </option>
             ))}
             <option value="range">{tr("Pick dates…")}</option>
@@ -350,7 +355,7 @@ function Changes({
                       data-tone={latest === d.date ? "signal" : undefined}
                     >
                       <time dateTime={d.date}>
-                        {weekday(d.date)} · {day(d.date)}
+                        {weekday(d.date, tag)} · {day(d.date, tag)}
                       </time>
                       {latest === d.date ? <span>· {tr("Latest")}</span> : null}
                     </h3>

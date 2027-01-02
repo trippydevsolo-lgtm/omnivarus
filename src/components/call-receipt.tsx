@@ -1,3 +1,4 @@
+import { dateTag } from "@/i18n/date";
 import { ArrowRight } from "lucide-react";
 // One Call as a receipt: what was stored at the call, how it's doing so far, and both grades.
 // Used on /calls and on each call's own page, /calls/<number>.
@@ -8,11 +9,11 @@ import { cn } from "@/lib/utils";
 
 import { GradeCountdown } from "@/components/grade-countdown";
 
-import { useT, useNum } from "@/i18n";
+import { useT, useNum, useI18n } from "@/i18n";
 
 export const DAY = 86_400_000;
-export const day = (iso: string | number) =>
-  new Date(iso).toLocaleDateString("en-GB", {
+export const day = (iso: string | number, tag?: string) =>
+  new Date(iso).toLocaleDateString(dateTag(tag), {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -25,8 +26,8 @@ export const growth = (from: number, to: number) => {
 
 /** One outcome cell: the star count later with Hit or Miss, or the date the reading is due. */
 /** Date and time in UTC, e.g. "21 Dec 2026, 11:41 UTC": when a Call or a grade was recorded. */
-export const dayTime = (iso: string | number) =>
-  `${day(iso)}, ${new Date(iso).toLocaleTimeString("en-GB", {
+export const dayTime = (iso: string | number, tag?: string) =>
+  `${day(iso, tag)}, ${new Date(iso).toLocaleTimeString("en-GB", {
     hour: "2-digit",
     minute: "2-digit",
     hour12: false,
@@ -52,6 +53,7 @@ export function Outcome({
   stamp?: boolean;
 }) {
   const tr = useT();
+  const { tag } = useI18n();
   const num = useNum();
   const result = callOutcome(at, later, needed, checkedAt);
   if (result === "miss" && later === null) {
@@ -70,7 +72,7 @@ export function Outcome({
     return (
       <span className="inline-flex flex-col items-end gap-1 text-right">
         <span className="label-mono text-muted-foreground">
-          {tr("Due")} {day(due)}
+          {tr("Due")} {day(due, tag)}
         </span>
         <GradeCountdown due={due} start={start} />
       </span>
@@ -97,11 +99,11 @@ export function Outcome({
       {graded}
       <span className="label-mono text-muted-foreground" data-testid="graded-at">
         {afterDays > 7
-          ? tr("Day-30 reading {when}", { when: dayTime(checkedAt) })
-          : tr("Day-7 reading {when}", { when: dayTime(checkedAt) })}
+          ? tr("Day-30 reading {when}", { when: dayTime(checkedAt, tag) })
+          : tr("Day-7 reading {when}", { when: dayTime(checkedAt, tag) })}
       </span>
       <span className="label-mono text-muted-foreground" data-testid="graded-mark">
-        {tr("Mark {when}", { when: dayTime(new Date(calledAt).getTime() + afterDays * DAY) })}
+        {tr("Mark {when}", { when: dayTime(new Date(calledAt).getTime() + afterDays * DAY, tag) })}
       </span>
     </span>
   );
@@ -164,6 +166,7 @@ export function Receipt({
   standalone?: boolean;
 }) {
   const tr = useT();
+  const { tag } = useI18n();
   const num = useNum();
   // Progress toward whichever grade is still pending: +10% by day 7, then +25% by day 30.
   const next = nextGrade(c);
@@ -191,7 +194,7 @@ export function Receipt({
         </span>
       </span>
       <div className="flex flex-1 flex-col px-5 pt-3 pb-5">
-        <p className="label-mono text-muted-foreground">{dayTime(c.called_at)}</p>
+        <p className="label-mono text-muted-foreground">{dayTime(c.called_at, tag)}</p>
         <Link
           to="/repo/$owner/$name"
           params={{ owner, name }}
@@ -219,7 +222,7 @@ export function Receipt({
             </dd>
             {c.stars_now !== null && c.stars_now_at ? (
               <dd className="label-mono mt-1 text-muted-foreground">
-                {tr("Stars read {when}", { when: dayTime(c.stars_now_at) })}
+                {tr("Stars read {when}", { when: dayTime(c.stars_now_at, tag) })}
               </dd>
             ) : null}
           </div>
@@ -263,12 +266,12 @@ export function Receipt({
                 {progress.toTarget >= 1
                   ? tr(
                       "Target reached early. This is progress, not a hit: the grade is the reading on {d}, and it can still fall below the target before then.",
-                      { d: day(due) },
+                      { d: day(due, tag) },
                     )
                   : left > 1
-                    ? tr("So far, not a grade. Graded on {d}.", { d: day(due) })
+                    ? tr("So far, not a grade. Graded on {d}.", { d: day(due, tag) })
                     : left === 1
-                      ? tr("So far, not a grade. Graded tomorrow, {d}.", { d: day(due) })
+                      ? tr("So far, not a grade. Graded tomorrow, {d}.", { d: day(due, tag) })
                       : due > Date.now()
                         ? tr("So far, not a grade. Graded later today.")
                         : tr("So far, not a grade. Graded at the next reading.")}

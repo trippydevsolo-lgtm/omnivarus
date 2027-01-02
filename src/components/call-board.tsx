@@ -1,3 +1,4 @@
+import { dateTag } from "@/i18n/date";
 // The Call board on /calls: every repo past warm-up, ranked by Early Signal, 25 a page, with how
 // far each one is from the call line. Page, sector, search and view live in the URL so a page can
 // be shared or bookmarked.
@@ -14,7 +15,7 @@ import { callBoardQuery } from "@/lib/radar.queries";
 import { SECTOR_NAMES } from "@/lib/sectors";
 import { cn } from "@/lib/utils";
 
-import { useT, useNum } from "@/i18n";
+import { useT, useNum, useI18n } from "@/i18n";
 
 export type BoardSearch = {
   page: number;
@@ -23,19 +24,24 @@ export type BoardSearch = {
   view: "all" | "near" | "over";
 };
 
-const shortDay = (iso: string) =>
-  new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+const shortDay = (iso: string, tag?: string) =>
+  new Date(iso).toLocaleDateString(dateTag(tag), {
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  });
 
 /** A 0–100 track with the rule's line marked, so "how close" reads at a glance. */
 export function StatusTag({ s }: { s: BoardStatus }) {
   const tr = useT();
+  const { tag } = useI18n();
   if (s.kind === "called")
     return (
       <span
         className="tag border-signal text-signal"
-        title={tr("No repeat call until {d}", { d: shortDay(s.again) })}
+        title={tr("No repeat call until {d}", { d: shortDay(s.again, tag) })}
       >
-        {tr("Called {d}", { d: shortDay(s.at) })}
+        {tr("Called {d}", { d: shortDay(s.at, tag) })}
       </span>
     );
   if (s.kind === "over")
@@ -90,6 +96,7 @@ export function CallBoard({
 }) {
   const num = useNum();
   const tr = useT();
+  const { tag } = useI18n();
   const searchId = useId();
   const top = useRef<HTMLDivElement>(null);
   // "updating" and the fade wait for hydration: the first browser render must match the server HTML.
@@ -255,7 +262,7 @@ export function CallBoard({
                       </span>
                       {s.kind === "called" ? (
                         <span className="card-tab" data-tone="signal">
-                          {tr("Called {d}", { d: shortDay(s.at) })}
+                          {tr("Called {d}", { d: shortDay(s.at, tag) })}
                         </span>
                       ) : null}
                     </span>
@@ -324,7 +331,7 @@ export function CallBoard({
                     <div className="card-foot mt-4 px-4 py-3">
                       {s.kind === "called" ? (
                         <span className="label-mono text-muted-foreground">
-                          {tr("No repeat call until {d}", { d: shortDay(s.again) })}
+                          {tr("No repeat call until {d}", { d: shortDay(s.again, tag) })}
                         </span>
                       ) : (
                         <StatusTag s={s} />

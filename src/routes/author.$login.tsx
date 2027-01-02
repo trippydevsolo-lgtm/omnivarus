@@ -174,7 +174,7 @@ function AuthorPage() {
             label={tr("Call hit rate")}
             info="hitRate"
             pending={record.rate === null}
-            value={rateText(record.hits, record.resolved)}
+            value={rateText(record.hits, record.resolved, tr)}
             hint={
               record.rate === null
                 ? record.calls === 0

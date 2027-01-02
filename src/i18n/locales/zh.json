@@ -3118,7 +3118,7 @@
   "Open a live dossier": "打开实时档案",
   "Post-quantum scanner · free": "后量子加密扫描器 · 免费",
   "Will your stack survive": "你的技术栈能否抵御",
-  "Q-day?": "Q-Day？",
+  "Q-day?": "Q-Day 吗？",
   "Quantum computers will break RSA and elliptic-curve cryptography. Point the scanner at any public repository and see where it is exposed and what to swap in.": "量子计算机将攻破 RSA 和椭圆曲线加密。使用扫描器检测任意公开仓库，找出安全薄弱点及推荐的替换方案。",
   "Open source · AGPL-3.0": "开源 · AGPL-3.0",
   "Built in the open.": "公开构建。",
@@ -3290,7 +3290,7 @@
   "A suggested replacement for every finding, in the order worth doing them.": "每一个发现都按值得做的顺序替换",
   "Published advisories, dependencies with known vulnerabilities, missing security policy, stale code.": "已发表咨询意见、有已知弱点的依赖性、缺少安全政策、陈旧的守则。",
   "Q-Day clock: what this is about": "Q-Day 时钟:这是关于什么",
-  "Will this repo survive": "这个仓库能持续下去吗",
+  "Will this repo survive": "这个仓库能撑过",
   "Quantum computers will break RSA and elliptic-curve cryptography. Point the scanner at any public repository to see where those algorithms appear, whether it already speaks ML-KEM or ML-DSA, and what to swap in.": "量子计算机将打破RSA和椭圆曲线加密。将扫描仪指向任何公共仓库,以查看这些算法的出现地点,无论它是否已经说 ML-KEM 或 ML- DSA, 以及可以交换什么 。",
   "How the scan works and what it doesn't check": "扫描工作如何进行 哪些没有检查",
   "Repository (owner/name)": "仓库(所有者/名称)",
@@ -4859,5 +4859,7 @@
   "Spotted before it trended": "在走红之前发现",
   "Closest to a Call.": "最接近 Call。",
   "Home page: clearer tiles, a radar legend, and Call board on its own": "首页：更清晰的卡片、雷达图例，Call 榜单单独成节",
-  "On the home page, the first feature tile shows the top riser with its momentum, and the Calls tile shows how many Calls hit at day 7 and when the first 30-day grade lands. The list of tools under the tiles is now a compact index. The radar has a legend: colour is the sector, the pulsing glow marks the top 5 by momentum, and smaller dots rank lower. Next up on the Call board and Called it now have their own section, and the Early Signal heading reads Spotted before it trended. Display only: no database, score, label, threshold or Call changes.": "首页第一张功能卡片显示当前涨势最猛的仓库及其动量，Calls 卡片显示第 7 天命中了多少 Call，以及第一次 30 天评分的日期。卡片下方的工具列表改为紧凑索引。雷达新增图例：颜色代表板块，脉动光晕标出动量前 5，点越小排名越低。Next up on the Call board 和 Called it 现在有自己的版块，Early Signal 标题改为“在走红之前发现”。仅显示变化：数据库、分数、标签、阈值和 Call 均未改变。"
+  "On the home page, the first feature tile shows the top riser with its momentum, and the Calls tile shows how many Calls hit at day 7 and when the first 30-day grade lands. The list of tools under the tiles is now a compact index. The radar has a legend: colour is the sector, the pulsing glow marks the top 5 by momentum, and smaller dots rank lower. Next up on the Call board and Called it now have their own section, and the Early Signal heading reads Spotted before it trended. Display only: no database, score, label, threshold or Call changes.": "首页第一张功能卡片显示当前涨势最猛的仓库及其动量，Calls 卡片显示第 7 天命中了多少 Call，以及第一次 30 天评分的日期。卡片下方的工具列表改为紧凑索引。雷达新增图例：颜色代表板块，脉动光晕标出动量前 5，点越小排名越低。Next up on the Call board 和 Called it 现在有自己的版块，Early Signal 标题改为“在走红之前发现”。仅显示变化：数据库、分数、标签、阈值和 Call 均未改变。",
+  "Arabic dates and counts, wider info pages, compact Calls headers": "阿拉伯语日期与计数、更宽的信息页、精简的 Calls 标题区",
+  "In Arabic, Hindi and Spanish, counts like 8 of 9 are translated and keep their numbers in place, and dates on Calls, Results and the Changelog use month names in the reader's language. The Scanner title is fixed in six languages. Pricing, Support & FAQ, About, Partners and Public API sit in a centred column on desktop, the Roadmap numbers sit in one row, and the Docs side menu starts level with the content. On phones the Calls subpages have a smaller header, so their own content starts higher. Display only: no database, score, label, threshold or Call changes.": "在阿拉伯语、印地语和西班牙语中，“9 个中的 8 个”这类计数已翻译，数字位置保持不变；Calls、Results 和更新日志中的日期使用读者语言的月份名称。Scanner 标题已在六种语言中修正。桌面端的定价、支持与常见问题、关于、合作伙伴和 Public API 页面位于居中的一栏，Roadmap 数字排成一行，Docs 侧边菜单与正文齐平开始。手机上 Calls 子页面的标题区更小，内容从更靠上处开始。仅显示变化：数据库、分数、标签、阈值和 Call 均无变化。"
 }

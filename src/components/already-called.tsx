@@ -10,7 +10,7 @@ import { HIT_30D, HIT_7D, NO_REPEAT_DAYS, callOutcome, callProgress } from "@/li
 import { coolingDown } from "@/lib/called-list";
 import { cn } from "@/lib/utils";
 
-import { useT, useNum } from "@/i18n";
+import { useT, useNum, useI18n } from "@/i18n";
 
 /** Calls still inside the no-repeat window, newest first, each with its Call number. */
 export function recentCalls(calls: CallRow[], now: number) {
@@ -21,6 +21,7 @@ export function recentCalls(calls: CallRow[], now: number) {
 
 export function CalledRow({ c, n, now }: { c: CallRow; n: number; now: number }) {
   const tr = useT();
+  const { tag } = useI18n();
   const num = useNum();
   const [owner = "", name = ""] = c.full_name.split("/");
   const calledAt = new Date(c.called_at).getTime();
@@ -65,7 +66,7 @@ export function CalledRow({ c, n, now }: { c: CallRow; n: number; now: number })
           ) : null}
         </span>
         <div className="px-4 pt-3">
-          <p className="label-mono text-muted-foreground">{dayTime(c.called_at)}</p>
+          <p className="label-mono text-muted-foreground">{dayTime(c.called_at, tag)}</p>
           <Link
             to="/repo/$owner/$name"
             params={{ owner, name }}
@@ -107,7 +108,7 @@ export function CalledRow({ c, n, now }: { c: CallRow; n: number; now: number })
             <div className="flex flex-col gap-1" data-testid="called-status">
               {readAt ? (
                 <span className="label-mono text-muted-foreground">
-                  {tr("Stars read {when}", { when: dayTime(readAt) })}
+                  {tr("Stars read {when}", { when: dayTime(readAt, tag) })}
                 </span>
               ) : null}
               {latest === 7 && p30 ? (
@@ -167,7 +168,7 @@ export function CalledRow({ c, n, now }: { c: CallRow; n: number; now: number })
         <div className="card-foot px-4 py-3">
           <span className="label-mono min-w-0 text-muted-foreground">
             {coolingDown(c, now)
-              ? tr("callable again {date}", { date: day(calledAt + NO_REPEAT_DAYS * DAY) })
+              ? tr("callable again {date}", { date: day(calledAt + NO_REPEAT_DAYS * DAY, tag) })
               : null}
           </span>
           <Link

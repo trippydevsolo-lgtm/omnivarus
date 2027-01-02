@@ -1,3 +1,4 @@
+import { dateTag } from "@/i18n/date";
 // Everything the discovery sweep found on /calls, newest find first, 20 a page, with the time of
 // each repo's first reading so anyone can see when Omnivarus found it. The page lives in the URL.
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
@@ -12,10 +13,10 @@ import { earlyView } from "@/lib/early";
 import { sweepFindsQuery } from "@/lib/radar.queries";
 import { cn } from "@/lib/utils";
 
-import { useT, useNum } from "@/i18n";
+import { useT, useNum, useI18n } from "@/i18n";
 
-const when = (iso: string) =>
-  new Date(iso).toLocaleString("en-GB", {
+const when = (iso: string, tag?: string) =>
+  new Date(iso).toLocaleString(dateTag(tag), {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -23,8 +24,8 @@ const when = (iso: string) =>
     minute: "2-digit",
     timeZone: "UTC",
   });
-const dayOnly = (iso: string) =>
-  new Date(iso).toLocaleDateString("en-GB", {
+const dayOnly = (iso: string, tag?: string) =>
+  new Date(iso).toLocaleDateString(dateTag(tag), {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -50,6 +51,7 @@ export function SweepFinds({
 }) {
   const num = useNum();
   const tr = useT();
+  const { tag } = useI18n();
   const { data, isPending, isFetching } = useQuery({
     ...sweepFindsQuery(page, oldest),
     ...(initial ? { initialData: initial } : {}),
@@ -163,7 +165,7 @@ export function SweepFinds({
                     </dl>
                     <div className="card-foot px-4 py-3">
                       <span className="label-mono min-w-0 text-muted-foreground">
-                        {tr("Found")} {r.found_at ? `${when(r.found_at)} UTC` : "—"}
+                        {tr("Found")} {r.found_at ? `${when(r.found_at, tag)} UTC` : "—"}
                       </span>
                       <Link
                         to="/repo/$owner/$name"
@@ -226,7 +228,7 @@ export function SweepFinds({
                       </Link>
                       <SectorChip sector={r.sector} />
                       <p className="mt-1 font-mono text-xs text-muted-foreground tabular-nums sm:hidden">
-                        {tr("Found")} {r.found_at ? `${when(r.found_at)} UTC` : "—"}
+                        {tr("Found")} {r.found_at ? `${when(r.found_at, tag)} UTC` : "—"}
                       </p>
                     </td>
                     <td
@@ -235,7 +237,7 @@ export function SweepFinds({
                         "hidden whitespace-nowrap font-mono text-xs tabular-nums sm:table-cell",
                       )}
                     >
-                      {r.found_at ? when(r.found_at) : "—"}
+                      {r.found_at ? when(r.found_at, tag) : "—"}
                     </td>
                     <td
                       className={cn(
@@ -243,7 +245,7 @@ export function SweepFinds({
                         "hidden whitespace-nowrap font-mono text-xs text-muted-foreground tabular-nums md:table-cell",
                       )}
                     >
-                      {r.repo_created_at ? dayOnly(r.repo_created_at) : "—"}
+                      {r.repo_created_at ? dayOnly(r.repo_created_at, tag) : "—"}
                     </td>
                     <td className={cn(T.tdNum, "whitespace-nowrap")}>
                       {r.found_stars !== null ? (

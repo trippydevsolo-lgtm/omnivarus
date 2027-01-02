@@ -22,7 +22,7 @@ import {
   rateText,
 } from "@/lib/early";
 
-import { useT, useNum } from "@/i18n";
+import { useT, useNum, useI18n } from "@/i18n";
 
 export type CallsTab =
   "calls" | "board" | "called" | "results" | "finds" | "record" | "evidence" | "method";
@@ -56,6 +56,7 @@ export function CallsShell({
 }) {
   const num = useNum();
   const tr = useT();
+  const { tag } = useI18n();
   const strip = useRef<HTMLUListElement>(null);
   // On narrow screens the tab strip scrolls sideways: bring the open tab into view.
   useEffect(() => {
@@ -73,7 +74,7 @@ export function CallsShell({
     return done.length === 0
       ? null
       : {
-          text: rateText(done.filter((r) => r === "hit").length, done.length)!,
+          text: rateText(done.filter((r) => r === "hit").length, done.length, tr)!,
           n: done.length,
         };
   };
@@ -92,7 +93,7 @@ export function CallsShell({
     callOutcome(c.stars_at_call, c.stars_30d, HIT_30D, c.checked_30d_at ?? null),
   );
   const firstAt = data.since ? new Date(data.since).getTime() + WARMUP_DAYS * DAY : null;
-  const firstPossible = firstAt !== null && firstAt > Date.now() ? day(firstAt) : null;
+  const firstPossible = firstAt !== null && firstAt > Date.now() ? day(firstAt, tag) : null;
   const next = data.nearest?.[0];
   // The soonest grade still to come: a call's 7-day or 30-day reading that hasn't landed yet.
   const nextDue = calls
@@ -123,6 +124,7 @@ export function CallsShell({
         }
         label={tr("Track record")}
         title={tr("Called it")}
+        compact={tab !== "calls"}
         intro={
           tab !== "calls"
             ? undefined
@@ -131,7 +133,13 @@ export function CallsShell({
               )
         }
       />
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+      {/* Subpages carry their own docs link under their heading, so phones skip this one. */}
+      <div
+        className={cn(
+          "mt-4 flex-wrap items-center gap-x-4 gap-y-2",
+          tab === "calls" ? "flex" : "hidden sm:flex",
+        )}
+      >
         <DocsLink to="called-it">
           {tr("How calls and hit rates work / what they don't prove")}
         </DocsLink>
@@ -179,7 +187,7 @@ export function CallsShell({
             value={
               nextDue ? (
                 <>
-                  {day(nextDue)}
+                  {day(nextDue, tag)}
                   {nextDue > Date.now() ? <GradeCountdown due={nextDue} /> : null}
                 </>
               ) : null
@@ -202,7 +210,7 @@ export function CallsShell({
 
       <nav
         aria-label={tr("Called it pages")}
-        className={`sticky top-(--header-h) z-30 -mx-4 ${tab === "calls" ? "mt-10" : "mt-6"} border-y border-border bg-background/95 px-4 backdrop-blur-md sm:-mx-6 sm:px-6`}
+        className={`sticky top-(--header-h) z-30 -mx-4 ${tab === "calls" ? "mt-10" : "mt-4 sm:mt-6"} border-y border-border bg-background/95 px-4 backdrop-blur-md sm:-mx-6 sm:px-6`}
       >
         <div className="relative">
           <ul
@@ -236,7 +244,7 @@ export function CallsShell({
         </div>
       </nav>
 
-      <div className="mt-10">{children}</div>
+      <div className={tab === "calls" ? "mt-10" : "mt-6 sm:mt-10"}>{children}</div>
     </div>
   );
 }

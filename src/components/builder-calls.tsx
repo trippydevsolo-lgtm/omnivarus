@@ -6,10 +6,11 @@ import { Panel } from "@/components/kit";
 import type { BuilderCall } from "@/lib/builder-calls";
 import { cn } from "@/lib/utils";
 
-import { useT } from "@/i18n";
+import { useT, useI18n } from "@/i18n";
 
 export function BuilderCalls({ calls }: { calls: BuilderCall[] }) {
   const tr = useT();
+  const { tag } = useI18n();
   if (calls.length === 0) return null;
   return (
     <Panel
@@ -33,7 +34,7 @@ export function BuilderCalls({ calls }: { calls: BuilderCall[] }) {
                 >
                   {tr("Call #{n}", { n: c.n })}
                 </Link>
-                <span className="label-mono text-muted-foreground">{day(c.called_at)}</span>
+                <span className="label-mono text-muted-foreground">{day(c.called_at, tag)}</span>
               </div>
               <Link
                 to="/repo/$owner/$name"
@@ -65,8 +66,8 @@ export function BuilderCalls({ calls }: { calls: BuilderCall[] }) {
                 {c.nextDue !== null ? (
                   <span className="text-xs text-muted-foreground">
                     {c.latest === 7
-                      ? tr("30-day grade due {date}", { date: day(c.nextDue) })
-                      : tr("7-day grade due {date}", { date: day(c.nextDue) })}
+                      ? tr("30-day grade due {date}", { date: day(c.nextDue, tag) })
+                      : tr("7-day grade due {date}", { date: day(c.nextDue, tag) })}
                   </span>
                 ) : null}
               </div>
