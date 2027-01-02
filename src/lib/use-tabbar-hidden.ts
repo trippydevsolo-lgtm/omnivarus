@@ -4,9 +4,21 @@ import { useEffect, useState } from "react";
  * On the landing page the phone tab bar stays out of the way while the hero fills the screen, and
  * slides in once the visitor scrolls past it. Other pages always show it. The hero marks itself
  * with `data-hero`; the server renders the bar hidden on "/" so it never flashes in and out.
+ * On every page it also slides away while the header is tucked (scrolling down) and comes back
+ * with it on scroll up; the header marks that with `data-nav-tucked` on <html>.
  */
 export function useTabBarHidden(pathname: string) {
-  const [hidden, setHidden] = useState(pathname === "/");
+  const [overHero, setHidden] = useState(pathname === "/");
+  const [tucked, setTucked] = useState(false);
+  useEffect(() => {
+    const root = document.documentElement;
+    const read = () => setTucked(root.hasAttribute("data-nav-tucked"));
+    read();
+    const mo = new MutationObserver(read);
+    mo.observe(root, { attributes: true, attributeFilter: ["data-nav-tucked"] });
+    return () => mo.disconnect();
+  }, []);
+  const hidden = overHero || tucked;
   useEffect(() => {
     const root = document.documentElement;
     if (pathname !== "/") {
