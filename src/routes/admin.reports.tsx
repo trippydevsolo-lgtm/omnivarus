@@ -156,7 +156,7 @@ function Review() {
         ) : shown.length === 0 ? (
           <StateBox>{filter === "open" ? "No open reports." : "No reports yet."}</StateBox>
         ) : (
-          <ul className="panel divide-y divide-border">
+          <ul className="card divide-y divide-border">
             {shown.map((r) => {
               const [owner = "", name = ""] = r.full_name.split("/");
               const why = readReason(r.reason);
@@ -261,7 +261,7 @@ function Review() {
         ) : (log.data ?? []).length === 0 ? (
           <StateBox>No guard decisions logged yet.</StateBox>
         ) : (
-          <ul className="panel divide-y divide-border">
+          <ul className="card divide-y divide-border">
             {(log.data ?? []).map((l) => (
               <li key={l.id} className="bg-background p-3">
                 <p className="flex flex-wrap items-center gap-x-3 gap-y-1">

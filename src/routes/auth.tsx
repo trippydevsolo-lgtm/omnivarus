@@ -95,7 +95,8 @@ function AuthPage() {
           parts={[]}
         />
       </p>
-      <div className="mt-8 grid gap-3">
+      <div className="card mt-8 grid gap-3 p-5">
+        <span className="card-tab -ms-5 -mt-5 w-fit">{tr("Google or GitHub")}</span>
         {/* Google's neutral theme: its branding fixes these colours. */}
         <Button
           type="button"
@@ -141,8 +142,8 @@ function AuthPage() {
         </Button>
       </div>
       {error ? (
-        <p role="alert" className="mt-4 text-sm text-warn">
-          {error}
+        <p role="alert" className="mt-4 border border-foreground/40 p-3 text-sm text-foreground">
+          {tr(error)}
         </p>
       ) : null}
       <p className="mt-8 text-sm text-muted-foreground">

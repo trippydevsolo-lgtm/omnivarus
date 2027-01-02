@@ -120,9 +120,9 @@ function Analytics() {
             "What Omnivarus measures on a public GitHub repository, how growth is worked out, and what the numbers can and cannot tell you.",
           )}
         />
-        <div className="mt-10 space-y-10">
+        <div className="mt-10 space-y-4">
           {SECTIONS.map((s) => (
-            <section key={s.heading}>
+            <section key={s.heading} className="card p-5 sm:p-6">
               <h2 className="display-sm">{s.heading}</h2>
               <div className="mt-3 space-y-3 text-sm leading-relaxed text-muted-foreground">
                 {s.body.map((p, i) => (

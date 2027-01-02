@@ -110,7 +110,8 @@ function Contact() {
         </p>
 
         {result?.ok ? (
-          <div role="status" className="mt-8 border border-signal p-5">
+          <div role="status" className="card mt-8 p-5">
+            <span className="card-tab -ms-5 -mt-5 mb-4 flex w-fit">{tr("Sent")}</span>
             <p className="display-sm">{tr("Message sent")}</p>
             <p className="mt-2 text-sm text-muted-foreground">
               {tr("Thanks. We'll reply to the email address you gave.")}
@@ -121,13 +122,16 @@ function Contact() {
           </div>
         ) : (
           <form
-            className="mt-8 space-y-5"
+            className="card mt-8 space-y-5 p-5 sm:p-6"
             onSubmit={(e) => {
               e.preventDefault();
               setResult(null);
               submit.mutate();
             }}
           >
+            <span className="card-tab -ms-5 -mt-5 flex w-fit sm:-ms-6 sm:-mt-6">
+              {tr("Message")}
+            </span>
             <div>
               <label htmlFor="c-name" className="label-mono block text-foreground/85">
                 {tr("Your name (optional)")}
@@ -187,12 +191,12 @@ function Contact() {
                 onChange={(e) => setMessage(e.target.value)}
                 className={FIELD}
               />
-              <p className="label-mono mt-1 text-right text-muted-foreground">
+              <p className="label-mono mt-1 text-end text-muted-foreground">
                 {message.length}/{MAX_MESSAGE}
               </p>
             </div>
             {/* Hidden from people and screen readers; bots fill it in. */}
-            <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+            <div aria-hidden="true" className="absolute -start-[9999px] h-px w-px overflow-hidden">
               <label htmlFor="c-website">Website</label>
               <input
                 id="c-website"
@@ -205,7 +209,7 @@ function Contact() {
 
             <div aria-live="polite" className="text-sm">
               {result && !result.ok ? (
-                <p className="border border-destructive p-3 text-destructive">
+                <p className="border border-foreground/40 p-3 text-foreground">
                   {result.reason === "rate-limited"
                     ? tr(
                         "You've sent a few messages already. Please wait ten minutes and try again.",
