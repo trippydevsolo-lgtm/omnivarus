@@ -2,7 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import { Count } from "@/components/count";
 import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, GitFork, Github, Star } from "lucide-react";
+import { ArrowUpRight, GitFork, Star } from "lucide-react";
+import { GitHubMark } from "@/components/github-mark";
 
 import { stagger } from "@/lib/landing-fx";
 import { getOpenSource } from "@/lib/open-source.functions";
@@ -35,7 +36,7 @@ export function OpenSource() {
         >
           <div className="p-6 pb-5 sm:p-8 sm:pb-6">
             <div className="flex items-center gap-3">
-              <Github className="size-7 text-signal" aria-hidden="true" />
+              <GitHubMark className="size-7 text-signal" />
               <p className="min-w-0 truncate font-mono text-sm">
                 {REPO_OWNER}/<span className="font-bold text-foreground">{REPO_NAME}</span>
               </p>
