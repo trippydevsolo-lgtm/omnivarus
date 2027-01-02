@@ -102,7 +102,8 @@ export const Route = createFileRoute("/")({
 });
 
 const WRAP = "mx-auto max-w-[100rem] px-4 sm:px-6";
-const H2 = "display-xl mt-2 uppercase";
+// Phones get a step smaller than display-xl so most section titles fit in 3 to 4 lines, not 5 to 8.
+const H2 = "display-xl mt-2 uppercase max-sm:text-[1.75rem]";
 const H2_SPLIT = "display-lg mt-2 uppercase";
 // No rules or bands between chapters (1 Jan 2027 V3 pass): space alone separates them.
 // Phones keep tight gaps; wide screens get more air between chapters.
@@ -1034,8 +1035,8 @@ function Index() {
       <section data-reveal="rise" className="relative overflow-hidden">
         <RadarBackdrop placement="end" />
         <div className={`relative ${WRAP}`}>
-          <div className="card card-feature fx-cta-open mb-14 items-center justify-center p-8 text-center sm:mb-24 sm:p-14">
-            <h2 className="display-xl max-w-5xl text-balance uppercase">
+          <div className="card card-feature fx-cta-open mb-14 items-center justify-center p-6 text-center sm:mb-24 sm:p-14">
+            <h2 className="display-xl max-w-5xl text-balance uppercase max-sm:text-[1.75rem]">
               {tr("Catch it while it's a blip.")}{" "}
               <span className="text-muted-foreground">
                 {tr("Measured signals, honest history, no hype.")}

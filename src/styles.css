@@ -75,8 +75,8 @@
   --color-ice: var(--ice);
   --color-warn: var(--warn);
   --color-surface: var(--surface);
-  --font-display: "Unbounded", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Unbounded", "Unbounded Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Space Grotesk", "Space Grotesk Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -754,16 +754,17 @@ main section[data-chapter] {
     transform: scale(2.4);
   }
 }
+/* Moved with transform, not left, so the pass repaints without counting as a layout shift. */
 @keyframes fx-sweep {
   0% {
-    left: 0%;
+    transform: translateX(0);
     opacity: 1;
   }
   85% {
     opacity: 1;
   }
   100% {
-    left: 100%;
+    transform: translateX(100%);
     opacity: 0;
   }
 }
@@ -791,15 +792,24 @@ main section[data-chapter] {
   opacity: 0;
   pointer-events: none;
 }
+/* A full-width layer that slides across; the 2px line is its leading edge. */
 .fx-scanline {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.fx-scanline::before {
+  content: "";
   position: absolute;
   inset-block: 0;
   left: 0;
   width: 2px;
   background: var(--signal);
   box-shadow: 0 0 28px 6px color-mix(in oklab, var(--signal) 45%, transparent);
-  opacity: 0;
-  pointer-events: none;
 }
 .fx-edge {
   fill: none;
@@ -1165,6 +1175,30 @@ main section[data-chapter] {
   font-weight: 400 700;
   font-display: swap;
   src: url("./assets/fonts/space-grotesk.woff2") format("woff2");
+}
+/* Fallbacks sized to the real fonts, so text wraps the same before and after they load
+   (otherwise the hero headline gains a line and pushes the page down on a first visit).
+   Measured on the landing headings: Unbounded 900 is 1.25x as wide as Arial Bold, Space Grotesk 1.09x Arial.
+   Latin only, so Arabic, Hindi and CJK text keeps the system font at its own size. */
+@font-face {
+  font-family: "Unbounded Fallback";
+  font-weight: 500 900;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold");
+  size-adjust: 125%;
+  ascent-override: 79.6%;
+  descent-override: 19.6%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Space Grotesk Fallback";
+  font-weight: 400 700;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo");
+  size-adjust: 109%;
+  ascent-override: 90.3%;
+  descent-override: 26.8%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
   font-family: "JetBrains Mono";

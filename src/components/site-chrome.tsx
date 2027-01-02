@@ -257,8 +257,12 @@ function useTuckOnScroll(ref: RefObject<HTMLElement | null>) {
     if (!el) return;
     let last = window.scrollY;
     let frame = 0;
+    const root = document.documentElement;
     const tuck = (on: boolean) => {
       if ((el.dataset["tucked"] === "true") !== on) el.dataset["tucked"] = on ? "true" : "false";
+      // The phone tab bar reads this and slides away with the header (see useTabBarHidden).
+      if (on) root.setAttribute("data-nav-tucked", "");
+      else root.removeAttribute("data-nav-tucked");
     };
     const onScroll = () => {
       if (frame) return;
@@ -281,6 +285,7 @@ function useTuckOnScroll(ref: RefObject<HTMLElement | null>) {
       el.removeEventListener("focusin", show);
       cancelAnimationFrame(frame);
       delete el.dataset["tucked"];
+      root.removeAttribute("data-nav-tucked");
     };
   }, [ref]);
 }
