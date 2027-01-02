@@ -232,36 +232,44 @@ const SIGNAL_SORTS: Record<string, "boost" | "prod" | "docs"> = {
  * The top watch and vote totals across all shown repos, so the Screener can switch off a vote sort
  * nobody has voted on yet. Totals only; who voted never leaves the database. Cached like a page.
  */
+export const VOTE_ACTIVITY_SNAPSHOT_KEY = "vote-activity:v1";
+
+/** Reads the four top totals live. Saved in `page_snapshots` for 10 minutes by getVoteActivity. */
+export async function loadVoteActivity(): Promise<NonNullable<VoteActivity>> {
+  const db = publicDb();
+  const args = {
+    p_like: "",
+    p_sector: "",
+    p_lang: "",
+    p_flagged: false,
+    p_adult: false,
+    p_asc: false,
+    p_limit: 1,
+    p_offset: 0,
+  };
+  const [watched, boost, prod, docs] = await Promise.all([
+    db.rpc("screener_most_watched", args),
+    db.rpc("screener_signal_sort", { ...args, p_kind: "boost" }),
+    db.rpc("screener_signal_sort", { ...args, p_kind: "prod" }),
+    db.rpc("screener_signal_sort", { ...args, p_kind: "docs" }),
+  ]);
+  const err = watched.error ?? boost.error ?? prod.error ?? docs.error;
+  if (err) throw new NotCached(err.message);
+  return {
+    watched: Number(watched.data?.[0]?.watchers ?? 0),
+    sig_boost: Number(boost.data?.[0]?.votes ?? 0),
+    sig_prod: Number(prod.data?.[0]?.votes ?? 0),
+    sig_docs: Number(docs.data?.[0]?.votes ?? 0),
+  };
+}
+
 export const getVoteActivity = createServerFn({ method: "GET" }).handler(
   async (): Promise<VoteActivity> => {
     try {
-      return await pageCache.get("vote-activity", async () => {
-        const db = publicDb();
-        const args = {
-          p_like: "",
-          p_sector: "",
-          p_lang: "",
-          p_flagged: false,
-          p_adult: false,
-          p_asc: false,
-          p_limit: 1,
-          p_offset: 0,
-        };
-        const [watched, boost, prod, docs] = await Promise.all([
-          db.rpc("screener_most_watched", args),
-          db.rpc("screener_signal_sort", { ...args, p_kind: "boost" }),
-          db.rpc("screener_signal_sort", { ...args, p_kind: "prod" }),
-          db.rpc("screener_signal_sort", { ...args, p_kind: "docs" }),
-        ]);
-        const err = watched.error ?? boost.error ?? prod.error ?? docs.error;
-        if (err) throw new NotCached(err.message);
-        return {
-          watched: Number(watched.data?.[0]?.watchers ?? 0),
-          sig_boost: Number(boost.data?.[0]?.votes ?? 0),
-          sig_prod: Number(prod.data?.[0]?.votes ?? 0),
-          sig_docs: Number(docs.data?.[0]?.votes ?? 0),
-        };
-      });
+      // Shared by every server instance through page_snapshots, then kept in memory 2 minutes.
+      return await pageCache.get("vote-activity", () =>
+        snapshotGet(VOTE_ACTIVITY_SNAPSHOT_KEY, SNAPSHOT_MAX_AGE_MS, loadVoteActivity),
+      );
     } catch {
       return null;
     }
@@ -282,12 +290,34 @@ const listInput = z.object({
   adult: z.boolean().default(false),
 });
 
+/**
+ * First pages of the Screener with no search, sector, language or extra filter: the views most
+ * visitors open. They are saved in `page_snapshots` (shared by every server instance, 10 minutes)
+ * because in-memory caches rarely hit on this host. Other views are built live as before.
+ */
+export function screenerSnapshotKey(data: z.infer<typeof listInput>): string | null {
+  if (data.q || data.sector || data.lang || data.flagged || data.adult || data.page !== 1)
+    return null;
+  if (
+    !(SORTS as readonly string[]).includes(data.sort) &&
+    !(data.sort in SIGNAL_SORTS) &&
+    data.sort !== WATCHED_SORT
+  )
+    return null;
+  return `screener:v1:${data.sort}:${data.asc ? "asc" : "desc"}:${data.size}`;
+}
+export const SCREENER_DEFAULT_INPUT = listInput.parse({});
+
 export const listRepos = createServerFn({ method: "GET" })
   .inputValidator((d) => listInput.parse(d))
   .handler(async ({ data }) => {
     // Same filters, same page: one read per server instance every 2 minutes. Failures aren't kept.
     try {
-      return await pageCache.get(`list:${JSON.stringify(data)}`, () => loadList(data));
+      return await pageCache.get(`list:${JSON.stringify(data)}`, () =>
+        screenerSnapshotKey(data)
+          ? snapshotGet(screenerSnapshotKey(data)!, SNAPSHOT_MAX_AGE_MS, () => loadList(data))
+          : loadList(data),
+      );
     } catch (e) {
       if (!(e instanceof NotCached)) console.error(e);
       const size = Math.min(50, Math.max(1, data.size));
@@ -296,7 +326,7 @@ export const listRepos = createServerFn({ method: "GET" })
     }
   });
 
-async function loadList(data: z.infer<typeof listInput>) {
+export async function loadList(data: z.infer<typeof listInput>) {
   {
     const size = Math.min(50, Math.max(1, data.size));
     const page = Math.min(400, Math.max(1, data.page));
@@ -666,7 +696,18 @@ function readBuilderRows(): Promise<BuilderRow[]> {
 
 export const getSector = createServerFn({ method: "GET" })
   .inputValidator((d) => z.object({ name: z.string().max(40) }).parse(d))
-  .handler(async ({ data }) => {
+  .handler(async ({ data }) =>
+    // Known sectors only are saved (10 minutes, shared by every instance); anything else reads live.
+    SECTOR_NAMES.includes(data.name)
+      ? snapshotGet(sectorSnapshotKey(data.name), SNAPSHOT_MAX_AGE_MS, () => loadSector(data.name))
+      : loadSector(data.name),
+  );
+
+export const sectorSnapshotKey = (name: string) => `sector:v1:${name}`;
+
+export async function loadSector(name: string) {
+  const data = { name };
+  {
     const db = publicDb();
     const [breakdown, top, moms] = await Promise.all([
       db.rpc("sector_breakdown", { sector_name: data.name }),
@@ -721,7 +762,8 @@ export const getSector = createServerFn({ method: "GET" })
       builders,
       top: await withSparks(top.data ?? []),
     };
-  });
+  }
+}
 
 export const getAuthor = createServerFn({ method: "GET" })
   .inputValidator((d) => z.object({ login: z.string().max(100) }).parse(d))
