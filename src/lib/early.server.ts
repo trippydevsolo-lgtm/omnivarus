@@ -39,7 +39,14 @@ import { watchGithubRateLimit } from "./rate-limit.server";
 import { reportError } from "./sentry";
 import { ADULT_FILTER } from "./adult";
 import { guessSector } from "./sectors";
-import { guardFlags, lureFlag, mergeHourlyFlags, readmeDownload, type GuardFlag } from "./guard";
+import {
+  batchFlags,
+  guardFlags,
+  lureFlag,
+  mergeHourlyFlags,
+  readmeDownload,
+  type GuardFlag,
+} from "./guard";
 import {
   LURE_PRECHECK_AGAIN_MS,
   LURE_PRECHECK_CALL_MS,
@@ -1107,6 +1114,8 @@ export async function guardSweep(budgetMs = GUARD_BUDGET_MS): Promise<number | n
     console.error("[job] lure precheck failed", error);
   }
   const checkedAt = await loadGuardChecked(db);
+  // Same-day star batches are worked out across the whole catalogue before the per-repo pass.
+  const batches = batchFlags(repos, Date.now());
   const ordered = staleFirst(repos, checkedAt);
   const done = await budgeted(
     ordered,
@@ -1123,12 +1132,13 @@ export async function guardSweep(budgetMs = GUARD_BUDGET_MS): Promise<number | n
         { description: r.description, topics: r.topics ?? [] },
         spike,
         lure,
+        batches.has(r.id) ? batches.get(r.id) : undefined,
       );
       let changed = 0;
       if (flagKey(stored) !== flagKey(next)) {
         await saveFlags(r.id, stored, next, {
           fullName: r.full_name,
-          source: "Hourly check (wording and fresh-account lure)",
+          source: "Hourly check (wording, fresh-account lure and same-day star batch)",
         });
         changed = 1;
       }

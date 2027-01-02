@@ -45,6 +45,7 @@ import { cn } from "@/lib/utils";
 import { effectiveAsc, isVoteSort, voteSortReady } from "@/lib/sort-availability";
 
 import { msg, useT, useTimeAgo, useNum } from "@/i18n";
+import { Rich } from "@/i18n/rich";
 /** Rows per layout in the server HTML; the rest appear once the page is running. */
 const SSR_ROWS = 10;
 
@@ -523,6 +524,7 @@ function Screener() {
                     />
                     {tr("Hide flagged repos")}
                   </label>
+                  <GuardMissNote />
                   <label className="label-mono inline-flex min-h-11 cursor-pointer items-center gap-2 text-foreground/85">
                     <input
                       type="checkbox"
@@ -634,6 +636,7 @@ function Screener() {
             void navigate({ search: (prev) => ({ ...prev, adult: false, page: 1 }), replace: true })
           }
         />
+        <GuardMissNote />
       </div>
       <ScreenerViews
         filters={{
@@ -1041,5 +1044,25 @@ function OpenRepoRow({ q, rows }: { q: string; rows: readonly { full_name: strin
         {tr("Open and add")}
       </Link>
     </div>
+  );
+}
+
+/** Under "Hide flagged repos": the toggle hides what the guard flagged, not every risky repo. */
+function GuardMissNote() {
+  return (
+    <p className="basis-full text-xs text-muted-foreground">
+      <Rich
+        text={msg(
+          "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.",
+        )}
+        parts={[
+          <Link
+            to="/contact"
+            search={{ topic: "correction" }}
+            className="underline underline-offset-2 hover:text-foreground"
+          />,
+        ]}
+      />
+    </p>
   );
 }

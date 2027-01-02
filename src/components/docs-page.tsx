@@ -345,6 +345,12 @@ const SECTIONS: {
         "The fresh-account lure check also counts a repo's average since it was made: 50 or more stars a day on average counts the same as 50 in one day. Lure networks buy their stars in one burst, so a repo read a few days later shows a small day gain but a star total its age can't explain. Its account age and commit count usually come from the dossier, so each hour the guard also reads them directly for up to 4 fresh repos that already look like this from their stored readings (repo under 30 days old, homepage on the owner's own github.io, a spike or that pace). Each repo is read at most once a week, with two GitHub requests cut off after 1.5 seconds.",
       ),
       msg(
+        'Game cheats and fake PC ports: the wording check also matches cheat, trainer, mod-menu and hack offers for popular games (Roblox, Valorant, PUBG, Palworld, Warframe, 8 Ball Pool and others), aimbots, wallhacks and no-recoil tools, offers of a PC version of GTA 6, which has none, and "patched" copies of paid apps offered for download. Text about detecting or fighting cheats is left alone.',
+      ),
+      msg(
+        "The same-day star batch check looks for lure networks that star a whole batch of repos at once. When repos made on the same UTC day by at least 5 different owners all sit within 1% (or 3 stars) of each other, and one of them is already hidden by another check, the others with 15 commits or fewer are flagged too. A repo with more commits is never flagged this way, because real projects can land on the same star count, and a repo whose commits haven't been read yet waits until they are. Only repos under 30 days old are compared, and the check is worked out again every hour.",
+      ),
+      msg(
         "The redirect-page check looks for fake download pages. When a near-empty repo has an index.html at the top level and no folders, Omnivarus reads the text of at most three of its top-level pages and scripts (up to 100 KB each) without running them. It fires when that code sends visitors to a site outside GitHub and also reads their operating system or talks about a download. On an account or repo under 30 days old this flags and hides the repo; on older ones the repo stays listed and is marked Needs review. A plain page that only says a project has moved does not match.",
       ),
       msg(
