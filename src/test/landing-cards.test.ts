@@ -66,8 +66,11 @@ describe("landing review as a first-time visitor (2 Jan 2027)", () => {
   });
 
   it("shows the fixed Early Signal weights without counting up", () => {
+    const looks = read("components/landing-looks.tsx");
     expect(home).not.toContain("CountUp");
-    expect(home).toContain("{p.weight}");
+    expect(looks).not.toContain("CountUp");
+    expect(home).toContain("<WeightBar copy={EARLY_COPY} />");
+    expect(looks).toContain("{p.weight}");
   });
 
   it("folds the formulas behind one button above Honest answers", () => {
@@ -87,10 +90,33 @@ describe("landing review as a first-time visitor (2 Jan 2027)", () => {
     expect(read("components/open-source.tsx")).toContain(">= SHOW_FROM");
   });
 
-  it("gives phones a sector swipe row and short contribute rows", () => {
+  it("keeps the sector swipe row as the loading fallback", () => {
     expect(read("components/sector-heat.tsx")).toContain("max-sm:snap-x");
-    expect(read("components/open-source.tsx")).toContain(
-      "max-sm:grid-cols-[2.25rem_minmax(0,1fr)]",
-    );
+  });
+});
+
+describe("lower landing sections each have their own look (2 Jan 2027)", () => {
+  const home = read("routes/index.tsx");
+  const looks = read("components/landing-looks.tsx");
+  it("draws the Early Signal as one bar sized by weight", () => {
+    expect(looks).toContain("`${p.weight}fr`");
+  });
+  it("ranks sectors as bar rows with the scale written out", () => {
+    expect(home).toContain("<SectorLeague");
+    expect(looks).toContain('tr("Bars are relative to the top sector ({value} of 100).", {');
+  });
+  it("shows the Q-Day checks as steps, not a second 01 to 04", () => {
+    expect(home).toContain("<ScanPipeline steps={SCAN_CHECKS} />");
+    expect(home).not.toContain("{SCAN_CHECKS.map(");
+  });
+  it("lists the ways to help as a git log and translates their titles", () => {
+    const os = read("components/open-source.tsx");
+    expect(os).toContain("<HelpLog />");
+    expect(os).not.toContain("padStart");
+    expect(looks).toContain("{tr(w.title)}");
+  });
+  it("steps heading sizes down on Sectors, Dossier and Method", () => {
+    expect(home.match(/className=\{H2_SPLIT\}/g)?.length).toBe(2);
+    expect(home).toContain("${H2_SMALL} text-center");
   });
 });

@@ -4876,5 +4876,14 @@
   "Sectors, swipe for more": "القطاعات، اسحب لرؤية المزيد",
   "Show the formulas": "عرض المعادلات",
   "A shorter, clearer home page": "صفحة رئيسية أقصر وأوضح",
-  "The home page is shorter: the space between sections is trimmed, the second live dossier in the Dossier section is gone (the one at the top stays), and the formulas fold behind one Show the formulas button above Honest answers. Radar dots are now coloured by sector group, and each filter chip shows its colour, so the chips are the key. The Early Signal weights show their final numbers at once instead of counting up. In Built in the open, stars and forks appear once they reach 10. On phones, the six ways to contribute are short rows and the sectors are one swipe row. Display only: no database, score, label or Call changes.": "أصبحت الصفحة الرئيسية أقصر: قُلّصت المسافة بين الأقسام، وأُزيل الملف المباشر الثاني من قسم الملف (ويبقى الملف الذي في الأعلى)، وطُويت المعادلات خلف زر «عرض المعادلات» فوق «إجابات صريحة». صارت نقاط الرادار ملوّنة حسب مجموعة القطاعات، ويعرض كل زر تصفية لونه، فتصبح الأزرار هي مفتاح الألوان. تعرض أوزان Early Signal قيمها النهائية فورًا بدل العدّ التصاعدي. في قسم «مبني في العلن» تظهر النجوم والتفرعات عندما تبلغ 10. على الهاتف، صارت طرق المساهمة الست صفوفًا قصيرة والقطاعات صفًا واحدًا يُسحب. عرض فقط: لا تغييرات في قاعدة البيانات أو الدرجات أو التصنيفات أو الـCalls."
+  "The home page is shorter: the space between sections is trimmed, the second live dossier in the Dossier section is gone (the one at the top stays), and the formulas fold behind one Show the formulas button above Honest answers. Radar dots are now coloured by sector group, and each filter chip shows its colour, so the chips are the key. The Early Signal weights show their final numbers at once instead of counting up. In Built in the open, stars and forks appear once they reach 10. On phones, the six ways to contribute are short rows and the sectors are one swipe row. Display only: no database, score, label or Call changes.": "أصبحت الصفحة الرئيسية أقصر: قُلّصت المسافة بين الأقسام، وأُزيل الملف المباشر الثاني من قسم الملف (ويبقى الملف الذي في الأعلى)، وطُويت المعادلات خلف زر «عرض المعادلات» فوق «إجابات صريحة». صارت نقاط الرادار ملوّنة حسب مجموعة القطاعات، ويعرض كل زر تصفية لونه، فتصبح الأزرار هي مفتاح الألوان. تعرض أوزان Early Signal قيمها النهائية فورًا بدل العدّ التصاعدي. في قسم «مبني في العلن» تظهر النجوم والتفرعات عندما تبلغ 10. على الهاتف، صارت طرق المساهمة الست صفوفًا قصيرة والقطاعات صفًا واحدًا يُسحب. عرض فقط: لا تغييرات في قاعدة البيانات أو الدرجات أو التصنيفات أو الـCalls.",
+  "Sectors ranked by median momentum": "القطاعات مرتبة حسب الزخم الوسيط",
+  "Bars are relative to the top sector ({value} of 100).": "الأشرطة نسبية إلى القطاع الأول ({value} من 100).",
+  "Step {n}": "الخطوة {n}",
+  "Report a bug": "أبلغ عن خطأ",
+  "Star acceleration": "تسارع النجوم",
+  "Fork jumps": "قفزات التفرعات",
+  "New contributors": "مساهمون جدد",
+  "Commit heartbeat": "نبض الالتزامات",
+  "Notable builders": "مطورون بارزون"
 }

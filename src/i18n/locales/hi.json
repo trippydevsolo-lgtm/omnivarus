@@ -4876,5 +4876,14 @@
   "Sectors, swipe for more": "सेक्टर, और देखने के लिए स्वाइप करें",
   "Show the formulas": "फ़ॉर्मूले दिखाएँ",
   "A shorter, clearer home page": "छोटा और साफ़ होम पेज",
-  "The home page is shorter: the space between sections is trimmed, the second live dossier in the Dossier section is gone (the one at the top stays), and the formulas fold behind one Show the formulas button above Honest answers. Radar dots are now coloured by sector group, and each filter chip shows its colour, so the chips are the key. The Early Signal weights show their final numbers at once instead of counting up. In Built in the open, stars and forks appear once they reach 10. On phones, the six ways to contribute are short rows and the sectors are one swipe row. Display only: no database, score, label or Call changes.": "होम पेज अब छोटा है: सेक्शनों के बीच की जगह घटाई गई, Dossier सेक्शन का दूसरा लाइव डोज़ियर हटाया गया (ऊपर वाला बना रहता है), और फ़ॉर्मूले ईमानदार जवाब के ऊपर एक फ़ॉर्मूले दिखाएँ बटन के पीछे मुड़े रहते हैं। रडार के बिंदु अब सेक्टर समूह के हिसाब से रंगे हैं, और हर फ़िल्टर चिप अपना रंग दिखाता है, इसलिए चिप्स ही कुंजी हैं। Early Signal के भार गिनती करने के बजाय तुरंत अपने अंतिम अंक दिखाते हैं। खुले तौर पर निर्मित में, स्टार और फ़ोर्क 10 तक पहुँचने पर दिखते हैं। फ़ोन पर योगदान के छह तरीके छोटी पंक्तियाँ हैं और सेक्टर एक स्वाइप पंक्ति। केवल दिखावट: डेटाबेस, स्कोर, लेबल या Call में कोई बदलाव नहीं।"
+  "The home page is shorter: the space between sections is trimmed, the second live dossier in the Dossier section is gone (the one at the top stays), and the formulas fold behind one Show the formulas button above Honest answers. Radar dots are now coloured by sector group, and each filter chip shows its colour, so the chips are the key. The Early Signal weights show their final numbers at once instead of counting up. In Built in the open, stars and forks appear once they reach 10. On phones, the six ways to contribute are short rows and the sectors are one swipe row. Display only: no database, score, label or Call changes.": "होम पेज अब छोटा है: सेक्शनों के बीच की जगह घटाई गई, Dossier सेक्शन का दूसरा लाइव डोज़ियर हटाया गया (ऊपर वाला बना रहता है), और फ़ॉर्मूले ईमानदार जवाब के ऊपर एक फ़ॉर्मूले दिखाएँ बटन के पीछे मुड़े रहते हैं। रडार के बिंदु अब सेक्टर समूह के हिसाब से रंगे हैं, और हर फ़िल्टर चिप अपना रंग दिखाता है, इसलिए चिप्स ही कुंजी हैं। Early Signal के भार गिनती करने के बजाय तुरंत अपने अंतिम अंक दिखाते हैं। खुले तौर पर निर्मित में, स्टार और फ़ोर्क 10 तक पहुँचने पर दिखते हैं। फ़ोन पर योगदान के छह तरीके छोटी पंक्तियाँ हैं और सेक्टर एक स्वाइप पंक्ति। केवल दिखावट: डेटाबेस, स्कोर, लेबल या Call में कोई बदलाव नहीं।",
+  "Sectors ranked by median momentum": "माध्य मोमेंटम के अनुसार क्रमित सेक्टर",
+  "Bars are relative to the top sector ({value} of 100).": "बार शीर्ष सेक्टर के सापेक्ष हैं (100 में से {value})।",
+  "Step {n}": "चरण {n}",
+  "Report a bug": "बग रिपोर्ट करें",
+  "Star acceleration": "स्टार त्वरण",
+  "Fork jumps": "फ़ोर्क उछाल",
+  "New contributors": "नए योगदानकर्ता",
+  "Commit heartbeat": "कमिट धड़कन",
+  "Notable builders": "उल्लेखनीय बिल्डर"
 }

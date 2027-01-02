@@ -4876,5 +4876,14 @@
   "Sectors, swipe for more": "领域,滑动查看更多",
   "Show the formulas": "显示公式",
   "A shorter, clearer home page": "更短、更清晰的首页",
-  "The home page is shorter: the space between sections is trimmed, the second live dossier in the Dossier section is gone (the one at the top stays), and the formulas fold behind one Show the formulas button above Honest answers. Radar dots are now coloured by sector group, and each filter chip shows its colour, so the chips are the key. The Early Signal weights show their final numbers at once instead of counting up. In Built in the open, stars and forks appear once they reach 10. On phones, the six ways to contribute are short rows and the sectors are one swipe row. Display only: no database, score, label or Call changes.": "首页变短了:缩小了各部分之间的空白,去掉了 Dossier 部分中的第二个实时档案(顶部那个保留),公式折叠在“坦诚解答”上方的“显示公式”按钮后面。雷达上的点现在按领域分组着色,每个筛选标签都显示对应颜色,标签本身就是图例。Early Signal 的权重直接显示最终数值,不再从零计数。在“公开构建”中,星标和 Fork 达到 10 后才显示。在手机上,六种参与方式变为简短的行,领域变为一行可横向滑动的卡片。仅为显示调整:数据库、分数、标签和 Call 均无变化。"
+  "The home page is shorter: the space between sections is trimmed, the second live dossier in the Dossier section is gone (the one at the top stays), and the formulas fold behind one Show the formulas button above Honest answers. Radar dots are now coloured by sector group, and each filter chip shows its colour, so the chips are the key. The Early Signal weights show their final numbers at once instead of counting up. In Built in the open, stars and forks appear once they reach 10. On phones, the six ways to contribute are short rows and the sectors are one swipe row. Display only: no database, score, label or Call changes.": "首页变短了:缩小了各部分之间的空白,去掉了 Dossier 部分中的第二个实时档案(顶部那个保留),公式折叠在“坦诚解答”上方的“显示公式”按钮后面。雷达上的点现在按领域分组着色,每个筛选标签都显示对应颜色,标签本身就是图例。Early Signal 的权重直接显示最终数值,不再从零计数。在“公开构建”中,星标和 Fork 达到 10 后才显示。在手机上,六种参与方式变为简短的行,领域变为一行可横向滑动的卡片。仅为显示调整:数据库、分数、标签和 Call 均无变化。",
+  "Sectors ranked by median momentum": "按动量中位数排名的领域",
+  "Bars are relative to the top sector ({value} of 100).": "条形以排名第一的领域为基准（{value}/100）。",
+  "Step {n}": "第 {n} 步",
+  "Report a bug": "报告错误",
+  "Star acceleration": "星标加速",
+  "Fork jumps": "Fork 跃升",
+  "New contributors": "新贡献者",
+  "Commit heartbeat": "提交心跳",
+  "Notable builders": "知名开发者"
 }
