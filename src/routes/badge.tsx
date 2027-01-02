@@ -2,7 +2,7 @@ import { queryOptions, useQuery } from "@tanstack/react-query";
 import { previewText } from "@/lib/feeds";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { z } from "zod";
+import { searchRules, str } from "@/lib/search-params";
 
 import { EmbedPanel } from "@/components/embed-panel";
 import { Breadcrumbs, DocsLink, PageHeader, Panel, StateBox } from "@/components/kit";
@@ -25,7 +25,7 @@ const repoQuery = (repo: string) =>
     staleTime: 5 * 60 * 1000,
   });
 
-const searchSchema = z.object({ repo: z.string().max(300).optional().catch(undefined) });
+const searchSchema = searchRules({ repo: str({ max: 300 }) });
 
 export const Route = createFileRoute("/badge")({
   validateSearch: searchSchema,

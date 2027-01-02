@@ -1,6 +1,6 @@
 // Changelog search, topics, sort and paging. Pure, so it is tested. Topics come from words in each
 // entry, so a new entry needs no extra field; an entry can sit under more than one topic.
-import { z } from "zod";
+import { int, oneOf, searchRules, str } from "./search-params";
 
 import { msg } from "@/i18n/messages";
 import type { ChangeEntry } from "./changelog";
@@ -191,16 +191,12 @@ export function changelogPage<T>(rows: T[], page: number, size = CHANGELOG_PAGE_
  * The Changelog pages' address bar: ?q=&topic=&sort=oldest&when=2026-12&from=&to=&page=2, bad
  * values dropped.
  */
-export const changelogSearch = z.object({
-  q: z.string().max(100).optional().catch(undefined),
-  topic: z.enum(CHANGELOG_TOPICS).optional().catch(undefined),
-  sort: z.enum(CHANGELOG_SORTS).optional().catch(undefined),
-  when: z
-    .string()
-    .regex(/^(7d|30d|range|\d{4}-(0[1-9]|1[0-2]))$/)
-    .optional()
-    .catch(undefined),
-  from: z.string().regex(DAY_RE).optional().catch(undefined),
-  to: z.string().regex(DAY_RE).optional().catch(undefined),
-  page: z.number().int().min(1).max(500).optional().catch(undefined),
+export const changelogSearch = searchRules({
+  q: str({ max: 100 }),
+  topic: oneOf(CHANGELOG_TOPICS),
+  sort: oneOf(CHANGELOG_SORTS),
+  when: str({ re: /^(7d|30d|range|\d{4}-(0[1-9]|1[0-2]))$/ }),
+  from: str({ re: DAY_RE }),
+  to: str({ re: DAY_RE }),
+  page: int({ min: 1, max: 500 }),
 });

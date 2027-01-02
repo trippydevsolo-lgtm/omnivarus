@@ -5,7 +5,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useId, useMemo } from "react";
-import { z } from "zod";
+import { int, oneOf, searchRules } from "@/lib/search-params";
 
 import { DAY, Outcome, dayTime, growth, type CallRow } from "@/components/call-receipt";
 import { CallsShell } from "@/components/calls-shell";
@@ -33,10 +33,10 @@ import { resultSortReady } from "@/lib/sort-availability";
 
 import { msg, useT, useNum } from "@/i18n";
 
-const searchSchema = z.object({
-  page: z.number().int().min(1).max(2000).optional().catch(undefined),
-  sort: z.enum(RESULT_SORTS).optional().catch(undefined),
-  show: z.enum(RESULT_SHOWS).optional().catch(undefined),
+const searchSchema = searchRules({
+  page: int({ min: 1, max: 2000 }),
+  sort: oneOf(RESULT_SORTS),
+  show: oneOf(RESULT_SHOWS),
 });
 
 const SORT_LABELS: Record<ResultSort, string> = {

@@ -1,7 +1,7 @@
 import { previewText, shareImage } from "@/lib/feeds";
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { z } from "zod";
+import { bool, oneOf, searchRules, str, type SearchFrom } from "@/lib/search-params";
 
 import { Breadcrumbs, DocsLink, PageHeader, StateBox, T } from "@/components/kit";
 import { NewTag } from "@/components/new-tag";
@@ -33,25 +33,28 @@ type View = (typeof VIEWS)[number];
 const SECTOR_SET = new Set<string>(SECTOR_NAMES);
 
 /** Sectors picked to compare, shared by every view: known names only, at most four, no repeats. */
-const selSchema = z
-  .union([z.string(), z.array(z.string())])
-  .transform((v) => {
-    const list = (Array.isArray(v) ? v : v.split(",")).map((s) => s.trim());
-    return [...new Set(list.filter((s) => SECTOR_SET.has(s)))].slice(0, MAX_COMPARE);
-  })
-  .optional()
-  .catch(undefined);
+const selSchema = (v: unknown): string[] | undefined => {
+  const raw =
+    typeof v === "string"
+      ? v.split(",")
+      : Array.isArray(v) && v.every((s) => typeof s === "string")
+        ? v
+        : null;
+  if (!raw) return undefined;
+  const list = (raw as string[]).map((s) => s.trim());
+  return [...new Set(list.filter((s) => SECTOR_SET.has(s)))].slice(0, MAX_COMPARE);
+};
 
-const searchSchema = z.object({
-  view: z.enum(VIEWS).optional().catch(undefined),
-  sort: z.enum(INTEL_SORTS).optional().catch(undefined),
-  asc: z.boolean().optional().catch(undefined),
-  metric: z.enum(SECTOR_METRICS).optional().catch(undefined),
-  q: z.string().max(60).optional().catch(undefined),
-  has: z.enum(INTEL_FILTERS).optional().catch(undefined),
+const searchSchema = searchRules({
+  view: oneOf(VIEWS),
+  sort: oneOf(INTEL_SORTS),
+  asc: bool(),
+  metric: oneOf(SECTOR_METRICS),
+  q: str({ max: 60 }),
+  has: oneOf(INTEL_FILTERS),
   sel: selSchema,
-  w: z.enum(WINDOWS).optional().catch(undefined),
-  hm: z.enum(HISTORY_METRICS).optional().catch(undefined),
+  w: oneOf(WINDOWS),
+  hm: oneOf(HISTORY_METRICS),
 });
 
 export const Route = createFileRoute("/sectors")({
@@ -72,7 +75,7 @@ export const Route = createFileRoute("/sectors")({
     return { heat, intel, history };
   },
   head: ({ match }) => {
-    const s = match.search as z.infer<typeof searchSchema>;
+    const s = match.search as SearchFrom<typeof searchSchema>;
     const variant =
       (!!s.view && s.view !== "table") ||
       !!s.sort ||
@@ -207,7 +210,7 @@ function SectorsPage() {
   );
 }
 
-function HistoryView({ search }: { search: z.infer<typeof searchSchema> }) {
+function HistoryView({ search }: { search: SearchFrom<typeof searchSchema> }) {
   const tr = useT();
   const history = Route.useLoaderData().history;
   const q = useQuery({ ...sectorHistoryQuery, ...(history ? { initialData: history } : {}) });
@@ -292,7 +295,7 @@ function useIntel() {
   return useQuery({ ...sectorIntelQuery, ...(intel ? { initialData: intel } : {}) });
 }
 
-function HeatmapView({ search }: { search: z.infer<typeof searchSchema> }) {
+function HeatmapView({ search }: { search: SearchFrom<typeof searchSchema> }) {
   const tr = useT();
   const q = useIntel();
   if (q.isPending)
@@ -317,7 +320,7 @@ function HeatmapView({ search }: { search: z.infer<typeof searchSchema> }) {
   );
 }
 
-function IntelTableView({ search }: { search: z.infer<typeof searchSchema> }) {
+function IntelTableView({ search }: { search: SearchFrom<typeof searchSchema> }) {
   const tr = useT();
   const q = useIntel();
   if (q.isPending)

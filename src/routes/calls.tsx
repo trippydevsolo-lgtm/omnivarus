@@ -3,7 +3,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
-import { z } from "zod";
+import { int, oneOf, searchRules, str } from "@/lib/search-params";
 
 import { TapTip, T } from "@/components/kit";
 import { CallsNextCard, CallsShell } from "@/components/calls-shell";
@@ -25,17 +25,12 @@ import { cn } from "@/lib/utils";
 
 import { msg, useT, useNum } from "@/i18n";
 // Links from before the split (board and finds were sections of this page) still land in the right place.
-const legacySearch = z.object({
-  page: z.number().int().min(1).max(2000).optional().catch(undefined),
-  sector: z.string().max(40).optional().catch(undefined),
-  q: z
-    .string()
-    .max(80)
-    .regex(/^[A-Za-z0-9._/-]*$/)
-    .optional()
-    .catch(undefined),
-  view: z.enum(["all", "near", "over"]).optional().catch(undefined),
-  fp: z.number().int().min(1).max(500).optional().catch(undefined),
+const legacySearch = searchRules({
+  page: int({ min: 1, max: 2000 }),
+  sector: str({ max: 40 }),
+  q: str({ max: 80, re: /^[A-Za-z0-9._/-]*$/ }),
+  view: oneOf(["all", "near", "over"]),
+  fp: int({ min: 1, max: 500 }),
 });
 
 export const Route = createFileRoute("/calls")({

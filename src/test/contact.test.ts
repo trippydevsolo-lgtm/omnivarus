@@ -4,7 +4,6 @@ import {
   buildContactEmail,
   CONTACT_TO,
   ContactLimiter,
-  contactInput,
   GLOBAL_PER_HOUR,
   LIMIT_PER_WINDOW,
   looksLikeBot,
@@ -13,6 +12,7 @@ import {
   tooManyLinks,
   WINDOW_MS,
 } from "@/lib/contact";
+import { contactInput } from "@/lib/contact.schema";
 
 const base = contactInput.parse({
   name: "Ada",

@@ -2,7 +2,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { Count } from "@/components/count";
 import { previewText, shareImage } from "@/lib/feeds";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { z } from "zod";
+import { bool, int, oneOf, searchRules, str, type SearchFrom } from "@/lib/search-params";
 
 import { Breadcrumbs, DocsLink, PageHeader, StateBox, T } from "@/components/kit";
 import { OrderToggle } from "@/components/order-toggle";
@@ -20,19 +20,18 @@ import { cn } from "@/lib/utils";
 const DESCRIPTION =
   "The GitHub repos that gained the most stars in the last 7 days, from Omnivarus's own hourly readings. Measured growth only, never estimates; flagged and adult repos left out.";
 
-const searchSchema = z.object({
-  sector: z
-    .string()
-    .max(60)
-    .optional()
-    .catch(undefined)
-    .transform((s) => (s && SECTOR_NAMES.includes(s) ? s : undefined)),
-  sort: z.enum(MOVER_SORTS).optional().catch(undefined),
-  asc: z.boolean().optional().catch(undefined),
-  page: z.number().int().min(1).max(10_000).optional().catch(undefined),
+const sectorOf = str({ max: 60 });
+const searchSchema = searchRules({
+  sector: (v: unknown) => {
+    const s = sectorOf(v);
+    return s && SECTOR_NAMES.includes(s) ? s : undefined;
+  },
+  sort: oneOf(MOVER_SORTS),
+  asc: bool(),
+  page: int({ min: 1, max: 10_000 }),
 });
 
-const depsOf = (s: z.infer<typeof searchSchema>) => ({
+const depsOf = (s: SearchFrom<typeof searchSchema>) => ({
   sector: s.sector ?? null,
   sort: s.sort ?? ("gain" as const),
   asc: !!s.asc,

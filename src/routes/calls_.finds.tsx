@@ -3,7 +3,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useCallback } from "react";
-import { z } from "zod";
+import { bool, int, searchRules } from "@/lib/search-params";
 
 import { CallsShell } from "@/components/calls-shell";
 import { DocsLink } from "@/components/kit";
@@ -14,9 +14,9 @@ import { callsQuery, sweepFindsQuery } from "@/lib/radar.queries";
 
 import { msg, useT } from "@/i18n";
 
-const searchSchema = z.object({
-  page: z.number().int().min(1).max(500).optional().catch(undefined),
-  oldest: z.boolean().optional().catch(undefined),
+const searchSchema = searchRules({
+  page: int({ min: 1, max: 500 }),
+  oldest: bool(),
 });
 
 export const Route = createFileRoute("/calls_/finds")({

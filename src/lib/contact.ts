@@ -1,7 +1,7 @@
 // Contact form rules: topics, limits, the anti-spam checks and the email we send. Pure and tested.
 // Submissions only ever go to the Omnivarus inbox; the sender's address is set as Reply-To and
 // is never emailed, so the form cannot be used to send mail to someone else.
-import { z } from "zod";
+import type { ContactInput } from "./contact.schema";
 
 export const CONTACT_TO = "trippydevsolo@gmail.com";
 export const CONTACT_FROM = "Omnivarus contact form <contact@omnivarus.dev>";
@@ -25,18 +25,8 @@ export const WINDOW_MS = 10 * 60 * 1000;
 /** All senders together, per server worker. */
 export const GLOBAL_PER_HOUR = 30;
 
-export const contactInput = z.object({
-  name: z.string().trim().max(MAX_NAME).default(""),
-  email: z.string().trim().email().max(200),
-  topic: z.enum(CONTACT_TOPICS),
-  message: z.string().trim().min(MIN_MESSAGE).max(MAX_MESSAGE),
-  page: z.string().trim().max(200).default(""),
-  /** Hidden field: people leave it empty, bots fill it in. */
-  website: z.string().max(200).default(""),
-  /** Milliseconds since the form opened, measured in the browser. */
-  elapsed: z.number().int().nonnegative().default(0),
-});
-export type ContactInput = z.infer<typeof contactInput>;
+/** The form's rules live in contact.schema.ts, so zod stays out of the script every page loads. */
+export type { ContactInput } from "./contact.schema";
 
 export type ContactResult =
   { ok: true } | { ok: false; reason: "invalid" | "rate-limited" | "unavailable" };

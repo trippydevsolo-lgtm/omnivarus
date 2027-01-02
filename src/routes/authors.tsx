@@ -7,7 +7,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 
 import { ArrowUpRight, LayoutGrid, List, Search } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { z } from "zod";
+import { bool, int, oneOf, searchRules, str } from "@/lib/search-params";
 
 import { BuilderCard, BuilderRow } from "@/components/builder-card";
 
@@ -105,20 +105,16 @@ const reduceMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export const Route = createFileRoute("/authors")({
-  validateSearch: z.object({
-    tab: z.string().optional(),
-    view: z.enum(["list", "cards"]).optional().catch(undefined),
-    page: z.number().int().min(1).optional().catch(undefined),
+  validateSearch: searchRules({
+    tab: str(),
+    view: oneOf(["list", "cards"]),
+    page: int({ min: 1 }),
     /** True lists the ranking lowest momentum first, or Builder moves oldest first. Order only. */
-    asc: z.boolean().optional().catch(undefined),
+    asc: bool(),
     /** A past UTC day of Rising history; none shows today's live list. */
-    day: z
-      .string()
-      .regex(/^\d{4}-\d{2}-\d{2}$/)
-      .optional()
-      .catch(undefined),
+    day: str({ re: /^\d{4}-\d{2}-\d{2}$/ }),
     /** True brings back builders whose repos are all adult content; hidden by default. */
-    adult: z.boolean().optional().catch(undefined),
+    adult: bool(),
   }),
   loaderDeps: ({ search }) => ({
     tab: tabOf(search.tab),

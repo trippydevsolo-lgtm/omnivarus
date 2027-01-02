@@ -276,26 +276,32 @@ export const getVoteActivity = createServerFn({ method: "GET" }).handler(
   },
 );
 
-const listInput = z.object({
-  q: z.string().max(80).default(""),
-  sector: z.string().max(40).default(""),
-  lang: z.string().max(40).default(""),
-  sort: z.string().max(20).default("momentum"),
-  asc: z.boolean().default(false),
-  page: z.number().int().default(1),
-  size: z.number().int().default(25),
-  /** Flagged repos are left out unless the visitor asks for them. */
-  flagged: z.boolean().default(false),
-  /** Adult-content repos are left out unless the visitor asks for them. */
-  adult: z.boolean().default(false),
-});
+// Built on first use, not at load: a zod schema made at load time keeps zod in the browser's
+// shared script even though only the server runs these rules.
+const makeListInput = () =>
+  z.object({
+    q: z.string().max(80).default(""),
+    sector: z.string().max(40).default(""),
+    lang: z.string().max(40).default(""),
+    sort: z.string().max(20).default("momentum"),
+    asc: z.boolean().default(false),
+    page: z.number().int().default(1),
+    size: z.number().int().default(25),
+    /** Flagged repos are left out unless the visitor asks for them. */
+    flagged: z.boolean().default(false),
+    /** Adult-content repos are left out unless the visitor asks for them. */
+    adult: z.boolean().default(false),
+  });
+let listInputCache: ReturnType<typeof makeListInput> | undefined;
+const listInput = () => (listInputCache ??= makeListInput());
+type ListInput = z.infer<ReturnType<typeof makeListInput>>;
 
 /**
  * First pages of the Screener with no search, sector, language or extra filter: the views most
  * visitors open. They are saved in `page_snapshots` (shared by every server instance, 10 minutes)
  * because in-memory caches rarely hit on this host. Other views are built live as before.
  */
-export function screenerSnapshotKey(data: z.infer<typeof listInput>): string | null {
+export function screenerSnapshotKey(data: ListInput): string | null {
   if (data.q || data.sector || data.lang || data.flagged || data.adult || data.page !== 1)
     return null;
   if (
@@ -306,10 +312,24 @@ export function screenerSnapshotKey(data: z.infer<typeof listInput>): string | n
     return null;
   return `screener:v1:${data.sort}:${data.asc ? "asc" : "desc"}:${data.size}`;
 }
-export const SCREENER_DEFAULT_INPUT = listInput.parse({});
+/**
+ * The Screener's default input, written out rather than `listInput().parse({})` at load time so zod stays out of
+ * the browser: that call ran at load time and kept zod in the script every page shares.
+ */
+export const SCREENER_DEFAULT_INPUT: ListInput = {
+  q: "",
+  sector: "",
+  lang: "",
+  sort: "momentum",
+  asc: false,
+  page: 1,
+  size: 25,
+  flagged: false,
+  adult: false,
+};
 
 export const listRepos = createServerFn({ method: "GET" })
-  .inputValidator((d) => listInput.parse(d))
+  .inputValidator((d) => listInput().parse(d))
   .handler(async ({ data }) => {
     // Same filters, same page: one read per server instance every 2 minutes. Failures aren't kept.
     try {
@@ -326,7 +346,7 @@ export const listRepos = createServerFn({ method: "GET" })
     }
   });
 
-export async function loadList(data: z.infer<typeof listInput>) {
+export async function loadList(data: ListInput) {
   {
     const size = Math.min(50, Math.max(1, data.size));
     const page = Math.min(400, Math.max(1, data.page));
@@ -407,10 +427,15 @@ export async function loadList(data: z.infer<typeof listInput>) {
   }
 }
 
-const repoInput = z.object({ owner: z.string().max(100), name: z.string().max(100) });
+// Built on first use, not at load: a zod schema made at load time keeps zod in the browser's
+// shared script even though only the server runs these rules.
+const makeRepoInput = () => z.object({ owner: z.string().max(100), name: z.string().max(100) });
+let repoInputCache: ReturnType<typeof makeRepoInput> | undefined;
+const repoInput = () => (repoInputCache ??= makeRepoInput());
+type RepoInput = z.infer<ReturnType<typeof makeRepoInput>>;
 
 export const getRepo = createServerFn({ method: "GET" })
-  .inputValidator((d) => repoInput.parse(d))
+  .inputValidator((d) => repoInput().parse(d))
   .handler(async ({ data }) =>
     pageCache.get(`repo:${data.owner.toLowerCase()}/${data.name.toLowerCase()}`, () =>
       loadRepo(data.owner, data.name),
@@ -425,7 +450,7 @@ const allowAdd = allowRepoAdd;
  */
 export const addRepo = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d) => repoInput.parse(d))
+  .inputValidator((d) => repoInput().parse(d))
   .handler(async ({ data, context }) => {
     if (!allowAdd(context.userId)) return { status: "limited" as const };
     const repo = await loadRepo(data.owner, data.name, { addUnknown: true });
@@ -502,7 +527,7 @@ export const CALLS_SNAPSHOT_KEY = "calls:v1";
 export const CALLS_SNAPSHOT_MAX_AGE_MS = 5 * 60 * 1000;
 export const BOARD_DEFAULT_SNAPSHOT_KEY = "board:v1:default";
 export const BOARD_DEFAULT_INPUT = { page: 1, sector: "", q: "", view: "all" } as const;
-const isDefaultBoard = (d: z.infer<typeof boardInput>) =>
+const isDefaultBoard = (d: BoardInput) =>
   d.page === 1 && d.sector === "" && d.q === "" && d.view === "all";
 
 export const getCalls = createServerFn({ method: "GET" }).handler(async () =>
@@ -513,21 +538,27 @@ export const getCalls = createServerFn({ method: "GET" }).handler(async () =>
   ),
 );
 
-export const boardInput = z.object({
-  page: z.number().int().min(1).max(2000).default(1),
-  sector: z.string().max(40).default(""),
-  /** Part of a repo name: letters, digits and . _ - / only, so it can't change the query. */
-  q: z
-    .string()
-    .max(80)
-    .regex(/^[A-Za-z0-9._/-]*$/)
-    .default(""),
-  view: z.enum(["all", "near", "over"]).default("all"),
-});
+// Built on first use, not at load: a zod schema made at load time keeps zod in the browser's
+// shared script even though only the server runs these rules.
+const makeBoardInput = () =>
+  z.object({
+    page: z.number().int().min(1).max(2000).default(1),
+    sector: z.string().max(40).default(""),
+    /** Part of a repo name: letters, digits and . _ - / only, so it can't change the query. */
+    q: z
+      .string()
+      .max(80)
+      .regex(/^[A-Za-z0-9._/-]*$/)
+      .default(""),
+    view: z.enum(["all", "near", "over"]).default("all"),
+  });
+let boardInputCache: ReturnType<typeof makeBoardInput> | undefined;
+export const boardInput = () => (boardInputCache ??= makeBoardInput());
+export type BoardInput = z.infer<ReturnType<typeof makeBoardInput>>;
 
 /** The Call board: every repo past warm-up, by Early Signal, 25 a page. Same 2-minute cache. */
 export const getCallBoard = createServerFn({ method: "GET" })
-  .inputValidator((d) => boardInput.parse(d ?? {}))
+  .inputValidator((d) => boardInput().parse(d ?? {}))
   .handler(async ({ data }) => {
     try {
       return await pageCache.get(`board:${JSON.stringify(data)}`, () =>
@@ -945,15 +976,12 @@ export const getSectorIntel = createServerFn({ method: "GET" }).handler(
  * Each page reuses the Screener's own 2-minute cache, so a download costs no more reads than
  * paging through the list.
  */
-export async function loadScreenerExport(
-  f: Omit<z.infer<typeof listInput>, "page" | "size">,
-  maxRows: number,
-) {
+export async function loadScreenerExport(f: Omit<ListInput, "page" | "size">, maxRows: number) {
   const size = 50;
   const rows: Awaited<ReturnType<typeof loadList>>["rows"] = [];
   let total = 0;
   for (let page = 1; rows.length < maxRows; page++) {
-    const data = listInput.parse({ ...f, page, size });
+    const data = listInput().parse({ ...f, page, size });
     const res = await pageCache.get(`list:${JSON.stringify(data)}`, () => loadList(data));
     total = res.total;
     rows.push(...res.rows);
