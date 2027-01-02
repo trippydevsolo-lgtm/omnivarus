@@ -257,6 +257,7 @@ function useTuckOnScroll(ref: RefObject<HTMLElement | null>) {
     if (!el) return;
     let last = window.scrollY;
     let frame = 0;
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
     const root = document.documentElement;
     const tuck = (on: boolean) => {
       if ((el.dataset["tucked"] === "true") !== on) el.dataset["tucked"] = on ? "true" : "false";
@@ -272,12 +273,19 @@ function useTuckOnScroll(ref: RefObject<HTMLElement | null>) {
         const dy = y - last;
         if (Math.abs(dy) < 8) return;
         last = y;
+        // Busy only while someone is really using it: a keyboard focus ring, an open menu, or a
+        // mouse resting on it. A link clicked or tapped to change page keeps plain focus (and a
+        // sticky :hover on touch screens), which used to stop the tuck on every page after it.
         const busy =
-          el.matches(":focus-within, :hover") || !!el.querySelector("[aria-expanded='true']");
+          !!el.querySelector(":focus-visible, [aria-expanded='true']") ||
+          (canHover.matches && el.matches(":hover"));
         tuck(dy > 0 && y > el.offsetHeight * 2 && !busy);
       });
     };
-    const show = () => tuck(false);
+    const show = (e: FocusEvent) => {
+      // Tabbing into the header brings it back; a mouse or tap focus on a link does not need to.
+      if ((e.target as HTMLElement | null)?.matches?.(":focus-visible")) tuck(false);
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     el.addEventListener("focusin", show);
     return () => {

@@ -31,4 +31,9 @@ describe("Landing polish", () => {
     expect(chrome).toContain('root.setAttribute("data-nav-tucked", "")');
     expect(tabbar).toContain("const hidden = overHero || tucked;");
   });
+  it("a link clicked or tapped to change page does not stop the tuck on the next page", () => {
+    expect(chrome).toContain(`el.querySelector(":focus-visible, [aria-expanded='true']")`);
+    expect(chrome).toContain('canHover.matches && el.matches(":hover")');
+    expect(chrome).not.toContain('el.matches(":focus-within, :hover")');
+  });
 });

@@ -8,7 +8,7 @@ export const PRODUCT_CHANGES: ChangeEntry[] = [
     date: "2027-01-02",
     title: msg("Steadier home page, smaller phone headings, tab bar steps aside"),
     body: msg(
-      "On a first visit the home page no longer jumps while its fonts load: the stand-in fonts now take up the same width, so the headline wraps the same way before and after. The Q-Day scan line moves without shifting the page. On phones, section headings are a step smaller, so most fit in three or four lines, and the bottom tab bar slides away with the top bar while you scroll down and comes back when you scroll up. Display only: no database, score, label or Call changes.",
+      "On a first visit the home page no longer jumps while its fonts load: the stand-in fonts now take up the same width, so the headline wraps the same way before and after. The Q-Day scan line moves without shifting the page. On phones, section headings are a step smaller, so most fit in three or four lines, and the bottom tab bar slides away with the top bar while you scroll down and comes back when you scroll up. The top bar also keeps tucking away after you open another page, not only on the first page you load. Display only: no database, score, label or Call changes.",
     ),
   },
   {
