@@ -1454,45 +1454,50 @@ export function Dossier({
               )}
             >
               <RivalWhy repo={repo} rival={rival} />
-              <div
-                className={T.wrap}
-                tabIndex={0}
-                role="region"
-                aria-label={tr("Fight card table")}
-              >
-                <table className={T.table}>
-                  <caption className="sr-only">
-                    {tr("This repository against its closest rival")}
-                  </caption>
-                  <thead className={T.head}>
-                    <tr className={T.headRow}>
-                      <th scope="col" className={T.th}>
-                        {tr("Metric")}
-                      </th>
-                      <th scope="col" className={`${T.thNum} max-w-28 truncate`}>
-                        {repo.name}
-                      </th>
-                      <th scope="col" className={`${T.thNum} max-w-28 truncate`}>
-                        {rival.name}
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {fight.map(([label, mine, theirs, iWin, theyWin]) => (
-                      <tr key={label} className={T.row}>
-                        <th scope="row" className={T.th}>
-                          {tr(label)}
+              <div className="card">
+                <span className="card-tab break-all">
+                  {tr("{a} vs {b}", { a: repo.name, b: rival.name })}
+                </span>
+                <div
+                  className={cn(T.wrap, "mt-1")}
+                  tabIndex={0}
+                  role="region"
+                  aria-label={tr("Fight card table")}
+                >
+                  <table className={T.table}>
+                    <caption className="sr-only">
+                      {tr("This repository against its closest rival")}
+                    </caption>
+                    <thead className={T.head}>
+                      <tr className={T.headRow}>
+                        <th scope="col" className={T.th}>
+                          {tr("Metric")}
                         </th>
-                        <td className={`${T.tdNum} ${iWin ? "font-bold text-signal" : ""}`}>
-                          {mine}
-                        </td>
-                        <td className={`${T.tdNum} ${theyWin ? "font-bold text-hot" : ""}`}>
-                          {theirs}
-                        </td>
+                        <th scope="col" className={`${T.thNum} max-w-28 break-words`}>
+                          {repo.name}
+                        </th>
+                        <th scope="col" className={`${T.thNum} max-w-28 break-words`}>
+                          {rival.name}
+                        </th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody>
+                      {fight.map(([label, mine, theirs, iWin, theyWin]) => (
+                        <tr key={label} className={T.row}>
+                          <th scope="row" className={T.th}>
+                            {tr(label)}
+                          </th>
+                          <td className={`${T.tdNum} ${iWin ? "font-bold text-signal" : ""}`}>
+                            {mine}
+                          </td>
+                          <td className={`${T.tdNum} ${theyWin ? "font-bold text-hot" : ""}`}>
+                            {theirs}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Link
@@ -1517,7 +1522,7 @@ export function Dossier({
                 "Right-hand number = momentum score: how fast stars are coming in now against the repo's size, from Omnivarus's own readings. Warming = not measured yet.",
               )}
             >
-              <div className="well">
+              <div className="card">
                 <div className="flex items-center justify-between border-b border-border px-4 py-2">
                   <span className="label-mono text-muted-foreground">{tr("Repo")}</span>
                   <span className="label-mono text-muted-foreground">{tr("Momentum score")}</span>

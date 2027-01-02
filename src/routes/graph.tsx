@@ -4,7 +4,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 
-import { Breadcrumbs, PageHeader, Panel, StateBox } from "@/components/kit";
+import { Breadcrumbs, PageHeader, Panel, StateBox, T } from "@/components/kit";
 import { GRAPH_H, GRAPH_W, graphPositions } from "@/lib/builders";
 import type { getGraph } from "@/lib/builders.functions";
 import { graphQuery } from "@/lib/radar.queries";
@@ -288,7 +288,7 @@ export function GraphView({ data }: { data: GraphData }) {
         </StateBox>
       ) : (
         <>
-          <div className="mt-10 flex flex-wrap items-end gap-3">
+          <div className={cn(T.bar, "mt-10 lg:items-end")}>
             <form onSubmit={find} className="flex min-w-0 flex-1 basis-64 gap-2" role="search">
               <label className="min-w-0 flex-1">
                 <span className="label-mono mb-1 block text-muted-foreground">
@@ -319,7 +319,7 @@ export function GraphView({ data }: { data: GraphData }) {
                 {tr("Find")}
               </button>
             </form>
-            <label className="basis-48">
+            <label className="lg:basis-48">
               <span className="label-mono mb-1 block text-muted-foreground">{tr("Sector")}</span>
               <select
                 value={sector}
@@ -378,7 +378,13 @@ export function GraphView({ data }: { data: GraphData }) {
           ) : null}
 
           <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
-            <div className="well relative overflow-hidden">
+            <div className="card relative overflow-hidden">
+              <span className="card-tab">
+                {tr("{builders} builders · {repos} repos", {
+                  builders: data.builders.length,
+                  repos: data.repos.length,
+                })}
+              </span>
               <svg
                 ref={svgRef}
                 viewBox={`0 0 ${W} ${H}`}
@@ -542,7 +548,7 @@ export function GraphView({ data }: { data: GraphData }) {
                   })}
                 </g>
               </svg>
-              <p className="label-mono pointer-events-none absolute bottom-2 left-2 hidden text-muted-foreground sm:block">
+              <p className="label-mono pointer-events-none absolute bottom-2 start-2 hidden text-muted-foreground sm:block">
                 {tr("Drag to move · Ctrl + scroll or pinch to zoom")}
               </p>
               <p className="label-mono border-t border-border px-3 py-2 text-muted-foreground sm:hidden">
@@ -550,7 +556,12 @@ export function GraphView({ data }: { data: GraphData }) {
               </p>
             </div>
 
-            <aside className="panel p-4" aria-live="polite" aria-label={tr("Selected node")}>
+            <aside
+              className="card min-w-0 self-start p-4 pt-0 lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]"
+              aria-live="polite"
+              aria-label={tr("Selected node")}
+            >
+              <span className="card-tab -ms-4 mb-3">{tr("Selected")}</span>
               {pickedBuilder ? (
                 <div>
                   <p className="label-mono text-muted-foreground">{tr("Builder")}</p>
@@ -663,7 +674,7 @@ export function GraphView({ data }: { data: GraphData }) {
                   {tr("No shared builders found yet. More appear as more repos are read.")}
                 </StateBox>
               ) : (
-                <ul className="panel">
+                <ul className="card">
                   {(allShared ? listShared : listShared.slice(0, TOP)).map((s) => (
                     <li
                       key={s.repo.id}
@@ -672,7 +683,7 @@ export function GraphView({ data }: { data: GraphData }) {
                       <Link
                         to="/repo/$owner/$name"
                         params={{ owner: s.repo.owner, name: s.repo.name }}
-                        className="row-link block truncate py-1 font-mono text-sm hover:text-signal"
+                        className="row-link block break-words py-1 font-mono text-sm hover:text-signal"
                       >
                         {s.repo.full_name}
                       </Link>
@@ -701,13 +712,13 @@ export function GraphView({ data }: { data: GraphData }) {
               title={tr("Builders and where they commit")}
               note={tr("The same connections as a list, for phones and screen readers.")}
             >
-              <ul className="panel">
+              <ul className="card">
                 {(allBuilders ? listBuilders : listBuilders.slice(0, TOP)).map((b) => (
                   <li key={b.login} className="border-b border-border p-3 last:border-b-0">
                     <Link
                       to="/author/$login"
                       params={{ login: b.login }}
-                      className="inline-flex min-h-11 items-center font-mono text-sm text-signal hover:underline md:min-h-0"
+                      className="inline-flex min-h-11 items-center break-all font-mono text-sm text-signal hover:underline md:min-h-0"
                     >
                       {b.login}
                     </Link>
