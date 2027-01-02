@@ -1774,3 +1774,65 @@ main section[data-chapter] {
     );
   }
 }
+
+/* Landing feature tiles: framed crops of the real product (2 Jan 2027). Flat on phones and for
+   reduced motion; from lg up a slight tilt, mirrored for right-to-left pages. */
+.offer-stage {
+  perspective: 1200px;
+}
+.offer-frame {
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--background) 82%, var(--card));
+  box-shadow: 0 18px 40px -24px rgb(0 0 0 / 0.8);
+  overflow: hidden;
+}
+.offer-frame[data-fade="bottom"] {
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+.offer-frame[data-fade="end"] {
+  mask-image: linear-gradient(to right, #000 75%, transparent);
+}
+[dir="rtl"] .offer-frame[data-fade="end"] {
+  mask-image: linear-gradient(to left, #000 75%, transparent);
+}
+.offer-phone {
+  max-width: 22rem;
+}
+.offer-phone .offer-frame {
+  border-width: 6px;
+  border-color: color-mix(in oklab, var(--foreground) 12%, transparent);
+}
+.offer-stamp {
+  border: 1.5px solid currentColor;
+  padding: 0.125rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: rotate(-6deg);
+}
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .offer-frame {
+    transition: transform 400ms ease;
+  }
+  .offer-frame[data-tilt="start"] {
+    transform: rotateY(6deg) rotateX(2deg) scale(0.95);
+  }
+  .offer-frame[data-tilt="end"] {
+    transform: rotateY(-6deg) rotateX(2deg) scale(0.95);
+  }
+  [dir="rtl"] .offer-frame[data-tilt="start"] {
+    transform: rotateY(-6deg) rotateX(2deg) scale(0.95);
+  }
+  [dir="rtl"] .offer-frame[data-tilt="end"] {
+    transform: rotateY(6deg) rotateX(2deg) scale(0.95);
+  }
+  .card:hover .offer-frame[data-tilt] {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .offer-stamp {
+    transform: none;
+  }
+}

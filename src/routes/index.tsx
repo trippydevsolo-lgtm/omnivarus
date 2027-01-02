@@ -14,12 +14,11 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Check, Search, ShieldCheck } from "lucide-react";
 import { lazy, useState, type ReactNode } from "react";
 
-import { firstCallDay, rateText } from "@/lib/early";
-import { starPath } from "@/lib/hero-dossier";
-import type { RepoRow } from "@/lib/radar.queries";
+import { firstCallDay } from "@/lib/early";
 import { DocsLink, StateBox } from "@/components/kit";
-import { LandingCalledIt, type HitRecord } from "@/components/landing-called";
+import { LandingCalledIt } from "@/components/landing-called";
 import { SafeChecklist } from "@/components/landing-safe";
+import { LandingOffers } from "@/components/landing-offers";
 import { LandingFaqAnswer, LandingTools } from "@/components/landing-tools";
 import { LANDING_FAQ_ADVICE, LANDING_FAQ_FAKE } from "@/lib/landing-tools";
 import { shareImage, previewText } from "@/lib/feeds";
@@ -40,9 +39,7 @@ import { overviewQuery, signalCountsQuery } from "@/lib/radar.queries";
 import { CALL_MIN_CONFIDENCE, CALL_THRESHOLD, PARTS, WARMUP_DAYS, type PartKey } from "@/lib/early";
 import { SECTOR_NAMES } from "@/lib/sectors";
 
-import { msg, useT, useNum, useI18n } from "@/i18n";
-import { day } from "@/components/call-receipt";
-import { formatMomentum } from "@/lib/signals";
+import { msg, useT, useNum } from "@/i18n";
 const SECTOR_COUNT = SECTOR_NAMES.length;
 
 // The open-source section is near the foot of the page: its code loads only when it is near.
@@ -281,146 +278,6 @@ function CenterHead({
   );
 }
 
-const OFFERS = [
-  {
-    title: msg("Find what is rising"),
-    text: msg(
-      "A ranked radar and a filterable screener show which projects are growing, measured hourly from stars, forks and commits, by sector, language or license.",
-    ),
-    to: "/screener",
-    cta: msg("Open the screener"),
-  },
-  {
-    title: msg("Check before you trust"),
-    text: msg(
-      "Every project has a dossier: star history, whether commits and forks back the stars up, who maintains it and its license. Each dossier runs a malware guard and basic safety checks: signals, not an audit. Compare up to four side by side.",
-    ),
-    to: "/compare",
-    cta: msg("Compare repos"),
-  },
-  {
-    title: msg("See calls with receipts"),
-    text: msg(
-      "An Early Signal score from 0 to 100 flags likely breakouts. Each call is logged with a date and checked 7 and 30 days later, hits and misses alike.",
-    ),
-    to: "/calls",
-    cta: msg("See the track record"),
-  },
-  {
-    title: msg("Test the cryptography"),
-    text: msg(
-      "A free scanner checks any public project for encryption that quantum computers will break, and suggests what to replace it with.",
-    ),
-    to: "/scanner",
-    cta: msg("Open the scanner"),
-  },
-] as const;
-
-/**
- * A small live picture at the top of each "What it is" card, drawn from data the page already has
- * (no images to load or go stale): the leader's star line, the safety checks, the Call record and the
- * post-quantum standards. Decorative: the card text says the same thing.
- */
-function OfferVisual({
-  kind,
-  leader,
-  record,
-  first30,
-}: {
-  kind: (typeof OFFERS)[number]["to"];
-  leader: RepoRow | undefined;
-  record: HitRecord;
-  first30: number | null;
-}) {
-  const tr = useT();
-  const { tag } = useI18n();
-  const num = useNum();
-  const box = "well flex h-24 flex-col justify-center px-3";
-  if (kind === "/screener") {
-    const chart = leader ? starPath(leader.spark ?? [], 200, 48) : null;
-    // With no star line yet, the bar shows the leader's momentum against the Breakout line (25).
-    const fill = leader ? Math.min(100, Math.max(4, (leader.momentum / 25) * 100)) : 0;
-    return (
-      <div className={box} aria-hidden="true">
-        <p className="flex items-baseline justify-between gap-2">
-          <span className="label-mono min-w-0 truncate text-foreground/85" dir="ltr">
-            {leader ? `${leader.owner}/${leader.name}` : "—"}
-          </span>
-          {leader ? (
-            <span className="num shrink-0 text-sm text-signal">
-              {formatMomentum(leader) ?? "—"}
-            </span>
-          ) : null}
-        </p>
-        {chart ? (
-          <svg viewBox="0 0 200 48" preserveAspectRatio="none" className="mt-2 h-10 w-full">
-            <path d={chart.area} fill="var(--signal)" fillOpacity="0.12" />
-            <path d={chart.line} fill="none" stroke="var(--signal)" strokeWidth="2" />
-          </svg>
-        ) : (
-          <>
-            <span className="mt-3 block h-1.5 bg-muted">
-              <span className="fx-bar block h-full bg-signal" style={{ width: `${fill}%` }} />
-            </span>
-            <span className="label-mono mt-1.5 text-muted-foreground">
-              {tr("Momentum · top riser now")}
-            </span>
-          </>
-        )}
-      </div>
-    );
-  }
-  if (kind === "/compare") {
-    return (
-      <ul className={`${box} gap-1`} aria-hidden="true">
-        {[tr("Malware guard"), tr("License"), tr("Security policy")].map((l) => (
-          <li key={l} className="label-mono flex items-center gap-2 text-foreground/85">
-            <span className="size-1.5 shrink-0 bg-signal" />
-            <span className="truncate">{l}</span>
-          </li>
-        ))}
-      </ul>
-    );
-  }
-  if (kind === "/calls") {
-    return (
-      <div className={box} aria-hidden="true">
-        <p className="flex items-baseline justify-between gap-2">
-          <span className="label-mono text-muted-foreground">{tr("Called it hit rate")}</span>
-          <span className="num-display text-2xl text-signal">
-            {rateText(record.hits7, record.checked7, tr) ?? "—"}
-          </span>
-        </p>
-        <p className="label-mono mt-1.5 text-foreground/85">
-          {tr("{hits} of {checked} hit at day 7", {
-            hits: num(record.hits7),
-            checked: num(record.checked7),
-          })}
-        </p>
-        <p className="label-mono mt-0.5 text-muted-foreground">
-          {record.checked30 > 0
-            ? tr("{hits} of {checked} hit at day 30", {
-                hits: num(record.hits30),
-                checked: num(record.checked30),
-              })
-            : first30 !== null
-              ? tr("First 30-day grade {d}", { d: day(first30, tag) })
-              : tr("30-day grades after the first month")}
-        </p>
-      </div>
-    );
-  }
-  return (
-    <div className={`${box} gap-2`} aria-hidden="true">
-      <p className="label-mono text-muted-foreground">RSA · ECDSA → </p>
-      <p className="flex gap-2">
-        <span className="tag text-signal">ML-KEM</span>
-        <span className="tag text-signal">ML-DSA</span>
-      </p>
-    </div>
-  );
-}
-
 function Index() {
   const num = useNum();
   const tr = useT();
@@ -590,30 +447,14 @@ function Index() {
             { SECTOR_COUNT },
           )}
         </CenterHead>
-        <ol className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {OFFERS.map((o, i) => (
-            <li key={o.title} className="card fx-spot fx-deal" style={stagger(i)}>
-              <span className="card-tab num" data-tone={i === 0 ? "signal" : undefined}>
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div className="flex flex-1 flex-col px-5 pt-4 pb-5">
-                <OfferVisual
-                  kind={o.to}
-                  leader={leader}
-                  record={record}
-                  first30={data.first30 ?? null}
-                />
-                <h3 className="display-sm mt-5">{tr(o.title)}</h3>
-                <p className="mt-2 flex-1 text-sm text-muted-foreground">{tr(o.text)}</p>
-              </div>
-              <span className="card-foot justify-end px-5 py-3">
-                <Link to={o.to} className="btn-cut min-h-11">
-                  {tr(o.cta)} <ArrowUpRight className="size-3.5" aria-hidden="true" />
-                </Link>
-              </span>
-            </li>
-          ))}
-        </ol>
+        <LandingOffers
+          top={top}
+          record={record}
+          first30={data.first30 ?? null}
+          news={news}
+          safe={safeRepo}
+          scan={data.scan ?? null}
+        />
         <LandingTools />
         <p className="mt-4 text-center text-sm text-muted-foreground">
           {tr("Signals are not advice and scans are not security audits.")}{" "}
