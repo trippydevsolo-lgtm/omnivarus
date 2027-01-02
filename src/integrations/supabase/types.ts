@@ -769,6 +769,7 @@ export type Database = {
           momentum: number
           name: string
           not_featured: boolean | null
+          signal_label: string | null
           open_issues: number
           owner: string
           pushed_at: string | null
@@ -813,6 +814,7 @@ export type Database = {
           momentum?: number
           name: string
           not_featured?: never
+          signal_label?: never
           open_issues?: number
           owner: string
           pushed_at?: string | null
@@ -856,6 +858,7 @@ export type Database = {
           momentum?: number
           name?: string
           not_featured?: never
+          signal_label?: never
           open_issues?: number
           owner?: string
           pushed_at?: string | null

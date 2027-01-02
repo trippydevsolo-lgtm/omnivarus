@@ -1,3 +1,4 @@
+import { SIGNAL_LABELS, type SignalLabel } from "./signal-labels";
 // Screener CSV download: the rows the Screener shows for the current filters, as a spreadsheet.
 // Public stored readings only. Nothing about who watched or voted is included.
 import type { ScreenerFilters } from "./saved-views";
@@ -105,14 +106,23 @@ export function toScreenerCsv(rows: CsvRow[], origin: string, offset = 0): strin
 }
 
 /** File name for a download: omnivarus-screener[-sector][-language]-YYYY-MM-DD.csv */
-export function csvFileName(f: { sector?: string; lang?: string }, day: string): string {
+export function csvFileName(
+  f: { sector?: string; lang?: string; label?: string },
+  day: string,
+): string {
   const slug = (s: string) =>
     s
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-|-$/g, "")
       .slice(0, 30);
-  const parts = ["omnivarus-screener", f.sector && slug(f.sector), f.lang && slug(f.lang), day];
+  const parts = [
+    "omnivarus-screener",
+    f.label,
+    f.sector && slug(f.sector),
+    f.lang && slug(f.lang),
+    day,
+  ];
   return `${parts.filter(Boolean).join("-")}.csv`;
 }
 
@@ -138,6 +148,9 @@ export function parseCsvParams(sp: URLSearchParams) {
     sort: str("sort", 20) || "momentum",
     asc: bool("asc"),
     flagged: bool("flagged"),
+    label: (SIGNAL_LABELS as readonly string[]).includes(str("label", 12))
+      ? (str("label", 12) as SignalLabel)
+      : ("" as const),
     adult: bool("adult"),
   };
 }
@@ -152,6 +165,7 @@ export function csvHref(f: ScreenerFilters): string {
   if (f.asc) sp.set("asc", "true");
   if (f.flagged) sp.set("flagged", "true");
   if (f.adult) sp.set("adult", "true");
+  if (f.label) sp.set("label", f.label);
   const qs = sp.toString();
   return `/api/public/screener.csv${qs ? `?${qs}` : ""}`;
 }

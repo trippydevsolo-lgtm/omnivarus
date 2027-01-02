@@ -39,6 +39,7 @@ import {
 } from "@/components/ui/sheet";
 import { listQuery, overviewQuery, voteActivityQuery } from "@/lib/radar.queries";
 import { SECTOR_NAMES } from "@/lib/sectors";
+import { SIGNAL_LABELS } from "@/lib/signal-labels";
 import { parseRepoRef } from "@/lib/repo-ref";
 import { classifySignal } from "@/lib/signals";
 import { cn } from "@/lib/utils";
@@ -56,6 +57,7 @@ const defaults = {
   asc: false,
   page: 1,
   flagged: false,
+  label: "" as const,
   adult: false,
   view: "list" as const,
 };
@@ -71,6 +73,11 @@ const searchSchema = z.object({
   flagged: z.boolean().default(false).catch(false),
   /** True shows adult-content repos; they are hidden by default. */
   adult: z.boolean().default(false).catch(false),
+  /** Signal label filter from the home radar tiles: breakout, climbing, steady or cooling. */
+  label: z
+    .enum(["", ...SIGNAL_LABELS])
+    .default("")
+    .catch(""),
   /** list = table on tablet and up; grid = cards on every screen. Display only, not sent to the server. */
   view: z.enum(["list", "grid"]).default("list").catch("list"),
 });
@@ -87,6 +94,7 @@ export const Route = createFileRoute("/screener")({
     page: search.page,
     flagged: search.flagged,
     adult: search.adult,
+    label: search.label,
   }),
   loader: async ({ context, deps }) => {
     const [list, overview, votes] = await Promise.all([
@@ -263,18 +271,19 @@ function Screener() {
     scrollOnPage.current = true;
     void navigate({ search: (prev) => ({ ...prev, page: p }), resetScroll: false });
   };
-  const listKey = `${data.page}|${search.q}|${search.sector}|${search.lang}|${search.sort}|${search.asc}|${search.flagged}|${search.adult}`;
+  const listKey = `${data.page}|${search.q}|${search.sector}|${search.lang}|${search.sort}|${search.asc}|${search.flagged}|${search.adult}|${search.label}`;
   const leader =
     !search.q &&
     !search.sector &&
     !search.lang &&
+    !search.label &&
     search.sort === "momentum" &&
     !search.asc &&
     data.page === 1
       ? data.rows[0]
       : undefined;
   const languages = overviewData.overview.languages;
-  const activeFilters = (search.sector ? 1 : 0) + (search.lang ? 1 : 0);
+  const activeFilters = (search.sector ? 1 : 0) + (search.lang ? 1 : 0) + (search.label ? 1 : 0);
   const sheetChanged =
     activeFilters > 0 ||
     search.sort !== "momentum" ||
@@ -558,6 +567,7 @@ function Screener() {
                         asc: false,
                         flagged: false,
                         adult: false,
+                        label: "",
                         page: 1,
                       }),
                     })
@@ -578,6 +588,17 @@ function Screener() {
           </SheetContent>
         </Sheet>
         <div className="hidden min-w-0 flex-wrap gap-1 md:flex">
+          {search.label ? (
+            <Link
+              from="/screener"
+              to="/screener"
+              search={(prev) => ({ ...prev, label: "", page: 1 })}
+              className="btn-line btn-sm gap-1.5 px-2.5"
+            >
+              {search.label.toUpperCase()}{" "}
+              <X className="size-3" aria-label={tr("Remove label filter")} />
+            </Link>
+          ) : null}
           {search.sector ? (
             <Link
               from="/screener"
@@ -644,6 +665,7 @@ function Screener() {
           asc: order,
           flagged: !!search.flagged,
           adult: !!search.adult,
+          label: search.label,
         }}
         total={data.total}
         sortLabel={(k) => tr(ALL_SORT_LABELS[k] ?? msg("Momentum"))}
@@ -726,7 +748,10 @@ function Screener() {
             {activeFilters > 0 ? (
               <span className="md:hidden">
                 {" "}
-                · {[search.sector, search.lang].filter(Boolean).join(" · ")}
+                ·{" "}
+                {[search.label.toUpperCase(), search.sector, search.lang]
+                  .filter(Boolean)
+                  .join(" · ")}
               </span>
             ) : null}
           </p>

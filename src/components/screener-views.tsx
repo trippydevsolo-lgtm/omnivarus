@@ -20,6 +20,7 @@ function viewSearch(f: ScreenerFilters) {
     asc: f.asc,
     flagged: f.flagged,
     adult: f.adult,
+    label: f.label ?? "",
     page: 1,
   };
 }

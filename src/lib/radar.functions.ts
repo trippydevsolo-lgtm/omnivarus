@@ -26,6 +26,7 @@ import {
 } from "./builders";
 import { LIST_COLS, SEED_STEPS, loadRepo, publicDb, runSweep, withSparks } from "./radar.server";
 import { ADULT_FILTER } from "./adult";
+import { SIGNAL_LABELS } from "./signal-labels";
 import type { SafeDetails } from "./landing-safe";
 import { OWNER_QUERY_MIN, ownerMatches, ownerQuery, type OwnerRepoIn } from "./owner-search";
 import { effectiveAsc, type VoteActivity } from "./sort-availability";
@@ -280,6 +281,11 @@ const listInput = z.object({
   flagged: z.boolean().default(false),
   /** Adult-content repos are left out unless the visitor asks for them. */
   adult: z.boolean().default(false),
+  /** Only repos with this signal label (stored column, same rule as the badges); empty for all. */
+  label: z
+    .enum(["", ...SIGNAL_LABELS])
+    .default("")
+    .catch(""),
 });
 
 export const listRepos = createServerFn({ method: "GET" })
@@ -307,7 +313,9 @@ async function loadList(data: z.infer<typeof listInput>) {
     const signalKind = SIGNAL_SORTS[data.sort];
     let ids: number[] | null = null;
     let rankedTotal = 0;
-    if (data.sort === WATCHED_SORT || signalKind) {
+    // The community sorts rank in the database without the label filter, so a label list sorts by the
+    // table columns (momentum by default) instead.
+    if ((data.sort === WATCHED_SORT || signalKind) && !data.label) {
       // Most watched and the community sorts: the database orders by the public total and returns
       // ids and totals only. Who watched or voted never leaves it.
       const db = publicDb();
@@ -354,6 +362,7 @@ async function loadList(data: z.infer<typeof listInput>) {
     }
     if (data.sector) query = query.eq("sector", data.sector);
     if (data.lang) query = query.eq("language", data.lang);
+    if (data.label) query = query.eq("signal_label", data.label);
     if (!data.flagged) query = query.eq("flagged", false);
     if (!data.adult)
       query = query
