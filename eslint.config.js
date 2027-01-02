@@ -29,7 +29,10 @@ export default tseslint.config(
       "react-refresh": reactRefresh,
     },
     rules: {
-      ...reactHooks.configs.recommended.rules,
+      // Only the two classic hook rules. eslint-plugin-react-hooks 7 also bundles React Compiler rules;
+      // they stay off until we adopt the compiler.
+      "react-hooks/rules-of-hooks": "error",
+      "react-hooks/exhaustive-deps": "warn",
       "no-restricted-imports": [
         "error",
         {
