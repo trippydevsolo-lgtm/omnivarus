@@ -2,12 +2,15 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 
-import { Outcome, day } from "@/components/call-receipt";
+import { day, growth } from "@/components/call-receipt";
+import { GradeCountdown } from "@/components/grade-countdown";
+import { callLabel } from "@/components/landing-top";
 import { DocsLink, StateBox } from "@/components/kit";
 import { LazyInView } from "@/components/lazy-in-view";
 import type { CallRow } from "@/components/call-receipt";
 import { HIT_7D, rateText } from "@/lib/early";
-import { latestCalled } from "@/lib/landing-called";
+import { callState, first30dGrade, gradedCalls, hitLine, openCalls } from "@/lib/landing-top";
+import { cn } from "@/lib/utils";
 import { callsQuery } from "@/lib/radar.queries";
 
 import { useNum, useT } from "@/i18n";
@@ -20,50 +23,135 @@ export type HitRecord = {
   hits30: number;
 };
 
-function CallLine({ c, n }: { c: CallRow; n: number }) {
+function OpenCard({ c, n }: { c: CallRow; n: number }) {
   const tr = useT();
   const num = useNum();
   const [owner = "", name = ""] = c.full_name.split("/");
+  const h = hitLine(c);
   return (
-    <li className="row-tap grid grid-cols-1 gap-1 border-b border-border px-3 py-2 last:border-b-0 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center sm:gap-3">
-      <Link
-        to="/calls/$n"
-        params={{ n: String(n) }}
-        className="row-above font-mono text-sm text-signal underline decoration-border underline-offset-4"
-      >
-        #{n}
-      </Link>
-      <div className="min-w-0">
+    <li className="card row-tap h-full" data-testid="open-call">
+      <span className="flex h-6 items-start">
+        <span className="card-tab">
+          <Link
+            to="/calls/$n"
+            params={{ n: String(n) }}
+            className="row-above hover:text-foreground"
+            aria-label={tr("Open the receipt for Call #{n}", { n })}
+          >
+            {callLabel(tr, { n, state: "open" })}
+          </Link>
+        </span>
+      </span>
+      <div className="flex flex-1 flex-col px-4 pt-3 pb-4">
         <Link
           to="/repo/$owner/$name"
           params={{ owner, name }}
-          className="row-link block truncate font-mono text-sm hover:text-signal"
+          className="row-link block break-all font-mono text-sm hover:text-signal"
         >
-          {c.full_name}
+          <span className="text-muted-foreground">{owner}/</span>
+          {name}
         </Link>
-        <p className="label-mono text-muted-foreground">
-          {day(c.called_at)}
-          {" · "}
-          {tr("Stars at call")} {num(c.stars_at_call)}
-          {" · "}
-          {tr("+{pct}% by day 7", { pct: HIT_7D * 100 })}
+        <p className="label-mono mt-1 text-muted-foreground">
+          {day(c.called_at)} · {tr("Stars at call")} {num(c.stars_at_call)}
         </p>
-      </div>
-      <div className="text-sm text-foreground">
-        <Outcome
-          at={c.stars_at_call}
-          later={c.stars_7d}
-          checkedAt={c.checked_7d_at ?? null}
-          needed={HIT_7D}
-          calledAt={c.called_at}
-          afterDays={7}
-        />
+        <p className="mt-3 flex flex-wrap items-baseline justify-between gap-x-3">
+          <span>
+            <span className="num-display text-xl">{h.now === null ? "—" : num(h.now)}</span>{" "}
+            <span className="text-sm text-muted-foreground">
+              {tr("of {line} stars", { line: num(h.line) })}
+            </span>
+          </span>
+          {h.share !== null ? (
+            <span className="label-mono text-foreground/85">{Math.round(h.share * 100)}%</span>
+          ) : null}
+        </p>
+        <span
+          className="mt-2 block h-1.5 track"
+          role="img"
+          aria-label={tr("{pct}% of the way to the 7-day target", {
+            pct: Math.round((h.share ?? 0) * 100),
+          })}
+        >
+          <span
+            className={cn("block h-full", h.past ? "bg-signal bar-tip" : "bg-foreground/60")}
+            style={{ width: `${Math.min(100, Math.max(2, (h.share ?? 0) * 100))}%` }}
+          />
+        </span>
+        <p className="mt-2 mb-3 text-xs text-muted-foreground">
+          {h.past
+            ? tr("Above the hit line. Not a grade yet: it can still drop below by {d}.", {
+                d: day(h.due),
+              })
+            : tr("Hit line: +{pct}% by day 7.", { pct: HIT_7D * 100 })}
+        </p>
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
+          <span className="label-mono text-muted-foreground">
+            {tr("Due")} {day(h.due)}
+          </span>
+          <GradeCountdown due={h.due} />
+        </div>
       </div>
     </li>
   );
 }
 
-/** Presentational Called it block: hit rate, latest rows, and the track-record links. */
+function GradedCard({ c, n }: { c: CallRow; n: number }) {
+  const tr = useT();
+  const num = useNum();
+  const [owner = "", name = ""] = c.full_name.split("/");
+  const state = callState(c);
+  const gone = c.stars_7d === null;
+  return (
+    <li className="card row-tap h-full" data-testid="graded-call">
+      <span className="flex h-6 items-start">
+        <span className="card-tab" data-tone={state === "hit" ? "signal" : "miss"}>
+          <Link
+            to="/calls/$n"
+            params={{ n: String(n) }}
+            className="row-above hover:text-foreground"
+            aria-label={tr("Open the receipt for Call #{n}", { n })}
+          >
+            {callLabel(tr, { n, state })}
+          </Link>
+        </span>
+      </span>
+      <div className="flex flex-1 flex-col px-4 pt-3 pb-4">
+        <Link
+          to="/repo/$owner/$name"
+          params={{ owner, name }}
+          className="row-link block break-all font-mono text-sm hover:text-signal"
+        >
+          <span className="text-muted-foreground">{owner}/</span>
+          {name}
+        </Link>
+        <p className="mt-3 mb-3 flex flex-wrap items-baseline gap-x-2">
+          {gone ? (
+            <span className="text-sm text-foreground">{tr("Repo gone")}</span>
+          ) : (
+            <>
+              <span
+                className={cn(
+                  "num-display text-xl",
+                  state === "hit" ? "text-signal" : "text-destructive",
+                )}
+              >
+                {growth(c.stars_at_call, c.stars_7d ?? c.stars_at_call)}
+              </span>
+              <span className="font-mono text-xs text-muted-foreground">
+                {num(c.stars_at_call)} → {num(c.stars_7d ?? 0)}
+              </span>
+            </>
+          )}
+        </p>
+        <p className="label-mono mt-auto border-t border-border pt-3 text-muted-foreground">
+          {tr("Graded {d}", { d: day(c.checked_7d_at ?? c.called_at) })}
+        </p>
+      </div>
+    </li>
+  );
+}
+
+/** Presentational Called it block: hit rate, open Calls against their hit line, latest results. */
 export function CalledItView({
   record,
   warmupOver,
@@ -81,64 +169,87 @@ export function CalledItView({
 }) {
   const tr = useT();
   const num = useNum();
-  const rows = calls ? latestCalled(calls) : [];
+  const open = calls ? openCalls(calls) : [];
+  const graded = calls ? gradedCalls(calls) : [];
+  const first30 = calls && record.checked30 === 0 ? first30dGrade(calls) : null;
+  const none = warmupOver
+    ? tr("Calls are open: no repo has crossed the line yet")
+    : firstCall
+      ? tr("First call possible {firstCall}", { firstCall })
+      : tr("First call possible after 7 days of readings");
   return (
     <div className="mt-6 min-w-0">
       <p className="label-mono text-muted-foreground">{tr("Called it")}</p>
-      <div className="mt-2 border-l-2 border-signal px-3 py-1">
-        <p className="label-mono text-muted-foreground">{tr("Called it hit rate")}</p>
+      <div className="card mt-2">
+        <span className="flex h-6 items-start">
+          <span className="card-tab">{tr("Called it hit rate")}</span>
+        </span>
         {record.calls === 0 ? (
-          <p className="mt-1 text-sm text-foreground/85">
-            {warmupOver
-              ? tr("Calls are open: no repo has crossed the line yet")
-              : firstCall
-                ? tr("First call possible {firstCall}", { firstCall })
-                : tr("First call possible after 7 days of readings")}
-          </p>
+          <p className="px-4 pt-3 pb-4 text-sm text-foreground/85">{none}</p>
         ) : (
-          <p className="mt-1 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm">
-            <span>
-              <span className="num text-base text-foreground">
-                {rateText(record.hits7, record.checked7) ?? tr("Warming up")}
-              </span>{" "}
-              <span className="text-muted-foreground">
+          <dl className="card-stats px-4 pt-3 pb-4 text-sm">
+            <div>
+              <dt className="label-mono text-muted-foreground">
                 {tr("7-day · {checked7} checked", { checked7: num(record.checked7) })}
-              </span>
-            </span>
-            <span>
-              <span className="num text-base text-foreground">
-                {rateText(record.hits30, record.checked30) ?? tr("Warming up")}
-              </span>{" "}
-              <span className="text-muted-foreground">
+              </dt>
+              <dd className="num-display mt-1 text-2xl">
+                {rateText(record.hits7, record.checked7) ?? tr("Warming up")}
+              </dd>
+            </div>
+            <div>
+              <dt className="label-mono text-muted-foreground">
                 {tr("30-day · {checked30} checked", { checked30: num(record.checked30) })}
-              </span>
-            </span>
-            <span className="text-muted-foreground">
-              {tr(record.calls === 1 ? "{n} call logged" : "{n} calls logged", {
-                n: num(record.calls),
-              })}
-            </span>
-          </p>
+              </dt>
+              <dd className="mt-1">
+                {record.checked30 > 0 ? (
+                  <span className="num-display text-2xl">
+                    {rateText(record.hits30, record.checked30) ?? tr("Warming up")}
+                  </span>
+                ) : first30 !== null ? (
+                  <span className="text-sm text-foreground/85">
+                    {tr("First 30-day grade {d}", { d: day(first30) })}
+                  </span>
+                ) : (
+                  <span className="num-display text-2xl">{tr("Warming up")}</span>
+                )}
+              </dd>
+            </div>
+            <div>
+              <dt className="label-mono text-muted-foreground">{tr("Calls logged")}</dt>
+              <dd className="num-display mt-1 text-2xl">{num(record.calls)}</dd>
+            </div>
+          </dl>
         )}
       </div>
       {error ? null : loading ? (
         <StateBox kind="loading" className="mt-3 p-3">
           {tr("Loading the latest Calls")}
         </StateBox>
-      ) : rows.length === 0 ? (
-        <p className="mt-3 text-sm text-muted-foreground">
-          {warmupOver
-            ? tr("Calls are open: no repo has crossed the line yet")
-            : firstCall
-              ? tr("First call possible {firstCall}", { firstCall })
-              : tr("First call possible after 7 days of readings")}
-        </p>
+      ) : open.length === 0 && graded.length === 0 ? (
+        <p className="mt-3 text-sm text-muted-foreground">{none}</p>
       ) : (
-        <ol className="card mt-3">
-          {rows.map(({ c, n }) => (
-            <CallLine key={c.id} c={c} n={n} />
-          ))}
-        </ol>
+        <>
+          {open.length > 0 ? (
+            <>
+              <p className="label-mono mt-6 text-muted-foreground">{tr("Open Calls")}</p>
+              <ol className="mt-2 grid gap-3 sm:grid-cols-3">
+                {open.map(({ c, n }) => (
+                  <OpenCard key={c.id} c={c} n={n} />
+                ))}
+              </ol>
+            </>
+          ) : null}
+          {graded.length > 0 ? (
+            <>
+              <p className="label-mono mt-6 text-muted-foreground">{tr("Latest results")}</p>
+              <ol className="mt-2 grid gap-3 sm:grid-cols-3">
+                {graded.map(({ c, n }) => (
+                  <GradedCard key={c.id} c={c} n={n} />
+                ))}
+              </ol>
+            </>
+          ) : null}
+        </>
       )}
       <p className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
         <Link

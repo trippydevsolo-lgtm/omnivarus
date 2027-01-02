@@ -28,7 +28,9 @@ import { LazyInView } from "@/components/lazy-in-view";
 import { QdayTopThree } from "@/components/qday-top-three";
 import { SectorHeatBoard, SectorHeatGrid } from "@/components/sector-heat";
 import { HeroDossier } from "@/components/hero-dossier";
-import { RepoLine, SectionLabel } from "@/components/repo-bits";
+import { SectionLabel } from "@/components/repo-bits";
+import { EarlyTopRow } from "@/components/landing-top";
+import { tagFor } from "@/lib/landing-top";
 import {
   Accordion,
   AccordionContent,
@@ -395,7 +397,9 @@ function Index() {
   const dossierRepo = top.find((r) => r.id === data.example?.id) ?? top[1] ?? null;
   const dossierLink = dossierRepo ?? leader;
   const safeRepo = dossierRepo ? { ...dossierRepo, details: data.example?.details ?? null } : null;
-  const earlyTop = rankByEarlySignal(top);
+  // Saved home answers from before the catalogue-wide ranking fall back to the loud rows.
+  const earlyTop = data.early ?? rankByEarlySignal(top);
+  const earlyCalls = data.earlyCalls ?? null;
   const measuredShare = overview.repos > 0 ? overview.measured / overview.repos : 0;
   const sectorMap = new Map(overview.sectors.map((s) => [s.sector, s]));
   // Counted in the database across every tracked repo, refreshed every minute.
@@ -693,7 +697,7 @@ function Index() {
               </div>
               <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-muted-foreground">
                 {tr(
-                  "Among the repos on the radar now, ranked by Early Signal score. Warming-up scores sit after ready ones.",
+                  "Every repo past its 7-day warm-up, ranked by Early Signal score. The big number is the score; momentum is how fast stars are arriving right now.",
                 )}
               </p>
               <div className="card mt-6">
@@ -702,7 +706,14 @@ function Index() {
                     {tr("First sweep in progress — contacts appear within a minute.")}
                   </StateBox>
                 ) : (
-                  earlyTop.map((repo, i) => <RepoLine key={repo.id} repo={repo} rank={i + 1} />)
+                  earlyTop.map((repo, i) => (
+                    <EarlyTopRow
+                      key={repo.id}
+                      repo={repo}
+                      rank={i + 1}
+                      call={tagFor(earlyCalls, repo.full_name)}
+                    />
+                  ))
                 )}
               </div>
               <Link
