@@ -8,9 +8,14 @@ import { buildGraph, GRAPH_SNAPSHOT_KEY } from "./builders.server";
 import { writeSnapshot } from "./page-snapshots.server";
 import {
   authorsSnapshotKey,
+  loadList,
   loadOverview,
+  loadVoteActivity,
   OVERVIEW_SNAPSHOT_KEY,
   readAllAuthorsPacked,
+  SCREENER_DEFAULT_INPUT,
+  screenerSnapshotKey,
+  VOTE_ACTIVITY_SNAPSHOT_KEY,
 } from "./radar.functions";
 import { buildStatus, STATUS_SNAPSHOT_KEY } from "./status.server";
 import { loadCallBoard, loadCalls } from "./early.server";
@@ -37,6 +42,9 @@ export async function refreshSnapshots(): Promise<Record<string, "ok" | "failed"
     // The Sectors page's two reads of the whole catalogue (Table, Heat; Chart reads history).
     [SECTOR_HEAT_SNAPSHOT_KEY, loadSectorHeat],
     [SECTOR_INTEL_SNAPSHOT_KEY, loadSectorIntel],
+    // The Screener's default first page and the vote totals it reads on every visit.
+    [screenerSnapshotKey(SCREENER_DEFAULT_INPUT)!, () => loadList(SCREENER_DEFAULT_INPUT)],
+    [VOTE_ACTIVITY_SNAPSHOT_KEY, loadVoteActivity],
     // Movers' first page in each order, so the default view and its re-sorts read saved rows.
     ...MOVER_SORTS.flatMap((sort) =>
       [false, true].map(
