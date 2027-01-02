@@ -11,7 +11,9 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { allowRepoAdd } from "./repo-add-limit";
 import { sweepIsDue } from "./sweep-gate";
 
-import { hitRecord } from "./early";
+import { WARMUP_DAYS, earlyView, hitRecord } from "./early";
+import { rankByEarlySignal } from "./landing-fx";
+import { callTags } from "./landing-top";
 import { latestGraded } from "./landing-news";
 import { loadCall, loadCallBoard, loadSweepFinds, loadCalls, runSignals } from "./early.server";
 import { loadBuilder } from "./builders.server";
@@ -76,7 +78,7 @@ export const getSignalCounts = createServerFn({ method: "GET" }).handler(
 export async function loadOverview() {
   const db = publicDb();
   const monthAgo = new Date(Date.now() - 30 * 86_400_000).toISOString();
-  const [overview, signals, top, fresh, calls, first] = await Promise.all([
+  const [overview, signals, top, fresh, calls, first, earlyRows] = await Promise.all([
     db.rpc("radar_overview"),
     db.rpc("signal_counts"),
     db
@@ -107,21 +109,45 @@ export async function loadOverview() {
       .order("called_at", { ascending: false })
       .limit(1000),
     db.from("repo_snapshots").select("taken_at").order("taken_at", { ascending: true }).limit(1),
+    // Top 5 right now: the highest ready Early Signal scores across the whole catalogue, not only
+    // the loudest rows above. A few extra rows cover scores that are still too thin to show.
+    db
+      .from("repos")
+      .select(LIST_COLS)
+      .eq("flagged", false)
+      .not("full_name", "imatch", ADULT_FILTER.name)
+      .or(ADULT_FILTER.description)
+      .not("topics", "ov", ADULT_FILTER.topics)
+      .gte("early_days", WARMUP_DAYS)
+      .not("early_score", "is", null)
+      .order("early_score", { ascending: false })
+      .order("momentum", { ascending: false })
+      .limit(40),
   ]);
   if (overview.error) throw new Error("Catalogue unavailable");
+  const earlyPick = earlyRows.error
+    ? null
+    : rankByEarlySignal((earlyRows.data ?? []).filter((r) => earlyView(r).state === "ready"));
   // One bulk spark read for both lists, rather than two successive round trips before SSR.
   const topRows = top.data ?? [];
+  const freshRows = fresh.data ?? [];
   const [sparked, example] = await Promise.all([
-    withSparks([...topRows, ...(fresh.data ?? [])]),
+    withSparks([...topRows, ...freshRows, ...(earlyPick ?? [])]),
     landingExample(topRows),
   ]);
+  const early = earlyPick ? sparked.slice(topRows.length + freshRows.length) : null;
   return {
     overview: {
       ...(overview.data as unknown as Omit<Overview, "seedSteps">),
       seedSteps: SEED_STEPS,
     },
     top: sparked.slice(0, topRows.length),
-    fresh: sparked.slice(topRows.length),
+    fresh: sparked.slice(topRows.length, topRows.length + freshRows.length),
+    early,
+    earlyCalls: callTags(
+      calls.data ?? [],
+      (early ?? rankByEarlySignal(topRows)).map((r) => r.full_name),
+    ),
     signals: signals.error ? null : (signals.data as unknown as SignalCounts),
     record: hitRecord(calls.data ?? []),
     news: latestGraded(calls.data ?? []),

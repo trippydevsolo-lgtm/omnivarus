@@ -4818,5 +4818,19 @@
   "Google or GitHub": "Google 或 GitHub",
   "Sign-in didn't complete. Please try again.": "登录未完成。请重试。",
   "Profile, contact, sign-in and 404 on the card design": "个人资料、联系、登录和 404 采用卡片设计",
-  "Your profile shows your account on a Signed in card, or a Not signed in card with the Sign in button. The contact form sits on a Message card and a sent message on a Sent card. Sign-in buttons share one card, and a failed sign-in now shows its note in your language. The 404 page and the GitHub repository analytics sections are cards. Error notes use a neutral outline instead of red, which stays for Call misses. Fixed the Rival dossier button, which was garbled in Arabic, Hindi, Korean and Chinese. Display only: no database, score, label or Call changes.": "个人资料会在“已登录”卡片上显示你的账户,未登录时显示带登录按钮的“未登录”卡片。联系表单放在“消息”卡片上,发送后的消息放在“已发送”卡片上。登录按钮共用一张卡片,登录失败的提示现在以你的语言显示。404 页面和 GitHub 仓库分析的各部分都改为卡片。错误提示使用中性边框而非红色,红色留给未命中的 Call。修复了在阿拉伯语、印地语、韩语和中文中显示错乱的“对手档案”按钮。仅改变显示:数据库、分数、标签和 Call 均不变。"
+  "Your profile shows your account on a Signed in card, or a Not signed in card with the Sign in button. The contact form sits on a Message card and a sent message on a Sent card. Sign-in buttons share one card, and a failed sign-in now shows its note in your language. The 404 page and the GitHub repository analytics sections are cards. Error notes use a neutral outline instead of red, which stays for Call misses. Fixed the Rival dossier button, which was garbled in Arabic, Hindi, Korean and Chinese. Display only: no database, score, label or Call changes.": "个人资料会在“已登录”卡片上显示你的账户,未登录时显示带登录按钮的“未登录”卡片。联系表单放在“消息”卡片上,发送后的消息放在“已发送”卡片上。登录按钮共用一张卡片,登录失败的提示现在以你的语言显示。404 页面和 GitHub 仓库分析的各部分都改为卡片。错误提示使用中性边框而非红色,红色留给未命中的 Call。修复了在阿拉伯语、印地语、韩语和中文中显示错乱的“对手档案”按钮。仅改变显示:数据库、分数、标签和 Call 均不变。",
+  "Every repo past its 7-day warm-up, ranked by Early Signal score. The big number is the score; momentum is how fast stars are arriving right now.": "所有已过 7 天预热期的仓库，按 Early Signal 分数排序。大数字是分数；动量表示当前星标增长的速度。",
+  "Call #{n} · Open": "Call #{n} · 进行中",
+  "Call #{n} · Hit": "Call #{n} · 命中",
+  "Call #{n} · Miss": "Call #{n} · 未命中",
+  "of {line} stars": "/ {line} 星标",
+  "Above the hit line. Not a grade yet: it can still drop below by {d}.": "已超过命中线。尚未评定：在 {d} 之前仍可能回落到线下。",
+  "Hit line: +{pct}% by day 7.": "命中线：第 7 天前 +{pct}%。",
+  "Graded {d}": "{d} 评定",
+  "First 30-day grade {d}": "首次 30 天评定：{d}",
+  "Calls logged": "已记录的 Call",
+  "Open Calls": "进行中的 Call",
+  "Latest results": "最新结果",
+  "Home Top 5 and Called it, clearer": "首页 Top 5 与 Called it 更清晰",
+  "On the home page, Top 5 right now is now ranked from every repo past its 7-day warm-up, not only the loudest ones, and the big number on each row is the Early Signal score it is ranked by. Momentum sits smaller with its label. A repo that is a Call shows its Call number and Open, Hit or Miss instead of the same Breakout badge. Called it shows the open Calls as cards with stars now against the 7-day hit line and a bar, the last three graded Calls with their results, and the date the first 30-day grade lands instead of Warming up. Display only: no database, score, label, threshold or Call changes.": "首页的 Top 5 right now 现在从所有已过 7 天预热期的仓库中排名，而不只是最热门的那些，每行的大数字就是用于排名的 Early Signal 分数。动量以较小字号并带标签显示。属于 Call 的仓库会显示 Call 编号以及进行中、命中或未命中，而不是相同的 Breakout 徽章。Called it 以卡片展示进行中的 Call，用进度条显示当前星标与 7 天命中线的对比，并列出最近三个已评定 Call 的结果，以及首次 30 天评定的日期，取代“正在预热”。仅为显示变更：数据库、分数、标签、阈值和 Call 均无变化。"
 }

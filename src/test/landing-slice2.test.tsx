@@ -62,18 +62,38 @@ describe("landing Called it states", { timeout: 20_000 }, () => {
     expect(screen.getByRole("link", { name: "Track record →" })).toHaveAttribute("href", "/calls");
   });
 
-  it("shows Due with the date while a Call is ungraded", async () => {
+  it("shows an open Call against its hit line with its due date", async () => {
     const { CalledItView } = await import("@/components/landing-called");
     await mount(
       <CalledItView
         record={record}
         warmupOver
         firstCall={null}
-        calls={[call(1, { called_at: "2026-12-21T11:41:12Z" })]}
+        calls={[call(1, { called_at: "2026-12-21T11:41:12Z", stars_now: 1050 })]}
       />,
     );
-    expect(screen.getByText(/Due/)).toHaveTextContent("28 Dec");
-    expect(screen.getByRole("link", { name: "#1" })).toHaveAttribute("href", "/calls/1");
+    const card = screen.getByTestId("open-call");
+    expect(within(card).getByText("Call #1 · Open")).toBeInTheDocument();
+    expect(within(card).getByText("of 1,100 stars")).toBeInTheDocument();
+    expect(within(card).getByText("50%")).toBeInTheDocument();
+    expect(within(card).getByText(/^Due/)).toHaveTextContent("28 Dec");
+    expect(
+      within(card).getByRole("link", { name: "Open the receipt for Call #1" }),
+    ).toHaveAttribute("href", "/calls/1");
+  });
+
+  it("says a Call above its line is not a grade yet", async () => {
+    const { CalledItView } = await import("@/components/landing-called");
+    await mount(
+      <CalledItView
+        record={record}
+        warmupOver
+        firstCall={null}
+        calls={[call(1, { called_at: "2026-12-21T11:41:12Z", stars_now: 1200 })]}
+      />,
+    );
+    expect(screen.getByText(/Above the hit line. Not a grade yet/)).toBeInTheDocument();
+    expect(screen.queryByText("Call #1 · Hit")).toBeNull();
   });
 
   it("shows a hit and a miss with equal weight, and a gone repo as a miss", async () => {
@@ -84,34 +104,39 @@ describe("landing Called it states", { timeout: 20_000 }, () => {
         warmupOver
         firstCall={null}
         calls={[
-          call(3, {
-            stars_7d: 1200,
-            checked_7d_at: "2026-12-28T00:00:00Z",
-          }),
-          call(2, {
-            stars_7d: 1010,
-            checked_7d_at: "2026-12-28T00:00:00Z",
-          }),
-          call(1, {
-            stars_7d: null,
-            stars_now: null,
-            checked_7d_at: "2026-12-28T00:00:00Z",
-          }),
+          call(3, { stars_7d: 1200, checked_7d_at: "2026-12-28T00:00:00Z" }),
+          call(2, { stars_7d: 1010, checked_7d_at: "2026-12-28T00:00:00Z" }),
+          call(1, { stars_7d: null, stars_now: null, checked_7d_at: "2026-12-28T00:00:00Z" }),
         ]}
       />,
     );
-    expect(screen.getByText("Hit")).toBeInTheDocument();
-    expect(screen.getAllByText("Miss")).toHaveLength(2);
+    const cards = screen.getAllByTestId("graded-call");
+    expect(cards).toHaveLength(3);
+    expect(within(cards[0]!).getByText("Call #3 · Hit")).toBeInTheDocument();
+    expect(within(cards[1]!).getByText("Call #2 · Miss")).toBeInTheDocument();
+    expect(within(cards[2]!).getByText("Call #1 · Miss")).toBeInTheDocument();
     expect(screen.getByText("Repo gone")).toBeInTheDocument();
-    const miss = screen.getAllByText("Miss")[0]!;
-    expect(miss.className).not.toMatch(/muted|opacity-/);
+    const tabs = container.querySelectorAll('[data-testid="graded-call"] .card-tab');
+    expect([...tabs].map((t) => t.getAttribute("data-tone"))).toEqual(["signal", "miss", "miss"]);
+    expect(tabs[0]!.className).toBe(tabs[1]!.className);
     expect(container.querySelector(".opacity-50")).toBeNull();
-    const rows = screen.getAllByRole("listitem");
-    expect(within(rows[1]!).getByText("Miss").className).toBe(
-      within(rows[0]!)
-        .getByText("Hit")
-        .className.replace("border-signal text-signal", "border-destructive text-destructive"),
+    expect(screen.queryByTestId("open-call")).toBeNull();
+  });
+
+  it("says when the first 30-day grade lands instead of Warming up", async () => {
+    const { CalledItView } = await import("@/components/landing-called");
+    await mount(
+      <CalledItView
+        record={record}
+        warmupOver
+        firstCall={null}
+        calls={[
+          call(2, { called_at: "2026-12-25T00:00:00Z" }),
+          call(1, { called_at: "2026-12-21T11:41:12Z" }),
+        ]}
+      />,
     );
+    expect(screen.getByText("First 30-day grade 20 Jan 2027")).toBeInTheDocument();
   });
 
   it("hides the rows on a query error and keeps the track-record link", async () => {
@@ -119,7 +144,7 @@ describe("landing Called it states", { timeout: 20_000 }, () => {
     await mount(
       <CalledItView record={record} warmupOver firstCall={null} calls={[call(1)]} error />,
     );
-    expect(screen.queryByRole("link", { name: "#1" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Open the receipt for Call #1" })).toBeNull();
     expect(screen.queryByText("owner/repo1")).toBeNull();
     expect(screen.getByRole("link", { name: "Track record →" })).toHaveAttribute("href", "/calls");
     expect(screen.getByRole("link", { name: "How calls work" })).toHaveAttribute(

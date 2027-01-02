@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-02",
+    title: msg("Home Top 5 and Called it, clearer"),
+    body: msg(
+      "On the home page, Top 5 right now is now ranked from every repo past its 7-day warm-up, not only the loudest ones, and the big number on each row is the Early Signal score it is ranked by. Momentum sits smaller with its label. A repo that is a Call shows its Call number and Open, Hit or Miss instead of the same Breakout badge. Called it shows the open Calls as cards with stars now against the 7-day hit line and a bar, the last three graded Calls with their results, and the date the first 30-day grade lands instead of Warming up. Display only: no database, score, label, threshold or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-02",
     title: msg("Profile, contact, sign-in and 404 on the card design"),
     body: msg(
       "Your profile shows your account on a Signed in card, or a Not signed in card with the Sign in button. The contact form sits on a Message card and a sent message on a Sent card. Sign-in buttons share one card, and a failed sign-in now shows its note in your language. The 404 page and the GitHub repository analytics sections are cards. Error notes use a neutral outline instead of red, which stays for Call misses. Fixed the Rival dossier button, which was garbled in Arabic, Hindi, Korean and Chinese. Display only: no database, score, label or Call changes.",
