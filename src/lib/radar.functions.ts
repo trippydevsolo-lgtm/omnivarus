@@ -111,25 +111,12 @@ export async function loadOverview() {
       .order("id", { ascending: false })
       .limit(1000),
     db.from("repo_snapshots").select("taken_at").order("taken_at", { ascending: true }).limit(1),
-    // Top 5 right now: the highest ready Early Signal scores across the whole catalogue, not only
-    // the loudest rows above. A few extra rows cover scores that are still too thin to show.
-    db
-      .from("repos")
-      .select(LIST_COLS)
-      .eq("flagged", false)
-      .not("full_name", "imatch", ADULT_FILTER.name)
-      .or(ADULT_FILTER.description)
-      .not("topics", "ov", ADULT_FILTER.topics)
-      .gte("early_days", WARMUP_DAYS)
-      .not("early_score", "is", null)
-      .order("early_score", { ascending: false })
-      .order("momentum", { ascending: false })
-      .limit(40),
+    // Top 5 right now: the first rows of the Call board itself (same filters and order), so a repo
+    // called in the last 30 days is left out here too and shows in Called it right below instead.
+    loadCallBoard({ ...BOARD_DEFAULT_INPUT }).catch(() => null),
   ]);
   if (overview.error) throw new Error("Catalogue unavailable");
-  const earlyPick = earlyRows.error
-    ? null
-    : rankByEarlySignal((earlyRows.data ?? []).filter((r) => earlyView(r).state === "ready"));
+  const earlyPick = earlyRows ? earlyRows.rows.slice(0, 5) : null;
   // One bulk spark read for both lists, rather than two successive round trips before SSR.
   const topRows = top.data ?? [];
   const freshRows = fresh.data ?? [];

@@ -27,7 +27,7 @@ const shortDay = (iso: string) =>
   new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 
 /** A 0–100 track with the rule's line marked, so "how close" reads at a glance. */
-function StatusTag({ s }: { s: BoardStatus }) {
+export function StatusTag({ s }: { s: BoardStatus }) {
   const tr = useT();
   if (s.kind === "called")
     return (
