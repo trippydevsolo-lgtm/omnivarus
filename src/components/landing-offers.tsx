@@ -11,7 +11,7 @@ import type { HitRecord } from "@/components/landing-called";
 import { HIT_7D, rateText } from "@/lib/early";
 import { starPath } from "@/lib/hero-dossier";
 import type { GradedNews } from "@/lib/landing-news";
-import { landingSafeChecks, safeStateLabel, type SafeRepo } from "@/lib/landing-safe";
+import { landingSafeChecks, safeCheckStateLabel, type SafeRepo } from "@/lib/landing-safe";
 import type { LandingScan } from "@/lib/landing-scan";
 import { stagger } from "@/lib/landing-fx";
 import { migrationGuide, scanGrade } from "@/lib/pq";
@@ -257,7 +257,7 @@ function DossierTrust({ repo }: { repo: OfferData["safe"] }) {
                 <span className="truncate">{tr(c.label)}</span>
               </span>
               <span className="label-mono shrink-0 text-muted-foreground">
-                {tr(safeStateLabel(c.state))}
+                {tr(safeCheckStateLabel(c))}
               </span>
             </li>
           ))}

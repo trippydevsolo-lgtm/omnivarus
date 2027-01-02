@@ -4885,5 +4885,9 @@
   "Fork jumps": "포크 급증",
   "New contributors": "새 기여자",
   "Commit heartbeat": "커밋 심박",
-  "Notable builders": "주목할 빌더"
+  "Notable builders": "주목할 빌더",
+  "Build with us": "함께 만들기",
+  "Method & FAQ": "방법론과 자주 묻는 질문",
+  "Home page polish: clearer safety check, tidier phone swipes": "홈 페이지 다듬기: 더 분명한 안전 점검, 휴대폰에서 깔끔한 스와이프",
+  "In the home page's \"Is it safe?\" list, the malware guard now says No flags or Flagged instead of Not found, which read as if there were no guard. On phones, the Call tags on Called it have a bigger tap area, and the cards at the edges of the Q-Day top 3 fade out instead of showing cut-off words. The chapter rail on desktop is now translated and sits on the right in Arabic, and the Arabic text for the Sectors section and the Calls cards was rewritten by hand. Display only: no database, score, label or Call changes.": "홈의 \"안전한가요?\" 목록에서 악성코드 가드는 이제 \"찾지 못함\" 대신 \"플래그 없음\" 또는 \"플래그됨\"으로 표시합니다. 이전 표현은 가드가 없는 것처럼 읽혔습니다. 휴대폰에서는 Called it의 Call 태그 탭 영역이 넓어졌고, Q-Day 상위 3의 가장자리 카드는 잘린 글자 대신 흐려집니다. 데스크톱의 챕터 레일은 이제 번역되며 아랍어에서는 오른쪽에 놓입니다. 섹터 섹션과 Calls 카드의 아랍어 문구는 직접 다시 썼습니다. 표시만 변경: 데이터베이스, 점수, 라벨, Call 변경 없음."
 }

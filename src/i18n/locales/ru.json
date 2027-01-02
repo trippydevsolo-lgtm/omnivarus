@@ -4885,5 +4885,9 @@
   "Fork jumps": "Скачки форков",
   "New contributors": "Новые участники",
   "Commit heartbeat": "Пульс коммитов",
-  "Notable builders": "Известные разработчики"
+  "Notable builders": "Известные разработчики",
+  "Build with us": "Стройте с нами",
+  "Method & FAQ": "Методика и вопросы",
+  "Home page polish: clearer safety check, tidier phone swipes": "Доводка главной: понятнее проверка безопасности, аккуратнее свайп на телефоне",
+  "In the home page's \"Is it safe?\" list, the malware guard now says No flags or Flagged instead of Not found, which read as if there were no guard. On phones, the Call tags on Called it have a bigger tap area, and the cards at the edges of the Q-Day top 3 fade out instead of showing cut-off words. The chapter rail on desktop is now translated and sits on the right in Arabic, and the Arabic text for the Sectors section and the Calls cards was rewritten by hand. Display only: no database, score, label or Call changes.": "В списке «Это безопасно?» на главной защита от вредоносного ПО теперь пишет «Без отметок» или «Отмечен» вместо «Не найдено», что читалось так, будто защиты нет. На телефонах у меток Call в Called it больше область нажатия, а карточки по краям топ-3 Q-Day плавно гаснут вместо обрезанных слов. Полоса разделов на компьютере теперь переведена и в арабском стоит справа, а арабский текст раздела «Секторы» и карточек Calls переписан вручную. Только отображение: без изменений в базе данных, оценках, метках и Calls."
 }

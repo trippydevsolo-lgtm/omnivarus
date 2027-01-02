@@ -4885,5 +4885,9 @@
   "Fork jumps": "Saltos de forks",
   "New contributors": "Novos contribuidores",
   "Commit heartbeat": "Pulso de commits",
-  "Notable builders": "Desenvolvedores notáveis"
+  "Notable builders": "Desenvolvedores notáveis",
+  "Build with us": "Construa conosco",
+  "Method & FAQ": "Método e perguntas frequentes",
+  "Home page polish: clearer safety check, tidier phone swipes": "Acabamento da página inicial: verificação de segurança mais clara e deslize mais limpo no celular",
+  "In the home page's \"Is it safe?\" list, the malware guard now says No flags or Flagged instead of Not found, which read as if there were no guard. On phones, the Call tags on Called it have a bigger tap area, and the cards at the edges of the Q-Day top 3 fade out instead of showing cut-off words. The chapter rail on desktop is now translated and sits on the right in Arabic, and the Arabic text for the Sectors section and the Calls cards was rewritten by hand. Display only: no database, score, label or Call changes.": "Na lista \"É seguro?\" da página inicial, a proteção contra malware agora diz \"Sem sinalizações\" ou \"Sinalizado\" em vez de \"Não encontrado\", que parecia dizer que não havia proteção. No celular, as etiquetas Call do Called it têm uma área de toque maior, e os cartões nas bordas do top 3 do Q-Day esmaecem em vez de mostrar palavras cortadas. A barra de capítulos no computador agora está traduzida e fica à direita em árabe, e o texto árabe da seção Setores e dos cartões de Calls foi reescrito à mão. Apenas visual: sem mudanças no banco de dados, pontuações, rótulos ou Calls."
 }

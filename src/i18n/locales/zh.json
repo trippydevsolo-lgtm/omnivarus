@@ -4885,5 +4885,9 @@
   "Fork jumps": "Fork 跃升",
   "New contributors": "新贡献者",
   "Commit heartbeat": "提交心跳",
-  "Notable builders": "知名开发者"
+  "Notable builders": "知名开发者",
+  "Build with us": "与我们共建",
+  "Method & FAQ": "方法与常见问题",
+  "Home page polish: clearer safety check, tidier phone swipes": "首页打磨：更清楚的安全检查，手机上更整齐的滑动",
+  "In the home page's \"Is it safe?\" list, the malware guard now says No flags or Flagged instead of Not found, which read as if there were no guard. On phones, the Call tags on Called it have a bigger tap area, and the cards at the edges of the Q-Day top 3 fade out instead of showing cut-off words. The chapter rail on desktop is now translated and sits on the right in Arabic, and the Arabic text for the Sectors section and the Calls cards was rewritten by hand. Display only: no database, score, label or Call changes.": "首页「安全吗？」列表中，恶意软件防护现在显示「无标记」或「已标记」，不再显示「未找到」，后者读起来像是没有防护。在手机上，Called it 里的 Call 标签点击区域更大，Q-Day 前三名两侧的卡片会淡出，不再露出被截断的文字。桌面端的章节导航已翻译，阿拉伯语下位于右侧；板块部分和 Calls 卡片的阿拉伯语文字已人工重写。仅显示变化：数据库、分数、标签和 Call 均未改变。"
 }

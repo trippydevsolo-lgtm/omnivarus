@@ -3,16 +3,17 @@ import type { CSSProperties } from "react";
 // Landing page chapters and the small maths behind its reveal effects. Pure, so it is tested.
 
 import { earlyView } from "@/lib/early";
+import { msg } from "@/i18n/messages";
 
 export const CHAPTERS = [
-  { id: "what", label: "What it is" },
-  { id: "radar", label: "Live radar" },
-  { id: "early", label: "Early Signal" },
-  { id: "sectors", label: "Sectors" },
-  { id: "dossier", label: "Dossier" },
-  { id: "qday", label: "Q-Day" },
-  { id: "open", label: "Build with us" },
-  { id: "method", label: "Method & FAQ" },
+  { id: "what", label: msg("What it is") },
+  { id: "radar", label: msg("Live radar") },
+  { id: "early", label: msg("Early Signal") },
+  { id: "sectors", label: msg("Sectors") },
+  { id: "dossier", label: msg("Dossier") },
+  { id: "qday", label: msg("Q-Day") },
+  { id: "open", label: msg("Build with us") },
+  { id: "method", label: msg("Method & FAQ") },
 ] as const;
 
 export type ChapterId = (typeof CHAPTERS)[number]["id"];

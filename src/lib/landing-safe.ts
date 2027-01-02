@@ -12,6 +12,8 @@ export type SafeCheck = {
   label: string;
   state: SafeState;
   note: string;
+  /** Own wording for the state, where Found / Not found would mislead (the malware guard). */
+  stateLabel?: string;
   days?: string;
 };
 
@@ -47,6 +49,8 @@ export function landingSafeChecks(repo: SafeRepo, now: number): SafeCheck[] {
       id: "guard",
       label: msg("Malware guard"),
       state: repo.flagged ? "found" : "none",
+      // "Not found" next to "Malware guard" reads as if there were no guard: say what it found.
+      stateLabel: repo.flagged ? msg("Flagged") : msg("No flags"),
       note: repo.flagged
         ? msg("A stored flag means look closer.")
         : msg("No stored flag. A clean result is not a guarantee."),
@@ -66,6 +70,11 @@ function pushNote(days: string): string {
   if (days === "0") return msg("Pushed today");
   if (days === "1") return msg("Pushed yesterday");
   return msg("{days} days since last push");
+}
+
+/** The word shown for a check's state: its own wording when it has one. */
+export function safeCheckStateLabel(check: Pick<SafeCheck, "state" | "stateLabel">): string {
+  return check.stateLabel ?? safeStateLabel(check.state);
 }
 
 export function safeStateLabel(state: SafeState): string {

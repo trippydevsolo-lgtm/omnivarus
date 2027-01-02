@@ -4885,5 +4885,9 @@
   "Fork jumps": "フォーク急増",
   "New contributors": "新しいコントリビューター",
   "Commit heartbeat": "コミットの鼓動",
-  "Notable builders": "注目のビルダー"
+  "Notable builders": "注目のビルダー",
+  "Build with us": "一緒に作る",
+  "Method & FAQ": "方法論とよくある質問",
+  "Home page polish: clearer safety check, tidier phone swipes": "ホームページの仕上げ：分かりやすい安全チェックとスマホでのきれいなスワイプ",
+  "In the home page's \"Is it safe?\" list, the malware guard now says No flags or Flagged instead of Not found, which read as if there were no guard. On phones, the Call tags on Called it have a bigger tap area, and the cards at the edges of the Q-Day top 3 fade out instead of showing cut-off words. The chapter rail on desktop is now translated and sits on the right in Arabic, and the Arabic text for the Sectors section and the Calls cards was rewritten by hand. Display only: no database, score, label or Call changes.": "ホームの「安全？」リストで、マルウェアガードは「見つかりません」ではなく「フラグなし」または「フラグあり」と表示するようになりました。以前はガードがないように読めたためです。スマホでは Called it の Call タグのタップ範囲が広がり、Q-Day トップ3の端のカードは途切れた文字を見せずにフェードします。デスクトップの章レールは翻訳され、アラビア語では右側に表示されます。セクターとCallsカードのアラビア語は手作業で書き直しました。表示のみ：データベース、スコア、ラベル、Callの変更はありません。"
 }
