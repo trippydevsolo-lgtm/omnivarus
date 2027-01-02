@@ -187,7 +187,7 @@ describe("landing safety checklist", { timeout: 20_000 }, () => {
     }
   });
 
-  it("shows Found, Not found and Not checked, and the warming state without a third repo", async () => {
+  it("shows Found, No flags and Not checked, and the warming state without a third repo", async () => {
     const { SafeChecklist } = await import("@/components/landing-safe");
     const { unmount } = await mount(
       <SafeChecklist
@@ -206,7 +206,8 @@ describe("landing safety checklist", { timeout: 20_000 }, () => {
       screen.getByText("We can't promise. Here's what we checked, and what we didn't."),
     ).toBeInTheDocument();
     expect(screen.getAllByText("Found").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Not found").length).toBeGreaterThan(0);
+    // The malware guard names its own result; "Not found" there read as if there were no guard.
+    expect(screen.getByText("No flags")).toBeInTheDocument();
     expect(screen.getAllByText("Not checked").length).toBeGreaterThan(0);
     expect(screen.queryByText(/safe to use/i)).toBeNull();
     expect(
