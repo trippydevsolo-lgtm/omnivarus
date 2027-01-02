@@ -313,7 +313,7 @@
   "Watchlist": "Watchlist",
   "Methodology and quick answers": "Method и частые вопросы",
   "Get your badge": "Получить значок",
-  "Contact": "Контакт",
+  "Contact": "Контакты",
   "Takedown and corrections": "Удаление и исправления",
   "Search repositories": "Поиск репозиториев",
   "Search the monitored catalogue or type owner/name to open any repository. Adding a new one needs sign-in.": "Поиск по отслеживаемому каталогу или владельцу типа / имени, чтобы открыть любое хранилище. Добавление нового требует входа.",
@@ -1046,10 +1046,10 @@
   "Legal pages": "Юридические страницы",
   "Terms": "Условия",
   "Privacy": "Конфиденциальность",
-  "Cookies": "Купить",
-  "Disclaimer": "отказ от ответственности",
-  "Takedown": "Назад",
-  "This page is a translation for convenience. The English version is the one that applies if the two differ.": "Эта страница - перевод для удобства. Английская версия - та, которая применяется, если они отличаются.",
+  "Cookies": "Cookie-файлы",
+  "Disclaimer": "Отказ от ответственности",
+  "Takedown": "Удаление",
+  "This page is a translation for convenience. The English version is the one that applies if the two differ.": "Эта страница переведена для удобства. Если она расходится с английской версией, действует английская.",
   "Omnivarus is run by {operator}, in {country}.": "Omnivarus, в котором {operator}, в {country}.",
   "Legal questions, corrections and takedowns:": "Правовые вопросы, исправления и изъятия:",
   "Privacy and data requests:": "Запросы на конфиденциальность и данные:",
@@ -4788,5 +4788,8 @@
   "The title at the top of every page is now centered like the landing page: the breadcrumbs, the small label, the big heading, the intro and the buttons right under it. Section headings further down stay lined up with the tables and text they belong to, so pages still read left to right, and right to left in Arabic. Display only: no database, score, label or Call changes.": "Заголовок вверху каждой страницы теперь выровнен по центру, как на главной: навигационная цепочка, маленькая метка, крупный заголовок, вступление и кнопки сразу под ним. Заголовки разделов ниже остаются выровненными по таблицам и тексту, к которым относятся, поэтому страницы по-прежнему читаются слева направо, а на арабском — справа налево. Только отображение: база данных, оценки, метки и Calls не меняются.",
   "Changelog entries, pages, top": "Записи Changelog, страницы, сверху",
   "The Changelog on day cards": "Changelog на карточках по дням",
-  "Each day on the Changelog and Method changes is now one card, with its date in the tab on top and the newest day marked Latest. Search, sort, dates and topics sit together in one filter card, the count and page buttons sit above the list as on the Call board, and the selected topic uses the underline. Wrong labels and intros are fixed in Arabic, German, Korean, Japanese, Chinese, Hindi, Russian, Spanish and Portuguese. Display only: no database, score, label or Call changes.": "Каждый день в Changelog и в изменениях методики теперь одна карточка: дата во вкладке сверху, самый свежий день отмечен как Новое. Поиск, сортировка, даты и темы собраны в одной карточке фильтров, счётчик и кнопки страниц стоят над списком, как на доске Call, а выбранная тема подчёркнута. Исправлены неверные подписи и вступления на арабском, немецком, корейском, японском, китайском, хинди, русском, испанском и португальском. Только отображение: без изменений в базе данных, оценках, метках и Calls."
+  "Each day on the Changelog and Method changes is now one card, with its date in the tab on top and the newest day marked Latest. Search, sort, dates and topics sit together in one filter card, the count and page buttons sit above the list as on the Call board, and the selected topic uses the underline. Wrong labels and intros are fixed in Arabic, German, Korean, Japanese, Chinese, Hindi, Russian, Spanish and Portuguese. Display only: no database, score, label or Call changes.": "Каждый день в Changelog и в изменениях методики теперь одна карточка: дата во вкладке сверху, самый свежий день отмечен как Новое. Поиск, сортировка, даты и темы собраны в одной карточке фильтров, счётчик и кнопки страниц стоят над списком, как на доске Call, а выбранная тема подчёркнута. Исправлены неверные подписи и вступления на арабском, немецком, корейском, японском, китайском, хинди, русском, испанском и португальском. Только отображение: без изменений в базе данных, оценках, метках и Calls.",
+  "Translation": "Перевод",
+  "Legal pages on the card design": "Юридические страницы на карточках",
+  "Terms, Privacy, Cookies, Disclaimer and Takedown now share a tab row with the page you are on underlined, an On this page card with numbered links to each section, numbered section headings and a Contact card at the end. On translated pages the note that the English version applies sits in its own card. The legal text itself is unchanged, and wrong labels are fixed in Arabic, German, Japanese, Chinese, Russian, Portuguese and Hindi. Display only: no database, score, label or Call changes.": "Условия, Конфиденциальность, Cookie-файлы, Отказ от ответственности и Удаление теперь используют общий ряд вкладок с подчёркнутой текущей страницей, карточку «На этой странице» с нумерованными ссылками на каждый раздел, нумерованные заголовки разделов и карточку контактов в конце. На переведённых страницах пометка о том, что действует английская версия, вынесена в отдельную карточку. Сам юридический текст не изменился; исправлены неверные подписи на арабском, немецком, японском, китайском, русском, португальском и хинди. Только отображение: без изменений в базе данных, оценках, метках и Calls."
 }
