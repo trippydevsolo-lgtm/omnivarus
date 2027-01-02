@@ -6,6 +6,20 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    # Build tools the Lovable platform keeps in step with each other. Bumping them on their own broke
+    # the types (400 errors) and the build in #285, so they are updated with the platform, not here.
+    # ESLint majors need eslint and @eslint/js to move together (#288), so they are done by hand.
+    ignore:
+      - dependency-name: "@tanstack/react-router"
+      - dependency-name: "@tanstack/react-start"
+      - dependency-name: "@tanstack/router-plugin"
+      - dependency-name: "@lovable.dev/vite-tanstack-config"
+      - dependency-name: "nitro"
+      - dependency-name: "vite"
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@eslint/js"
+        update-types: ["version-update:semver-major"]
     groups:
       minor-and-patch:
         update-types: ["minor", "patch"]
