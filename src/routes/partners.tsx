@@ -65,6 +65,7 @@ function Partners() {
         {WAYS.map((w) => (
           <li key={w.title} className="flex">
             <InfoCard
+              level={2}
               tab={tr(w.tab)}
               tone="signal"
               className="w-full"

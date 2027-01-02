@@ -1230,6 +1230,12 @@ main section[data-chapter] {
   position: relative;
   z-index: 1;
 }
+/* A link that sits above the row overlay keeps a 24px-tall tap area without moving the layout. */
+:where(a.row-above)::before {
+  content: "";
+  position: absolute;
+  inset: -4px -2px;
+}
 
 /* Small standalone mono links ("Full history", "Read the full method"…) get a 24px-tall tap area
    from an invisible layer, so the layout doesn't move. Links inside running text are left alone. */
@@ -1501,7 +1507,7 @@ main section[data-chapter] {
     box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--foreground) 10%, transparent);
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.5rem), calc(100% - 0.5rem) 100%, 0 100%);
     font-family: var(--font-mono);
-    font-size: 0.625rem;
+    font-size: 0.6875rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--muted-foreground);
@@ -1623,7 +1629,7 @@ main section[data-chapter] {
     min-height: 2rem;
     padding: 0 0.75rem;
     font-family: var(--font-mono);
-    font-size: 0.625rem;
+    font-size: 0.6875rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--signal);

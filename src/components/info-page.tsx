@@ -72,7 +72,10 @@ export function InfoCard({
   children,
   foot,
   className,
+  level = 3,
 }: {
+  /** Heading level of the title: 2 for cards that sit straight under the page title. */
+  level?: 2 | 3;
   tab?: ReactNode;
   tone?: "signal" | "warn";
   title?: ReactNode;
@@ -80,6 +83,7 @@ export function InfoCard({
   foot?: ReactNode;
   className?: string;
 }) {
+  const H = level === 2 ? "h2" : "h3";
   return (
     <div className={cn("card", className)}>
       {tab ? (
@@ -88,7 +92,7 @@ export function InfoCard({
         </p>
       ) : null}
       <div className={cn("flex-1 px-5 pb-5", tab ? "pt-3" : "pt-5")}>
-        {title ? <h3 className="font-bold leading-snug text-foreground">{title}</h3> : null}
+        {title ? <H className="font-bold leading-snug text-foreground">{title}</H> : null}
         {children ? (
           <div
             className={cn(
