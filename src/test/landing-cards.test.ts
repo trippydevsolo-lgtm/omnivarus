@@ -23,10 +23,12 @@ describe("landing card system", () => {
     expect(read("components/hero-dossier.tsx")).toContain('"hero-dossier card card-wide min-w-0"');
   });
 
-  it("gives each offer a numbered tab and an outlined action in its footer", () => {
-    const src = read("routes/index.tsx");
+  it("gives each offer a numbered tab, a framed live view and a text link (bento, 2 Jan 2027)", () => {
+    const src = read("components/landing-offers.tsx");
     expect(src).toContain('className="card-tab num"');
-    expect(src).toContain('className="btn-cut min-h-11"');
+    expect(src).toContain("offer-frame");
+    expect(src).not.toContain("btn-cut");
+    expect(read("routes/index.tsx")).toContain("<LandingOffers");
   });
 
   it("translates the contributor commit count instead of adding an English s", () => {

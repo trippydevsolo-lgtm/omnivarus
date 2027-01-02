@@ -84,7 +84,9 @@ describe("landing tools strip", () => {
     const src = readFileSync(join(ROUTES, "compare.tsx"), "utf8");
     expect(src).toMatch(/const KEYS = \["a", "b", "c", "d"\] as const/);
     expect(COMPARE_MAX).toBe(4);
-    const home = readFileSync(join(ROOT, "src/routes/index.tsx"), "utf8");
+    const home =
+      readFileSync(join(ROOT, "src/routes/index.tsx"), "utf8") +
+      readFileSync(join(ROOT, "src/components/landing-offers.tsx"), "utf8");
     expect(home).toMatch(/Compare up to four/);
     expect(home).not.toMatch(/Compare up to five/);
   });
@@ -105,7 +107,9 @@ describe("landing tools strip", () => {
 
 describe("landing FAQ additions", { timeout: 20_000 }, () => {
   it("adds the fake-stars and advice questions to the home FAQ list", () => {
-    const home = readFileSync(join(ROOT, "src/routes/index.tsx"), "utf8");
+    const home =
+      readFileSync(join(ROOT, "src/routes/index.tsx"), "utf8") +
+      readFileSync(join(ROOT, "src/components/landing-offers.tsx"), "utf8");
     expect(home).toContain("LANDING_FAQ_FAKE");
     expect(home).toContain("LANDING_FAQ_ADVICE");
     expect(LANDING_FAQ_FAKE.q).toBe("How do you handle fake stars and malware lures?");
@@ -155,7 +159,9 @@ describe("landing FAQ additions", { timeout: 20_000 }, () => {
 
 describe("landing claims", () => {
   it("drops unbacked lines and keeps the hero headline", () => {
-    const home = readFileSync(join(ROOT, "src/routes/index.tsx"), "utf8");
+    const home =
+      readFileSync(join(ROOT, "src/routes/index.tsx"), "utf8") +
+      readFileSync(join(ROOT, "src/components/landing-offers.tsx"), "utf8");
     expect(home).toContain("See the next breakout repo");
     expect(home).toContain("before everyone else.");
     expect(home).not.toContain("before they reach the trending lists");

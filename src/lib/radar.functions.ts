@@ -1,3 +1,4 @@
+import { pickLandingScan, type LandingScan } from "./landing-scan";
 import { createServerFn } from "@tanstack/react-start";
 import { sectorActivity, type ActivityInput } from "./sector-activity";
 import { sectorBreadth, type BreadthInput } from "./sector-breadth";
@@ -122,9 +123,10 @@ export async function loadOverview() {
   // One bulk spark read for both lists, rather than two successive round trips before SSR.
   const topRows = top.data ?? [];
   const freshRows = fresh.data ?? [];
-  const [sparked, example] = await Promise.all([
+  const [sparked, example, scan] = await Promise.all([
     withSparks([...topRows, ...freshRows, ...(earlyPick ?? [])]),
     landingExample(topRows),
+    landingScan().catch(() => null),
   ]);
   const early = earlyPick ? sparked.slice(topRows.length + freshRows.length) : null;
   return {
@@ -146,7 +148,39 @@ export async function loadOverview() {
     news: latestGraded(calls.data ?? []),
     since: first.data?.[0]?.taken_at ?? null,
     example,
+    // The newest stored post-quantum scan for the "Test the cryptography" tile; null when none fits.
+    scan,
   };
+}
+
+/**
+ * The newest stored post-quantum scans, kept to repos the radar itself would show (same flag, adult
+ * and Not featured filters as the top list). Two small reads. Display only.
+ */
+async function landingScan(): Promise<LandingScan | null> {
+  const db = publicDb();
+  const { data } = await db
+    .from("pq_scans")
+    .select(
+      "repo_id, full_name, score, scanned_at, families:result->families, pqc:result->pqc, codeSearched:result->codeSearched",
+    )
+    .order("scanned_at", { ascending: false })
+    .limit(12);
+  const rows = (data ?? []) as unknown as Parameters<typeof pickLandingScan>[0];
+  if (rows.length === 0) return null;
+  const { data: ok } = await db
+    .from("repos")
+    .select("id")
+    .in(
+      "id",
+      rows.map((r) => r.repo_id),
+    )
+    .eq("flagged", false)
+    .not("full_name", "imatch", ADULT_FILTER.name)
+    .or(ADULT_FILTER.description)
+    .not("topics", "ov", ADULT_FILTER.topics)
+    .eq("not_featured", false);
+  return pickLandingScan(rows, new Set((ok ?? []).map((r) => Number(r.id))));
 }
 
 /** Days of readings a repo needs before the landing shows it as the example dossier. */
@@ -190,7 +224,8 @@ async function landingExample(
 // Reuse only a completed public result for 90 seconds (readings land hourly; live pings refetch). A pending promise must never cross
 // requests: Workers cannot perform another request's I/O if its original request has ended.
 const OVERVIEW_TTL_MS = 90_000;
-export const OVERVIEW_SNAPSHOT_KEY = "overview:v1";
+// v2 (2 Jan 2027): adds the feature tiles' stored scan and the graded Call's star counts.
+export const OVERVIEW_SNAPSHOT_KEY = "overview:v2";
 /** A saved Homepage or Builders answer older than this is rebuilt by the visitor; the tick refreshes them every few minutes. */
 const SNAPSHOT_MAX_AGE_MS = 10 * 60 * 1000;
 let overviewCache: { at: number; value: Awaited<ReturnType<typeof loadOverview>> } | null = null;

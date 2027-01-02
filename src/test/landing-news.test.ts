@@ -34,7 +34,8 @@ describe("latestGraded", () => {
       }),
       call({ id: 12, full_name: "c/three", called_at: "2026-12-25T00:00:00Z" }),
     ]);
-    expect(out).toEqual({ n: 2, fullName: "b/two", hit: true, pct: 293 });
+    expect(out).toMatchObject({ n: 2, fullName: "b/two", hit: true, pct: 293 });
+    expect(out).toMatchObject({ base: 100, later: 393 });
   });
 
   it("reports a miss honestly, with no gain when the repo had no reading", () => {

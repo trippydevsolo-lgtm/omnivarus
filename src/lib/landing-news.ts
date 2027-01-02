@@ -18,6 +18,10 @@ export type GradedNews = {
   hit: boolean;
   /** Whole-percent 7-day gain, or null when the repo had no reading at the mark. */
   pct: number | null;
+  /** Stars stored at the call. Missing from home snapshots saved before 2 Jan 2027. */
+  base?: number;
+  /** Stars read at the day-7 mark, or null when the repo was gone. */
+  later?: number | null;
 };
 
 export function latestGraded(calls: NewsCall[]): GradedNews | null {
@@ -37,5 +41,12 @@ export function latestGraded(calls: NewsCall[]): GradedNews | null {
     c.stars_7d !== null && c.stars_at_call > 0
       ? Math.round(((c.stars_7d - c.stars_at_call) / c.stars_at_call) * 100)
       : null;
-  return { n, fullName: c.full_name, hit: outcome === "hit", pct };
+  return {
+    n,
+    fullName: c.full_name,
+    hit: outcome === "hit",
+    pct,
+    base: c.stars_at_call,
+    later: c.stars_7d,
+  };
 }
