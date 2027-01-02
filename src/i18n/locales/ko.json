@@ -3541,7 +3541,6 @@
   "Omnivarus is a free website that watches public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, before they reach the trending lists. It is made for developers and writers who want to know what is rising while it is still small.": "Omnivarus는 GitHub의 공개 코드 프로젝트(저장소)를 {SECTOR_COUNT}개 섹터에서 지켜보는 무료 웹사이트입니다. 매시간 스타, 포크, 커밋을 기록해 트렌드 목록에 오르기 전에 실제로 빨라지는 프로젝트를 보여 줍니다. 아직 작을 때 무엇이 오르는지 알고 싶은 개발자와 필자를 위한 사이트입니다.",
   "Live dossier": "실시간 도시어",
   "Why it stands out": "눈에 띄는 이유",
-  "A second live dossier appears here once two repos are on the radar.": "레이더에 저장소가 두 개 있으면 여기에 두 번째 실시간 도시어가 나타납니다.",
   "Measured windows only: an ≈ estimate adds 0. Each window adds at most +100%.": "측정된 구간만 사용합니다. ≈ 추정값은 0으로 더합니다. 각 구간은 최대 +100%까지 더합니다.",
   "Compared with the latest snapshot old enough for that window. Until then a ≈ estimate is shown.": "그 구간에 충분히 오래된 최신 스냅샷과 비교합니다. 그전에는 ≈ 추정값을 보여 줍니다.",
   "0 when the repo has no stars.": "저장소에 스타가 없으면 0입니다.",
@@ -4853,7 +4852,6 @@
   "{hits} of {checked} hit at day 30": "30일째 {checked}건 중 {hits}건 적중",
   "30-day grades after the first month": "30일 평가는 첫 달 이후",
   "Radar legend": "레이더 범례",
-  "Colour = sector": "색 = 섹터",
   "Pulsing glow = top 5 by momentum": "깜빡이는 빛 = 모멘텀 상위 5개",
   "Smaller = lower rank (6–15, then 16+)": "작을수록 낮은 순위 (6–15위, 그다음 16위+)",
   "Spotted before it trended": "뜨기 전에 포착",
@@ -4873,5 +4871,10 @@
   "Offers a PC version of a game that has none": "PC판이 없는 게임의 PC판을 제공함",
   "Part of a same-day star batch": "같은 날 스타 묶음의 일부",
   "Activity check: made the same day as repos from {owners} other owners that all sit at nearly the same star count ({stars}), with only a few commits, and one of them is already flagged. Lure networks star a whole batch at once.": "활동 검사: 거의 같은 스타 수({stars})인 다른 소유자 {owners}명의 저장소와 같은 날 만들어졌고, 커밋이 적으며, 그중 하나는 이미 표시되어 있습니다. 미끼 네트워크는 묶음 전체에 한꺼번에 스타를 줍니다.",
-  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "멀웨어 가드가 표시한 저장소를 숨깁니다. 일부를 놓칠 수 있습니다: <0>신고하기</0>를 누르면 확인하겠습니다."
+  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "멀웨어 가드가 표시한 저장소를 숨깁니다. 일부를 놓칠 수 있습니다: <0>신고하기</0>를 누르면 확인하겠습니다.",
+  "Colour = sector group, as on the chips above": "색상 = 섹터 그룹(위 칩과 같음)",
+  "Sectors, swipe for more": "섹터, 밀어서 더 보기",
+  "Show the formulas": "공식 보기",
+  "A shorter, clearer home page": "더 짧고 명확해진 홈",
+  "The home page is shorter: the space between sections is trimmed, the second live dossier in the Dossier section is gone (the one at the top stays), and the formulas fold behind one Show the formulas button above Honest answers. Radar dots are now coloured by sector group, and each filter chip shows its colour, so the chips are the key. The Early Signal weights show their final numbers at once instead of counting up. In Built in the open, stars and forks appear once they reach 10. On phones, the six ways to contribute are short rows and the sectors are one swipe row. Display only: no database, score, label or Call changes.": "홈 페이지가 짧아졌습니다. 섹션 사이 여백을 줄이고, Dossier 섹션의 두 번째 라이브 Dossier를 뺐으며(위쪽 것은 그대로), 공식은 솔직한 답변 위의 공식 보기 버튼 안에 접어 두었습니다. 레이더 점은 이제 섹터 그룹별로 색이 칠해지고 각 필터 칩에 그 색이 표시되어 칩이 범례 역할을 합니다. Early Signal 가중치는 숫자가 올라가는 대신 바로 최종 값을 보여 줍니다. 공개 개발 방식에서는 스타와 포크가 10에 도달하면 표시됩니다. 휴대폰에서는 기여하는 6가지 방법이 짧은 줄로, 섹터는 밀어서 보는 한 줄로 바뀌었습니다. 표시만 바뀌며 데이터베이스, 점수, 라벨, Call은 변경되지 않습니다."
 }

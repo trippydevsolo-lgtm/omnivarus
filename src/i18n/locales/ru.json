@@ -3541,7 +3541,6 @@
   "Omnivarus is a free website that watches public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, before they reach the trending lists. It is made for developers and writers who want to know what is rising while it is still small.": "Omnivarus — бесплатный сайт, который следит за публичными проектами кода (репозиториями) на GitHub в {SECTOR_COUNT} секторах. Каждый час он записывает звёзды, форки и коммиты, чтобы показать, какие проекты действительно ускоряются, ещё до попадания в тренды. Он сделан для разработчиков и авторов, которые хотят видеть рост, пока проект ещё небольшой.",
   "Live dossier": "Живое досье",
   "Why it stands out": "Почему он выделяется",
-  "A second live dossier appears here once two repos are on the radar.": "Второе живое досье появляется здесь, когда на радаре есть два репозитория.",
   "Measured windows only: an ≈ estimate adds 0. Each window adds at most +100%.": "Только измеренные окна: оценка ≈ добавляет 0. Каждое окно добавляет не больше +100%.",
   "Compared with the latest snapshot old enough for that window. Until then a ≈ estimate is shown.": "Сравнение с последним снимком, достаточно старым для этого окна. До этого показывается оценка ≈.",
   "0 when the repo has no stars.": "0, если у репозитория нет звёзд.",
@@ -4853,7 +4852,6 @@
   "{hits} of {checked} hit at day 30": "{hits} из {checked} попаданий на 30-й день",
   "30-day grades after the first month": "30-дневные оценки после первого месяца",
   "Radar legend": "Легенда радара",
-  "Colour = sector": "Цвет = сектор",
   "Pulsing glow = top 5 by momentum": "Пульсирующее свечение = топ-5 по импульсу",
   "Smaller = lower rank (6–15, then 16+)": "Меньше = ниже место (6–15, затем 16+)",
   "Spotted before it trended": "Замечено до того, как стало трендом",
@@ -4873,5 +4871,10 @@
   "Offers a PC version of a game that has none": "Предлагает ПК-версию игры, у которой её нет",
   "Part of a same-day star batch": "Часть пакета звёзд за один день",
   "Activity check: made the same day as repos from {owners} other owners that all sit at nearly the same star count ({stars}), with only a few commits, and one of them is already flagged. Lure networks star a whole batch at once.": "Проверка активности: создан в тот же день, что и репозитории ещё {owners} владельцев с почти одинаковым числом звёзд ({stars}), с несколькими коммитами, и один из них уже помечен. Сети приманок ставят звёзды целой партии сразу.",
-  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "Скрывает репозитории, помеченные защитой от вредоносного ПО. Она может что-то пропустить: <0>сообщите о нём</0>, и мы проверим."
+  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "Скрывает репозитории, помеченные защитой от вредоносного ПО. Она может что-то пропустить: <0>сообщите о нём</0>, и мы проверим.",
+  "Colour = sector group, as on the chips above": "Цвет = группа секторов, как на чипах выше",
+  "Sectors, swipe for more": "Секторы, листайте, чтобы увидеть больше",
+  "Show the formulas": "Показать формулы",
+  "A shorter, clearer home page": "Главная стала короче и понятнее",
+  "The home page is shorter: the space between sections is trimmed, the second live dossier in the Dossier section is gone (the one at the top stays), and the formulas fold behind one Show the formulas button above Honest answers. Radar dots are now coloured by sector group, and each filter chip shows its colour, so the chips are the key. The Early Signal weights show their final numbers at once instead of counting up. In Built in the open, stars and forks appear once they reach 10. On phones, the six ways to contribute are short rows and the sectors are one swipe row. Display only: no database, score, label or Call changes.": "Главная страница стала короче: расстояние между разделами уменьшено, второе живое досье в разделе «Досье» убрано (верхнее остаётся), а формулы свёрнуты за одной кнопкой «Показать формулы» над «Честными ответами». Точки радара теперь окрашены по группе секторов, и каждый чип фильтра показывает свой цвет, так что чипы служат легендой. Веса Early Signal сразу показывают итоговые числа, без отсчёта. В разделе «Создано открыто» звёзды и форки появляются, когда достигают 10. На телефоне шесть способов помочь стали короткими строками, а секторы — одной прокручиваемой строкой. Только отображение: без изменений в базе данных, оценках, метках и Calls."
 }

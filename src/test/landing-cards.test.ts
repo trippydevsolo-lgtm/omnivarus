@@ -41,8 +41,8 @@ describe("section endings and phone action buttons", () => {
     expect(read("routes/index.tsx")).toContain('<div className="fx-nodes absolute inset-0" />');
   });
 
-  it("keeps wide-screen spacing larger than phones", () => {
-    expect(read("routes/index.tsx")).toContain('const PAD = "py-16 sm:py-28 lg:py-40 2xl:py-48";');
+  it("keeps wide-screen spacing a little larger than phones, without empty screens", () => {
+    expect(read("routes/index.tsx")).toContain('const PAD = "py-12 sm:py-16 lg:py-16 2xl:py-20";');
   });
 
   it("shows Watch and Add to compare as icons on phones, words kept for screen readers", () => {
@@ -51,5 +51,44 @@ describe("section endings and phone action buttons", () => {
       expect(src, f).toContain('className="label-mono max-sm:sr-only"');
       expect(src, f).toContain("title={");
     }
+  });
+});
+
+describe("landing review as a first-time visitor (2 Jan 2027)", () => {
+  const home = read("routes/index.tsx");
+
+  it("drops the second live dossier but keeps the checklist and the link to a live one", () => {
+    expect(home).not.toContain("<HeroDossier");
+    expect(home).toContain("<SafeChecklist");
+    expect(home).toContain('tr("Open a live dossier")');
+  });
+
+  it("shows the fixed Early Signal weights without counting up", () => {
+    expect(home).not.toContain("CountUp");
+    expect(home).toContain("{p.weight}");
+  });
+
+  it("folds the formulas behind one button above Honest answers", () => {
+    const fold = home.indexOf('tr("Show the formulas")');
+    expect(fold).toBeGreaterThan(0);
+    expect(fold).toBeLessThan(home.indexOf('tr("Honest answers")'));
+  });
+
+  it("colours radar dots by filter group and puts each colour on its chip", () => {
+    const radar = read("components/radar-scope.tsx");
+    expect(radar).not.toContain("sectorHue(");
+    expect(radar).toContain('"--hue": groupHue(repo.sector)');
+    expect(radar).toContain('tr("Colour = sector group, as on the chips above")');
+  });
+
+  it("hides stars and forks until they are real numbers", () => {
+    expect(read("components/open-source.tsx")).toContain(">= SHOW_FROM");
+  });
+
+  it("gives phones a sector swipe row and short contribute rows", () => {
+    expect(read("components/sector-heat.tsx")).toContain("max-sm:snap-x");
+    expect(read("components/open-source.tsx")).toContain(
+      "max-sm:grid-cols-[2.25rem_minmax(0,1fr)]",
+    );
   });
 });

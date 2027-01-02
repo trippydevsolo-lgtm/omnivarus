@@ -16,6 +16,12 @@ type Fallback = { sector: string; count: number }[];
 
 // Separate cards on the page (card system, 1 Jan 2027): one matte surface each, no shared frame.
 const GRID = "mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4";
+// The landing preview on a phone: one swipe row instead of six tiles stacked down the page.
+const SWIPE =
+  "max-sm:-mx-4 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-4 max-sm:overflow-x-auto max-sm:px-4 max-sm:pb-3";
+const SWIPE_TILE = "max-sm:w-[82%] max-sm:shrink-0 max-sm:snap-start";
+/** Tile classes in a preview: every tile swipes on a phone; tablets keep six, wide screens all. */
+const previewTile = (i: number) => cn(SWIPE_TILE, i >= 6 && "sm:max-md:hidden");
 
 /** Sector card: rank tab, icon and name, three figures, and the loudest repo in the footer.
  *  The whole card opens the sector page. */
@@ -154,16 +160,22 @@ export function SectorHeatGrid({
   /** How many tiles a preview shows; ignored with showAll. */
   limit?: number | undefined;
 }) {
+  const tr = useT();
   const limit = showAll ? Infinity : (max ?? 8);
+  const swipe = !showAll && max === undefined;
   if (heat.length === 0) {
     return (
-      <ul id="sector-grid" className={cn(GRID, showAll && "min-[90rem]:grid-cols-5")}>
+      <ul
+        id="sector-grid"
+        className={cn(GRID, showAll && "min-[90rem]:grid-cols-5", swipe && SWIPE)}
+        {...(swipe ? { tabIndex: 0, "aria-label": tr("Sectors, swipe for more") } : {})}
+      >
         {fallback.slice(0, limit).map((f, i) => (
           <CountTile
             key={f.sector}
             sector={f.sector}
             count={f.count}
-            className={!showAll && max === undefined && i >= 6 ? "max-md:hidden" : undefined}
+            className={!showAll && max === undefined ? previewTile(i) : undefined}
           />
         ))}
       </ul>
@@ -171,14 +183,18 @@ export function SectorHeatGrid({
   }
   const maxMedian = Math.max(0, ...heat.map((h) => h.median));
   return (
-    <ol id="sector-grid" className={cn(GRID, showAll && "min-[90rem]:grid-cols-5")}>
+    <ol
+      id="sector-grid"
+      className={cn(GRID, showAll && "min-[90rem]:grid-cols-5", swipe && SWIPE)}
+      {...(swipe ? { tabIndex: 0, "aria-label": tr("Sectors, swipe for more") } : {})}
+    >
       {heat.slice(0, limit).map((s, i) => (
         <HeatTile
           key={s.sector}
           s={s}
           rank={i + 1}
           maxMedian={maxMedian}
-          className={!showAll && max === undefined && i >= 6 ? "max-md:hidden" : undefined}
+          className={!showAll && max === undefined ? previewTile(i) : undefined}
         />
       ))}
     </ol>

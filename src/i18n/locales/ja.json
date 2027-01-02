@@ -3541,7 +3541,6 @@
   "Omnivarus is a free website that watches public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, before they reach the trending lists. It is made for developers and writers who want to know what is rising while it is still small.": "Omnivarus は、GitHub 上の公開コードプロジェクト（リポジトリ）を {SECTOR_COUNT} のセクターにわたって見守る無料サイトです。毎時スター、フォーク、コミットを記録し、トレンド一覧に載る前に、本当に加速しているプロジェクトを示します。まだ小さいうちに何が伸びているかを知りたい開発者と書き手向けです。",
   "Live dossier": "ライブのドシエ",
   "Why it stands out": "目立つ理由",
-  "A second live dossier appears here once two repos are on the radar.": "レーダーにリポジトリが2つ載ると、ここに2つ目のライブドシエが出ます。",
   "Measured windows only: an ≈ estimate adds 0. Each window adds at most +100%.": "測定済みの期間だけを使います。≈ の推定は 0 として加算します。各期間の加算は最大 +100% です。",
   "Compared with the latest snapshot old enough for that window. Until then a ≈ estimate is shown.": "その期間に足りる最新のスナップショットと比較します。それまでは ≈ の推定を表示します。",
   "0 when the repo has no stars.": "リポジトリにスターがないときは 0 です。",
@@ -4853,7 +4852,6 @@
   "{hits} of {checked} hit at day 30": "30日目に{checked}件中{hits}件ヒット",
   "30-day grades after the first month": "30日評価は最初の1か月後",
   "Radar legend": "レーダーの凡例",
-  "Colour = sector": "色 = セクター",
   "Pulsing glow = top 5 by momentum": "脈打つ光 = モメンタム上位5件",
   "Smaller = lower rank (6–15, then 16+)": "小さいほど下位（6〜15位、次に16位以下）",
   "Spotted before it trended": "トレンドになる前に見つける",
@@ -4873,5 +4871,10 @@
   "Offers a PC version of a game that has none": "PC版がないゲームのPC版を提供している",
   "Part of a same-day star batch": "同日スターバッチの一部",
   "Activity check: made the same day as repos from {owners} other owners that all sit at nearly the same star count ({stars}), with only a few commits, and one of them is already flagged. Lure networks star a whole batch at once.": "アクティビティチェック：ほぼ同じスター数（{stars}）の、ほかの{owners}人のオーナーのリポジトリと同じ日に作られ、コミットが少なく、そのうち1つにすでにフラグがあります。おとりネットワークはまとめて一度にスターを付けます。",
-  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "マルウェアガードがフラグを付けたリポジトリを隠します。見逃すこともあります：<0>報告する</0>と確認します。"
+  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "マルウェアガードがフラグを付けたリポジトリを隠します。見逃すこともあります：<0>報告する</0>と確認します。",
+  "Colour = sector group, as on the chips above": "色 = セクターグループ(上のチップと同じ)",
+  "Sectors, swipe for more": "セクター(スワイプでさらに表示)",
+  "Show the formulas": "計算式を表示",
+  "A shorter, clearer home page": "短く、わかりやすくなったホーム",
+  "The home page is shorter: the space between sections is trimmed, the second live dossier in the Dossier section is gone (the one at the top stays), and the formulas fold behind one Show the formulas button above Honest answers. Radar dots are now coloured by sector group, and each filter chip shows its colour, so the chips are the key. The Early Signal weights show their final numbers at once instead of counting up. In Built in the open, stars and forks appear once they reach 10. On phones, the six ways to contribute are short rows and the sectors are one swipe row. Display only: no database, score, label or Call changes.": "ホームページが短くなりました。セクション間の余白を詰め、Dossier セクションの2つ目のライブ Dossier を外し(上部のものは残ります)、計算式は「率直な回答」の上にある「計算式を表示」ボタンの中に折りたたみました。レーダーの点はセクターグループごとに色分けされ、各フィルターチップにその色が付くので、チップが凡例になります。Early Signal の重みはカウントアップせず、最初から最終値を表示します。「オープンに開発中」では、スターとフォークは10に達すると表示されます。スマートフォンでは、6つの貢献方法が短い行になり、セクターは横スワイプの1列になります。表示のみの変更で、データベース、スコア、ラベル、Call は変わりません。"
 }

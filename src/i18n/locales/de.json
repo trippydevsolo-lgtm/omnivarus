@@ -3541,7 +3541,6 @@
   "Omnivarus is a free website that watches public code projects (repositories) on GitHub across {SECTOR_COUNT} sectors. Every hour it records their stars, forks and commits, so it can show which projects are really speeding up, before they reach the trending lists. It is made for developers and writers who want to know what is rising while it is still small.": "Omnivarus ist eine kostenlose Website, die öffentliche Code-Projekte (Repositories) auf GitHub in {SECTOR_COUNT} Sektoren beobachtet. Jede Stunde speichert sie Sterne, Forks und Commits, damit sichtbar wird, welche Projekte wirklich beschleunigen, bevor sie in den Trendlisten stehen. Sie ist für Entwickler und Schreibende gedacht, die wissen wollen, was steigt, solange es noch klein ist.",
   "Live dossier": "Live-Dossier",
   "Why it stands out": "Warum es auffällt",
-  "A second live dossier appears here once two repos are on the radar.": "Ein zweites Live-Dossier erscheint hier, sobald zwei Repos auf dem Radar sind.",
   "Measured windows only: an ≈ estimate adds 0. Each window adds at most +100%.": "Nur gemessene Fenster: eine ≈-Schätzung zählt 0. Jedes Fenster zählt höchstens +100 %.",
   "Compared with the latest snapshot old enough for that window. Until then a ≈ estimate is shown.": "Verglichen mit dem letzten Schnappschuss, der alt genug für dieses Fenster ist. Bis dahin wird eine ≈-Schätzung gezeigt.",
   "0 when the repo has no stars.": "0, wenn das Repo keine Sterne hat.",
@@ -4853,7 +4852,6 @@
   "{hits} of {checked} hit at day 30": "{hits} von {checked} Treffer an Tag 30",
   "30-day grades after the first month": "30-Tage-Wertungen nach dem ersten Monat",
   "Radar legend": "Radar-Legende",
-  "Colour = sector": "Farbe = Sektor",
   "Pulsing glow = top 5 by momentum": "Pulsierendes Leuchten = Top 5 nach Momentum",
   "Smaller = lower rank (6–15, then 16+)": "Kleiner = niedrigerer Rang (6–15, dann 16+)",
   "Spotted before it trended": "Entdeckt, bevor es trendete",
@@ -4873,5 +4871,10 @@
   "Offers a PC version of a game that has none": "Bietet eine PC-Version eines Spiels an, das keine hat",
   "Part of a same-day star batch": "Teil eines Sterne-Stapels vom selben Tag",
   "Activity check: made the same day as repos from {owners} other owners that all sit at nearly the same star count ({stars}), with only a few commits, and one of them is already flagged. Lure networks star a whole batch at once.": "Aktivitätsprüfung: am selben Tag erstellt wie Repos von {owners} anderen Eigentümern, die alle fast dieselbe Sternzahl haben ({stars}), mit nur wenigen Commits, und eines davon ist bereits markiert. Köder-Netzwerke versehen einen ganzen Stapel auf einmal mit Sternen.",
-  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "Blendet Repos aus, die der Malware-Schutz markiert hat. Er kann manche übersehen: <0>melde eines</0>, und wir prüfen es."
+  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "Blendet Repos aus, die der Malware-Schutz markiert hat. Er kann manche übersehen: <0>melde eines</0>, und wir prüfen es.",
+  "Colour = sector group, as on the chips above": "Farbe = Sektorgruppe, wie bei den Chips oben",
+  "Sectors, swipe for more": "Sektoren, wischen für mehr",
+  "Show the formulas": "Formeln anzeigen",
+  "A shorter, clearer home page": "Eine kürzere, klarere Startseite",
+  "The home page is shorter: the space between sections is trimmed, the second live dossier in the Dossier section is gone (the one at the top stays), and the formulas fold behind one Show the formulas button above Honest answers. Radar dots are now coloured by sector group, and each filter chip shows its colour, so the chips are the key. The Early Signal weights show their final numbers at once instead of counting up. In Built in the open, stars and forks appear once they reach 10. On phones, the six ways to contribute are short rows and the sectors are one swipe row. Display only: no database, score, label or Call changes.": "Die Startseite ist kürzer: Der Abstand zwischen den Abschnitten ist verringert, das zweite Live-Dossier im Dossier-Abschnitt ist entfernt (das oben bleibt), und die Formeln liegen hinter einer Schaltfläche „Formeln anzeigen“ über „Ehrliche Antworten“. Die Radarpunkte sind jetzt nach Sektorgruppe gefärbt, und jeder Filter-Chip zeigt seine Farbe, sodass die Chips die Legende sind. Die Early-Signal-Gewichte zeigen ihre Endwerte sofort, statt hochzuzählen. Bei „Öffentlich entwickelt“ erscheinen Sterne und Forks, sobald sie 10 erreichen. Auf dem Handy sind die sechs Wege zum Mitmachen kurze Zeilen und die Sektoren eine Wischreihe. Nur Anzeige: keine Änderungen an Datenbank, Scores, Labels oder Calls."
 }

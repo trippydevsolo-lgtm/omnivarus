@@ -24,20 +24,25 @@ import {
 } from "@/components/repo-bits";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import type { RepoLike as RepoRow } from "@/lib/radar.queries";
-import { SECTOR_NAMES, sectorHue } from "@/lib/sectors";
+import { SECTOR_NAMES } from "@/lib/sectors";
 import { classifySignal, formatMomentum } from "@/lib/signals";
 import { cn } from "@/lib/utils";
 
 import { msg, useT } from "@/i18n";
-const GROUPS: { label: string; sectors: string[] | null }[] = [
+// Each group has its own dot colour, shown on its filter chip, so the chips double as the colour key.
+// 28 sector hues were too close to tell apart (1 Jan 2027 landing review). No red (Calls Miss) or
+// magenta (Breakout / Q-Day).
+const GROUPS: { label: string; sectors: string[] | null; hue?: number }[] = [
   { label: msg("All"), sectors: null },
-  { label: "AI", sectors: ["AI & Agents", "Coding Agents", "LLMs", "Data & Analytics"] },
+  { label: "AI", hue: 95, sectors: ["AI & Agents", "Coding Agents", "LLMs", "Data & Analytics"] },
   {
     label: msg("Languages"),
+    hue: 200,
     sectors: ["Rust", "Go", "Python", "TypeScript", "Systems", "Formal Methods"],
   },
   {
     label: msg("Web"),
+    hue: 150,
     sectors: [
       "Frontend",
       "Frameworks",
@@ -50,6 +55,7 @@ const GROUPS: { label: string; sectors: string[] | null }[] = [
   },
   {
     label: msg("Infra"),
+    hue: 250,
     sectors: [
       "Cloud & Infra",
       "DevOps",
@@ -61,9 +67,15 @@ const GROUPS: { label: string; sectors: string[] | null }[] = [
   },
   {
     label: msg("Security"),
+    hue: 285,
     sectors: ["Cybersecurity", "Web3", "Supply Chain", "AppSec & Scanners", "Identity & Crypto"],
   },
 ];
+
+/** The dot colour of a sector: the colour of the filter group it belongs to. */
+function groupHue(sector: string): number {
+  return GROUPS.find((g) => g.sectors?.includes(sector))?.hue ?? 152;
+}
 
 // Blips closer than this (in % of the scope) share one tap target, so a tap opens a chooser instead.
 const CROWD = 7;
@@ -130,7 +142,11 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
                   ? "border-signal text-signal"
                   : "border-border text-muted-foreground hover:text-foreground",
               )}
+              style={g.hue === undefined ? undefined : ({ "--hue": g.hue } as CSSProperties)}
             >
+              {g.hue === undefined ? null : (
+                <span aria-hidden="true" className="hue-bg inline-block size-2 rounded-full" />
+              )}
               {tr(g.label)}
             </button>
           ))}
@@ -228,7 +244,7 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
                   left: `${left}%`,
                   top: `${top}%`,
                   zIndex: 40 - rank,
-                  "--hue": sectorHue(repo.sector),
+                  "--hue": groupHue(repo.sector),
                 } as CSSProperties
               }
             >
@@ -262,14 +278,18 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
         className="label-mono mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-muted-foreground"
       >
         <li className="inline-flex items-center gap-2">
-          <span
-            aria-hidden="true"
-            className="block h-2 w-10 rounded-full"
-            style={{
-              background: `linear-gradient(90deg, oklch(0.82 0.19 ${sectorHue(SECTOR_NAMES[0] ?? "")}), oklch(0.82 0.19 ${sectorHue(SECTOR_NAMES[SECTOR_NAMES.length - 1] ?? "")}))`,
-            }}
-          />
-          {tr("Colour = sector")}
+          <span aria-hidden="true" className="flex items-center gap-0.5">
+            {GROUPS.map((g) =>
+              g.hue === undefined ? null : (
+                <span
+                  key={g.label}
+                  className="hue-bg block size-2 rounded-full"
+                  style={{ "--hue": g.hue } as CSSProperties}
+                />
+              ),
+            )}
+          </span>
+          {tr("Colour = sector group, as on the chips above")}
         </li>
         <li className="inline-flex items-center gap-2">
           <span aria-hidden="true" className="relative flex size-4 items-center justify-center">
@@ -336,7 +356,7 @@ function ContactRow({ repo, rank, onPick }: { repo: RepoRow; rank: number; onPic
       type="button"
       aria-haspopup="dialog"
       onClick={onPick}
-      style={{ "--hue": sectorHue(repo.sector) } as CSSProperties}
+      style={{ "--hue": groupHue(repo.sector) } as CSSProperties}
       className="grid min-h-12 w-full grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-2 text-left transition-colors hover:bg-accent"
     >
       <span className="num w-6 text-sm text-muted-foreground">{String(rank).padStart(2, "0")}</span>

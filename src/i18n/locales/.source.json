@@ -3590,7 +3590,6 @@
   "The home page Method formulas now match the code: Momentum uses measured windows only, each capped at +100%, and the post-quantum score names the library terms and caps instead of ± libraries. The What is Omnivarus copy no longer lists investors or community rooms, and it no longer repeats the repo count. The Top 3 strip under the hero is gone because Top 5 covers it. Top 5 right now re-ranks the repos already on the radar by Early Signal score, and says so: those rows were picked by momentum, so a quieter repo with a higher Early Signal is not claimed. Warming-up scores still sit after ready ones. The dossier chapter shows a live mini-dossier of the second repo on the radar, with recorded numbers only. Display only: no score, label or Call changes.": "0632221007",
   "Highest Early Signals on the radar now": "9c619b614e",
   "Among the repos on the radar now, ranked by Early Signal score. Warming-up scores sit after ready ones.": "1631839a8f",
-  "A second live dossier appears here once two repos are on the radar.": "4276820c7e",
   "Measured windows only: an ≈ estimate adds 0. Each window adds at most +100%.": "2158f1eb67",
   "Compared with the latest snapshot old enough for that window. Until then a ≈ estimate is shown.": "d2e0abae26",
   "0 when the repo has no stars.": "1e1719165c",
@@ -4395,7 +4394,12 @@
   "Offers a PC version of a game that has none": "71477ab360",
   "Part of a same-day star batch": "3cf1964e06",
   "Activity check: made the same day as repos from {owners} other owners that all sit at nearly the same star count ({stars}), with only a few commits, and one of them is already flagged. Lure networks star a whole batch at once.": "5e3cbf78c0",
-  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "ae3b07b7f8"
+  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "ae3b07b7f8",
+  "Colour = sector group, as on the chips above": "72dceb627c",
+  "Sectors, swipe for more": "6af16fa4e8",
+  "Show the formulas": "9a1938b4e5",
+  "A shorter, clearer home page": "d199a36d63",
+  "The home page is shorter: the space between sections is trimmed, the second live dossier in the Dossier section is gone (the one at the top stays), and the formulas fold behind one Show the formulas button above Honest answers. Radar dots are now coloured by sector group, and each filter chip shows its colour, so the chips are the key. The Early Signal weights show their final numbers at once instead of counting up. In Built in the open, stars and forks appear once they reach 10. On phones, the six ways to contribute are short rows and the sectors are one swipe row. Display only: no database, score, label or Call changes.": "07c6bd2181"
  },
  "es": {
   "chrome.skip": "be504f616f",
@@ -8008,7 +8012,6 @@
   "The home page Method formulas now match the code: Momentum uses measured windows only, each capped at +100%, and the post-quantum score names the library terms and caps instead of ± libraries. The What is Omnivarus copy no longer lists investors or community rooms, and it no longer repeats the repo count. The Top 3 strip under the hero is gone because Top 5 covers it. Top 5 right now re-ranks the repos already on the radar by Early Signal score, and says so: those rows were picked by momentum, so a quieter repo with a higher Early Signal is not claimed. Warming-up scores still sit after ready ones. The dossier chapter shows a live mini-dossier of the second repo on the radar, with recorded numbers only. Display only: no score, label or Call changes.": "0632221007",
   "Highest Early Signals on the radar now": "9c619b614e",
   "Among the repos on the radar now, ranked by Early Signal score. Warming-up scores sit after ready ones.": "1631839a8f",
-  "A second live dossier appears here once two repos are on the radar.": "4276820c7e",
   "Measured windows only: an ≈ estimate adds 0. Each window adds at most +100%.": "2158f1eb67",
   "Compared with the latest snapshot old enough for that window. Until then a ≈ estimate is shown.": "d2e0abae26",
   "0 when the repo has no stars.": "1e1719165c",
@@ -8811,7 +8814,12 @@
   "Offers a PC version of a game that has none": "71477ab360",
   "Part of a same-day star batch": "3cf1964e06",
   "Activity check: made the same day as repos from {owners} other owners that all sit at nearly the same star count ({stars}), with only a few commits, and one of them is already flagged. Lure networks star a whole batch at once.": "5e3cbf78c0",
-  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "ae3b07b7f8"
+  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "ae3b07b7f8",
+  "Colour = sector group, as on the chips above": "72dceb627c",
+  "Sectors, swipe for more": "6af16fa4e8",
+  "Show the formulas": "9a1938b4e5",
+  "A shorter, clearer home page": "d199a36d63",
+  "The home page is shorter: the space between sections is trimmed, the second live dossier in the Dossier section is gone (the one at the top stays), and the formulas fold behind one Show the formulas button above Honest answers. Radar dots are now coloured by sector group, and each filter chip shows its colour, so the chips are the key. The Early Signal weights show their final numbers at once instead of counting up. In Built in the open, stars and forks appear once they reach 10. On phones, the six ways to contribute are short rows and the sectors are one swipe row. Display only: no database, score, label or Call changes.": "07c6bd2181"
  },
  "pt": {
   "chrome.skip": "be504f616f",
@@ -12424,7 +12432,6 @@
   "The home page Method formulas now match the code: Momentum uses measured windows only, each capped at +100%, and the post-quantum score names the library terms and caps instead of ± libraries. The What is Omnivarus copy no longer lists investors or community rooms, and it no longer repeats the repo count. The Top 3 strip under the hero is gone because Top 5 covers it. Top 5 right now re-ranks the repos already on the radar by Early Signal score, and says so: those rows were picked by momentum, so a quieter repo with a higher Early Signal is not claimed. Warming-up scores still sit after ready ones. The dossier chapter shows a live mini-dossier of the second repo on the radar, with recorded numbers only. Display only: no score, label or Call changes.": "0632221007",
   "Highest Early Signals on the radar now": "9c619b614e",
   "Among the repos on the radar now, ranked by Early Signal score. Warming-up scores sit after ready ones.": "1631839a8f",
-  "A second live dossier appears here once two repos are on the radar.": "4276820c7e",
   "Measured windows only: an ≈ estimate adds 0. Each window adds at most +100%.": "2158f1eb67",
   "Compared with the latest snapshot old enough for that window. Until then a ≈ estimate is shown.": "d2e0abae26",
   "0 when the repo has no stars.": "1e1719165c",
@@ -13227,7 +13234,12 @@
   "Offers a PC version of a game that has none": "71477ab360",
   "Part of a same-day star batch": "3cf1964e06",
   "Activity check: made the same day as repos from {owners} other owners that all sit at nearly the same star count ({stars}), with only a few commits, and one of them is already flagged. Lure networks star a whole batch at once.": "5e3cbf78c0",
-  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "ae3b07b7f8"
+  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "ae3b07b7f8",
+  "Colour = sector group, as on the chips above": "72dceb627c",
+  "Sectors, swipe for more": "6af16fa4e8",
+  "Show the formulas": "9a1938b4e5",
+  "A shorter, clearer home page": "d199a36d63",
+  "The home page is shorter: the space between sections is trimmed, the second live dossier in the Dossier section is gone (the one at the top stays), and the formulas fold behind one Show the formulas button above Honest answers. Radar dots are now coloured by sector group, and each filter chip shows its colour, so the chips are the key. The Early Signal weights show their final numbers at once instead of counting up. In Built in the open, stars and forks appear once they reach 10. On phones, the six ways to contribute are short rows and the sectors are one swipe row. Display only: no database, score, label or Call changes.": "07c6bd2181"
  },
  "zh": {
   "chrome.skip": "be504f616f",
@@ -16840,7 +16852,6 @@
   "The home page Method formulas now match the code: Momentum uses measured windows only, each capped at +100%, and the post-quantum score names the library terms and caps instead of ± libraries. The What is Omnivarus copy no longer lists investors or community rooms, and it no longer repeats the repo count. The Top 3 strip under the hero is gone because Top 5 covers it. Top 5 right now re-ranks the repos already on the radar by Early Signal score, and says so: those rows were picked by momentum, so a quieter repo with a higher Early Signal is not claimed. Warming-up scores still sit after ready ones. The dossier chapter shows a live mini-dossier of the second repo on the radar, with recorded numbers only. Display only: no score, label or Call changes.": "0632221007",
   "Highest Early Signals on the radar now": "9c619b614e",
   "Among the repos on the radar now, ranked by Early Signal score. Warming-up scores sit after ready ones.": "1631839a8f",
-  "A second live dossier appears here once two repos are on the radar.": "4276820c7e",
   "Measured windows only: an ≈ estimate adds 0. Each window adds at most +100%.": "2158f1eb67",
   "Compared with the latest snapshot old enough for that window. Until then a ≈ estimate is shown.": "d2e0abae26",
   "0 when the repo has no stars.": "1e1719165c",
@@ -17643,7 +17654,12 @@
   "Offers a PC version of a game that has none": "71477ab360",
   "Part of a same-day star batch": "3cf1964e06",
   "Activity check: made the same day as repos from {owners} other owners that all sit at nearly the same star count ({stars}), with only a few commits, and one of them is already flagged. Lure networks star a whole batch at once.": "5e3cbf78c0",
-  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "ae3b07b7f8"
+  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "ae3b07b7f8",
+  "Colour = sector group, as on the chips above": "72dceb627c",
+  "Sectors, swipe for more": "6af16fa4e8",
+  "Show the formulas": "9a1938b4e5",
+  "A shorter, clearer home page": "d199a36d63",
+  "The home page is shorter: the space between sections is trimmed, the second live dossier in the Dossier section is gone (the one at the top stays), and the formulas fold behind one Show the formulas button above Honest answers. Radar dots are now coloured by sector group, and each filter chip shows its colour, so the chips are the key. The Early Signal weights show their final numbers at once instead of counting up. In Built in the open, stars and forks appear once they reach 10. On phones, the six ways to contribute are short rows and the sectors are one swipe row. Display only: no database, score, label or Call changes.": "07c6bd2181"
  },
  "fr": {
   "chrome.skip": "be504f616f",
@@ -21256,7 +21272,6 @@
   "The home page Method formulas now match the code: Momentum uses measured windows only, each capped at +100%, and the post-quantum score names the library terms and caps instead of ± libraries. The What is Omnivarus copy no longer lists investors or community rooms, and it no longer repeats the repo count. The Top 3 strip under the hero is gone because Top 5 covers it. Top 5 right now re-ranks the repos already on the radar by Early Signal score, and says so: those rows were picked by momentum, so a quieter repo with a higher Early Signal is not claimed. Warming-up scores still sit after ready ones. The dossier chapter shows a live mini-dossier of the second repo on the radar, with recorded numbers only. Display only: no score, label or Call changes.": "0632221007",
   "Highest Early Signals on the radar now": "9c619b614e",
   "Among the repos on the radar now, ranked by Early Signal score. Warming-up scores sit after ready ones.": "1631839a8f",
-  "A second live dossier appears here once two repos are on the radar.": "4276820c7e",
   "Measured windows only: an ≈ estimate adds 0. Each window adds at most +100%.": "2158f1eb67",
   "Compared with the latest snapshot old enough for that window. Until then a ≈ estimate is shown.": "d2e0abae26",
   "0 when the repo has no stars.": "1e1719165c",
@@ -22059,7 +22074,12 @@
   "Offers a PC version of a game that has none": "71477ab360",
   "Part of a same-day star batch": "3cf1964e06",
   "Activity check: made the same day as repos from {owners} other owners that all sit at nearly the same star count ({stars}), with only a few commits, and one of them is already flagged. Lure networks star a whole batch at once.": "5e3cbf78c0",
-  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "ae3b07b7f8"
+  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "ae3b07b7f8",
+  "Colour = sector group, as on the chips above": "72dceb627c",
+  "Sectors, swipe for more": "6af16fa4e8",
+  "Show the formulas": "9a1938b4e5",
+  "A shorter, clearer home page": "d199a36d63",
+  "The home page is shorter: the space between sections is trimmed, the second live dossier in the Dossier section is gone (the one at the top stays), and the formulas fold behind one Show the formulas button above Honest answers. Radar dots are now coloured by sector group, and each filter chip shows its colour, so the chips are the key. The Early Signal weights show their final numbers at once instead of counting up. In Built in the open, stars and forks appear once they reach 10. On phones, the six ways to contribute are short rows and the sectors are one swipe row. Display only: no database, score, label or Call changes.": "07c6bd2181"
  },
  "ru": {
   "chrome.skip": "be504f616f",
@@ -25675,7 +25695,6 @@
   "The home page Method formulas now match the code: Momentum uses measured windows only, each capped at +100%, and the post-quantum score names the library terms and caps instead of ± libraries. The What is Omnivarus copy no longer lists investors or community rooms, and it no longer repeats the repo count. The Top 3 strip under the hero is gone because Top 5 covers it. Top 5 right now re-ranks the repos already on the radar by Early Signal score, and says so: those rows were picked by momentum, so a quieter repo with a higher Early Signal is not claimed. Warming-up scores still sit after ready ones. The dossier chapter shows a live mini-dossier of the second repo on the radar, with recorded numbers only. Display only: no score, label or Call changes.": "0632221007",
   "Highest Early Signals on the radar now": "9c619b614e",
   "Among the repos on the radar now, ranked by Early Signal score. Warming-up scores sit after ready ones.": "1631839a8f",
-  "A second live dossier appears here once two repos are on the radar.": "4276820c7e",
   "Measured windows only: an ≈ estimate adds 0. Each window adds at most +100%.": "2158f1eb67",
   "Compared with the latest snapshot old enough for that window. Until then a ≈ estimate is shown.": "d2e0abae26",
   "0 when the repo has no stars.": "1e1719165c",
@@ -26477,7 +26496,12 @@
   "Offers a PC version of a game that has none": "71477ab360",
   "Part of a same-day star batch": "3cf1964e06",
   "Activity check: made the same day as repos from {owners} other owners that all sit at nearly the same star count ({stars}), with only a few commits, and one of them is already flagged. Lure networks star a whole batch at once.": "5e3cbf78c0",
-  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "ae3b07b7f8"
+  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "ae3b07b7f8",
+  "Colour = sector group, as on the chips above": "72dceb627c",
+  "Sectors, swipe for more": "6af16fa4e8",
+  "Show the formulas": "9a1938b4e5",
+  "A shorter, clearer home page": "d199a36d63",
+  "The home page is shorter: the space between sections is trimmed, the second live dossier in the Dossier section is gone (the one at the top stays), and the formulas fold behind one Show the formulas button above Honest answers. Radar dots are now coloured by sector group, and each filter chip shows its colour, so the chips are the key. The Early Signal weights show their final numbers at once instead of counting up. In Built in the open, stars and forks appear once they reach 10. On phones, the six ways to contribute are short rows and the sectors are one swipe row. Display only: no database, score, label or Call changes.": "07c6bd2181"
  },
  "ja": {
   "chrome.skip": "be504f616f",
@@ -30070,7 +30094,6 @@
   "The home page Method formulas now match the code: Momentum uses measured windows only, each capped at +100%, and the post-quantum score names the library terms and caps instead of ± libraries. The What is Omnivarus copy no longer lists investors or community rooms, and it no longer repeats the repo count. The Top 3 strip under the hero is gone because Top 5 covers it. Top 5 right now re-ranks the repos already on the radar by Early Signal score, and says so: those rows were picked by momentum, so a quieter repo with a higher Early Signal is not claimed. Warming-up scores still sit after ready ones. The dossier chapter shows a live mini-dossier of the second repo on the radar, with recorded numbers only. Display only: no score, label or Call changes.": "0632221007",
   "Highest Early Signals on the radar now": "9c619b614e",
   "Among the repos on the radar now, ranked by Early Signal score. Warming-up scores sit after ready ones.": "1631839a8f",
-  "A second live dossier appears here once two repos are on the radar.": "4276820c7e",
   "Measured windows only: an ≈ estimate adds 0. Each window adds at most +100%.": "2158f1eb67",
   "Compared with the latest snapshot old enough for that window. Until then a ≈ estimate is shown.": "d2e0abae26",
   "0 when the repo has no stars.": "1e1719165c",
@@ -30873,7 +30896,12 @@
   "Offers a PC version of a game that has none": "71477ab360",
   "Part of a same-day star batch": "3cf1964e06",
   "Activity check: made the same day as repos from {owners} other owners that all sit at nearly the same star count ({stars}), with only a few commits, and one of them is already flagged. Lure networks star a whole batch at once.": "5e3cbf78c0",
-  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "ae3b07b7f8"
+  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "ae3b07b7f8",
+  "Colour = sector group, as on the chips above": "72dceb627c",
+  "Sectors, swipe for more": "6af16fa4e8",
+  "Show the formulas": "9a1938b4e5",
+  "A shorter, clearer home page": "d199a36d63",
+  "The home page is shorter: the space between sections is trimmed, the second live dossier in the Dossier section is gone (the one at the top stays), and the formulas fold behind one Show the formulas button above Honest answers. Radar dots are now coloured by sector group, and each filter chip shows its colour, so the chips are the key. The Early Signal weights show their final numbers at once instead of counting up. In Built in the open, stars and forks appear once they reach 10. On phones, the six ways to contribute are short rows and the sectors are one swipe row. Display only: no database, score, label or Call changes.": "07c6bd2181"
  },
  "hi": {
   "chrome.skip": "be504f616f",
@@ -34466,7 +34494,6 @@
   "The home page Method formulas now match the code: Momentum uses measured windows only, each capped at +100%, and the post-quantum score names the library terms and caps instead of ± libraries. The What is Omnivarus copy no longer lists investors or community rooms, and it no longer repeats the repo count. The Top 3 strip under the hero is gone because Top 5 covers it. Top 5 right now re-ranks the repos already on the radar by Early Signal score, and says so: those rows were picked by momentum, so a quieter repo with a higher Early Signal is not claimed. Warming-up scores still sit after ready ones. The dossier chapter shows a live mini-dossier of the second repo on the radar, with recorded numbers only. Display only: no score, label or Call changes.": "0632221007",
   "Highest Early Signals on the radar now": "9c619b614e",
   "Among the repos on the radar now, ranked by Early Signal score. Warming-up scores sit after ready ones.": "1631839a8f",
-  "A second live dossier appears here once two repos are on the radar.": "4276820c7e",
   "Measured windows only: an ≈ estimate adds 0. Each window adds at most +100%.": "2158f1eb67",
   "Compared with the latest snapshot old enough for that window. Until then a ≈ estimate is shown.": "d2e0abae26",
   "0 when the repo has no stars.": "1e1719165c",
@@ -35269,7 +35296,12 @@
   "Offers a PC version of a game that has none": "71477ab360",
   "Part of a same-day star batch": "3cf1964e06",
   "Activity check: made the same day as repos from {owners} other owners that all sit at nearly the same star count ({stars}), with only a few commits, and one of them is already flagged. Lure networks star a whole batch at once.": "5e3cbf78c0",
-  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "ae3b07b7f8"
+  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "ae3b07b7f8",
+  "Colour = sector group, as on the chips above": "72dceb627c",
+  "Sectors, swipe for more": "6af16fa4e8",
+  "Show the formulas": "9a1938b4e5",
+  "A shorter, clearer home page": "d199a36d63",
+  "The home page is shorter: the space between sections is trimmed, the second live dossier in the Dossier section is gone (the one at the top stays), and the formulas fold behind one Show the formulas button above Honest answers. Radar dots are now coloured by sector group, and each filter chip shows its colour, so the chips are the key. The Early Signal weights show their final numbers at once instead of counting up. In Built in the open, stars and forks appear once they reach 10. On phones, the six ways to contribute are short rows and the sectors are one swipe row. Display only: no database, score, label or Call changes.": "07c6bd2181"
  },
  "ko": {
   "chrome.skip": "be504f616f",
@@ -38862,7 +38894,6 @@
   "The home page Method formulas now match the code: Momentum uses measured windows only, each capped at +100%, and the post-quantum score names the library terms and caps instead of ± libraries. The What is Omnivarus copy no longer lists investors or community rooms, and it no longer repeats the repo count. The Top 3 strip under the hero is gone because Top 5 covers it. Top 5 right now re-ranks the repos already on the radar by Early Signal score, and says so: those rows were picked by momentum, so a quieter repo with a higher Early Signal is not claimed. Warming-up scores still sit after ready ones. The dossier chapter shows a live mini-dossier of the second repo on the radar, with recorded numbers only. Display only: no score, label or Call changes.": "0632221007",
   "Highest Early Signals on the radar now": "9c619b614e",
   "Among the repos on the radar now, ranked by Early Signal score. Warming-up scores sit after ready ones.": "1631839a8f",
-  "A second live dossier appears here once two repos are on the radar.": "4276820c7e",
   "Measured windows only: an ≈ estimate adds 0. Each window adds at most +100%.": "2158f1eb67",
   "Compared with the latest snapshot old enough for that window. Until then a ≈ estimate is shown.": "d2e0abae26",
   "0 when the repo has no stars.": "1e1719165c",
@@ -39666,7 +39697,12 @@
   "Offers a PC version of a game that has none": "71477ab360",
   "Part of a same-day star batch": "3cf1964e06",
   "Activity check: made the same day as repos from {owners} other owners that all sit at nearly the same star count ({stars}), with only a few commits, and one of them is already flagged. Lure networks star a whole batch at once.": "5e3cbf78c0",
-  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "ae3b07b7f8"
+  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "ae3b07b7f8",
+  "Colour = sector group, as on the chips above": "72dceb627c",
+  "Sectors, swipe for more": "6af16fa4e8",
+  "Show the formulas": "9a1938b4e5",
+  "A shorter, clearer home page": "d199a36d63",
+  "The home page is shorter: the space between sections is trimmed, the second live dossier in the Dossier section is gone (the one at the top stays), and the formulas fold behind one Show the formulas button above Honest answers. Radar dots are now coloured by sector group, and each filter chip shows its colour, so the chips are the key. The Early Signal weights show their final numbers at once instead of counting up. In Built in the open, stars and forks appear once they reach 10. On phones, the six ways to contribute are short rows and the sectors are one swipe row. Display only: no database, score, label or Call changes.": "07c6bd2181"
  },
  "de": {
   "chrome.skip": "be504f616f",
@@ -43282,7 +43318,6 @@
   "The home page Method formulas now match the code: Momentum uses measured windows only, each capped at +100%, and the post-quantum score names the library terms and caps instead of ± libraries. The What is Omnivarus copy no longer lists investors or community rooms, and it no longer repeats the repo count. The Top 3 strip under the hero is gone because Top 5 covers it. Top 5 right now re-ranks the repos already on the radar by Early Signal score, and says so: those rows were picked by momentum, so a quieter repo with a higher Early Signal is not claimed. Warming-up scores still sit after ready ones. The dossier chapter shows a live mini-dossier of the second repo on the radar, with recorded numbers only. Display only: no score, label or Call changes.": "0632221007",
   "Highest Early Signals on the radar now": "9c619b614e",
   "Among the repos on the radar now, ranked by Early Signal score. Warming-up scores sit after ready ones.": "1631839a8f",
-  "A second live dossier appears here once two repos are on the radar.": "4276820c7e",
   "Measured windows only: an ≈ estimate adds 0. Each window adds at most +100%.": "2158f1eb67",
   "Compared with the latest snapshot old enough for that window. Until then a ≈ estimate is shown.": "d2e0abae26",
   "0 when the repo has no stars.": "1e1719165c",
@@ -44084,7 +44119,12 @@
   "Offers a PC version of a game that has none": "71477ab360",
   "Part of a same-day star batch": "3cf1964e06",
   "Activity check: made the same day as repos from {owners} other owners that all sit at nearly the same star count ({stars}), with only a few commits, and one of them is already flagged. Lure networks star a whole batch at once.": "5e3cbf78c0",
-  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "ae3b07b7f8"
+  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "ae3b07b7f8",
+  "Colour = sector group, as on the chips above": "72dceb627c",
+  "Sectors, swipe for more": "6af16fa4e8",
+  "Show the formulas": "9a1938b4e5",
+  "A shorter, clearer home page": "d199a36d63",
+  "The home page is shorter: the space between sections is trimmed, the second live dossier in the Dossier section is gone (the one at the top stays), and the formulas fold behind one Show the formulas button above Honest answers. Radar dots are now coloured by sector group, and each filter chip shows its colour, so the chips are the key. The Early Signal weights show their final numbers at once instead of counting up. In Built in the open, stars and forks appear once they reach 10. On phones, the six ways to contribute are short rows and the sectors are one swipe row. Display only: no database, score, label or Call changes.": "07c6bd2181"
  },
  "af": {
   "chrome.skip": "be504f616f",
@@ -47698,7 +47738,6 @@
   "The home page Method formulas now match the code: Momentum uses measured windows only, each capped at +100%, and the post-quantum score names the library terms and caps instead of ± libraries. The What is Omnivarus copy no longer lists investors or community rooms, and it no longer repeats the repo count. The Top 3 strip under the hero is gone because Top 5 covers it. Top 5 right now re-ranks the repos already on the radar by Early Signal score, and says so: those rows were picked by momentum, so a quieter repo with a higher Early Signal is not claimed. Warming-up scores still sit after ready ones. The dossier chapter shows a live mini-dossier of the second repo on the radar, with recorded numbers only. Display only: no score, label or Call changes.": "0632221007",
   "Highest Early Signals on the radar now": "9c619b614e",
   "Among the repos on the radar now, ranked by Early Signal score. Warming-up scores sit after ready ones.": "1631839a8f",
-  "A second live dossier appears here once two repos are on the radar.": "4276820c7e",
   "Measured windows only: an ≈ estimate adds 0. Each window adds at most +100%.": "2158f1eb67",
   "Compared with the latest snapshot old enough for that window. Until then a ≈ estimate is shown.": "d2e0abae26",
   "0 when the repo has no stars.": "1e1719165c",
@@ -48500,6 +48539,11 @@
   "Offers a PC version of a game that has none": "71477ab360",
   "Part of a same-day star batch": "3cf1964e06",
   "Activity check: made the same day as repos from {owners} other owners that all sit at nearly the same star count ({stars}), with only a few commits, and one of them is already flagged. Lure networks star a whole batch at once.": "5e3cbf78c0",
-  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "ae3b07b7f8"
+  "Hides repos the malware guard flagged. It can miss some: <0>report one</0> and we will check it.": "ae3b07b7f8",
+  "Colour = sector group, as on the chips above": "72dceb627c",
+  "Sectors, swipe for more": "6af16fa4e8",
+  "Show the formulas": "9a1938b4e5",
+  "A shorter, clearer home page": "d199a36d63",
+  "The home page is shorter: the space between sections is trimmed, the second live dossier in the Dossier section is gone (the one at the top stays), and the formulas fold behind one Show the formulas button above Honest answers. Radar dots are now coloured by sector group, and each filter chip shows its colour, so the chips are the key. The Early Signal weights show their final numbers at once instead of counting up. In Built in the open, stars and forks appear once they reach 10. On phones, the six ways to contribute are short rows and the sectors are one swipe row. Display only: no database, score, label or Call changes.": "07c6bd2181"
  }
 }
