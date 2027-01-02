@@ -899,7 +899,7 @@
   "This repository against its sector rival": "यह अपने क्षेत्र के प्रतिद्वंद्वियों के खिलाफ प्रतिवादी है",
   "Metric": "मीट्रिक",
   "Open full compare": "पूर्ण तुलना खोलें",
-  "Rival dossier": "Rival dossier",
+  "Rival dossier": "प्रतिद्वंद्वी का डोज़ियर",
   "Trending alternatives · {sector}": "ट्रेंडिंग विकल्प {sector}",
   "What people who use it say": "जो लोग इसका उपयोग करते हैं",
   "Discussion": "चर्चा",
@@ -4810,5 +4810,13 @@
   "{builders} builders · {repos} repos": "{builders} बिल्डर · {repos} रिपो",
   "Selected": "चुना गया",
   "Builder graph and Rivals on the card design": "बिल्डर ग्राफ़ और प्रतिद्वंद्वी कार्ड डिज़ाइन में",
-  "On the Builder graph, search, sector and zoom sit in one card above the map, the map and the selected-node panel are cards with a tab, and the two lists under it sit on cards with long names wrapping. On a repo's Rivals tab, the fight card table sits in a card tabbed with both repo names, and Closest alternatives is a card. Display only: no database, score, label or Call changes.": "बिल्डर ग्राफ़ पर खोज, सेक्टर और ज़ूम नक्शे के ऊपर एक कार्ड में हैं, नक्शा और चुने गए नोड का पैनल टैब वाले कार्ड हैं, और नीचे की दोनों सूचियाँ कार्ड पर हैं जिनमें लंबे नाम अगली पंक्ति में जाते हैं। किसी रिपो के प्रतिद्वंद्वी टैब पर मुक़ाबले की तालिका एक कार्ड में है जिसके टैब पर दोनों रिपो के नाम हैं, और सबसे नज़दीकी विकल्प एक कार्ड है। केवल दिखावट: डेटाबेस, स्कोर, लेबल या Call में कोई बदलाव नहीं।"
+  "On the Builder graph, search, sector and zoom sit in one card above the map, the map and the selected-node panel are cards with a tab, and the two lists under it sit on cards with long names wrapping. On a repo's Rivals tab, the fight card table sits in a card tabbed with both repo names, and Closest alternatives is a card. Display only: no database, score, label or Call changes.": "बिल्डर ग्राफ़ पर खोज, सेक्टर और ज़ूम नक्शे के ऊपर एक कार्ड में हैं, नक्शा और चुने गए नोड का पैनल टैब वाले कार्ड हैं, और नीचे की दोनों सूचियाँ कार्ड पर हैं जिनमें लंबे नाम अगली पंक्ति में जाते हैं। किसी रिपो के प्रतिद्वंद्वी टैब पर मुक़ाबले की तालिका एक कार्ड में है जिसके टैब पर दोनों रिपो के नाम हैं, और सबसे नज़दीकी विकल्प एक कार्ड है। केवल दिखावट: डेटाबेस, स्कोर, लेबल या Call में कोई बदलाव नहीं।",
+  "Signed in": "साइन इन है",
+  "Not signed in": "साइन इन नहीं है",
+  "Member": "सदस्य",
+  "Sent": "भेजा गया",
+  "Google or GitHub": "Google या GitHub",
+  "Sign-in didn't complete. Please try again.": "साइन इन पूरा नहीं हुआ। कृपया फिर से कोशिश करें।",
+  "Profile, contact, sign-in and 404 on the card design": "प्रोफ़ाइल, संपर्क, साइन इन और 404 कार्ड डिज़ाइन में",
+  "Your profile shows your account on a Signed in card, or a Not signed in card with the Sign in button. The contact form sits on a Message card and a sent message on a Sent card. Sign-in buttons share one card, and a failed sign-in now shows its note in your language. The 404 page and the GitHub repository analytics sections are cards. Error notes use a neutral outline instead of red, which stays for Call misses. Fixed the Rival dossier button, which was garbled in Arabic, Hindi, Korean and Chinese. Display only: no database, score, label or Call changes.": "आपकी प्रोफ़ाइल आपका खाता 'साइन इन है' कार्ड पर दिखाती है, या साइन इन बटन के साथ 'साइन इन नहीं है' कार्ड। संपर्क फ़ॉर्म 'संदेश' कार्ड पर है और भेजा गया संदेश 'भेजा गया' कार्ड पर। साइन इन बटन एक ही कार्ड पर हैं, और असफल साइन इन का नोट अब आपकी भाषा में दिखता है। 404 पेज और GitHub रिपॉज़िटरी एनालिटिक्स के हिस्से कार्ड हैं। त्रुटि नोट अब लाल की जगह सामान्य किनारे का उपयोग करते हैं; लाल Call चूकों के लिए रहता है। 'प्रतिद्वंद्वी का डोज़ियर' बटन, जो अरबी, हिंदी, कोरियाई और चीनी में बिगड़ा हुआ था, ठीक किया गया। केवल दिखावट: डेटाबेस, स्कोर, लेबल या Call में कोई बदलाव नहीं।"
 }

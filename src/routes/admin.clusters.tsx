@@ -184,7 +184,7 @@ function GroupCard({ c }: { c: Cluster }) {
     setCopied(true);
   };
   return (
-    <li className="panel p-4">
+    <li className="card p-4">
       <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <span className="display-sm">
           {c.members.length} repos · {c.listed.length} listed · {c.flagged} hidden

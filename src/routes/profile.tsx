@@ -102,7 +102,8 @@ function Profile() {
         ) : (
           <>
             {user ? (
-              <div className="mt-8 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 panel p-5">
+              <div className="card mt-8 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-4 p-5">
+                <span className="card-tab col-span-2 -ms-5 -mt-5 w-fit">{tr("Signed in")}</span>
                 {account?.avatar ? (
                   <img
                     src={account.avatar}
@@ -121,8 +122,8 @@ function Profile() {
                   </span>
                 )}
                 <div className="min-w-0">
-                  <p className="display-sm truncate">{account?.name ?? "Member"}</p>
-                  <p className="truncate text-sm text-muted-foreground">
+                  <p className="display-sm break-words">{account?.name ?? tr("Member")}</p>
+                  <p className="break-all text-sm text-muted-foreground">
                     {user.email ?? tr("No email on this account")}
                   </p>
                   {account ? (
@@ -138,7 +139,8 @@ function Profile() {
                 </div>
               </div>
             ) : (
-              <div className="panel mt-8 p-6">
+              <div className="card mt-8 p-6">
+                <span className="card-tab -ms-6 -mt-6 mb-4 flex w-fit">{tr("Not signed in")}</span>
                 <p className="text-sm text-muted-foreground">
                   <Rich
                     text={msg(
@@ -147,10 +149,7 @@ function Profile() {
                     parts={[]}
                   />
                 </p>
-                <Link
-                  to="/auth"
-                  className="label-mono mt-4 inline-flex min-h-11 items-center bg-signal px-5 font-bold text-primary-foreground"
-                >
+                <Link to="/auth" className="btn-solid mt-4 min-h-11">
                   {tr("Sign in")}
                 </Link>
               </div>

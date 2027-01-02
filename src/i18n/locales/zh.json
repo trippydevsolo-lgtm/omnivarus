@@ -899,7 +899,7 @@
   "This repository against its sector rival": "这个存放处与它的部门竞争对手",
   "Metric": "指标",
   "Open full compare": "打开完整的比较",
-  "Rival dossier": "争吵案档案",
+  "Rival dossier": "对手档案",
   "Trending alternatives · {sector}": "各种趋势的替代方案 · {sector}",
   "What people who use it say": "用它的人怎么说的",
   "Discussion": "讨论情况",
@@ -4810,5 +4810,13 @@
   "{builders} builders · {repos} repos": "{builders} 位构建者 · {repos} 个仓库",
   "Selected": "已选中",
   "Builder graph and Rivals on the card design": "构建者图谱与对手采用卡片设计",
-  "On the Builder graph, search, sector and zoom sit in one card above the map, the map and the selected-node panel are cards with a tab, and the two lists under it sit on cards with long names wrapping. On a repo's Rivals tab, the fight card table sits in a card tabbed with both repo names, and Closest alternatives is a card. Display only: no database, score, label or Call changes.": "在构建者图谱上,搜索、领域和缩放放进地图上方的一张卡片,地图和所选节点面板成为带标签的卡片,下方两个列表也放在卡片上,长名称会换行。在仓库的对手标签页,对决表放进一张标签上写着两个仓库名的卡片,最接近的替代项也成为卡片。仅改变显示:数据库、分数、标签和 Call 均不变。"
+  "On the Builder graph, search, sector and zoom sit in one card above the map, the map and the selected-node panel are cards with a tab, and the two lists under it sit on cards with long names wrapping. On a repo's Rivals tab, the fight card table sits in a card tabbed with both repo names, and Closest alternatives is a card. Display only: no database, score, label or Call changes.": "在构建者图谱上,搜索、领域和缩放放进地图上方的一张卡片,地图和所选节点面板成为带标签的卡片,下方两个列表也放在卡片上,长名称会换行。在仓库的对手标签页,对决表放进一张标签上写着两个仓库名的卡片,最接近的替代项也成为卡片。仅改变显示:数据库、分数、标签和 Call 均不变。",
+  "Signed in": "已登录",
+  "Not signed in": "未登录",
+  "Member": "成员",
+  "Sent": "已发送",
+  "Google or GitHub": "Google 或 GitHub",
+  "Sign-in didn't complete. Please try again.": "登录未完成。请重试。",
+  "Profile, contact, sign-in and 404 on the card design": "个人资料、联系、登录和 404 采用卡片设计",
+  "Your profile shows your account on a Signed in card, or a Not signed in card with the Sign in button. The contact form sits on a Message card and a sent message on a Sent card. Sign-in buttons share one card, and a failed sign-in now shows its note in your language. The 404 page and the GitHub repository analytics sections are cards. Error notes use a neutral outline instead of red, which stays for Call misses. Fixed the Rival dossier button, which was garbled in Arabic, Hindi, Korean and Chinese. Display only: no database, score, label or Call changes.": "个人资料会在“已登录”卡片上显示你的账户,未登录时显示带登录按钮的“未登录”卡片。联系表单放在“消息”卡片上,发送后的消息放在“已发送”卡片上。登录按钮共用一张卡片,登录失败的提示现在以你的语言显示。404 页面和 GitHub 仓库分析的各部分都改为卡片。错误提示使用中性边框而非红色,红色留给未命中的 Call。修复了在阿拉伯语、印地语、韩语和中文中显示错乱的“对手档案”按钮。仅改变显示:数据库、分数、标签和 Call 均不变。"
 }

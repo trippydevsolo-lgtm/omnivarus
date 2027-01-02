@@ -899,7 +899,7 @@
   "This repository against its sector rival": "هذا المستودع ضد منافسه القطاعي",
   "Metric": "المقياس",
   "Open full compare": "مقارنه كاملة",
-  "Rival dossier": "Rval dosier",
+  "Rival dossier": "ملف المنافس",
   "Trending alternatives · {sector}": "بدائل رائجة · {sector}",
   "What people who use it say": "ما يقوله الناس الذين يستخدمونه",
   "Discussion": "المناقشة",
@@ -4810,5 +4810,13 @@
   "{builders} builders · {repos} repos": "{builders} مطوّرًا · {repos} مستودعًا",
   "Selected": "المحدد",
   "Builder graph and Rivals on the card design": "مخطط المطوّرين والمنافسون بتصميم البطاقات",
-  "On the Builder graph, search, sector and zoom sit in one card above the map, the map and the selected-node panel are cards with a tab, and the two lists under it sit on cards with long names wrapping. On a repo's Rivals tab, the fight card table sits in a card tabbed with both repo names, and Closest alternatives is a card. Display only: no database, score, label or Call changes.": "في مخطط المطوّرين، أصبح البحث والقطاع والتكبير في بطاقة واحدة فوق الخريطة، والخريطة ولوحة العقدة المحددة بطاقتان لهما لسان، والقائمتان أسفلها على بطاقات مع التفاف الأسماء الطويلة. وفي تبويب المنافسين للمستودع، صار جدول المواجهة داخل بطاقة يحمل لسانها اسمي المستودعين، وأصبحت أقرب البدائل بطاقة. تغيير في العرض فقط: لا تغييرات على قاعدة البيانات أو الدرجات أو التصنيفات أو التوقعات."
+  "On the Builder graph, search, sector and zoom sit in one card above the map, the map and the selected-node panel are cards with a tab, and the two lists under it sit on cards with long names wrapping. On a repo's Rivals tab, the fight card table sits in a card tabbed with both repo names, and Closest alternatives is a card. Display only: no database, score, label or Call changes.": "في مخطط المطوّرين، أصبح البحث والقطاع والتكبير في بطاقة واحدة فوق الخريطة، والخريطة ولوحة العقدة المحددة بطاقتان لهما لسان، والقائمتان أسفلها على بطاقات مع التفاف الأسماء الطويلة. وفي تبويب المنافسين للمستودع، صار جدول المواجهة داخل بطاقة يحمل لسانها اسمي المستودعين، وأصبحت أقرب البدائل بطاقة. تغيير في العرض فقط: لا تغييرات على قاعدة البيانات أو الدرجات أو التصنيفات أو التوقعات.",
+  "Signed in": "مسجّل الدخول",
+  "Not signed in": "غير مسجّل الدخول",
+  "Member": "عضو",
+  "Sent": "أُرسلت",
+  "Google or GitHub": "Google أو GitHub",
+  "Sign-in didn't complete. Please try again.": "لم يكتمل تسجيل الدخول. يُرجى المحاولة مرة أخرى.",
+  "Profile, contact, sign-in and 404 on the card design": "الملف الشخصي والتواصل وتسجيل الدخول و404 بتصميم البطاقات",
+  "Your profile shows your account on a Signed in card, or a Not signed in card with the Sign in button. The contact form sits on a Message card and a sent message on a Sent card. Sign-in buttons share one card, and a failed sign-in now shows its note in your language. The 404 page and the GitHub repository analytics sections are cards. Error notes use a neutral outline instead of red, which stays for Call misses. Fixed the Rival dossier button, which was garbled in Arabic, Hindi, Korean and Chinese. Display only: no database, score, label or Call changes.": "يعرض ملفك الشخصي حسابك على بطاقة «مسجّل الدخول»، أو بطاقة «غير مسجّل الدخول» مع زر تسجيل الدخول. صار نموذج التواصل على بطاقة «رسالة» والرسالة المرسلة على بطاقة «أُرسلت». تتشارك أزرار تسجيل الدخول بطاقة واحدة، ويظهر الآن تنبيه فشل تسجيل الدخول بلغتك. صفحة 404 وأقسام تحليلات مستودعات GitHub أصبحت بطاقات. تستخدم تنبيهات الأخطاء إطارًا محايدًا بدل الأحمر، الذي يبقى لإخفاقات التوقعات. أُصلح زر «ملف المنافس» الذي كان مشوّهًا بالعربية والهندية والكورية والصينية. تغيير في العرض فقط: لا تغييرات على قاعدة البيانات أو الدرجات أو التصنيفات أو التوقعات."
 }

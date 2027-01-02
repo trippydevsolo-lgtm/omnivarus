@@ -148,7 +148,7 @@ function Candidate({ p }: { p: StagedPreview }) {
     ...(p.sector.languages ?? []).map((l) => `language:${l}`),
   ];
   return (
-    <li className="panel p-4">
+    <li className="card p-4">
       <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <span className="display-sm">{p.sector.name}</span>
         <span className="label-mono text-muted-foreground tabular-nums">

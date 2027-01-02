@@ -4810,5 +4810,13 @@
   "{builders} builders · {repos} repos": "{builders} 人のビルダー · {repos} 件のリポジトリ",
   "Selected": "選択中",
   "Builder graph and Rivals on the card design": "ビルダーグラフとライバルをカードデザインに",
-  "On the Builder graph, search, sector and zoom sit in one card above the map, the map and the selected-node panel are cards with a tab, and the two lists under it sit on cards with long names wrapping. On a repo's Rivals tab, the fight card table sits in a card tabbed with both repo names, and Closest alternatives is a card. Display only: no database, score, label or Call changes.": "ビルダーグラフでは、検索・セクター・ズームがマップ上の1枚のカードにまとまり、マップと選択ノードのパネルはタブ付きのカードになり、下の2つのリストもカードに載り長い名前は折り返されます。リポジトリのライバルタブでは、対戦表が両リポジトリ名をタブに載せたカードに入り、最も近い代替候補もカードになりました。表示のみの変更で、データベース・スコア・ラベル・Call は変わりません。"
+  "On the Builder graph, search, sector and zoom sit in one card above the map, the map and the selected-node panel are cards with a tab, and the two lists under it sit on cards with long names wrapping. On a repo's Rivals tab, the fight card table sits in a card tabbed with both repo names, and Closest alternatives is a card. Display only: no database, score, label or Call changes.": "ビルダーグラフでは、検索・セクター・ズームがマップ上の1枚のカードにまとまり、マップと選択ノードのパネルはタブ付きのカードになり、下の2つのリストもカードに載り長い名前は折り返されます。リポジトリのライバルタブでは、対戦表が両リポジトリ名をタブに載せたカードに入り、最も近い代替候補もカードになりました。表示のみの変更で、データベース・スコア・ラベル・Call は変わりません。",
+  "Signed in": "サインイン中",
+  "Not signed in": "未サインイン",
+  "Member": "メンバー",
+  "Sent": "送信済み",
+  "Google or GitHub": "Google または GitHub",
+  "Sign-in didn't complete. Please try again.": "サインインが完了しませんでした。もう一度お試しください。",
+  "Profile, contact, sign-in and 404 on the card design": "プロフィール、お問い合わせ、サインイン、404 をカードデザインに",
+  "Your profile shows your account on a Signed in card, or a Not signed in card with the Sign in button. The contact form sits on a Message card and a sent message on a Sent card. Sign-in buttons share one card, and a failed sign-in now shows its note in your language. The 404 page and the GitHub repository analytics sections are cards. Error notes use a neutral outline instead of red, which stays for Call misses. Fixed the Rival dossier button, which was garbled in Arabic, Hindi, Korean and Chinese. Display only: no database, score, label or Call changes.": "プロフィールは、アカウントを「サインイン中」カードに、または未サインイン時はサインインボタン付きの「未サインイン」カードに表示します。お問い合わせフォームは「メッセージ」カードに、送信後は「送信済み」カードに載ります。サインインボタンは1枚のカードにまとまり、失敗時の案内がお使いの言語で表示されるようになりました。404 ページと GitHub リポジトリ分析の各セクションもカードです。エラーの案内は赤ではなく中立の枠線を使い、赤は Call の外れ用に残しています。アラビア語・ヒンディー語・韓国語・中国語で崩れていた「ライバル・ドシエ」ボタンを修正しました。表示のみの変更で、データベース・スコア・ラベル・Call は変わりません。"
 }

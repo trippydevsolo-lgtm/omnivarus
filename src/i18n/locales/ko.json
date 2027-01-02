@@ -899,7 +899,7 @@
   "This repository against its sector rival": "해당 분야의 라이벌에 대한 이 저장소",
   "Metric": "지표",
   "Open full compare": "전체보기 비교",
-  "Rival dossier": "Rival 도스피어",
+  "Rival dossier": "라이벌 도시에",
   "Trending alternatives · {sector}": "동향 · {sector}",
   "What people who use it say": "어떤 사람들이 말하는 것",
   "Discussion": "토론",
@@ -4810,5 +4810,13 @@
   "{builders} builders · {repos} repos": "빌더 {builders}명 · 저장소 {repos}개",
   "Selected": "선택됨",
   "Builder graph and Rivals on the card design": "빌더 그래프와 라이벌을 카드 디자인으로",
-  "On the Builder graph, search, sector and zoom sit in one card above the map, the map and the selected-node panel are cards with a tab, and the two lists under it sit on cards with long names wrapping. On a repo's Rivals tab, the fight card table sits in a card tabbed with both repo names, and Closest alternatives is a card. Display only: no database, score, label or Call changes.": "빌더 그래프에서는 검색, 섹터, 확대/축소가 지도 위 카드 하나에 모였고, 지도와 선택한 노드 패널은 탭이 있는 카드가 되었으며, 아래 두 목록도 카드에 올라 긴 이름은 줄바꿈됩니다. 저장소의 라이벌 탭에서는 대결 표가 두 저장소 이름을 탭에 단 카드 안에 들어가고, 가장 가까운 대안도 카드가 되었습니다. 표시만 바뀌며 데이터베이스, 점수, 라벨, Call은 바뀌지 않습니다."
+  "On the Builder graph, search, sector and zoom sit in one card above the map, the map and the selected-node panel are cards with a tab, and the two lists under it sit on cards with long names wrapping. On a repo's Rivals tab, the fight card table sits in a card tabbed with both repo names, and Closest alternatives is a card. Display only: no database, score, label or Call changes.": "빌더 그래프에서는 검색, 섹터, 확대/축소가 지도 위 카드 하나에 모였고, 지도와 선택한 노드 패널은 탭이 있는 카드가 되었으며, 아래 두 목록도 카드에 올라 긴 이름은 줄바꿈됩니다. 저장소의 라이벌 탭에서는 대결 표가 두 저장소 이름을 탭에 단 카드 안에 들어가고, 가장 가까운 대안도 카드가 되었습니다. 표시만 바뀌며 데이터베이스, 점수, 라벨, Call은 바뀌지 않습니다.",
+  "Signed in": "로그인됨",
+  "Not signed in": "로그인 안 됨",
+  "Member": "회원",
+  "Sent": "보냄",
+  "Google or GitHub": "Google 또는 GitHub",
+  "Sign-in didn't complete. Please try again.": "로그인이 완료되지 않았습니다. 다시 시도해 주세요.",
+  "Profile, contact, sign-in and 404 on the card design": "프로필, 문의, 로그인, 404를 카드 디자인으로",
+  "Your profile shows your account on a Signed in card, or a Not signed in card with the Sign in button. The contact form sits on a Message card and a sent message on a Sent card. Sign-in buttons share one card, and a failed sign-in now shows its note in your language. The 404 page and the GitHub repository analytics sections are cards. Error notes use a neutral outline instead of red, which stays for Call misses. Fixed the Rival dossier button, which was garbled in Arabic, Hindi, Korean and Chinese. Display only: no database, score, label or Call changes.": "프로필은 계정을 '로그인됨' 카드에, 또는 로그인 버튼이 있는 '로그인 안 됨' 카드에 보여 줍니다. 문의 양식은 '메시지' 카드에, 보낸 메시지는 '보냄' 카드에 있습니다. 로그인 버튼은 카드 하나에 모였고, 로그인 실패 안내가 이제 사용자의 언어로 표시됩니다. 404 페이지와 GitHub 저장소 분석 섹션도 카드입니다. 오류 안내는 빨간색 대신 중립적인 테두리를 쓰며, 빨간색은 Call 실패용으로 남겨 둡니다. 아랍어, 힌디어, 한국어, 중국어에서 깨져 있던 '라이벌 도시에' 버튼을 고쳤습니다. 표시만 바뀌며 데이터베이스, 점수, 라벨, Call은 바뀌지 않습니다."
 }
