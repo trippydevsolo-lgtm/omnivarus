@@ -223,7 +223,7 @@ function SectorPage() {
           <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
             <section id="loudest" className="scroll-mt-[calc(var(--header-h)+2.375rem)]">
               <SectionLabel>{tr("Loudest signals in {name}", { name })}</SectionLabel>
-              <div className="panel mt-4">
+              <div className="card mt-4 divide-y divide-border">
                 {top.length === 0 ? (
                   <StateBox className="border-0">{tr("No repos in this band yet.")}</StateBox>
                 ) : (
@@ -235,28 +235,30 @@ function SectorPage() {
             <div className="space-y-12">
               <section id="mix" className="scroll-mt-[calc(var(--header-h)+2.375rem)]">
                 <SectionLabel>{tr("Signal mix")}</SectionLabel>
-                <div
-                  className="track mt-4 flex h-4 overflow-hidden"
-                  role="img"
-                  aria-label={`${b.breakouts} breakout, ${b.climbing} climbing, ${steady} steady`}
-                >
-                  <span className="bg-hot" style={{ flexGrow: b.breakouts }} />
-                  <span className="bg-signal" style={{ flexGrow: b.climbing }} />
-                  <span className="bg-muted" style={{ flexGrow: steady }} />
+                <div className="card mt-4 p-4">
+                  <div
+                    className="track flex h-4 overflow-hidden"
+                    role="img"
+                    aria-label={`${b.breakouts} breakout, ${b.climbing} climbing, ${steady} steady`}
+                  >
+                    <span className="bg-hot" style={{ flexGrow: b.breakouts }} />
+                    <span className="bg-signal" style={{ flexGrow: b.climbing }} />
+                    <span className="bg-muted" style={{ flexGrow: steady }} />
+                  </div>
+                  <p className="label-mono mt-2 flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground">
+                    <span className="text-hot">
+                      {tr("{breakouts} breakout", { breakouts: b.breakouts })}
+                    </span>
+                    <span className="text-signal">
+                      {tr("{climbing} climbing", { climbing: b.climbing })}
+                    </span>
+                    <span>{tr("{steady} steady", { steady })}</span>
+                  </p>
                 </div>
-                <p className="label-mono mt-2 flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground">
-                  <span className="text-hot">
-                    {tr("{breakouts} breakout", { breakouts: b.breakouts })}
-                  </span>
-                  <span className="text-signal">
-                    {tr("{climbing} climbing", { climbing: b.climbing })}
-                  </span>
-                  <span>{tr("{steady} steady", { steady })}</span>
-                </p>
               </section>
               <section id="languages" className="scroll-mt-[calc(var(--header-h)+2.375rem)]">
                 <SectionLabel>{tr("Languages")}</SectionLabel>
-                <div className="mt-4">
+                <div className="card mt-4 p-4">
                   <Bars
                     hue
                     rows={b.languages.map((l) => ({ label: l.language, count: l.count }))}
@@ -265,16 +267,16 @@ function SectorPage() {
               </section>
               <section id="licenses" className="scroll-mt-[calc(var(--header-h)+2.375rem)]">
                 <SectionLabel>{tr("License tiers")}</SectionLabel>
-                <div className="mt-4">
+                <div className="card mt-4 p-4">
                   <Bars hue rows={tiers} />
                 </div>
-                <p className="mt-3 text-xs text-muted-foreground">
+                <p className="mt-2 text-xs text-muted-foreground">
                   {tr("First-pass grouping of declared licenses, not legal advice.")}
                 </p>
               </section>
               <section id="topics" className="scroll-mt-[calc(var(--header-h)+2.375rem)]">
                 <SectionLabel>{tr("Common topics")}</SectionLabel>
-                <ul className="mt-4 flex flex-wrap gap-1">
+                <ul className="card mt-4 flex flex-wrap gap-1 p-4">
                   {b.topics.map((t) => (
                     <li key={t.topic}>
                       <Link to="/screener" search={{ q: t.topic }} className="chip">
