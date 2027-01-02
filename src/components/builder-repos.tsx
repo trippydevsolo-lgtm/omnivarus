@@ -39,10 +39,10 @@ export function BuilderRepoList({ repos, now }: { repos: Repo[]; now?: number })
               aria-pressed={onlyNew === v}
               onClick={() => setOnlyNew(v)}
               className={cn(
-                "label-mono inline-flex min-h-11 items-center px-3 transition-colors md:min-h-9",
+                "label-mono inline-flex min-h-11 items-center border px-3 transition-colors md:min-h-9",
                 onlyNew === v
-                  ? "bg-signal text-background"
-                  : "bg-foreground/[0.05] text-muted-foreground hover:bg-signal/10 hover:text-signal",
+                  ? "is-on border-signal"
+                  : "border-border text-muted-foreground hover:border-signal hover:text-foreground",
               )}
             >
               {label}

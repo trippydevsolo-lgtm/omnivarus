@@ -1049,7 +1049,7 @@
   "Cookies": "쿠키",
   "Disclaimer": "면책 조항",
   "Takedown": "게시 중단",
-  "This page is a translation for convenience. The English version is the one that applies if the two differ.": "이 페이지는 편의를 위한 번역입니다. 영어 버전은 두 가지가 다르면 적용되는 것입니다.",
+  "This page is a translation for convenience. The English version is the one that applies if the two differ.": "이 페이지는 편의를 위한 번역입니다. 영어 버전과 내용이 다르면 영어 버전이 적용됩니다.",
   "Omnivarus is run by {operator}, in {country}.": "Omnivarus는 {operator}, 에서 {country}에 의해 실행됩니다.",
   "Legal questions, corrections and takedowns:": "법적 질문, 보정 및 테이크아웃:",
   "Privacy and data requests:": "개인정보 및 데이터 요청:",
@@ -4788,5 +4788,8 @@
   "The title at the top of every page is now centered like the landing page: the breadcrumbs, the small label, the big heading, the intro and the buttons right under it. Section headings further down stay lined up with the tables and text they belong to, so pages still read left to right, and right to left in Arabic. Display only: no database, score, label or Call changes.": "모든 페이지 상단의 제목이 이제 랜딩 페이지처럼 가운데 정렬됩니다. 이동 경로, 작은 라벨, 큰 제목, 소개 문구, 바로 아래 버튼이 해당됩니다. 아래쪽 섹션 제목은 속한 표와 본문에 맞춰 정렬된 채로 남아, 페이지는 계속 왼쪽에서 오른쪽으로, 아랍어에서는 오른쪽에서 왼쪽으로 읽힙니다. 표시만 바뀌며 데이터베이스, 점수, 라벨, Call은 바뀌지 않습니다.",
   "Changelog entries, pages, top": "Changelog 항목, 페이지, 상단",
   "The Changelog on day cards": "날짜별 카드로 바뀐 Changelog",
-  "Each day on the Changelog and Method changes is now one card, with its date in the tab on top and the newest day marked Latest. Search, sort, dates and topics sit together in one filter card, the count and page buttons sit above the list as on the Call board, and the selected topic uses the underline. Wrong labels and intros are fixed in Arabic, German, Korean, Japanese, Chinese, Hindi, Russian, Spanish and Portuguese. Display only: no database, score, label or Call changes.": "Changelog와 방법 변경의 하루하루가 이제 카드 한 장이며, 위쪽 탭에 날짜가 있고 가장 최근 날짜에는 최신 표시가 붙습니다. 검색, 정렬, 기간, 주제는 필터 카드 하나에 모였고, 개수와 페이지 버튼은 Call 보드처럼 목록 위에 있으며, 선택한 주제는 밑줄로 표시됩니다. 아랍어, 독일어, 한국어, 일본어, 중국어, 힌디어, 러시아어, 스페인어, 포르투갈어의 잘못된 라벨과 소개 문구를 고쳤습니다. 표시만 바뀌며 데이터베이스, 점수, 라벨, Call은 바뀌지 않습니다."
+  "Each day on the Changelog and Method changes is now one card, with its date in the tab on top and the newest day marked Latest. Search, sort, dates and topics sit together in one filter card, the count and page buttons sit above the list as on the Call board, and the selected topic uses the underline. Wrong labels and intros are fixed in Arabic, German, Korean, Japanese, Chinese, Hindi, Russian, Spanish and Portuguese. Display only: no database, score, label or Call changes.": "Changelog와 방법 변경의 하루하루가 이제 카드 한 장이며, 위쪽 탭에 날짜가 있고 가장 최근 날짜에는 최신 표시가 붙습니다. 검색, 정렬, 기간, 주제는 필터 카드 하나에 모였고, 개수와 페이지 버튼은 Call 보드처럼 목록 위에 있으며, 선택한 주제는 밑줄로 표시됩니다. 아랍어, 독일어, 한국어, 일본어, 중국어, 힌디어, 러시아어, 스페인어, 포르투갈어의 잘못된 라벨과 소개 문구를 고쳤습니다. 표시만 바뀌며 데이터베이스, 점수, 라벨, Call은 바뀌지 않습니다.",
+  "Translation": "번역",
+  "Legal pages on the card design": "카드 디자인으로 바뀐 법률 페이지",
+  "Terms, Privacy, Cookies, Disclaimer and Takedown now share a tab row with the page you are on underlined, an On this page card with numbered links to each section, numbered section headings and a Contact card at the end. On translated pages the note that the English version applies sits in its own card. The legal text itself is unchanged, and wrong labels are fixed in Arabic, German, Japanese, Chinese, Russian, Portuguese and Hindi. Display only: no database, score, label or Call changes.": "약관, 개인정보, 쿠키, 면책 조항, 게시 중단 페이지는 이제 현재 페이지에 밑줄이 그어진 탭 줄, 각 섹션으로 가는 번호 링크가 있는 '이 페이지에서' 카드, 번호가 붙은 섹션 제목, 마지막의 문의 카드를 함께 씁니다. 번역된 페이지에서는 영어 버전이 적용된다는 안내가 별도 카드에 있습니다. 법률 본문은 그대로이며, 아랍어, 독일어, 일본어, 중국어, 러시아어, 포르투갈어, 힌디어의 잘못된 라벨을 고쳤습니다. 표시만 바뀌며 데이터베이스, 점수, 라벨, Call은 바뀌지 않습니다."
 }

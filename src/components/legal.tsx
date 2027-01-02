@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { previewText } from "@/lib/feeds";
 import type { ReactNode } from "react";
 
-import { Breadcrumbs, PageHeader } from "@/components/kit";
+import { Breadcrumbs, PageHeader, rank2 } from "@/components/kit";
 import { useI18n } from "@/i18n";
 
 export const LEGAL_UPDATED = "27 December 2026";
@@ -14,6 +14,22 @@ export const SECURITY_EMAIL = "security@omnivarus.dev";
 export const LEGAL_OPERATOR = "MA AMOD";
 export const LEGAL_COUNTRY = "South Africa";
 const A = "text-signal underline underline-offset-4";
+const TAB =
+  "label-mono inline-flex min-h-11 items-center whitespace-nowrap border px-3 transition-colors md:min-h-9";
+const LEGAL_LINKS = [
+  ["/terms", "Terms"],
+  ["/privacy", "Privacy"],
+  ["/cookies", "Cookies"],
+  ["/disclaimer", "Disclaimer"],
+  ["/takedown", "Takedown"],
+] as const;
+/** Anchor for a section, from its English heading so links work in every language. */
+const secId = (h: string) =>
+  h
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 48);
 
 /** One layout for Terms, Privacy, Cookies and the Disclaimer. */
 export function LegalPage({
@@ -44,35 +60,58 @@ export function LegalPage({
         />
         <nav
           aria-label={tr("Legal pages")}
-          className="label-mono mt-6 flex flex-wrap gap-x-5 gap-y-1 [&_a]:inline-flex [&_a]:min-h-6 [&_a]:items-center"
+          className="card mt-6 flex-row flex-wrap justify-center gap-1.5 p-2"
         >
-          <Link to="/terms" className={A}>
-            {tr("Terms")}
-          </Link>
-          <Link to="/privacy" className={A}>
-            {tr("Privacy")}
-          </Link>
-          <Link to="/cookies" className={A}>
-            {tr("Cookies")}
-          </Link>
-          <Link to="/disclaimer" className={A}>
-            {tr("Disclaimer")}
-          </Link>
-          <Link to="/takedown" className={A}>
-            {tr("Takedown")}
-          </Link>
+          {LEGAL_LINKS.map(([to, label]) => (
+            <Link
+              key={to}
+              to={to}
+              className={TAB}
+              activeProps={{ className: "is-on border-signal" }}
+              inactiveProps={{
+                className:
+                  "border-border text-muted-foreground hover:border-signal hover:text-foreground",
+              }}
+            >
+              {tr(label)}
+            </Link>
+          ))}
         </nav>
         {locale !== "en" ? (
-          <p className="well mt-6 p-3 text-sm text-muted-foreground">
+          <p className="card mt-4 p-4 text-sm leading-relaxed text-muted-foreground">
+            <span className="card-tab -ms-4 -mt-4 mb-3" data-tone="warn">
+              {tr("Translation")}
+            </span>
             {tr(
               "This page is a translation for convenience. The English version is the one that applies if the two differ.",
             )}
           </p>
         ) : null}
-        <div className="mt-10 space-y-10">
-          {sections.map((s) => (
-            <section key={s.heading}>
-              <h2 className="display-sm">{tr(s.heading)}</h2>
+        <nav aria-label={tr("On this page")} className="card mt-4 p-4">
+          <p className="label-mono text-muted-foreground">{tr("On this page")}</p>
+          <ol className="mt-2 grid gap-x-6 sm:grid-cols-2">
+            {[...sections.map((x) => x.heading), "Contact"].map((h, i) => (
+              <li key={h}>
+                <a
+                  href={`#${secId(h)}`}
+                  className="flex min-h-11 items-baseline gap-3 py-2 text-sm text-foreground hover:text-signal md:min-h-9"
+                >
+                  <span className="label-mono text-muted-foreground">{rank2(i + 1)}</span>
+                  <span>{tr(h)}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+        <div className="mt-12 space-y-12">
+          {sections.map((s, i) => (
+            <section
+              key={s.heading}
+              id={secId(s.heading)}
+              className="scroll-mt-[calc(var(--header-h)+1.5rem)]"
+            >
+              <p className="label-mono text-signal">{rank2(i + 1)}</p>
+              <h2 className="display-sm mt-1">{tr(s.heading)}</h2>
               <div className="mt-3 space-y-3 text-sm leading-relaxed text-muted-foreground">
                 {s.body.map((p, i) => (
                   <p key={i}>{typeof p === "string" ? tr(p) : p}</p>
@@ -80,8 +119,12 @@ export function LegalPage({
               </div>
             </section>
           ))}
-          <section>
-            <h2 className="display-sm">{tr("Contact")}</h2>
+          <section
+            id={secId("Contact")}
+            className="card scroll-mt-[calc(var(--header-h)+1.5rem)] p-5"
+          >
+            <p className="label-mono text-signal">{rank2(sections.length + 1)}</p>
+            <h2 className="display-sm mt-1">{tr("Contact")}</h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               {tr("Omnivarus is run by {operator}, in {country}.", {
                 operator: LEGAL_OPERATOR,

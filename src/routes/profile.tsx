@@ -184,7 +184,7 @@ function Profile() {
                 note="Verification will only ever read your public GitHub name. It is not available yet."
               >
                 {account?.github ? (
-                  <p className="border border-signal p-4 text-sm">
+                  <p className="card p-4 text-sm">
                     <Rich
                       text={msg("Verified as <0>{login}</0> on GitHub.")}
                       vars={{ login: account.github }}
@@ -200,7 +200,7 @@ function Profile() {
                 )}
               </Panel>
               <Panel level={2} title={tr("Your data")}>
-                <ul className="space-y-2 text-sm text-muted-foreground">
+                <ul className="card gap-2 p-5 text-sm text-muted-foreground">
                   <li>{tr("Your posts can be deleted from any discussion you posted in.")}</li>
                   <li>
                     <Rich

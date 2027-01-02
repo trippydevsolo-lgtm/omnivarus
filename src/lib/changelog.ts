@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-01",
+    title: msg("Legal pages on the card design"),
+    body: msg(
+      "Terms, Privacy, Cookies, Disclaimer and Takedown now share a tab row with the page you are on underlined, an On this page card with numbered links to each section, numbered section headings and a Contact card at the end. On translated pages the note that the English version applies sits in its own card. The legal text itself is unchanged, and wrong labels are fixed in Arabic, German, Japanese, Chinese, Russian, Portuguese and Hindi. Display only: no database, score, label or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-01",
     title: msg("The Changelog on day cards"),
     body: msg(
       "Each day on the Changelog and Method changes is now one card, with its date in the tab on top and the newest day marked Latest. Search, sort, dates and topics sit together in one filter card, the count and page buttons sit above the list as on the Call board, and the selected topic uses the underline. Wrong labels and intros are fixed in Arabic, German, Korean, Japanese, Chinese, Hindi, Russian, Spanish and Portuguese. Display only: no database, score, label or Call changes.",

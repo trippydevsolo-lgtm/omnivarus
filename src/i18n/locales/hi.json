@@ -1042,14 +1042,14 @@
   "Try again": "पुनः प्रयास करें",
   "No data yet.": "अभी कोई डेटा नहीं है।",
   "Page chapters": "पेज के अध्याय",
-  "Last updated {date}": "अद्यतन किया गया {date}",
+  "Last updated {date}": "अंतिम अपडेट {date}",
   "Legal pages": "कानूनी पृष्ठ",
   "Terms": "नियम",
   "Privacy": "गोपनीयता",
   "Cookies": "कुकी",
   "Disclaimer": "अस्वीकरण",
   "Takedown": "टेकडाउन",
-  "This page is a translation for convenience. The English version is the one that applies if the two differ.": "यह पृष्ठ सुविधा के लिए एक अनुवाद है। अंग्रेजी संस्करण वह है जो दो अलग होने पर लागू होता है।",
+  "This page is a translation for convenience. The English version is the one that applies if the two differ.": "यह पेज सुविधा के लिए अनुवाद है। अगर यह अंग्रेज़ी संस्करण से अलग हो, तो अंग्रेज़ी संस्करण लागू होगा।",
   "Omnivarus is run by {operator}, in {country}.": "Omnivarus को {operator} चलाते हैं, {country} में।",
   "Legal questions, corrections and takedowns:": "कानूनी प्रश्न, सुधार और टेकडाउन:",
   "Privacy and data requests:": "गोपनीयता और डेटा अनुरोध:",
@@ -4788,5 +4788,8 @@
   "The title at the top of every page is now centered like the landing page: the breadcrumbs, the small label, the big heading, the intro and the buttons right under it. Section headings further down stay lined up with the tables and text they belong to, so pages still read left to right, and right to left in Arabic. Display only: no database, score, label or Call changes.": "हर पेज के ऊपर का शीर्षक अब लैंडिंग पेज की तरह बीच में है: ब्रेडक्रंब, छोटा लेबल, बड़ा शीर्षक, परिचय और ठीक नीचे के बटन। नीचे के सेक्शन शीर्षक अपनी तालिकाओं और टेक्स्ट के साथ ही संरेखित रहते हैं, ताकि पेज बाएँ से दाएँ पढ़े जाएँ, और अरबी में दाएँ से बाएँ। केवल दिखावट: डेटाबेस, स्कोर, लेबल या Call में कोई बदलाव नहीं।",
   "Changelog entries, pages, top": "Changelog प्रविष्टियाँ, पेज, ऊपर",
   "The Changelog on day cards": "Changelog अब दिन के कार्ड पर",
-  "Each day on the Changelog and Method changes is now one card, with its date in the tab on top and the newest day marked Latest. Search, sort, dates and topics sit together in one filter card, the count and page buttons sit above the list as on the Call board, and the selected topic uses the underline. Wrong labels and intros are fixed in Arabic, German, Korean, Japanese, Chinese, Hindi, Russian, Spanish and Portuguese. Display only: no database, score, label or Call changes.": "Changelog और Method changes में हर दिन अब एक कार्ड है, ऊपर टैब में उसकी तारीख, और सबसे नया दिन नवीनतम के रूप में चिह्नित। खोज, क्रम, तारीखें और विषय एक ही फ़िल्टर कार्ड में हैं, गिनती और पेज बटन Call बोर्ड की तरह सूची के ऊपर हैं, और चुना गया विषय रेखांकित दिखता है। अरबी, जर्मन, कोरियाई, जापानी, चीनी, हिंदी, रूसी, स्पेनिश और पुर्तगाली में गलत लेबल और परिचय ठीक किए गए। केवल दिखावट: डेटाबेस, स्कोर, लेबल या Call में कोई बदलाव नहीं।"
+  "Each day on the Changelog and Method changes is now one card, with its date in the tab on top and the newest day marked Latest. Search, sort, dates and topics sit together in one filter card, the count and page buttons sit above the list as on the Call board, and the selected topic uses the underline. Wrong labels and intros are fixed in Arabic, German, Korean, Japanese, Chinese, Hindi, Russian, Spanish and Portuguese. Display only: no database, score, label or Call changes.": "Changelog और Method changes में हर दिन अब एक कार्ड है, ऊपर टैब में उसकी तारीख, और सबसे नया दिन नवीनतम के रूप में चिह्नित। खोज, क्रम, तारीखें और विषय एक ही फ़िल्टर कार्ड में हैं, गिनती और पेज बटन Call बोर्ड की तरह सूची के ऊपर हैं, और चुना गया विषय रेखांकित दिखता है। अरबी, जर्मन, कोरियाई, जापानी, चीनी, हिंदी, रूसी, स्पेनिश और पुर्तगाली में गलत लेबल और परिचय ठीक किए गए। केवल दिखावट: डेटाबेस, स्कोर, लेबल या Call में कोई बदलाव नहीं।",
+  "Translation": "अनुवाद",
+  "Legal pages on the card design": "कानूनी पेज कार्ड डिज़ाइन पर",
+  "Terms, Privacy, Cookies, Disclaimer and Takedown now share a tab row with the page you are on underlined, an On this page card with numbered links to each section, numbered section headings and a Contact card at the end. On translated pages the note that the English version applies sits in its own card. The legal text itself is unchanged, and wrong labels are fixed in Arabic, German, Japanese, Chinese, Russian, Portuguese and Hindi. Display only: no database, score, label or Call changes.": "नियम, गोपनीयता, कुकी, अस्वीकरण और टेकडाउन अब एक टैब पंक्ति साझा करते हैं जिसमें मौजूदा पेज रेखांकित है, हर सेक्शन के क्रमांकित लिंक वाला 'इस पेज पर' कार्ड, क्रमांकित सेक्शन शीर्षक और अंत में संपर्क कार्ड। अनुवादित पेजों पर यह सूचना कि अंग्रेज़ी संस्करण लागू होता है, अपने अलग कार्ड में है। कानूनी पाठ खुद नहीं बदला, और अरबी, जर्मन, जापानी, चीनी, रूसी, पुर्तगाली और हिंदी में गलत लेबल ठीक किए गए। केवल दिखावट: डेटाबेस, स्कोर, लेबल या Call में कोई बदलाव नहीं।"
 }
