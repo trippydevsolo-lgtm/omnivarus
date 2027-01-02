@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-02",
+    title: msg("Builder graph and Rivals on the card design"),
+    body: msg(
+      "On the Builder graph, search, sector and zoom sit in one card above the map, the map and the selected-node panel are cards with a tab, and the two lists under it sit on cards with long names wrapping. On a repo's Rivals tab, the fight card table sits in a card tabbed with both repo names, and Closest alternatives is a card. Display only: no database, score, label or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-02",
     title: msg("Docs, Community and Roadmap on the card design"),
     body: msg(
       "On the Docs, search and Open all sections share one card above the folded sections, each page's sections sit on one card, and the Other Docs pages links are cards with a tab. On Community, the live counts, the latest posts, How rooms work, Busiest rooms and the sector room list sit on cards. On the Roadmap, each future idea is a card with an Idea tab, approved requests and the Suggest a feature form sit on cards, and an upvote you gave is outlined instead of solid green. Empty and loading notes across the site use the same card. Display only: no database, score, label or Call changes.",
