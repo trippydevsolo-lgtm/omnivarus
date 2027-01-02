@@ -51,7 +51,8 @@ export function SectorBreadth({ breadth: b }: { breadth: Breadth | null }) {
   return (
     <div className="flex h-full flex-col">
       <SectionLabel>{tr("Is growth broad or one hit?")}</SectionLabel>
-      <div className="panel mt-4 flex-1 space-y-4 p-4">
+      <div className="card mt-4 flex-1 space-y-4 p-4">
+        <span className="card-tab -ms-4 -mt-4 flex w-fit">{tr("Last 7 days")}</span>
         <div>
           <p className={`font-display text-base ${v.tone}`}>{tr(v.title)}</p>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -79,7 +80,7 @@ export function SectorBreadth({ breadth: b }: { breadth: Breadth | null }) {
             </p>
           </>
         ) : null}
-        <dl className="grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-4">
+        <dl className="card-stats max-md:grid-flow-row max-md:grid-cols-2 max-md:gap-y-4 [&>div]:flex [&>div]:flex-col [&>div>dt]:mb-auto max-md:[&>div:nth-child(odd)]:ps-0 max-md:[&>div:nth-child(odd)]:shadow-none border-t border-border pt-4">
           <div className="flex flex-col">
             <dt className="label-mono text-muted-foreground">
               {tr("Stars gained, latest 7-day reading")}
@@ -115,7 +116,7 @@ export function SectorBreadth({ breadth: b }: { breadth: Breadth | null }) {
                   <Link
                     to="/repo/$owner/$name"
                     params={{ owner: owner ?? "", name: repo ?? "" }}
-                    className="block min-w-0 truncate py-0.5 font-mono hover:underline"
+                    className="block min-w-0 break-all py-0.5 font-mono hover:underline"
                   >
                     {t.full_name}
                   </Link>
