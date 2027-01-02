@@ -45,40 +45,42 @@ export function BuilderUpkeep({ upkeep }: { upkeep: Upkeep | null }) {
       )}
       className="mt-12"
     >
-      <dl className="mt-4 grid grid-cols-3 gap-3" data-testid="builder-upkeep">
-        {figures.map((f) => (
-          <div key={f.label} className="panel min-w-0 p-4">
-            <dt className="text-xs text-muted-foreground">{f.label}</dt>
-            <dd className="num-display mt-1 text-xl tabular-nums">{f.value}</dd>
-          </div>
-        ))}
-      </dl>
-      <ul className="panel mt-3 divide-y divide-border text-sm">
-        {shown.map((r) => (
-          <li key={r.full_name} className="flex min-w-0 items-baseline gap-3 px-4 py-2">
-            <span className="min-w-0 flex-1 truncate" title={r.full_name}>
-              {r.full_name.split("/")[1] ?? r.full_name}
-            </span>
-            {r.archived ? (
-              <span className="label-mono shrink-0 border border-border px-1.5 text-[11px] text-muted-foreground">
-                {tr("Archived")}
+      <div className="card mt-4" data-testid="builder-upkeep">
+        <dl className="card-stats p-4">
+          {figures.map((f) => (
+            <div key={f.label}>
+              <dt className="text-xs text-muted-foreground">{f.label}</dt>
+              <dd className="num-display mt-1 text-xl tabular-nums">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <ul className="divide-y divide-border border-t border-border text-sm">
+          {shown.map((r) => (
+            <li key={r.full_name} className="flex min-w-0 items-baseline gap-3 px-4 py-2">
+              <span className="min-w-0 flex-1 break-all" title={r.full_name}>
+                {r.full_name.split("/")[1] ?? r.full_name}
               </span>
-            ) : null}
-            <span className="shrink-0 text-right text-xs text-muted-foreground tabular-nums">
-              {r.days === null || !r.pushed_at
-                ? tr("No push date")
-                : r.days === 0
-                  ? tr("Pushed today")
-                  : r.days === 1
-                    ? tr("1 day ago · {date}", { date: pushDate(r.pushed_at, tag) })
-                    : tr("{count} days ago · {date}", {
-                        count: num(r.days),
-                        date: pushDate(r.pushed_at, tag),
-                      })}
-            </span>
-          </li>
-        ))}
-      </ul>
+              {r.archived ? (
+                <span className="label-mono shrink-0 border border-border px-1.5 text-[11px] text-muted-foreground">
+                  {tr("Archived")}
+                </span>
+              ) : null}
+              <span className="shrink-0 text-right text-xs text-muted-foreground tabular-nums">
+                {r.days === null || !r.pushed_at
+                  ? tr("No push date")
+                  : r.days === 0
+                    ? tr("Pushed today")
+                    : r.days === 1
+                      ? tr("1 day ago · {date}", { date: pushDate(r.pushed_at, tag) })
+                      : tr("{count} days ago · {date}", {
+                          count: num(r.days),
+                          date: pushDate(r.pushed_at, tag),
+                        })}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
       {more > 0 ? (
         <p className="mt-2 text-xs text-muted-foreground">
           {more === 1

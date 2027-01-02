@@ -188,14 +188,14 @@ function AuthorPage() {
           />
         </TileGrid>
         <dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 [&_dd]:max-w-[75ch]">
-          <div className="panel p-4">
+          <div className="card p-4">
             <dt className="label-mono text-muted-foreground">{tr("Follows on Omnivarus")}</dt>
             <dd className="num-display mt-1 text-2xl">{author.follows}</dd>
             <dd className="mt-1 text-xs text-muted-foreground">
               {tr("Signed-in Omnivarus members following this builder. Totals only.")}
             </dd>
           </div>
-          <div className="panel p-4">
+          <div className="card p-4">
             <dt className="label-mono text-muted-foreground">{tr("GitHub followers")}</dt>
             <dd className="num-display mt-1 text-2xl">
               {author.followers !== null ? <Count n={author.followers} /> : "—"}
@@ -261,16 +261,16 @@ function AuthorPage() {
               {author.contributes.length === 0 ? (
                 <StateBox>{tr("No commits to other tracked repos seen yet.")}</StateBox>
               ) : (
-                <ul className="panel">
+                <ul className="card divide-y divide-border">
                   {author.contributes.map((c) => (
                     <li
                       key={c.full_name}
-                      className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border p-3 last:border-b-0"
+                      className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3"
                     >
                       <Link
                         to="/repo/$owner/$name"
                         params={{ owner: c.owner, name: c.name }}
-                        className="truncate font-mono text-sm hover:text-signal"
+                        className="font-mono text-sm break-all hover:text-signal"
                       >
                         {c.full_name}
                       </Link>

@@ -50,7 +50,7 @@ export function BuilderRepoList({ repos, now }: { repos: Repo[]; now?: number })
           ))}
         </div>
       ) : null}
-      <div className="panel mt-4">
+      <div className="card mt-4">
         {shown.map((r, i) => (
           <RepoLine
             key={r.id}

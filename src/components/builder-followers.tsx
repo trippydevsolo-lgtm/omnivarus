@@ -44,37 +44,39 @@ export function BuilderFollowers({ history }: { history: Followers | null }) {
       )}
       className="mt-12"
     >
-      <div className="panel p-4" data-testid="builder-followers">
-        <p className="num-display text-2xl tabular-nums">
-          {signed(history.change, num)}
-          {pct ? <span className="ml-2 text-base text-muted-foreground">{pct}</span> : null}
-        </p>
-        <p className="mt-1 text-xs text-muted-foreground">
-          {tr("From {a} on {first} to {b} on {latest}, over {d} days.", {
-            a: num(history.first.followers),
-            first: dayLabel(history.first.day, tag),
-            b: num(history.latest.followers),
-            latest: dayLabel(history.latest.day, tag),
-            d: num(history.spanDays),
-          })}
-        </p>
+      <div className="card" data-testid="builder-followers">
+        <div className="p-4">
+          <p className="num-display text-2xl tabular-nums">
+            {signed(history.change, num)}
+            {pct ? <span className="ml-2 text-base text-muted-foreground">{pct}</span> : null}
+          </p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            {tr("From {a} on {first} to {b} on {latest}, over {d} days.", {
+              a: num(history.first.followers),
+              first: dayLabel(history.first.day, tag),
+              b: num(history.latest.followers),
+              latest: dayLabel(history.latest.day, tag),
+              d: num(history.spanDays),
+            })}
+          </p>
+        </div>
+        <ul className="divide-y divide-border border-t border-border text-sm">
+          {shown.map((r) => (
+            <li key={r.day} className="flex min-w-0 items-baseline gap-3 px-4 py-2 tabular-nums">
+              <span className="min-w-0 flex-1 text-muted-foreground">{dayLabel(r.day, tag)}</span>
+              <span>{num(r.followers)}</span>
+              <span
+                className={cn(
+                  "w-16 shrink-0 text-right text-xs text-muted-foreground",
+                  r.delta !== null && r.delta < 0 && "text-foreground",
+                )}
+              >
+                {r.delta === null ? tr("First reading") : signed(r.delta, num)}
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
-      <ul className="panel mt-3 divide-y divide-border text-sm">
-        {shown.map((r) => (
-          <li key={r.day} className="flex min-w-0 items-baseline gap-3 px-4 py-2 tabular-nums">
-            <span className="min-w-0 flex-1 text-muted-foreground">{dayLabel(r.day, tag)}</span>
-            <span>{num(r.followers)}</span>
-            <span
-              className={cn(
-                "w-16 shrink-0 text-right text-xs text-muted-foreground",
-                r.delta !== null && r.delta < 0 && "text-foreground",
-              )}
-            >
-              {r.delta === null ? tr("First reading") : signed(r.delta, num)}
-            </span>
-          </li>
-        ))}
-      </ul>
       {more > 0 ? (
         <p className="mt-2 text-xs text-muted-foreground">
           {more === 1
