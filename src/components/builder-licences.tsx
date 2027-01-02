@@ -23,7 +23,7 @@ export function BuilderLicences({ licences }: { licences: Licences | null }) {
       )}
       className="mt-12"
     >
-      <ul className="panel divide-y divide-border text-sm" data-testid="builder-licences">
+      <ul className="card divide-y divide-border text-sm" data-testid="builder-licences">
         {licences.groups.map((g) => {
           const shown = g.repos.slice(0, LICENCE_REPOS_MAX);
           const more = g.repos.length - shown.length;

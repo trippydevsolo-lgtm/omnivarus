@@ -20,14 +20,11 @@ export function BuilderCalls({ calls }: { calls: BuilderCall[] }) {
       )}
       className="mt-12"
     >
-      <ul className="panel" data-testid="builder-calls">
+      <ul className="card divide-y divide-border" data-testid="builder-calls">
         {calls.map((c) => {
           const [owner = "", name = ""] = c.full_name.split("/");
           return (
-            <li
-              key={c.n}
-              className="flex flex-col gap-2 border-b border-border p-3 last:border-b-0"
-            >
+            <li key={c.n} className="flex flex-col gap-2 px-4 py-3">
               <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                 <Link
                   to="/calls/$n"
@@ -41,7 +38,7 @@ export function BuilderCalls({ calls }: { calls: BuilderCall[] }) {
               <Link
                 to="/repo/$owner/$name"
                 params={{ owner, name }}
-                className="block max-w-full truncate py-3 font-mono text-sm text-muted-foreground hover:text-signal md:py-0"
+                className="block max-w-full py-3 font-mono text-sm break-all text-muted-foreground hover:text-signal md:py-0"
               >
                 {name}
               </Link>

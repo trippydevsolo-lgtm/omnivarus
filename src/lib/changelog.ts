@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-02",
+    title: msg("Builder profiles on the card design"),
+    body: msg(
+      "On a builder's page, Calls on their repos, Stars gained per day, Upkeep, Recent moves, Followers over time, Licenses, Who commits to their repos, Rank in their main sector, Also commits to and the two follower counts now sit on cards: figures side by side with thin rules, each list in the same card as its figures, and long repo names wrap instead of being cut off. Display only: no database, score, label or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-02",
     title: msg("The sector map on the card design"),
     body: msg(
       "On Sectors, the Heat and Chart views now follow the Call board: the 1h, 24h and 7d windows and the chart readings sit in one card above the map or chart, the selected one uses the underline, and the heat map, its legend, the sector history chart and the Today, by sector bars each sit on their own card. Display only: no database, score, label or Call changes.",
