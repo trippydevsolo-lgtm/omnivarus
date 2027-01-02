@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
 
 import { docsTo } from "@/lib/docs-topics";
 import { LANDING_FAQ_ADVICE, LANDING_FAQ_FAKE, LANDING_TOOLS } from "@/lib/landing-tools";
@@ -6,27 +7,38 @@ import { Rich } from "@/i18n/rich";
 import { useT } from "@/i18n";
 
 const TOOL =
-  "tag label-mono inline-flex min-h-11 items-center px-2.5 text-muted-foreground hover:border-signal hover:text-signal";
+  "label-mono flex min-h-11 items-center justify-between gap-2 px-3 text-foreground/85 shadow-[-1px_-1px_0_0_var(--border)] hover:bg-accent hover:text-signal";
 
-/** Compact wrapping row of public tools, 44px tap height on every screen. */
+/** Compact index of the public tools: two columns on phones, four on desktop, 44px rows. */
 export function LandingTools() {
   const tr = useT();
   return (
-    <nav aria-label={tr("Public tools")} className="mt-4">
-      <ul className="flex flex-wrap justify-center gap-2">
-        {LANDING_TOOLS.map((tool) => (
-          <li key={tool.label}>
-            {tool.docs ? (
-              <Link {...docsTo(tool.docs)} className={TOOL}>
-                {tr(tool.label)}
-              </Link>
-            ) : (
-              <Link to={tool.to} className={TOOL}>
-                {tr(tool.label)}
-              </Link>
-            )}
-          </li>
-        ))}
+    <nav aria-label={tr("Public tools")} className="mx-auto mt-6 max-w-4xl">
+      <ul className="card grid grid-cols-2 overflow-hidden lg:grid-cols-4">
+        {LANDING_TOOLS.map((tool) => {
+          const inner = (
+            <>
+              <span className="min-w-0 truncate">{tr(tool.label)}</span>
+              <ArrowUpRight
+                className="size-3.5 shrink-0 text-muted-foreground rtl:-scale-x-100"
+                aria-hidden="true"
+              />
+            </>
+          );
+          return (
+            <li key={tool.label} className="min-w-0">
+              {tool.docs ? (
+                <Link {...docsTo(tool.docs)} className={TOOL}>
+                  {inner}
+                </Link>
+              ) : (
+                <Link to={tool.to} className={TOOL}>
+                  {inner}
+                </Link>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );

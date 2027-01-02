@@ -256,6 +256,35 @@ export function RadarScope({ repos }: { repos: RepoRow[] }) {
           length: blips.length,
         })}
       </p>
+      {/* How to read a dot: colour is the sector, the pulse marks the top 5, size the rank. */}
+      <ul
+        aria-label={tr("Radar legend")}
+        className="label-mono mt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-muted-foreground"
+      >
+        <li className="inline-flex items-center gap-2">
+          <span
+            aria-hidden="true"
+            className="block h-2 w-10 rounded-full"
+            style={{
+              background: `linear-gradient(90deg, oklch(0.82 0.19 ${sectorHue(SECTOR_NAMES[0] ?? "")}), oklch(0.82 0.19 ${sectorHue(SECTOR_NAMES[SECTOR_NAMES.length - 1] ?? "")}))`,
+            }}
+          />
+          {tr("Colour = sector")}
+        </li>
+        <li className="inline-flex items-center gap-2">
+          <span aria-hidden="true" className="relative flex size-4 items-center justify-center">
+            <span className="hue-bg blip-pulse block size-3 rounded-full" />
+          </span>
+          {tr("Pulsing glow = top 5 by momentum")}
+        </li>
+        <li className="inline-flex items-center gap-2">
+          <span aria-hidden="true" className="flex items-center gap-1">
+            <span className="hue-bg block size-2 rounded-full" />
+            <span className="hue-bg block size-1.5 rounded-full opacity-70" />
+          </span>
+          {tr("Smaller = lower rank (6–15, then 16+)")}
+        </li>
+      </ul>
 
       <Dialog open={crowd.length > 0} onOpenChange={(o) => (o ? undefined : setHotspot(null))}>
         {crowd.length > 0 ? (

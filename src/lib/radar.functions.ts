@@ -13,7 +13,7 @@ import { sweepIsDue } from "./sweep-gate";
 
 import { WARMUP_DAYS, earlyView, hitRecord } from "./early";
 import { rankByEarlySignal } from "./landing-fx";
-import { callTags } from "./landing-top";
+import { callTags, first30dGrade } from "./landing-top";
 import { latestGraded } from "./landing-news";
 import { loadCall, loadCallBoard, loadSweepFinds, loadCalls, runSignals } from "./early.server";
 import { loadBuilder } from "./builders.server";
@@ -141,6 +141,8 @@ export async function loadOverview() {
     ),
     signals: signals.error ? null : (signals.data as unknown as SignalCounts),
     record: hitRecord(calls.data ?? []),
+    // When the first 30-day grade lands (ms), for the Calls feature tile; null once one is graded.
+    first30: first30dGrade(calls.data ?? []),
     news: latestGraded(calls.data ?? []),
     since: first.data?.[0]?.taken_at ?? null,
     example,

@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-02",
+    title: msg("Home page: clearer tiles, a radar legend, and Call board on its own"),
+    body: msg(
+      "On the home page, the first feature tile shows the top riser with its momentum, and the Calls tile shows how many Calls hit at day 7 and when the first 30-day grade lands. The list of tools under the tiles is now a compact index. The radar has a legend: colour is the sector, the pulsing glow marks the top 5 by momentum, and smaller dots rank lower. Next up on the Call board and Called it now have their own section, and the Early Signal heading reads Spotted before it trended. Display only: no database, score, label, threshold or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-02",
     title: msg("Home Top 5 is the Call board's next five"),
     body: msg(
       "On the home page, Top 5 is now the first five rows of the Call board, titled Next up on the Call board, in the board's own order. Repos called in the last 30 days are left off, as on the board, and show in Called it right below. Each row shows the points and confidence it still needs for a Call, and the link goes to the Call board. The Method formulas sit on a lighter spec sheet that fades out to one side. Display only: no database, score, label, threshold or Call changes.",

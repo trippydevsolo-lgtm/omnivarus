@@ -89,11 +89,11 @@ describe("landing tools strip", () => {
     expect(home).not.toMatch(/Compare up to five/);
   });
 
-  it("renders wrapping tool links with a 44px tap height", async () => {
+  it("renders the tools as a compact two-column index with a 44px tap height", async () => {
     const { LandingTools } = await import("@/components/landing-tools");
     await mount(<LandingTools />);
     const nav = screen.getByRole("navigation", { name: "Public tools" });
-    expect(nav.querySelector("ul")?.className).toMatch(/flex-wrap/);
+    expect(nav.querySelector("ul")?.className).toMatch(/grid-cols-2/);
     for (const tool of LANDING_TOOLS) {
       const link = screen.getByRole("link", { name: tool.label });
       expect(link.getAttribute("href")).toBe(landingToolHref(tool));
