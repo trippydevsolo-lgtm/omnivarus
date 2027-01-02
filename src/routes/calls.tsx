@@ -23,7 +23,7 @@ import { GradeCountdown } from "@/components/grade-countdown";
 import { dueAt, judgedStars, pctGain, progress, topCalls } from "@/lib/called-list";
 import { cn } from "@/lib/utils";
 
-import { msg, useT, useNum } from "@/i18n";
+import { msg, useT, useNum, useI18n } from "@/i18n";
 // Links from before the split (board and finds were sections of this page) still land in the right place.
 const legacySearch = searchRules({
   page: int({ min: 1, max: 2000 }),
@@ -95,6 +95,7 @@ type Nearest = {
 
 function WarmingCalls({ since, nearest = [] }: { since?: string | null; nearest?: Nearest[] }) {
   const tr = useT();
+  const { tag } = useI18n();
   const first = since ? new Date(since).getTime() + WARMUP_DAYS * DAY : null;
   const now = useMinuteClock(first !== null);
   const left = first !== null && now !== null ? first - now : null;
@@ -130,7 +131,7 @@ function WarmingCalls({ since, nearest = [] }: { since?: string | null; nearest?
         ) : left !== null ? (
           <p className="display-md mt-3 uppercase">{tr("Calls are open")}</p>
         ) : (
-          <p className="mt-3 num-display text-4xl">{day(first)}</p>
+          <p className="mt-3 num-display text-4xl">{day(first, tag)}</p>
         )}
         <p className="mt-4 text-sm text-muted-foreground">
           {tr("No call can be made before a repo has {WARMUP_DAYS} days of readings.", {
@@ -138,8 +139,8 @@ function WarmingCalls({ since, nearest = [] }: { since?: string | null; nearest?
           })}
           {since && first !== null && (left === null || left > 0)
             ? tr(" Readings began {since}, so the earliest call can come on {first} (UTC).", {
-                since: day(since),
-                first: day(first),
+                since: day(since, tag),
+                first: day(first, tag),
               })
             : ""}
           {left !== null && left <= 0
@@ -358,6 +359,7 @@ function Calls() {
 /** The 5 best calls so far by progress toward the same +10% 7-day target. */
 function TopCalls({ calls }: { calls: CallRow[] }) {
   const tr = useT();
+  const { tag } = useI18n();
   const num = useNum();
   const top = topCalls(calls, 5);
   if (top.length === 0) return null;
@@ -408,7 +410,7 @@ function TopCalls({ calls }: { calls: CallRow[] }) {
                   >
                     {tr("Call #{n}", { n })}
                   </Link>{" "}
-                  · {day(c.called_at)}
+                  · {day(c.called_at, tag)}
                 </p>
                 <Link
                   to="/repo/$owner/$name"

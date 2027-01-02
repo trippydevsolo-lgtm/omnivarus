@@ -1511,102 +1511,105 @@ export function DocsPage({ topic }: { topic: DocsTopic }) {
       : { to: "/docs/$topic", params: { topic: g.slug as string } }),
   }));
   return (
-    <div className="mx-auto grid grid-cols-1 max-w-[100rem] gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[16rem_minmax(0,1fr)]">
-      <nav aria-label={tr("Docs contents")} className="hidden lg:block">
-        <div className="sticky top-[calc(var(--header-h)+2rem)] max-h-[calc(100vh-var(--header-h)-4rem)] overflow-y-auto pr-2">
-          <Contents topic={topic} />
-        </div>
-      </nav>
-      <article className="min-w-0 max-w-4xl">
-        <PageHeader
-          crumbs={
-            <Breadcrumbs>
-              <Link to="/">{tr("Radar")}</Link>
-              {topic === "start" ? (
-                <span>{tr("Method")}</span>
-              ) : (
-                <Link to="/docs">{tr("Method")}</Link>
-              )}
-              {topic !== "start" ? <span>{tr(group.title)}</span> : null}
-            </Breadcrumbs>
-          }
-          label={tr("Docs")}
-          title={topic === "start" ? tr("Method") : tr(group.title)}
-          intro={
-            topic === "start"
-              ? tr(
-                  "How Omnivarus turns raw GitHub activity into signals — and where those signals stop being reliable.",
-                )
-              : tr(group.text)
-          }
-        />
-        <PageTabs label={tr("Docs pages")} tabs={tabs} current={topic} className="mt-6" />
-        {/* Search and Open all share one card above the sections, as the Call board's sort card does. */}
-        <div className="card mt-6 gap-3 p-4">
-          <DocsSearch q={q} setQ={setQ} />
-          <div
-            hidden={searching}
-            className="flex flex-col gap-3 border-t border-border pt-3 sm:flex-row sm:items-center sm:justify-between"
-          >
-            <p className="text-sm text-muted-foreground">
-              {tr(
-                "{sections} sections on this page, {all} across the Docs. Each one is folded: open the ones you need or use Open all sections. The contents list every section on every page.",
-                { sections: group.sections.length, all: SECTIONS.length },
-              )}
-            </p>
-            <div className="shrink-0">
-              <OpenAll group="docs" />
+    <div className="mx-auto max-w-[100rem] px-4 py-12 sm:px-6">
+      {/* The title spans the page; the contents list starts level with the page tabs below it. */}
+      <PageHeader
+        crumbs={
+          <Breadcrumbs>
+            <Link to="/">{tr("Radar")}</Link>
+            {topic === "start" ? (
+              <span>{tr("Method")}</span>
+            ) : (
+              <Link to="/docs">{tr("Method")}</Link>
+            )}
+            {topic !== "start" ? <span>{tr(group.title)}</span> : null}
+          </Breadcrumbs>
+        }
+        label={tr("Docs")}
+        title={topic === "start" ? tr("Method") : tr(group.title)}
+        intro={
+          topic === "start"
+            ? tr(
+                "How Omnivarus turns raw GitHub activity into signals — and where those signals stop being reliable.",
+              )
+            : tr(group.text)
+        }
+      />
+      <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-[16rem_minmax(0,1fr)]">
+        <nav aria-label={tr("Docs contents")} className="hidden lg:block">
+          <div className="sticky top-[calc(var(--header-h)+2rem)] max-h-[calc(100vh-var(--header-h)-4rem)] overflow-y-auto pr-2">
+            <Contents topic={topic} />
+          </div>
+        </nav>
+        <article className="min-w-0 max-w-4xl">
+          <PageTabs label={tr("Docs pages")} tabs={tabs} current={topic} />
+          {/* Search and Open all share one card above the sections, as the Call board's sort card does. */}
+          <div className="card mt-6 gap-3 p-4">
+            <DocsSearch q={q} setQ={setQ} />
+            <div
+              hidden={searching}
+              className="flex flex-col gap-3 border-t border-border pt-3 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <p className="text-sm text-muted-foreground">
+                {tr(
+                  "{sections} sections on this page, {all} across the Docs. Each one is folded: open the ones you need or use Open all sections. The contents list every section on every page.",
+                  { sections: group.sections.length, all: SECTIONS.length },
+                )}
+              </p>
+              <div className="shrink-0">
+                <OpenAll group="docs" />
+              </div>
             </div>
           </div>
-        </div>
-        {searching ? <DocsResults q={q.trim()} onPick={() => setQ("")} /> : null}
-        <div hidden={searching}>
-          <Fold
-            summary={<span className="label-mono text-muted-foreground">{tr("Contents")}</span>}
-            hint={tr("Every section on every Docs page")}
-            className="mt-6 border-y border-border lg:hidden"
-            bodyClassName="pb-6 pt-2"
-          >
-            <nav aria-label={tr("Docs contents")}>
-              <Contents topic={topic} />
-            </nav>
-          </Fold>
-          <section aria-label={tr(group.title)} className="mt-10">
-            <h2 className="label-mono text-muted-foreground">// {tr(group.title)}</h2>
-            <div className="card mt-3 divide-y divide-border px-4 sm:px-5">
-              {group.sections.map((s) => (
-                <Fold
-                  key={s.id}
-                  id={s.id}
-                  group="docs"
-                  className="py-1"
-                  summary={<h3 className="display-sm">{tr(s.title)}</h3>}
-                  hint={teaser(s, tr)}
-                >
-                  <Body s={s} />
-                </Fold>
-              ))}
-            </div>
-          </section>
-          {topic === "start" ? (
-            <section aria-label={tr("Other Docs pages")} className="mt-12">
-              <h2 className="label-mono text-muted-foreground">// {tr("Other Docs pages")}</h2>
-              <ul className="mt-4 grid gap-4 sm:grid-cols-2">
-                {GROUPS.filter((g) => g.slug !== "start").map((g) => (
-                  <NextCard
-                    key={g.slug}
-                    to="/docs/$topic"
-                    params={{ topic: g.slug }}
-                    label={tr("{n} sections", { n: g.sections.length })}
-                    title={tr(g.title)}
-                    text={tr(g.text)}
-                  />
+          {searching ? <DocsResults q={q.trim()} onPick={() => setQ("")} /> : null}
+          <div hidden={searching}>
+            <Fold
+              summary={<span className="label-mono text-muted-foreground">{tr("Contents")}</span>}
+              hint={tr("Every section on every Docs page")}
+              className="mt-6 border-y border-border lg:hidden"
+              bodyClassName="pb-6 pt-2"
+            >
+              <nav aria-label={tr("Docs contents")}>
+                <Contents topic={topic} />
+              </nav>
+            </Fold>
+            <section aria-label={tr(group.title)} className="mt-10">
+              <h2 className="label-mono text-muted-foreground">// {tr(group.title)}</h2>
+              <div className="card mt-3 divide-y divide-border px-4 sm:px-5">
+                {group.sections.map((s) => (
+                  <Fold
+                    key={s.id}
+                    id={s.id}
+                    group="docs"
+                    className="py-1"
+                    summary={<h3 className="display-sm">{tr(s.title)}</h3>}
+                    hint={teaser(s, tr)}
+                  >
+                    <Body s={s} />
+                  </Fold>
                 ))}
-              </ul>
+              </div>
             </section>
-          ) : null}
-        </div>
-      </article>
+            {topic === "start" ? (
+              <section aria-label={tr("Other Docs pages")} className="mt-12">
+                <h2 className="label-mono text-muted-foreground">// {tr("Other Docs pages")}</h2>
+                <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+                  {GROUPS.filter((g) => g.slug !== "start").map((g) => (
+                    <NextCard
+                      key={g.slug}
+                      to="/docs/$topic"
+                      params={{ topic: g.slug }}
+                      label={tr("{n} sections", { n: g.sections.length })}
+                      title={tr(g.title)}
+                      text={tr(g.text)}
+                    />
+                  ))}
+                </ul>
+              </section>
+            ) : null}
+          </div>
+        </article>
+      </div>
     </div>
   );
 }

@@ -6,6 +6,13 @@ export type ChangeEntry = { date: string; title: string; body: string };
 export const PRODUCT_CHANGES: ChangeEntry[] = [
   {
     date: "2027-01-02",
+    title: msg("Arabic dates and counts, wider info pages, compact Calls headers"),
+    body: msg(
+      "In Arabic, Hindi and Spanish, counts like 8 of 9 are translated and keep their numbers in place, and dates on Calls, Results and the Changelog use month names in the reader's language. The Scanner title is fixed in six languages. Pricing, Support & FAQ, About, Partners and Public API sit in a centred column on desktop, the Roadmap numbers sit in one row, and the Docs side menu starts level with the content. On phones the Calls subpages have a smaller header, so their own content starts higher. Display only: no database, score, label, threshold or Call changes.",
+    ),
+  },
+  {
+    date: "2027-01-02",
     title: msg("Home page: clearer tiles, a radar legend, and Call board on its own"),
     body: msg(
       "On the home page, the first feature tile shows the top riser with its momentum, and the Calls tile shows how many Calls hit at day 7 and when the first 30-day grade lands. The list of tools under the tiles is now a compact index. The radar has a legend: colour is the sector, the pulsing glow marks the top 5 by momentum, and smaller dots rank lower. Next up on the Call board and Called it now have their own section, and the Early Signal heading reads Spotted before it trended. Display only: no database, score, label, threshold or Call changes.",

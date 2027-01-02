@@ -31,7 +31,7 @@ import { callsQuery } from "@/lib/radar.queries";
 import { cn } from "@/lib/utils";
 import { resultSortReady } from "@/lib/sort-availability";
 
-import { msg, useT, useNum } from "@/i18n";
+import { msg, useT, useNum, useI18n } from "@/i18n";
 
 const searchSchema = searchRules({
   page: int({ min: 1, max: 2000 }),
@@ -92,6 +92,7 @@ export const Route = createFileRoute("/calls_/results")({
 
 function ResultsPage() {
   const tr = useT();
+  const { tag } = useI18n();
   const num = useNum();
   const sortId = useId();
   const { data } = useSuspenseQuery({ ...callsQuery, initialData: Route.useLoaderData() });
@@ -115,7 +116,7 @@ function ResultsPage() {
     });
     document.getElementById("results-list")?.scrollIntoView({ block: "start" });
   };
-  const rate = (hits: number, graded: number) => (graded === 0 ? null : rateText(hits, graded));
+  const rate = (hits: number, graded: number) => (graded === 0 ? null : rateText(hits, graded, tr));
   const few = (graded: number, none: string) =>
     graded === 0
       ? none
@@ -199,7 +200,7 @@ function ResultsPage() {
               ? tr(
                   "No Call is graded yet. The first 7-day grade is due {date}; until then every Call is on",
                   {
-                    date: dayTime(firstDue),
+                    date: dayTime(firstDue, tag),
                   },
                 )
               : tr("No Call is graded yet. Until the first grade, every Call is on")}{" "}
@@ -314,6 +315,7 @@ function ResultsPage() {
 
 function ResultItem({ r }: { r: ResultRow<CallRow> }) {
   const tr = useT();
+  const { tag } = useI18n();
   const num = useNum();
   const { c, n } = r;
   const [owner = "", name = ""] = c.full_name.split("/");
@@ -336,7 +338,7 @@ function ResultItem({ r }: { r: ResultRow<CallRow> }) {
           </Link>
         </span>
         <div className="px-4 pt-3">
-          <p className="label-mono text-muted-foreground">{dayTime(c.called_at)}</p>
+          <p className="label-mono text-muted-foreground">{dayTime(c.called_at, tag)}</p>
           <Link
             to="/repo/$owner/$name"
             params={{ owner, name }}
@@ -368,7 +370,7 @@ function ResultItem({ r }: { r: ResultRow<CallRow> }) {
         </dl>
         {c.stars_now !== null && c.stars_now_at ? (
           <p className="label-mono mt-2 px-4 text-muted-foreground">
-            {tr("Stars read {when}", { when: dayTime(c.stars_now_at) })}
+            {tr("Stars read {when}", { when: dayTime(c.stars_now_at, tag) })}
           </p>
         ) : null}
         <dl className="mx-4 mt-4 grid grid-cols-1 gap-4 border-t border-border/60 pt-4 text-sm sm:grid-cols-2">

@@ -1,3 +1,4 @@
+import { dateTag } from "@/i18n/date";
 import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 
@@ -14,7 +15,7 @@ import {
   type LedgerCheck,
 } from "@/lib/calls-ledger";
 
-import { useT, type Translate } from "@/i18n";
+import { useT, type Translate, useI18n } from "@/i18n";
 type Row = { day: string; root: string; call_count: number; file_url: string };
 type Check =
   | { state: "idle" }
@@ -22,8 +23,8 @@ type Check =
   | { state: "done"; result: LedgerCheck }
   | { state: "error" };
 
-const dayLabel = (iso: string) =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-GB", {
+const dayLabel = (iso: string, tag?: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString(dateTag(tag), {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -47,6 +48,7 @@ export function CallsProof({
   className?: string;
 }) {
   const tr = useT();
+  const { tag } = useI18n();
   const [check, setCheck] = useState<Check>({ state: "idle" });
   const latest = rows[0];
 
@@ -92,7 +94,7 @@ export function CallsProof({
           <article className="card" data-testid="proof-card">
             <span className="flex h-6 items-start gap-1">
               <span className="card-tab" data-tone="signal">
-                {tr("Latest fingerprint")} · {dayLabel(latest.day)}
+                {tr("Latest fingerprint")} · {dayLabel(latest.day, tag)}
               </span>
             </span>
             <dl className="card-stats px-4 pt-4 pb-4">
@@ -170,7 +172,7 @@ export function CallsProof({
                       )
                     : tr(
                         "All {checked} published calls are still here and unchanged since {day}.",
-                        { checked: check.result.checked, day: dayLabel(latest.day) },
+                        { checked: check.result.checked, day: dayLabel(latest.day, tag) },
                       )}
                   {check.result.newer > 0
                     ? " " +

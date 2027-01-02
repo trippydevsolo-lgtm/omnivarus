@@ -41,7 +41,7 @@ import { overviewQuery, signalCountsQuery } from "@/lib/radar.queries";
 import { CALL_MIN_CONFIDENCE, CALL_THRESHOLD, PARTS, WARMUP_DAYS, type PartKey } from "@/lib/early";
 import { SECTOR_NAMES } from "@/lib/sectors";
 
-import { msg, useT, useNum } from "@/i18n";
+import { msg, useT, useNum, useI18n } from "@/i18n";
 import { day } from "@/components/call-receipt";
 import { formatMomentum } from "@/lib/signals";
 const SECTOR_COUNT = SECTOR_NAMES.length;
@@ -332,6 +332,7 @@ function OfferVisual({
   first30: number | null;
 }) {
   const tr = useT();
+  const { tag } = useI18n();
   const num = useNum();
   const box = "well flex h-24 flex-col justify-center px-3";
   if (kind === "/screener") {
@@ -386,7 +387,7 @@ function OfferVisual({
         <p className="flex items-baseline justify-between gap-2">
           <span className="label-mono text-muted-foreground">{tr("Called it hit rate")}</span>
           <span className="num-display text-2xl text-signal">
-            {rateText(record.hits7, record.checked7) ?? "—"}
+            {rateText(record.hits7, record.checked7, tr) ?? "—"}
           </span>
         </p>
         <p className="label-mono mt-1.5 text-foreground/85">
@@ -402,7 +403,7 @@ function OfferVisual({
                 checked: num(record.checked30),
               })
             : first30 !== null
-              ? tr("First 30-day grade {d}", { d: day(first30) })
+              ? tr("First 30-day grade {d}", { d: day(first30, tag) })
               : tr("30-day grades after the first month")}
         </p>
       </div>
@@ -868,7 +869,7 @@ function Index() {
           <CenterHead
             title={
               <h2 className={H2}>
-                {tr("Will your stack survive")} <span className="text-hot">{tr("Q-day?")}</span>
+                {tr("Will your stack survive")} <bdi className="text-hot">{tr("Q-day?")}</bdi>
               </h2>
             }
           >

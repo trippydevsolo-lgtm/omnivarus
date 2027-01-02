@@ -91,12 +91,15 @@ export function PageHeader({
   title,
   intro,
   crumbs,
+  compact,
   children,
 }: {
   label: string;
   title: ReactNode;
   intro?: ReactNode;
   crumbs?: ReactNode;
+  /** On phones: no label and a smaller title, for subpages whose own heading follows right below. */
+  compact?: boolean;
   children?: ReactNode;
 }) {
   return (
@@ -104,10 +107,17 @@ export function PageHeader({
     // buttons passed in. Section headings further down each page stay aligned with their content.
     <header className="text-center [&_.flex]:justify-center [&_nav_ol]:justify-center">
       {crumbs}
-      <p className="label-mono text-muted-foreground">
+      <p className={cn("label-mono text-muted-foreground", compact && "hidden sm:block")}>
         <span className="text-signal">//</span> {label}
       </p>
-      <h1 className="display-xl mt-2 break-words uppercase">{title}</h1>
+      <h1
+        className={cn(
+          "mt-2 break-words uppercase",
+          compact ? "display-md sm:display-xl" : "display-xl",
+        )}
+      >
+        {title}
+      </h1>
       {intro ? <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">{intro}</p> : null}
       {children}
     </header>

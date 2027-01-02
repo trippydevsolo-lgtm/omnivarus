@@ -13,7 +13,7 @@ import { callState, first30dGrade, gradedCalls, hitLine, openCalls } from "@/lib
 import { cn } from "@/lib/utils";
 import { callsQuery } from "@/lib/radar.queries";
 
-import { useNum, useT } from "@/i18n";
+import { useNum, useT, useI18n } from "@/i18n";
 
 export type HitRecord = {
   calls: number;
@@ -25,6 +25,7 @@ export type HitRecord = {
 
 function OpenCard({ c, n }: { c: CallRow; n: number }) {
   const tr = useT();
+  const { tag } = useI18n();
   const num = useNum();
   const [owner = "", name = ""] = c.full_name.split("/");
   const h = hitLine(c);
@@ -52,7 +53,7 @@ function OpenCard({ c, n }: { c: CallRow; n: number }) {
           {name}
         </Link>
         <p className="label-mono mt-1 text-muted-foreground">
-          {day(c.called_at)} · {tr("Stars at call")} {num(c.stars_at_call)}
+          {day(c.called_at, tag)} · {tr("Stars at call")} {num(c.stars_at_call)}
         </p>
         <p className="mt-3 flex flex-wrap items-baseline justify-between gap-x-3">
           <span>
@@ -80,13 +81,13 @@ function OpenCard({ c, n }: { c: CallRow; n: number }) {
         <p className="mt-2 mb-3 text-xs text-muted-foreground">
           {h.past
             ? tr("Above the hit line. Not a grade yet: it can still drop below by {d}.", {
-                d: day(h.due),
+                d: day(h.due, tag),
               })
             : tr("Hit line: +{pct}% by day 7.", { pct: HIT_7D * 100 })}
         </p>
         <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
           <span className="label-mono text-muted-foreground">
-            {tr("Due")} {day(h.due)}
+            {tr("Due")} {day(h.due, tag)}
           </span>
           <GradeCountdown due={h.due} />
         </div>
@@ -97,6 +98,7 @@ function OpenCard({ c, n }: { c: CallRow; n: number }) {
 
 function GradedCard({ c, n }: { c: CallRow; n: number }) {
   const tr = useT();
+  const { tag } = useI18n();
   const num = useNum();
   const [owner = "", name = ""] = c.full_name.split("/");
   const state = callState(c);
@@ -144,7 +146,7 @@ function GradedCard({ c, n }: { c: CallRow; n: number }) {
           )}
         </p>
         <p className="label-mono mt-auto border-t border-border pt-3 text-muted-foreground">
-          {tr("Graded {d}", { d: day(c.checked_7d_at ?? c.called_at) })}
+          {tr("Graded {d}", { d: day(c.checked_7d_at ?? c.called_at, tag) })}
         </p>
       </div>
     </li>
@@ -168,6 +170,7 @@ export function CalledItView({
   loading?: boolean;
 }) {
   const tr = useT();
+  const { tag } = useI18n();
   const num = useNum();
   const open = calls ? openCalls(calls) : [];
   const graded = calls ? gradedCalls(calls) : [];
@@ -193,7 +196,7 @@ export function CalledItView({
                 {tr("7-day · {checked7} checked", { checked7: num(record.checked7) })}
               </dt>
               <dd className="num-display mt-1 text-2xl">
-                {rateText(record.hits7, record.checked7) ?? tr("Warming up")}
+                {rateText(record.hits7, record.checked7, tr) ?? tr("Warming up")}
               </dd>
             </div>
             <div>
@@ -203,11 +206,11 @@ export function CalledItView({
               <dd className="mt-1">
                 {record.checked30 > 0 ? (
                   <span className="num-display text-2xl">
-                    {rateText(record.hits30, record.checked30) ?? tr("Warming up")}
+                    {rateText(record.hits30, record.checked30, tr) ?? tr("Warming up")}
                   </span>
                 ) : first30 !== null ? (
                   <span className="text-sm text-foreground/85">
-                    {tr("First 30-day grade {d}", { d: day(first30) })}
+                    {tr("First 30-day grade {d}", { d: day(first30, tag) })}
                   </span>
                 ) : (
                   <span className="num-display text-2xl">{tr("Warming up")}</span>

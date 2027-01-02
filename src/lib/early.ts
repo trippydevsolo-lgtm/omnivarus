@@ -456,9 +456,9 @@ export type HitRecord = {
 export const MIN_RATE_CALLS = 5;
 
 /** "60%" once enough calls are graded, "1 of 1" before that, null while nothing is graded. */
-export function rateText(hits: number, checked: number): string | null {
+export function rateText(hits: number, checked: number, tr?: Translate): string | null {
   if (checked <= 0) return null;
-  if (checked < MIN_RATE_CALLS) return `${hits} of ${checked}`;
+  if (checked < MIN_RATE_CALLS) return (tr ?? englishT)("{a} of {b}", { a: hits, b: checked });
   return `${Math.round((hits / checked) * 100)}%`;
 }
 

@@ -37,7 +37,7 @@ export function InfoPage({
           intro={tr(intro)}
         />
       </div>
-      <div className="mt-10 space-y-12">{children}</div>
+      <div className="mx-auto mt-10 max-w-5xl space-y-12">{children}</div>
     </div>
   );
 }

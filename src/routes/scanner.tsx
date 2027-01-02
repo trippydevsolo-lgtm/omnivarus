@@ -181,8 +181,8 @@ function ScannerPage() {
         <div className="mt-6">
           <SectionLabel>{tr("Post-quantum scanner · free")}</SectionLabel>
         </div>
-        <h1 className="display-xl mx-auto mt-2 max-w-4xl uppercase">
-          {tr("Will this repo survive")} <span className="text-hot">{tr("Q-day?")}</span>
+        <h1 className="display-xl mx-auto mt-2 max-w-4xl text-balance uppercase">
+          {tr("Will this repo survive")} <bdi className="text-hot">{tr("Q-day?")}</bdi>
         </h1>
         <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
           {tr(

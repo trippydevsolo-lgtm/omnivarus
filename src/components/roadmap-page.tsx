@@ -269,7 +269,7 @@ export function RoadmapPage({ tab }: { tab: RoadmapTab }) {
           )}
         />
         {tab === "main" ? (
-          <TileGrid className="mt-8">
+          <TileGrid className="mt-8 grid-cols-2 md:grid-cols-4">
             <Tile
               label={tr("Shipped")}
               value={count("shipped")}
