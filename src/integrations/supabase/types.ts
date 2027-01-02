@@ -768,6 +768,7 @@ export type Database = {
           license: string | null
           momentum: number
           name: string
+          not_featured: boolean | null
           open_issues: number
           owner: string
           pushed_at: string | null
@@ -811,6 +812,7 @@ export type Database = {
           license?: string | null
           momentum?: number
           name: string
+          not_featured?: never
           open_issues?: number
           owner: string
           pushed_at?: string | null
@@ -853,6 +855,7 @@ export type Database = {
           license?: string | null
           momentum?: number
           name?: string
+          not_featured?: never
           open_issues?: number
           owner?: string
           pushed_at?: string | null
@@ -1388,6 +1391,10 @@ export type Database = {
       ingest_repos: { Args: { payload: Json }; Returns: number }
       is_adult_repo: {
         Args: { description: string; full_name: string; topics: string[] }
+        Returns: boolean
+      }
+      is_bypass_tool: {
+        Args: { p_description: string; p_name: string; p_topics: string[] }
         Returns: boolean
       }
       radar_overview: { Args: Record<PropertyKey, never>; Returns: Json }

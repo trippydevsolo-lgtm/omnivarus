@@ -407,6 +407,20 @@
       "when": 1798817798375,
       "tag": "0057_rising_seven_days_and_history",
       "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1798882126012,
+      "tag": "0058_0058_not_featured_bypass_tools",
+      "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1798882161635,
+      "tag": "0059_0059_not_featured_without_keygen",
+      "breakpoints": true
     }
   ]
 }
