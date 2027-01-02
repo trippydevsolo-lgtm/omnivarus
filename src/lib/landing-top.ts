@@ -77,7 +77,9 @@ export function gradedCalls<C extends CalledLike>(calls: C[], count = 3) {
 }
 
 /** When the first 30-day grade is due: the oldest Call still waiting for it. Null when none waits. */
-export function first30dGrade(calls: Gradeable[]): number | null {
+export function first30dGrade(
+  calls: { called_at: string; checked_30d_at?: string | null }[],
+): number | null {
   let first: number | null = null;
   for (const c of calls) {
     if (c.checked_30d_at) continue;

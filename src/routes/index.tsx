@@ -42,6 +42,8 @@ import { CALL_MIN_CONFIDENCE, CALL_THRESHOLD, PARTS, WARMUP_DAYS, type PartKey }
 import { SECTOR_NAMES } from "@/lib/sectors";
 
 import { msg, useT, useNum } from "@/i18n";
+import { day } from "@/components/call-receipt";
+import { formatMomentum } from "@/lib/signals";
 const SECTOR_COUNT = SECTOR_NAMES.length;
 
 // The open-source section is near the foot of the page: its code loads only when it is near.
@@ -322,19 +324,31 @@ function OfferVisual({
   kind,
   leader,
   record,
+  first30,
 }: {
   kind: (typeof OFFERS)[number]["to"];
   leader: RepoRow | undefined;
   record: HitRecord;
+  first30: number | null;
 }) {
   const tr = useT();
+  const num = useNum();
   const box = "well flex h-24 flex-col justify-center px-3";
   if (kind === "/screener") {
     const chart = leader ? starPath(leader.spark ?? [], 200, 48) : null;
+    // With no star line yet, the bar shows the leader's momentum against the Breakout line (25).
+    const fill = leader ? Math.min(100, Math.max(4, (leader.momentum / 25) * 100)) : 0;
     return (
       <div className={box} aria-hidden="true">
-        <p className="label-mono truncate text-muted-foreground" dir="ltr">
-          {leader ? `${leader.owner}/${leader.name}` : "—"}
+        <p className="flex items-baseline justify-between gap-2">
+          <span className="label-mono min-w-0 truncate text-foreground/85" dir="ltr">
+            {leader ? `${leader.owner}/${leader.name}` : "—"}
+          </span>
+          {leader ? (
+            <span className="num shrink-0 text-sm text-signal">
+              {formatMomentum(leader) ?? "—"}
+            </span>
+          ) : null}
         </p>
         {chart ? (
           <svg viewBox="0 0 200 48" preserveAspectRatio="none" className="mt-2 h-10 w-full">
@@ -342,7 +356,14 @@ function OfferVisual({
             <path d={chart.line} fill="none" stroke="var(--signal)" strokeWidth="2" />
           </svg>
         ) : (
-          <span className="track mt-2 block h-1" />
+          <>
+            <span className="mt-3 block h-1.5 bg-muted">
+              <span className="fx-bar block h-full bg-signal" style={{ width: `${fill}%` }} />
+            </span>
+            <span className="label-mono mt-1.5 text-muted-foreground">
+              {tr("Momentum · top riser now")}
+            </span>
+          </>
         )}
       </div>
     );
@@ -362,9 +383,27 @@ function OfferVisual({
   if (kind === "/calls") {
     return (
       <div className={box} aria-hidden="true">
-        <p className="label-mono text-muted-foreground">{tr("Called it hit rate")}</p>
-        <p className="num-display mt-1 text-3xl text-signal">
-          {rateText(record.hits7, record.checked7) ?? "—"}
+        <p className="flex items-baseline justify-between gap-2">
+          <span className="label-mono text-muted-foreground">{tr("Called it hit rate")}</span>
+          <span className="num-display text-2xl text-signal">
+            {rateText(record.hits7, record.checked7) ?? "—"}
+          </span>
+        </p>
+        <p className="label-mono mt-1.5 text-foreground/85">
+          {tr("{hits} of {checked} hit at day 7", {
+            hits: num(record.hits7),
+            checked: num(record.checked7),
+          })}
+        </p>
+        <p className="label-mono mt-0.5 text-muted-foreground">
+          {record.checked30 > 0
+            ? tr("{hits} of {checked} hit at day 30", {
+                hits: num(record.hits30),
+                checked: num(record.checked30),
+              })
+            : first30 !== null
+              ? tr("First 30-day grade {d}", { d: day(first30) })
+              : tr("30-day grades after the first month")}
         </p>
       </div>
     );
@@ -556,7 +595,12 @@ function Index() {
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div className="flex flex-1 flex-col px-5 pt-4 pb-5">
-                <OfferVisual kind={o.to} leader={leader} record={record} />
+                <OfferVisual
+                  kind={o.to}
+                  leader={leader}
+                  record={record}
+                  first30={data.first30 ?? null}
+                />
                 <h3 className="display-sm mt-5">{tr(o.title)}</h3>
                 <p className="mt-2 flex-1 text-sm text-muted-foreground">{tr(o.text)}</p>
               </div>
@@ -638,7 +682,7 @@ function Index() {
         </div>
       </section>
 
-      {/* Early Signal + top 5 */}
+      {/* Early Signal: how the score is built */}
       <section
         {...chapter("early", "early")}
         className="relative scroll-mt-(--header-h) overflow-hidden"
@@ -648,7 +692,7 @@ function Index() {
           <CenterHead
             className="mb-10"
             title={
-              <Title2 text={tr("Flagged before it trended")} muted={tr("Graded in public.")} />
+              <Title2 text={tr("Spotted before it trended")} muted={tr("Graded in public.")} />
             }
           >
             {tr(
@@ -690,35 +734,47 @@ function Index() {
                 <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </Link>
             </div>
-            <div className="mx-auto w-full min-w-0 max-w-4xl">
-              <div className="flex flex-col items-center text-center text-balance">
-                <SectionLabel>{tr("Top 5 right now")}</SectionLabel>
-                <h3 className="display-sm mt-2">{tr("Next up on the Call board")}</h3>
-              </div>
-              <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-muted-foreground">
-                {tr(
-                  "The first five rows of the Call board: repos past their 7-day warm-up, ranked by Early Signal score. Each shows what it still needs for a Call. Repos called in the last 30 days sit in Called it below.",
-                )}
-              </p>
-              <div className="card mt-6">
-                {earlyTop.length === 0 ? (
-                  <StateBox kind="warming" className="border-0">
-                    {tr("First sweep in progress — contacts appear within a minute.")}
-                  </StateBox>
-                ) : (
-                  earlyTop.map((repo, i) => <EarlyTopRow key={repo.id} repo={repo} rank={i + 1} />)
-                )}
-              </div>
-              <Link
-                to="/calls/board"
-                className="label-mono mx-auto mt-4 flex min-h-11 w-fit items-center gap-2 text-signal hover:text-foreground"
-              >
-                {tr("See the repos closest to a call")} <ArrowUpRight className="size-3.5" />
-              </Link>
-            </div>
           </div>
-          <LandingCalledIt record={record} warmupOver={warmupOver} firstCall={firstCall} />
         </div>
+      </section>
+
+      {/* Next up on the Call board, then Called it: its own section, heading and spacing */}
+      <section id="ch-next" data-reveal="rise" className={`scroll-mt-(--header-h) ${WRAP} ${PAD}`}>
+        <CenterHead
+          className="mb-10"
+          title={
+            <>
+              <SectionLabel>{tr("Top 5 right now")}</SectionLabel>
+              <Title2
+                className={`${H2} mt-3`}
+                text={tr("Next up on the Call board")}
+                muted={tr("Closest to a Call.")}
+              />
+            </>
+          }
+        >
+          {tr(
+            "The first five rows of the Call board: repos past their 7-day warm-up, ranked by Early Signal score. Each shows what it still needs for a Call. Repos called in the last 30 days sit in Called it below.",
+          )}
+        </CenterHead>
+        <div className="mx-auto w-full min-w-0 max-w-4xl">
+          <div className="card">
+            {earlyTop.length === 0 ? (
+              <StateBox kind="warming" className="border-0">
+                {tr("First sweep in progress — contacts appear within a minute.")}
+              </StateBox>
+            ) : (
+              earlyTop.map((repo, i) => <EarlyTopRow key={repo.id} repo={repo} rank={i + 1} />)
+            )}
+          </div>
+          <Link
+            to="/calls/board"
+            className="label-mono mx-auto mt-4 flex min-h-11 w-fit items-center gap-2 text-signal hover:text-foreground"
+          >
+            {tr("See the repos closest to a call")} <ArrowUpRight className="size-3.5" />
+          </Link>
+        </div>
+        <LandingCalledIt record={record} warmupOver={warmupOver} firstCall={firstCall} />
       </section>
 
       {/* Sectors */}
