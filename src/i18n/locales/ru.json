@@ -261,7 +261,7 @@
   "Called it pages": "Called it страницы",
   "Link to this change": "Ссылка на это изменение",
   "Topics": "Темы",
-  "Search changes": "Поисковые изменения",
+  "Search changes": "Поиск по изменениям",
   "e.g. calls, compare, speed": "Например, звонки, сравнение, скорость",
   "Sort": "Сортировка",
   "Newest first": "Сначала новые",
@@ -290,7 +290,7 @@
   "Changelog links": "Ссылки на Changelog",
   "What's next": "Что дальше?",
   "RSS: changelog": "RSS: история изменений",
-  "RSS: calls": "RSS Звонки",
+  "RSS: calls": "RSS: Calls",
   "Changelog pages": "Страницы Changelog",
   "What's new": "Что нового",
   "Changes to scoring, labels, thresholds, filters and data sources. The current rules are on the <0>Method page</0>.": "Изменения в подсчете баллов, метках, порогах, фильтрах и источниках данных. Действующие правила действуют в отношении <0>Страница метода</0>.",
@@ -4785,5 +4785,8 @@
   "The Roadmap as a commit graph": "Дорожная карта в виде графа коммитов",
   "The main roadmap now reads like a git log: one line from the first shipped item to the last planned one. Shipped items sit on the solid green part as one-line commits with their date where our records give one, and open to show the details. A HEAD marker shows where we are today, work in progress branches off, and planned work sits on the dashed part. The Speed pass item now says later lab runs vary (46 to 67 on 30 Dec 2026) instead of implying the 100 still holds, and the Shipped, In progress and Planned labels are fixed in several languages. Display only: no database, score, label or Call changes.": "Основная дорожная карта теперь читается как git log: одна линия от первого выпущенного пункта до последнего запланированного. Выпущенные пункты стоят на сплошной зелёной части как однострочные коммиты с датой, если она есть в наших записях, и раскрываются, чтобы показать подробности. Метка HEAD показывает, где мы сегодня, текущая работа уходит в ветку, а запланированная стоит на пунктирной части. Пункт о скорости теперь говорит, что последующие лабораторные замеры различаются (от 46 до 67 30 дек. 2026), а не намекает, что 100 всё ещё держится, а метки Выпущено, В процессе и Запланировано исправлены в нескольких языках. Только отображение: база данных, оценки, метки и Calls не меняются.",
   "Page titles are centered": "Заголовки страниц по центру",
-  "The title at the top of every page is now centered like the landing page: the breadcrumbs, the small label, the big heading, the intro and the buttons right under it. Section headings further down stay lined up with the tables and text they belong to, so pages still read left to right, and right to left in Arabic. Display only: no database, score, label or Call changes.": "Заголовок вверху каждой страницы теперь выровнен по центру, как на главной: навигационная цепочка, маленькая метка, крупный заголовок, вступление и кнопки сразу под ним. Заголовки разделов ниже остаются выровненными по таблицам и тексту, к которым относятся, поэтому страницы по-прежнему читаются слева направо, а на арабском — справа налево. Только отображение: база данных, оценки, метки и Calls не меняются."
+  "The title at the top of every page is now centered like the landing page: the breadcrumbs, the small label, the big heading, the intro and the buttons right under it. Section headings further down stay lined up with the tables and text they belong to, so pages still read left to right, and right to left in Arabic. Display only: no database, score, label or Call changes.": "Заголовок вверху каждой страницы теперь выровнен по центру, как на главной: навигационная цепочка, маленькая метка, крупный заголовок, вступление и кнопки сразу под ним. Заголовки разделов ниже остаются выровненными по таблицам и тексту, к которым относятся, поэтому страницы по-прежнему читаются слева направо, а на арабском — справа налево. Только отображение: база данных, оценки, метки и Calls не меняются.",
+  "Changelog entries, pages, top": "Записи Changelog, страницы, сверху",
+  "The Changelog on day cards": "Changelog на карточках по дням",
+  "Each day on the Changelog and Method changes is now one card, with its date in the tab on top and the newest day marked Latest. Search, sort, dates and topics sit together in one filter card, the count and page buttons sit above the list as on the Call board, and the selected topic uses the underline. Wrong labels and intros are fixed in Arabic, German, Korean, Japanese, Chinese, Hindi, Russian, Spanish and Portuguese. Display only: no database, score, label or Call changes.": "Каждый день в Changelog и в изменениях методики теперь одна карточка: дата во вкладке сверху, самый свежий день отмечен как Новое. Поиск, сортировка, даты и темы собраны в одной карточке фильтров, счётчик и кнопки страниц стоят над списком, как на доске Call, а выбранная тема подчёркнута. Исправлены неверные подписи и вступления на арабском, немецком, корейском, японском, китайском, хинди, русском, испанском и португальском. Только отображение: без изменений в базе данных, оценках, метках и Calls."
 }
